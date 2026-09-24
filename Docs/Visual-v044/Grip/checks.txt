@@ -1,0 +1,2 @@
+PASS: 576 blade-direction samples; two anatomies, both hands, three blade sizes, four motions. Guard exits toward index/thumb, not little finger. Idle points forwards, not into torso.
+This verifies orientation, not absence of every finger/weapon intersection.

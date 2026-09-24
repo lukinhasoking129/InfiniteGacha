@@ -1,0 +1,48 @@
+using System;
+using System.IO;
+using UnityEditor;
+using UnityEditor.Build.Reporting;
+using UnityEngine;
+
+/// <summary>Deterministic Windows build entry point used by release validation.</summary>
+public static class InfiniteGachaBuild
+{
+    public static void BuildWindowsBatch()
+    {
+        try
+        {
+            string root = Path.GetFullPath(Path.Combine(Application.dataPath, ".."));
+            string output = Path.Combine(root, "Builds", "InfiniteGacha-v" + GachaUI.UiVersion + "-Windows");
+            Directory.CreateDirectory(output);
+            string executable = Path.Combine(output, "InfiniteGacha.exe");
+            string[] scenes = { "Assets/Scenes/GachaDemo.unity", "Assets/Scenes/CharacterVisualSlice.unity" };
+
+            var options = new BuildPlayerOptions
+            {
+                scenes = scenes,
+                locationPathName = executable,
+                target = BuildTarget.StandaloneWindows64,
+                options = BuildOptions.CleanBuildCache
+            };
+            BuildReport report = BuildPipeline.BuildPlayer(options);
+            BuildSummary summary = report.summary;
+            if (GachaUI.UiVersion.StartsWith("0.44.") || GachaUI.UiVersion.StartsWith("0.45."))
+            {
+                string evidence = Path.Combine(root, "Docs", GachaUI.UiVersion == "0.45.2" ? "0.45.2" : "Visual-v044");
+                Directory.CreateDirectory(evidence);
+                File.WriteAllText(Path.Combine(evidence,"build-result.txt"),
+                    summary.result + "\nErrors: " + summary.totalErrors + "\nWarnings: " + summary.totalWarnings +
+                    "\nBytes: " + summary.totalSize + "\nDuration: " + summary.totalTime + "\nExecutable: " + executable);
+            }
+            Debug.Log("[Build v" + GachaUI.UiVersion + "] " + summary.result +
+                " • " + summary.totalErrors + " erro(s) • " + summary.totalWarnings +
+                " aviso(s) • " + summary.totalSize + " bytes • " + executable);
+            EditorApplication.Exit(summary.result == BuildResult.Succeeded ? 0 : 1);
+        }
+        catch (Exception exception)
+        {
+            Debug.LogException(exception);
+            EditorApplication.Exit(1);
+        }
+    }
+}

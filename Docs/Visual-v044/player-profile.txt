@@ -1,0 +1,9 @@
+Two-character review scene ONLY, explicit offscreen Camera.Render. Not presentation FPS or full battle benchmark.
+GPU: Intel(R) UHD Graphics
+RenderTexture: 1920x1080
+Non-background pixels: 266510
+Median loop ms: 9,4507
+P95 loop ms: 20,1215
+Peak GC: unavailable
+Peak draw calls: 39
+Peak SetPass: 5

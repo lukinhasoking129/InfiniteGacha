@@ -27,6 +27,8 @@ public class PreviewRenderer : MonoBehaviour
 
     // lista de handles ativos (permite posicionar cada preview em offset único)
     readonly List<PreviewHandle> activeHandles = new List<PreviewHandle>();
+    readonly Stack<int> freeSlots = new Stack<int>();
+    int nextSlotIndex;
 
     void Awake()
     {
@@ -41,6 +43,7 @@ public class PreviewRenderer : MonoBehaviour
         public GameObject instance;
         public RawImage targetRaw;
         public Vector3 worldOffset;
+        public int slotIndex;
     }
 
     public PreviewHandle CreatePreview(GameObject prefab3D, RawImage targetRaw, int size = 256, float modelScale = 1f, Color? bg = null)
@@ -99,17 +102,18 @@ public class PreviewRenderer : MonoBehaviour
             r.receiveShadows = false;
         }
 
-        // Calcula bounds e reposiciona inst para centralizar
-        Bounds b = CalculateBounds(inst);
+        float safeScale = Mathf.Max(0.01f, modelScale);
+        inst.transform.localScale *= safeScale;
 
-        // calcula um offset único em world space baseado na quantidade de previews ativos
-        Vector3 offset = Vector3.right * (activeHandles.Count * worldSpacing);
+        int slotIndex = freeSlots.Count > 0 ? freeSlots.Pop() : nextSlotIndex++;
+        Vector3 offset = Vector3.right * (slotIndex * worldSpacing);
 
-        // move a instância para que seu centro local fique em offset (não na origem comum)
-        inst.transform.position = offset - b.center;
+        // Centraliza os bounds reais do modelo no slot reservado.
+        Bounds bounds = CalculateWorldBounds(inst);
+        inst.transform.position += offset - bounds.center;
+        bounds = CalculateWorldBounds(inst);
 
-        // Ajusta câmera para enquadrar o objeto na posição correta (leva em conta offset)
-        FitCameraToBounds(cam, b, modelScale, offset);
+        FitCameraToBounds(cam, bounds);
 
         // Adiciona rotator se rotationSpeed != 0
         if (Mathf.Abs(rotationSpeed) > 0.0001f)
@@ -124,12 +128,108 @@ public class PreviewRenderer : MonoBehaviour
         targetRaw.color = Color.white;
         targetRaw.material = null;
 
-        var handle = new PreviewHandle { rt = rt, cam = cam, instance = inst, targetRaw = targetRaw, worldOffset = offset };
+        var handle = new PreviewHandle
+        {
+            rt = rt,
+            cam = cam,
+            instance = inst,
+            targetRaw = targetRaw,
+            worldOffset = offset,
+            slotIndex = slotIndex
+        };
 
         activeHandles.Add(handle);
 
         Debug.Log($"PreviewRenderer: criado preview '{inst.name}' com offset {offset} (count={activeHandles.Count}).");
 
+        return handle;
+    }
+
+    public PreviewHandle CreateHeroPreview(HeroInstance hero, RawImage targetRaw, int size = 256, float modelScale = 1f, Color? bg = null)
+    {
+        if (hero == null || targetRaw == null)
+        {
+            Debug.LogWarning("PreviewRenderer.CreateHeroPreview: herói ou RawImage é null.");
+            return null;
+        }
+        int previewLayer = LayerMask.NameToLayer(previewLayerName);
+        if (previewLayer == -1)
+        {
+            Debug.LogWarning($"PreviewRenderer: layer '{previewLayerName}' não existe.");
+            return null;
+        }
+        var rt = new RenderTexture(size, size, 16, RenderTextureFormat.ARGB32)
+        {
+            name = "RT_hero_" + hero.instanceId,
+            useMipMap = false,
+            autoGenerateMips = false
+        };
+        GameObject camGO = new GameObject("PreviewCam_hero_" + activeHandles.Count);
+        camGO.transform.SetParent(transform, false);
+        camGO.hideFlags = HideFlags.HideInHierarchy;
+        Camera cam = camGO.AddComponent<Camera>();
+        cam.clearFlags = CameraClearFlags.SolidColor;
+        cam.backgroundColor = bg ?? new Color(0, 0, 0, 0);
+        cam.targetTexture = rt;
+        cam.cullingMask = 1 << previewLayer;
+        cam.allowHDR = false; cam.allowMSAA = true; cam.fieldOfView = 30f;
+        cam.nearClipPlane = 0.01f; cam.farClipPlane = 100f;
+
+        Shader avatarShader = Resources.Load<Shader>("AnimeToon");
+        if (avatarShader == null) avatarShader = Resources.Load<Shader>("ArenaFlat");
+        if (avatarShader == null) avatarShader = Shader.Find("Unlit/Color");
+        int slotIndex = freeSlots.Count > 0 ? freeSlots.Pop() : nextSlotIndex++;
+        Vector3 offset = Vector3.right * (slotIndex * worldSpacing);
+        GameObject inst = new GameObject("preview_hero_" + hero.instanceId);
+        inst.layer = previewLayer;
+        GameObject avatar = ProceduralAvatarFactory.Build(hero, inst.transform, previewLayer, avatarShader);
+        avatar.transform.localScale *= Mathf.Max(0.01f, modelScale);
+        Bounds avatarBounds = CalculateWorldBounds(avatar);
+        avatar.transform.localPosition -= avatarBounds.center;
+        inst.transform.position = offset;
+        ProceduralAvatarMotion motion = avatar.GetComponent<ProceduralAvatarMotion>();
+        if (motion != null) motion.CaptureRestTransform();
+        Bounds bounds = CalculateWorldBounds(inst);
+        FitHeroCamera(cam, bounds);
+        if (Mathf.Abs(rotationSpeed) > 0.0001f)
+        {
+            PreviewRotator rotator = inst.AddComponent<PreviewRotator>();
+            rotator.speed = rotationSpeed; rotator.axis = Vector3.up;
+        }
+        targetRaw.texture = rt; targetRaw.color = Color.white; targetRaw.material = null;
+        var handle = new PreviewHandle { rt = rt, cam = cam, instance = inst, targetRaw = targetRaw,
+            worldOffset = offset, slotIndex = slotIndex };
+        activeHandles.Add(handle);
+        return handle;
+    }
+
+    public PreviewHandle CreateIselPreview(RawImage targetRaw, int size = 320)
+    {
+        if (targetRaw == null) return null;
+        int previewLayer = LayerMask.NameToLayer(previewLayerName);
+        if (previewLayer == -1) return null;
+        var rt = new RenderTexture(size, size, 16, RenderTextureFormat.ARGB32)
+        {
+            name = "RT_Isel", useMipMap = false, autoGenerateMips = false
+        };
+        GameObject camGO = new GameObject("PreviewCam_Isel_" + activeHandles.Count);
+        camGO.transform.SetParent(transform, false); camGO.hideFlags = HideFlags.HideInHierarchy;
+        Camera cam = camGO.AddComponent<Camera>();
+        cam.clearFlags = CameraClearFlags.SolidColor; cam.backgroundColor = new Color(0.015f, 0.04f, 0.07f, 1);
+        cam.targetTexture = rt; cam.cullingMask = 1 << previewLayer;
+        cam.allowHDR = false; cam.allowMSAA = true; cam.nearClipPlane = 0.01f; cam.farClipPlane = 100f;
+        int slotIndex = freeSlots.Count > 0 ? freeSlots.Pop() : nextSlotIndex++;
+        Vector3 offset = Vector3.right * (slotIndex * worldSpacing);
+        GameObject inst = new GameObject("preview_Isel"); inst.layer = previewLayer;
+        ProceduralFairyFactory.BuildIsel(inst.transform, previewLayer);
+        Bounds initial = CalculateWorldBounds(inst);
+        inst.transform.position += offset - initial.center;
+        Bounds bounds = CalculateWorldBounds(inst);
+        FitHeroCamera(cam, bounds);
+        targetRaw.texture = rt; targetRaw.color = Color.white; targetRaw.material = null;
+        var handle = new PreviewHandle { rt = rt, cam = cam, instance = inst, targetRaw = targetRaw,
+            worldOffset = offset, slotIndex = slotIndex };
+        activeHandles.Add(handle);
         return handle;
     }
 
@@ -140,8 +240,8 @@ public class PreviewRenderer : MonoBehaviour
         if (handle.targetRaw != null && handle.targetRaw.texture == handle.rt)
             handle.targetRaw.texture = null;
 
-        if (handle.cam != null) Destroy(handle.cam.gameObject);
-        if (handle.instance != null) Destroy(handle.instance);
+        if (handle.cam != null) { handle.cam.enabled = false; Destroy(handle.cam.gameObject); }
+        if (handle.instance != null) { handle.instance.SetActive(false); Destroy(handle.instance); }
         if (handle.rt != null)
         {
             handle.rt.Release();
@@ -149,18 +249,37 @@ public class PreviewRenderer : MonoBehaviour
         }
 
         if (activeHandles.Contains(handle))
+        {
             activeHandles.Remove(handle);
+            freeSlots.Push(handle.slotIndex);
+        }
 
         Debug.Log($"PreviewRenderer: liberado preview, remaining handles: {activeHandles.Count}");
     }
 
-    Bounds CalculateBounds(GameObject go)
+    public bool IsFullyFramed(PreviewHandle handle, float padding = 0.015f)
+    {
+        if (handle == null || handle.cam == null || handle.instance == null) return false;
+        Bounds bounds = CalculateWorldBounds(handle.instance);
+        Vector3 min = bounds.min, max = bounds.max;
+        for (int x = 0; x < 2; x++) for (int y = 0; y < 2; y++) for (int z = 0; z < 2; z++)
+        {
+            Vector3 point = new Vector3(x == 0 ? min.x : max.x, y == 0 ? min.y : max.y, z == 0 ? min.z : max.z);
+            Vector3 viewport = handle.cam.WorldToViewportPoint(point);
+            if (viewport.z <= 0 || viewport.x < padding || viewport.x > 1f - padding || viewport.y < padding || viewport.y > 1f - padding)
+                return false;
+        }
+        return true;
+    }
+
+    public static Bounds CalculateWorldBounds(GameObject go)
     {
         var rends = go.GetComponentsInChildren<Renderer>(true);
         Bounds total = new Bounds();
         bool inited = false;
         foreach (var r in rends)
         {
+            if (!r.gameObject.activeInHierarchy || !r.enabled) continue;
             if (!inited)
             {
                 total = r.bounds;
@@ -168,33 +287,38 @@ public class PreviewRenderer : MonoBehaviour
             }
             else total.Encapsulate(r.bounds);
         }
-        if (!inited) return new Bounds(Vector3.zero, Vector3.zero);
-
-        Vector3 localCenter = go.transform.InverseTransformPoint(total.center);
-        return new Bounds(localCenter, total.size);
+        return inited ? total : new Bounds(go.transform.position, Vector3.zero);
     }
 
-    void FitCameraToBounds(Camera cam, Bounds b, float modelScale, Vector3 worldOffset)
+    void FitCameraToBounds(Camera cam, Bounds bounds)
     {
         if (cam == null) return;
 
-        if (b.size.sqrMagnitude < 0.0001f)
+        if (bounds.size.sqrMagnitude < 0.0001f)
         {
-            cam.transform.position = worldOffset + new Vector3(0, 0, -2f);
+            cam.transform.position = bounds.center + new Vector3(0, 0, -2f);
             cam.transform.rotation = Quaternion.identity;
             return;
         }
 
-        Vector3 centerLocal = -b.center;
-        Vector3 centerWorld = worldOffset + centerLocal;
-        float maxSize = Mathf.Max(b.size.x, b.size.y, b.size.z) * Mathf.Max(0.01f, modelScale);
+        float maxSize = Mathf.Max(bounds.size.x, bounds.size.y, bounds.size.z);
         float fov = cam.fieldOfView;
         float distance = maxSize / (2f * Mathf.Tan(Mathf.Deg2Rad * fov * 0.5f));
         distance *= 1.2f;
 
-        Vector3 lookTarget = centerWorld + Vector3.up * (b.size.y * verticalOffsetFactor);
+        Vector3 lookTarget = bounds.center + Vector3.up * (bounds.size.y * verticalOffsetFactor);
 
         cam.transform.position = lookTarget + Vector3.back * distance;
+        cam.transform.LookAt(lookTarget);
+    }
+
+    void FitHeroCamera(Camera cam, Bounds bounds)
+    {
+        if (cam == null) return;
+        Vector3 lookTarget = bounds.center + Vector3.up * bounds.size.y * 0.025f;
+        cam.orthographic = true;
+        cam.orthographicSize = Mathf.Max(bounds.extents.y, bounds.extents.x / Mathf.Max(0.1f, cam.aspect)) * 1.28f;
+        cam.transform.position = lookTarget + Vector3.back * (bounds.extents.z + 6f);
         cam.transform.LookAt(lookTarget);
     }
 
@@ -209,5 +333,16 @@ public class PreviewRenderer : MonoBehaviour
     void RemoveRuntimeScripts(GameObject go)
     {
         // Intencionalmente vazio por segurança.
+    }
+
+    void OnDestroy()
+    {
+        // Copia a lista porque ReleasePreview a modifica.
+        var handles = new List<PreviewHandle>(activeHandles);
+        foreach (PreviewHandle handle in handles)
+            ReleasePreview(handle);
+
+        if (Instance == this)
+            Instance = null;
     }
 }

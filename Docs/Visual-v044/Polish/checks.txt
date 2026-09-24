@@ -1,0 +1,22 @@
+PASS: 1440 asymmetric axe grip poses; two anatomies, three body profiles, both hands, five movements. Minimum cutting-edge/travel dot: 0,8016035
+PASS: fitted armor lining; idle/walk/run loop closure; simulation root unchanged. Does not certify zero mesh clipping in all combinations.
+Male Idle 0,35 edge=(0.00, -0.31, 0.95) travel=(0.00, 0.00, 0.00) dot=0
+Male Idle 0,35 edge=(0.00, -0.31, 0.95) travel=(0.00, 0.00, 0.00) dot=0
+Male Idle 0,35 edge=(0.00, -0.31, 0.95) travel=(0.00, 0.00, 0.00) dot=0
+Male Idle 0,35 edge=(0.00, -0.31, 0.95) travel=(0.00, 0.00, 0.00) dot=0
+Male Idle 0,35 edge=(0.00, -0.31, 0.95) travel=(0.00, 0.00, 0.00) dot=0
+Male Chop 0,12 edge=(0.00, 0.06, 1.00) travel=(0.00, 0.85, -0.53) dot=-0,4779106
+Male Chop 0,32 edge=(0.00, 0.87, 0.50) travel=(0.00, 0.47, -0.88) dot=-0,03043586
+Male Chop 0,52 edge=(0.00, -0.66, 0.75) travel=(0.00, -0.97, 0.26) dot=0,8318892
+Male Chop 0,72 edge=(0.00, -0.95, -0.33) travel=(0.01, -0.65, -0.76) dot=0,8609452
+Male Chop 0,92 edge=(0.00, -0.99, -0.12) travel=(0.00, 0.83, 0.56) dot=-0,8861358
+Female Idle 0,35 edge=(0.00, -0.31, 0.95) travel=(0.00, 0.00, 0.00) dot=0
+Female Idle 0,35 edge=(0.00, -0.31, 0.95) travel=(0.00, 0.00, 0.00) dot=0
+Female Idle 0,35 edge=(0.00, -0.31, 0.95) travel=(0.00, 0.00, 0.00) dot=0
+Female Idle 0,35 edge=(0.00, -0.31, 0.95) travel=(0.00, 0.00, 0.00) dot=0
+Female Idle 0,35 edge=(0.00, -0.31, 0.95) travel=(0.00, 0.00, 0.00) dot=0
+Female Chop 0,12 edge=(0.00, 0.06, 1.00) travel=(0.00, 0.86, -0.50) dot=-0,4498957
+Female Chop 0,32 edge=(0.00, 0.87, 0.50) travel=(0.00, 0.50, -0.87) dot=0,00200691
+Female Chop 0,52 edge=(0.00, -0.66, 0.75) travel=(0.00, -0.97, 0.24) dot=0,8220535
+Female Chop 0,72 edge=(0.00, -0.95, -0.33) travel=(0.01, -0.68, -0.74) dot=0,8789322
+Female Chop 0,92 edge=(0.00, -0.99, -0.12) travel=(0.00, 0.85, 0.53) dot=-0,9019359

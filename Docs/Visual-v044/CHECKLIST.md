@@ -1,0 +1,247 @@
+# Checklist — v0.45.1 / acabamento visual em revisão
+
+Esta é a checklist do pedido **Fundação Visual e Kit Modular 3D de Personagens**.
+As mecânicas solicitadas nas versões anteriores não foram expandidas nesta versão.
+**Não é uma certificação de qualidade final.** A direção da v0.44.1 recebeu
+aprovação provisória para prosseguir, com revisão de joelhos e mãos. A expansão
+começou; o catálogo completo e a migração global ainda não foram concluídos.
+
+Legenda: **validado** = há teste/captura; **parcial** = implementação limitada;
+**pendente** = não entregue ou não demonstrado. Arquivos em `Captures/` com
+`Unity`, `gameplay` ou `HUD` são capturas reais. `CharacterConcept.png` é concept
+art gerada, não uma captura do jogo.
+
+## Acabamento — v0.45.1
+
+- [x] Machado em pose própria: corte acompanha o golpe; ambas as mãos testadas.
+- [x] Martelo usa postura de ferramenta e preserva seu ataque próprio.
+- [x] Forro dedicado e cobertura da pele sob roupas; calças/botas ajustadas sob placas.
+- [x] Geometria das placas médias acompanha o couro, sem o recorte anterior.
+- [x] Olhos amendoados, pálpebras, sobrancelhas, mechas e materiais revisados.
+- [x] Ciclos fechados no quadro final; passada e transferência de peso refinadas.
+- [x] Comparação direta com v0.45.0 e teste de 1.440 poses de machado.
+- [ ] Polimento completo de dedos/ombros/tecido em todas as poses: ainda parcial.
+- [ ] Anatomia, animação e iluminação com qualidade de lançamento: não atingida.
+
+Registro e diagnóstico: `POLISH-v0451.md`. Capturas reais: `Polish/`.
+
+## Três próximos passos — v0.45.0
+
+- [x] Roupas separadas: 12 torsos (6 civis/6 de combate), 6 inferiores,
+  3 botas e cinto, com LODs, pesos e deformadores de porte compatíveis.
+- [x] Três armaduras: leve/couro, média/lâminas e pesada/placas. A couraça
+  usa camisa ajustada para evitar sobreposição com aventais e mantos.
+- [x] Lança, machado e martelo FBX, prefabs e seleção por família existente.
+- [x] Clips Thrust/Chop/Smash, mão de apoio da lança e contato dos pés.
+- [x] Laboratório com seleção de peças e descrição baseada no visual atual.
+- [ ] Zero interseção em todas as poses: não certificado; tecido sem física.
+- [ ] IK sobre terreno arbitrário inclinado: não implementado. O apoio usa
+  o plano/elevação do personagem, sem modificar navegação.
+
+Evidências desta etapa: `Wardrobe/`, `CONTINUATION-v045.md` e relatórios de testes.
+
+## Hotfix de empunhadura — v0.44.3
+
+- [x] Lâmina voltada para o lado do indicador/polegar, não do dedo mínimo.
+- [x] Rotação de repouso do punho orienta a lâmina para a frente, sem cruzar o torso.
+- [x] Teste específico de direção anatômica, com 576 amostras nas duas mãos,
+  duas anatomias, três tamanhos de lâmina e quatro movimentos.
+- [x] Capturas ampliadas das duas mãos, de frente e de trás, em `Grip/`.
+- [x] Checkpoint v0.44.2 preservado; sem alteração de gameplay, save ou FBX.
+- [ ] Contato perfeito de todos os dedos em todas as armas/poses: ainda não
+  certificado; não confundir orientação corrigida com polimento completo.
+
+## Continuação após a aprovação provisória — v0.44.2
+
+- [x] Checkpoint v0.44.1 preservado em ZIP separado, sem sobrescrita.
+- [x] Sinal da flexão de joelhos corrigido nas curvas Blender; exportação dos
+  clips e teste de 240 amostras nas duas anatomias, caminhada e corrida.
+- [x] Dedos fecham para o lado da palma; eixo do cabo cruza os nós dos dedos,
+  com rotação do punho para lâminas. Captura ampliada disponível para revisão.
+- [x] Calças ajustadas dentro das botas e pesos dos cadarços revisados.
+- [x] 6 formatos faciais, 10 penteados e 3 portes por deformadores de malha,
+  compatíveis com as duas bases anatômicas e suas roupas atuais.
+- [x] Ferramenta Editor permite escolher rosto, cabelo e porte ou usar a seed.
+- [x] 360 combinações verificadas, cobertura de 500 seeds e capturas do catálogo.
+- [x] Vídeo lateral de caminhada, além da sequência de movimento existente.
+- [ ] Terceiro corpo-base independente e cabelo separado em frente/lados/trás:
+  **ainda pendentes**, não confundir com os perfis e penteados adicionados.
+
+## Refinamento anterior, consolidado nesta entrega
+
+- [x] Checkpoint anterior preservado: ZIP da v0.44.0 mantido, sem sobrescrita.
+- [x] Anatomia do torso/mandíbula, olhos, sobrancelhas e cabelo dos dois corpos
+  revisados; não apenas troca de cor. Closes reais em `Refinement/`.
+- [x] Palma, polegar e dedos com mais seções, articulação e pesos; punho passa
+  a ser contínuo, eliminando a emenda de peças sobrepostas.
+- [x] Centro físico da empunhadura alinhado ao socket; fechamento dos dedos
+  e restauração da rotação depois de IK de duas mãos.
+- [x] Respostas distintas para couro/metal/tecido/pele/cabelo; ferrugem restrita
+  à arma. Não é um conjunto completo de texturas PBR pintadas por personagem.
+- [x] Caminhada/corrida, respiração, antecipação/recuperação do ataque, dano
+  e queda refinados; transições de 160 ms e passada relacionada à velocidade.
+- [x] Pesos das botas corrigidos após detectar interseção com as caneleiras.
+- [x] Testes de transição, duração da ação, empunhadura e prioridade da morte.
+- [x] Vídeo de 300 quadros reais da Unity e comparação com v0.44.0.
+- [ ] Acabamento artístico equivalente às referências comerciais: **não atingido**.
+- [x] Direção anterior aceita provisoriamente para prosseguir; os novos módulos
+  e correções desta revisão ainda estão sujeitos à avaliação visual.
+
+## Segurança e diagnóstico
+
+- [x] Checkpoint recuperável da v0.43.0, com SHA256 registrado em `ART_DIRECTION.md`.
+- [x] Save e backup preservados, hashes idênticos antes/depois dos testes.
+- [x] Compilação inicial e 505 verificações de domínio sem falhas.
+- [x] Inspeção de pipeline Built-in, shaders, fábrica procedural, câmeras,
+  RenderTextures, portraits, cena principal e integração com Nexus/NavMesh.
+- [x] Novas mecânicas congeladas; economia, missões, progressão e navegação reutilizadas.
+- [x] Nenhum asset artístico de terceiros baixado. Apenas dependências oficiais
+  necessárias ao teste URP, exclusivamente no projeto de validação.
+- [x] Retratos de sessões de validação redirecionados para pasta temporária
+  própria, sem sobrescrever as cartas do jogador.
+
+## Imagens e bíblia visual
+
+- [x] Concept sheet original de dois adultos, com vistas e materiais.
+- [x] Atlas gerado de linho, couro, metal e tecido ornamentado, **realmente
+  conectado** ao shader Unity e aos materiais Blender.
+- [x] Direção inicial documentada: proporções, silhuetas, roupas, iluminação,
+  contorno, materiais, paleta, orçamentos e separação concept/captura real.
+- [ ] Bíblia completa com paletas por todas as origens/facções, biblioteca de
+  decals/cicatrizes, máscaras dedicadas de rosto e catálogo de VFX: **pendente**.
+- [x] Aprovação provisória da direção da fatia anterior, sem certificação de arte final.
+
+## Modelos e kit modular
+
+| Solicitação | Entrega / estado |
+|---|---|
+| Corpos próprios, sem primitivas Unity como corpo final | **Validado na fatia**: duas malhas Blender, homem/mulher, rig e dedos. Humanos com equipamentos suportados usam o kit; demais casos conservam o visual legado. |
+| 3 bases corporais | **Parcial: 2 malhas-base**, agora com 3 portes por blendshape em cada uma. Terceira anatomia independente continua pendente. |
+| Altura/largura/musculatura/proporção | Altura/largura determinísticas, portes equilibrado/esguio/musculoso com roupas acompanhando. Envelhecimento, atrofia e influência completa dos atributos: **pendentes**. |
+| 6 rostos e variações de olhos/nariz/boca/mandíbula | **6 formatos implementados e testados**; feições acompanham a deformação. Não há ainda editor independente de cada feição nem expressões completas. |
+| Cicatrizes/fadiga visual | **Pendente**. |
+| 10 cabelos frente/laterais/traseira | **10 penteados inteiros** em mechas; divisão intercambiável de frente/lado/trás ainda pendente. |
+| 6 torsos civis + 6 de combate + 6 inferiores | **Produzidos na v0.45.0**, em slots separados, com variações de corte e detalhes. Compartilham bases; acabamento artístico permanece em revisão. |
+| Armaduras leves/médias/pesadas | **3 conjuntos**, agrupando visualmente as famílias existentes. Não representam todos os modelos históricos. |
+| Luvas, botas, cintos, capas, ombreiras, acessórios | Botas/cintos e ombreiras integrados; mãos com dedos. Catálogo independente de luvas/capas/acessórios: **pendente**. |
+| Bolsa e consumível visíveis | Bolsa + frasco no módulo Cargo; **parcial**, atualmente agrupados, não catálogo de carga completo. |
+| Espada longa/curta/adaga/lança/machado/martelo/escudo/arco/besta/cajado | **8 famílias FBX**, incluindo lança, machado e martelo. Curta/adaga usam escala da lâmina. Legado preservado para famílias não suportadas. |
+| Variações de material/rank/forma/desgaste/ferrugem/fio/decoração/elemento | Ferrugem visual, paleta e pequeno canal emissivo implementados; variações completas de geometria, desgaste, fio e efeitos elementais: **parciais/pendentes**. |
+| 50 combinações claramente distintas | 50 perfis capturados e 360 combinações técnicas testadas. Geometria varia em cabelo/rosto/porte; **não certifica 50 silhuetas autorais com aprovação artística**. |
+
+## Rig, empunhaduras e animação
+
+- [x] Esqueleto compartilhado, pesos, mãos/dedos e Avatars Humanoid válidos
+  para os dois corpos. Os clips desta fatia usam o mesmo rig via curvas importadas.
+- [x] Sockets: mãos, escudo, costas, cintura, arma guardada, bolsa, consumível,
+  acessório e armadura.
+- [x] Armas parentadas aos sockets; troca visível no Nexus sem respawn.
+- [x] IK de dois ossos para poses de arco, besta, cajado e lança.
+- [ ] Todas as empunhaduras sem interseção em toda animação: **parcial**;
+  dedos/punhos, corda do arco e poses extremas ainda precisam acabamento.
+- [x] Contato dos pés no plano de apoio do personagem, incluindo elevação.
+- [ ] Inclinação independente do terreno e mãos nas portas: **pendentes**.
+- [x] Clips exportados: Idle, Walk, Run, Slash, Bow, Crossbow, Cast, Guard,
+  Hit, Death, Work, UseItem, Thrust, Chop e Smash.
+- [x] Idle/caminhada/ataque/defesa/dano/morte ligados à apresentação atual;
+  trabalho no campo ligado à atividade designada. Direção reaproveita o eixo
+  visual correto de Nexus/combate.
+- [ ] Idle cansado/ferido, giro com transição própria, esquiva, ataque emergencial
+  desarmado, quase morte e interações específicas: **pendentes**.
+- [ ] Todas as ações físicas de consumo/trabalho acionando seu clip próprio:
+  **parcial**; possuir um clip não significa que todo gatilho esteja integrado.
+- [ ] Ausência de clipping em todas as poses/LODs: **não certificada**.
+
+## Aparência procedural e cartas
+
+- [x] Perfil visual separado da lógica, sem consumir RNG da campanha.
+- [x] Seed define seleção de cabelo, rosto, porte, paleta, roupa e proporções; gênero,
+  função e estrelas participam da seleção; equipamento altera peças visíveis.
+- [x] 50 testes de geração e roundtrip JSON da seed/aparência.
+- [x] Descrição de aparência na tela de detalhes usa as mesmas propriedades
+  dos humanos atendidos pelo kit. Texto antigo preservado para fallback legado.
+- [ ] Profissão, origem, idade, personalidade, treino e atributos moldando
+  completamente a anatomia/roupas: **parcial**; não implementado em profundidade.
+- [x] Frente da carta capturada do modelo real, enquadramento de retrato,
+  fundo por raridade; emblema de classe e molduras existentes preservados.
+- [x] Retrato permanece fixo após troca de equipamento; verso abre modelo ao vivo.
+- [x] Nova estrela continua sendo o gatilho existente para nova fotografia.
+- [ ] Biblioteca de poses e iluminação de retrato por seed/origem: **pendente**;
+  há pose básica e iluminação controlada, não uma direção completa por origem.
+
+## Pipeline, ferramentas e integração
+
+- [x] Fontes `.blend`, Python, FBX, prefabs, material, atlas e definição
+  ScriptableObject. Build não depende do Blender.
+- [x] UVs, paleta por vertex color, material compartilhado, MaterialPropertyBlock.
+- [x] Prefabs próprios das oito famílias com material serializado para preservar
+  os canais de UV/cor durante a otimização do executável.
+- [x] LOD0, LOD1 e LOD2; validação de contagem, UVs e bindposes.
+- [x] Laboratório Editor por seed: frente/perfil/costas, rotação e clips básicos.
+- [x] Cena isolada `CharacterVisualSlice.unity`, sem escrita de campanha.
+- [x] Validação de famílias suportadas; fallback explícito preserva armas/raças
+  ainda não refeitas, inclusive ao trocar uma arma suportada por não suportada.
+- [x] Nexus, cartas, preview e combate exercitados por testes de integração.
+- [ ] Validador abrangente de toda combinação de roupas/corpos/acessórios:
+  **parcial**, limitado aos módulos atuais.
+- [ ] Novos colliders anatômicos/LOD de animação/oclusão de corpo completos:
+  **pendentes**; navegação e seleção existentes não foram substituídas.
+
+## URP
+
+- [x] Projeto separado reproduzível por `Tools/PrepareUrpProbe.ps1`.
+- [x] URP **14.0.12**, resolvido pelo Editor 2022.3.62f3, com shader de teste,
+  câmera e RenderTexture, captura frontal equivalente à Built-in.
+- [x] Projeto principal permaneceu Built-in e funcional.
+- [ ] Migração global: **não feita**, conforme a etapa de aprovação.
+- [ ] Paridade integral de contorno, luzes, pós, VFX, UI e portraits em URP:
+  **não certificada**. O teste demonstra renderização da fatia, não compatibilidade
+  completa de todos os shaders legados nem do fluxo inteiro em URP.
+
+## Verificação e desempenho
+
+- [x] 505 verificações de domínio existentes passando.
+- [x] Verificações legadas de avatar mais nova suíte FBX/rig/UV/seed/LOD passando.
+- [x] Smoke PlayMode de abas, base, construção, mapa contínuo, NavMesh e câmera.
+- [x] Teste dedicado: dois residentes, cartas, virar carta, equipamento ao vivo,
+  entrada na missão, captura do combate e retorno ao Nexus.
+- [x] Perfil local CPU/memória/GC/draw calls/SetPass/GameObjects e tempo de
+  geração registrado em `validation.txt` e `gameplay-profile.txt`.
+- [x] Runner reproduzível de testes, build e validação de imagem do executável
+  (`Tools/ValidateVisualSlice.ps1`), isolado do save do jogador.
+- [ ] GPU time: contador indisponível nesta execução (zero **não** significa
+  custo zero). Perfil de GPU completo: **pendente**.
+- [ ] 60 FPS/1080p no hardware mínimo e 45 FPS em batalha grande: **não certificado**.
+  Hardware local: i5-10310U + Intel UHD. O perfil em Editor rodou a 640×480.
+  As capturas maiores não transformam esse teste em benchmark 1080p.
+- [x] Aprovação provisória da direção da fatia antes de iniciar esta expansão.
+- [ ] Polimento completo para lançamento público: **não atingido nesta fatia**.
+
+## Entrega e revisão
+
+- [x] Versão do jogo atualizada para **0.45.1**; versão do formato de save mantida.
+- [x] Build Windows compilado com **0 erros e 0 avisos** (`build-result.txt`).
+- [x] Executável renderizou a fatia com materiais corretos; imagem não vazia
+  validada automaticamente e inspecionada. Captura em `Windows-review.png`.
+- [x] Capturas frontal/perfil/costas, armas, carta, Nexus, combate, antes/depois
+  e Built-in/URP reunidas na galeria `REVIEW.html`.
+- [x] Checklist com estados parciais e pendentes, sem afirmar conclusão integral.
+- [x] Instruções de teste, geração, expansão e reprodução do probe.
+
+O executável e os fontes são entregues em ZIPs separados com versão no nome.
+O ZIP do projeto não leva Library, Temp, Logs, obj, o projeto de teste URP,
+builds temporárias ou cópias `.blend1`. Consulte `FILE_MANIFEST.csv` para a
+lista de arquivos criados/modificados em relação ao ZIP v0.45.0 preservado.
+
+**Aprovar a direção desta fatia não equivale a aprovar lançamento público.**
+Os critérios de qualidade artística, ausência total de clipping, catálogo
+completo e desempenho-alvo continuam com o estado indicado acima.
+
+## Continuação v0.45.2 — desempenho
+
+O histórico visual acima permanece referente à v0.45.1. Otimizações externas
+ao kit, testes completos, medição do jogo e limitações atuais estão em
+[`../0.45.2/CHECKLIST.md`](../0.45.2/CHECKLIST.md) e
+[`../0.45.2/TESTES.md`](../0.45.2/TESTES.md). Os modelos e shaders protegidos
+não foram editados nesta etapa. A meta no hardware-alvo continua dependendo
+de medição nesse hardware.

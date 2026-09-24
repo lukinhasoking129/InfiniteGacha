@@ -1,0 +1,18 @@
+{
+    "version": "0.45.2",
+    "mode": "optimized",
+    "environment": "Windows player",
+    "cpu": "Intel(R) Core(TM) i5-10310U CPU @ 1.70GHz",
+    "gpu": "Intel(R) UHD Graphics",
+    "resolution": "",
+    "dateUtc": "2026-09-24T13:04:58.7504251Z",
+    "quality": "Medium",
+    "note": "Full game simulation + explicit OFFSCREEN world RT and 1920x1080 UI composite, uncapped. NOT presented/vsync FPS. Existing internal arena RT preserved. -1 means unavailable. Stress fixture HP/objective extended, not campaign balance.",
+    "error": "System.ArgumentNullException: Value cannot be null.\r\nParameter name: shader\r\n  at (wrapper managed-to-native) UnityEngine.Material.CreateWithShader(UnityEngine.Material,UnityEngine.Shader)\r\n  at UnityEngine.Material..ctor (UnityEngine.Shader shader) [0x00008] in <c39a522eee05469b8171a6cfeb646c59>:0 \r\n  at PerformanceRuntimeChecks.CheckBatch () [0x00024] in <8f5946eb93634e3f8dc589127b2e04ab>:0 \r\n  at GameplayPerformanceProbe+<Run>d__17.MoveNext () [0x00041] in <8f5946eb93634e3f8dc589127b2e04ab>:0 \r\n  at GameplayPerformanceProbe+<Start>d__16.MoveNext () [0x001d9] in <8f5946eb93634e3f8dc589127b2e04ab>:0 ",
+    "scenarios": [],
+    "returnCycles": 0,
+    "refreshedBuildings": 0,
+    "unchangedRefreshes": 0,
+    "currentSaveFormat": 41,
+    "internalTargets": ""
+}

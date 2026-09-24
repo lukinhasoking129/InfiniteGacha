@@ -8,12 +8,16 @@
 [Mm]emoryCaptures/
 
 # User-specific
+UserSettings/
 *.user
 *.suo
 *.userprefs
 *.pidb
 *.booproj
 *.svd
+*.csproj
+*.sln
+*.slnx
 
 # OS
 .DS_Store
@@ -28,3 +32,14 @@ Thumbs.db
 *.apk
 *.aab
 *.unitypackage
+InfiniteGacha-v*-VisualSlice.zip
+InfiniteGacha-v*-Windows.zip
+
+# Private design reference; the audit records its hash, not its artwork.
+Docs/Source/Mecanicas_a_gerar.docx
+
+# Isolated render pipeline trial, rebuilt by Tools/PrepareUrpProbe.ps1
+ValidationProjects/
+ReviewWork/
+*.blend1
+*.blend1.meta

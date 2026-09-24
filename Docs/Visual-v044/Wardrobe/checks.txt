@@ -1,0 +1,5 @@
+432 wardrobe combinations: two anatomies x 12 tops x 6 bottoms x 3 boots. Three body shapes/four armor states cycled.
+Max triangles with spear: 11556
+Minimum baked boot sole relative to root (m): 0
+Spear/axe/hammer: physical grip centers, attack selection and immutable navigation root.
+Cloth collision and slopes are not physically simulated; captures require artistic review.

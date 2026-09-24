@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="pt-BR">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>v0.45.2 — Desempenho e estabilidade</title>
+<style>
+  :root{color-scheme:dark}*{box-sizing:border-box}body{margin:0;background:#0b1220;color:#e5edf6;font:17px/1.55 system-ui,sans-serif}
+  main{max-width:1500px;margin:auto;padding:32px}h1{font-size:clamp(25px,4vw,43px);line-height:1.15}h2{margin-top:38px}
+  .note{padding:18px 24px;border-left:4px solid #f0be68;background:#172232;max-width:1050px}a{color:#8cdaec}
+  nav{display:flex;flex-wrap:wrap;gap:16px;margin:24px 0}nav a{padding:10px 15px;border:1px solid #4b6678;border-radius:8px}
+  .pair{display:grid;grid-template-columns:1fr 1fr;gap:20px}figure{margin:0;background:#151f2e;padding:10px;border-radius:8px}
+  img{width:100%;display:block;cursor:zoom-in}figcaption{padding:10px;font-size:15px}small{color:#b3c2d4}
+  @media(max-width:850px){.pair{grid-template-columns:1fr}main{padding:20px}}
+</style>
+<main>
+<p>FUNDAÇÃO VISUAL · MEDIÇÃO DO JOGO COMPLETO</p>
+<h1>v0.45.2 — Desempenho e estabilidade</h1>
+<p class="note">Capturas reais do executável, não conceitos ou imagens retocadas.
+  Referência e otimizada usam a mesma build e cenário. A composição é offscreen:
+  interface em 1920×1080 e mundo nos alvos internos existentes de 1024×640.
+  Isto não certifica 60 FPS apresentados na tela nem o hardware mínimo.</p>
+<nav><a href="PERFORMANCE.md">Medições e limites</a><a href="CHECKLIST.md">Checklist</a>
+<a href="TESTES.md">Testes</a><a href="FILE_MANIFEST.csv">Arquivos alterados</a>
+<a href="Rendered-Final/Windows-player-reference.json">Dados da referência</a>
+<a href="Rendered-Final/Windows-player-optimized.json">Dados da otimizada</a></nav>
+<p>O objetivo desta versão é reduzir trabalho repetido sem substituir o kit ou
+  alterar as regras. As imagens não constituem aprovação artística de lançamento.
+  Cliques nas imagens abrem a captura completa. As poses variam porque os quadros
+  são capturados após intervalos de tempo real, não em um tick idêntico.</p>
+<h2>Base · 12 residentes</h2>
+<div class="pair">
+<figure><a href="Rendered-Final/Windows-player-reference-nexus-12.png"><img src="Rendered-Final/Windows-player-reference-nexus-12.png" alt="Base na configuração de referência"></a><figcaption>Referência</figcaption></figure>
+<figure><a href="Rendered-Final/Windows-player-optimized-nexus-12.png"><img src="Rendered-Final/Windows-player-optimized-nexus-12.png" alt="Base com orçamento de apresentação e cache"></a><figcaption>Otimizada</figcaption></figure>
+</div>
+<h2>Combate · 2 heróis e 4 inimigos</h2>
+<div class="pair">
+<figure><a href="Rendered-Final/Windows-player-reference-combat-2-vs-4.png"><img src="Rendered-Final/Windows-player-reference-combat-2-vs-4.png" alt="Combate menor na referência" loading="lazy"></a><figcaption>Referência</figcaption></figure>
+<figure><a href="Rendered-Final/Windows-player-optimized-combat-2-vs-4.png"><img src="Rendered-Final/Windows-player-optimized-combat-2-vs-4.png" alt="Combate menor otimizado" loading="lazy"></a><figcaption>Otimizada</figcaption></figure>
+</div>
+<h2>Estresse · 10 heróis e 20 inimigos</h2>
+<div class="pair">
+<figure><a href="Rendered-Final/Windows-player-reference-combat-10-vs-20-cycle-1.png"><img src="Rendered-Final/Windows-player-reference-combat-10-vs-20-cycle-1.png" alt="Grupo grande na referência" loading="lazy"></a><figcaption>Referência · primeiro ciclo grande</figcaption></figure>
+<figure><a href="Rendered-Final/Windows-player-optimized-combat-10-vs-20-cycle-1.png"><img src="Rendered-Final/Windows-player-optimized-combat-10-vs-20-cycle-1.png" alt="Grupo grande na versão otimizada" loading="lazy"></a><figcaption>Otimizada · primeiro ciclo grande</figcaption></figure>
+</div>
+<h2>Retorno após três missões</h2>
+<div class="pair">
+<figure><a href="Rendered-Final/Windows-player-reference-nexus-after-three-missions.png"><img src="Rendered-Final/Windows-player-reference-nexus-after-three-missions.png" alt="Base após missões na referência" loading="lazy"></a><figcaption>Referência</figcaption></figure>
+<figure><a href="Rendered-Final/Windows-player-optimized-nexus-after-three-missions.png"><img src="Rendered-Final/Windows-player-optimized-nexus-after-three-missions.png" alt="Base após missões na otimizada" loading="lazy"></a><figcaption>Otimizada</figcaption></figure>
+</div>
+<h2>O que continua pendente</h2>
+<p>O HUD de grupos grandes permanece denso, os inimigos ainda usam o catálogo
+  visual legado e as medições foram feitas em Intel UHD. Otimização interna de
+  personagens, perfil completo de GPU, sessões de horas, Android físico e
+  comprovação de desempenho no hardware-alvo não estão aprovados por esta galeria.</p>
+<small>Sem acesso ao save real durante o benchmark. Sem serviços, bibliotecas ou imagens externas.</small>
+</main>
+</html>

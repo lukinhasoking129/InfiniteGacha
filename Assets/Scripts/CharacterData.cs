@@ -20,6 +20,7 @@ public class CharacterData : ScriptableObject
     public Sprite sprite;
 
     [Header("Meta")]
+    [Tooltip("No gacha, as raridades de fonte são convertidas em heróis de 1 a 5 estrelas.")]
     public Rarity rarity;
 
     // --- Campos opcionais adicionais (mantém compatibilidade com scripts que usem stats) ---

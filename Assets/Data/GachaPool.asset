@@ -14,12 +14,12 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   entries:
   - character: {fileID: 11400000, guid: 8788bb93b5eb2c144934110ce668d3d6, type: 2}
-    weight: 70
+    weight: 82
   - character: {fileID: 11400000, guid: 2faec162d8bbd2c4b81390ec85389835, type: 2}
-    weight: 20
+    weight: 15
   - character: {fileID: 11400000, guid: 3781fab6bf6332045884a1d59ffa6f09, type: 2}
-    weight: 9
+    weight: 2.7
   - character: {fileID: 11400000, guid: 7d5043092fdc84345b18cb951e2965f0, type: 2}
-    weight: 0.99
+    weight: 0.27
   - character: {fileID: 11400000, guid: c76ead0c2e714414599ed0834ba98c45, type: 2}
-    weight: 0.1
+    weight: 0.03

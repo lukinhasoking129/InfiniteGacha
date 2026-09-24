@@ -1,0 +1,3 @@
+URP 14.0.12 isolated slice rendered. Production pipeline unchanged.
+GPU: Intel(R) UHD Graphics
+Full-game UI / postprocessing migration not approved or applied.

@@ -1,0 +1,107 @@
+[
+  {
+    "Method": "V0452DomainChecks.RunBatch",
+    "ExitCode": 1,
+    "Log": "C:\\Users\\Usuario\\Documents\\Projetos\\Unity\\Infinite Gacha\\InfiniteGacha\\Logs\\v0452-V0452DomainChecks-RunBatch.log"
+  },
+  {
+    "Method": "V032DomainChecks.RunBatch",
+    "ExitCode": 1,
+    "Log": "C:\\Users\\Usuario\\Documents\\Projetos\\Unity\\Infinite Gacha\\InfiniteGacha\\Logs\\v0452-V032DomainChecks-RunBatch.log"
+  },
+  {
+    "Method": "V033DomainChecks.RunBatch",
+    "ExitCode": 1,
+    "Log": "C:\\Users\\Usuario\\Documents\\Projetos\\Unity\\Infinite Gacha\\InfiniteGacha\\Logs\\v0452-V033DomainChecks-RunBatch.log"
+  },
+  {
+    "Method": "V036DomainChecks.RunBatch",
+    "ExitCode": 1,
+    "Log": "C:\\Users\\Usuario\\Documents\\Projetos\\Unity\\Infinite Gacha\\InfiniteGacha\\Logs\\v0452-V036DomainChecks-RunBatch.log"
+  },
+  {
+    "Method": "ModularCharacterChecks.Batch",
+    "ExitCode": 0,
+    "Log": "C:\\Users\\Usuario\\Documents\\Projetos\\Unity\\Infinite Gacha\\InfiniteGacha\\Logs\\v0452-ModularCharacterChecks-Batch.log"
+  },
+  {
+    "Method": "ModularRefinementChecks.Batch",
+    "ExitCode": 0,
+    "Log": "C:\\Users\\Usuario\\Documents\\Projetos\\Unity\\Infinite Gacha\\InfiniteGacha\\Logs\\v0452-ModularRefinementChecks-Batch.log"
+  },
+  {
+    "Method": "ModularCatalogChecks.Batch",
+    "ExitCode": 0,
+    "Log": "C:\\Users\\Usuario\\Documents\\Projetos\\Unity\\Infinite Gacha\\InfiniteGacha\\Logs\\v0452-ModularCatalogChecks-Batch.log"
+  },
+  {
+    "Method": "ModularGripChecks.Batch",
+    "ExitCode": 0,
+    "Log": "C:\\Users\\Usuario\\Documents\\Projetos\\Unity\\Infinite Gacha\\InfiniteGacha\\Logs\\v0452-ModularGripChecks-Batch.log"
+  },
+  {
+    "Method": "V0452DomainChecks.PolishWithoutRegeneration",
+    "ExitCode": 0,
+    "Log": "C:\\Users\\Usuario\\Documents\\Projetos\\Unity\\Infinite Gacha\\InfiniteGacha\\Logs\\v0452-V0452DomainChecks-PolishWithoutRegeneration.log"
+  },
+  {
+    "Method": "ModularWardrobeChecks.Batch",
+    "ExitCode": 0,
+    "Log": "C:\\Users\\Usuario\\Documents\\Projetos\\Unity\\Infinite Gacha\\InfiniteGacha\\Logs\\v0452-ModularWardrobeChecks-Batch.log"
+  },
+  {
+    "Method": "ModularGameplayChecks.Run",
+    "ExitCode": 0,
+    "Log": "C:\\Users\\Usuario\\Documents\\Projetos\\Unity\\Infinite Gacha\\InfiniteGacha\\Logs\\v0452-ModularGameplayChecks-Run.log"
+  },
+  {
+    "Method": "GachaPlayModeBatchChecks.Run",
+    "ExitCode": 0,
+    "Log": "C:\\Users\\Usuario\\Documents\\Projetos\\Unity\\Infinite Gacha\\InfiniteGacha\\Logs\\v0452-GachaPlayModeBatchChecks-Run.log"
+  },
+  {
+    "Method": "V037PlayModeChecks.RunBatch",
+    "ExitCode": 0,
+    "Log": "C:\\Users\\Usuario\\Documents\\Projetos\\Unity\\Infinite Gacha\\InfiniteGacha\\Logs\\v0452-V037PlayModeChecks-RunBatch.log"
+  },
+  {
+    "Method": "V038PlayModeChecks.RunBatch",
+    "ExitCode": 0,
+    "Log": "C:\\Users\\Usuario\\Documents\\Projetos\\Unity\\Infinite Gacha\\InfiniteGacha\\Logs\\v0452-V038PlayModeChecks-RunBatch.log"
+  },
+  {
+    "Method": "V042PlayModeChecks.RunBatch",
+    "ExitCode": 0,
+    "Log": "C:\\Users\\Usuario\\Documents\\Projetos\\Unity\\Infinite Gacha\\InfiniteGacha\\Logs\\v0452-V042PlayModeChecks-RunBatch.log"
+  },
+  {
+    "Method": "V043PlayModeChecks.RunBatch",
+    "ExitCode": 0,
+    "Log": "C:\\Users\\Usuario\\Documents\\Projetos\\Unity\\Infinite Gacha\\InfiniteGacha\\Logs\\v0452-V043PlayModeChecks-RunBatch.log"
+  },
+  {
+    "Method": "TutorialGroundRegressionChecks.RunBatch",
+    "ExitCode": 0,
+    "Log": "C:\\Users\\Usuario\\Documents\\Projetos\\Unity\\Infinite Gacha\\InfiniteGacha\\Logs\\v0452-TutorialGroundRegressionChecks-RunBatch.log"
+  },
+  {
+    "Method": "BattlefieldTextureBatchChecks.CaptureImportedTextures",
+    "ExitCode": 0,
+    "Log": "C:\\Users\\Usuario\\Documents\\Projetos\\Unity\\Infinite Gacha\\InfiniteGacha\\Logs\\v0452-BattlefieldTextureBatchChecks-CaptureImportedTextures.log"
+  },
+  {
+    "Method": "ProceduralAvatarBatchChecks.RunBatch",
+    "ExitCode": 0,
+    "Log": "C:\\Users\\Usuario\\Documents\\Projetos\\Unity\\Infinite Gacha\\InfiniteGacha\\Logs\\v0452-avatar.log"
+  },
+  {
+    "Method": "V0452PlayModeChecks.RunBatch",
+    "ExitCode": 0,
+    "Log": "C:\\Users\\Usuario\\Documents\\Projetos\\Unity\\Infinite Gacha\\InfiniteGacha\\Logs\\v0452-performance-editor.log"
+  },
+  {
+    "Method": "InfiniteGachaBuild.BuildWindowsBatch",
+    "ExitCode": 0,
+    "Log": "C:\\Users\\Usuario\\Documents\\Projetos\\Unity\\Infinite Gacha\\InfiniteGacha\\Logs\\v0452-windows-build.log"
+  }
+]

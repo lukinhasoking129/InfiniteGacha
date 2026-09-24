@@ -1,0 +1,6 @@
+Succeeded
+Errors: 0
+Warnings: 0
+Bytes: 123162313
+Duration: 00:00:31.4149462
+Executable: C:\Users\Usuario\Documents\Projetos\Unity\Infinite Gacha\InfiniteGacha\Builds\InfiniteGacha-v0.45.2-Windows\InfiniteGacha.exe

@@ -1,52 +1,122 @@
+using System;
 using System.Collections.Generic;
 using UnityEngine;
 
 public class InventoryManager : MonoBehaviour
 {
-    public List<string> obtainedIds = new List<string>();
+    [SerializeField] private List<HeroInstance> heroes = new List<HeroInstance>();
 
-    public void Add(CharacterData character)
-    {
-        if (character == null) return;
-        if (!obtainedIds.Contains(character.characterId))
-        {
-            obtainedIds.Add(character.characterId);
-            Save();
-        }
-    }
-
-    public bool Has(string characterId)
-    {
-        return obtainedIds.Contains(characterId);
-    }
-
-    void Save()
-    {
-        var wrapper = new Serialization<string>(obtainedIds);
-        var json = JsonUtility.ToJson(wrapper);
-        PlayerPrefs.SetString("inventory", json);
-        PlayerPrefs.Save();
-    }
+    public IReadOnlyList<HeroInstance> Heroes => heroes;
+    public event Action RosterChanged;
+    public void NotifyProgressChanged() => RosterChanged?.Invoke();
 
     void Awake()
     {
-        Load();
+        heroes = GameSaveService.Current.heroes ?? new List<HeroInstance>();
+        GameSaveService.Current.heroes = heroes;
     }
 
-    void Load()
+    void Start()
     {
-        string json = PlayerPrefs.GetString("inventory", "");
-        if (!string.IsNullOrEmpty(json))
+        GachaSystem gacha = FindObjectOfType<GachaSystem>();
+        if (gacha != null)
+            BindDefinitions(gacha.pool);
+    }
+
+    public bool Add(HeroInstance hero)
+    {
+        if (hero == null || string.IsNullOrWhiteSpace(hero.instanceId) || Has(hero.instanceId))
+            return false;
+        string capacityMessage;
+        if (!NexusEconomyRules.CanReceiveHeroes(GameSaveService.Current, 1, out capacityMessage)) return false;
+
+        heroes.Add(hero);
+        Save();
+        RosterChanged?.Invoke();
+        return true;
+    }
+
+    public int AddRange(IEnumerable<HeroInstance> newHeroes)
+    {
+        if (newHeroes == null) return 0;
+
+        int added = 0;
+        foreach (HeroInstance hero in newHeroes)
         {
-            var s = JsonUtility.FromJson<Serialization<string>>(json);
-            if (s != null && s.target != null) obtainedIds = s.target;
+            if (NexusEconomyRules.HeroSlotsAvailable(GameSaveService.Current) <= 0) break;
+            if (hero == null || string.IsNullOrWhiteSpace(hero.instanceId) || Has(hero.instanceId))
+                continue;
+
+            heroes.Add(hero);
+            added++;
+        }
+
+        if (added > 0)
+        {
+            Save();
+            RosterChanged?.Invoke();
+        }
+
+        return added;
+    }
+
+    public bool Has(string id)
+    {
+        if (string.IsNullOrWhiteSpace(id)) return false;
+
+        foreach (HeroInstance hero in heroes)
+        {
+            if (hero != null && (hero.instanceId == id || hero.sourceCharacterId == id))
+                return true;
+        }
+
+        return false;
+    }
+
+    public HeroInstance FindByInstanceId(string instanceId)
+    {
+        foreach (HeroInstance hero in heroes)
+        {
+            if (hero != null && hero.instanceId == instanceId)
+                return hero;
+        }
+
+        return null;
+    }
+
+    public void BindDefinitions(GachaPool pool)
+    {
+        if (pool == null || pool.entries == null) return;
+
+        foreach (HeroInstance hero in heroes)
+        {
+            if (hero == null) continue;
+
+            foreach (GachaPool.Entry entry in pool.entries)
+            {
+                if (entry.character != null && entry.character.characterId == hero.sourceCharacterId)
+                {
+                    hero.BindDefinition(entry.character);
+                    break;
+                }
+            }
         }
     }
 
-    [System.Serializable]
-    private class Serialization<T>
+    public List<HeroInstance> GetLivingHeroes()
     {
-        public List<T> target;
-        public Serialization(List<T> target) { this.target = target; }
+        var living = new List<HeroInstance>();
+        foreach (HeroInstance hero in heroes)
+        {
+            if (hero != null && hero.isAlive)
+                living.Add(hero);
+        }
+        return living;
+    }
+
+    private void Save()
+    {
+        GameSaveService.Current.heroes = heroes;
+        GameSaveService.Save();
     }
 }

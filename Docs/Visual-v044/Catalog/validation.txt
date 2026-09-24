@@ -1,0 +1,4 @@
+360 combinations checked (2 anatomies x 6 faces x 10 hair x 3 body profiles).
+Max active LOD0 triangles including sword/shield: 12236
+Seed coverage: 500 profiles. Walk/Run knees: 240 joint samples. Grip: palm-facing flexion.
+Not a certification of zero clipping across every pose.

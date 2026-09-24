@@ -20,6 +20,10 @@ public class GachaPool : ScriptableObject
     public void Recalculate()
     {
         totalWeight = 0f;
-        foreach (var e in entries) totalWeight += Mathf.Max(0.0001f, e.weight);
+        foreach (var entry in entries)
+        {
+            if (entry.character != null && entry.weight > 0f)
+                totalWeight += entry.weight;
+        }
     }
 }

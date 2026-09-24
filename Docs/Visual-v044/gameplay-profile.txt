@@ -1,0 +1,13 @@
+Environment: Unity editor, D3D11, Intel(R) UHD Graphics
+Resolution: 640x480
+Frames: 189
+Median frame ms: 25,5396
+P95 frame ms: 40,0863
+Peak draw calls: 1121
+Peak SetPass: 594
+Peak GC bytes/frame (whole game): 814428
+Peak CPU ns: 73803600
+Peak GPU ns (0=unavailable): 0
+Allocated memory: 185408407
+GameObjects (active): 1185
+Target GTX1060/RX580 performance NOT certified.

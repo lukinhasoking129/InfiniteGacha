@@ -1,0 +1,180 @@
+using System;
+using System.Collections;
+using System.Collections.Generic;
+using System.IO;
+using UnityEngine;
+
+/// Opt-in isolated executable benchmark. Never reachable from a real campaign.
+public sealed class GameplayPerformanceProbe : MonoBehaviour
+{
+    [Serializable] public sealed class Report
+    {
+        public string version, mode, environment, cpu, gpu, resolution, dateUtc, quality;
+        public string note = "Full game simulation + explicit OFFSCREEN world RT and 1920x1080 UI composite, uncapped. NOT presented/vsync FPS. Existing internal arena RT preserved. -1 means unavailable. Stress fixture HP/objective extended, not campaign balance.";
+        public string error;
+        public List<GameplayPerformanceResult> scenarios = new List<GameplayPerformanceResult>();
+        public int returnCycles, refreshedBuildings, unchangedRefreshes, currentSaveFormat;
+        public string internalTargets;
+    }
+    public static bool Finished { get; private set; }
+    public static bool Passed { get; private set; }
+    Report report;
+    GachaUI ui;
+    string folder;
+    GameplayOffscreenCapture capture;
+    readonly HeroWeapon[] weapons = { HeroWeapon.LongSword, HeroWeapon.Bow, HeroWeapon.Crossbow,
+        HeroWeapon.Spear, HeroWeapon.Axe, HeroWeapon.Staff };
+
+    [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.AfterSceneLoad)]
+    static void Launch()
+    {
+        if (GameSaveService.IsValidationSession && HasArg("-v0452-performance"))
+            new GameObject("IsolatedPerformanceProbe").AddComponent<GameplayPerformanceProbe>();
+    }
+    static bool HasArg(string name) => Array.IndexOf(Environment.GetCommandLineArgs(), name) >= 0;
+    IEnumerator Start()
+    {
+        Finished = Passed = false;
+        folder = Path.GetFullPath(Path.Combine(Application.dataPath, "..", "..", "..", "Docs", "0.45.2"));
+#if UNITY_EDITOR
+        folder = Path.GetFullPath("Docs/0.45.2");
+#endif
+        string[] args = Environment.GetCommandLineArgs(); int at = Array.IndexOf(args, "-performanceOutput");
+        if (at >= 0 && at + 1 < args.Length) folder = Path.GetFullPath(args[at + 1]);
+        Directory.CreateDirectory(folder);
+        report = new Report { version = GachaUI.UiVersion, mode = PresentationPerformance.Enabled ? "optimized" : "reference",
+            environment = Application.isEditor ? "Editor" : "Windows player", cpu = SystemInfo.processorType,
+            gpu = SystemInfo.graphicsDeviceName, dateUtc = DateTime.UtcNow.ToString("O"), currentSaveFormat = GameSaveData.LatestVersion };
+        Application.runInBackground = true; QualitySettings.SetQualityLevel(2, true);
+        report.quality = QualitySettings.names[QualitySettings.GetQualityLevel()];
+        QualitySettings.vSyncCount = 0; Application.targetFrameRate = -1;
+        yield return null;
+        ui = FindObjectOfType<GachaUI>();
+        if (ui == null) { Complete("GachaUI missing"); yield break; }
+        IEnumerator work = Run();
+        // Flatten nested enumerators so all failures reach the report and exit code.
+        var stack = new Stack<IEnumerator>(); stack.Push(work);
+        while (stack.Count > 0)
+        {
+            object next = null; bool more = false; string error = null;
+            try { more = stack.Peek().MoveNext(); if (more) next = stack.Peek().Current; }
+            catch (Exception e) { error = e.ToString(); }
+            if (error != null) { Complete(error); yield break; }
+            if (!more) { stack.Pop(); continue; }
+            if (next is IEnumerator nested) stack.Push(nested); else yield return next;
+        }
+        Complete(null);
+    }
+    IEnumerator Run()
+    {
+        PerformanceRuntimeChecks.CheckBatch(); yield return null;
+        var save = GameSaveService.Current;
+        save.heroes.Clear(); save.partyHeroIds.Clear(); save.activeMission = null; save.missionInProgress = false;
+        save.tutorialCompleted = true; save.testMode = true; save.combatControlMode = CombatControlMode.Automatic;
+        save.randomState = 452001; save.worldSeed = 452001;
+        save.worldProfileVersion = 0; WorldGenerationRules.UpgradeSave(save);
+        save.worldDifficulty = WorldDifficulty.Standard; save.worldEnemyArchetype = WorldEnemyArchetype.Goblins;
+        save.towerFloorRecords.Clear(); save.combatCameraMode = CombatCameraMode.Isometric;
+        save.nexusCameraYaw = 0; save.nexusCameraX = save.nexusCameraZ = 0; save.nexusCameraZoom = 16.5f;
+        for (int i = 0; i < 12; i++)
+        {
+            var hero = CharacterSliceStage.Sample(i % 2 == 1);
+            hero.instanceId = "performance-hero-" + i; hero.displayName = "Validação " + (i + 1);
+            hero.visualSeed += i * 103; hero.raceVersion = WorldGenerationRules.CurrentProfileVersion;
+            hero.trust = hero.morale = hero.courage = hero.teamwork = 95;
+            hero.temperament = HeroTemperament.Disciplined;
+            save.heroes.Add(hero); if (i < 5) save.partyHeroIds.Add(hero.instanceId);
+        }
+        ui.StartupUI.DismissForAutomatedTest(); ui.inventory.NotifyProgressChanged();
+        ui.NavigationUI.Show(NexusPage.Nexus); yield return new WaitForSecondsRealtime(4);
+        capture = new GameplayOffscreenCapture(ui.gemsText.GetComponentInParent<Canvas>());
+        report.resolution = Screen.width + "x" + Screen.height;
+        var world = FindObjectOfType<NexusWorldView>();
+        if (world.ResidentCount != 12) throw new InvalidOperationException("Expected 12 Nexus residents.");
+        int revision = world.BuildingPresentationRevision;
+        for (int i = 0; i < 20; i++) { world.RefreshBase(save, save.heroes); yield return null; }
+        report.unchangedRefreshes = 20; report.refreshedBuildings = world.BuildingPresentationRevision - revision;
+        if (PresentationPerformance.Enabled && report.refreshedBuildings != 0)
+            throw new InvalidOperationException("Unchanged Nexus refresh rebuilt buildings.");
+        yield return Measure("nexus-12", 25, false);
+        for (int cycle = 0; cycle < 3; cycle++)
+        {
+            int count = cycle == 0 ? 2 : 10;
+            var party = save.heroes.GetRange(0, count);
+            var run = MissionSimulation.Create(party, 452001, 2, save);
+            run.openWorld = true; run.briefingAcknowledged = true;
+            run.objectiveInitialized = true; run.objectiveType = MissionObjectiveType.Survival;
+            run.objectiveTarget = 100000; run.objectiveStageCount = 1; run.reinforcementsRemaining = 0;
+            run.weather = MissionWeather.Clear; run.timeOfDay = MissionTimeOfDay.Day;
+            while (run.enemies.Count < (cycle == 0 ? 4 : 20))
+            {
+                var extra = JsonUtility.FromJson<CombatUnit>(JsonUtility.ToJson(run.enemies[0]));
+                extra.id = "performance-enemy-" + run.enemies.Count;
+                extra.x += (run.enemies.Count % 5 - 2) * 1.2f; extra.z += run.enemies.Count / 5;
+                run.enemies.Add(extra);
+            }
+            foreach (var unit in run.heroes) unit.hp = unit.maxHp = 1000000;
+            run.heroes[0].usingRustyWeapon = false; run.heroes[0].weapon = HeroWeapon.LongSword;
+            foreach (var unit in run.enemies) unit.hp = unit.maxHp = 1000000;
+            save.activeMission = run; save.missionInProgress = true;
+            ui.NavigationUI.Show(NexusPage.Mission); ui.Expedition.StartOrResume(); ui.Expedition.AcceptBriefing();
+            yield return new WaitForSecondsRealtime(4);
+            if (!ui.Expedition.ArenaOpen) throw new InvalidOperationException("Arena did not open.");
+            var targets = Resources.FindObjectsOfTypeAll<RenderTexture>();
+            report.internalTargets = "";
+            foreach (var rt in targets) if (rt.IsCreated()) report.internalTargets += rt.name + ":" + rt.width + "x" + rt.height + "; ";
+            yield return Measure(cycle == 0 ? "combat-2-vs-4" : "combat-10-vs-20-cycle-" + cycle,
+                HasArg("-performanceQuick") ? 12 : cycle == 0 ? 35 : 100, true);
+            save.testMode = true; ui.Expedition.Retreat(); ui.Expedition.ReturnToNexus();
+            yield return new WaitForSecondsRealtime(2);
+            if (ui.Expedition.ArenaOpen) throw new InvalidOperationException("Arena did not close.");
+            report.returnCycles++;
+        }
+        yield return Measure("nexus-after-three-missions", 15, false);
+    }
+    IEnumerator Measure(string name, float seconds, bool combat)
+    {
+        var save = GameSaveService.Current;
+        capture.RefreshCameras();
+        for (int i = 0; i < 12; i++) { capture.Render(); yield return null; }
+        float simulationStart = combat ? ui.Expedition.Run.elapsed : 0;
+        using (var metrics = new GameplayPerformanceMetrics(name))
+        {
+            int changes = 0; float end = Time.realtimeSinceStartup + seconds, nextChange = Time.realtimeSinceStartup + 5;
+            while (Time.realtimeSinceStartup < end)
+            {
+                yield return null;
+                if (combat && ui.Expedition.SimulationPaused) ui.Expedition.TogglePause();
+                if (Time.realtimeSinceStartup >= nextChange)
+                {
+                    var weapon = weapons[changes % weapons.Length];
+                    save.heroes[0].weapon = weapon;
+                    if (combat)
+                    {
+                        var unit = ui.Expedition.Run.heroes[0]; unit.weapon = weapon;
+                        unit.usingRustyWeapon = unit.weaponBroken = unit.fightingUnarmed = false;
+                        unit.weaponDurability = unit.weaponMaxDurability = 100000;
+                    }
+                    changes++; nextChange += 5;
+                }
+                metrics.Sample();
+                capture.Render();
+            }
+            var measurement = metrics.Finish(changes, combat ? ui.Expedition.Run.elapsed - simulationStart : 0);
+            report.scenarios.Add(measurement);
+            if (measurement.meanDraws == 0) throw new InvalidOperationException("Zero draw calls: render benchmark invalid.");
+        }
+        if (combat && ui.Expedition.Run.elapsed - simulationStart < seconds * .5f)
+            throw new InvalidOperationException("Benchmark measured a stopped simulation.");
+        capture.Capture(Path.Combine(folder, report.environment.Replace(" ", "-") + "-" + report.mode + "-" + name + ".png"));
+        Debug.Log("V0452_SCENARIO " + name);
+    }
+    void Complete(string error)
+    {
+        if (capture != null) { capture.Dispose(); capture = null; }
+        report.error = error; Passed = error == null; Finished = true;
+        File.WriteAllText(Path.Combine(folder, report.environment.Replace(" ", "-") + "-" + report.mode + ".json"), JsonUtility.ToJson(report, true));
+        Debug.Log("V0452_PERFORMANCE_" + (Passed ? "PASS " : "FAIL ") + (error ?? folder));
+        if (!Application.isEditor) Application.Quit(Passed ? 0 : 1);
+    }
+}

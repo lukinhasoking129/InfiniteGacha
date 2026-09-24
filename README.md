@@ -1,10 +1,135 @@
-📌 Sobre o Projeto
+# Pick Me Up Infinite Gacha — v0.45.2
 
-Este projeto tem como objetivo recriar e adaptar conceitos do manhwa, trazendo:
+v0.45.2 concentra-se em desempenho e estabilidade da apresentação, sem novas
+mecânicas. Resultados, limitações e como reproduzir os testes estão em
+`Docs/0.45.2/CHECKLIST.md`, `Docs/0.45.2/TESTES.md`,
+`Docs/0.45.2/PERFORMANCE.md` e `RELEASE_NOTES-v0.45.2.md`.
+Capturas do executável: `Docs/0.45.2/REVIEW.html`.
+A meta de 60 FPS no hardware-alvo ainda precisa ser certificada.
 
-Sistema de invocação (gacha)
-Gerenciamento de personagens
-Estrutura de progressão
-Base para combate
+Fatia visual modular em revisão, sem novas mecânicas. Fontes Blender, FBX,
+rigs humanoides, LODs, atlas, oito famílias de armas e integração ao jogo.
+Veja `Docs/Visual-v044/CHECKLIST.md` para distinguir concluído, parcial e pendente.
+Laboratório: `Infinite Gacha > Visual v044 > Character laboratory`.
+Cena isolada de revisão: `Assets/Scenes/CharacterVisualSlice.unity`.
+v0.44.2 corrige o sentido da flexão dos joelhos e a empunhadura, iniciando a
+expansão autorizada: 6 rostos, 10 penteados e 3 portes nas duas anatomias.
+Galeria com capturas e vídeo real: `Docs/Visual-v044/REVIEW.html`.
+Direção anterior aceita provisoriamente; acabamento final ainda em revisão.
+v0.44.3 corrige a empunhadura invertida: guarda e lâmina ficam do lado do
+polegar/indicador. Teste anatômico nas duas mãos e capturas em `Grip/`.
 
-O jogo ainda está em estágio inicial, então muitas funcionalidades estão em construção.
+v0.45.0 separa torso, calças, botas e cinto: 12 variantes de torso, 6 inferiores,
+3 botas e proteções leve/média/pesada. Lança, machado e martelo têm FBX e ataques
+próprios. Ajuste de apoio dos pés respeita a altura do personagem, sem mover a
+navegação. Consulte `RELEASE_NOTES-v0.45.1.md` e a galeria atualizada; o polimento
+artístico e a meta de desempenho comercial continuam sujeitos à validação.
+
+v0.45.1 corrige o sentido do golpe/repouso do machado, acrescenta forro justo
+sob armaduras e revisa olhos, cabelo, materiais e ciclos de movimento.
+Comparações diretas em `Docs/Visual-v044/Polish`, mantendo a v0.45.0 recuperável.
+
+Protótipo Unity offline com um ciclo curto e integrado: administrar o Nexus 3D,
+desenvolver a base e os heróis, preparar uma equipe, subir a Torre, receber o
+espólio e retornar ao Nexus.
+
+v0.43.0 adiciona gravação persistente e reprodução isolada dos andares, com o
+estado inicial e a trilha tática completa, arquivo das 20 gravações mais recentes
+e verificação determinística no encerramento. Também fixa o marco de balanceamento
+de um herói ★2 forte no nível 15 em 120 XP, sem criar uma estatística visível de
+“poder”. Veja `RELEASE_NOTES-v0.43.0.md`.
+
+v0.42.0 coloca o emblema da classe no topo das cartas, restringe o primeiro
+nível da pesquisa de reação aos heróis realmente mais utilizados e faz a curva
+de EXP crescer com as estrelas sem resetar o nível durante a promoção. Heróis
+carregam uma dose pequena por padrão; a nova bolsa de cintura, criada na
+Carpintaria/Oficina, leva três pequenas ou uma média e frascos podem quebrar em
+impactos ou no manuseio. Veja `RELEASE_NOTES-v0.42.0.md`.
+
+v0.41.0 adiciona três linhas persistentes de pesquisa, classes procedurais
+separadas das funções táticas, missões especiais mais frequentes nos mundos de
+alta dificuldade e um catálogo multicultural de armas e armaduras com maestria
+por categoria e efeitos reais. As cartas passam a usar bronze em ★1–2, prata em
+★3–4, ouro em ★5–6 e diamante em ★7. Veja `RELEASE_NOTES-v0.41.0.md`.
+
+v0.40.0 transforma a apresentação dos heróis em cartas persistentes: a frente
+registra a aparência e os equipamentos no momento da invocação ou avanço de
+estrela, enquanto o verso mostra o modelo 3D vivo. A progressão social agora
+inclui recusas de missão, exigências, obediência ao líder, grupos Fora de
+Controle, treino coletivo de até quatro pessoas e conflitos reais durante o
+combate. A Torre também passa a organizar sua narrativa em arcos de dez andares.
+Veja `RELEASE_NOTES-v0.40.0.md`.
+
+v0.39.0 reorganiza novas Salas de Espera ao redor de uma praça central inspirada
+na referência conceitual, preservando bases existentes. O novo Salão do Avanço é
+um anexo físico da Câmara de Síntese: nele, Vento(D-) + Fogo(D-) + Água(D-)
+formam a Pedra de Avanço Menor, agora obrigatória para subir heróis de estrelas
+baixas. A Loja de Combate também vende presentes por ouro; cada pessoa pode
+aceitar ou recusar conforme seus gostos, e itens abaixo de 10 mil não concedem
+atributos nem EXP. Veja `RELEASE_NOTES-v0.39.0.md`.
+
+v0.38.0 separa Missão Diária, Dungeon Diária e Dungeon de Exploração em três
+atividades reais. Explorações únicas surgem a cada dez andares, misturam coleta
+com guardiões ativos e entregam materiais raros, Pedras de Avanço e gemas. Replays
+da Torre preservam a recompensa integral, andares especiais pagam melhor, os
+andares 1–2 foram suavizados e a Sala de Espera revela seu nome verdadeiro após
+o décimo andar. O condicionamento por dor agora é uma decisão autônoma do herói,
+nunca uma ordem do jogador. Veja `RELEASE_NOTES-v0.38.0.md`.
+
+v0.37.0 amplia a economia de construção e refaz a arquitetura procedural do
+Nexus. Combates, elites, chefes, objetivos opcionais e cargas entregues nas
+dungeons agora rendem lotes mais úteis; Arsenal e Oficina passam a sustentar a
+capacidade de materiais da cidade. Todas as instalações recebem pódios,
+fachadas, entradas, telhados, emblemas e silhuetas estilizadas próprias, com
+progressão visual coerente e contorno toon mais expressivo. Veja
+`RELEASE_NOTES-v0.37.0.md`.
+
+v0.36.0 cria arcos narrativos persistentes entre andares. As pistas dos andares
+5, 6, 8 e 9 convergem na defesa de Valemural no andar 10: duas equipes sustentam
+a cidade e a ponte, 500 guardas enfrentam uma horda de 3.240 integrantes e a
+cavalaria só chega se ambas as frentes resistirem. Montarias encontradas ou
+abandonadas no campo podem ser recuperadas; Hipismo define a eficiência de uso.
+Um segundo arco conecta os andares 14, 17, 19 e 20. Veja
+`RELEASE_NOTES-v0.36.0.md`.
+
+v0.35.0 transforma a Loja de Combate em menu global, corrige a sobreposição do
+Campo de Treino e aplica uma direção visual manhwa/anime coesa à tela inicial,
+Nexus, menus, modais, botões e HUD tático. A nova moldura da interface usa painéis
+escuros, acentos contextuais, navegação compacta e arte astral própria. Veja
+`RELEASE_NOTES-v0.35.0.md`.
+
+v0.34.0 limita a arma guardada a armas compactas, corrige a combinação indevida
+de esgrima/impacto, torna os primeiros andares mais exigentes e reduz fortemente
+a frequência de equipamentos raros. Os andares agora variam entre interiores e
+cidades, facções avançadas recebem líderes e variantes, golpes atingem pontos
+vitais e a Loja de Combate vende livros de progressão suplementar. O HUD de
+combate foi condensado em painéis legíveis e a identidade dos inimigos pode ser
+revelada sob demanda. Veja `RELEASE_NOTES-v0.34.0.md`.
+
+v0.33.0 estabiliza os residentes do Nexus e acrescenta a vertente mágica da
+base: Pesquisa Mágica, Alquimia e Biblioteca formam o Salão Mágico; poções usam
+materiais, chance automática ou quatro minijogos manuais. A Sala de Táticas libera
+novas ordens e formações. O décimo andar é uma missão especial de duas equipes,
+com a Estátua das Deusas Gêmeas e derrota irreversível.
+
+v0.32.0 tornou cada andar uma definição persistente: objetivo, fases, inimigos,
+atributos, campo e clima são idênticos em toda repetição. Também adiciona
+invocação premium, magia rara, círculos sociais, rivalidade/duelos, nomes de
+grupos, treino coletivo por recursos e EXP residual baixa na Síntese. Detalhes
+e testes em `RELEASE_NOTES-v0.32.0.md`. Consulte também `RELEASE_NOTES-v0.32.1.md`
+e `RELEASE_NOTES-v0.32.2.md`. As mudanças atuais estão em `RELEASE_NOTES-v0.43.0.md`.
+
+Abra `Assets/Scenes/GachaDemo.unity` no Unity 2022.3.62f3 e pressione Play. A
+tela inicial oferece Continuar, Novo Jogo, Configurações e Sair. Saves da
+v0.18.1 são migrados sem resetar saldos, heróis, equipamentos, equipe ou Torre.
+
+Na v0.31.0, os residentes atravessam as portas e permanecem dentro das instalações;
+a Oficina fundida substitui seus departamentos antigos nas rotinas. Dungeons diárias
+combinam cinco biomas e cinco dificuldades, materiais possuem identidade/rank fixos,
+e caça, coleta, carne, culinária e Pedras de Atributo participam da progressão.
+Combinações assimilam suas habilidades de origem, respeitam sinergia e limite por
+estrelas. Itens superiores recebem nomes e efeitos especiais funcionais, andares
+podem formar fluxos vinculados e invocados raros podem chegar equipados.
+
+Consulte `RELEASE_NOTES-v0.31.0.md` para o roteiro de teste, arquivos alterados,
+validações realizadas e limitações conhecidas.

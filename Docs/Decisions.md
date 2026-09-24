@@ -1,0 +1,115 @@
+# Registro de decisões
+
+## 2026-09-24 — Persistência das diretrizes de produção
+
+- **Decisão:** salvar o preâmbulo integral do dono do projeto em `AGENTS.md`,
+  na raiz, na branch `feat/diretrizes-producao`. A restrição das pastas do
+  agente de gráficos passa a valer sem reinterpretá-la como autorização para
+  este agente editar esses caminhos.
+- **Motivo:** tornar as diretrizes recuperáveis no projeto, não apenas no
+  histórico desta conversa. O formato foi conferido na documentação oficial:
+  https://learn.chatgpt.com/docs/agent-configuration/agents-md.
+- **Alternativa descartada:** responder apenas "memorizado", sem registro
+  verificável, ou alterar configurações globais que afetariam outros projetos.
+- **Escopo deste pedido:** apenas registro de instruções. Jogo permanece na
+  v0.45.1; código, assets, saves, builds e ZIPs não são modificados. Não foi
+  criada uma release fictícia nem repetida uma compilação para dois arquivos
+  Markdown. As exigências de teste/build/release permanecem registradas para
+  os próximos pedidos de implementação, sem exceção permanente acrescentada.
+- **Validação:** reler os dois arquivos, verificar as 15 regras, seções de
+  leitura e entrega, caminho/branch e ausência de alteração de código por
+  este pedido. Alterações anteriores do worktree são preservadas.
+
+### Pendências observadas no registro
+
+- [validado] README, release notes v0.45.1, checklist e direção artística lidos.
+- [pendente] `Docs/Source/Mecanicas_a_gerar.docx` não estava presente. Não
+  inventar seu conteúdo ou declarar conformidade com ele; o dono precisa
+  disponibilizar o arquivo para tarefas que dependam dessas especificações.
+- [pendente] `Docs/Audit/CONFORMIDADE.md` não estava presente; a leitura é
+  condicional à sua existência, conforme o preâmbulo.
+- [pendente] Orçamento de celular referido como P03 não foi fornecido neste
+  pedido. Não transformar as metas de PC em uma certificação Android/iOS.
+- [parcial] As novas regras são diretrizes para o trabalho seguinte, não
+  comprovação de que todo o legado já atende a toque, licenças, separação de
+  dados, migrações ou compatibilidade móvel. Isso precisa de auditoria própria.
+
+## 2026-09-24 — Documento recebido e auditoria de conformidade inicial
+
+- **Decisão:** criar `Docs/Audit/CONFORMIDADE.md` na branch
+  `feat/auditoria-conformidade`, confrontando a fonte com código e evidências
+  anteriores, sem implementar novas mecânicas neste pedido documental.
+- **Fonte agora disponível:** `Docs/Source/Mecanicas_a_gerar.docx`, 4.729.478
+  bytes; SHA256 `2F34ED65E5E1943D1258EA6FD139A30E1BE4390FD4F1F3A3C1BF1D63BBA2419D`.
+  Texto de 283 parágrafos XML e 11 imagens lidos/inspecionados. Os parágrafos
+  incluem vazios e rótulos repetidos; não equivalem a 283 requisitos.
+- **Pendências anteriores resolvidas:** arquivo de mecânicas localizado e
+  relatório criado. As observações anteriores permanecem como histórico da
+  situação naquele momento, não como alegação de ausência atual.
+- **Motivo:** a fonte tem reformulações além do código atual, incluindo Praça,
+  pesquisa, treino, exploração e progressão. Existência de código ou teste
+  antigo não demonstra cumprimento dessas novas regras.
+- **Alternativa descartada:** marcar todos os pedidos como concluídos a partir
+  das release notes ou começar a implementar o Word inteiro sem escopo.
+- **Conflitos:** offline versus interação entre contas, treino com/sem duração,
+  morte permanente versus diária segura, objetivos e repetição de chefes estão
+  registrados no relatório. Não foram decididos silenciosamente.
+- **Versão e validação:** jogo mantido em v0.45.1; somente dois arquivos de
+  documentação criados/atualizados por esta tarefa. Nenhuma nova release, build,
+  captura de gameplay ou execução da suíte foi produzida. Resultados anteriores
+  são identificados como anteriores. Links, IDs e hash da fonte são conferidos.
+- **Limite da leitura do Word:** conteúdo e imagens incorporadas inspecionados;
+  sem auditoria de paginação, pois o runtime não fornece LibreOffice Windows.
+  Fonte original preservada e referências não copiadas para `Assets`.
+- **Continua pendente:** suíte global completa (o runner visual não lista todos
+  os Vxxx independentes), testes de migração/replays históricos, licenças, P03,
+  toque/mobile e aprovação visual de lançamento. Nada disso é certificado por
+  esta auditoria.
+
+## 2026-09-24 — v0.45.2: orçamento de apresentação e evidência de desempenho
+
+- **Decisão:** implementar otimizações externas ao kit gráfico na branch
+  `feat/v0452-desempenho`. Preservar as regras e o formato 41 do save.
+- **Escopo:** materiais de cenário equivalentes, combinação espacial de folhas
+  estáticas, cache de construções, atualização textual a 10 Hz, reutilização de
+  buffers e frequência de pose por tamanho em tela. Simulação e deslocamento
+  continuam nos caminhos existentes. Eventos críticos antecipam a pose.
+- **Alternativa descartada:** podar módulos/curvas dentro dos arquivos gráficos
+  protegidos. Pedido ao responsável registrado em `Docs/Requests/v0452-character-performance.md`.
+- **Medição:** cenário isolado de 12 residentes, combate 2×4, duas passagens 10×20,
+  trocas de arma e três retornos ao Nexus. HP/objetivo estendidos apenas na fixture,
+  para manter a carga durante a coleta. Seed, mundo, câmera e qualidade fixos.
+- **Comparação:** mesma build, opção de referência acessível somente com flag de
+  validação. Isso compara os caminhos principais, não substitui benchmark do
+  executável histórico v0.45.1. Liberações de recursos comuns permanecem ativas.
+- **Limite de evidência:** primeira captura da janela oculta foi preta com zero
+  draws. Foi rejeitada, não divulgada como ganho. A instrumentação corrigida
+  renderiza o jogo completo offscreen: mundo nos RTs existentes e UI 1920×1080.
+  Não certifica FPS apresentado/vsync nem mundo renderizado em 1080p nativo.
+- **Ferramentas:** as skills de diagnóstico visual/desempenho pedem `game-dev`,
+  ausente no PATH. Fluxo selado indisponível; fallback no runner Unity existente,
+  sem instalar ferramentas ou usar serviços remotos. Métricas não admitidas por
+  aquele harness são identificadas como observações locais.
+- **Testes históricos:** V032, V033 e V036 falharam também isoladamente; seus
+  arquivos e as regras confrontados com o ZIP v0.45.1 são idênticos. Sem ajustes
+  silenciosos de gameplay nem exclusão desses testes do runner.
+- **Hardware:** Intel i5-10310U / UHD local; certificação GTX 1060/RX 580,
+  Android/iOS, duração de horas e medição GPU completa continuam independentes.
+
+### Encerramento dos testes históricos e limites da comparação
+
+- Os três testes antigos foram ajustados à implementação já existente, sem
+  mudar as regras: treino efetivo no nível 4 (V032), API de carga de consumíveis
+  em vez de alias legado (V033), segundo arco `grave_dawn` (V036). Falhas e
+  hashes originais preservados; justificativas completas em `Docs/0.45.2/TESTES.md`.
+- A instrumentação do player usa um shader já incluído (`Resources/ArenaFlat`)
+  no teste de combinação de malhas. O shader de teste anterior era retirado da
+  build; o par interrompido em `Rendered-AB` não será contado como comparação.
+- A combinação de malhas mantém posições, normais e UVs, mas o contorno do
+  shader AnimeToon é expandido no espaço do objeto. Folhas combinadas passam
+  a compartilhar esse espaço e podem ter espessura de contorno ligeiramente
+  diferente. Não se promete identidade pixel a pixel nem se altera o shader.
+  A inspeção visual e os testes de geometria são evidências distintas.
+- Sessões de aproximadamente cinco minutos por modo são um ensaio limitado,
+  não uma certificação de estabilidade por horas. Nenhum recurso novo depende
+  de teclado ou interfere no fluxo normal de toque.

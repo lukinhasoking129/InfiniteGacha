@@ -1,0 +1,214 @@
+using System;
+using System.Collections.Generic;
+using System.IO;
+using UnityEngine;
+
+/// <summary>
+/// Estado unico da campanha salvo em JSON. PlayerPrefs fica reservado para
+/// configuracoes pequenas; a campanha usa arquivo versionado e backup.
+/// </summary>
+public static class GameSaveService
+{
+    public const int CurrentSaveVersion = GameSaveData.LatestVersion;
+
+    private const string SaveFileName = "infinite_gacha_save.json";
+    private const string BackupFileName = "infinite_gacha_save.backup.json";
+
+    private static GameSaveData current;
+    private static bool writeProtected;
+    private static bool recoveredFromBackup;
+    public static string LastLoadMessage { get; private set; } = "Save ainda não carregado.";
+    public static string LastSaveMessage { get; private set; } = "Nenhuma gravação nesta sessão.";
+    public static bool WriteProtected => writeProtected;
+
+    public static GameSaveData Current
+    {
+        get
+        {
+            if (current == null)
+                current = IsValidationSession ? CreateValidationSave() : LoadFromDisk();
+            return current;
+        }
+    }
+
+    public static string SavePath => Path.Combine(Application.persistentDataPath, SaveFileName);
+    public static string BackupPath => Path.Combine(Application.persistentDataPath, BackupFileName);
+    public static bool HasSaveOnDisk => !IsValidationSession && (File.Exists(SavePath) || File.Exists(BackupPath));
+    public static bool IsValidationSession => Array.Exists(Environment.GetCommandLineArgs(), value => value == "-infiniteGachaValidation");
+
+    public static void Save()
+    {
+        if (IsValidationSession)
+        {
+            LastSaveMessage = "Sessão de validação: gravação em disco suprimida.";
+            return;
+        }
+        if (writeProtected)
+        {
+            LastSaveMessage = "Gravação bloqueada para preservar um save ilegível ou criado por versão mais nova.";
+            Debug.LogWarning("GameSaveService: " + LastSaveMessage + " Use Novo Jogo somente após confirmação explícita.");
+            return;
+        }
+        GameSaveData data = Current;
+        data.Upgrade();
+        if (data.testMode) TestModeRules.EnsureInfinite(data);
+        data.saveVersion = CurrentSaveVersion;
+        if (data.heroes == null)
+            data.heroes = new List<HeroInstance>();
+
+        string temporaryPath = SavePath + ".tmp";
+
+        try
+        {
+            Directory.CreateDirectory(Application.persistentDataPath);
+            if (recoveredFromBackup && File.Exists(BackupPath))
+            {
+                string recoveryPath = Path.Combine(Application.persistentDataPath,
+                    "infinite_gacha_save.recovered." + DateTime.UtcNow.ToString("yyyyMMddHHmmss") + ".json");
+                File.Copy(BackupPath, recoveryPath, false);
+                recoveredFromBackup = false;
+            }
+            File.WriteAllText(temporaryPath, JsonUtility.ToJson(data, true));
+
+            if (File.Exists(SavePath))
+            {
+                try
+                {
+                    File.Replace(temporaryPath, SavePath, BackupPath);
+                }
+                catch (PlatformNotSupportedException)
+                {
+                    ReplaceWithFallback(temporaryPath);
+                }
+                catch (IOException)
+                {
+                    ReplaceWithFallback(temporaryPath);
+                }
+            }
+            else
+            {
+                File.Move(temporaryPath, SavePath);
+            }
+            LastSaveMessage = "Campanha salva com segurança.";
+        }
+        catch (Exception exception)
+        {
+            LastSaveMessage = "Falha ao salvar: " + exception.Message;
+            Debug.LogError($"GameSaveService: nao foi possivel salvar a campanha. {exception.Message}");
+        }
+        finally
+        {
+            if (File.Exists(temporaryPath))
+                File.Delete(temporaryPath);
+        }
+    }
+
+    public static void Reload()
+    {
+        current = LoadFromDisk();
+    }
+
+    /// Starts a fresh seeded account. Save() keeps the previous campaign in
+    /// the normal backup file before replacing the active slot.
+    public static void StartNewGame()
+    {
+        writeProtected = false;
+        recoveredFromBackup = false;
+        current = CreateNew();
+        Save();
+    }
+
+    private static GameSaveData LoadFromDisk()
+    {
+        bool primaryExists = File.Exists(SavePath);
+        bool backupExists = File.Exists(BackupPath);
+        GameSaveData loaded = TryRead(SavePath);
+        bool usedBackup = loaded == null;
+        if (loaded == null) loaded = TryRead(BackupPath);
+        bool created = loaded == null;
+        if (created) loaded = CreateNew();
+
+        if (loaded.randomState == 0)
+            loaded.randomState = CreateSeed();
+
+        bool newerSave = loaded.saveVersion > CurrentSaveVersion;
+        loaded.Upgrade();
+
+        if (newerSave)
+            Debug.LogWarning($"GameSaveService: save v{loaded.saveVersion} e mais novo que o jogo v{CurrentSaveVersion}.");
+
+        writeProtected = created && (primaryExists || backupExists) || newerSave;
+        recoveredFromBackup = !created && usedBackup;
+
+        LastLoadMessage = created ? (primaryExists || backupExists ?
+            "Os arquivos existentes não puderam ser lidos. Uma campanha temporária foi criada sem apagar os arquivos antigos." :
+            "Nenhuma campanha encontrada. Pronto para iniciar um novo jogo.") :
+            newerSave ? "Save criado por uma versão mais nova. Carregado em modo protegido, sem sobrescrever o arquivo." :
+            usedBackup ? "Save principal indisponível; backup carregado com segurança e cópia de recuperação preparada." :
+            "Campanha carregada e migrada para v" + CurrentSaveVersion + ".";
+
+        return loaded;
+    }
+
+    private static GameSaveData TryRead(string path)
+    {
+        if (!File.Exists(path)) return null;
+
+        try
+        {
+            string json = File.ReadAllText(path);
+            if (string.IsNullOrWhiteSpace(json)) return null;
+            return JsonUtility.FromJson<GameSaveData>(json);
+        }
+        catch (Exception exception)
+        {
+            Debug.LogWarning($"GameSaveService: falha ao ler '{path}'. {exception.Message}");
+            return null;
+        }
+    }
+
+    private static GameSaveData CreateNew()
+    {
+        var save = new GameSaveData
+        {
+            saveVersion = CurrentSaveVersion,
+            gems = 0,
+            gold = 1000,
+            randomState = CreateSeed(),
+            heroes = new List<HeroInstance>(),
+            equipmentInventory = new List<EquipmentInstance>(),
+            rankedMaterials = new List<RankedMaterialInstance>()
+        };
+        RankedMaterialRules.InitializeNewGame(save);
+        WorldGenerationRules.UpgradeSave(save);
+        NexusBaseRules.InitializeNewLayout(save);
+        TutorialRules.InitializeNewSave(save);
+        return save;
+    }
+
+    private static GameSaveData CreateValidationSave()
+    {
+        GameSaveData save = CreateNew();
+        save.tutorialCompleted = true;
+        save.tutorialStage = (int)TutorialStage.Completed;
+        LastLoadMessage = "Campanha isolada criada para validação automatizada.";
+        return save;
+    }
+
+    private static int CreateSeed()
+    {
+        int seed = unchecked((int)DateTime.UtcNow.Ticks ^ Environment.TickCount);
+        return seed == 0 ? 0x13579BDF : seed;
+    }
+
+    private static void ReplaceWithFallback(string temporaryPath)
+    {
+        if (File.Exists(SavePath))
+            File.Copy(SavePath, BackupPath, true);
+
+        if (File.Exists(SavePath))
+            File.Delete(SavePath);
+
+        File.Move(temporaryPath, SavePath);
+    }
+}

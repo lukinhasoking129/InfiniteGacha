@@ -1,13 +1,19 @@
 using UnityEngine;
 
+/// Rotaciona o GameObject lentamente em torno de um eixo.
+/// - speed: graus por segundo (padrão 15). Use valores positivos para girar em sentido horário (quando visto de cima).
+/// - axis: eixo de rotação (padrão Vector3.up).
 public class PreviewRotator : MonoBehaviour
 {
-    // Campos compatíveis com o que seu outro código parece esperar
-    public float speed = 30f;       // graus por segundo
+    public float speed = 15f;
     public Vector3 axis = Vector3.up;
 
     void Update()
     {
-        transform.Rotate(axis.normalized * (speed * Time.deltaTime), Space.World);
+        if (Mathf.Abs(speed) > 0.0001f)
+        {
+            // rotaciona no espaço mundial para manter comportamento consistente independentemente da hierarquia
+            transform.Rotate(axis.normalized, speed * Time.unscaledDeltaTime, Space.World);
+        }
     }
 }

@@ -1,0 +1,2 @@
+PASS: crossfade at state entry, latched attack, hand socket resets after two-handed pose, physical handle centered on palm, death priority.
+300 real Unity Camera.Render frames, Apply() state machine, 30fps offline sequence (not a performance benchmark).
