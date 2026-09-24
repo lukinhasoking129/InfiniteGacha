@@ -33,15 +33,16 @@ public sealed class RankedMaterialInstance
 /// </summary>
 public static class RankedMaterialRules
 {
-    static readonly RankedMaterialKind[] RewardKinds =
+    static readonly MaterialCatalogDocument catalog = ContentCatalogLoader.Load<MaterialCatalogDocument>(
+        "Content/v1/materials", 1);
+    static readonly RankedMaterialKind[] RewardKinds = Array.ConvertAll(catalog.rewardOrder,
+        value => (RankedMaterialKind)value);
+
+    static MaterialCatalogRecord Definition(RankedMaterialKind kind)
     {
-        RankedMaterialKind.Wood, RankedMaterialKind.Leather, RankedMaterialKind.IronOre,
-        RankedMaterialKind.LowWindAttributeStone, RankedMaterialKind.LowFireAttributeStone,
-        RankedMaterialKind.LowWaterAttributeStone, RankedMaterialKind.LowEarthAttributeStone,
-        RankedMaterialKind.ArcaneFiber, RankedMaterialKind.MonsterCore, RankedMaterialKind.TemperedSteel,
-        RankedMaterialKind.EtherCrystal, RankedMaterialKind.MoonSilver, RankedMaterialKind.LifeTreeWood,
-        RankedMaterialKind.DragonScale, RankedMaterialKind.StarMetal
-    };
+        int index = (int)kind;
+        return index >= 0 && index < catalog.entries.Length ? catalog.entries[index] : null;
+    }
 
     public static void InitializeNewGame(GameSaveData save)
     {
@@ -106,39 +107,20 @@ public static class RankedMaterialRules
 
     public static EquipmentRank FixedRank(RankedMaterialKind kind)
     {
-        switch (kind)
-        {
-            case RankedMaterialKind.Wood:
-            case RankedMaterialKind.RawMeat: return EquipmentRank.F;
-            case RankedMaterialKind.Leather: return EquipmentRank.E;
-            case RankedMaterialKind.LowWindAttributeStone:
-            case RankedMaterialKind.LowFireAttributeStone:
-            case RankedMaterialKind.LowWaterAttributeStone:
-            case RankedMaterialKind.LowEarthAttributeStone: return EquipmentRank.D;
-            case RankedMaterialKind.AdvancementStoneLow: return EquipmentRank.D;
-            case RankedMaterialKind.IronOre: return EquipmentRank.C;
-            case RankedMaterialKind.ArcaneFiber:
-            case RankedMaterialKind.MonsterCore:
-            case RankedMaterialKind.TemperedSteel: return EquipmentRank.B;
-            case RankedMaterialKind.AdvancementStoneMid: return EquipmentRank.B;
-            case RankedMaterialKind.EtherCrystal:
-            case RankedMaterialKind.MoonSilver: return EquipmentRank.A;
-            case RankedMaterialKind.LifeTreeWood:
-            case RankedMaterialKind.DragonScale: return EquipmentRank.S;
-            case RankedMaterialKind.AdvancementStoneHigh: return EquipmentRank.S;
-            default: return EquipmentRank.Z;
-        }
+        MaterialCatalogRecord definition = Definition(kind);
+        return definition == null ? EquipmentRank.Z : (EquipmentRank)definition.rank;
     }
 
     public static EquipmentRankModifier FixedModifier(RankedMaterialKind kind)
     {
-        return IsAttributeStone(kind) ? EquipmentRankModifier.Minus : EquipmentRankModifier.Standard;
+        MaterialCatalogRecord definition = Definition(kind);
+        return definition == null ? EquipmentRankModifier.Standard : (EquipmentRankModifier)definition.modifier;
     }
 
     public static bool IsAttributeStone(RankedMaterialKind kind)
     {
-        return kind == RankedMaterialKind.LowWindAttributeStone || kind == RankedMaterialKind.LowFireAttributeStone ||
-            kind == RankedMaterialKind.LowWaterAttributeStone || kind == RankedMaterialKind.LowEarthAttributeStone;
+        MaterialCatalogRecord definition = Definition(kind);
+        return definition != null && definition.attributeStone;
     }
 
     public static int TotalQuantity(GameSaveData save)
@@ -295,27 +277,7 @@ public static class RankedMaterialRules
 
     static string Name(RankedMaterialKind kind)
     {
-        switch (kind)
-        {
-            case RankedMaterialKind.Wood: return "Madeira Comum";
-            case RankedMaterialKind.RawMeat: return "Carne Fresca";
-            case RankedMaterialKind.Leather: return "Couro Curtido";
-            case RankedMaterialKind.IronOre: return "Minério de Ferro Puro";
-            case RankedMaterialKind.ArcaneFiber: return "Fibra Arcana";
-            case RankedMaterialKind.EtherCrystal: return "Cristal de Éter";
-            case RankedMaterialKind.MonsterCore: return "Núcleo de Monstro Maduro";
-            case RankedMaterialKind.LowWindAttributeStone: return "Pedra do Atributo Vento de Baixo Nível";
-            case RankedMaterialKind.LowFireAttributeStone: return "Pedra do Atributo Fogo de Baixo Nível";
-            case RankedMaterialKind.LowWaterAttributeStone: return "Pedra do Atributo Água de Baixo Nível";
-            case RankedMaterialKind.LowEarthAttributeStone: return "Pedra do Atributo Terra de Baixo Nível";
-            case RankedMaterialKind.TemperedSteel: return "Aço Temperado do Abismo";
-            case RankedMaterialKind.MoonSilver: return "Prata Lunar";
-            case RankedMaterialKind.LifeTreeWood: return "Madeira da Árvore da Vida";
-            case RankedMaterialKind.DragonScale: return "Escama de Dragão Ancião";
-            case RankedMaterialKind.AdvancementStoneLow: return "Pedra de Avanço Menor";
-            case RankedMaterialKind.AdvancementStoneMid: return "Pedra de Avanço Refinada";
-            case RankedMaterialKind.AdvancementStoneHigh: return "Pedra de Avanço Soberana";
-            default: return "Metal Estelar";
-        }
+        MaterialCatalogRecord definition = Definition(kind);
+        return definition == null ? "Metal Estelar" : definition.name;
     }
 }

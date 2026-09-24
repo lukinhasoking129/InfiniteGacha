@@ -16,13 +16,22 @@ public static class V046ContentValidation
         BuildingCatalogDocument buildings = Read<BuildingCatalogDocument>("buildings.json", errors);
         SkillCombinationDocument skills = Read<SkillCombinationDocument>("skill-combinations.json", errors);
         SkillTagDocument tags = Read<SkillTagDocument>("skill-tags.json", errors);
+        MaterialCatalogDocument materials = Read<MaterialCatalogDocument>("materials.json", errors);
+        EquipmentTaxonomyDocument equipment = Read<EquipmentTaxonomyDocument>("equipment-taxonomy.json", errors);
+        HeroClassCatalogDocument classes = Read<HeroClassCatalogDocument>("hero-classes.json", errors);
         if (buildings != null) ValidateBuildings(buildings, errors);
         if (skills != null && tags != null) ValidateSkills(skills, tags, errors);
+        if (materials != null) ValidateMaterials(materials, errors);
+        if (equipment != null) ValidateEquipment(equipment, errors);
+        if (classes != null) ValidateClasses(classes, errors);
         foreach (string error in errors) Debug.LogError("[Content v1] " + error);
         if (errors.Count != 0) throw new InvalidOperationException(errors.Count + " erro(s) nos catálogos; build cancelado.");
         Debug.Log("[Content v1] PASSOU: " + buildings.entries.Length + " construções, " +
-            skills.recipes.Length + " receitas, " + tags.entries.Length + " tags.");
-        return buildings.entries.Length + skills.recipes.Length + tags.entries.Length;
+            skills.recipes.Length + " receitas, " + tags.entries.Length + " tags, " +
+            materials.entries.Length + " materiais, " + equipment.weapons.Length + " armas, " +
+            equipment.armors.Length + " armaduras.");
+        return buildings.entries.Length + skills.recipes.Length + tags.entries.Length +
+            materials.entries.Length + equipment.weapons.Length + equipment.armors.Length;
     }
 
     static T Read<T>(string filename, List<string> errors) where T : class
@@ -111,6 +120,79 @@ public static class V046ContentValidation
         }
     }
 
+    static void ValidateMaterials(MaterialCatalogDocument document, List<string> errors)
+    {
+        if (document.schemaVersion != 1 || document.entries == null ||
+            document.entries.Length != Enum.GetValues(typeof(RankedMaterialKind)).Length || document.rewardOrder == null)
+        { errors.Add("materials.json: esquema, quantidade ou ordem de recompensa inválidos."); return; }
+        var ids = new HashSet<string>(StringComparer.Ordinal);
+        for (int i = 0; i < document.entries.Length; i++)
+        {
+            MaterialCatalogRecord item = document.entries[i];
+            if (item == null || item.legacyKind != i || item.id != ((RankedMaterialKind)i).ToString() ||
+                !ids.Add(item.id)) errors.Add("Material ausente/duplicado na posição " + i);
+            else if (string.IsNullOrWhiteSpace(item.nameKey) || string.IsNullOrWhiteSpace(item.name) ||
+                item.rank < (int)EquipmentRank.F || item.rank > (int)EquipmentRank.Z ||
+                item.modifier < -1 || item.modifier > 2)
+                errors.Add(item.id + ": nome, chave ou rank fora da faixa.");
+        }
+        var rewards = new HashSet<int>();
+        foreach (int kind in document.rewardOrder)
+            if (kind < 0 || kind >= document.entries.Length || !rewards.Add(kind))
+                errors.Add("Ordem de recompensa contém material órfão/duplicado: " + kind);
+    }
+
+    static void ValidateEquipment(EquipmentTaxonomyDocument document, List<string> errors)
+    {
+        if (document.schemaVersion != 1 || document.weapons == null || document.armors == null ||
+            document.weapons.Length != Enum.GetValues(typeof(HeroWeapon)).Length ||
+            document.armors.Length != Enum.GetValues(typeof(HeroArmor)).Length)
+        { errors.Add("equipment-taxonomy.json: esquema ou quantidade de itens incompatível."); return; }
+        for (int i = 0; i < document.weapons.Length; i++)
+        {
+            WeaponCatalogRecord item = document.weapons[i];
+            if (item == null || item.legacyWeapon != i || item.id != ((HeroWeapon)i).ToString() ||
+                string.IsNullOrWhiteSpace(item.nameKey) || string.IsNullOrWhiteSpace(item.name) ||
+                item.family < 0 || item.family >= Enum.GetValues(typeof(WeaponFamily)).Length ||
+                item.handedness < 0 || item.handedness >= Enum.GetValues(typeof(WeaponHandedness)).Length ||
+                item.visualRepresentative < 0 || item.visualRepresentative >= document.weapons.Length)
+                errors.Add("Arma " + i + ": ID, família, mãos ou referência visual inválida.");
+        }
+        for (int i = 0; i < document.armors.Length; i++)
+        {
+            ArmorCatalogRecord item = document.armors[i];
+            if (item == null || item.legacyArmor != i || item.id != ((HeroArmor)i).ToString() ||
+                string.IsNullOrWhiteSpace(item.nameKey) || string.IsNullOrWhiteSpace(item.name) ||
+                item.family < 0 || item.family >= Enum.GetValues(typeof(ArmorFamily)).Length ||
+                item.defense < 0 || item.speedPenalty < 0f || item.speedPenalty > 3f)
+                errors.Add("Armadura " + i + ": ID ou atributos inválidos.");
+        }
+    }
+
+    static void ValidateClasses(HeroClassCatalogDocument document, List<string> errors)
+    {
+        if (document.schemaVersion != 1 || document.roles == null || document.magic == null ||
+            document.families == null || document.roles.Length != Enum.GetValues(typeof(HeroRole)).Length ||
+            document.magic.Length != Enum.GetValues(typeof(MagicAffinity)).Length ||
+            document.families.Length != Enum.GetValues(typeof(WeaponFamily)).Length)
+        { errors.Add("hero-classes.json: esquema ou tamanho de tabelas incompatível."); return; }
+        if (!ValidLabel(document.novice) || !ValidLabel(document.apprentice) ||
+            !ValidLabel(document.swordDefender) || !ValidLabel(document.daggerScout) ||
+            !ValidLabel(document.polearmSpecial) || !ValidLabel(document.impactDefender) ||
+            !ValidLabel(document.staffWithoutMagic) || !ValidLabel(document.intelligenceController) ||
+            !ValidLabel(document.intelligenceOther) || !ValidLabel(document.resistanceDefender) ||
+            !ValidLabel(document.resistanceOther) || !ValidLabel(document.agilityScout) ||
+            !ValidLabel(document.agilityOther) || !ValidLabel(document.strengthStriker) ||
+            !ValidLabel(document.strengthOther)) errors.Add("hero-classes.json: rótulo obrigatório incompleto.");
+        foreach (LocalizedContentLabel label in document.roles) if (!ValidLabel(label)) errors.Add("Classe de função incompleta.");
+        foreach (LocalizedContentLabel label in document.magic) if (!ValidLabel(label)) errors.Add("Classe de magia incompleta.");
+        foreach (LocalizedContentLabel label in document.families)
+            if (label == null || string.IsNullOrWhiteSpace(label.key)) errors.Add("Família de classe sem chave.");
+    }
+
+    static bool ValidLabel(LocalizedContentLabel label) => label != null &&
+        !string.IsNullOrWhiteSpace(label.key) && !string.IsNullOrWhiteSpace(label.text);
+
     public static void RunBatch()
     {
         try { ValidateAll(); EditorApplication.Exit(0); }
@@ -126,7 +208,8 @@ public sealed class V046ContentBuildGate : IPreprocessBuildWithReport
 
 public sealed class V046ContentBrowser : EditorWindow
 {
-    static readonly string[] Files = { "buildings.json", "skill-combinations.json", "skill-tags.json" };
+    static readonly string[] Files = { "buildings.json", "skill-combinations.json", "skill-tags.json",
+        "materials.json", "equipment-taxonomy.json", "hero-classes.json" };
     int selected;
     Vector2 scroll;
     string draft;

@@ -1,0 +1,193 @@
+{
+    "schemaVersion": 1,
+    "entries": [
+        {
+            "id": "Leather",
+            "nameKey": "material.Leather.name",
+            "name": "Couro Curtido",
+            "legacyKind": 0,
+            "rank": 1,
+            "modifier": 0,
+            "attributeStone": false
+        },
+        {
+            "id": "IronOre",
+            "nameKey": "material.IronOre.name",
+            "name": "Minério de Ferro Puro",
+            "legacyKind": 1,
+            "rank": 3,
+            "modifier": 0,
+            "attributeStone": false
+        },
+        {
+            "id": "ArcaneFiber",
+            "nameKey": "material.ArcaneFiber.name",
+            "name": "Fibra Arcana",
+            "legacyKind": 2,
+            "rank": 4,
+            "modifier": 0,
+            "attributeStone": false
+        },
+        {
+            "id": "EtherCrystal",
+            "nameKey": "material.EtherCrystal.name",
+            "name": "Cristal de Éter",
+            "legacyKind": 3,
+            "rank": 5,
+            "modifier": 0,
+            "attributeStone": false
+        },
+        {
+            "id": "MonsterCore",
+            "nameKey": "material.MonsterCore.name",
+            "name": "Núcleo de Monstro Maduro",
+            "legacyKind": 4,
+            "rank": 4,
+            "modifier": 0,
+            "attributeStone": false
+        },
+        {
+            "id": "Wood",
+            "nameKey": "material.Wood.name",
+            "name": "Madeira Comum",
+            "legacyKind": 5,
+            "rank": 0,
+            "modifier": 0,
+            "attributeStone": false
+        },
+        {
+            "id": "RawMeat",
+            "nameKey": "material.RawMeat.name",
+            "name": "Carne Fresca",
+            "legacyKind": 6,
+            "rank": 0,
+            "modifier": 0,
+            "attributeStone": false
+        },
+        {
+            "id": "LowWindAttributeStone",
+            "nameKey": "material.LowWindAttributeStone.name",
+            "name": "Pedra do Atributo Vento de Baixo Nível",
+            "legacyKind": 7,
+            "rank": 2,
+            "modifier": -1,
+            "attributeStone": true
+        },
+        {
+            "id": "LowFireAttributeStone",
+            "nameKey": "material.LowFireAttributeStone.name",
+            "name": "Pedra do Atributo Fogo de Baixo Nível",
+            "legacyKind": 8,
+            "rank": 2,
+            "modifier": -1,
+            "attributeStone": true
+        },
+        {
+            "id": "LowWaterAttributeStone",
+            "nameKey": "material.LowWaterAttributeStone.name",
+            "name": "Pedra do Atributo Água de Baixo Nível",
+            "legacyKind": 9,
+            "rank": 2,
+            "modifier": -1,
+            "attributeStone": true
+        },
+        {
+            "id": "LowEarthAttributeStone",
+            "nameKey": "material.LowEarthAttributeStone.name",
+            "name": "Pedra do Atributo Terra de Baixo Nível",
+            "legacyKind": 10,
+            "rank": 2,
+            "modifier": -1,
+            "attributeStone": true
+        },
+        {
+            "id": "TemperedSteel",
+            "nameKey": "material.TemperedSteel.name",
+            "name": "Aço Temperado do Abismo",
+            "legacyKind": 11,
+            "rank": 4,
+            "modifier": 0,
+            "attributeStone": false
+        },
+        {
+            "id": "MoonSilver",
+            "nameKey": "material.MoonSilver.name",
+            "name": "Prata Lunar",
+            "legacyKind": 12,
+            "rank": 5,
+            "modifier": 0,
+            "attributeStone": false
+        },
+        {
+            "id": "LifeTreeWood",
+            "nameKey": "material.LifeTreeWood.name",
+            "name": "Madeira da Árvore da Vida",
+            "legacyKind": 13,
+            "rank": 6,
+            "modifier": 0,
+            "attributeStone": false
+        },
+        {
+            "id": "DragonScale",
+            "nameKey": "material.DragonScale.name",
+            "name": "Escama de Dragão Ancião",
+            "legacyKind": 14,
+            "rank": 6,
+            "modifier": 0,
+            "attributeStone": false
+        },
+        {
+            "id": "StarMetal",
+            "nameKey": "material.StarMetal.name",
+            "name": "Metal Estelar",
+            "legacyKind": 15,
+            "rank": 7,
+            "modifier": 0,
+            "attributeStone": false
+        },
+        {
+            "id": "AdvancementStoneLow",
+            "nameKey": "material.AdvancementStoneLow.name",
+            "name": "Pedra de Avanço Menor",
+            "legacyKind": 16,
+            "rank": 2,
+            "modifier": 0,
+            "attributeStone": false
+        },
+        {
+            "id": "AdvancementStoneMid",
+            "nameKey": "material.AdvancementStoneMid.name",
+            "name": "Pedra de Avanço Refinada",
+            "legacyKind": 17,
+            "rank": 4,
+            "modifier": 0,
+            "attributeStone": false
+        },
+        {
+            "id": "AdvancementStoneHigh",
+            "nameKey": "material.AdvancementStoneHigh.name",
+            "name": "Pedra de Avanço Soberana",
+            "legacyKind": 18,
+            "rank": 6,
+            "modifier": 0,
+            "attributeStone": false
+        }
+    ],
+    "rewardOrder": [
+        5,
+        0,
+        1,
+        7,
+        8,
+        9,
+        10,
+        2,
+        4,
+        11,
+        3,
+        12,
+        13,
+        14,
+        15
+    ]
+}

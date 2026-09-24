@@ -1,0 +1,784 @@
+{
+    "schemaVersion": 1,
+    "weapons": [
+        {
+            "id": "None",
+            "nameKey": "weapon.None.name",
+            "name": "Sem arma",
+            "legacyWeapon": 0,
+            "family": 0,
+            "handedness": 0,
+            "visualRepresentative": 0,
+            "canStore": false
+        },
+        {
+            "id": "Sword",
+            "nameKey": "weapon.Sword.name",
+            "name": "Espada",
+            "legacyWeapon": 1,
+            "family": 1,
+            "handedness": 0,
+            "visualRepresentative": 1,
+            "canStore": false
+        },
+        {
+            "id": "Spear",
+            "nameKey": "weapon.Spear.name",
+            "name": "Lança",
+            "legacyWeapon": 2,
+            "family": 4,
+            "handedness": 2,
+            "visualRepresentative": 2,
+            "canStore": false
+        },
+        {
+            "id": "Bow",
+            "nameKey": "weapon.Bow.name",
+            "name": "Arco",
+            "legacyWeapon": 3,
+            "family": 5,
+            "handedness": 1,
+            "visualRepresentative": 3,
+            "canStore": false
+        },
+        {
+            "id": "Staff",
+            "nameKey": "weapon.Staff.name",
+            "name": "Cajado",
+            "legacyWeapon": 4,
+            "family": 8,
+            "handedness": 1,
+            "visualRepresentative": 4,
+            "canStore": false
+        },
+        {
+            "id": "Mace",
+            "nameKey": "weapon.Mace.name",
+            "name": "Maça",
+            "legacyWeapon": 5,
+            "family": 7,
+            "handedness": 0,
+            "visualRepresentative": 5,
+            "canStore": false
+        },
+        {
+            "id": "ShortSword",
+            "nameKey": "weapon.ShortSword.name",
+            "name": "Espada curta",
+            "legacyWeapon": 6,
+            "family": 1,
+            "handedness": 0,
+            "visualRepresentative": 6,
+            "canStore": true
+        },
+        {
+            "id": "LongSword",
+            "nameKey": "weapon.LongSword.name",
+            "name": "Espada longa",
+            "legacyWeapon": 7,
+            "family": 1,
+            "handedness": 2,
+            "visualRepresentative": 7,
+            "canStore": false
+        },
+        {
+            "id": "Axe",
+            "nameKey": "weapon.Axe.name",
+            "name": "Machado",
+            "legacyWeapon": 8,
+            "family": 3,
+            "handedness": 2,
+            "visualRepresentative": 8,
+            "canStore": false
+        },
+        {
+            "id": "Shield",
+            "nameKey": "weapon.Shield.name",
+            "name": "Escudo",
+            "legacyWeapon": 9,
+            "family": 10,
+            "handedness": 0,
+            "visualRepresentative": 9,
+            "canStore": false
+        },
+        {
+            "id": "Dagger",
+            "nameKey": "weapon.Dagger.name",
+            "name": "Adaga",
+            "legacyWeapon": 10,
+            "family": 2,
+            "handedness": 0,
+            "visualRepresentative": 10,
+            "canStore": true
+        },
+        {
+            "id": "Crossbow",
+            "nameKey": "weapon.Crossbow.name",
+            "name": "Besta",
+            "legacyWeapon": 11,
+            "family": 6,
+            "handedness": 1,
+            "visualRepresentative": 11,
+            "canStore": false
+        },
+        {
+            "id": "Warhammer",
+            "nameKey": "weapon.Warhammer.name",
+            "name": "Martelo de guerra",
+            "legacyWeapon": 12,
+            "family": 7,
+            "handedness": 1,
+            "visualRepresentative": 12,
+            "canStore": false
+        },
+        {
+            "id": "ShortSpear",
+            "nameKey": "weapon.ShortSpear.name",
+            "name": "Lança curta",
+            "legacyWeapon": 13,
+            "family": 4,
+            "handedness": 0,
+            "visualRepresentative": 2,
+            "canStore": true
+        },
+        {
+            "id": "Katana",
+            "nameKey": "weapon.Katana.name",
+            "name": "Katana",
+            "legacyWeapon": 14,
+            "family": 1,
+            "handedness": 2,
+            "visualRepresentative": 1,
+            "canStore": false
+        },
+        {
+            "id": "Wakizashi",
+            "nameKey": "weapon.Wakizashi.name",
+            "name": "Wakizashi",
+            "legacyWeapon": 15,
+            "family": 1,
+            "handedness": 0,
+            "visualRepresentative": 6,
+            "canStore": true
+        },
+        {
+            "id": "Jian",
+            "nameKey": "weapon.Jian.name",
+            "name": "Jian",
+            "legacyWeapon": 16,
+            "family": 1,
+            "handedness": 0,
+            "visualRepresentative": 1,
+            "canStore": false
+        },
+        {
+            "id": "Dao",
+            "nameKey": "weapon.Dao.name",
+            "name": "Dao",
+            "legacyWeapon": 17,
+            "family": 1,
+            "handedness": 0,
+            "visualRepresentative": 1,
+            "canStore": false
+        },
+        {
+            "id": "Nodachi",
+            "nameKey": "weapon.Nodachi.name",
+            "name": "Nodachi",
+            "legacyWeapon": 18,
+            "family": 1,
+            "handedness": 1,
+            "visualRepresentative": 7,
+            "canStore": false
+        },
+        {
+            "id": "Rapier",
+            "nameKey": "weapon.Rapier.name",
+            "name": "Rapieira",
+            "legacyWeapon": 19,
+            "family": 1,
+            "handedness": 0,
+            "visualRepresentative": 1,
+            "canStore": false
+        },
+        {
+            "id": "Scimitar",
+            "nameKey": "weapon.Scimitar.name",
+            "name": "Cimitarra",
+            "legacyWeapon": 20,
+            "family": 1,
+            "handedness": 0,
+            "visualRepresentative": 1,
+            "canStore": false
+        },
+        {
+            "id": "Falchion",
+            "nameKey": "weapon.Falchion.name",
+            "name": "Falcata",
+            "legacyWeapon": 21,
+            "family": 1,
+            "handedness": 0,
+            "visualRepresentative": 1,
+            "canStore": false
+        },
+        {
+            "id": "Kukri",
+            "nameKey": "weapon.Kukri.name",
+            "name": "Kukri",
+            "legacyWeapon": 22,
+            "family": 2,
+            "handedness": 0,
+            "visualRepresentative": 10,
+            "canStore": true
+        },
+        {
+            "id": "Naginata",
+            "nameKey": "weapon.Naginata.name",
+            "name": "Naginata",
+            "legacyWeapon": 23,
+            "family": 4,
+            "handedness": 2,
+            "visualRepresentative": 2,
+            "canStore": false
+        },
+        {
+            "id": "Glaive",
+            "nameKey": "weapon.Glaive.name",
+            "name": "Glaive",
+            "legacyWeapon": 24,
+            "family": 4,
+            "handedness": 1,
+            "visualRepresentative": 2,
+            "canStore": false
+        },
+        {
+            "id": "Halberd",
+            "nameKey": "weapon.Halberd.name",
+            "name": "Alabarda",
+            "legacyWeapon": 25,
+            "family": 4,
+            "handedness": 1,
+            "visualRepresentative": 2,
+            "canStore": false
+        },
+        {
+            "id": "Pike",
+            "nameKey": "weapon.Pike.name",
+            "name": "Pique",
+            "legacyWeapon": 26,
+            "family": 4,
+            "handedness": 1,
+            "visualRepresentative": 2,
+            "canStore": false
+        },
+        {
+            "id": "Guandao",
+            "nameKey": "weapon.Guandao.name",
+            "name": "Guandao",
+            "legacyWeapon": 27,
+            "family": 4,
+            "handedness": 1,
+            "visualRepresentative": 2,
+            "canStore": false
+        },
+        {
+            "id": "Trident",
+            "nameKey": "weapon.Trident.name",
+            "name": "Tridente",
+            "legacyWeapon": 28,
+            "family": 4,
+            "handedness": 2,
+            "visualRepresentative": 2,
+            "canStore": false
+        },
+        {
+            "id": "Javelin",
+            "nameKey": "weapon.Javelin.name",
+            "name": "Azagaia",
+            "legacyWeapon": 29,
+            "family": 4,
+            "handedness": 0,
+            "visualRepresentative": 13,
+            "canStore": true
+        },
+        {
+            "id": "RecurveBow",
+            "nameKey": "weapon.RecurveBow.name",
+            "name": "Arco recurvo",
+            "legacyWeapon": 30,
+            "family": 5,
+            "handedness": 1,
+            "visualRepresentative": 3,
+            "canStore": false
+        },
+        {
+            "id": "Longbow",
+            "nameKey": "weapon.Longbow.name",
+            "name": "Arco longo",
+            "legacyWeapon": 31,
+            "family": 5,
+            "handedness": 1,
+            "visualRepresentative": 3,
+            "canStore": false
+        },
+        {
+            "id": "CompositeBow",
+            "nameKey": "weapon.CompositeBow.name",
+            "name": "Arco composto",
+            "legacyWeapon": 32,
+            "family": 5,
+            "handedness": 1,
+            "visualRepresentative": 3,
+            "canStore": false
+        },
+        {
+            "id": "RepeatingCrossbow",
+            "nameKey": "weapon.RepeatingCrossbow.name",
+            "name": "Besta de repetição",
+            "legacyWeapon": 33,
+            "family": 6,
+            "handedness": 1,
+            "visualRepresentative": 11,
+            "canStore": false
+        },
+        {
+            "id": "Flail",
+            "nameKey": "weapon.Flail.name",
+            "name": "Mangual",
+            "legacyWeapon": 34,
+            "family": 7,
+            "handedness": 0,
+            "visualRepresentative": 5,
+            "canStore": false
+        },
+        {
+            "id": "Club",
+            "nameKey": "weapon.Club.name",
+            "name": "Clava",
+            "legacyWeapon": 35,
+            "family": 7,
+            "handedness": 0,
+            "visualRepresentative": 5,
+            "canStore": false
+        },
+        {
+            "id": "Kanabo",
+            "nameKey": "weapon.Kanabo.name",
+            "name": "Kanabō",
+            "legacyWeapon": 36,
+            "family": 7,
+            "handedness": 2,
+            "visualRepresentative": 12,
+            "canStore": false
+        },
+        {
+            "id": "GreatAxe",
+            "nameKey": "weapon.GreatAxe.name",
+            "name": "Machado grande",
+            "legacyWeapon": 37,
+            "family": 3,
+            "handedness": 2,
+            "visualRepresentative": 8,
+            "canStore": false
+        },
+        {
+            "id": "Tomahawk",
+            "nameKey": "weapon.Tomahawk.name",
+            "name": "Tomahawk",
+            "legacyWeapon": 38,
+            "family": 3,
+            "handedness": 0,
+            "visualRepresentative": 8,
+            "canStore": true
+        },
+        {
+            "id": "Musket",
+            "nameKey": "weapon.Musket.name",
+            "name": "Mosquete",
+            "legacyWeapon": 39,
+            "family": 9,
+            "handedness": 1,
+            "visualRepresentative": 11,
+            "canStore": false
+        },
+        {
+            "id": "Pistol",
+            "nameKey": "weapon.Pistol.name",
+            "name": "Pistola",
+            "legacyWeapon": 40,
+            "family": 9,
+            "handedness": 0,
+            "visualRepresentative": 11,
+            "canStore": true
+        },
+        {
+            "id": "Rifle",
+            "nameKey": "weapon.Rifle.name",
+            "name": "Rifle",
+            "legacyWeapon": 41,
+            "family": 9,
+            "handedness": 1,
+            "visualRepresentative": 11,
+            "canStore": false
+        },
+        {
+            "id": "Chakram",
+            "nameKey": "weapon.Chakram.name",
+            "name": "Chakram",
+            "legacyWeapon": 42,
+            "family": 11,
+            "handedness": 0,
+            "visualRepresentative": 10,
+            "canStore": false
+        },
+        {
+            "id": "Wand",
+            "nameKey": "weapon.Wand.name",
+            "name": "Varinha",
+            "legacyWeapon": 43,
+            "family": 8,
+            "handedness": 0,
+            "visualRepresentative": 4,
+            "canStore": true
+        },
+        {
+            "id": "Grimoire",
+            "nameKey": "weapon.Grimoire.name",
+            "name": "Grimório",
+            "legacyWeapon": 44,
+            "family": 8,
+            "handedness": 1,
+            "visualRepresentative": 4,
+            "canStore": false
+        },
+        {
+            "id": "Seax",
+            "nameKey": "weapon.Seax.name",
+            "name": "Seax",
+            "legacyWeapon": 45,
+            "family": 2,
+            "handedness": 0,
+            "visualRepresentative": 10,
+            "canStore": true
+        },
+        {
+            "id": "DaneAxe",
+            "nameKey": "weapon.DaneAxe.name",
+            "name": "Machado dinamarquês",
+            "legacyWeapon": 46,
+            "family": 3,
+            "handedness": 1,
+            "visualRepresentative": 8,
+            "canStore": false
+        },
+        {
+            "id": "HookSword",
+            "nameKey": "weapon.HookSword.name",
+            "name": "Espada-gancho",
+            "legacyWeapon": 47,
+            "family": 1,
+            "handedness": 0,
+            "visualRepresentative": 1,
+            "canStore": false
+        },
+        {
+            "id": "MeteorHammer",
+            "nameKey": "weapon.MeteorHammer.name",
+            "name": "Martelo meteoro",
+            "legacyWeapon": 48,
+            "family": 7,
+            "handedness": 0,
+            "visualRepresentative": 5,
+            "canStore": false
+        },
+        {
+            "id": "MorningStar",
+            "nameKey": "weapon.MorningStar.name",
+            "name": "Maça-estrela",
+            "legacyWeapon": 49,
+            "family": 7,
+            "handedness": 0,
+            "visualRepresentative": 5,
+            "canStore": false
+        },
+        {
+            "id": "Zweihander",
+            "nameKey": "weapon.Zweihander.name",
+            "name": "Zweihänder",
+            "legacyWeapon": 50,
+            "family": 1,
+            "handedness": 1,
+            "visualRepresentative": 1,
+            "canStore": false
+        },
+        {
+            "id": "Sabre",
+            "nameKey": "weapon.Sabre.name",
+            "name": "Sabre",
+            "legacyWeapon": 51,
+            "family": 1,
+            "handedness": 0,
+            "visualRepresentative": 1,
+            "canStore": false
+        },
+        {
+            "id": "Khopesh",
+            "nameKey": "weapon.Khopesh.name",
+            "name": "Khopesh",
+            "legacyWeapon": 52,
+            "family": 1,
+            "handedness": 0,
+            "visualRepresentative": 1,
+            "canStore": false
+        },
+        {
+            "id": "Kopis",
+            "nameKey": "weapon.Kopis.name",
+            "name": "Kopis",
+            "legacyWeapon": 53,
+            "family": 1,
+            "handedness": 0,
+            "visualRepresentative": 1,
+            "canStore": false
+        },
+        {
+            "id": "WarScythe",
+            "nameKey": "weapon.WarScythe.name",
+            "name": "Foice de guerra",
+            "legacyWeapon": 54,
+            "family": 4,
+            "handedness": 1,
+            "visualRepresentative": 2,
+            "canStore": false
+        },
+        {
+            "id": "Sling",
+            "nameKey": "weapon.Sling.name",
+            "name": "Funda",
+            "legacyWeapon": 55,
+            "family": 5,
+            "handedness": 0,
+            "visualRepresentative": 3,
+            "canStore": true
+        },
+        {
+            "id": "Blowgun",
+            "nameKey": "weapon.Blowgun.name",
+            "name": "Zarabatana",
+            "legacyWeapon": 56,
+            "family": 5,
+            "handedness": 0,
+            "visualRepresentative": 3,
+            "canStore": true
+        }
+    ],
+    "armors": [
+        {
+            "id": "None",
+            "nameKey": "armor.None.name",
+            "name": "Sem armadura",
+            "legacyArmor": 0,
+            "family": 0,
+            "defense": 0,
+            "speedPenalty": 0.05000000074505806
+        },
+        {
+            "id": "Cloth",
+            "nameKey": "armor.Cloth.name",
+            "name": "Vestes de tecido",
+            "legacyArmor": 1,
+            "family": 1,
+            "defense": 0,
+            "speedPenalty": 0.05000000074505806
+        },
+        {
+            "id": "Leather",
+            "nameKey": "armor.Leather.name",
+            "name": "Armadura de couro",
+            "legacyArmor": 2,
+            "family": 3,
+            "defense": 0,
+            "speedPenalty": 0.05000000074505806
+        },
+        {
+            "id": "Plate",
+            "nameKey": "armor.Plate.name",
+            "name": "Armadura de placas",
+            "legacyArmor": 3,
+            "family": 8,
+            "defense": 0,
+            "speedPenalty": 0.05000000074505806
+        },
+        {
+            "id": "Padded",
+            "nameKey": "armor.Padded.name",
+            "name": "Gibão acolchoado",
+            "legacyArmor": 4,
+            "family": 2,
+            "defense": 2,
+            "speedPenalty": 0.05000000074505806
+        },
+        {
+            "id": "Chainmail",
+            "nameKey": "armor.Chainmail.name",
+            "name": "Cota de malha",
+            "legacyArmor": 5,
+            "family": 4,
+            "defense": 4,
+            "speedPenalty": 0.30000001192092898
+        },
+        {
+            "id": "Scale",
+            "nameKey": "armor.Scale.name",
+            "name": "Armadura de escamas",
+            "legacyArmor": 6,
+            "family": 5,
+            "defense": 5,
+            "speedPenalty": 0.41999998688697817
+        },
+        {
+            "id": "Lamellar",
+            "nameKey": "armor.Lamellar.name",
+            "name": "Armadura lamelar",
+            "legacyArmor": 7,
+            "family": 6,
+            "defense": 5,
+            "speedPenalty": 0.41999998688697817
+        },
+        {
+            "id": "Brigandine",
+            "nameKey": "armor.Brigandine.name",
+            "name": "Brigandina",
+            "legacyArmor": 8,
+            "family": 7,
+            "defense": 5,
+            "speedPenalty": 0.41999998688697817
+        },
+        {
+            "id": "Samurai",
+            "nameKey": "armor.Samurai.name",
+            "name": "Armadura samurai",
+            "legacyArmor": 9,
+            "family": 9,
+            "defense": 6,
+            "speedPenalty": 0.47999998927116396
+        },
+        {
+            "id": "ArcaneRobe",
+            "nameKey": "armor.ArcaneRobe.name",
+            "name": "Vestes arcanas",
+            "legacyArmor": 10,
+            "family": 10,
+            "defense": 2,
+            "speedPenalty": 0.05000000074505806
+        },
+        {
+            "id": "ModernVest",
+            "nameKey": "armor.ModernVest.name",
+            "name": "Colete balístico",
+            "legacyArmor": 11,
+            "family": 11,
+            "defense": 5,
+            "speedPenalty": 0.20000000298023225
+        },
+        {
+            "id": "Gambeson",
+            "nameKey": "armor.Gambeson.name",
+            "name": "Gambeson",
+            "legacyArmor": 12,
+            "family": 2,
+            "defense": 2,
+            "speedPenalty": 0.05000000074505806
+        },
+        {
+            "id": "Hauberk",
+            "nameKey": "armor.Hauberk.name",
+            "name": "Hauberk",
+            "legacyArmor": 13,
+            "family": 4,
+            "defense": 4,
+            "speedPenalty": 0.30000001192092898
+        },
+        {
+            "id": "CoatOfPlates",
+            "nameKey": "armor.CoatOfPlates.name",
+            "name": "Cota de placas",
+            "legacyArmor": 14,
+            "family": 7,
+            "defense": 5,
+            "speedPenalty": 0.41999998688697817
+        },
+        {
+            "id": "MirrorArmor",
+            "nameKey": "armor.MirrorArmor.name",
+            "name": "Armadura de espelhos",
+            "legacyArmor": 15,
+            "family": 5,
+            "defense": 5,
+            "speedPenalty": 0.41999998688697817
+        },
+        {
+            "id": "MountainPattern",
+            "nameKey": "armor.MountainPattern.name",
+            "name": "Armadura padrão montanha",
+            "legacyArmor": 16,
+            "family": 5,
+            "defense": 5,
+            "speedPenalty": 0.41999998688697817
+        },
+        {
+            "id": "DoMaru",
+            "nameKey": "armor.DoMaru.name",
+            "name": "Dō-maru",
+            "legacyArmor": 17,
+            "family": 9,
+            "defense": 6,
+            "speedPenalty": 0.47999998927116396
+        },
+        {
+            "id": "OYoroi",
+            "nameKey": "armor.OYoroi.name",
+            "name": "Ō-yoroi",
+            "legacyArmor": 18,
+            "family": 9,
+            "defense": 6,
+            "speedPenalty": 0.47999998927116396
+        },
+        {
+            "id": "Linothorax",
+            "nameKey": "armor.Linothorax.name",
+            "name": "Linotórax",
+            "legacyArmor": 19,
+            "family": 2,
+            "defense": 2,
+            "speedPenalty": 0.05000000074505806
+        },
+        {
+            "id": "LoricaSegmentata",
+            "nameKey": "armor.LoricaSegmentata.name",
+            "name": "Lorica segmentata",
+            "legacyArmor": 20,
+            "family": 8,
+            "defense": 0,
+            "speedPenalty": 0.05000000074505806
+        },
+        {
+            "id": "Cuirass",
+            "nameKey": "armor.Cuirass.name",
+            "name": "Couraça",
+            "legacyArmor": 21,
+            "family": 8,
+            "defense": 0,
+            "speedPenalty": 0.05000000074505806
+        },
+        {
+            "id": "PlateCarrier",
+            "nameKey": "armor.PlateCarrier.name",
+            "name": "Porta-placas tático",
+            "legacyArmor": 22,
+            "family": 11,
+            "defense": 5,
+            "speedPenalty": 0.20000000298023225
+        }
+    ]
+}

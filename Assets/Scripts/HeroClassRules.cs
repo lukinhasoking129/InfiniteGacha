@@ -7,6 +7,14 @@ using System;
 public static class HeroClassRules
 {
     public const int CurrentVersion = 1;
+    static readonly HeroClassCatalogDocument catalog = ContentCatalogLoader.Load<HeroClassCatalogDocument>(
+        "Content/v1/hero-classes", 1);
+
+    static string Label(LocalizedContentLabel[] labels, int index, string fallback)
+    {
+        return labels != null && index >= 0 && index < labels.Length && labels[index] != null ?
+            labels[index].text : fallback;
+    }
 
     public static void Ensure(HeroInstance hero)
     {
@@ -29,7 +37,7 @@ public static class HeroClassRules
     public static string DisplayClass(HeroInstance hero)
     {
         Ensure(hero);
-        return hero == null || string.IsNullOrWhiteSpace(hero.heroClassName) ? "Novato" : hero.heroClassName;
+        return hero == null || string.IsNullOrWhiteSpace(hero.heroClassName) ? catalog.novice.text : hero.heroClassName;
     }
 
     static string Generate(HeroInstance hero)
@@ -37,24 +45,27 @@ public static class HeroClassRules
         if (hero.starGrade <= 2)
         {
             if (!hero.isCombatant && !string.IsNullOrWhiteSpace(hero.profession)) return hero.profession;
-            return hero.starGrade <= 1 ? "Novato" : "Aprendiz";
+            return hero.starGrade <= 1 ? catalog.novice.text : catalog.apprentice.text;
         }
 
         HeroWeapon weapon = hero.weapon == HeroWeapon.None ? PreferredAffinityWeapon(hero) : hero.weapon;
         string foundation;
-        switch (EquipmentTaxonomyRules.Family(weapon))
+        WeaponFamily family = EquipmentTaxonomyRules.Family(weapon);
+        switch (family)
         {
-            case WeaponFamily.Sword: foundation = hero.squadDuty == HeroSquadDuty.Defender ? "Guardião de Lâmina" : "Espadachim"; break;
-            case WeaponFamily.Dagger: foundation = hero.squadDuty == HeroSquadDuty.Scout ? "Infiltrador" : "Combatente de Adaga"; break;
-            case WeaponFamily.Axe: foundation = "Guerreiro do Machado"; break;
-            case WeaponFamily.Polearm: foundation = weapon == HeroWeapon.Naginata || weapon == HeroWeapon.Guandao ? "Guardião de Haste" : "Lanceiro"; break;
-            case WeaponFamily.Bow: foundation = "Arqueiro"; break;
-            case WeaponFamily.Crossbow: foundation = "Besteiro"; break;
-            case WeaponFamily.Firearm: foundation = "Atirador"; break;
-            case WeaponFamily.Impact: foundation = hero.squadDuty == HeroSquadDuty.Defender ? "Quebra-Linhas" : "Combatente de Impacto"; break;
-            case WeaponFamily.Staff: foundation = hero.magicAffinity == MagicAffinity.None ? "Monge do Cajado" : MagicFoundation(hero.magicAffinity); break;
-            case WeaponFamily.Shield: foundation = "Guardião de Escudo"; break;
-            case WeaponFamily.Thrown: foundation = "Arremessador"; break;
+            case WeaponFamily.Sword: foundation = hero.squadDuty == HeroSquadDuty.Defender ?
+                catalog.swordDefender.text : Label(catalog.families, (int)family, "Espadachim"); break;
+            case WeaponFamily.Dagger: foundation = hero.squadDuty == HeroSquadDuty.Scout ?
+                catalog.daggerScout.text : Label(catalog.families, (int)family, "Combatente de Adaga"); break;
+            case WeaponFamily.Polearm: foundation = weapon == HeroWeapon.Naginata || weapon == HeroWeapon.Guandao ?
+                catalog.polearmSpecial.text : Label(catalog.families, (int)family, "Lanceiro"); break;
+            case WeaponFamily.Impact: foundation = hero.squadDuty == HeroSquadDuty.Defender ?
+                catalog.impactDefender.text : Label(catalog.families, (int)family, "Combatente de Impacto"); break;
+            case WeaponFamily.Staff: foundation = hero.magicAffinity == MagicAffinity.None ?
+                catalog.staffWithoutMagic.text : MagicFoundation(hero.magicAffinity); break;
+            case WeaponFamily.Axe: case WeaponFamily.Bow: case WeaponFamily.Crossbow:
+            case WeaponFamily.Firearm: case WeaponFamily.Shield: case WeaponFamily.Thrown:
+                foundation = Label(catalog.families, (int)family, "Combatente"); break;
             default: foundation = RoleFoundation(hero.role); break;
         }
 
@@ -85,40 +96,24 @@ public static class HeroClassRules
 
     static string RoleFoundation(HeroRole role)
     {
-        switch (role)
-        {
-            case HeroRole.Guardian: return "Vanguardeiro";
-            case HeroRole.Duelist: return "Duelista";
-            case HeroRole.Ranger: return "Batedor";
-            case HeroRole.Arcanist: return "Arcanista";
-            case HeroRole.Support: return "Apoiador";
-            default: return "Combatente";
-        }
+        return Label(catalog.roles, (int)role, "Combatente");
     }
 
     static string MagicFoundation(MagicAffinity affinity)
     {
-        switch (affinity)
-        {
-            case MagicAffinity.Fire: return "Mago do Fogo";
-            case MagicAffinity.Water: return "Mago das Marés";
-            case MagicAffinity.Wind: return "Mago dos Ventos";
-            case MagicAffinity.Earth: return "Mago da Terra";
-            case MagicAffinity.Space: return "Mago Espacial";
-            case MagicAffinity.Shadow: return "Mago das Sombras";
-            case MagicAffinity.Light: return "Mago da Luz";
-            case MagicAffinity.Support: return "Tecelão de Suporte";
-            default: return "Manipulador Arcano";
-        }
+        return Label(catalog.magic, (int)affinity, "Manipulador Arcano");
     }
 
     static string DisciplineQualifier(HeroInstance hero)
     {
         int max = Math.Max(hero.strength, Math.Max(hero.intelligence, Math.Max(hero.resistance, hero.agility)));
-        if (max == hero.intelligence) return hero.squadDuty == HeroSquadDuty.Controller ? "Tático" : "Rúnico";
-        if (max == hero.resistance) return hero.squadDuty == HeroSquadDuty.Defender ? "Inabalável" : "Resiliente";
-        if (max == hero.agility) return hero.squadDuty == HeroSquadDuty.Scout ? "Errante" : "Ágil";
-        return hero.squadDuty == HeroSquadDuty.Striker ? "de Ruptura" : "de Assalto";
+        if (max == hero.intelligence) return hero.squadDuty == HeroSquadDuty.Controller ?
+            catalog.intelligenceController.text : catalog.intelligenceOther.text;
+        if (max == hero.resistance) return hero.squadDuty == HeroSquadDuty.Defender ?
+            catalog.resistanceDefender.text : catalog.resistanceOther.text;
+        if (max == hero.agility) return hero.squadDuty == HeroSquadDuty.Scout ?
+            catalog.agilityScout.text : catalog.agilityOther.text;
+        return hero.squadDuty == HeroSquadDuty.Striker ? catalog.strengthStriker.text : catalog.strengthOther.text;
     }
 
     static string AbilityQualifier(HeroInstance hero)

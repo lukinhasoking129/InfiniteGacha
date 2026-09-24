@@ -10,58 +10,31 @@ public enum ArmorFamily { None, Cloth, Padded, Leather, Mail, Scale, Lamellar, B
 /// </summary>
 public static class EquipmentTaxonomyRules
 {
+    static readonly EquipmentTaxonomyDocument catalog = ContentCatalogLoader.Load<EquipmentTaxonomyDocument>(
+        "Content/v1/equipment-taxonomy", 1);
+
+    static WeaponCatalogRecord Weapon(HeroWeapon weapon)
+    {
+        int index = (int)weapon;
+        return index >= 0 && index < catalog.weapons.Length ? catalog.weapons[index] : null;
+    }
+
+    static ArmorCatalogRecord Armor(HeroArmor armor)
+    {
+        int index = (int)armor;
+        return index >= 0 && index < catalog.armors.Length ? catalog.armors[index] : null;
+    }
+
     public static WeaponFamily Family(HeroWeapon weapon)
     {
-        switch (weapon)
-        {
-            case HeroWeapon.Sword: case HeroWeapon.ShortSword: case HeroWeapon.LongSword: case HeroWeapon.Katana:
-            case HeroWeapon.Wakizashi: case HeroWeapon.Jian: case HeroWeapon.Dao: case HeroWeapon.Nodachi:
-            case HeroWeapon.Rapier: case HeroWeapon.Scimitar: case HeroWeapon.Falchion: return WeaponFamily.Sword;
-            case HeroWeapon.Dagger: case HeroWeapon.Kukri: case HeroWeapon.Seax: return WeaponFamily.Dagger;
-            case HeroWeapon.Axe: case HeroWeapon.GreatAxe: case HeroWeapon.Tomahawk: case HeroWeapon.DaneAxe: return WeaponFamily.Axe;
-            case HeroWeapon.Spear: case HeroWeapon.ShortSpear: case HeroWeapon.Naginata: case HeroWeapon.Glaive:
-            case HeroWeapon.Halberd: case HeroWeapon.Pike: case HeroWeapon.Guandao: case HeroWeapon.Trident:
-            case HeroWeapon.Javelin: case HeroWeapon.WarScythe: return WeaponFamily.Polearm;
-            case HeroWeapon.Bow: case HeroWeapon.RecurveBow: case HeroWeapon.Longbow: case HeroWeapon.CompositeBow:
-            case HeroWeapon.Sling: case HeroWeapon.Blowgun: return WeaponFamily.Bow;
-            case HeroWeapon.Crossbow: case HeroWeapon.RepeatingCrossbow: return WeaponFamily.Crossbow;
-            case HeroWeapon.Mace: case HeroWeapon.Warhammer: case HeroWeapon.Flail: case HeroWeapon.Club:
-            case HeroWeapon.Kanabo: case HeroWeapon.MeteorHammer: case HeroWeapon.MorningStar: return WeaponFamily.Impact;
-            case HeroWeapon.Staff: case HeroWeapon.Wand: case HeroWeapon.Grimoire: return WeaponFamily.Staff;
-            case HeroWeapon.Musket: case HeroWeapon.Pistol: case HeroWeapon.Rifle: return WeaponFamily.Firearm;
-            case HeroWeapon.Shield: return WeaponFamily.Shield;
-            case HeroWeapon.Chakram: return WeaponFamily.Thrown;
-            case HeroWeapon.HookSword: case HeroWeapon.Zweihander: case HeroWeapon.Sabre:
-            case HeroWeapon.Khopesh: case HeroWeapon.Kopis: return WeaponFamily.Sword;
-            default: return WeaponFamily.None;
-        }
+        WeaponCatalogRecord definition = Weapon(weapon);
+        return definition == null ? WeaponFamily.None : (WeaponFamily)definition.family;
     }
 
     public static ArmorFamily Family(HeroArmor armor)
     {
-        switch (armor)
-        {
-            case HeroArmor.Cloth: return ArmorFamily.Cloth;
-            case HeroArmor.Padded: return ArmorFamily.Padded;
-            case HeroArmor.Leather: return ArmorFamily.Leather;
-            case HeroArmor.Chainmail: return ArmorFamily.Mail;
-            case HeroArmor.Scale: return ArmorFamily.Scale;
-            case HeroArmor.Lamellar: return ArmorFamily.Lamellar;
-            case HeroArmor.Brigandine: return ArmorFamily.Brigandine;
-            case HeroArmor.Plate: return ArmorFamily.Plate;
-            case HeroArmor.Samurai: return ArmorFamily.Samurai;
-            case HeroArmor.ArcaneRobe: return ArmorFamily.Arcane;
-            case HeroArmor.ModernVest: return ArmorFamily.Modern;
-            case HeroArmor.Gambeson: return ArmorFamily.Padded;
-            case HeroArmor.Hauberk: return ArmorFamily.Mail;
-            case HeroArmor.CoatOfPlates: return ArmorFamily.Brigandine;
-            case HeroArmor.MirrorArmor: case HeroArmor.MountainPattern: return ArmorFamily.Scale;
-            case HeroArmor.DoMaru: case HeroArmor.OYoroi: return ArmorFamily.Samurai;
-            case HeroArmor.Linothorax: return ArmorFamily.Padded;
-            case HeroArmor.LoricaSegmentata: case HeroArmor.Cuirass: return ArmorFamily.Plate;
-            case HeroArmor.PlateCarrier: return ArmorFamily.Modern;
-            default: return ArmorFamily.None;
-        }
+        ArmorCatalogRecord definition = Armor(armor);
+        return definition == null ? ArmorFamily.None : (ArmorFamily)definition.family;
     }
 
     public static HeroWeapon MasteryRepresentative(HeroWeapon weapon)
@@ -85,86 +58,44 @@ public static class EquipmentTaxonomyRules
 
     public static HeroWeapon VisualRepresentative(HeroWeapon weapon)
     {
-        switch (Family(weapon))
-        {
-            case WeaponFamily.Dagger: case WeaponFamily.Thrown: return HeroWeapon.Dagger;
-            case WeaponFamily.Axe: return HeroWeapon.Axe;
-            case WeaponFamily.Polearm: return weapon == HeroWeapon.Javelin ? HeroWeapon.ShortSpear : HeroWeapon.Spear;
-            case WeaponFamily.Bow: return HeroWeapon.Bow;
-            case WeaponFamily.Crossbow: case WeaponFamily.Firearm: return HeroWeapon.Crossbow;
-            case WeaponFamily.Impact: return weapon == HeroWeapon.Warhammer || weapon == HeroWeapon.Kanabo ? HeroWeapon.Warhammer : HeroWeapon.Mace;
-            case WeaponFamily.Staff: return HeroWeapon.Staff;
-            case WeaponFamily.Shield: return HeroWeapon.Shield;
-            case WeaponFamily.Sword:
-                if (weapon == HeroWeapon.Nodachi) return HeroWeapon.LongSword;
-                if (weapon == HeroWeapon.Wakizashi) return HeroWeapon.ShortSword;
-                if (weapon == HeroWeapon.LongSword || weapon == HeroWeapon.ShortSword) return weapon;
-                return HeroWeapon.Sword;
-            default: return weapon;
-        }
+        WeaponCatalogRecord definition = Weapon(weapon);
+        return definition == null ? weapon : (HeroWeapon)definition.visualRepresentative;
     }
 
     public static string WeaponName(HeroWeapon weapon)
     {
-        string[] names = { "Sem arma", "Espada", "Lança", "Arco", "Cajado", "Maça", "Espada curta", "Espada longa", "Machado", "Escudo", "Adaga", "Besta", "Martelo de guerra", "Lança curta",
-            "Katana", "Wakizashi", "Jian", "Dao", "Nodachi", "Rapieira", "Cimitarra", "Falcata", "Kukri", "Naginata", "Glaive", "Alabarda", "Pique", "Guandao", "Tridente", "Azagaia", "Arco recurvo", "Arco longo", "Arco composto", "Besta de repetição", "Mangual", "Clava", "Kanabō", "Machado grande", "Tomahawk", "Mosquete", "Pistola", "Rifle", "Chakram", "Varinha", "Grimório", "Seax", "Machado dinamarquês", "Espada-gancho", "Martelo meteoro", "Maça-estrela", "Zweihänder", "Sabre", "Khopesh", "Kopis", "Foice de guerra", "Funda", "Zarabatana" };
-        int index = (int)weapon;
-        return index >= 0 && index < names.Length ? names[index] : "Arma desconhecida";
+        WeaponCatalogRecord definition = Weapon(weapon);
+        return definition == null ? "Arma desconhecida" : definition.name;
     }
 
     public static string ArmorName(HeroArmor armor)
     {
-        string[] names = { "Sem armadura", "Vestes de tecido", "Armadura de couro", "Armadura de placas", "Gibão acolchoado", "Cota de malha", "Armadura de escamas", "Armadura lamelar", "Brigandina", "Armadura samurai", "Vestes arcanas", "Colete balístico", "Gambeson", "Hauberk", "Cota de placas", "Armadura de espelhos", "Armadura padrão montanha", "Dō-maru", "Ō-yoroi", "Linotórax", "Lorica segmentata", "Couraça", "Porta-placas tático" };
-        int index = (int)armor;
-        return index >= 0 && index < names.Length ? names[index] : "Armadura desconhecida";
+        ArmorCatalogRecord definition = Armor(armor);
+        return definition == null ? "Armadura desconhecida" : definition.name;
     }
 
     public static WeaponHandedness Handedness(HeroWeapon weapon)
     {
-        switch (weapon)
-        {
-            case HeroWeapon.Bow: case HeroWeapon.RecurveBow: case HeroWeapon.Longbow: case HeroWeapon.CompositeBow:
-            case HeroWeapon.Staff: case HeroWeapon.Crossbow: case HeroWeapon.RepeatingCrossbow: case HeroWeapon.Warhammer:
-            case HeroWeapon.Nodachi: case HeroWeapon.Pike: case HeroWeapon.Glaive: case HeroWeapon.Halberd:
-            case HeroWeapon.Guandao: case HeroWeapon.Musket: case HeroWeapon.Rifle: case HeroWeapon.Grimoire:
-            case HeroWeapon.DaneAxe: case HeroWeapon.Zweihander: case HeroWeapon.WarScythe:
-                return WeaponHandedness.TwoHanded;
-            case HeroWeapon.Spear: case HeroWeapon.LongSword: case HeroWeapon.Axe: case HeroWeapon.Katana:
-            case HeroWeapon.Naginata: case HeroWeapon.Trident: case HeroWeapon.GreatAxe: case HeroWeapon.Kanabo:
-                return WeaponHandedness.Versatile;
-            default: return WeaponHandedness.OneHanded;
-        }
+        WeaponCatalogRecord definition = Weapon(weapon);
+        return definition == null ? WeaponHandedness.OneHanded : (WeaponHandedness)definition.handedness;
     }
 
-    public static bool CanStore(HeroWeapon weapon) => weapon == HeroWeapon.Dagger || weapon == HeroWeapon.ShortSword ||
-        weapon == HeroWeapon.ShortSpear || weapon == HeroWeapon.Wakizashi || weapon == HeroWeapon.Kukri ||
-        weapon == HeroWeapon.Javelin || weapon == HeroWeapon.Tomahawk || weapon == HeroWeapon.Pistol || weapon == HeroWeapon.Wand ||
-        weapon == HeroWeapon.Seax || weapon == HeroWeapon.Sling || weapon == HeroWeapon.Blowgun;
+    public static bool CanStore(HeroWeapon weapon)
+    {
+        WeaponCatalogRecord definition = Weapon(weapon);
+        return definition != null && definition.canStore;
+    }
 
     public static int ArmorDefense(HeroArmor armor)
     {
-        switch (Family(armor))
-        {
-            case ArmorFamily.Padded: return 2;
-            case ArmorFamily.Mail: return 4;
-            case ArmorFamily.Scale: case ArmorFamily.Lamellar: case ArmorFamily.Brigandine: return 5;
-            case ArmorFamily.Samurai: return 6;
-            case ArmorFamily.Arcane: return 2;
-            case ArmorFamily.Modern: return 5;
-            default: return 0;
-        }
+        ArmorCatalogRecord definition = Armor(armor);
+        return definition == null ? 0 : definition.defense;
     }
 
     public static float ArmorSpeedPenalty(HeroArmor armor)
     {
-        switch (Family(armor))
-        {
-            case ArmorFamily.Mail: return 0.30f;
-            case ArmorFamily.Scale: case ArmorFamily.Lamellar: case ArmorFamily.Brigandine: return 0.42f;
-            case ArmorFamily.Samurai: return 0.48f;
-            case ArmorFamily.Modern: return 0.20f;
-            default: return 0.05f;
-        }
+        ArmorCatalogRecord definition = Armor(armor);
+        return definition == null ? 0.05f : definition.speedPenalty;
     }
 
     public static void ApplyVariantCombatProfile(HeroWeapon weapon, ref HeroCombatStats stats)

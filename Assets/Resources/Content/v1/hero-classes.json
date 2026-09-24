@@ -1,0 +1,52 @@
+{
+  "schemaVersion": 1,
+  "novice": {"key":"class.novice","text":"Novato"},
+  "apprentice": {"key":"class.apprentice","text":"Aprendiz"},
+  "roles": [
+    {"key":"class.role.vanguard","text":"Combatente"},
+    {"key":"class.role.guardian","text":"Vanguardeiro"},
+    {"key":"class.role.duelist","text":"Duelista"},
+    {"key":"class.role.ranger","text":"Batedor"},
+    {"key":"class.role.arcanist","text":"Arcanista"},
+    {"key":"class.role.support","text":"Apoiador"}
+  ],
+  "magic": [
+    {"key":"class.magic.none","text":"Manipulador Arcano"},
+    {"key":"class.magic.fire","text":"Mago do Fogo"},
+    {"key":"class.magic.water","text":"Mago das Marés"},
+    {"key":"class.magic.wind","text":"Mago dos Ventos"},
+    {"key":"class.magic.earth","text":"Mago da Terra"},
+    {"key":"class.magic.support","text":"Tecelão de Suporte"},
+    {"key":"class.magic.light","text":"Mago da Luz"},
+    {"key":"class.magic.shadow","text":"Mago das Sombras"},
+    {"key":"class.magic.space","text":"Mago Espacial"},
+    {"key":"class.magic.telekinesis","text":"Manipulador Arcano"}
+  ],
+  "families": [
+    {"key":"class.family.none","text":""},
+    {"key":"class.family.sword","text":"Espadachim"},
+    {"key":"class.family.dagger","text":"Combatente de Adaga"},
+    {"key":"class.family.axe","text":"Guerreiro do Machado"},
+    {"key":"class.family.polearm","text":"Lanceiro"},
+    {"key":"class.family.bow","text":"Arqueiro"},
+    {"key":"class.family.crossbow","text":"Besteiro"},
+    {"key":"class.family.impact","text":"Combatente de Impacto"},
+    {"key":"class.family.staff","text":""},
+    {"key":"class.family.firearm","text":"Atirador"},
+    {"key":"class.family.shield","text":"Guardião de Escudo"},
+    {"key":"class.family.thrown","text":"Arremessador"}
+  ],
+  "swordDefender": {"key":"class.swordDefender","text":"Guardião de Lâmina"},
+  "daggerScout": {"key":"class.daggerScout","text":"Infiltrador"},
+  "polearmSpecial": {"key":"class.polearmSpecial","text":"Guardião de Haste"},
+  "impactDefender": {"key":"class.impactDefender","text":"Quebra-Linhas"},
+  "staffWithoutMagic": {"key":"class.staffWithoutMagic","text":"Monge do Cajado"},
+  "intelligenceController": {"key":"class.intelligenceController","text":"Tático"},
+  "intelligenceOther": {"key":"class.intelligenceOther","text":"Rúnico"},
+  "resistanceDefender": {"key":"class.resistanceDefender","text":"Inabalável"},
+  "resistanceOther": {"key":"class.resistanceOther","text":"Resiliente"},
+  "agilityScout": {"key":"class.agilityScout","text":"Errante"},
+  "agilityOther": {"key":"class.agilityOther","text":"Ágil"},
+  "strengthStriker": {"key":"class.strengthStriker","text":"de Ruptura"},
+  "strengthOther": {"key":"class.strengthOther","text":"de Assalto"}
+}
