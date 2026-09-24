@@ -57,7 +57,7 @@ public sealed partial class NexusNavigationUI
         GameSaveData save = GameSaveService.Current;
         NexusBuildingState building = NexusBaseRules.Find(save, staffingBuildingId);
         if (building == null) { CloseStaffing(); return; }
-        NexusBuildingDefinition definition = NexusBuildingCatalog.Get(building.type);
+        NexusBuildingDefinition definition = NexusBuildingCatalog.Get(building);
         staffingTitle.text = "EQUIPE • " + (definition == null ? building.type.ToString() : definition.name).ToUpperInvariant();
         bool workshop = building.type == NexusBuildingType.EquipmentWorkshop;
         staffingDepartmentButton.gameObject.SetActive(workshop);

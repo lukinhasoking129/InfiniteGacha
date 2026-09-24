@@ -115,7 +115,7 @@ public sealed partial class NexusWorldView
         string ignored;
         for (int z = -radius; z <= radius; z++)
             for (int x = -radius; x <= radius; x++)
-                if (NexusBaseRules.CanPlaceAt(currentSave, state.type, x, z, state.rotationQuarterTurns,
+                if (NexusBaseRules.CanPlaceAt(currentSave, NexusBuildingCatalog.Get(state).id, x, z, state.rotationQuarterTurns,
                     moving ? state.instanceId : null, out ignored))
                 {
                     state.gridX = x;
@@ -137,7 +137,7 @@ public sealed partial class NexusWorldView
         previewRoot.localPosition = new Vector3(previewState.gridX * 2.05f, 0.13f, previewState.gridZ * 2.05f);
         previewRoot.localRotation = Quaternion.Euler(0, previewState.rotationQuarterTurns * 90f, 0);
         string ignored;
-        previewValid = NexusBaseRules.CanPlaceAt(currentSave, previewState.type, previewState.gridX, previewState.gridZ,
+        previewValid = NexusBaseRules.CanPlaceAt(currentSave, NexusBuildingCatalog.Get(previewState).id, previewState.gridX, previewState.gridZ,
             previewState.rotationQuarterTurns, moving ? previewState.instanceId : null, out ignored);
         Material ghost = PreviewMaterial(previewValid);
         foreach (Renderer renderer in previewRoot.GetComponentsInChildren<Renderer>(true))

@@ -1,0 +1,317 @@
+{
+    "schemaVersion": 1,
+    "recipes": [
+        {
+            "id": "sword_shield",
+            "firstTag": "sword",
+            "secondTag": "shield",
+            "resultNameKey": "skill.sword_shield.name",
+            "resultName": "Proficiência em espada e escudo básica",
+            "categoryKey": "skill.sword_shield.category",
+            "category": "Proficiência combinada",
+            "descriptionKey": "skill.sword_shield.description",
+            "description": "Permite alternar corte, aparo e cobertura sem abrir a guarda; exige espada e escudo equipados para produzir o efeito completo."
+        },
+        {
+            "id": "spear_shield",
+            "firstTag": "spear",
+            "secondTag": "shield",
+            "resultNameKey": "skill.spear_shield.name",
+            "resultName": "Formação de lança e escudo básica",
+            "categoryKey": "skill.spear_shield.category",
+            "category": "Proficiência combinada",
+            "descriptionKey": "skill.spear_shield.description",
+            "description": "Mantém o inimigo na ponta da lança enquanto o escudo fecha a linha de avanço; melhora controle de alcance e defesa frontal."
+        },
+        {
+            "id": "impact_shield",
+            "firstTag": "impact",
+            "secondTag": "shield",
+            "resultNameKey": "skill.impact_shield.name",
+            "resultName": "Bastião de impacto básico",
+            "categoryKey": "skill.impact_shield.category",
+            "category": "Proficiência combinada",
+            "descriptionKey": "skill.impact_shield.description",
+            "description": "Usa a guarda como apoio para golpes de maça ou martelo, trocando mobilidade por interrupção e domínio de espaço."
+        },
+        {
+            "id": "axe_shield",
+            "firstTag": "axe",
+            "secondTag": "shield",
+            "resultNameKey": "skill.axe_shield.name",
+            "resultName": "Guarda do lenhador de guerra básica",
+            "categoryKey": "skill.axe_shield.category",
+            "category": "Proficiência combinada",
+            "descriptionKey": "skill.axe_shield.description",
+            "description": "Conserva proteção curta entre golpes amplos de machado e reduz a abertura criada por ataques pesados."
+        },
+        {
+            "id": "ranged_precision",
+            "firstTag": "ranged",
+            "secondTag": "precision",
+            "resultNameKey": "skill.ranged_precision.name",
+            "resultName": "Tiro de precisão disciplinado básico",
+            "categoryKey": "skill.ranged_precision.category",
+            "category": "Técnica combinada",
+            "descriptionKey": "skill.ranged_precision.description",
+            "description": "Controla respiração, queda e momento do disparo para atingir pontos vulneráveis a longa distância."
+        },
+        {
+            "id": "ranged_scouting",
+            "firstTag": "ranged",
+            "secondTag": "scouting",
+            "resultNameKey": "skill.ranged_scouting.name",
+            "resultName": "Reconhecimento armado básico",
+            "categoryKey": "skill.ranged_scouting.category",
+            "category": "Técnica combinada",
+            "descriptionKey": "skill.ranged_scouting.description",
+            "description": "Marca ameaças enquanto se desloca e escolhe linhas de tiro que preservam distância e visibilidade."
+        },
+        {
+            "id": "hunting_scouting",
+            "firstTag": "hunting",
+            "secondTag": "scouting",
+            "resultNameKey": "skill.hunting_scouting.name",
+            "resultName": "Rastreamento de caça básico",
+            "categoryKey": "skill.hunting_scouting.category",
+            "category": "Técnica de campo",
+            "descriptionKey": "skill.hunting_scouting.description",
+            "description": "Interpreta pegadas, vento e comportamento animal para encontrar fauna e preparar uma aproximação segura."
+        },
+        {
+            "id": "hunting_ranged",
+            "firstTag": "hunting",
+            "secondTag": "ranged",
+            "resultNameKey": "skill.hunting_ranged.name",
+            "resultName": "Tiro de caça básico",
+            "categoryKey": "skill.hunting_ranged.category",
+            "category": "Técnica de campo",
+            "descriptionKey": "skill.hunting_ranged.description",
+            "description": "Converte conhecimento de anatomia da presa em disparos limpos que preservam partes úteis do animal."
+        },
+        {
+            "id": "gathering_scouting",
+            "firstTag": "gathering",
+            "secondTag": "scouting",
+            "resultNameKey": "skill.gathering_scouting.name",
+            "resultName": "Prospecção de campo básica",
+            "categoryKey": "skill.gathering_scouting.category",
+            "category": "Técnica de coleta",
+            "descriptionKey": "skill.gathering_scouting.description",
+            "description": "Lê o terreno à distância para localizar veios, plantas e depósitos antes que a equipe se exponha."
+        },
+        {
+            "id": "dagger_mobility",
+            "firstTag": "dagger",
+            "secondTag": "mobility",
+            "resultNameKey": "skill.dagger_mobility.name",
+            "resultName": "Infiltração com adagas básica",
+            "categoryKey": "skill.dagger_mobility.category",
+            "category": "Técnica combinada",
+            "descriptionKey": "skill.dagger_mobility.description",
+            "description": "Usa passos curtos e mudanças de ângulo para alcançar brechas onde uma lâmina curta pode agir."
+        },
+        {
+            "id": "sword_duel",
+            "firstTag": "sword",
+            "secondTag": "duel",
+            "resultNameKey": "skill.sword_duel.name",
+            "resultName": "Esgrima de duelo básica",
+            "categoryKey": "skill.sword_duel.category",
+            "category": "Técnica combinada",
+            "descriptionKey": "skill.sword_duel.description",
+            "description": "Lê intenção, distância e ritmo de um oponente para transformar fundamentos de espada em resposta de duelo."
+        },
+        {
+            "id": "staff_arcane",
+            "firstTag": "staff",
+            "secondTag": "arcane",
+            "resultNameKey": "skill.staff_arcane.name",
+            "resultName": "Canalização por cajado básica",
+            "categoryKey": "skill.staff_arcane.category",
+            "category": "Técnica combinada",
+            "descriptionKey": "skill.staff_arcane.description",
+            "description": "Estabiliza fluxo de mana através do cajado, reduzindo dispersão ao formar e sustentar feitiços."
+        },
+        {
+            "id": "staff_healing",
+            "firstTag": "staff",
+            "secondTag": "healing",
+            "resultNameKey": "skill.staff_healing.name",
+            "resultName": "Canalização restauradora básica",
+            "categoryKey": "skill.staff_healing.category",
+            "category": "Técnica combinada",
+            "descriptionKey": "skill.staff_healing.description",
+            "description": "Conduz energia de socorro através do foco para alcançar feridos sem abandonar uma posição segura."
+        },
+        {
+            "id": "healing_arcane",
+            "firstTag": "healing",
+            "secondTag": "arcane",
+            "resultNameKey": "skill.healing_arcane.name",
+            "resultName": "Socorro arcano básico",
+            "categoryKey": "skill.healing_arcane.category",
+            "category": "Técnica combinada",
+            "descriptionKey": "skill.healing_arcane.description",
+            "description": "Combina leitura clínica e controle de mana para estabilizar feridos sem transformar medicina em uma técnica ofensiva."
+        },
+        {
+            "id": "defense_healing",
+            "firstTag": "defense",
+            "secondTag": "healing",
+            "resultNameKey": "skill.defense_healing.name",
+            "resultName": "Guarda de retaguarda básica",
+            "categoryKey": "skill.defense_healing.category",
+            "category": "Técnica combinada",
+            "descriptionKey": "skill.defense_healing.description",
+            "description": "Cria espaço protegido para triagem e tratamento enquanto acompanha ameaças próximas."
+        },
+        {
+            "id": "defense_leadership",
+            "firstTag": "defense",
+            "secondTag": "leadership",
+            "resultNameKey": "skill.defense_leadership.name",
+            "resultName": "Comando de linha defensiva básico",
+            "categoryKey": "skill.defense_leadership.category",
+            "category": "Técnica combinada",
+            "descriptionKey": "skill.defense_leadership.description",
+            "description": "Transforma leitura defensiva em ordens curtas para fechar brechas e preservar a formação."
+        },
+        {
+            "id": "tactics_leadership",
+            "firstTag": "tactics",
+            "secondTag": "leadership",
+            "resultNameKey": "skill.tactics_leadership.name",
+            "resultName": "Comando tático básico",
+            "categoryKey": "skill.tactics_leadership.category",
+            "category": "Técnica combinada",
+            "descriptionKey": "skill.tactics_leadership.description",
+            "description": "Une leitura do campo e autoridade para coordenar prioridades sem sobrepor uma ordem direta do Mestre."
+        },
+        {
+            "id": "arcane_precision",
+            "firstTag": "arcane",
+            "secondTag": "precision",
+            "resultNameKey": "skill.arcane_precision.name",
+            "resultName": "Controle arcano preciso básico",
+            "categoryKey": "skill.arcane_precision.category",
+            "category": "Técnica combinada",
+            "descriptionKey": "skill.arcane_precision.description",
+            "description": "Molda mana com precisão deliberada, diminuindo desperdício e risco de atingir aliados."
+        },
+        {
+            "id": "sanity_will",
+            "firstTag": "sanity",
+            "secondTag": "will",
+            "resultNameKey": "skill.sanity_will.name",
+            "resultName": "Compostura resoluta básica",
+            "categoryKey": "skill.sanity_will.category",
+            "category": "Disciplina mental",
+            "descriptionKey": "skill.sanity_will.description",
+            "description": "Usa vontade treinada para recuperar o julgamento sob terror, retardando perda de sanidade sem ignorar trauma."
+        },
+        {
+            "id": "pain_will",
+            "firstTag": "pain",
+            "secondTag": "will",
+            "resultNameKey": "skill.pain_will.name",
+            "resultName": "Tenacidade sob dor básica",
+            "categoryKey": "skill.pain_will.category",
+            "category": "Disciplina mental",
+            "descriptionKey": "skill.pain_will.description",
+            "description": "Mantém ações simples apesar da dor intensa; não estanca hemorragias nem impede consequências permanentes."
+        },
+        {
+            "id": "healing_pain",
+            "firstTag": "healing",
+            "secondTag": "pain",
+            "resultNameKey": "skill.healing_pain.name",
+            "resultName": "Guarda de socorro sob dor básica",
+            "categoryKey": "skill.healing_pain.category",
+            "category": "Disciplina de campo",
+            "descriptionKey": "skill.healing_pain.description",
+            "description": "Mantém uma postura de proteção enquanto socorre um ferido sob dor; concede defesa durante combate, sem deter hemorragia."
+        }
+    ],
+    "synergies": [
+        {
+            "first": "sword",
+            "second": "defense"
+        },
+        {
+            "first": "spear",
+            "second": "precision"
+        },
+        {
+            "first": "impact",
+            "second": "vanguard"
+        },
+        {
+            "first": "axe",
+            "second": "hunting"
+        },
+        {
+            "first": "dagger",
+            "second": "duel"
+        },
+        {
+            "first": "ranged",
+            "second": "mobility"
+        },
+        {
+            "first": "arcane",
+            "second": "tactics"
+        },
+        {
+            "first": "arcane",
+            "second": "healing"
+        },
+        {
+            "first": "defense",
+            "second": "leadership"
+        },
+        {
+            "first": "healing",
+            "second": "pain"
+        },
+        {
+            "first": "hunting",
+            "second": "gathering"
+        },
+        {
+            "first": "gathering",
+            "second": "precision"
+        },
+        {
+            "first": "sanity",
+            "second": "will"
+        },
+        {
+            "first": "pain",
+            "second": "will"
+        },
+        {
+            "first": "fury",
+            "second": "pain"
+        }
+    ],
+    "oppositions": [
+        {
+            "first": "fire",
+            "second": "water"
+        },
+        {
+            "first": "fury",
+            "second": "sanity"
+        },
+        {
+            "first": "stealth",
+            "second": "vanguard"
+        },
+        {
+            "first": "healing",
+            "second": "fury"
+        }
+    ],
+    "tagTerms": []
+}

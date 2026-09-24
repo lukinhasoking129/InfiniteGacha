@@ -20,64 +20,17 @@ public static class SkillCombinationRules
 {
     const int MaximumFusionDepth = 3;
 
-    static readonly SkillCombinationRecipe[] recipes =
-    {
-        new SkillCombinationRecipe("sword_shield", "sword", "shield", "Proficiência em espada e escudo básica", "Proficiência combinada",
-            "Permite alternar corte, aparo e cobertura sem abrir a guarda; exige espada e escudo equipados para produzir o efeito completo."),
-        new SkillCombinationRecipe("spear_shield", "spear", "shield", "Formação de lança e escudo básica", "Proficiência combinada",
-            "Mantém o inimigo na ponta da lança enquanto o escudo fecha a linha de avanço; melhora controle de alcance e defesa frontal."),
-        new SkillCombinationRecipe("impact_shield", "impact", "shield", "Bastião de impacto básico", "Proficiência combinada",
-            "Usa a guarda como apoio para golpes de maça ou martelo, trocando mobilidade por interrupção e domínio de espaço."),
-        new SkillCombinationRecipe("axe_shield", "axe", "shield", "Guarda do lenhador de guerra básica", "Proficiência combinada",
-            "Conserva proteção curta entre golpes amplos de machado e reduz a abertura criada por ataques pesados."),
-        new SkillCombinationRecipe("ranged_precision", "ranged", "precision", "Tiro de precisão disciplinado básico", "Técnica combinada",
-            "Controla respiração, queda e momento do disparo para atingir pontos vulneráveis a longa distância."),
-        new SkillCombinationRecipe("ranged_scouting", "ranged", "scouting", "Reconhecimento armado básico", "Técnica combinada",
-            "Marca ameaças enquanto se desloca e escolhe linhas de tiro que preservam distância e visibilidade."),
-        new SkillCombinationRecipe("hunting_scouting", "hunting", "scouting", "Rastreamento de caça básico", "Técnica de campo",
-            "Interpreta pegadas, vento e comportamento animal para encontrar fauna e preparar uma aproximação segura."),
-        new SkillCombinationRecipe("hunting_ranged", "hunting", "ranged", "Tiro de caça básico", "Técnica de campo",
-            "Converte conhecimento de anatomia da presa em disparos limpos que preservam partes úteis do animal."),
-        new SkillCombinationRecipe("gathering_scouting", "gathering", "scouting", "Prospecção de campo básica", "Técnica de coleta",
-            "Lê o terreno à distância para localizar veios, plantas e depósitos antes que a equipe se exponha."),
-        new SkillCombinationRecipe("dagger_mobility", "dagger", "mobility", "Infiltração com adagas básica", "Técnica combinada",
-            "Usa passos curtos e mudanças de ângulo para alcançar brechas onde uma lâmina curta pode agir."),
-        new SkillCombinationRecipe("sword_duel", "sword", "duel", "Esgrima de duelo básica", "Técnica combinada",
-            "Lê intenção, distância e ritmo de um oponente para transformar fundamentos de espada em resposta de duelo."),
-        new SkillCombinationRecipe("staff_arcane", "staff", "arcane", "Canalização por cajado básica", "Técnica combinada",
-            "Estabiliza fluxo de mana através do cajado, reduzindo dispersão ao formar e sustentar feitiços."),
-        new SkillCombinationRecipe("staff_healing", "staff", "healing", "Canalização restauradora básica", "Técnica combinada",
-            "Conduz energia de socorro através do foco para alcançar feridos sem abandonar uma posição segura."),
-        new SkillCombinationRecipe("healing_arcane", "healing", "arcane", "Socorro arcano básico", "Técnica combinada",
-            "Combina leitura clínica e controle de mana para estabilizar feridos sem transformar medicina em uma técnica ofensiva."),
-        new SkillCombinationRecipe("defense_healing", "defense", "healing", "Guarda de retaguarda básica", "Técnica combinada",
-            "Cria espaço protegido para triagem e tratamento enquanto acompanha ameaças próximas."),
-        new SkillCombinationRecipe("defense_leadership", "defense", "leadership", "Comando de linha defensiva básico", "Técnica combinada",
-            "Transforma leitura defensiva em ordens curtas para fechar brechas e preservar a formação."),
-        new SkillCombinationRecipe("tactics_leadership", "tactics", "leadership", "Comando tático básico", "Técnica combinada",
-            "Une leitura do campo e autoridade para coordenar prioridades sem sobrepor uma ordem direta do Mestre."),
-        new SkillCombinationRecipe("arcane_precision", "arcane", "precision", "Controle arcano preciso básico", "Técnica combinada",
-            "Molda mana com precisão deliberada, diminuindo desperdício e risco de atingir aliados."),
-        new SkillCombinationRecipe("sanity_will", "sanity", "will", "Compostura resoluta básica", "Disciplina mental",
-            "Usa vontade treinada para recuperar o julgamento sob terror, retardando perda de sanidade sem ignorar trauma."),
-        new SkillCombinationRecipe("pain_will", "pain", "will", "Tenacidade sob dor básica", "Disciplina mental",
-            "Mantém ações simples apesar da dor intensa; não estanca hemorragias nem impede consequências permanentes.")
-    };
-
-    static readonly string[][] Synergies =
-    {
-        new[] { "sword", "defense" }, new[] { "spear", "precision" }, new[] { "impact", "vanguard" },
-        new[] { "axe", "hunting" }, new[] { "dagger", "duel" }, new[] { "ranged", "mobility" },
-        new[] { "arcane", "tactics" }, new[] { "arcane", "healing" }, new[] { "defense", "leadership" },
-        new[] { "healing", "pain" }, new[] { "hunting", "gathering" }, new[] { "gathering", "precision" },
-        new[] { "sanity", "will" }, new[] { "pain", "will" }, new[] { "fury", "pain" }
-    };
-
-    static readonly string[][] Oppositions =
-    {
-        new[] { "fire", "water" }, new[] { "fury", "sanity" }, new[] { "stealth", "vanguard" },
-        new[] { "healing", "fury" }
-    };
+    static readonly SkillCombinationDocument document = ContentCatalogLoader.Load<SkillCombinationDocument>(
+        "Content/v1/skill-combinations", 1);
+    static readonly SkillCombinationRecipe[] recipes = Array.ConvertAll(document.recipes,
+        value => new SkillCombinationRecipe(value.id, value.firstTag, value.secondTag,
+            value.resultName, value.category, value.description));
+    static readonly string[][] Synergies = Array.ConvertAll(document.synergies,
+        value => new[] { value.first, value.second });
+    static readonly string[][] Oppositions = Array.ConvertAll(document.oppositions,
+        value => new[] { value.first, value.second });
+    static readonly SkillTagTerms[] tagTerms = ContentCatalogLoader.Load<SkillTagDocument>(
+        "Content/v1/skill-tags", 1).entries;
 
     public static IReadOnlyList<SkillCombinationRecipe> All => recipes;
 
@@ -214,24 +167,8 @@ public static class SkillCombinationRules
         if (skill == null) return tags;
         string value = ((skill.displayName ?? "") + " " + (skill.category ?? "") + " " +
             (skill.lineage ?? "") + " " + (skill.description ?? "")).ToLowerInvariant();
-        AddIf(tags, value, "sword", "espada", "esgrima");
-        // "guarda" is a generic fencing/defensive word. Treating it as a
-        // shield made Duel Fencing + Impact proficiency falsely fuse into an
-        // impact-and-shield skill even when no shield discipline existed.
-        AddIf(tags, value, "shield", "escudo", "bastião", "broquel");
-        AddIf(tags, value, "spear", "lança"); AddIf(tags, value, "ranged", "arco", "besta", "disparo", "arquearia", "atirador");
-        AddIf(tags, value, "staff", "cajado"); AddIf(tags, value, "impact", "impacto", "maça", "martelo");
-        AddIf(tags, value, "axe", "machado"); AddIf(tags, value, "dagger", "adaga");
-        AddIf(tags, value, "precision", "precis", "mira", "controle"); AddIf(tags, value, "scouting", "reconhecimento", "batedor", "patrulheiro");
-        AddIf(tags, value, "mobility", "mobilidade", "passo", "agilidade", "infiltra"); AddIf(tags, value, "duel", "duelo", "duelista", "estocada");
-        AddIf(tags, value, "arcane", "arcano", "mágic", "mana"); AddIf(tags, value, "healing", "socorro", "cura", "curandeiro", "restaura", "médic");
-        AddIf(tags, value, "defense", "defesa", "guarda", "bastião", "escudo"); AddIf(tags, value, "leadership", "liderança", "comando", "líder");
-        AddIf(tags, value, "tactics", "tática", "lógica de combate", "formação"); AddIf(tags, value, "vanguard", "vanguarda", "avanço");
-        AddIf(tags, value, "sanity", "sanidade", "compostura", "âncora mental", "sangue frio"); AddIf(tags, value, "pain", "dor", "ferimento", "sobrevivência");
-        AddIf(tags, value, "fury", "berserk", "fúria", "desesperado"); AddIf(tags, value, "will", "vontade", "determinação", "implacável");
-        AddIf(tags, value, "hunting", "caça", "caçador", "presa", "rastrea"); AddIf(tags, value, "gathering", "coleta", "prospecção", "extração", "mineração");
-        AddIf(tags, value, "fire", "fogo", "chama", "ígneo"); AddIf(tags, value, "water", "água", "gelo", "maré");
-        AddIf(tags, value, "stealth", "furtiv", "silencioso", "sombra");
+        foreach (SkillTagTerms entry in tagTerms)
+            AddIf(tags, value, entry.tag, entry.terms);
         return tags;
     }
 

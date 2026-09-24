@@ -170,7 +170,7 @@ public sealed partial class NexusWorldView
 
     static bool VisualFootprintsTouch(NexusBuildingState first, NexusBuildingState second)
     {
-        NexusBuildingDefinition a = NexusBuildingCatalog.Get(first.type), b = NexusBuildingCatalog.Get(second.type);
+        NexusBuildingDefinition a = NexusBuildingCatalog.Get(first), b = NexusBuildingCatalog.Get(second);
         if (a == null || b == null) return false;
         int ar = ((first.rotationQuarterTurns % 4) + 4) % 4, br = ((second.rotationQuarterTurns % 4) + 4) % 4;
         int aw = ar % 2 == 0 ? a.footprintWidth : a.footprintDepth;
@@ -190,7 +190,7 @@ public sealed partial class NexusWorldView
     {
         Color color = BuildingColor(building.type);
         float levelScale = 1f + (building.level - 1) * 0.08f;
-        NexusBuildingDefinition buildingDefinition = NexusBuildingCatalog.Get(building.type);
+        NexusBuildingDefinition buildingDefinition = NexusBuildingCatalog.Get(building);
         int footprintWidth = buildingDefinition == null ? 1 : buildingDefinition.footprintWidth;
         int footprintDepth = buildingDefinition == null ? 1 : buildingDefinition.footprintDepth;
         Primitive("AnimeFoundation", parent, footprintWidth > 1 || footprintDepth > 1 ? PrimitiveType.Cube : PrimitiveType.Cylinder,

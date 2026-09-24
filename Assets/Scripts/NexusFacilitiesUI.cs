@@ -540,7 +540,7 @@ public sealed partial class NexusNavigationUI
         {
             NexusFacility facility = (NexusFacility)i;
             NexusBuildingState building = NexusBaseRules.FindFirst(save, BuildingTypeForFacility(facility));
-            NexusBuildingDefinition definition = building == null ? null : NexusBuildingCatalog.Get(building.type);
+            NexusBuildingDefinition definition = NexusBuildingCatalog.Get(building);
             int level = building == null ? 0 : building.level;
             int cost = NexusBaseRules.UpgradeCost(building);
             int gemCost = NexusBaseRules.UpgradeGemCost(building);

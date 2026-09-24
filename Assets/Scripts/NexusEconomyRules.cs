@@ -17,7 +17,7 @@ public static class NexusEconomyRules
         if (save == null || save.nexusBuildings == null) return capacity;
         foreach (NexusBuildingState building in save.nexusBuildings)
         {
-            NexusBuildingDefinition definition = building == null ? null : NexusBuildingCatalog.Get(building.type);
+            NexusBuildingDefinition definition = building == null ? null : NexusBuildingCatalog.Get(building);
             if (definition != null) capacity += definition.globalGoldCapacityPerLevel * Math.Max(1, building.level);
         }
         return capacity;
@@ -29,7 +29,7 @@ public static class NexusEconomyRules
         if (save == null || save.nexusBuildings == null) return capacity;
         foreach (NexusBuildingState building in save.nexusBuildings)
         {
-            NexusBuildingDefinition definition = building == null ? null : NexusBuildingCatalog.Get(building.type);
+            NexusBuildingDefinition definition = building == null ? null : NexusBuildingCatalog.Get(building);
             if (definition != null) capacity += definition.globalMaterialsCapacityPerLevel * Math.Max(1, building.level);
         }
         return capacity;
@@ -41,7 +41,7 @@ public static class NexusEconomyRules
         if (save == null || save.nexusBuildings == null) return capacity;
         foreach (NexusBuildingState building in save.nexusBuildings)
         {
-            NexusBuildingDefinition definition = building == null ? null : NexusBuildingCatalog.Get(building.type);
+            NexusBuildingDefinition definition = building == null ? null : NexusBuildingCatalog.Get(building);
             if (definition != null) capacity += definition.heroCapacityPerLevel * Math.Max(1, building.level);
         }
         return capacity;
@@ -68,7 +68,7 @@ public static class NexusEconomyRules
         foreach (NexusBuildingState building in save.nexusBuildings)
         {
             if (building == null) continue;
-            NexusBuildingDefinition definition = NexusBuildingCatalog.Get(building.type);
+            NexusBuildingDefinition definition = NexusBuildingCatalog.Get(building);
             if (building.lastProductionUtcTicks <= 0 || building.lastProductionUtcTicks > utcTicks)
             {
                 building.lastProductionUtcTicks = utcTicks;
@@ -132,7 +132,7 @@ public static class NexusEconomyRules
     public static string ProductionStatus(GameSaveData save, NexusBuildingState building)
     {
         if (building == null) return "";
-        NexusBuildingDefinition definition = NexusBuildingCatalog.Get(building.type);
+        NexusBuildingDefinition definition = NexusBuildingCatalog.Get(building);
         if (definition == null || definition.goldPerHour == 0 && definition.materialsPerHour == 0)
             return "Esta construção não produz recursos coletáveis.";
         int level = Math.Max(1, building.level);

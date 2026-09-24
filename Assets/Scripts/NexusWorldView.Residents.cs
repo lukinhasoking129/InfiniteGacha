@@ -229,7 +229,7 @@ public sealed partial class NexusWorldView
 
     Vector2Int InteractionCell(NexusBuildingState building, int seed)
     {
-        NexusBuildingDefinition definition = NexusBuildingCatalog.Get(building.type);
+        NexusBuildingDefinition definition = NexusBuildingCatalog.Get(building);
         int rotation = ((building.rotationQuarterTurns % 4) + 4) % 4;
         int width = definition == null ? 1 : (rotation % 2 == 0 ? definition.footprintWidth : definition.footprintDepth);
         int depth = definition == null ? 1 : (rotation % 2 == 0 ? definition.footprintDepth : definition.footprintWidth);
@@ -243,7 +243,7 @@ public sealed partial class NexusWorldView
 
     Vector3 DoorThresholdPosition(NexusBuildingState building)
     {
-        NexusBuildingDefinition definition = NexusBuildingCatalog.Get(building.type);
+        NexusBuildingDefinition definition = NexusBuildingCatalog.Get(building);
         int rotation = ((building.rotationQuarterTurns % 4) + 4) % 4;
         int width = definition == null ? 1 : (rotation % 2 == 0 ? definition.footprintWidth : definition.footprintDepth);
         int depth = definition == null ? 1 : (rotation % 2 == 0 ? definition.footprintDepth : definition.footprintWidth);

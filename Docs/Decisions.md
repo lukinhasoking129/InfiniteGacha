@@ -182,3 +182,11 @@ Estas entradas são **proposta — aguardando aprovação do dono**; não consti
   via eventos, mas não mudam recompensas.
 - **Alternativa descartada:** listeners calcularem ou alterarem resultados da
   campanha e consumirem RNG determinístico.
+
+### 2026-09-24 — v0.46.0: catálogos versionados de conteúdo
+
+- **Decisão:** usar JSON `TextAsset` em `Resources/Content/v1`, carregado por `Resources.Load`, com validação de Editor obrigatória no build. O conteúdo é empacotado e só-leitura; a janela de Editor modifica a origem em `Assets`, nunca o pacote instalado.
+- **Motivo:** `StreamingAssets` em iOS não é um caminho de arquivo gravável comum e em Android pode residir no APK; `Resources.Load` mantém leitura igual nas plataformas-alvo sem dependência externa. A validação e o browser compensam o fato de `JsonUtility` não validar esquema sozinho.
+- **Alternativa descartada:** ler JSON com `File.ReadAllText` em runtime ou instalar biblioteca externa.
+- **Decisão:** manter números dos enums legados e saves com `contentId` ausente. Somente construções novas usam `NexusBuildingType.Custom` e `contentId` estável; nenhuma versão de save sobe apenas por adicionar o campo opcional. Chaves `nameKey`/`descriptionKey` reservam integração com P17/P18, ainda não presentes neste repositório.
+- **Alternativa descartada:** renumerar enum ou reescrever saves existentes durante a migração de conteúdo.

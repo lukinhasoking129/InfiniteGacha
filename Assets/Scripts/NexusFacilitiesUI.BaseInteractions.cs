@@ -107,7 +107,7 @@ public sealed partial class NexusNavigationUI
         {
             if (definition.buildCost <= 0) continue;
             NexusBuildingDefinition captured = definition;
-            RectTransform row = Row(constructionCatalogRows, "Build_" + definition.type);
+            RectTransform row = Row(constructionCatalogRows, "Build_" + definition.id);
             Text description = Label(row, "Description",
                 definition.name.ToUpperInvariant() + "\n" + definition.description + "\n" + definition.StageAt(1),
                 0.035f, 0.08f, 0.64f, 0.92f, 12, TextAnchor.MiddleLeft);
@@ -115,19 +115,19 @@ public sealed partial class NexusNavigationUI
             description.resizeTextMinSize = 9;
             description.resizeTextMaxSize = 12;
             string reason;
-            bool available = NexusBaseRules.CanStartBuild(save, definition.type, out reason);
+            bool available = NexusBaseRules.CanStartBuild(save, definition.id, out reason);
             string caption = available ? definition.buildCost + " MAT. • " + definition.buildGemCost + " GEMAS\nCONSTRUIR" : reason.ToUpperInvariant();
-            Button choose = Button(row, "Choose", caption, 0.66f, 0.13f, 0.965f, 0.87f, () => BeginCatalogPlacement(captured.type));
+            Button choose = Button(row, "Choose", caption, 0.66f, 0.13f, 0.965f, 0.87f, () => BeginCatalogPlacement(captured.id));
             choose.interactable = available;
             AttachTooltip(choose, definition.function + " • " + (available ? "Posicionamento disponível." : reason));
         }
         RebuildRows(constructionCatalogRows, constructionCatalogScroll);
     }
 
-    void BeginCatalogPlacement(NexusBuildingType type)
+    void BeginCatalogPlacement(string contentId)
     {
         constructionCatalogPanel.SetActive(false);
-        nexusWorldView?.BeginPlacement(type);
+        nexusWorldView?.BeginPlacement(contentId);
     }
 
     void AttachTooltip(Button button, string message)
@@ -164,8 +164,8 @@ public sealed partial class NexusNavigationUI
     {
         if (building == null || baseContextPanel == null) return;
         GameSaveData save = GameSaveService.Current;
-        NexusBuildingDefinition definition = NexusBuildingCatalog.Get(building.type);
-        baseContextTitle.text = NexusBaseRules.DisplayName(building.type).ToUpperInvariant();
+        NexusBuildingDefinition definition = NexusBuildingCatalog.Get(building);
+        baseContextTitle.text = NexusBaseRules.DisplayName(building).ToUpperInvariant();
         string livingStatus = building.type == NexusBuildingType.TrainingGround ? "\n\nTREINO • " + NexusTrainingRules.Status(save) :
             building.type == NexusBuildingType.Inn || building.type == NexusBuildingType.Residence ? "\n\nMORADIA • " + NexusHousingRules.Status(save) : "";
         if (building.type == NexusBuildingType.TacticsRoom)
@@ -317,7 +317,7 @@ public sealed partial class NexusNavigationUI
     void RequestDemolition()
     {
         NexusBuildingState building = nexusWorldView == null ? null : nexusWorldView.SelectedBuilding;
-        NexusBuildingDefinition definition = building == null ? null : NexusBuildingCatalog.Get(building.type);
+        NexusBuildingDefinition definition = NexusBuildingCatalog.Get(building);
         if (building == null) { OnBaseFeedback("Selecione uma construção para demolir."); return; }
         if (definition != null && definition.mandatory) { OnBaseFeedback(definition.name + " é essencial e não pode ser demolida."); return; }
         demolitionConfirmPanel.SetActive(true);

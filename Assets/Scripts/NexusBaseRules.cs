@@ -29,7 +29,9 @@ public enum NexusBuildingType
     TacticsRoom,
     CombatShop,
     // v0.39 addition. Append-only because saves serialize enum integers.
-    AdvancementHall
+    AdvancementHall,
+    // Stable, string-addressed content definitions; legacy numeric IDs never move.
+    Custom
 }
 
 public enum WorkshopDepartment { General, Blacksmithing, Carpentry, Armory }
@@ -47,6 +49,7 @@ public sealed class NexusBuildingState
 {
     public string instanceId;
     public NexusBuildingType type;
+    public string contentId;
     public int gridX;
     public int gridZ;
     public int rotationQuarterTurns;
@@ -100,7 +103,7 @@ public static class NexusBaseRules
         foreach (NexusBuildingState building in save.nexusBuildings)
         {
             if (building == null) continue;
-            NexusBuildingDefinition definition = NexusBuildingCatalog.Get(building.type);
+            NexusBuildingDefinition definition = NexusBuildingCatalog.Get(building);
             if (migrateFacilityLevels)
                 building.level = Math.Max(building.level, ExistingFacilityLevel(save, building.type));
             building.level = Math.Max(1, Math.Min(definition == null ? MaxBuildingLevel : definition.maxLevel, building.level));
@@ -239,7 +242,7 @@ public static class NexusBaseRules
         foreach (NexusBuildingState building in save.nexusBuildings)
         {
             if (building == null || !NexusBuildingCatalog.IsRetired(building.type)) continue;
-            NexusBuildingDefinition definition = NexusBuildingCatalog.Get(building.type);
+            NexusBuildingDefinition definition = NexusBuildingCatalog.Get(building);
             if (definition != null)
             {
                 materialRefund += definition.buildCost / 2;
@@ -263,12 +266,22 @@ public static class NexusBaseRules
 
     public static bool CanStartBuild(GameSaveData save, NexusBuildingType type, out string message)
     {
+        return CanStartBuild(save, NexusBuildingCatalog.Get(type), out message);
+    }
+
+    public static bool CanStartBuild(GameSaveData save, string contentId, out string message)
+    {
+        return CanStartBuild(save, NexusBuildingCatalog.Get(contentId), out message);
+    }
+
+    static bool CanStartBuild(GameSaveData save, NexusBuildingDefinition definition, out string message)
+    {
         if (!CanEdit(save, out message)) return false;
         EnsureLayout(save);
-        if (NexusBuildingCatalog.IsRetired(type))
-        { message = "Essa estrutura do layout antigo foi substituída pelas instalações atuais."; return false; }
-        NexusBuildingDefinition definition = NexusBuildingCatalog.Get(type);
         if (definition == null) { message = "Definição de construção indisponível."; return false; }
+        NexusBuildingType type = definition.type;
+        if (definition.retired)
+        { message = "Essa estrutura do layout antigo foi substituída pelas instalações atuais."; return false; }
         if (type == NexusBuildingType.TowerGate)
         {
             message = "O Portão do Espaço-Tempo é fixo no muro. Selecione-o para mudar entre norte, leste, sul e oeste.";
@@ -284,7 +297,7 @@ public static class NexusBaseRules
             message = "O Salão Mágico só pode ser criado ao fundir Pesquisa Mágica, Alquimia e Biblioteca conectadas.";
             return false;
         }
-        if (BuildingCount(save, type) >= definition.maxCount)
+        if (BuildingCount(save, definition.id) >= definition.maxCount)
         {
             message = definition.name + " atingiu o limite de " + definition.maxCount + ".";
             return false;
@@ -322,6 +335,16 @@ public static class NexusBaseRules
         return CanOccupy(save, moving, type, gridX, gridZ, rotationQuarterTurns, out message);
     }
 
+    public static bool CanPlaceAt(GameSaveData save, string contentId, int gridX, int gridZ, int rotationQuarterTurns,
+        string movingId, out string message)
+    {
+        if (save == null) { message = "Dados da base indisponíveis."; return false; }
+        NexusBuildingState moving = Find(save, movingId);
+        NexusBuildingDefinition definition = NexusBuildingCatalog.Get(contentId);
+        if (definition == null) { message = "Definição de construção indisponível."; return false; }
+        return CanOccupy(save, moving, definition.type, gridX, gridZ, rotationQuarterTurns, out message, contentId);
+    }
+
     public static bool TryPlace(GameSaveData save, NexusBuildingType type, int gridX, int gridZ,
         out NexusBuildingState placed, out string message)
     {
@@ -331,14 +354,23 @@ public static class NexusBaseRules
     public static bool TryPlace(GameSaveData save, NexusBuildingType type, int gridX, int gridZ, int rotationQuarterTurns,
         out NexusBuildingState placed, out string message)
     {
-        placed = null;
-        if (!CanStartBuild(save, type, out message)) return false;
-        if (!CanOccupy(save, null, type, gridX, gridZ, rotationQuarterTurns, out message)) return false;
         NexusBuildingDefinition definition = NexusBuildingCatalog.Get(type);
+        return TryPlace(save, definition == null ? null : definition.id, gridX, gridZ, rotationQuarterTurns,
+            out placed, out message);
+    }
+
+    public static bool TryPlace(GameSaveData save, string contentId, int gridX, int gridZ, int rotationQuarterTurns,
+        out NexusBuildingState placed, out string message)
+    {
+        placed = null;
+        NexusBuildingDefinition definition = NexusBuildingCatalog.Get(contentId);
+        if (!CanStartBuild(save, definition, out message)) return false;
+        if (!CanOccupy(save, null, definition.type, gridX, gridZ, rotationQuarterTurns, out message, contentId)) return false;
         placed = new NexusBuildingState
         {
-            instanceId = NextId(save, type),
-            type = type,
+            instanceId = NextId(save, definition.type),
+            type = definition.type,
+            contentId = definition.type == NexusBuildingType.Custom ? definition.id : null,
             gridX = gridX,
             gridZ = gridZ,
             rotationQuarterTurns = NormalizeRotation(rotationQuarterTurns),
@@ -374,7 +406,7 @@ public static class NexusBaseRules
         building.gridX = gridX;
         building.gridZ = gridZ;
         building.rotationQuarterTurns = NormalizeRotation(rotationQuarterTurns);
-        message = DisplayName(building.type) + " reposicionada.";
+        message = DisplayName(building) + " reposicionada.";
         return true;
     }
 
@@ -393,7 +425,7 @@ public static class NexusBaseRules
         int rotation = NormalizeRotation(building.rotationQuarterTurns + 1);
         if (!CanOccupy(save, building, building.type, building.gridX, building.gridZ, rotation, out message)) return false;
         building.rotationQuarterTurns = rotation;
-        message = DisplayName(building.type) + " girada 90°.";
+        message = DisplayName(building) + " girada 90°.";
         return true;
     }
 
@@ -407,9 +439,9 @@ public static class NexusBaseRules
             message = "O Portão do Espaço-Tempo é uma passagem fixa e não possui níveis.";
             return false;
         }
-        NexusBuildingDefinition definition = NexusBuildingCatalog.Get(building.type);
+        NexusBuildingDefinition definition = NexusBuildingCatalog.Get(building);
         int maxLevel = definition == null ? MaxBuildingLevel : definition.maxLevel;
-        if (building.level >= maxLevel) { message = DisplayName(building.type) + " já está no nível máximo."; return false; }
+        if (building.level >= maxLevel) { message = DisplayName(building) + " já está no nível máximo."; return false; }
         if (building.type != NexusBuildingType.NexusCore && building.level >= CoreLevel(save))
         {
             message = "Melhore o Centro da Cidade antes de elevar esta construção ao Nível " + (building.level + 1) + ".";
@@ -432,7 +464,7 @@ public static class NexusBaseRules
         building.level++;
         SyncFacilityLevel(save, building);
         GameEventBus.Publish(new BuildingUpgraded(building.instanceId, building.type, building.level));
-        message = DisplayName(building.type) + " alcançou o Nível " + building.level + " por " + cost +
+        message = DisplayName(building) + " alcançou o Nível " + building.level + " por " + cost +
             " materiais e " + gemCost + " gemas.";
         return true;
     }
@@ -442,7 +474,7 @@ public static class NexusBaseRules
         if (!CanEdit(save, out message)) return false;
         NexusBuildingState building = Find(save, id);
         if (building == null) { message = "Selecione uma construção para demolir."; return false; }
-        NexusBuildingDefinition definition = NexusBuildingCatalog.Get(building.type);
+        NexusBuildingDefinition definition = NexusBuildingCatalog.Get(building);
         if (definition != null && definition.mandatory)
         {
             message = definition.name + " é essencial e não pode ser demolida.";
@@ -453,10 +485,10 @@ public static class NexusBaseRules
             message = "Remova ou mova primeiro as instalações anexas interligadas a " + definition.name + ".";
             return false;
         }
-        int refund = Math.Max(1, BuildCost(building.type) / 2);
+        int refund = Math.Max(1, (definition == null ? 0 : definition.buildCost) / 2);
         save.nexusBuildings.Remove(building);
         save.nexusMaterials += refund;
-        message = DisplayName(building.type) + " demolida. " + refund + " materiais recuperados.";
+        message = DisplayName(building) + " demolida. " + refund + " materiais recuperados.";
         return true;
     }
 
@@ -495,10 +527,22 @@ public static class NexusBaseRules
         return count;
     }
 
+    public static int BuildingCount(GameSaveData save, string contentId)
+    {
+        if (save == null || save.nexusBuildings == null || string.IsNullOrEmpty(contentId)) return 0;
+        int count = 0;
+        foreach (NexusBuildingState building in save.nexusBuildings)
+        {
+            NexusBuildingDefinition definition = NexusBuildingCatalog.Get(building);
+            if (definition != null && definition.id == contentId) count++;
+        }
+        return count;
+    }
+
     public static bool OccupiesCell(NexusBuildingState building, int x, int z)
     {
         if (building == null) return false;
-        NexusBuildingDefinition definition = NexusBuildingCatalog.Get(building.type);
+        NexusBuildingDefinition definition = NexusBuildingCatalog.Get(building);
         if (definition == null) return building.gridX == x && building.gridZ == z;
         int width = NormalizeRotation(building.rotationQuarterTurns) % 2 == 0 ? definition.footprintWidth : definition.footprintDepth;
         int depth = NormalizeRotation(building.rotationQuarterTurns) % 2 == 0 ? definition.footprintDepth : definition.footprintWidth;
@@ -525,7 +569,7 @@ public static class NexusBaseRules
     public static int UpgradeCost(NexusBuildingState building)
     {
         if (building == null) return 0;
-        NexusBuildingDefinition definition = NexusBuildingCatalog.Get(building.type);
+        NexusBuildingDefinition definition = NexusBuildingCatalog.Get(building);
         return definition == null ? (building.level >= MaxBuildingLevel ? 0 : 5 + building.level * 5) : definition.UpgradeCost(building.level);
     }
 
@@ -538,7 +582,7 @@ public static class NexusBaseRules
     public static int UpgradeGemCost(NexusBuildingState building)
     {
         if (building == null) return 0;
-        NexusBuildingDefinition definition = NexusBuildingCatalog.Get(building.type);
+        NexusBuildingDefinition definition = NexusBuildingCatalog.Get(building);
         return definition == null ? Math.Max(1, building.level / 2) : definition.UpgradeGemCost(building.level);
     }
 
@@ -548,10 +592,16 @@ public static class NexusBaseRules
         return definition == null ? type.ToString() : definition.name;
     }
 
+    public static string DisplayName(NexusBuildingState building)
+    {
+        NexusBuildingDefinition definition = NexusBuildingCatalog.Get(building);
+        return definition == null ? (building == null ? "" : building.type.ToString()) : definition.name;
+    }
+
     public static string SelectionSummary(GameSaveData save, NexusBuildingState building)
     {
         if (building == null) return "Nenhuma construção selecionada.";
-        NexusBuildingDefinition definition = NexusBuildingCatalog.Get(building.type);
+        NexusBuildingDefinition definition = NexusBuildingCatalog.Get(building);
         string benefit = definition == null ? "" : definition.BenefitAt(building.level);
         string production = NexusEconomyRules.ProductionStatus(save, building);
         string storage = building.type == NexusBuildingType.Storage ?
@@ -560,7 +610,7 @@ public static class NexusBaseRules
         string annex = IsAnnex(building.type) ? "\nAnexo: " + AnnexRequirement(building.type) +
             (HasTouchingAnnexNetwork(save, building.type, building.gridX, building.gridZ, building.rotationQuarterTurns, building.instanceId)
                 ? " • interligado" : " • ligação interrompida") : "";
-        return DisplayName(building.type) + " • Nível " + building.level + "\n" + benefit +
+        return DisplayName(building) + " • Nível " + building.level + "\n" + benefit +
             (string.IsNullOrEmpty(production) ? "" : "\n" + production) +
             storage + annex +
             "\nPosição [" + building.gridX + ", " + building.gridZ + "]";
@@ -575,9 +625,11 @@ public static class NexusBaseRules
     }
 
     static bool CanOccupy(GameSaveData save, NexusBuildingState moving, NexusBuildingType type, int gridX, int gridZ,
-        int rotationQuarterTurns, out string message)
+        int rotationQuarterTurns, out string message, string contentId = null)
     {
-        NexusBuildingDefinition definition = NexusBuildingCatalog.Get(type);
+        NexusBuildingDefinition definition = contentId == null ?
+            (moving == null ? NexusBuildingCatalog.Get(type) : NexusBuildingCatalog.Get(moving)) :
+            NexusBuildingCatalog.Get(contentId);
         if (definition == null) { message = "Definição de construção indisponível."; return false; }
         int width = NormalizeRotation(rotationQuarterTurns) % 2 == 0 ? definition.footprintWidth : definition.footprintDepth;
         int depth = NormalizeRotation(rotationQuarterTurns) % 2 == 0 ? definition.footprintDepth : definition.footprintWidth;
@@ -592,7 +644,7 @@ public static class NexusBaseRules
             foreach (NexusBuildingState other in save.nexusBuildings)
             {
                 if (other == null || other == moving) continue;
-                NexusBuildingDefinition otherDefinition = NexusBuildingCatalog.Get(other.type);
+                NexusBuildingDefinition otherDefinition = NexusBuildingCatalog.Get(other);
                 if (otherDefinition == null) continue;
                 int otherWidth = NormalizeRotation(other.rotationQuarterTurns) % 2 == 0 ? otherDefinition.footprintWidth : otherDefinition.footprintDepth;
                 int otherDepth = NormalizeRotation(other.rotationQuarterTurns) % 2 == 0 ? otherDefinition.footprintDepth : otherDefinition.footprintWidth;
@@ -683,7 +735,7 @@ public static class NexusBaseRules
     {
         if (node == null || node.instanceId == ignoredId || !visited.Add(node.instanceId)) return false;
         if (IsParentFor(annexType, node.type)) return node.level >= 2;
-        NexusBuildingDefinition definition = NexusBuildingCatalog.Get(node.type);
+        NexusBuildingDefinition definition = NexusBuildingCatalog.Get(node);
         if (definition == null) return false;
         int width = NormalizeRotation(node.rotationQuarterTurns) % 2 == 0 ? definition.footprintWidth : definition.footprintDepth;
         int depth = NormalizeRotation(node.rotationQuarterTurns) % 2 == 0 ? definition.footprintDepth : definition.footprintWidth;
@@ -744,7 +796,7 @@ public static class NexusBaseRules
 
     static bool FootprintsTouch(int x, int z, int width, int depth, NexusBuildingState other)
     {
-        NexusBuildingDefinition otherDefinition = NexusBuildingCatalog.Get(other.type);
+        NexusBuildingDefinition otherDefinition = NexusBuildingCatalog.Get(other);
         if (otherDefinition == null) return false;
         int otherWidth = NormalizeRotation(other.rotationQuarterTurns) % 2 == 0 ? otherDefinition.footprintWidth : otherDefinition.footprintDepth;
         int otherDepth = NormalizeRotation(other.rotationQuarterTurns) % 2 == 0 ? otherDefinition.footprintDepth : otherDefinition.footprintWidth;
@@ -762,7 +814,7 @@ public static class NexusBaseRules
     static bool DependentsRemainConnected(GameSaveData save, NexusBuildingState moving, int x, int z, int rotation)
     {
         if (save == null || save.nexusBuildings == null) return true;
-        NexusBuildingDefinition definition = NexusBuildingCatalog.Get(moving.type);
+        NexusBuildingDefinition definition = NexusBuildingCatalog.Get(moving);
         if (definition == null) return true;
         int width = NormalizeRotation(rotation) % 2 == 0 ? definition.footprintWidth : definition.footprintDepth;
         int depth = NormalizeRotation(rotation) % 2 == 0 ? definition.footprintDepth : definition.footprintWidth;
@@ -781,7 +833,7 @@ public static class NexusBaseRules
     static bool HasAttachedAnnex(GameSaveData save, NexusBuildingState parent)
     {
         if (save == null || parent == null || save.nexusBuildings == null) return false;
-        NexusBuildingDefinition definition = NexusBuildingCatalog.Get(parent.type);
+        NexusBuildingDefinition definition = NexusBuildingCatalog.Get(parent);
         if (definition == null) return false;
         int width = NormalizeRotation(parent.rotationQuarterTurns) % 2 == 0 ? definition.footprintWidth : definition.footprintDepth;
         int depth = NormalizeRotation(parent.rotationQuarterTurns) % 2 == 0 ? definition.footprintDepth : definition.footprintWidth;
@@ -891,7 +943,7 @@ public static class NexusBaseRules
             NexusBuildingState current = frontier.Dequeue();
             if (current == null || !visited.Add(current.instanceId)) continue;
             if (current.type == type) return current;
-            NexusBuildingDefinition definition = NexusBuildingCatalog.Get(current.type);
+            NexusBuildingDefinition definition = NexusBuildingCatalog.Get(current);
             if (definition == null) continue;
             int width = NormalizeRotation(current.rotationQuarterTurns) % 2 == 0 ? definition.footprintWidth : definition.footprintDepth;
             int depth = NormalizeRotation(current.rotationQuarterTurns) % 2 == 0 ? definition.footprintDepth : definition.footprintWidth;
@@ -906,7 +958,7 @@ public static class NexusBaseRules
     static NexusBuildingState FindTouching(GameSaveData save, NexusBuildingState parent, NexusBuildingType type)
     {
         if (save == null || parent == null || save.nexusBuildings == null) return null;
-        NexusBuildingDefinition parentDefinition = NexusBuildingCatalog.Get(parent.type);
+        NexusBuildingDefinition parentDefinition = NexusBuildingCatalog.Get(parent);
         int width = NormalizeRotation(parent.rotationQuarterTurns) % 2 == 0 ? parentDefinition.footprintWidth : parentDefinition.footprintDepth;
         int depth = NormalizeRotation(parent.rotationQuarterTurns) % 2 == 0 ? parentDefinition.footprintDepth : parentDefinition.footprintWidth;
         return save.nexusBuildings.Find(building => building != null && building.type == type &&
@@ -924,7 +976,7 @@ public static class NexusBaseRules
             NexusBuildingState current = frontier.Dequeue();
             if (current == null || !visited.Add(current.instanceId)) continue;
             if (current.type == type) return current;
-            NexusBuildingDefinition definition = NexusBuildingCatalog.Get(current.type);
+            NexusBuildingDefinition definition = NexusBuildingCatalog.Get(current);
             if (definition == null) continue;
             int width = NormalizeRotation(current.rotationQuarterTurns) % 2 == 0 ? definition.footprintWidth : definition.footprintDepth;
             int depth = NormalizeRotation(current.rotationQuarterTurns) % 2 == 0 ? definition.footprintDepth : definition.footprintWidth;

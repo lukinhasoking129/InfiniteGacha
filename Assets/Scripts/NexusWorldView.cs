@@ -215,17 +215,25 @@ public sealed partial class NexusWorldView : MonoBehaviour, IPointerClickHandler
 
     public void BeginPlacement(NexusBuildingType type)
     {
+        NexusBuildingDefinition definition = NexusBuildingCatalog.Get(type);
+        BeginPlacement(definition == null ? null : definition.id);
+    }
+
+    public void BeginPlacement(string contentId)
+    {
+        NexusBuildingDefinition definition = NexusBuildingCatalog.Get(contentId);
         string message;
-        if (!NexusBaseRules.CanStartBuild(currentSave, type, out message))
+        if (!NexusBaseRules.CanStartBuild(currentSave, contentId, out message))
         {
             Emit(message);
             return;
         }
-        placementType = type;
+        placementType = definition.type;
         placing = true;
         moving = false;
         previewPinned = false;
-        previewState = new NexusBuildingState { type = type, level = 1 };
+        previewState = new NexusBuildingState { type = definition.type,
+            contentId = definition.type == NexusBuildingType.Custom ? definition.id : null, level = 1 };
         FindSuggestedPlacement(previewState);
         CreateOrRefreshPreview();
         SetGridVisible(true);
@@ -251,7 +259,7 @@ public sealed partial class NexusWorldView : MonoBehaviour, IPointerClickHandler
         previewPinned = false;
         previewState = new NexusBuildingState
         {
-            instanceId = selected.instanceId, type = selected.type, level = selected.level,
+            instanceId = selected.instanceId, type = selected.type, contentId = selected.contentId, level = selected.level,
             gridX = selected.gridX, gridZ = selected.gridZ, rotationQuarterTurns = selected.rotationQuarterTurns
         };
         GameObject existing;
@@ -277,7 +285,7 @@ public sealed partial class NexusWorldView : MonoBehaviour, IPointerClickHandler
         if (!previewValid) { Emit("A posição vermelha não pode ser confirmada."); return; }
         string message;
         NexusBuildingState placed = null;
-        bool changed = placing ? NexusBaseRules.TryPlace(currentSave, previewState.type, previewState.gridX, previewState.gridZ,
+        bool changed = placing ? NexusBaseRules.TryPlace(currentSave, NexusBuildingCatalog.Get(previewState).id, previewState.gridX, previewState.gridZ,
             previewState.rotationQuarterTurns, out placed, out message) :
             NexusBaseRules.TryMove(currentSave, previewState.instanceId, previewState.gridX, previewState.gridZ,
                 previewState.rotationQuarterTurns, out message);

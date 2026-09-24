@@ -8,6 +8,8 @@ using System.Collections.Generic;
 [Serializable]
 public sealed class NexusBuildingDefinition
 {
+    public readonly string id, nameKey, shortNameKey, descriptionKey, functionKey;
+    public readonly bool retired, catalogHidden;
     public readonly NexusBuildingType type;
     public readonly string name;
     public readonly string shortName;
@@ -39,6 +41,11 @@ public sealed class NexusBuildingDefinition
         int globalMaterialsCapacityPerLevel = 0, int heroCapacityPerLevel = 0,
         int buildGemCost = 0, int upgradeGemBaseCost = 1)
     {
+        id = type.ToString();
+        nameKey = "building." + id + ".name";
+        shortNameKey = "building." + id + ".short";
+        descriptionKey = "building." + id + ".description";
+        functionKey = "building." + id + ".function";
         this.type = type;
         this.name = name;
         this.shortName = shortName;
@@ -61,6 +68,24 @@ public sealed class NexusBuildingDefinition
         this.heroCapacityPerLevel = heroCapacityPerLevel;
         this.buildGemCost = Math.Max(0, buildGemCost);
         this.upgradeGemBaseCost = Math.Max(0, upgradeGemBaseCost);
+    }
+
+    public NexusBuildingDefinition(BuildingCatalogRecord record) : this(
+        (NexusBuildingType)record.legacyType, record.name, record.shortName, record.description,
+        record.function, record.buildCost, record.upgradeBaseCost, record.maxLevel,
+        record.requiredCoreLevel, record.maxCount, record.footprintWidth, record.footprintDepth,
+        record.mandatory, record.goldPerHour, record.materialsPerHour, record.localGoldCapacity,
+        record.localMaterialsCapacity, record.globalGoldCapacityPerLevel,
+        record.globalMaterialsCapacityPerLevel, record.heroCapacityPerLevel,
+        record.buildGemCost, record.upgradeGemBaseCost)
+    {
+        id = record.id;
+        nameKey = record.nameKey;
+        shortNameKey = record.shortNameKey;
+        descriptionKey = record.descriptionKey;
+        functionKey = record.functionKey;
+        retired = record.retired;
+        catalogHidden = record.catalogHidden;
     }
 
     public int UpgradeCost(int currentLevel)
@@ -125,6 +150,10 @@ public sealed class NexusBuildingDefinition
                 return "Cafeteria Nível " + level + " • alimentação melhora moral e recuperação mental";
             case NexusBuildingType.Garden:
                 return "Conforto e decoração da base";
+            case NexusBuildingType.Custom:
+                return "Nível " + level + " • " + (goldPerHour * level) + " ouro/h • " +
+                    (materialsPerHour * level) + " materiais/h • +" +
+                    (globalMaterialsCapacityPerLevel * level) + " de capacidade de materiais";
             default:
                 return "Defesa e observação do perímetro Nível " + level;
         }
@@ -145,98 +174,47 @@ public sealed class NexusBuildingDefinition
 
 public static class NexusBuildingCatalog
 {
-    static readonly NexusBuildingDefinition[] definitions =
+    static readonly NexusBuildingDefinition[] definitions = LoadDefinitions();
+
+    static NexusBuildingDefinition[] LoadDefinitions()
     {
-        new NexusBuildingDefinition(NexusBuildingType.NexusCore, "Centro da Cidade", "CENTRO",
-            "Sede administrativa da cidade. Controla a expansão e o nível máximo das instalações, sem produzir ouro.",
-            "Progressão da cidade", 0, 8, 10, 1, 1, 2, 2, true, upgradeGemBaseCost: 1),
-        new NexusBuildingDefinition(NexusBuildingType.Altar, "Sala de Invocação", "INVOCAÇÃO",
-            "Canaliza gemas para convocar novas pessoas para a cidade.",
-            "Abre Invocação", 40, 14, 10, 1, 1, buildGemCost: 4, upgradeGemBaseCost: 2),
-        new NexusBuildingDefinition(NexusBuildingType.Temple, "Câmara de Síntese", "SÍNTESE",
-            "Transfere atributos e, raramente, habilidades ou traços entre heróis.",
-            "Abre Síntese", 35, 14, 10, 1, 1, buildGemCost: 4, upgradeGemBaseCost: 2),
-        new NexusBuildingDefinition(NexusBuildingType.AdvancementHall, "Salão do Avanço", "AVANÇO",
-            "Anexo ritual da Câmara de Síntese. Combina pedras elementais e torna possível elevar o grau estelar dos heróis.",
-            "Avançar herói", 20, 11, 10, 2, 1, 2, 1, buildGemCost: 4, upgradeGemBaseCost: 2),
-        new NexusBuildingDefinition(NexusBuildingType.TowerGate, "Portão do Espaço-Tempo", "PORTÃO",
-            "Estabiliza a passagem para os andares já alcançados da Torre Infinita.",
-            "Abre Preparação e Torre", 0, 0, 1, 1, 1, 2, 1, true, buildGemCost: 0, upgradeGemBaseCost: 0),
-        new NexusBuildingDefinition(NexusBuildingType.Inn, "Dormitório", "DORMITÓRIO",
-            "Abriga heróis, permite descanso e serve como ponto de convivência.",
-            "Abre Heróis e Equipe", 8, 6, 10, 1, 5, heroCapacityPerLevel: 10, buildGemCost: 2, upgradeGemBaseCost: 1),
-        new NexusBuildingDefinition(NexusBuildingType.Storage, "Armazém", "ARMAZÉM",
-            "Protege ouro e materiais. Produção para quando a capacidade está cheia.",
-            "Armazenamento e inventário", 10, 4, 10, 1, 3,
-            globalGoldCapacityPerLevel: 1500, globalMaterialsCapacityPerLevel: 80, buildGemCost: 2, upgradeGemBaseCost: 1),
-        new NexusBuildingDefinition(NexusBuildingType.Forge, "Arsenal", "ARSENAL",
-            "Mantém o arsenal e concentra melhorias de armas e armaduras.",
-            "Abre Itens, fabricação e equipamentos", 16, 9, 10, 1, 1,
-            globalMaterialsCapacityPerLevel: 100, buildGemCost: 4, upgradeGemBaseCost: 2),
-        new NexusBuildingDefinition(NexusBuildingType.TrainingGround, "Campo de Treino", "TREINO",
-            "Prepara tendências de crescimento e permite desenvolver técnicas pelo uso; não concede EXP.",
-            "Abre Preparação", 12, 8, 10, 1, 2, 2, 1, buildGemCost: 3, upgradeGemBaseCost: 1),
-        new NexusBuildingDefinition(NexusBuildingType.Refectory, "Cafeteria", "CAFETERIA",
-            "Anexo do Dormitório. Melhora a qualidade das refeições, a moral e a recuperação mental.",
-            "Alimentação e recuperação", 9, 7, 10, 1, 5, buildGemCost: 2, upgradeGemBaseCost: 1),
-        new NexusBuildingDefinition(NexusBuildingType.Residence, "Residência", "RESIDÊNCIA",
-            "Amplia o espaço para habitantes sem ocupar os alojamentos principais.",
-            "Capacidade de heróis", 7, 6, 10, 2, 4, heroCapacityPerLevel: 2, buildGemCost: 2, upgradeGemBaseCost: 1),
-        new NexusBuildingDefinition(NexusBuildingType.Garden, "Jardim de Éter", "JARDIM",
-            "Uma área tranquila que humaniza a ilha e recebe heróis ociosos.",
-            "Decoração e convivência", 4, 4, 10, 1, 6, buildGemCost: 1, upgradeGemBaseCost: 1),
-        new NexusBuildingDefinition(NexusBuildingType.Watchtower, "Torre de Vigia", "VIGIA",
-            "Observa o vazio ao redor da ilha e prepara futuras funções defensivas.",
-            "Defesa futura", 14, 8, 10, 2, 4, buildGemCost: 3, upgradeGemBaseCost: 1),
-        new NexusBuildingDefinition(NexusBuildingType.Smithy, "Forja", "FORJA",
-            "Anexo metálico do Arsenal. Abriga fornos, bigornas e ferramentas de ferraria.",
-            "Fabricação metálica", 18, 10, 10, 2, 2, buildGemCost: 4, upgradeGemBaseCost: 2),
-        new NexusBuildingDefinition(NexusBuildingType.Carpentry, "Carpintaria", "CARPINTARIA",
-            "Anexo do Arsenal para cabos, arcos, bestas, cajados e estruturas de madeira.",
-            "Componentes de madeira", 14, 8, 10, 2, 2, buildGemCost: 3, upgradeGemBaseCost: 1),
-        new NexusBuildingDefinition(NexusBuildingType.ReinforcementFacility, "Instalação de Reforço", "REFORÇO",
-            "Anexo do Arsenal que tempera, estabiliza e reforça equipamentos de rank elevado.",
-            "Reforço de equipamentos", 22, 12, 10, 2, 2, buildGemCost: 5, upgradeGemBaseCost: 2),
-        new NexusBuildingDefinition(NexusBuildingType.EquipmentWorkshop, "Oficina de Equipamentos", "OFICINA",
-            "Complexo formado pela fusão do Arsenal, Forja, Carpintaria e Instalação de Reforço.",
-            "Fabricação integrada", 0, 18, 10, 2, 1, 3, 3,
-            globalMaterialsCapacityPerLevel: 200, buildGemCost: 0, upgradeGemBaseCost: 3),
-        new NexusBuildingDefinition(NexusBuildingType.MagicResearchLaboratory, "Laboratório de Pesquisa Mágica", "PESQUISA MÁGICA",
-            "Investiga fenômenos arcanos e prepara magos para descobrir novas linhas de habilidade.",
-            "Pesquisa mágica", 28, 14, 10, 2, 1, 2, 2, buildGemCost: 7, upgradeGemBaseCost: 3),
-        new NexusBuildingDefinition(NexusBuildingType.AlchemyLaboratory, "Laboratório de Alquimia", "ALQUIMIA",
-            "Anexo arcano que combina materiais em reagentes, pedras e poções consumíveis.",
-            "Criar poções", 24, 12, 10, 2, 1, 2, 1, buildGemCost: 6, upgradeGemBaseCost: 2),
-        new NexusBuildingDefinition(NexusBuildingType.Library, "Biblioteca", "BIBLIOTECA",
-            "Anexo de estudo onde magos aprendem, documentam e refinam seu conhecimento.",
-            "Estudo arcano", 20, 10, 10, 2, 1, 2, 1, buildGemCost: 5, upgradeGemBaseCost: 2),
-        new NexusBuildingDefinition(NexusBuildingType.MagicHall, "Salão Mágico", "SALÃO MÁGICO",
-            "Superestrutura formada pela Pesquisa Mágica, Alquimia e Biblioteca interligadas.",
-            "Pesquisa e alquimia integradas", 0, 20, 10, 2, 1, 3, 3, buildGemCost: 0, upgradeGemBaseCost: 4),
-        new NexusBuildingDefinition(NexusBuildingType.TacticsRoom, "Sala de Táticas", "TÁTICAS",
-            "Analisa expedições e permite pesquisar novas formações e comandos para os líderes.",
-            "Pesquisar táticas", 22, 11, 10, 2, 1, 2, 2, buildGemCost: 5, upgradeGemBaseCost: 2),
-        new NexusBuildingDefinition(NexusBuildingType.CombatShop, "Loja de Combate", "LOJA",
-            "Comercializa livros de técnicas suplementares, utilitárias e civis por gemas.",
-            "Comprar livros de habilidade", 26, 12, 10, 2, 1, 2, 2, buildGemCost: 6, upgradeGemBaseCost: 2)
-    };
+        BuildingCatalogDocument document = ContentCatalogLoader.Load<BuildingCatalogDocument>(
+            "Content/v1/buildings", 1);
+        if (document.entries == null || document.entries.Length == 0)
+            throw new InvalidOperationException("Catálogo de construções vazio.");
+        var result = new NexusBuildingDefinition[document.entries.Length];
+        for (int i = 0; i < result.Length; i++) result[i] = new NexusBuildingDefinition(document.entries[i]);
+        return result;
+    }
 
     static readonly NexusBuildingDefinition[] activeDefinitions = Array.FindAll(definitions,
-        value => !IsRetired(value.type) && value.type != NexusBuildingType.TowerGate);
+        value => !value.retired && !value.catalogHidden);
 
     public static IReadOnlyList<NexusBuildingDefinition> All => activeDefinitions;
 
     public static bool IsRetired(NexusBuildingType type)
     {
-        // Kept only as serialization aliases for old campaigns. Their roles
-        // are now covered by the newer structured facilities.
-        return type == NexusBuildingType.Storage || type == NexusBuildingType.Residence ||
-            type == NexusBuildingType.Garden || type == NexusBuildingType.Watchtower ||
-            type == NexusBuildingType.CombatShop;
+        NexusBuildingDefinition definition = Get(type);
+        return definition != null && definition.retired;
+    }
+
+    public static NexusBuildingDefinition Get(string id)
+    {
+        if (string.IsNullOrEmpty(id)) return null;
+        for (int i = 0; i < definitions.Length; i++)
+            if (string.Equals(definitions[i].id, id, StringComparison.Ordinal)) return definitions[i];
+        return null;
+    }
+
+    public static NexusBuildingDefinition Get(NexusBuildingState building)
+    {
+        if (building == null) return null;
+        return string.IsNullOrEmpty(building.contentId) ? Get(building.type) : Get(building.contentId);
     }
 
     public static NexusBuildingDefinition Get(NexusBuildingType type)
     {
+        if (type == NexusBuildingType.Custom) return null;
         for (int i = 0; i < definitions.Length; i++)
             if (definitions[i].type == type) return definitions[i];
         return null;

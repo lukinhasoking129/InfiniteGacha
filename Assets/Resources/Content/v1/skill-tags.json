@@ -1,0 +1,32 @@
+{
+  "schemaVersion": 1,
+  "entries": [
+    {"tag":"sword","terms":["espada","esgrima"]},
+    {"tag":"shield","terms":["escudo","bastião","broquel"]},
+    {"tag":"spear","terms":["lança"]},
+    {"tag":"ranged","terms":["arco","besta","disparo","arquearia","atirador"]},
+    {"tag":"staff","terms":["cajado"]},
+    {"tag":"impact","terms":["impacto","maça","martelo"]},
+    {"tag":"axe","terms":["machado"]},
+    {"tag":"dagger","terms":["adaga"]},
+    {"tag":"precision","terms":["precis","mira","controle"]},
+    {"tag":"scouting","terms":["reconhecimento","batedor","patrulheiro"]},
+    {"tag":"mobility","terms":["mobilidade","passo","agilidade","infiltra"]},
+    {"tag":"duel","terms":["duelo","duelista","estocada"]},
+    {"tag":"arcane","terms":["arcano","mágic","mana"]},
+    {"tag":"healing","terms":["socorro","cura","curandeiro","restaura","médic"]},
+    {"tag":"defense","terms":["defesa","guarda","bastião","escudo"]},
+    {"tag":"leadership","terms":["liderança","comando","líder"]},
+    {"tag":"tactics","terms":["tática","lógica de combate","formação"]},
+    {"tag":"vanguard","terms":["vanguarda","avanço"]},
+    {"tag":"sanity","terms":["sanidade","compostura","âncora mental","sangue frio"]},
+    {"tag":"pain","terms":["dor","ferimento","sobrevivência"]},
+    {"tag":"fury","terms":["berserk","fúria","desesperado"]},
+    {"tag":"will","terms":["vontade","determinação","implacável"]},
+    {"tag":"hunting","terms":["caça","caçador","presa","rastrea"]},
+    {"tag":"gathering","terms":["coleta","prospecção","extração","mineração"]},
+    {"tag":"fire","terms":["fogo","chama","ígneo"]},
+    {"tag":"water","terms":["água","gelo","maré"]},
+    {"tag":"stealth","terms":["furtiv","silencioso","sombra"]}
+  ]
+}

@@ -45,7 +45,7 @@ public static class NexusStaffingRules
         NexusStaffDepartmentState state = Department(building, department, true);
         state.chiefWorkerId = heroId;
         SyncLegacyGeneral(building, state);
-        message = hero.displayName + " tornou-se " + ChiefTitle(department).ToLowerInvariant() + " de " + NexusBuildingCatalog.Get(building.type).name +
+        message = hero.displayName + " tornou-se " + ChiefTitle(department).ToLowerInvariant() + " de " + NexusBuildingCatalog.Get(building).name +
             ". A designação não impede combate ou treino; o jogador decide onde a pessoa será mais útil.";
         return true;
     }
@@ -62,7 +62,7 @@ public static class NexusStaffingRules
         RemoveFromAll(save, heroId);
         state.assistantWorkerIds.Add(heroId);
         SyncLegacyGeneral(building, state);
-        message = hero.displayName + " foi designado como assistente de " + DepartmentName(department).ToLowerInvariant() + " em " + NexusBuildingCatalog.Get(building.type).name +
+        message = hero.displayName + " foi designado como assistente de " + DepartmentName(department).ToLowerInvariant() + " em " + NexusBuildingCatalog.Get(building).name +
             ". Ainda pode integrar uma equipe de missão ou treinar.";
         return true;
     }
