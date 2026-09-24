@@ -120,8 +120,8 @@ public static class TowerRules
             else if (record.floor % 10 == 0) record.objectiveType = MissionObjectiveType.Boss;
             else if (IsSpecialMissionFloor(save, record.floor)) record.objectiveType = MissionObjectiveType.Narrative;
             else if (record.floor % 15 == 0) record.objectiveType = MissionObjectiveType.Narrative;
-            else record.objectiveType = (MissionObjectiveType)random.Range(0, 12);
-            record.battlefield = (BattlefieldType)random.Range(0, 7);
+            else record.objectiveType = (MissionObjectiveType)random.Range(0, MissionContentCatalog.RandomObjectiveCount);
+            record.battlefield = (BattlefieldType)random.Range(0, MissionContentCatalog.BiomeCount);
             record.weather = (MissionWeather)random.Range(0, 5);
             record.timeOfDay = (MissionTimeOfDay)random.Range(0, 4);
             record.enemyArchetype = save == null ? WorldEnemyArchetype.Goblins : save.worldEnemyArchetype;
@@ -144,160 +144,33 @@ public static class TowerRules
     {
         if (record == null) return;
         ApplyDecadeTheme(record);
-        switch (record.floor)
-        {
-            case 5:
-                Story(record, "ashes_valemural", 1, "As Ruínas que Ainda Respiram",
-                    "Sobreviva entre as ruínas de Valemural e descubra por que a cidade caiu.",
-                    "Valemural foi encontrada destruída. A Estátua das Deusas Gêmeas permaneceu intacta no centro, cercada por marcas de uma horda enorme.",
-                    MissionObjectiveType.Survival, BattlefieldType.BurningVillage, MissionWeather.Fog, MissionTimeOfDay.Dusk,
-                    MissionMapScale.District, 1, WorldEnemyArchetype.Goblins);
-                break;
-            case 6:
-                Story(record, "ashes_valemural", 2, "Fumaça Além da Mata",
-                    "Reconheça o acampamento que abasteceu o ataque a Valemural sem alertar toda a força.",
-                    "Batedores localizaram uma vila goblin, currais de lobos e carroças suficientes para sustentar milhares de invasores.",
-                    MissionObjectiveType.Reconnaissance, BattlefieldType.Forest, MissionWeather.Clear, MissionTimeOfDay.Night,
-                    MissionMapScale.Standard, 1, WorldEnemyArchetype.Goblins);
-                break;
-            case 8:
-                Story(record, "ashes_valemural", 3, "A Ponte Silenciosa",
-                    "Investigue a travessia ao norte e determine por que o inimigo ainda não a destruiu.",
-                    "A ponte do norte parecia destruída, mas cascos e sinais de cavalaria ecoaram do outro lado. Uma passagem estrutural ainda pode ser defendida.",
-                    MissionObjectiveType.Reconnaissance, BattlefieldType.Ruins, MissionWeather.Rain, MissionTimeOfDay.Dawn,
-                    MissionMapScale.District, 1, WorldEnemyArchetype.Goblins);
-                break;
-            case 9:
-                Story(record, "ashes_valemural", 4, "A Marcha dos Três Mil",
-                    "Atravesse as planícies, conte as formações inimigas e sobreviva ao avanço da vanguarda.",
-                    "Pegadas revelam mais de três mil goblins, a maioria montada em lobos, acompanhados por ogros usados como aríetes vivos.",
-                    MissionObjectiveType.Survival, BattlefieldType.OpenPlains, MissionWeather.Storm, MissionTimeOfDay.Dusk,
-                    MissionMapScale.City, 1, WorldEnemyArchetype.Goblins);
-                break;
-            case 10:
-                Story(record, "ashes_valemural", 5, "O Último Sino de Valemural",
-                    "Duas equipes defendem simultaneamente a cidade e a ponte do norte até a chegada da cavalaria aliada.",
-                    "Quinhentos guardas protegem Valemural contra uma horda superior a três mil. Os habitantes não percebem os heróis, mas suas ações ainda alteram a batalha.",
-                    MissionObjectiveType.Defense, BattlefieldType.BurningVillage, MissionWeather.Rain, MissionTimeOfDay.Dawn,
-                    MissionMapScale.City, 1, WorldEnemyArchetype.Goblins);
-                break;
-            case 14:
-                Story(record, "grave_dawn", 1, "Sinos Sob a Terra",
-                    "Reconheça as galerias onde os primeiros mortos começaram a despertar.",
-                    "Os sinos funerários não são avisos: cada toque ordena que uma nova ala do ossuário se levante.",
-                    MissionObjectiveType.Reconnaissance, BattlefieldType.Ruins, MissionWeather.Fog, MissionTimeOfDay.Dusk,
-                    MissionMapScale.District, 1, WorldEnemyArchetype.Undead);
-                break;
-            case 17:
-                Story(record, "grave_dawn", 2, "Vozes no Ossuário",
-                    "Localize sobreviventes antes que a procissão dos mortos alcance as criptas internas.",
-                    "Três galerias guardam vivos e mortos; destruir os selos errados acordará os cavaleiros sepultados.",
-                    MissionObjectiveType.Rescue, BattlefieldType.Cavern, MissionWeather.Clear, MissionTimeOfDay.Night,
-                    MissionMapScale.Standard, 2, WorldEnemyArchetype.Undead);
-                break;
-            case 19:
-                Story(record, "grave_dawn", 3, "A Liturgia dos Sem-Pulso",
-                    "Interrompa o ensaio da ressurreição e registre a ordem dos focos necromânticos.",
-                    "Três focos menores sustentam o coração funerário; destruí-los na ordem correta enfraquece a legião do próximo andar.",
-                    MissionObjectiveType.DestroyTarget, BattlefieldType.Swamp, MissionWeather.Fog, MissionTimeOfDay.Night,
-                    MissionMapScale.District, 2, WorldEnemyArchetype.Undead);
-                break;
-            case 20:
-                Story(record, "grave_dawn", 4, "A Segunda Aurora dos Mortos",
-                    "Separe as frentes: destrua o coração funerário e proteja os vivos durante o despertar da legião.",
-                    "A Estátua das Deusas Gêmeas é o último selo ainda intacto; se tombar, todos os sepultados da cidadela se levantarão.",
-                    MissionObjectiveType.Simultaneous, BattlefieldType.Ruins, MissionWeather.Storm, MissionTimeOfDay.Night,
-                    MissionMapScale.City, 2, WorldEnemyArchetype.Undead);
-                break;
-        }
+        SpecialFloorContentRecord special = MissionContentCatalog.SpecialFloor(record.floor);
+        if (special == null) return;
+        record.narrativeArcId = special.arcId;
+        record.narrativeChapter = special.chapter;
+        record.narrativeTitle = special.title;
+        record.narrativeSummary = special.summary;
+        record.storyClue = special.clue;
+        record.objectiveType = (MissionObjectiveType)special.objectiveType;
+        record.objectivePhaseCount = Math.Max(1, special.phases);
+        record.battlefield = (BattlefieldType)special.battlefield;
+        record.weather = (MissionWeather)special.weather;
+        record.timeOfDay = (MissionTimeOfDay)special.timeOfDay;
+        record.enemyArchetype = (WorldEnemyArchetype)special.enemyArchetype;
+        record.mapScale = (MissionMapScale)special.mapScale;
+        MapDimensions(record.mapScale, out record.mapHalfWidth, out record.mapHalfDepth);
     }
 
     static void ApplyDecadeTheme(TowerFloorRecord record)
     {
         int band = Math.Max(0, Math.Min(9, (record.floor - 1) / 10));
+        NarrativeArcContentRecord arc = MissionContentCatalog.Arc(band);
+        if (arc == null) throw new InvalidOperationException("Arco narrativo ausente: " + band);
         record.narrativeChapter = (record.floor - 1) % 10 + 1;
-        switch (band)
-        {
-            case 0:
-                record.narrativeArcId = "ashes_valemural";
-                record.narrativeTitle = "A Invasão Goblin • capítulo " + record.narrativeChapter;
-                record.narrativeSummary = "Os dez primeiros andares acompanham pistas, sobreviventes e frentes da invasão goblin que converge sobre Valemural.";
-                record.enemyArchetype = WorldEnemyArchetype.Goblins;
-                break;
-            case 1:
-                record.narrativeArcId = "grave_dawn";
-                record.narrativeTitle = "A Ressurreição dos Mortos • capítulo " + record.narrativeChapter;
-                record.narrativeSummary = "Criptas despertam em sequência e cada andar revela uma parte do ritual que ergue a legião funerária.";
-                record.enemyArchetype = WorldEnemyArchetype.Undead;
-                break;
-            case 2:
-                record.narrativeArcId = "war_of_tides";
-                record.narrativeTitle = "A Guerra das Marés • capítulo " + record.narrativeChapter;
-                record.narrativeSummary = "Portos, navios encalhados e ilhas fortificadas formam uma batalha naval contínua contra corsários e suas criaturas de cerco.";
-                record.enemyArchetype = WorldEnemyArchetype.Bandits;
-                break;
-            case 3:
-                record.narrativeArcId = "iron_procession";
-                record.narrativeTitle = "A Procissão de Ferro • capítulo " + record.narrativeChapter;
-                record.narrativeSummary = "Autômatos recuperam fábricas antigas e coordenam uma marcha mecânica cada vez mais inteligente.";
-                record.enemyArchetype = WorldEnemyArchetype.Automatons;
-                break;
-            case 4:
-                record.narrativeArcId = "brood_below";
-                record.narrativeTitle = "A Ninhada Subterrânea • capítulo " + record.narrativeChapter;
-                record.narrativeSummary = "Colônias de insetos gigantes conectam cavernas, florestas e cidades por uma rede viva em expansão.";
-                record.enemyArchetype = WorldEnemyArchetype.GiantInsects;
-                break;
-            case 5:
-                record.narrativeArcId = "broken_banners";
-                record.narrativeTitle = "A Guerra dos Estandartes • capítulo " + record.narrativeChapter;
-                record.narrativeSummary = "Clãs orcs rivais são reunidos por um comandante que aprende com cada derrota dos andares anteriores.";
-                record.enemyArchetype = WorldEnemyArchetype.Orcs;
-                break;
-            case 6:
-                record.narrativeArcId = "storm_nests";
-                record.narrativeTitle = "Os Ninhos da Tempestade • capítulo " + record.narrativeChapter;
-                record.narrativeSummary = "Rotas verticais e fortalezas de penhasco expõem a guerra territorial das hárpias.";
-                record.enemyArchetype = WorldEnemyArchetype.Harpies;
-                break;
-            case 7:
-                record.narrativeArcId = "hollow_crown";
-                record.narrativeTitle = "A Coroa Oca • capítulo " + record.narrativeChapter;
-                record.narrativeSummary = "Cultistas manipulam facções anteriores e transformam pistas antigas em rituais simultâneos.";
-                record.enemyArchetype = WorldEnemyArchetype.Cultists;
-                break;
-            case 8:
-                record.narrativeArcId = "deep_kingdom";
-                record.narrativeTitle = "O Reino Sob a Pedra • capítulo " + record.narrativeChapter;
-                record.narrativeSummary = "Kobolds defendem uma civilização subterrânea com armadilhas, montarias e máquinas roubadas.";
-                record.enemyArchetype = WorldEnemyArchetype.Kobolds;
-                break;
-            default:
-                record.narrativeArcId = "last_convergence";
-                record.narrativeTitle = "A Convergência Final • capítulo " + record.narrativeChapter;
-                record.narrativeSummary = "Os remanescentes dos arcos anteriores convergem sob uma legião reanimada para decidir o destino da Torre.";
-                record.enemyArchetype = WorldEnemyArchetype.Undead;
-                break;
-        }
-    }
-
-    static void Story(TowerFloorRecord record, string arcId, int chapter, string title, string summary, string clue,
-        MissionObjectiveType objective, BattlefieldType battlefield, MissionWeather weather, MissionTimeOfDay time,
-        MissionMapScale scale, int phases, WorldEnemyArchetype enemies)
-    {
-        record.narrativeArcId = arcId;
-        record.narrativeChapter = chapter;
-        record.narrativeTitle = title;
-        record.narrativeSummary = summary;
-        record.storyClue = clue;
-        record.objectiveType = objective;
-        record.objectivePhaseCount = Math.Max(1, phases);
-        record.battlefield = battlefield;
-        record.weather = weather;
-        record.timeOfDay = time;
-        record.enemyArchetype = enemies;
-        record.mapScale = scale;
-        MapDimensions(scale, out record.mapHalfWidth, out record.mapHalfDepth);
+        record.narrativeArcId = arc.id;
+        record.narrativeTitle = arc.titlePrefix + " • capítulo " + record.narrativeChapter;
+        record.narrativeSummary = arc.summary;
+        record.enemyArchetype = (WorldEnemyArchetype)arc.enemyArchetype;
     }
 
     public static MissionMapScale ChooseMapScale(int floor, MissionObjectiveType objective, int seed)

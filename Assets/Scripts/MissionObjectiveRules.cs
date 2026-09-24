@@ -55,7 +55,7 @@ public static class MissionObjectiveRules
         else if (run.openWorld && run.currentRoomType == TowerRoomType.Boss)
             run.objectiveType = MissionObjectiveType.DestroyTarget;
         else
-            run.objectiveType = (MissionObjectiveType)random.Range(0, 12);
+            run.objectiveType = (MissionObjectiveType)random.Range(0, MissionContentCatalog.RandomObjectiveCount);
 
         if (run.currentRoomType == TowerRoomType.Elite && run.objectiveType == MissionObjectiveType.Elimination)
             run.objectiveType = MissionObjectiveType.Simultaneous;
@@ -76,16 +76,15 @@ public static class MissionObjectiveRules
         bool canReinforce = run.floor >= 4 && random.Range(0, 100) < Math.Min(55, 15 + run.floor / 2);
         run.reinforcementsRemaining = MissionSimulation.IsValemuralDefense(run) ? 1 :
             canReinforce ? 1 + (run.floor >= 40 && random.Range(0, 100) < 30 ? 1 : 0) : 0;
-        run.visibilityPercent = run.battlefield == BattlefieldType.Forest ? 72 : run.battlefield == BattlefieldType.BurningVillage ? 66 :
-            run.battlefield == BattlefieldType.Cavern ? 78 : 100;
+        BiomeContentRecord biome = MissionContentCatalog.Biome(run.battlefield);
+        run.visibilityPercent = biome == null ? 100 : biome.visibilityPercent;
         BuildDossier(run, random);
     }
 
     public static bool UsesContinuousPressure(MissionObjectiveType type)
     {
-        return type == MissionObjectiveType.Survival || type == MissionObjectiveType.Defense ||
-            type == MissionObjectiveType.ProtectStructure || type == MissionObjectiveType.Escort ||
-            type == MissionObjectiveType.CapturePosition;
+        MissionObjectiveContentRecord objective = MissionContentCatalog.Objective(type);
+        return objective != null && objective.continuousPressure;
     }
 
     public static void UpgradeLegacy(MissionRun run)
@@ -135,9 +134,9 @@ public static class MissionObjectiveRules
                 "Use a Estátua das Deusas Gêmeas como referência ritual da operação. ";
             run.primaryObjectiveText = statueRole + run.primaryObjectiveText;
         }
-        string[] optional = { "Nenhum herói abatido", "Concluir antes de 30 segundos", "Preservar ao menos 70% da integridade", "Revelar a doutrina inimiga" };
+        string[] optional = MissionContentCatalog.OptionalObjectives;
         run.optionalObjectiveText = optional[random.Range(0, optional.Length)];
-        string[] traps = { "Nenhuma armadilha confirmada", "Runas de impacto ocultas", "Névoa de exaustão", "Solo instável" };
+        string[] traps = MissionContentCatalog.Traps;
         run.trapText = traps[random.Range(0, traps.Length)];
         run.restrictionText = run.visibilityPercent < 100 ? "Visibilidade limita ataques à distância a " + (int)run.visibilityPercent + "% do alcance" :
             run.objectiveType == MissionObjectiveType.Escape ? "A eliminação não abre a saída" : "Nenhuma restrição confirmada";
@@ -302,46 +301,14 @@ public static class MissionObjectiveRules
 
     public static string Name(MissionObjectiveType type)
     {
-        switch (type)
-        {
-            case MissionObjectiveType.Survival: return "SOBREVIVÊNCIA";
-            case MissionObjectiveType.Defense: return "DEFESA";
-            case MissionObjectiveType.Reconnaissance: return "RECONHECIMENTO";
-            case MissionObjectiveType.Escort: return "ESCOLTA";
-            case MissionObjectiveType.Simultaneous: return "OBJETIVOS SIMULTÂNEOS";
-            case MissionObjectiveType.Escape: return "FUGA";
-            case MissionObjectiveType.Rescue: return "RESGATE";
-            case MissionObjectiveType.CapturePosition: return "CAPTURA DE POSIÇÃO";
-            case MissionObjectiveType.ProtectStructure: return "PROTEÇÃO DE ESTRUTURA";
-            case MissionObjectiveType.DestroyTarget: return "DESTRUIÇÃO DE ALVO";
-            case MissionObjectiveType.SplitOperation: return "OPERAÇÃO DIVIDIDA";
-            case MissionObjectiveType.Boss: return "CHEFE DE MARCO";
-            case MissionObjectiveType.Narrative: return "MISSÃO NARRATIVA";
-            case MissionObjectiveType.Gathering: return "COLETA E EXTRAÇÃO";
-            default: return "ELIMINAÇÃO";
-        }
+        MissionObjectiveContentRecord definition = MissionContentCatalog.Objective(type);
+        return definition == null ? "ELIMINAÇÃO" : definition.name;
     }
 
     static string BriefingFor(MissionObjectiveType type)
     {
-        switch (type)
-        {
-            case MissionObjectiveType.Survival: return "Resista até a abertura da rota; eliminar todos não é necessário.";
-            case MissionObjectiveType.Defense: return "Defenda a posição central até o portal estabilizar.";
-            case MissionObjectiveType.Reconnaissance: return "Investigue os dois sinais marcados no terreno.";
-            case MissionObjectiveType.Escort: return "Acompanhe o eco do Nexus até a saída.";
-            case MissionObjectiveType.Simultaneous: return "Elimine as ameaças sem perder a integridade dos selos.";
-            case MissionObjectiveType.Escape: return "Alcance a saída ao norte; lutar é opcional.";
-            case MissionObjectiveType.Rescue: return "Encontre o cativo e conduza-o ao ponto de extração.";
-            case MissionObjectiveType.CapturePosition: return "Mantenha dois heróis na posição central.";
-            case MissionObjectiveType.ProtectStructure: return "Proteja a estrutura até a extração.";
-            case MissionObjectiveType.DestroyTarget: return "Destrua o alvo prioritário marcado; os demais são opcionais.";
-            case MissionObjectiveType.SplitOperation: return "Ocupe os dois flancos simultaneamente com heróis diferentes.";
-            case MissionObjectiveType.Boss: return "Derrote o chefe que bloqueia o próximo degrau da Torre.";
-            case MissionObjectiveType.Narrative: return "Sobreviva, observe os sinais e alcance o foco narrativo.";
-            case MissionObjectiveType.Gathering: return "Colete os depósitos do dia e entregue cada carga no Portal do Mestre.";
-            default: return "Elimine a força que bloqueia a passagem.";
-        }
+        MissionObjectiveContentRecord definition = MissionContentCatalog.Objective(type);
+        return definition == null ? "Elimine a força que bloqueia a passagem." : definition.briefing;
     }
 
     public static string Briefing(MissionRun run) => run == null || !run.objectiveInitialized ?
@@ -351,11 +318,8 @@ public static class MissionObjectiveRules
 
     static string FailureFor(MissionObjectiveType type)
     {
-        if (type == MissionObjectiveType.Defense || type == MissionObjectiveType.ProtectStructure || type == MissionObjectiveType.Escort || type == MissionObjectiveType.Simultaneous)
-            return "Integridade do objetivo chegar a zero ou toda a equipe ser abatida";
-        if (type == MissionObjectiveType.SplitOperation) return "Perder a capacidade de ocupar os dois flancos";
-        if (type == MissionObjectiveType.Gathering) return "Toda a equipe ser abatida; saída voluntária é permitida";
-        return "Toda a equipe ser abatida";
+        MissionObjectiveContentRecord definition = MissionContentCatalog.Objective(type);
+        return definition == null ? "Toda a equipe ser abatida" : definition.failure;
     }
 
     public static string Status(MissionRun run)

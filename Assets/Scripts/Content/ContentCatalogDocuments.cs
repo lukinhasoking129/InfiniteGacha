@@ -114,6 +114,47 @@ public sealed class HeroClassCatalogDocument
     public LocalizedContentLabel agilityScout, agilityOther, strengthStriker, strengthOther;
 }
 
+[Serializable]
+public sealed class MissionContentDocument
+{
+    public int schemaVersion = 1;
+    public BiomeContentRecord[] biomes;
+    public MissionObjectiveContentRecord[] objectives;
+    public NarrativeArcContentRecord[] arcs;
+    public SpecialFloorContentRecord[] specialFloors;
+    public string[] optionalObjectives, traps;
+}
+
+[Serializable]
+public sealed class BiomeContentRecord
+{
+    public string id, nameKey, name, effectKey, effect, textureResourcePath;
+    public int legacyType, visibilityPercent, rangedAttackPercent, magicAttackPercent, defenseBonus;
+    public float speedMultiplier, rangedRangeMultiplier;
+}
+
+[Serializable]
+public sealed class MissionObjectiveContentRecord
+{
+    public string id, nameKey, name, briefingKey, briefing, failureKey, failure;
+    public int legacyType;
+    public bool continuousPressure;
+}
+
+[Serializable]
+public sealed class NarrativeArcContentRecord
+{
+    public int band, enemyArchetype;
+    public string id, titleKey, titlePrefix, summaryKey, summary;
+}
+
+[Serializable]
+public sealed class SpecialFloorContentRecord
+{
+    public int floor, chapter, objectiveType, battlefield, weather, timeOfDay, mapScale, phases, enemyArchetype;
+    public string arcId, titleKey, title, summaryKey, summary, clueKey, clue;
+}
+
 public static class ContentCatalogLoader
 {
     public static T Load<T>(string resourcePath, int expectedSchema) where T : class

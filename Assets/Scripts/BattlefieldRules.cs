@@ -9,70 +9,55 @@ public static class BattlefieldRules
         if (run == null) return BattlefieldType.Ruins;
         if (run.isTutorial) return BattlefieldType.BurningVillage;
         var random = new DeterministicRandom(unchecked(run.seed ^ run.floor * 48611 ^ run.currentNodeId * 7919));
-        return (BattlefieldType)random.Range(0, 7);
+        return (BattlefieldType)random.Range(0, MissionContentCatalog.BiomeCount);
     }
 
     public static string Name(BattlefieldType field)
     {
-        switch (field)
-        {
-            case BattlefieldType.OpenPlains: return "PLANÍCIES ABERTAS";
-            case BattlefieldType.Forest: return "FLORESTA DENSA";
-            case BattlefieldType.Ruins: return "RUÍNAS ANTIGAS";
-            case BattlefieldType.BurningVillage: return "VILA EM CHAMAS";
-            case BattlefieldType.Cavern: return "CAVERNA DE CRISTAIS";
-            case BattlefieldType.Swamp: return "PÂNTANO";
-            case BattlefieldType.FrozenPass: return "PASSAGEM CONGELADA";
-            default: return field.ToString().ToUpperInvariant();
-        }
+        BiomeContentRecord definition = MissionContentCatalog.Biome(field);
+        return definition == null ? field.ToString().ToUpperInvariant() : definition.name;
     }
 
     public static string Effect(BattlefieldType field)
     {
-        switch (field)
-        {
-            case BattlefieldType.OpenPlains: return "Projéteis recebem +15% de alcance e +10% de dano.";
-            case BattlefieldType.Forest: return "A mata reduz em 20% o alcance de projéteis.";
-            case BattlefieldType.Ruins: return "Cobertura de pedra concede +2 de defesa a todos.";
-            case BattlefieldType.BurningVillage: return "Fogo e fumaça tornam o campo imprevisível; sem bônus seguro.";
-            case BattlefieldType.Cavern: return "Magia e cajados causam +15% de dano.";
-            case BattlefieldType.Swamp: return "A lama reduz em 20% a velocidade de movimento.";
-            case BattlefieldType.FrozenPass: return "O gelo reduz em 10% a velocidade, mas amplia projéteis em 5%.";
-            default: return "Sem efeito.";
-        }
+        BiomeContentRecord definition = MissionContentCatalog.Biome(field);
+        return definition == null ? "Sem efeito." : definition.effect;
     }
 
     public static string TextureResourcePath(BattlefieldType field)
     {
-        switch (field)
-        {
-            case BattlefieldType.OpenPlains: return "Textures/Battlefields/OpenPlains";
-            case BattlefieldType.Forest: return "Textures/Battlefields/ForestAnime";
-            case BattlefieldType.Ruins: return "Textures/Battlefields/Ruins";
-            case BattlefieldType.BurningVillage: return "Textures/Battlefields/BurningVillage";
-            case BattlefieldType.Cavern: return "Textures/Battlefields/Cavern";
-            case BattlefieldType.Swamp: return "Textures/Battlefields/Swamp";
-            case BattlefieldType.FrozenPass: return "Textures/Battlefields/FrozenPass";
-            default: return "Textures/Battlefields/NexusStone";
-        }
+        BiomeContentRecord definition = MissionContentCatalog.Biome(field);
+        return definition == null ? "Textures/Battlefields/NexusStone" : definition.textureResourcePath;
     }
 
-    public static float SpeedMultiplier(BattlefieldType field) => field == BattlefieldType.Swamp ? 0.8f : field == BattlefieldType.FrozenPass ? 0.9f : 1f;
+    public static float SpeedMultiplier(BattlefieldType field)
+    {
+        BiomeContentRecord definition = MissionContentCatalog.Biome(field);
+        return definition == null ? 1f : definition.speedMultiplier;
+    }
 
     public static float RangeMultiplier(BattlefieldType field, CombatUnit unit)
     {
         if (!IsRanged(unit)) return 1f;
-        return field == BattlefieldType.OpenPlains ? 1.15f : field == BattlefieldType.Forest ? 0.8f : field == BattlefieldType.FrozenPass ? 1.05f : 1f;
+        BiomeContentRecord definition = MissionContentCatalog.Biome(field);
+        return definition == null ? 1f : definition.rangedRangeMultiplier;
     }
 
     public static int AttackPercent(BattlefieldType field, CombatUnit unit)
     {
-        if (field == BattlefieldType.OpenPlains && IsRanged(unit)) return 110;
-        if (field == BattlefieldType.Cavern && (unit.weapon == HeroWeapon.Staff || unit.role == HeroRole.Arcanist)) return 115;
+        BiomeContentRecord definition = MissionContentCatalog.Biome(field);
+        if (definition == null || unit == null) return 100;
+        if (IsRanged(unit) && definition.rangedAttackPercent != 100) return definition.rangedAttackPercent;
+        if ((unit.weapon == HeroWeapon.Staff || unit.role == HeroRole.Arcanist) &&
+            definition.magicAttackPercent != 100) return definition.magicAttackPercent;
         return 100;
     }
 
-    public static int DefenseBonus(BattlefieldType field) => field == BattlefieldType.Ruins ? 2 : 0;
+    public static int DefenseBonus(BattlefieldType field)
+    {
+        BiomeContentRecord definition = MissionContentCatalog.Biome(field);
+        return definition == null ? 0 : definition.defenseBonus;
+    }
 
     static bool IsRanged(CombatUnit unit)
     {

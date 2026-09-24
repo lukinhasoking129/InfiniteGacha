@@ -19,19 +19,23 @@ public static class V046ContentValidation
         MaterialCatalogDocument materials = Read<MaterialCatalogDocument>("materials.json", errors);
         EquipmentTaxonomyDocument equipment = Read<EquipmentTaxonomyDocument>("equipment-taxonomy.json", errors);
         HeroClassCatalogDocument classes = Read<HeroClassCatalogDocument>("hero-classes.json", errors);
+        MissionContentDocument missions = Read<MissionContentDocument>("mission-content.json", errors);
         if (buildings != null) ValidateBuildings(buildings, errors);
         if (skills != null && tags != null) ValidateSkills(skills, tags, errors);
         if (materials != null) ValidateMaterials(materials, errors);
         if (equipment != null) ValidateEquipment(equipment, errors);
         if (classes != null) ValidateClasses(classes, errors);
+        if (missions != null) ValidateMissions(missions, errors);
         foreach (string error in errors) Debug.LogError("[Content v1] " + error);
         if (errors.Count != 0) throw new InvalidOperationException(errors.Count + " erro(s) nos catálogos; build cancelado.");
         Debug.Log("[Content v1] PASSOU: " + buildings.entries.Length + " construções, " +
             skills.recipes.Length + " receitas, " + tags.entries.Length + " tags, " +
             materials.entries.Length + " materiais, " + equipment.weapons.Length + " armas, " +
-            equipment.armors.Length + " armaduras.");
+            equipment.armors.Length + " armaduras, " + missions.biomes.Length + " biomas, " +
+            missions.objectives.Length + " objetivos, " + missions.arcs.Length + " arcos.");
         return buildings.entries.Length + skills.recipes.Length + tags.entries.Length +
-            materials.entries.Length + equipment.weapons.Length + equipment.armors.Length;
+            materials.entries.Length + equipment.weapons.Length + equipment.armors.Length +
+            missions.biomes.Length + missions.objectives.Length + missions.arcs.Length + missions.specialFloors.Length;
     }
 
     static T Read<T>(string filename, List<string> errors) where T : class
@@ -193,6 +197,66 @@ public static class V046ContentValidation
     static bool ValidLabel(LocalizedContentLabel label) => label != null &&
         !string.IsNullOrWhiteSpace(label.key) && !string.IsNullOrWhiteSpace(label.text);
 
+    static void ValidateMissions(MissionContentDocument document, List<string> errors)
+    {
+        if (document.schemaVersion != 1 || document.biomes == null || document.objectives == null ||
+            document.arcs == null || document.specialFloors == null ||
+            document.biomes.Length != Enum.GetValues(typeof(BattlefieldType)).Length ||
+            document.objectives.Length != Enum.GetValues(typeof(MissionObjectiveType)).Length ||
+            document.arcs.Length != 10 || document.optionalObjectives == null ||
+            document.optionalObjectives.Length == 0 || document.traps == null || document.traps.Length == 0)
+        { errors.Add("mission-content.json: esquema ou tabelas obrigatórias inválidas."); return; }
+        for (int i = 0; i < document.biomes.Length; i++)
+        {
+            BiomeContentRecord biome = document.biomes[i];
+            if (biome == null || biome.legacyType != i || biome.id != ((BattlefieldType)i).ToString() ||
+                string.IsNullOrWhiteSpace(biome.nameKey) || string.IsNullOrWhiteSpace(biome.name) ||
+                string.IsNullOrWhiteSpace(biome.effectKey) || string.IsNullOrWhiteSpace(biome.effect) ||
+                biome.visibilityPercent < 1 || biome.visibilityPercent > 100 ||
+                biome.rangedAttackPercent < 0 || biome.rangedAttackPercent > 500 ||
+                biome.magicAttackPercent < 0 || biome.magicAttackPercent > 500 ||
+                biome.speedMultiplier <= 0f || biome.rangedRangeMultiplier <= 0f || biome.defenseBonus < 0)
+            { errors.Add("Bioma " + i + ": ID, texto ou números inválidos."); continue; }
+            if (AssetDatabase.LoadAssetAtPath<Texture2D>("Assets/Resources/" + biome.textureResourcePath + ".png") == null)
+                errors.Add(biome.id + ": textura referenciada não existe.");
+        }
+        for (int i = 0; i < document.objectives.Length; i++)
+        {
+            MissionObjectiveContentRecord objective = document.objectives[i];
+            if (objective == null || objective.legacyType != i || objective.id != ((MissionObjectiveType)i).ToString() ||
+                string.IsNullOrWhiteSpace(objective.nameKey) || string.IsNullOrWhiteSpace(objective.name) ||
+                string.IsNullOrWhiteSpace(objective.briefingKey) || string.IsNullOrWhiteSpace(objective.briefing) ||
+                string.IsNullOrWhiteSpace(objective.failureKey) || string.IsNullOrWhiteSpace(objective.failure))
+                errors.Add("Objetivo " + i + ": ID ou texto incompleto.");
+        }
+        var arcIds = new HashSet<string>(StringComparer.Ordinal);
+        for (int i = 0; i < document.arcs.Length; i++)
+        {
+            NarrativeArcContentRecord arc = document.arcs[i];
+            if (arc == null || arc.band != i || string.IsNullOrWhiteSpace(arc.id) || !arcIds.Add(arc.id) ||
+                string.IsNullOrWhiteSpace(arc.titleKey) || string.IsNullOrWhiteSpace(arc.titlePrefix) ||
+                string.IsNullOrWhiteSpace(arc.summaryKey) || string.IsNullOrWhiteSpace(arc.summary) ||
+                !Enum.IsDefined(typeof(WorldEnemyArchetype), arc.enemyArchetype))
+                errors.Add("Arco " + i + ": ID, facção ou texto inválido.");
+        }
+        var floors = new HashSet<int>();
+        foreach (SpecialFloorContentRecord floor in document.specialFloors)
+        {
+            if (floor == null || floor.floor < 1 || floor.floor > TowerRules.MaxFloor ||
+                !floors.Add(floor.floor) || !arcIds.Contains(floor.arcId) ||
+                !Enum.IsDefined(typeof(MissionObjectiveType), floor.objectiveType) ||
+                !Enum.IsDefined(typeof(BattlefieldType), floor.battlefield) ||
+                !Enum.IsDefined(typeof(MissionWeather), floor.weather) ||
+                !Enum.IsDefined(typeof(MissionTimeOfDay), floor.timeOfDay) ||
+                !Enum.IsDefined(typeof(MissionMapScale), floor.mapScale) ||
+                !Enum.IsDefined(typeof(WorldEnemyArchetype), floor.enemyArchetype) ||
+                floor.phases < 1 || floor.phases > 4 || string.IsNullOrWhiteSpace(floor.titleKey) ||
+                string.IsNullOrWhiteSpace(floor.title) || string.IsNullOrWhiteSpace(floor.summaryKey) ||
+                string.IsNullOrWhiteSpace(floor.summary) || string.IsNullOrWhiteSpace(floor.clueKey) ||
+                string.IsNullOrWhiteSpace(floor.clue)) errors.Add("Andar especial inválido/órfão/duplicado.");
+        }
+    }
+
     public static void RunBatch()
     {
         try { ValidateAll(); EditorApplication.Exit(0); }
@@ -209,7 +273,7 @@ public sealed class V046ContentBuildGate : IPreprocessBuildWithReport
 public sealed class V046ContentBrowser : EditorWindow
 {
     static readonly string[] Files = { "buildings.json", "skill-combinations.json", "skill-tags.json",
-        "materials.json", "equipment-taxonomy.json", "hero-classes.json" };
+        "materials.json", "equipment-taxonomy.json", "hero-classes.json", "mission-content.json" };
     int selected;
     Vector2 scroll;
     string draft;
