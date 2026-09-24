@@ -55,6 +55,7 @@ public class GachaSystem : MonoBehaviour
         }
 
         GameSaveData save = GameSaveService.Current;
+        GameEventBus.Publish(new SummonStarted(tier, count));
         NexusBuildingState portal = NexusBaseRules.FindFirst(save, NexusBuildingType.Altar);
         int portalLevel = portal == null ? 0 : Mathf.Max(1, portal.level);
 
@@ -76,6 +77,7 @@ public class GachaSystem : MonoBehaviour
             EquipmentGachaRules.GrantStartingEquipment(save, hero, unchecked(random.State ^ sequence * 48611));
             HeroSkillRules.ApplySummonLevelRoll(hero, unchecked(random.State ^ sequence * 65537), tier);
             results.Add(hero);
+            GameEventBus.Publish(new SummonRevealed(hero.instanceId, hero.starGrade));
 
             if (advanced)
             {

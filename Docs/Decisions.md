@@ -165,3 +165,20 @@ Estas entradas são **proposta — aguardando aprovação do dono**; não consti
 - **Motivo:** o pedido atual proíbe mudanças de código de jogo e requer apenas documentação; um incremento exibido no produto sem build e teste novo seria enganoso.
 - **Alternativa descartada:** marcar o jogo como v0.45.4 só para registrar a auditoria, deixando código, build e capturas de v0.45.3.
 - **Próximo passo:** aplicar o incremento normal e executar suíte/build na próxima entrega que modifique a implementação, após decisões DL relevantes.
+
+### 2026-09-24 — v0.45.4: separação e eventos observacionais
+
+- **Decisão:** separar apenas `NexusWorldView`, `MissionSimulation`,
+  `ExpeditionArenaView` e `NexusFacilitiesUI` neste escopo; não editar
+  `ProceduralAvatarFactory`, pois seus métodos são visuais e esse caminho está
+  reservado ao responsável por gráficos. Pedido em
+  `Docs/Requests/v0454-visual-factory.md`.
+- **Motivo:** respeitar propriedade de arquivos sem fingir que um corte mínimo
+  da função `RotationForMovement` resolveria o tamanho da fábrica.
+- **Alternativa descartada:** mover métodos de malha/material/pose por engenharia
+  de regras apenas para satisfazer o limite de bytes.
+- **Decisão:** o barramento notifica e não persiste; `AchievementUnlocked`
+  permanece contrato não emitido até haver regra aprovada. Replays acionam VFX
+  via eventos, mas não mudam recompensas.
+- **Alternativa descartada:** listeners calcularem ou alterarem resultados da
+  campanha e consumirem RNG determinístico.

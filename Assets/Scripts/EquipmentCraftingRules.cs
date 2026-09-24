@@ -329,6 +329,7 @@ public static class EquipmentCraftingRules
         EquipmentInstance item = EquipmentGachaRules.CreateCraftedItem(save, request.kind, request.weapon, request.armor,
             rank, modifier, seed, artisan, quality, request.primaryMaterialKind,
             request.useSecondaryMaterial ? request.secondaryMaterialKind : request.primaryMaterialKind);
+        if (item != null) GameEventBus.Publish(new ItemCrafted(item.instanceId, grade));
         string label = grade == CraftingResultGrade.SuperSuccess ? "SUPER SUCESSO" :
             grade == CraftingResultGrade.Success ? "SUCESSO" : "RESULTADO IMPERFEITO";
         return new EquipmentCraftingResult { grade = grade, item = item,

@@ -245,6 +245,7 @@ public sealed partial class NexusNavigationUI
     void ConfirmCrafting()
     {
         craftingConfirmPanel.SetActive(false);
+        GameEventBus.Publish(new UiConfirm("craft_equipment"));
         if (craftingRequest.mode == CraftingMode.Automatic)
         {
             EquipmentCraftingRules.TryAutomatic(GameSaveService.Current, craftingRequest, out EquipmentCraftingResult result);

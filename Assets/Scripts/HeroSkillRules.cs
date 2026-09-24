@@ -241,6 +241,7 @@ public static class HeroSkillRules
         {
             created.developmentTendency = development;
             created.description = DescriptionFor(name, hero.role, false);
+            GameEventBus.Publish(new SkillAwakened(hero.instanceId, created.skillId));
         }
     }
 

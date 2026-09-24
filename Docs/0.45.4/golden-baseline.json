@@ -1,0 +1,10 @@
+{
+  "schema": 1,
+  "cases": [
+    { "floor": 1, "seed": 454037, "ticks": 73, "commands": 7, "traceHash": -138055132, "finalHash": -1951923112, "replayHash": -1951923112, "phase": 1 },
+    { "floor": 2, "seed": 454074, "ticks": 45, "commands": 4, "traceHash": 598161827, "finalHash": 1645319997, "replayHash": 1645319997, "phase": 1 },
+    { "floor": 5, "seed": 454185, "ticks": 96, "commands": 9, "traceHash": 2133288252, "finalHash": 397310632, "replayHash": 397310632, "phase": 3 },
+    { "floor": 10, "seed": 454370, "ticks": 96, "commands": 9, "traceHash": -1788212131, "finalHash": 229512809, "replayHash": 229512809, "phase": 3 },
+    { "floor": 20, "seed": 454740, "ticks": 96, "commands": 9, "traceHash": -1612819744, "finalHash": -1071753427, "replayHash": -1071753427, "phase": 3 }
+  ]
+}

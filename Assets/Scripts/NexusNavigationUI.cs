@@ -417,6 +417,7 @@ public sealed partial class NexusNavigationUI : MonoBehaviour
         HeroInstance hero = ui.inventory.FindByInstanceId(instanceId);
         if (hero == null) return;
         hero.isFavorite = !hero.isFavorite;
+        GameEventBus.Publish(new HeroFavoriteChanged(hero.instanceId, hero.isFavorite));
         string message = hero.isFavorite ? hero.displayName + " foi protegido como favorito e não pode ser material de Síntese." :
             hero.displayName + " foi removido dos favoritos.";
         rosterMessage.text = message;
@@ -533,6 +534,7 @@ public sealed partial class NexusNavigationUI : MonoBehaviour
         button.targetGraphic = image;
         button.navigation = new Navigation { mode = Navigation.Mode.None };
         button.onClick.AddListener(action);
+        button.onClick.AddListener(() => GameEventBus.Publish(new UiClick(objectName)));
         Text captionText = Label(rect, "Label", caption, 0.03f, 0.05f, 0.97f, 0.95f, 14, TextAnchor.MiddleCenter);
         captionText.fontStyle = FontStyle.Bold;
         captionText.resizeTextForBestFit = true;

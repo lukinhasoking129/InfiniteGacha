@@ -168,6 +168,7 @@ public static class TutorialRules
         save.tutorialAdvancedHeroId = hero.instanceId;
         save.tutorialStage = (int)TutorialStage.PartyFormation;
         save.nexusEventText = "Isel: " + hero.displayName + " respondeu à invocação avançada. Agora forme a equipe.";
+        GameEventBus.Publish(new TutorialStepCompleted(TutorialStage.AdvancedSummon));
     }
 
     public static bool RecordPartyFormation(GameSaveData save)
@@ -180,6 +181,7 @@ public static class TutorialRules
         save.tutorialStage = (int)TutorialStage.FirstTowerFloor;
         save.nexusEventText = "Isel: formação confirmada. Cinco " + WorldGenerationRules.EnemyFamilyName(save.worldEnemyArchetype) +
             " aguardam no primeiro andar.";
+        GameEventBus.Publish(new TutorialStepCompleted(TutorialStage.PartyFormation));
         return true;
     }
 
@@ -241,6 +243,7 @@ public static class TutorialRules
         if (save == null || Stage(save) != TutorialStage.FirstTowerFloor) return;
         save.tutorialStage = (int)TutorialStage.Synthesis;
         save.nexusEventText = "Isel: o primeiro andar foi registrado. Agora aprenda a Síntese no Nexus.";
+        GameEventBus.Publish(new TutorialStepCompleted(TutorialStage.FirstTowerFloor));
     }
 
     public static void RecordSynthesis(GameSaveData save, HeroInstance receiver, HeroInstance donor)
@@ -251,5 +254,6 @@ public static class TutorialRules
         save.tutorialFlowVersion = CurrentVersion;
         save.nexusEventText = "Isel: síntese concluída. " + receiver.displayName +
             " carrega parte do caminho de " + donor.displayName + ". O treinamento terminou.";
+        GameEventBus.Publish(new TutorialStepCompleted(TutorialStage.Synthesis));
     }
 }

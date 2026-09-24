@@ -467,10 +467,12 @@ public static class CampaignRules
             foreach (CombatUnit deployed in run.heroes)
             {
                 if (deployed == null) continue;
+                bool newlyDead = !deployed.dead;
                 deployed.dead = true;
                 deployed.nearDeath = false;
                 deployed.bleeding = false;
                 deployed.hp = 0;
+                if (newlyDead && deployed.id != null) GameEventBus.Publish(new HeroDied(run.floor, deployed.id));
             }
             run.lastEvent = "A missão especial falhou. O vínculo da Estátua das Deusas Gêmeas consumiu todos os integrantes enviados.";
         }

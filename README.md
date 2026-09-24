@@ -1,8 +1,8 @@
-# Pick Me Up Infinite Gacha — v0.45.3
+# Pick Me Up Infinite Gacha — v0.45.4
 
-v0.45.3 estabelece um checkpoint Git recuperável, rastreamento de binários
-com Git LFS e regras de branch e entrega. Veja `Docs/RepositoryPolicy.md`,
-`Docs/0.45.3/CHECKLIST.md` e `RELEASE_NOTES-v0.45.3.md`.
+v0.45.4 separa vistas e simulação em partial classes e introduz eventos tipados
+sem alterar o resultado determinístico. Veja `Docs/Architecture.md`,
+`Docs/0.45.4/CHECKLIST.md` e `RELEASE_NOTES-v0.45.4.md`.
 
 v0.45.2 concentra-se em desempenho e estabilidade da apresentação, sem novas
 mecânicas. Resultados, limitações e como reproduzir os testes estão em

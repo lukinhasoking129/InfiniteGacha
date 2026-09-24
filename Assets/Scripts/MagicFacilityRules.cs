@@ -129,6 +129,8 @@ public static class MagicFacilityRules
         { message = roll < Math.Min(100, preview.successChance + 28) ? "Resultado instável: os reagentes foram consumidos sem formar uma dose segura." : "Falha total na síntese alquímica."; return true; }
         bool super = roll < Math.Max(2, preview.successChance / 10);
         PotionInstance potion = CreatePotion(save, request, preview, super, seed);
+        GameEventBus.Publish(new ItemCrafted(potion.instanceId,
+            super ? CraftingResultGrade.SuperSuccess : CraftingResultGrade.Success));
         message = (super ? "SUPER SUCESSO • " : "SUCESSO • ") + potion.displayName + " " + potion.rank + " criado.";
         return true;
     }
@@ -164,6 +166,8 @@ public static class MagicFacilityRules
         if (!completed && progress < 0.60f) return "Falha total: a mistura se perdeu.";
         if (!completed) return "Resultado instável: a mistura não se tornou uma poção utilizável.";
         PotionInstance potion = CreatePotion(save, session.request, session.preview, perfect, session.seed);
+        GameEventBus.Publish(new ItemCrafted(potion.instanceId,
+            perfect ? CraftingResultGrade.SuperSuccess : CraftingResultGrade.Success));
         return (perfect ? "SUPER SUCESSO • " : "SUCESSO • ") + potion.displayName + " " + potion.rank + " criado.";
     }
 

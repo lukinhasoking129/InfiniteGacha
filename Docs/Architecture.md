@@ -1,0 +1,81 @@
+# Arquitetura de notificações — v0.45.4
+
+## Fronteira
+
+```text
+Campanha / regras / MissionSimulation
+          │ Publish(struct)
+          ▼
+      GameEventBus<T>
+          ├── áudio e VFX
+          ├── HUD e tutorial de apresentação
+          ├── conquistas (quando houver regras persistentes aprovadas)
+          └── telemetria local opcional
+```
+
+O barramento é **unidirecional e apenas observacional**. Nenhum resultado de
+combate, invocação, artesanato ou progressão depende de um assinante. O payload
+é um `readonly struct` com IDs, enumerações e valores já calculados; não guarda
+referências mutáveis a `MissionRun` ou `GameSaveData`. `Publish<T>` percorre a
+lista própria do tipo sem boxing, LINQ, cópia de listeners ou criação de objeto.
+Alocar durante `Subscribe`/`Unsubscribe` é permitido: essas operações não
+pertencem ao loop de simulação. Uma exceção de listener é registrada e não
+interrompe o cálculo nem os demais listeners.
+
+| Origem | Eventos atuais |
+| --- | --- |
+| Simulação tática | `FloorEntered`, `ObjectiveProgress`, `FloorCleared`, `FloorFailed`, `HeroHit`, `HeroDamaged`, `CriticalHit`, `SkillCast`, `HeroNearDeath`, `HeroDied` |
+| Regras de herói/base | `SkillAwakened`, `BuildingUpgraded`, `HeroFavoriteChanged` |
+| Invocação e artesanato | `SummonStarted`, `SummonRevealed`, `ItemCrafted` (equipamento e poção) |
+| Interface/tutorial | `UiClick` (botões de NexusNavigationUI), `UiConfirm` (síntese/equipamento), `TutorialStepCompleted` |
+| Contrato reservado | `AchievementUnlocked`: tipado, mas não emitido; o jogo ainda não possui regra de desbloqueio de conquistas. |
+
+### Uso por consumidores
+
+```csharp
+void OnEnable()  => GameEventBus.Subscribe<HeroDamaged>(OnDamaged);
+void OnDisable() => GameEventBus.Unsubscribe<HeroDamaged>(OnDamaged);
+void OnDamaged(HeroDamaged e) { /* VFX/HUD apenas */ }
+```
+
+- Assinar uma vez no ciclo de vida e sempre cancelar na desativação.
+- Não chamar regras, alterar saves, reordenar unidades ou consumir
+  `DeterministicRandom` em callbacks. O barramento **não** é fila de comandos.
+- Ouvintes de apresentação devem filtrar o contexto de replay quando necessário;
+  a reprodução emite as mesmas notificações de simulação para VFX/áudio, sem
+  creditar recompensas de novo.
+- Não armazenar o evento como registro de campanha; saves e replays continuam
+  possuindo seus próprios dados versionados.
+- Publicar **após** a transição efetiva. Não publicar em falhas de validação.
+- `UiClick` identifica o controle por nome estável; não depender de hover.
+
+## Arquivos parciais
+
+`NexusWorldView`: estado/lifecycle no arquivo principal; `Buildings`,
+`Residents`, `EditingCamera` e `RenderHelpers` isolam desenho, moradores,
+edição/câmera e utilitários. `MissionSimulation`: estado e ciclo principal;
+`AI`, `Combat`, `Navigation`, `Consequences`, `Spawning` e `Events`.
+`ExpeditionArenaView`: HUD/lifecycle no principal; `InputCamera`, `Ground`,
+`Landmarks`, `Rendering`. `NexusFacilitiesUI`: composição principal e
+`BaseInteractions`. O script de separação conserva os corpos e a ordem dos
+métodos e valida SHA-256 da fonte original antes de aplicá-la.
+
+`ProceduralAvatarFactory.cs` tem 70.608 bytes, porém suas rotinas são de malha,
+cor, equipamento, pose e renderização. A separação visual pertence ao agente
+de gráficos segundo `AGENTS.md`. O pedido está em
+`Docs/Requests/v0454-visual-factory.md`; este arquivo não foi modificado.
+
+## Determinismo e alocação
+
+`Assets/Editor/V0454GoldenMasterChecks.cs` captura andares 1, 2, 5, 10 e 20
+com seeds fixas, entradas gravadas, hash FNV da trilha tática por tick, hash
+final e reprodução. A fixture anterior à divisão está em
+`Docs/0.45.4/golden-baseline.json`; o mesmo teste compara após as alterações.
+`Assets/Editor/V0454EventBusChecks.cs` aquece o JIT, assina um listener e mede
+`GC.GetAllocatedBytesForCurrentThread` em 10.000 `HeroHit`: 0 B medidos para
+esse caminho de disparo. Isso **não** mede o custo de VFX, logs ou outros
+listeners futuros; eles precisarão de perfil próprio no executável.
+
+Esta versão introduz a fronteira, mas não migra os sistemas existentes de
+tutorial/áudio/VFX para consumidores do barramento: isso exigiria alterar
+comportamento ou apresentação além da refatoração segura solicitada.

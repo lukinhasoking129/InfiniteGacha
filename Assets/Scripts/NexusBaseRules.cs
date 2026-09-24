@@ -431,6 +431,7 @@ public static class NexusBaseRules
         save.gems -= gemCost;
         building.level++;
         SyncFacilityLevel(save, building);
+        GameEventBus.Publish(new BuildingUpgraded(building.instanceId, building.type, building.level));
         message = DisplayName(building.type) + " alcançou o Nível " + building.level + " por " + cost +
             " materiais e " + gemCost + " gemas.";
         return true;
