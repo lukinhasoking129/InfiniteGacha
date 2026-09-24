@@ -113,3 +113,21 @@
 - Sessões de aproximadamente cinco minutos por modo são um ensaio limitado,
   não uma certificação de estabilidade por horas. Nenhum recurso novo depende
   de teclado ou interfere no fluxo normal de toque.
+
+## 2026-09-24 — v0.45.3: checkpoint Git e higiene do repositório
+
+- **Decisão:** criar `feat/repositorio-checkpoints`, registrar o estado v0.45.2
+  no commit `ee1d38963228a61bfd45b7ff76603d2d3f4d6047` e marcá-lo com
+  `checkpoint/v0.45.2-before-repo-policy` antes da limpeza do índice.
+- **Motivo:** a árvore anterior tinha só 177 arquivos rastreados e centenas de
+  alterações locais. Uma tag isolada no commit antigo não recuperaria a versão.
+- **Alternativa descartada:** apontar a tag diretamente para a `main` antiga,
+  pois faltariam cenas, código, imagens e fontes Blender da versão atual.
+- **Git LFS:** padrões para Blender, FBX e imagens aplicados antes do checkpoint;
+  `git lfs fsck` passou. `.meta` e código continuam em Git normal.
+- **Privacidade:** o DOCX de mecânicas contém referências privadas. Seu hash
+  permanece na auditoria, mas o arquivo fica fora do Git e dos novos ZIPs.
+- **Gerados:** remover do índice projetos da IDE e `UserSettings`, preservando
+  os arquivos no disco. ZIPs anteriores permanecem imutáveis.
+- **Publicação:** não enviar o checkpoint ao remoto sem um pedido de publicação;
+  a política explica que tag e objetos LFS precisam ser transferidos juntos.

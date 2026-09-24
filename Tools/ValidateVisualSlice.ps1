@@ -1,6 +1,7 @@
-param([string]$Unity='C:/Program Files/Unity/Hub/Editor/2022.3.62f3/Editor/Unity.exe',[string]$Version='0.45.2',[switch]$SkipBuild)
+param([string]$Unity='C:/Program Files/Unity/Hub/Editor/2022.3.62f3/Editor/Unity.exe',[string]$Version='0.45.3',[switch]$SkipBuild)
 $ErrorActionPreference='Stop'
 $projectRoot=[IO.Path]::GetFullPath((Join-Path $PSScriptRoot '..'))
+$logPrefix='v'+$Version.Replace('.','')
 New-Item -ItemType Directory -Force -Path (Join-Path $projectRoot 'Logs'),(Join-Path $projectRoot "Docs/$Version") | Out-Null
 $results=[Collections.Generic.List[object]]::new()
 function Invoke-UnityCheck([string]$Method,[string]$LogName,[string]$Extra='') {
@@ -15,16 +16,17 @@ function Invoke-UnityCheck([string]$Method,[string]$LogName,[string]$Extra='') {
     Write-Output "$Method : exit $code"
 }
 # Do not regenerate protected art or prefabs as a validation side effect.
-$suites=@('V0452DomainChecks.RunBatch','V032DomainChecks.RunBatch','V033DomainChecks.RunBatch','V036DomainChecks.RunBatch',
+$suites=@('V0453RepositoryChecks.RunBatch','V0452DomainChecks.RunBatch','V032DomainChecks.RunBatch','V033DomainChecks.RunBatch','V036DomainChecks.RunBatch',
     'ModularCharacterChecks.Batch','ModularRefinementChecks.Batch','ModularCatalogChecks.Batch','ModularGripChecks.Batch',
     'V0452DomainChecks.PolishWithoutRegeneration','ModularWardrobeChecks.Batch','ModularGameplayChecks.Run','GachaPlayModeBatchChecks.Run',
     'V037PlayModeChecks.RunBatch','V038PlayModeChecks.RunBatch','V042PlayModeChecks.RunBatch','V043PlayModeChecks.RunBatch',
     'TutorialGroundRegressionChecks.RunBatch','BattlefieldTextureBatchChecks.CaptureImportedTextures')
-foreach($suite in $suites){Invoke-UnityCheck $suite ("v0452-"+$suite.Replace('.','-')+'.log')}
-Invoke-UnityCheck 'ProceduralAvatarBatchChecks.RunBatch' 'v0452-avatar.log' '-quit'
-Invoke-UnityCheck 'V0452EquipmentChecks.RunBatch' 'v0452-equipment.log'
-Invoke-UnityCheck 'V0452PlayModeChecks.RunBatch' 'v0452-performance-editor.log' '-v0452-performance -performanceQuick'
-if(-not $SkipBuild){Invoke-UnityCheck 'InfiniteGachaBuild.BuildWindowsBatch' 'v0452-windows-build.log'}
+foreach($suite in $suites){Invoke-UnityCheck $suite ($logPrefix+'-'+$suite.Replace('.','-')+'.log')}
+Invoke-UnityCheck 'ProceduralAvatarBatchChecks.RunBatch' ($logPrefix+'-avatar.log') '-quit'
+Invoke-UnityCheck 'V0452EquipmentChecks.RunBatch' ($logPrefix+'-equipment.log')
+$performanceOutput=Join-Path $projectRoot "Docs/$Version"
+Invoke-UnityCheck 'V0452PlayModeChecks.RunBatch' ($logPrefix+'-performance-editor.log') "-v0452-performance -performanceQuick -performanceOutput `"$performanceOutput`""
+if(-not $SkipBuild){Invoke-UnityCheck 'InfiniteGachaBuild.BuildWindowsBatch' ($logPrefix+'-windows-build.log')}
 $failed=@($results | Where-Object ExitCode -ne 0)
 if($failed.Count -gt 0){throw "$($failed.Count) suites failed. All remaining suites were still executed; see Docs/$Version/suite-results.json"}
 Write-Output 'All suites completed. Use MeasureGameplay.ps1 for the separate executable benchmark; target hardware certification remains separate.'

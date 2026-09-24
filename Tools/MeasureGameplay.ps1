@@ -1,4 +1,4 @@
-param([string]$Version='0.45.2',[switch]$Reference,[switch]$Quick,[string]$Output='')
+param([string]$Version='0.45.3',[switch]$Reference,[switch]$Quick,[string]$Output='')
 $ErrorActionPreference='Stop'
 $projectRoot=[IO.Path]::GetFullPath((Join-Path $PSScriptRoot '..'))
 $runStamp=Get-Date -Format 'yyyyMMdd-HHmmss-fff'
@@ -9,7 +9,7 @@ $mode=if($Reference){'reference'}else{'optimized'}
 if(-not (Test-Path -LiteralPath $executable)){throw "Build Windows missing: $executable"}
 if(Test-Path -LiteralPath (Join-Path $Output "Windows-player-$mode.json")){throw "Existing measurement preserved: $Output ($mode). Choose a new output folder."}
 New-Item -ItemType Directory -Force -Path (Join-Path $projectRoot 'Logs') | Out-Null
-$playerLog=Join-Path $projectRoot "Logs/v0452-player-$mode-$runStamp.log"
+$playerLog=Join-Path $projectRoot "Logs/v$($Version.Replace('.',''))-player-$mode-$runStamp.log"
 $extra=if($Reference){' -performanceReference'}else{''}
 if($Quick){$extra+=' -performanceQuick'}
 # Hidden player with explicit full-game offscreen render and nonempty capture checks.

@@ -35,9 +35,9 @@ public sealed class GameplayPerformanceProbe : MonoBehaviour
     IEnumerator Start()
     {
         Finished = Passed = false;
-        folder = Path.GetFullPath(Path.Combine(Application.dataPath, "..", "..", "..", "Docs", "0.45.2"));
+        folder = Path.GetFullPath(Path.Combine(Application.dataPath, "..", "..", "..", "Docs", GachaUI.UiVersion));
 #if UNITY_EDITOR
-        folder = Path.GetFullPath("Docs/0.45.2");
+        folder = Path.GetFullPath("Docs/" + GachaUI.UiVersion);
 #endif
         string[] args = Environment.GetCommandLineArgs(); int at = Array.IndexOf(args, "-performanceOutput");
         if (at >= 0 && at + 1 < args.Length) folder = Path.GetFullPath(args[at + 1]);

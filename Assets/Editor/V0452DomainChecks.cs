@@ -24,7 +24,8 @@ public static class V0452DomainChecks
         }
         try { CheckPresentation(); report.AppendLine("V0452: PASS presentation purity, distance budget, immediate events, previous save migration"); }
         catch (Exception e) { failed++; report.AppendLine("V0452: FAIL " + e); }
-        Directory.CreateDirectory("Docs/0.45.2"); File.WriteAllText("Docs/0.45.2/domain-checks.txt", report.ToString());
+        string evidence = "Docs/" + GachaUI.UiVersion;
+        Directory.CreateDirectory(evidence); File.WriteAllText(Path.Combine(evidence, "domain-checks.txt"), report.ToString());
         Debug.Log(report.ToString()); EditorApplication.Exit(failed == 0 ? 0 : 1);
     }
     static void CheckPresentation()

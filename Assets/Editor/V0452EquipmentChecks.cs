@@ -90,8 +90,9 @@ public static class V0452EquipmentChecks
     static void Finish(string error)
     {
         SessionState.EraseBool(Key); EditorApplication.update -= Tick;
-        Directory.CreateDirectory("Docs/0.45.2");
-        File.WriteAllText("Docs/0.45.2/equipment-stability.txt", error ?? "PASS: 60 actual weapon changes across six families; armor alternates; same modular body retained; return to Nexus; unchanged building cache and 12 level/position/rotation invalidations.");
+        string evidence = "Docs/" + GachaUI.UiVersion;
+        Directory.CreateDirectory(evidence);
+        File.WriteAllText(Path.Combine(evidence, "equipment-stability.txt"), error ?? "PASS: 60 actual weapon changes across six families; armor alternates; same modular body retained; return to Nexus; unchanged building cache and 12 level/position/rotation invalidations.");
         Debug.Log("V0452_EQUIPMENT_" + (error == null ? "PASS" : "FAIL " + error));
         EditorApplication.Exit(error == null ? 0 : 1);
     }

@@ -28,7 +28,7 @@ public static class InfiniteGachaBuild
             BuildSummary summary = report.summary;
             if (GachaUI.UiVersion.StartsWith("0.44.") || GachaUI.UiVersion.StartsWith("0.45."))
             {
-                string evidence = Path.Combine(root, "Docs", GachaUI.UiVersion == "0.45.2" ? "0.45.2" : "Visual-v044");
+                string evidence = Path.Combine(root, "Docs", GachaUI.UiVersion.StartsWith("0.45.") ? GachaUI.UiVersion : "Visual-v044");
                 Directory.CreateDirectory(evidence);
                 File.WriteAllText(Path.Combine(evidence,"build-result.txt"),
                     summary.result + "\nErrors: " + summary.totalErrors + "\nWarnings: " + summary.totalWarnings +
