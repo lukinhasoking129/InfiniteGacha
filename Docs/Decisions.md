@@ -131,3 +131,37 @@
   os arquivos no disco. ZIPs anteriores permanecem imutáveis.
 - **Publicação:** não enviar o checkpoint ao remoto sem um pedido de publicação;
   a política explica que tag e objetos LFS precisam ser transferidos juntos.
+
+## 2026-09-24 — propostas da matriz atômica de mecânicas
+
+Estas entradas são **proposta — aguardando aprovação do dono**; não constituem mudança de regra, código ou save. Fundamentação e alternativas descartadas estão detalhadas em [DOCUMENTO_LACUNAS.md](Audit/DOCUMENTO_LACUNAS.md).
+
+| ID | Status | Decisão padrão proposta | Motivo / alternativa descartada |
+|---|---|---|---|
+| DL-01 | proposta — aguardando aprovação do dono | Praça substitui Centro, preservando ID legado só para migração. | Revisão P188 prevalece; descartar apagar o núcleo e saves antigos. |
+| DL-02 | proposta — aguardando aprovação do dono | Praça sobe quando metade das instalações elegíveis atinge nível-alvo, arredondando para cima. | P189–190 não define arredondamento; descartar nível por upgrade pago direto. |
+| DL-03 | proposta — aguardando aprovação do dono | Pesquisa de instalações passa a desbloquear edifícios/customizador e converte pontos investidos. | P186 revê P151; descartar perda de pontos. |
+| DL-04 | proposta — aguardando aprovação do dono | Físico solo e temporizado; habilidades em grupo até quatro; ambos custam recursos sem EXP direta. | Compatibiliza P002/P097/P149/P182; descartar treino instantâneo universal. |
+| DL-05 | proposta — aguardando aprovação do dono | Dungeon diária é exceção sem morte permanente, com recompensa reduzida se derrotado. | P215 conflita com morte geral; descartar ressuscitar mortos da Torre. |
+| DL-06 | proposta — aguardando aprovação do dono | Assistir replay é livre; rejogar chefe consome Pedra da Regeneração. | Separa P233 de P242; descartar bloquear gravações existentes. |
+| DL-07 | proposta — aguardando aprovação do dono | Expedições futuras usam modelo autônomo P222–230; preservar conclusões atuais. | Revisão posterior substitui missão ativa; descartar invalidar progressos. |
+| DL-08 | proposta — aguardando aprovação do dono | Andares 10 e 20 são especiais distintos; o 20 usa arquétipo universal e seed individual. | Concilia P115 e P245–260; descartar reutilizar cenário do 10 como 20. |
+| DL-09 | proposta — aguardando aprovação do dono | Pedra Baixa só ★1→★2; Intermediária ★2→★3, sem cobrança retroativa. | P263 revisa catalisador; descartar regressão de herói promovido. |
+| DL-10 | proposta — aguardando aprovação do dono | Dormitório nível 3 dá 45 vagas provisórias, sem reduzir saves existentes. | P218 oferece intervalo 40–50; descartar escolher extremo arbitrário. |
+| DL-11 | proposta — aguardando aprovação do dono | Marcar especiais por andar; 5 é primeira barreira, 10 especial e 20 marco. | Cadência P150/P234 não resolve casos singulares; descartar módulo rígido a cada dez. |
+| DL-12 | proposta — aguardando aprovação do dono | Material puro é identidade distinta com rank fixo e linhagem do material base. | Compatibiliza P006/P180; descartar um nome com rank aleatório. |
+| DL-13 | proposta — aguardando aprovação do dono | Até andar 40, invasão não mata definitivamente; percentuais de perda ficam abertos. | P269 é frase cortada e imagem privada; descartar números inventados. |
+| DL-14 | proposta — aguardando aprovação do dono | Componentes do Navio são rascunho, sem preço ou função online até especificação. | P280 termina em dois-pontos; descartar receita inventada. |
+| DL-15 | proposta — aguardando aprovação do dono | Figura P250 é referência privada de escala/silhueta, não personagem a copiar. | Falta texto normativo; descartar importação da arte. |
+| DL-16 | proposta — aguardando aprovação do dono | Figuras de layout/item dão só relações topológicas explícitas, não dimensões ou taxas. | P132–146/P195/P231 não parametrizam; descartar medir pixels da ilustração como regra. |
+| DL-17 | proposta — aguardando aprovação do dono | Benchmarks de atributos são fixtures de plausibilidade; balancear por percentis medidos. | P065–70/P173/P183 misturam exemplos; descartar torná-los caps absolutos. |
+| DL-18 | proposta — aguardando aprovação do dono | Classes/skills geradas por gramática extensível, efeitos testáveis e slots, sem infinito literal. | P156–160/P221/P266 vagos; descartar concatenação ilimitada. |
+| DL-19 | proposta — aguardando aprovação do dono | PvP/Portão Dimensional/Navio ficam no backlog até arquitetura online aprovada. | Diretriz atual é offline; descartar serviço novo implícito. |
+| DL-20 | proposta — aguardando aprovação do dono | Feitos são eventos persistidos e títulos data-driven com efeito situacional definido. | P282 não traz empilhamento nem replay; descartar título só descritivo. |
+
+### Escopo documental desta auditoria
+
+- **Decisão:** não alterar `UiVersion`, `bundleVersion` nem scripts para esta matriz; o executável permanece v0.45.3 e recebe uma nota documental com sufixo `-audit`.
+- **Motivo:** o pedido atual proíbe mudanças de código de jogo e requer apenas documentação; um incremento exibido no produto sem build e teste novo seria enganoso.
+- **Alternativa descartada:** marcar o jogo como v0.45.4 só para registrar a auditoria, deixando código, build e capturas de v0.45.3.
+- **Próximo passo:** aplicar o incremento normal e executar suíte/build na próxima entrega que modifique a implementação, após decisões DL relevantes.
