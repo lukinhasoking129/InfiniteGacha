@@ -16,9 +16,9 @@ function Invoke-UnityCheck([string]$Method,[string]$LogName,[string]$Extra='') {
     Write-Output "$Method : exit $code"
 }
 # Do not regenerate protected art or prefabs as a validation side effect.
-$suites=@('V0454GoldenMasterChecks.RunBatch','V0454EventBusChecks.RunBatch','V0453RepositoryChecks.RunBatch','V0452DomainChecks.RunBatch','V032DomainChecks.RunBatch','V033DomainChecks.RunBatch','V036DomainChecks.RunBatch',
+$suites=@('V0454GoldenMasterChecks.RunBatch','V0460DomainChecks.RunBatch','V0461DomainChecks.RunBatch','V0462DomainChecks.RunBatch','V0463DomainChecks.RunBatch','V0454EventBusChecks.RunBatch','V0453RepositoryChecks.RunBatch','V0452DomainChecks.RunBatch','V032DomainChecks.RunBatch','V033DomainChecks.RunBatch','V036DomainChecks.RunBatch',
     'ModularCharacterChecks.Batch','ModularRefinementChecks.Batch','ModularCatalogChecks.Batch','ModularGripChecks.Batch',
-    'V0452DomainChecks.PolishWithoutRegeneration','ModularWardrobeChecks.Batch','ModularGameplayChecks.Run','GachaPlayModeBatchChecks.Run',
+    'V0452DomainChecks.PolishWithoutRegeneration','ModularWardrobeChecks.Batch','ModularGameplayChecks.Run','V046ContentPlayModeChecks.RunBatch','GachaPlayModeBatchChecks.Run',
     'V037PlayModeChecks.RunBatch','V038PlayModeChecks.RunBatch','V042PlayModeChecks.RunBatch','V043PlayModeChecks.RunBatch',
     'TutorialGroundRegressionChecks.RunBatch','BattlefieldTextureBatchChecks.CaptureImportedTextures')
 foreach($suite in $suites){Invoke-UnityCheck $suite ($logPrefix+'-'+$suite.Replace('.','-')+'.log')}

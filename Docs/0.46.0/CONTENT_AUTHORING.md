@@ -1,0 +1,11 @@
+# Autoria dos catálogos v1
+
+No Editor Unity, abra **Infinite Gacha > Catálogos de conteúdo**. Escolha o arquivo no seletor, edite o JSON e use **Salvar e validar**; se a validação falhar, a janela restaura o arquivo anterior. O mesmo validador roda antes de cada build. O jogo lê `TextAsset` de `Assets/Resources/Content/v1`, empacotado em Windows, Android e iOS; não tenta escrever dentro do pacote instalado.
+
+Todos os arquivos têm `schemaVersion: 1`. Nunca renumere `legacyType`, `legacyKind`, `legacyWeapon` ou `legacyArmor`: esses valores estão em saves e replays. Para acrescentar uma construção de produção/capacidade, copie `route-observatory` em `buildings.json`, atribua um `id` novo e estável, mantenha `legacyType: 23` (`Custom`) e forneça chaves `nameKey`, `shortNameKey`, `descriptionKey`, `functionKey` mais os textos pt-BR de fallback. Configure custos, footprint, limite, requisito de Centro, produção e armazenamento; produção exige capacidade local. A construção aparece no catálogo do Nexus, pode ser posicionada, comprada, melhorada e gravada com `contentId`. A representação 3D de tipo novo usa a silhueta genérica existente: arte exclusiva requer trabalho de apresentação.
+
+Para uma nova combinação, acrescente uma receita em `skill-combinations.json` com `id` estável, `firstTag`, `secondTag`, `resultName`, `resultNameKey`, `description`, `descriptionKey` e `category`. As tags devem existir em `skill-tags.json`; seus termos identificam habilidades de origem. As fontes são assimiladas na fusão. Use uma categoria/assinatura de efeito já suportada por `HeroSkillRules`: a receita `healing_pain` é o exemplo testado. Uma habilidade com comportamento mecânico inédito não é criada apenas com texto; exige regra e teste.
+
+Os demais arquivos preservam a ordem dos enums persistidos. `balance.json` usa limiares cumulativos `upperExclusive`; cada tabela de invocação termina em 10.000, rank de equipamento em 100.000 e modificadores em 100. A soma e as referências são verificadas no Editor. `mission-content.json` parametriza tipos existentes; adicionar um tipo novo de objetivo exige simulação adicional.
+
+As chaves de localização são preparatórias. Até a implementação de P17/P18, o texto `name`/`description` é o exibido em pt-BR; editar só a chave não muda a UI.

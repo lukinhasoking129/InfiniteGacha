@@ -1,4 +1,10 @@
-# Pick Me Up Infinite Gacha — v0.45.4
+# Pick Me Up Infinite Gacha — v0.46.0
+
+v0.46.0 move os catálogos de construções, combinações de habilidades,
+materiais, taxonomia de equipamentos, nomes de classes, missões e balanceamento
+para JSON versionado em `Assets/Resources/Content/v1`. O Editor valida os
+dados antes do build; consulte `RELEASE_NOTES-v0.46.0.md` e
+`Docs/0.46.0/CHECKLIST.md`. Saves e replays permanecem no formato anterior.
 
 v0.45.4 separa vistas e simulação em partial classes e introduz eventos tipados
 sem alterar o resultado determinístico. Veja `Docs/Architecture.md`,

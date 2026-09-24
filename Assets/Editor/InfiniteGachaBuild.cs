@@ -26,9 +26,12 @@ public static class InfiniteGachaBuild
             };
             BuildReport report = BuildPipeline.BuildPlayer(options);
             BuildSummary summary = report.summary;
-            if (GachaUI.UiVersion.StartsWith("0.44.") || GachaUI.UiVersion.StartsWith("0.45."))
+            if (GachaUI.UiVersion.StartsWith("0.44.") || GachaUI.UiVersion.StartsWith("0.45.") ||
+                GachaUI.UiVersion.StartsWith("0.46."))
             {
-                string evidence = Path.Combine(root, "Docs", GachaUI.UiVersion.StartsWith("0.45.") ? GachaUI.UiVersion : "Visual-v044");
+                string evidence = Path.Combine(root, "Docs",
+                    GachaUI.UiVersion.StartsWith("0.45.") || GachaUI.UiVersion.StartsWith("0.46.") ?
+                    GachaUI.UiVersion : "Visual-v044");
                 Directory.CreateDirectory(evidence);
                 File.WriteAllText(Path.Combine(evidence,"build-result.txt"),
                     summary.result + "\nErrors: " + summary.totalErrors + "\nWarnings: " + summary.totalWarnings +
@@ -37,7 +40,8 @@ public static class InfiniteGachaBuild
             Debug.Log("[Build v" + GachaUI.UiVersion + "] " + summary.result +
                 " • " + summary.totalErrors + " erro(s) • " + summary.totalWarnings +
                 " aviso(s) • " + summary.totalSize + " bytes • " + executable);
-            EditorApplication.Exit(summary.result == BuildResult.Succeeded ? 0 : 1);
+            EditorApplication.Exit(summary.result == BuildResult.Succeeded &&
+                summary.totalErrors == 0 && summary.totalWarnings == 0 ? 0 : 1);
         }
         catch (Exception exception)
         {

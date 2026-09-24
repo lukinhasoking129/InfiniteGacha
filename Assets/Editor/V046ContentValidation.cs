@@ -335,7 +335,11 @@ public static class V046ContentValidation
 public sealed class V046ContentBuildGate : IPreprocessBuildWithReport
 {
     public int callbackOrder => -1000;
-    public void OnPreprocessBuild(BuildReport report) { V046ContentValidation.ValidateAll(); }
+    public void OnPreprocessBuild(BuildReport report)
+    {
+        try { V046ContentValidation.ValidateAll(); }
+        catch (Exception exception) { throw new BuildFailedException("Catálogo inválido: " + exception.Message); }
+    }
 }
 
 public sealed class V046ContentBrowser : EditorWindow
@@ -353,7 +357,7 @@ public sealed class V046ContentBrowser : EditorWindow
 
     void OnGUI()
     {
-        int next = GUILayout.Toolbar(selected, Files);
+        int next = EditorGUILayout.Popup("Catálogo", selected, Files);
         if (next != selected) { selected = next; Load(); }
         GUILayout.Label("JSON versionado • chaves de localização preparadas para P17/P18", EditorStyles.helpBox);
         scroll = EditorGUILayout.BeginScrollView(scroll);

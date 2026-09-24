@@ -18,7 +18,7 @@ public class GachaUI : MonoBehaviour
 
     public static int StandardCost => BalanceCatalog.Economy.standardSummonGoldCost;
     [Header("Costs")]
-    public int costPerPull = StandardCost;
+    public int costPerPull;
     public static int AdvancedCost => BalanceCatalog.Economy.advancedSummonGemCost;
     public static int PremiumCost => BalanceCatalog.Economy.premiumSummonGemCost;
 
@@ -52,7 +52,7 @@ public class GachaUI : MonoBehaviour
     public NexusStartupUI StartupUI { get; private set; }
     public PartyManager Party { get; private set; }
     public ExpeditionController Expedition { get; private set; }
-    public const string UiVersion = "0.45.4";
+    public const string UiVersion = "0.46.0";
 
     void Start()
     {
