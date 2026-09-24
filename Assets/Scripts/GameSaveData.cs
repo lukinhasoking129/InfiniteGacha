@@ -17,7 +17,7 @@ public sealed class GameSaveData
     public const int LatestVersion = 41;
     public int saveVersion = LatestVersion;
     public int gems;
-    public int gold = 1000;
+    public int gold = BalanceCatalog.Economy.startingGold;
     public int pullsSinceLastLegendary;
     public int advancedPullsSinceLegendary;
     public int totalPulls;

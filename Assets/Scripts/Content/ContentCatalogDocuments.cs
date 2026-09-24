@@ -155,6 +155,51 @@ public sealed class SpecialFloorContentRecord
     public string arcId, titleKey, title, summaryKey, summary, clueKey, clue;
 }
 
+[Serializable]
+public sealed class BalanceCatalogDocument
+{
+    public int schemaVersion = 1;
+    public SummonRarityTable[] summonTables;
+    public RarityRollBand[] equipmentRankBands, equipmentModifierBands;
+    public EconomyBalanceRecord economy;
+    public HeroBalanceRecord hero;
+}
+
+[Serializable]
+public sealed class SummonRarityTable
+{
+    public string id;
+    public int rollMaximum, portalShiftPerLevel;
+    public RarityRollBand[] bands;
+}
+
+[Serializable]
+public sealed class RarityRollBand { public int upperExclusive, value; }
+
+[Serializable]
+public sealed class EconomyBalanceRecord
+{
+    public int startingGold, startingGems;
+    public int baseGoldCapacity, baseMaterialsCapacity, baseHeroCapacity, maximumOfflineHours;
+    public int standardSummonGoldCost, advancedSummonGemCost, premiumSummonGemCost;
+    public int equipmentSummonGoldCost, equipmentHighRankPity, equipmentMaxGachaRank, equipmentWeaponPercent;
+    public int gemStandardBase, gemStandardFloorDivisor, gemFifthBase, gemFifthFloorDivisor;
+    public int gemTenthBase, gemTenthFloorDivisor, gemSpecialBase, gemSpecialFloorDivisor;
+    public int goldRewardBase, goldRewardPerFloor, specialGoldNumerator, specialGoldDenominator;
+    public int supplyRewardBase, supplyFloorDivisor;
+    public int dailyCargoMaterialMultiplier, dailyWinMaterialBonus;
+}
+
+[Serializable]
+public sealed class HeroBalanceRecord
+{
+    public int strongTwoStarLevel, strongTwoStarExperienceRequired;
+    public int strongTwoStarStrength, strongTwoStarResistance, strongTwoStarIntelligence, strongTwoStarAgility;
+    public int[] strongTwoStarSkillLevels;
+    public int experiencePerLevelAtTwoStars, minimumExperienceRequired;
+    public int[] experiencePercentOfTwoStar;
+}
+
 public static class ContentCatalogLoader
 {
     public static T Load<T>(string resourcePath, int expectedSchema) where T : class

@@ -16,11 +16,11 @@ public class GachaUI : MonoBehaviour
     public CurrencyManager currency;
     public InventoryManager inventory;
 
+    public static int StandardCost => BalanceCatalog.Economy.standardSummonGoldCost;
     [Header("Costs")]
-    public const int StandardCost = 250;
     public int costPerPull = StandardCost;
-    public const int AdvancedCost = 500;
-    public const int PremiumCost = 1000;
+    public static int AdvancedCost => BalanceCatalog.Economy.advancedSummonGemCost;
+    public static int PremiumCost => BalanceCatalog.Economy.premiumSummonGemCost;
 
     [Header("UI References")]
     public Text gemsText;

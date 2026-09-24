@@ -54,13 +54,13 @@ public sealed class EquipmentInstance
 /// </summary>
 public static class EquipmentGachaRules
 {
-    public const int CostPerPull = 100;
+    public static int CostPerPull => BalanceCatalog.Economy.equipmentSummonGoldCost;
     // Equipment is intentionally harsher than hero summoning: ordinary pulls
     // mostly produce serviceable low-rank gear and exceptional pieces remain
     // memorable. The pity protects extreme bad luck without flooding B+ gear.
-    public const int HighRankPity = 250;
-    public const int EpicPity = HighRankPity;
-    public const EquipmentRank MaxGachaRank = EquipmentRank.S;
+    public static int HighRankPity => BalanceCatalog.Economy.equipmentHighRankPity;
+    public static int EpicPity => HighRankPity;
+    public static EquipmentRank MaxGachaRank => (EquipmentRank)BalanceCatalog.Economy.equipmentMaxGachaRank;
 
     public static bool Pull(GameSaveData save, int count, out List<EquipmentInstance> results, out string message)
     {
@@ -739,9 +739,7 @@ public static class EquipmentGachaRules
     static EquipmentRank RollRank(DeterministicRandom random, EquipmentRank minimum)
     {
         int roll = random.Range(0, 100000);
-        EquipmentRank rank = roll < 82000 ? EquipmentRank.F : roll < 95000 ? EquipmentRank.E :
-            roll < 98800 ? EquipmentRank.D : roll < 99700 ? EquipmentRank.C : roll < 99950 ? EquipmentRank.B :
-            roll < 99995 ? EquipmentRank.A : EquipmentRank.S;
+        EquipmentRank rank = BalanceCatalog.EquipmentRankForRoll(roll);
         // Z nunca faz parte da tabela de invocação.
         return rank < minimum ? minimum : rank;
     }
@@ -749,13 +747,12 @@ public static class EquipmentGachaRules
     static EquipmentRankModifier RollModifier(DeterministicRandom random)
     {
         int roll = random.Range(0, 100);
-        return roll < 28 ? EquipmentRankModifier.Minus : roll < 78 ? EquipmentRankModifier.Standard :
-            roll < 96 ? EquipmentRankModifier.Plus : EquipmentRankModifier.PlusPlus;
+        return BalanceCatalog.EquipmentModifierForRoll(roll);
     }
 
     static EquipmentInstance CreateItem(DeterministicRandom random, int sequence, EquipmentRank rank, EquipmentRankModifier modifier)
     {
-        bool weaponKind = random.Range(0, 100) < 55;
+        bool weaponKind = random.Range(0, 100) < BalanceCatalog.Economy.equipmentWeaponPercent;
         var item = new EquipmentInstance
         {
             instanceId = "equip_" + Math.Max(1, sequence).ToString("D7") + "_" + random.NextUInt().ToString("x8"),

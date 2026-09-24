@@ -426,23 +426,26 @@ public static class CampaignRules
     {
         int floor = save != null && save.activeMission != null ? save.activeMission.floor : TowerRules.SelectedFloor(save);
         MissionRun run = save == null ? null : save.activeMission;
-        if (run != null && run.isSpecialMission) return 44 + floor / 2;
-        if (floor > 0 && floor % 10 == 0) return 40 + floor / 3;
-        if (floor > 0 && floor % 5 == 0) return 18 + floor / 6;
-        return 6 + floor / 15;
+        EconomyBalanceRecord balance = BalanceCatalog.Economy;
+        if (run != null && run.isSpecialMission) return balance.gemSpecialBase + floor / balance.gemSpecialFloorDivisor;
+        if (floor > 0 && floor % 10 == 0) return balance.gemTenthBase + floor / balance.gemTenthFloorDivisor;
+        if (floor > 0 && floor % 5 == 0) return balance.gemFifthBase + floor / balance.gemFifthFloorDivisor;
+        return balance.gemStandardBase + floor / balance.gemStandardFloorDivisor;
     }
 
     public static int SupplyReward(GameSaveData save)
     {
         int floor = save != null && save.activeMission != null ? save.activeMission.floor : TowerRules.SelectedFloor(save);
-        return 1 + floor / 2;
+        return BalanceCatalog.Economy.supplyRewardBase + floor / BalanceCatalog.Economy.supplyFloorDivisor;
     }
 
     public static int GoldReward(GameSaveData save)
     {
         int floor = save != null && save.activeMission != null ? save.activeMission.floor : TowerRules.SelectedFloor(save);
-        int reward = 320 + floor * 100;
-        if (save != null && save.activeMission != null && save.activeMission.isSpecialMission) reward = reward * 3 / 2;
+        EconomyBalanceRecord balance = BalanceCatalog.Economy;
+        int reward = balance.goldRewardBase + floor * balance.goldRewardPerFloor;
+        if (save != null && save.activeMission != null && save.activeMission.isSpecialMission)
+            reward = reward * balance.specialGoldNumerator / balance.specialGoldDenominator;
         return reward;
     }
 
@@ -453,7 +456,8 @@ public static class CampaignRules
         if (!DailyDungeonRules.IsGathering(run)) return Math.Max(0, run.materialsCollected);
         // Delivered daily cargo now also feeds city construction. Undelivered
         // cargo is still lost on exit, preserving the portal extraction rule.
-        return Math.Max(0, run.dailyMaterialDelivered * 2 + (won ? 4 : 0));
+        return Math.Max(0, run.dailyMaterialDelivered * BalanceCatalog.Economy.dailyCargoMaterialMultiplier +
+            (won ? BalanceCatalog.Economy.dailyWinMaterialBonus : 0));
     }
 
     public static bool SettleMission(GameSaveData save, out string message)

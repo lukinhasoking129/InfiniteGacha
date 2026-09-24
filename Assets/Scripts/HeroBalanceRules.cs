@@ -7,13 +7,13 @@ using System.Collections.Generic;
 /// </summary>
 public static class HeroBalanceRules
 {
-    public const int StrongTwoStarLevel = 15;
-    public const int StrongTwoStarExperienceRequired = 120;
-    public const int StrongTwoStarStrength = 35;
-    public const int StrongTwoStarResistance = 32;
-    public const int StrongTwoStarIntelligence = 10;
-    public const int StrongTwoStarAgility = 30;
-    public static readonly int[] StrongTwoStarSkillLevels = { 7, 4, 4, 4, 3, 2, 1 };
+    public static int StrongTwoStarLevel => BalanceCatalog.Hero.strongTwoStarLevel;
+    public static int StrongTwoStarExperienceRequired => BalanceCatalog.Hero.strongTwoStarExperienceRequired;
+    public static int StrongTwoStarStrength => BalanceCatalog.Hero.strongTwoStarStrength;
+    public static int StrongTwoStarResistance => BalanceCatalog.Hero.strongTwoStarResistance;
+    public static int StrongTwoStarIntelligence => BalanceCatalog.Hero.strongTwoStarIntelligence;
+    public static int StrongTwoStarAgility => BalanceCatalog.Hero.strongTwoStarAgility;
+    public static readonly int[] StrongTwoStarSkillLevels = BalanceCatalog.Hero.strongTwoStarSkillLevels;
 
     public static int ExperienceRequired(int level, int stars)
     {
@@ -22,9 +22,9 @@ public static class HeroBalanceRules
         // ★2 at level 15 is the authored 120 XP reference. Each promotion
         // keeps the current level but makes subsequent levels meaningfully
         // more demanding.
-        int twoStarBase = level * 8;
-        int[] percentOfTwoStar = { 80, 100, 140, 195, 270, 370, 500 };
-        return Math.Max(10, twoStarBase * percentOfTwoStar[stars - 1] / 100);
+        int twoStarBase = level * BalanceCatalog.Hero.experiencePerLevelAtTwoStars;
+        return Math.Max(BalanceCatalog.Hero.minimumExperienceRequired,
+            twoStarBase * BalanceCatalog.Hero.experiencePercentOfTwoStar[stars - 1] / 100);
     }
 
     public static bool MatchesStrongTwoStarReference(HeroInstance hero)

@@ -172,8 +172,8 @@ public static class GameSaveService
         var save = new GameSaveData
         {
             saveVersion = CurrentSaveVersion,
-            gems = 0,
-            gold = 1000,
+            gems = BalanceCatalog.Economy.startingGems,
+            gold = BalanceCatalog.Economy.startingGold,
             randomState = CreateSeed(),
             heroes = new List<HeroInstance>(),
             equipmentInventory = new List<EquipmentInstance>(),

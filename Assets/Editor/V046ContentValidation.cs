@@ -20,22 +20,26 @@ public static class V046ContentValidation
         EquipmentTaxonomyDocument equipment = Read<EquipmentTaxonomyDocument>("equipment-taxonomy.json", errors);
         HeroClassCatalogDocument classes = Read<HeroClassCatalogDocument>("hero-classes.json", errors);
         MissionContentDocument missions = Read<MissionContentDocument>("mission-content.json", errors);
+        BalanceCatalogDocument balance = Read<BalanceCatalogDocument>("balance.json", errors);
         if (buildings != null) ValidateBuildings(buildings, errors);
         if (skills != null && tags != null) ValidateSkills(skills, tags, errors);
         if (materials != null) ValidateMaterials(materials, errors);
         if (equipment != null) ValidateEquipment(equipment, errors);
         if (classes != null) ValidateClasses(classes, errors);
         if (missions != null) ValidateMissions(missions, errors);
+        if (balance != null) ValidateBalance(balance, errors);
         foreach (string error in errors) Debug.LogError("[Content v1] " + error);
         if (errors.Count != 0) throw new InvalidOperationException(errors.Count + " erro(s) nos catálogos; build cancelado.");
         Debug.Log("[Content v1] PASSOU: " + buildings.entries.Length + " construções, " +
             skills.recipes.Length + " receitas, " + tags.entries.Length + " tags, " +
             materials.entries.Length + " materiais, " + equipment.weapons.Length + " armas, " +
             equipment.armors.Length + " armaduras, " + missions.biomes.Length + " biomas, " +
-            missions.objectives.Length + " objetivos, " + missions.arcs.Length + " arcos.");
+            missions.objectives.Length + " objetivos, " + missions.arcs.Length + " arcos, " +
+            balance.summonTables.Length + " tabelas de invocação.");
         return buildings.entries.Length + skills.recipes.Length + tags.entries.Length +
             materials.entries.Length + equipment.weapons.Length + equipment.armors.Length +
-            missions.biomes.Length + missions.objectives.Length + missions.arcs.Length + missions.specialFloors.Length;
+            missions.biomes.Length + missions.objectives.Length + missions.arcs.Length + missions.specialFloors.Length +
+            balance.summonTables.Length + balance.equipmentRankBands.Length + balance.equipmentModifierBands.Length;
     }
 
     static T Read<T>(string filename, List<string> errors) where T : class
@@ -257,6 +261,70 @@ public static class V046ContentValidation
         }
     }
 
+    static void ValidateBalance(BalanceCatalogDocument document, List<string> errors)
+    {
+        if (document.schemaVersion != 1 || document.summonTables == null ||
+            document.equipmentRankBands == null || document.equipmentModifierBands == null ||
+            document.economy == null || document.hero == null)
+        { errors.Add("balance.json: esquema ou seção obrigatória ausente."); return; }
+        var ids = new HashSet<string>(StringComparer.Ordinal);
+        foreach (SummonRarityTable table in document.summonTables)
+        {
+            if (table == null || string.IsNullOrWhiteSpace(table.id) || !ids.Add(table.id) ||
+                table.rollMaximum != 10000 || table.portalShiftPerLevel < 0 || table.portalShiftPerLevel > 100)
+            { errors.Add("Tabela de raridade inválida/duplicada."); continue; }
+            ValidateBands(table.bands, table.rollMaximum, 0, (int)Rarity.Legendary, table.id, errors);
+        }
+        if (!ids.Contains("standard") || !ids.Contains("advanced") || !ids.Contains("premium") || ids.Count != 3)
+            errors.Add("Tabelas standard/advanced/premium obrigatórias ou IDs duplicados.");
+        ValidateBands(document.equipmentRankBands, 100000, (int)EquipmentRank.F,
+            (int)EquipmentRank.S, "rank de equipamento", errors);
+        ValidateBands(document.equipmentModifierBands, 100, -1, 2, "modificador de equipamento", errors);
+        EconomyBalanceRecord e = document.economy;
+        if (e.startingGold < 0 || e.startingGems < 0 || e.baseGoldCapacity < 1 ||
+            e.baseMaterialsCapacity < 1 || e.baseHeroCapacity < 0 || e.maximumOfflineHours < 1 ||
+            e.standardSummonGoldCost < 1 || e.advancedSummonGemCost < 1 || e.premiumSummonGemCost < 1 ||
+            e.equipmentSummonGoldCost < 1 || e.equipmentHighRankPity < 1 ||
+            e.equipmentMaxGachaRank < 0 || e.equipmentMaxGachaRank > (int)EquipmentRank.S ||
+            e.equipmentWeaponPercent < 0 || e.equipmentWeaponPercent > 100 ||
+            e.gemStandardFloorDivisor < 1 || e.gemFifthFloorDivisor < 1 ||
+            e.gemTenthFloorDivisor < 1 || e.gemSpecialFloorDivisor < 1 ||
+            e.supplyFloorDivisor < 1 || e.specialGoldDenominator < 1 ||
+            e.goldRewardBase < 0 || e.goldRewardPerFloor < 0 || e.specialGoldNumerator < 1 ||
+            e.dailyCargoMaterialMultiplier < 0 || e.dailyWinMaterialBonus < 0)
+            errors.Add("Economia contém custo, capacidade, chance ou divisor inválido.");
+        HeroBalanceRecord h = document.hero;
+        if (h.experiencePercentOfTwoStar == null || h.experiencePercentOfTwoStar.Length != 7 ||
+            h.strongTwoStarSkillLevels == null || h.strongTwoStarSkillLevels.Length == 0 ||
+            h.strongTwoStarLevel < 1 || h.strongTwoStarExperienceRequired < 1 ||
+            h.experiencePerLevelAtTwoStars < 1 || h.minimumExperienceRequired < 1)
+            errors.Add("Curva de experiência ou benchmark de herói inválido.");
+        else
+        {
+            int prior = 0;
+            foreach (int percent in h.experiencePercentOfTwoStar)
+            {
+                if (percent < prior || percent < 1) errors.Add("Curva de EXP não é positiva/crescente.");
+                prior = percent;
+            }
+        }
+    }
+
+    static void ValidateBands(RarityRollBand[] bands, int maximum, int lowest, int highest,
+        string name, List<string> errors)
+    {
+        if (bands == null || bands.Length == 0) { errors.Add(name + ": faixas ausentes."); return; }
+        int previous = 0;
+        foreach (RarityRollBand band in bands)
+        {
+            if (band == null || band.upperExclusive <= previous || band.upperExclusive > maximum ||
+                band.value < lowest || band.value > highest)
+            { errors.Add(name + ": faixa sobreposta, vazia ou fora do domínio."); continue; }
+            previous = band.upperExclusive;
+        }
+        if (previous != maximum) errors.Add(name + ": probabilidades não somam " + maximum + " pontos.");
+    }
+
     public static void RunBatch()
     {
         try { ValidateAll(); EditorApplication.Exit(0); }
@@ -273,7 +341,7 @@ public sealed class V046ContentBuildGate : IPreprocessBuildWithReport
 public sealed class V046ContentBrowser : EditorWindow
 {
     static readonly string[] Files = { "buildings.json", "skill-combinations.json", "skill-tags.json",
-        "materials.json", "equipment-taxonomy.json", "hero-classes.json", "mission-content.json" };
+        "materials.json", "equipment-taxonomy.json", "hero-classes.json", "mission-content.json", "balance.json" };
     int selected;
     Vector2 scroll;
     string draft;

@@ -3,13 +3,13 @@ using System;
 /// <summary>Deterministic offline production and storage rules for the Nexus.</summary>
 public static class NexusEconomyRules
 {
-    public const int BaseGoldCapacity = 500;
+    public static int BaseGoldCapacity => BalanceCatalog.Economy.baseGoldCapacity;
     // Enough room to save the first expedition rewards even before the Arsenal
     // is expanded. Structured storage now lives in the Arsenal/Workshop instead
     // of the retired generic warehouse.
-    public const int BaseMaterialsCapacity = 40;
-    public const int BaseHeroCapacity = 0;
-    public const int MaximumOfflineHours = 8;
+    public static int BaseMaterialsCapacity => BalanceCatalog.Economy.baseMaterialsCapacity;
+    public static int BaseHeroCapacity => BalanceCatalog.Economy.baseHeroCapacity;
+    public static int MaximumOfflineHours => BalanceCatalog.Economy.maximumOfflineHours;
 
     public static int GoldCapacity(GameSaveData save)
     {
