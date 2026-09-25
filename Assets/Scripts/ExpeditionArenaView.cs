@@ -253,7 +253,7 @@ public sealed partial class ExpeditionArenaView : MonoBehaviour
         ReleaseWorld();
         worldLayer = LayerMask.NameToLayer("PreviewUI");
         if (worldLayer < 0) worldLayer = 0;
-        shader = Resources.Load<Shader>("AnimeToon");
+        shader = GameRenderPipeline.Toon;
         if (shader == null) shader = Resources.Load<Shader>("ArenaFlat");
         if (shader == null) shader = Shader.Find("Unlit/Color");
         world = new GameObject("ExpeditionWorld");
@@ -367,8 +367,12 @@ public sealed partial class ExpeditionArenaView : MonoBehaviour
         arenaCamera.cullingMask = 1 << worldLayer;
         arenaCamera.allowHDR = false;
         arenaCamera.allowMSAA = true;
-        AnimePostProcess post = cameraObject.AddComponent<AnimePostProcess>();
-        post.Configure(Color.Lerp(fieldColor, roomColor, 0.35f), false);
+        GameRenderPipeline.ConfigureWorldCamera(arenaCamera, true);
+        if (!GameRenderPipeline.IsUrp)
+        {
+            AnimePostProcess post = cameraObject.AddComponent<AnimePostProcess>();
+            post.Configure(Color.Lerp(fieldColor, roomColor, 0.35f), false);
+        }
         texture = new RenderTexture(1024, 640, 24, RenderTextureFormat.ARGB32);
         texture.name = "ExpeditionArenaRT";
         texture.Create();

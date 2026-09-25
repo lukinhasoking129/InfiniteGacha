@@ -32,7 +32,7 @@ public sealed partial class ExpeditionArenaView
 
     Material FlatMaterial(Color color)
     {
-        Shader flat = Shader.Find("Unlit/Color");
+        Shader flat = GameRenderPipeline.Flat;
         if (flat == null) flat = Resources.Load<Shader>("ArenaFlat");
         var material = new Material(flat) { color = color };
         if (material.HasProperty("_MainTex")) material.mainTexture = Texture2D.whiteTexture;
@@ -112,7 +112,7 @@ public sealed partial class ExpeditionArenaView
         // The terrain pass renders both winding directions and avoids the
         // character-only outline pass. UV repetition and filtering are kept
         // conservative above so dense painted detail remains readable.
-        Shader textureShader = Resources.Load<Shader>("BattlefieldGround");
+        Shader textureShader = GameRenderPipeline.Ground;
         if (textureShader == null) textureShader = Resources.Load<Shader>("AnimeToon");
         if (textureShader == null) textureShader = Resources.Load<Shader>("ArenaFlat");
         if (textureShader == null) textureShader = Shader.Find("Unlit/Texture");

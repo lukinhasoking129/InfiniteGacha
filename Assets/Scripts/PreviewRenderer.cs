@@ -175,7 +175,7 @@ public class PreviewRenderer : MonoBehaviour
         cam.allowHDR = false; cam.allowMSAA = true; cam.fieldOfView = 30f;
         cam.nearClipPlane = 0.01f; cam.farClipPlane = 100f;
 
-        Shader avatarShader = Resources.Load<Shader>("AnimeToon");
+        Shader avatarShader = GameRenderPipeline.Toon;
         if (avatarShader == null) avatarShader = Resources.Load<Shader>("ArenaFlat");
         if (avatarShader == null) avatarShader = Shader.Find("Unlit/Color");
         int slotIndex = freeSlots.Count > 0 ? freeSlots.Pop() : nextSlotIndex++;

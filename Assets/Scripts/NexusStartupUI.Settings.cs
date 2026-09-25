@@ -6,7 +6,7 @@ public sealed partial class NexusStartupUI
 {
     static readonly KeyCode[] KeyboardCodes = (KeyCode[])Enum.GetValues(typeof(KeyCode));
     Text languageCaption, fontCaption, paletteCaption, motionCaption, subtitlesCaption;
-    Text touchCaption, actionCaption, keyCaption, settingsHint;
+    Text touchCaption, actionCaption, keyCaption, settingsHint, qualityCaption;
     PlayerAction selectedAction;
     bool waitingForKey;
 
@@ -50,6 +50,8 @@ public sealed partial class NexusStartupUI
         settingsHint.resizeTextForBestFit = true;
         settingsHint.resizeTextMinSize = 10;
         settingsHint.resizeTextMaxSize = 13;
+        qualityCaption = CaptionButton("GraphicsQuality", font, 0.06f, 0.10f, 0.31f, 0.20f,
+            () => { GameQualityProfile.Cycle(); RefreshSettings(); });
         CreateButton("Back", settingsPanel.transform, font, GameText.Get("startup.back"),
             0.34f, 0.055f, 0.66f, 0.155f, ToggleSettings);
         RefreshSettings();
@@ -109,6 +111,11 @@ public sealed partial class NexusStartupUI
         motionCaption.text = GameText.Get(PlayerAccessibility.ReduceMotion ? "settings.flashesOn" : "settings.flashesOff");
         subtitlesCaption.text = GameText.Get(PlayerAccessibility.Subtitles ? "settings.subtitlesOn" : "settings.subtitlesOff");
         touchCaption.text = GameText.Get("settings.touchSize", GameText.Arg("value", PlayerAccessibility.TouchButtonPercent));
+        string tierKey = GameQualityProfile.Current == GameQualityTier.Low ? "settings.quality.low" :
+            GameQualityProfile.Current == GameQualityTier.Medium ? "settings.quality.medium" : "settings.quality.high";
+        string tier = GameText.Get(tierKey);
+        qualityCaption.text = GameText.Get("settings.quality", GameText.Arg("value",
+            GameQualityProfile.Automatic ? GameText.Get("settings.quality.auto", GameText.Arg("tier", tier)) : tier));
         actionCaption.text = GameText.Get("settings.action." + selectedAction.ToString().ToLowerInvariant());
         keyCaption.text = waitingForKey ? "…" : PlayerAccessibility.Binding(selectedAction).ToString().ToUpperInvariant();
         settingsHint.text = waitingForKey ? GameText.Get("settings.pressKey", GameText.Arg("action", actionCaption.text)) :

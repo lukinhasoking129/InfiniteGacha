@@ -151,7 +151,7 @@ public sealed partial class NexusWorldView
     {
         if (valid && previewValidMaterial != null) return previewValidMaterial;
         if (!valid && previewInvalidMaterial != null) return previewInvalidMaterial;
-        Shader transparent = Shader.Find("Unlit/Transparent");
+        Shader transparent = GameRenderPipeline.PreviewTransparent;
         if (transparent == null) transparent = Shader.Find("Sprites/Default");
         if (transparent == null) transparent = shader;
         Material material = new Material(transparent);
@@ -274,8 +274,12 @@ public sealed partial class NexusWorldView
         worldCamera.cullingMask = 1 << worldLayer;
         worldCamera.allowHDR = false;
         worldCamera.allowMSAA = true;
-        AnimePostProcess post = cameraObject.AddComponent<AnimePostProcess>();
-        post.Configure(new Color(0.30f, 0.82f, 1f), true);
+        GameRenderPipeline.ConfigureWorldCamera(worldCamera, true, false);
+        if (!GameRenderPipeline.IsUrp)
+        {
+            AnimePostProcess post = cameraObject.AddComponent<AnimePostProcess>();
+            post.Configure(new Color(0.30f, 0.82f, 1f), true);
+        }
         renderTexture = new RenderTexture(1024, 640, 24, RenderTextureFormat.ARGB32)
         {
             name = "NexusLivingBaseRT",

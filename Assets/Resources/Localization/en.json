@@ -98,6 +98,11 @@
     {"key":"combat.mobile.orderNext","text":"ORDER ▶"},
     {"key":"nexus.mobile.controls","text":"Drag to pan • use two fingers to rotate and zoom"},
     {"key":"nexus.mobile.positionPinned","text":"Position pinned. Tap CONFIRM."},
-    {"key":"nexus.mobile.positionInvalid","text":"Invalid position; drag to an open space."}
+    {"key":"nexus.mobile.positionInvalid","text":"Invalid position; drag to an open space."},
+    {"key":"settings.quality","text":"GRAPHICS • {value}"},
+    {"key":"settings.quality.auto","text":"Auto ({tier})"},
+    {"key":"settings.quality.low","text":"Low"},
+    {"key":"settings.quality.medium","text":"Medium"},
+    {"key":"settings.quality.high","text":"High"}
   ]
 }

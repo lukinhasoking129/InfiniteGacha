@@ -7,6 +7,6 @@ $log=Join-Path $projectRoot "Logs/v048-android-$($Format.ToLowerInvariant()).log
 New-Item -ItemType Directory -Force -Path (Split-Path $log) | Out-Null
 $arguments="-batchmode -quit -projectPath `"$projectRoot`" -infiniteGachaValidation -executeMethod $method -logFile `"$log`""
 $process=Start-Process -FilePath $Unity -ArgumentList $arguments -WindowStyle Hidden -PassThru
-if(-not $process.WaitForExit(900000)){Stop-Process -Id $process.Id; throw 'Build Android excedeu 15 minutos.'}
+if(-not $process.WaitForExit(1800000)){Stop-Process -Id $process.Id; throw 'Build Android excedeu 30 minutos; confira o log e os processos Gradle antes de repetir.'}
 Write-Output "Unity exit $($process.ExitCode). Log: $log"
 exit $process.ExitCode

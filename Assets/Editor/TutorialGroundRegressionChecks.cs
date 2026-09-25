@@ -4,6 +4,7 @@ using System.Reflection;
 using UnityEditor;
 using UnityEditor.SceneManagement;
 using UnityEngine;
+using UnityEngine.Rendering.Universal;
 
 // Uses only temporary campaign data; never loads or writes the player's save.
 [InitializeOnLoad]
@@ -152,14 +153,17 @@ public static class TutorialGroundRegressionChecks
         Vector3 position = camera.transform.position; Quaternion rotation = camera.transform.rotation;
         bool orthographic = camera.orthographic; float size = camera.orthographicSize;
         var post = camera.GetComponent<AnimePostProcess>();
-        bool postEnabled = post.enabled;
+        bool postEnabled = post != null && post.enabled;
+        var urp = camera.GetComponent<UniversalAdditionalCameraData>();
+        bool urpPostEnabled = urp != null && urp.renderPostProcessing;
         RenderTexture previous = RenderTexture.active;
         var image = new Texture2D(1024, 640, TextureFormat.RGB24, false);
         try
         {
             for (int i = 0; i < renderers.Length; i++)
             { enabled[i] = renderers[i].enabled; renderers[i].enabled = renderers[i].gameObject == ground; }
-            post.enabled = false;
+            if (post != null) post.enabled = false;
+            if (urp != null) urp.renderPostProcessing = false;
             camera.orthographic = true; camera.orthographicSize = 3.5f;
             camera.transform.position = world.transform.position + Vector3.up * 15;
             camera.transform.rotation = Quaternion.Euler(90, 0, 0);
@@ -183,7 +187,9 @@ public static class TutorialGroundRegressionChecks
             for (int i = 0; i < renderers.Length; i++) renderers[i].enabled = enabled[i];
             camera.transform.SetPositionAndRotation(position, rotation);
             camera.orthographic = orthographic; camera.orthographicSize = size;
-            post.enabled = postEnabled; RenderTexture.active = previous;
+            if (post != null) post.enabled = postEnabled;
+            if (urp != null) urp.renderPostProcessing = urpPostEnabled;
+            RenderTexture.active = previous;
             UnityEngine.Object.Destroy(image);
         }
     }

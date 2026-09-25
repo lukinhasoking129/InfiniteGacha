@@ -49,20 +49,22 @@ public static class ProceduralAvatarFactory
         GameObject avatar = Build(hero.displayName, hero.visualSeed, hero.gender, hero.race, hero.role, visibleWeapon, hero.armor,
             hero.starGrade, hero.awakeningLevel, false, equipment, parent, layer, shader);
         AttachOffhand(avatar, hero.offHandWeapon, equipment.offhandRank, equipment.offhandSeed, layer, shader);
+        AvatarMeshBatcher.TryBatch(avatar);
         return avatar;
     }
 
     public static GameObject Build(CombatUnit unit, Transform parent, int layer, Shader shader = null)
     {
         if (ModularCharacterFactory.TryBuild(unit, parent, layer, out GameObject modular)) return modular;
+        if (unit.enemy && GameRenderPipeline.IsUrp) shader = GameRenderPipeline.ToonLite;
         if (unit.enemy && unit.enemyArchetype == WorldEnemyArchetype.Slimes)
-            return ApplyEnemyVariant(BuildSlime(unit, parent, layer, shader), unit, layer, shader);
+            return FinishEnemyAvatar(ApplyEnemyVariant(BuildSlime(unit, parent, layer, shader), unit, layer, shader));
         if (unit.enemy && unit.enemyArchetype == WorldEnemyArchetype.Wolves)
-            return ApplyEnemyVariant(BuildWolf(unit, parent, layer, shader), unit, layer, shader);
+            return FinishEnemyAvatar(ApplyEnemyVariant(BuildWolf(unit, parent, layer, shader), unit, layer, shader));
         if (unit.enemy && unit.enemyArchetype == WorldEnemyArchetype.GiantInsects)
-            return ApplyEnemyVariant(BuildInsect(unit, parent, layer, shader), unit, layer, shader);
+            return FinishEnemyAvatar(ApplyEnemyVariant(BuildInsect(unit, parent, layer, shader), unit, layer, shader));
         if (unit.enemy && unit.enemyArchetype == WorldEnemyArchetype.FungalCreatures)
-            return ApplyEnemyVariant(BuildFungus(unit, parent, layer, shader), unit, layer, shader);
+            return FinishEnemyAvatar(ApplyEnemyVariant(BuildFungus(unit, parent, layer, shader), unit, layer, shader));
         HeroRace race = unit.enemy && unit.enemyArchetype == WorldEnemyArchetype.Goblins ? HeroRace.Draconid : unit.race;
         EquipmentVisualProfile equipment = EquipmentProfile(unit);
         HeroWeapon visibleWeapon = unit.fightingUnarmed ? HeroWeapon.None : unit.weaponBroken ? HeroWeapon.Dagger :
@@ -73,7 +75,13 @@ public static class ProceduralAvatarFactory
             avatar.transform.localScale = new Vector3(0.78f, 0.72f, 0.78f);
         if (!unit.enemy) AttachOffhand(avatar, unit.offHandWeapon, equipment.offhandRank, equipment.offhandSeed, layer, shader);
         if (unit.mounted) AttachMount(avatar, unit, layer, shader);
-        return ApplyEnemyVariant(avatar, unit, layer, shader);
+        return FinishEnemyAvatar(ApplyEnemyVariant(avatar, unit, layer, shader));
+    }
+
+    static GameObject FinishEnemyAvatar(GameObject avatar)
+    {
+        AvatarMeshBatcher.TryBatch(avatar);
+        return avatar;
     }
 
     static GameObject ApplyEnemyVariant(GameObject avatar, CombatUnit unit, int layer, Shader requestedShader)
@@ -87,7 +95,7 @@ public static class ProceduralAvatarFactory
         avatar.transform.localScale = Vector3.Scale(avatar.transform.localScale, Vector3.one * scale);
         ProceduralAvatarMaterials owner = avatar.GetComponent<ProceduralAvatarMaterials>();
         if (owner == null) return avatar;
-        Shader shader = requestedShader != null ? requestedShader : Resources.Load<Shader>("AnimeToon") ?? Resources.Load<Shader>("ArenaFlat");
+        Shader shader = requestedShader != null ? requestedShader : GameRenderPipeline.Toon;
         if (shader == null) shader = Shader.Find("Unlit/Color");
         Material command = owner.Make(shader, unit.enemyCommander ? new Color(1f, 0.18f, 0.08f) : new Color(0.75f, 0.12f, 0.64f), 0.42f);
         if (unit.enemyCommander)
@@ -118,7 +126,7 @@ public static class ProceduralAvatarFactory
         for (int i = 0; i < avatar.transform.childCount; i++) riderParts.Add(avatar.transform.GetChild(i));
         foreach (Transform child in riderParts) child.localPosition += Vector3.up * 1.05f;
         ProceduralAvatarMaterials owner = avatar.GetComponent<ProceduralAvatarMaterials>();
-        Shader shader = requestedShader != null ? requestedShader : Resources.Load<Shader>("AnimeToon") ?? Resources.Load<Shader>("ArenaFlat");
+        Shader shader = requestedShader != null ? requestedShader : GameRenderPipeline.Toon;
         if (shader == null) shader = Shader.Find("Unlit/Color");
         if (owner == null) return;
         var random = new DeterministicRandom(unchecked(unit.visualSeed ^ 0x4D0A7));
@@ -199,7 +207,7 @@ public static class ProceduralAvatarFactory
         Transform leftArm = avatar.transform.Find("LeftArmJoint");
         Transform rightArm = avatar.transform.Find("RightArmJoint");
         ProceduralAvatarMaterials owner = avatar.GetComponent<ProceduralAvatarMaterials>();
-        Shader shader = requestedShader != null ? requestedShader : Resources.Load<Shader>("AnimeToon") ?? Resources.Load<Shader>("ArenaFlat");
+        Shader shader = requestedShader != null ? requestedShader : GameRenderPipeline.Toon;
         if (shader == null) shader = Shader.Find("Unlit/Color");
         if (leftArm == null || owner == null) return;
         Color rankColor = EquipmentRankColor(rank);
@@ -215,7 +223,7 @@ public static class ProceduralAvatarFactory
 
     static GameObject BuildSlime(CombatUnit unit, Transform parent, int layer, Shader requestedShader)
     {
-        Shader shader = requestedShader != null ? requestedShader : Resources.Load<Shader>("AnimeToon") ?? Resources.Load<Shader>("ArenaFlat");
+        Shader shader = requestedShader != null ? requestedShader : GameRenderPipeline.Toon;
         if (shader == null) shader = Shader.Find("Unlit/Color");
         var root = new GameObject("Avatar_" + unit.name);
         root.layer = layer; root.transform.SetParent(parent, false);
@@ -235,7 +243,7 @@ public static class ProceduralAvatarFactory
 
     static GameObject BuildWolf(CombatUnit unit, Transform parent, int layer, Shader requestedShader)
     {
-        Shader shader = requestedShader != null ? requestedShader : Resources.Load<Shader>("AnimeToon") ?? Resources.Load<Shader>("ArenaFlat");
+        Shader shader = requestedShader != null ? requestedShader : GameRenderPipeline.Toon;
         if (shader == null) shader = Shader.Find("Unlit/Color");
         var root = new GameObject("Avatar_" + unit.name);
         root.layer = layer; root.transform.SetParent(parent, false);
@@ -263,7 +271,7 @@ public static class ProceduralAvatarFactory
 
     static GameObject BuildInsect(CombatUnit unit, Transform parent, int layer, Shader requestedShader)
     {
-        Shader shader = requestedShader != null ? requestedShader : Resources.Load<Shader>("AnimeToon") ?? Resources.Load<Shader>("ArenaFlat");
+        Shader shader = requestedShader != null ? requestedShader : GameRenderPipeline.Toon;
         if (shader == null) shader = Shader.Find("Unlit/Color");
         var root = new GameObject("Avatar_" + unit.name);
         root.layer = layer; root.transform.SetParent(parent, false);
@@ -287,7 +295,7 @@ public static class ProceduralAvatarFactory
 
     static GameObject BuildFungus(CombatUnit unit, Transform parent, int layer, Shader requestedShader)
     {
-        Shader shader = requestedShader != null ? requestedShader : Resources.Load<Shader>("AnimeToon") ?? Resources.Load<Shader>("ArenaFlat");
+        Shader shader = requestedShader != null ? requestedShader : GameRenderPipeline.Toon;
         if (shader == null) shader = Shader.Find("Unlit/Color");
         var root = new GameObject("Avatar_" + unit.name);
         root.layer = layer; root.transform.SetParent(parent, false);
@@ -308,7 +316,7 @@ public static class ProceduralAvatarFactory
     static GameObject Build(string displayName, int seed, HeroGender gender, HeroRace race, HeroRole role, HeroWeapon weapon,
         HeroArmor armor, int stars, int awakening, bool enemy, EquipmentVisualProfile equipment, Transform parent, int layer, Shader requestedShader)
     {
-        Shader shader = requestedShader != null ? requestedShader : Resources.Load<Shader>("AnimeToon") ?? Resources.Load<Shader>("ArenaFlat");
+        Shader shader = requestedShader != null ? requestedShader : GameRenderPipeline.Toon;
         if (shader == null) shader = Shader.Find("Unlit/Color");
         var root = new GameObject("Avatar_" + (string.IsNullOrEmpty(displayName) ? "Unknown" : displayName));
         root.layer = layer;

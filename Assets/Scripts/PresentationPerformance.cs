@@ -4,6 +4,9 @@ using UnityEngine;
 /// Presentation switches only. The reference mode is restricted to isolated tests.
 public static class PresentationPerformance
 {
+    public static readonly bool StressBenchmark = GameSaveService.IsValidationSession &&
+        Array.IndexOf(Environment.GetCommandLineArgs(), "-performanceP21") >= 0;
+    public static int ResidentDisplayLimit => StressBenchmark ? 48 : 12;
     static readonly bool reference = GameSaveService.IsValidationSession &&
         Array.IndexOf(Environment.GetCommandLineArgs(), "-performanceReference") >= 0;
     public static bool Enabled => !reference;

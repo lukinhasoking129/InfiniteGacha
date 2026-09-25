@@ -1,4 +1,9 @@
-# Pick Me Up Infinite Gacha — v0.48.0
+# Pick Me Up Infinite Gacha — v0.49.0
+
+v0.49.0 migra a apresentação para URP 14 e introduz perfis de qualidade,
+compatibilidade do kit Blender e benchmarks isolados de Nexus, combate e
+invocação. A meta de FPS em hardware-alvo ainda não está certificada; veja
+`RELEASE_NOTES-v0.49.0.md`, `Docs/0.49.0/CHECKLIST.md` e `Docs/Perf/BUDGET.md`.
 
 v0.48.0 inicia a camada de ações compartilhada para teclado/mouse e toque e
 prepara builds Android/iOS. A validação em dispositivo móvel ainda está

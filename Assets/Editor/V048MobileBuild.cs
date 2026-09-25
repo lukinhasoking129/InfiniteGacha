@@ -32,6 +32,7 @@ public static class V048MobileBuild
             PlayerSettings.SetUseDefaultGraphicsAPIs(BuildTarget.Android, false);
             PlayerSettings.SetGraphicsAPIs(BuildTarget.Android,
                 new[] { GraphicsDeviceType.Vulkan, GraphicsDeviceType.OpenGLES3 });
+            EditorUserBuildSettings.androidBuildSubtarget = MobileTextureSubtarget.ASTC;
             EditorUserBuildSettings.buildAppBundle = bundle;
             string root = Path.GetFullPath(Path.Combine(Application.dataPath, ".."));
             string output = Path.Combine(root, "Builds", "InfiniteGacha-v" + GachaUI.UiVersion +

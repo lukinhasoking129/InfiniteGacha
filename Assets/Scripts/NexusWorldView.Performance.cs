@@ -42,6 +42,7 @@ public sealed partial class NexusWorldView
     {
         // Destroy is deferred: hide the old visuals before releasing their materials.
         for (int i = 0; i < buildingRoot.childCount; i++) buildingRoot.GetChild(i).gameObject.SetActive(false);
+        buildingColorMaterials.Clear();
         foreach (Material material in buildingPresentationMaterials)
         {
             materials.Remove(material);

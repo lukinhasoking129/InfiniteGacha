@@ -5,7 +5,7 @@ public static class ProceduralFairyFactory
 {
     public static GameObject BuildIsel(Transform parent, int layer, Shader requestedShader = null)
     {
-        Shader shader = requestedShader != null ? requestedShader : Resources.Load<Shader>("AnimeToon") ?? Resources.Load<Shader>("ArenaFlat");
+        Shader shader = requestedShader != null ? requestedShader : GameRenderPipeline.Toon;
         if (shader == null) shader = Shader.Find("Unlit/Color");
         GameObject root = new GameObject("Isel_FadaAdministradora");
         root.layer = layer; root.transform.SetParent(parent, false);

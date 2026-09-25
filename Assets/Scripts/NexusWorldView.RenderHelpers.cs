@@ -6,6 +6,9 @@ using UnityEngine.UI;
 
 public sealed partial class NexusWorldView
 {
+    readonly Dictionary<Color, Material> staticColorMaterials = new Dictionary<Color, Material>();
+    readonly Dictionary<Color, Material> buildingColorMaterials = new Dictionary<Color, Material>();
+
     void BuildResidentShadow(Transform parent)
     {
         Primitive("Shadow", parent, PrimitiveType.Cylinder, new Vector3(0, 0.025f, 0),
@@ -29,7 +32,8 @@ public sealed partial class NexusWorldView
         return label;
     }
 
-    GameObject Primitive(string objectName, Transform parent, PrimitiveType type, Vector3 position, Vector3 scale, Color color)
+    GameObject Primitive(string objectName, Transform parent, PrimitiveType type, Vector3 position, Vector3 scale,
+        Color color, bool shareMaterial = true)
     {
         GameObject obj = GameObject.CreatePrimitive(type);
         obj.name = objectName;
@@ -38,7 +42,7 @@ public sealed partial class NexusWorldView
         obj.transform.localPosition = position;
         obj.transform.localScale = scale;
         Renderer renderer = obj.GetComponent<Renderer>();
-        renderer.sharedMaterial = Material(color, null, Vector2.one);
+        renderer.sharedMaterial = Material(color, null, Vector2.one, parent, shareMaterial);
         renderer.shadowCastingMode = UnityEngine.Rendering.ShadowCastingMode.Off;
         renderer.receiveShadows = false;
         Collider collider = obj.GetComponent<Collider>();
@@ -55,7 +59,7 @@ public sealed partial class NexusWorldView
         obj.transform.localScale = scale;
         obj.GetComponent<MeshFilter>().sharedMesh = mesh;
         MeshRenderer renderer = obj.GetComponent<MeshRenderer>();
-        renderer.sharedMaterial = Material(color, null, Vector2.one);
+        renderer.sharedMaterial = Material(color, null, Vector2.one, parent, true);
         renderer.shadowCastingMode = UnityEngine.Rendering.ShadowCastingMode.Off;
         renderer.receiveShadows = false;
         return obj;
@@ -85,7 +89,8 @@ public sealed partial class NexusWorldView
     GameObject GlowPrimitive(string objectName, Transform parent, PrimitiveType type, Vector3 position, Vector3 scale,
         Color color, float intensity)
     {
-        GameObject obj = Primitive(objectName, parent, type, position, scale, color);
+        // Emission and rim are modified below: this material must not be shared.
+        GameObject obj = Primitive(objectName, parent, type, position, scale, color, false);
         Renderer renderer = obj.GetComponent<Renderer>();
         Material material = renderer == null ? null : renderer.sharedMaterial;
         if (material != null)
@@ -100,8 +105,17 @@ public sealed partial class NexusWorldView
         return obj;
     }
 
-    Material Material(Color color, Texture texture, Vector2 textureScale)
+    Material Material(Color color, Texture texture, Vector2 textureScale,
+        Transform owner = null, bool share = false)
     {
+        Dictionary<Color, Material> pool = null;
+        if (share && texture == null && textureScale == Vector2.one)
+        {
+            bool building = buildingRoot != null && owner != null &&
+                (owner == buildingRoot || owner.IsChildOf(buildingRoot));
+            pool = building ? buildingColorMaterials : staticColorMaterials;
+            if (pool.TryGetValue(color, out Material existing) && existing != null) return existing;
+        }
         Material material = new Material(shader);
         material.color = color;
         if (material.HasProperty("_ShadowColor")) material.SetColor("_ShadowColor", new Color(0.18f, 0.22f, 0.34f, 1f));
@@ -120,6 +134,7 @@ public sealed partial class NexusWorldView
             }
         }
         materials.Add(material);
+        if (pool != null) pool[color] = material;
         return material;
     }
 
@@ -194,5 +209,7 @@ public sealed partial class NexusWorldView
         if (hipRoofMesh != null) Destroy(hipRoofMesh);
         foreach (Material material in materials) if (material != null) Destroy(material);
         materials.Clear();
+        staticColorMaterials.Clear();
+        buildingColorMaterials.Clear();
     }
 }

@@ -98,6 +98,11 @@
     {"key":"combat.mobile.orderNext","text":"ORDEM ▶"},
     {"key":"nexus.mobile.controls","text":"Arraste para mover • dois dedos para girar e aproximar"},
     {"key":"nexus.mobile.positionPinned","text":"Posição fixada. Toque em CONFIRMAR."},
-    {"key":"nexus.mobile.positionInvalid","text":"Posição inválida; arraste para uma área livre."}
+    {"key":"nexus.mobile.positionInvalid","text":"Posição inválida; arraste para uma área livre."},
+    {"key":"settings.quality","text":"GRÁFICOS • {value}"},
+    {"key":"settings.quality.auto","text":"Auto ({tier})"},
+    {"key":"settings.quality.low","text":"Baixo"},
+    {"key":"settings.quality.medium","text":"Médio"},
+    {"key":"settings.quality.high","text":"Alto"}
   ]
 }

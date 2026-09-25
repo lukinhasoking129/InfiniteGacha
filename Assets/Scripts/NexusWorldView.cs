@@ -170,7 +170,7 @@ public sealed partial class NexusWorldView : MonoBehaviour, IPointerClickHandler
         target = output;
         worldLayer = LayerMask.NameToLayer("PreviewUI");
         if (worldLayer < 0) worldLayer = 0;
-        shader = Resources.Load<Shader>("AnimeToon");
+        shader = GameRenderPipeline.Toon;
         if (shader == null) shader = Resources.Load<Shader>("ArenaFlat");
         if (shader == null) shader = Shader.Find("Unlit/Texture");
         if (shader == null) shader = Shader.Find("Unlit/Color");
@@ -514,7 +514,8 @@ public sealed partial class NexusWorldView : MonoBehaviour, IPointerClickHandler
             if (candidate != null && candidate.isAlive && candidate != assignedHero) ordered.Add(candidate);
         }
         var desired = new HashSet<string>();
-        for (int i = 0; i < ordered.Count && desired.Count < 12; i++)
+        int residentLimit = PresentationPerformance.ResidentDisplayLimit;
+        for (int i = 0; i < ordered.Count && desired.Count < residentLimit; i++)
             if (ordered[i] != null && ordered[i].isAlive) desired.Add(ordered[i].instanceId);
         for (int i = residents.Count - 1; i >= 0; i--)
         {
@@ -525,7 +526,7 @@ public sealed partial class NexusWorldView : MonoBehaviour, IPointerClickHandler
         }
 
         int shown = 0;
-        for (int i = 0; i < ordered.Count && shown < 12; i++)
+        for (int i = 0; i < ordered.Count && shown < residentLimit; i++)
         {
             HeroInstance hero = ordered[i];
             if (hero == null || !hero.isAlive) continue;

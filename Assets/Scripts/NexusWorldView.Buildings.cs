@@ -41,7 +41,7 @@ public sealed partial class NexusWorldView
             Vector3 point = RingPoint(i % 2 == 0 ? 10.2f : 12.5f, i) + Vector3.up * 0.075f;
             GameObject tile = Primitive("GroundStone", world.transform, PrimitiveType.Cylinder, point,
                 new Vector3(1.45f + i % 3 * 0.22f, 0.025f, 1.05f + (i + 1) % 3 * 0.16f),
-                i % 2 == 0 ? new Color(0.38f, 0.53f, 0.44f) : new Color(0.25f, 0.36f, 0.31f));
+                i % 2 == 0 ? new Color(0.38f, 0.53f, 0.44f) : new Color(0.25f, 0.36f, 0.31f), false);
             tile.transform.localRotation = Quaternion.Euler(0, i * 31f, 0);
             if (i % 2 == 0) groundLightRenderers.Add(tile.GetComponent<Renderer>());
             else groundDarkRenderers.Add(tile.GetComponent<Renderer>());
@@ -50,7 +50,7 @@ public sealed partial class NexusWorldView
         {
             GameObject rune = Primitive("GroundRune", world.transform, PrimitiveType.Cylinder,
                 new Vector3((i - 1.5f) * 3.2f, 0.085f, i % 2 == 0 ? -4.6f : 4.6f),
-                new Vector3(0.58f, 0.018f, 0.58f), new Color(0.18f, 0.66f, 0.62f));
+                new Vector3(0.58f, 0.018f, 0.58f), new Color(0.18f, 0.66f, 0.62f), false);
             groundLightRenderers.Add(rune.GetComponent<Renderer>());
         }
 
@@ -72,7 +72,7 @@ public sealed partial class NexusWorldView
             Vector3 middle = (a + b) * 0.5f + Vector3.up * 0.52f;
             Vector3 direction = b - a;
             GameObject wall = Primitive("StoneWall", world.transform, PrimitiveType.Cube, middle,
-                new Vector3(direction.magnitude + 0.18f, 1.0f, 0.42f), new Color(0.36f, 0.40f, 0.43f));
+                new Vector3(direction.magnitude + 0.18f, 1.0f, 0.42f), new Color(0.36f, 0.40f, 0.43f), false);
             wall.transform.localRotation = Quaternion.Euler(0, -Mathf.Atan2(direction.z, direction.x) * Mathf.Rad2Deg, 0);
             wallRenderers.Add(wall.GetComponent<Renderer>());
         }
@@ -112,7 +112,7 @@ public sealed partial class NexusWorldView
                 Vector3 direction = destination - corePosition;
                 GameObject path = Primitive("NexusPath", buildingRoot, PrimitiveType.Cube,
                     (corePosition + destination) * 0.5f + Vector3.up * 0.005f,
-                    new Vector3(direction.magnitude, 0.025f, 0.58f), new Color(0.22f, 0.31f, 0.38f));
+                    new Vector3(direction.magnitude, 0.025f, 0.58f), new Color(0.22f, 0.31f, 0.38f), false);
                 path.transform.localRotation = Quaternion.Euler(0, -Mathf.Atan2(direction.z, direction.x) * Mathf.Rad2Deg, 0);
                 Renderer pathRenderer = path.GetComponent<Renderer>();
                 if (pathRenderer != null && pathRenderer.sharedMaterial.HasProperty("_OutlineWidth"))

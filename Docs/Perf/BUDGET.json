@@ -1,0 +1,26 @@
+{
+  "schema": 1,
+  "measurement": "1920x1080 offscreen/unpresented, no vsync; target-hardware certification requires a separate on-screen run",
+  "profiles": {
+    "pcMin": "i5-8400 or Ryzen 5 2600; GTX 1060 6GB or RX 580 8GB",
+    "mobileMin": "initial planning target: 2019-class Android with 4GB RAM / iPhone 11; device selection pending real testing"
+  },
+  "scenarios": [
+    { "id": "nexus-48", "maxMedianMs": 16.67, "maxP95Ms": 22.22 },
+    { "id": "combat-10-vs-30", "maxMedianMs": 16.67, "maxP95Ms": 22.22 },
+    { "id": "floor-10-valemural-500-vs-3240-abstract", "maxMedianMs": 22.22, "maxP95Ms": 28.57 },
+    { "id": "nexus-after-missions", "maxMedianMs": 16.67, "maxP95Ms": 22.22 }
+  ],
+  "mobileMinScenarios": [
+    { "id": "nexus-48", "maxMedianMs": 33.33, "maxP95Ms": 40.0 },
+    { "id": "combat-10-vs-30", "maxMedianMs": 33.33, "maxP95Ms": 40.0 },
+    { "id": "floor-10-valemural-500-vs-3240-abstract", "maxMedianMs": 40.0, "maxP95Ms": 50.0 },
+    { "id": "nexus-after-missions", "maxMedianMs": 33.33, "maxP95Ms": 40.0 }
+  ],
+  "mobileRecentScenarios": [
+    { "id": "nexus-48", "maxMedianMs": 16.67, "maxP95Ms": 22.22 },
+    { "id": "combat-10-vs-30", "maxMedianMs": 16.67, "maxP95Ms": 22.22 },
+    { "id": "floor-10-valemural-500-vs-3240-abstract", "maxMedianMs": 22.22, "maxP95Ms": 28.57 },
+    { "id": "nexus-after-missions", "maxMedianMs": 16.67, "maxP95Ms": 22.22 }
+  ]
+}

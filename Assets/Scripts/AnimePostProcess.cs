@@ -48,6 +48,7 @@ public sealed class AnimePostProcess : MonoBehaviour
 
     void OnRenderImage(RenderTexture source, RenderTexture destination)
     {
+        if (GameRenderPipeline.IsUrp) { Graphics.Blit(source, destination); return; }
         EnsureMaterial();
         if (material == null) Graphics.Blit(source, destination);
         else Graphics.Blit(source, destination, material);
