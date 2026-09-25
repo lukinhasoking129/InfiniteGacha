@@ -141,7 +141,8 @@ public sealed partial class NexusNavigationUI
 
     static string BaseHint()
     {
-        return "Arraste com esquerdo para mover • segure direito para girar 360° • roda para zoom • clique para selecionar";
+        return GameInput.TouchMode ? GameText.Get("nexus.mobile.controls") :
+            "Arraste com esquerdo para mover • segure direito para girar 360° • roda para zoom • clique para selecionar";
     }
 
     void OnBaseSelection(NexusBuildingState building)

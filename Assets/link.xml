@@ -1,0 +1,14 @@
+<linker>
+  <assembly fullname="Assembly-CSharp">
+    <type fullname="GameSaveData" preserve="all" />
+    <type fullname="HeroInstance" preserve="all" />
+    <type fullname="MissionRun" preserve="all" />
+    <type fullname="MissionReplayRecord" preserve="all" />
+    <type fullname="TowerFloorRecord" preserve="all" />
+    <type fullname="EquipmentInstance" preserve="all" />
+    <type fullname="RankedMaterialInstance" preserve="all" />
+    <type fullname="PotionInstance" preserve="all" />
+    <type fullname="CargoItemInstance" preserve="all" />
+    <type fullname="PartyPresetState" preserve="all" />
+  </assembly>
+</linker>

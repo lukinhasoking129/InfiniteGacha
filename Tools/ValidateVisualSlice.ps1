@@ -1,4 +1,4 @@
-param([string]$Unity='C:/Program Files/Unity/Hub/Editor/2022.3.62f3/Editor/Unity.exe',[string]$Version='0.47.0',[switch]$SkipBuild)
+param([string]$Unity='C:/Program Files/Unity/Hub/Editor/2022.3.62f3/Editor/Unity.exe',[string]$Version='0.48.0',[switch]$SkipBuild,[switch]$RetryFailed)
 $ErrorActionPreference='Stop'
 $projectRoot=[IO.Path]::GetFullPath((Join-Path $PSScriptRoot '..'))
 $logPrefix='v'+$Version.Replace('.','')
@@ -7,21 +7,50 @@ $results=[Collections.Generic.List[object]]::new()
 function Invoke-UnityCheck([string]$Method,[string]$LogName,[string]$Extra='') {
     $log=Join-Path $projectRoot "Logs/$LogName"
     $arguments="-batchmode -projectPath `"$projectRoot`" -infiniteGachaValidation -executeMethod $Method $Extra -logFile `"$log`""
-    $process=Start-Process -FilePath $Unity -ArgumentList $arguments -WindowStyle Hidden -PassThru
-    $timedOut=-not $process.WaitForExit(900000)
-    if($timedOut){Stop-Process -Id $process.Id}
-    $code=if($timedOut){124}else{$process.ExitCode}
+    for($attempt=1;$attempt -le 3;$attempt++) {
+        $process=Start-Process -FilePath $Unity -ArgumentList $arguments -WindowStyle Hidden -PassThru
+        $timedOut=-not $process.WaitForExit(900000)
+        if($timedOut){Stop-Process -Id $process.Id}
+        $code=if($timedOut){124}else{$process.ExitCode}
+        $fileMappingLock=$code -ne 0 -and (Test-Path -LiteralPath $log) -and
+            (Select-String -LiteralPath $log -Pattern 'IOException: Win32 IO returned 1224' -Quiet)
+        if(-not $fileMappingLock -or $attempt -eq 3){break}
+        Copy-Item -LiteralPath $log -Destination ($log+'.attempt'+$attempt) -Force
+        Write-Output "$Method : bloqueio transitório de arquivo (1224), tentativa $attempt/3"
+        Start-Sleep -Seconds 4
+    }
     $results.Add([pscustomobject]@{Method=$Method;ExitCode=$code;Log=$log})
     $results | ConvertTo-Json | Set-Content -LiteralPath (Join-Path $projectRoot "Docs/$Version/suite-results.json") -Encoding utf8
     Write-Output "$Method : exit $code"
 }
+if($RetryFailed) {
+    $resultFile=Join-Path $projectRoot "Docs/$Version/suite-results.json"
+    if(-not (Test-Path -LiteralPath $resultFile)){throw "Resultado anterior não encontrado: $resultFile"}
+    $previous=ConvertFrom-Json -InputObject (Get-Content -LiteralPath $resultFile -Raw)
+    foreach($item in $previous | Where-Object ExitCode -eq 0){$results.Add($item)}
+    $failedBefore=@($previous | Where-Object ExitCode -ne 0)
+    if($failedBefore.Count -eq 0){Write-Output 'Nenhuma verificação com falha no resultado anterior.'; return}
+    foreach($item in $failedBefore) {
+        $extra=''
+        if($item.Method -eq 'V048MobilePlayModeChecks.RunBatch'){$extra='-v048TouchTest'}
+        if($item.Method -eq 'ProceduralAvatarBatchChecks.RunBatch'){$extra='-quit'}
+        if($item.Method -eq 'V0452PlayModeChecks.RunBatch'){
+            $extra="-v0452-performance -performanceQuick -performanceOutput `"$(Join-Path $projectRoot "Docs/$Version")`""
+        }
+        Invoke-UnityCheck $item.Method ([IO.Path]::GetFileName($item.Log)) $extra
+    }
+    if(@($results | Where-Object ExitCode -ne 0).Count -gt 0){throw 'Ainda há verificações com falha; confira suite-results.json.'}
+    Write-Output 'Todos os métodos da suíte passaram após repetir somente os casos com falha.'
+    return
+}
 # Do not regenerate protected art or prefabs as a validation side effect.
-$suites=@('V0454GoldenMasterChecks.RunBatch','V0460DomainChecks.RunBatch','V0461DomainChecks.RunBatch','V0462DomainChecks.RunBatch','V0463DomainChecks.RunBatch','V047LocalizationChecks.RunBatch','V0454EventBusChecks.RunBatch','V0453RepositoryChecks.RunBatch','V0452DomainChecks.RunBatch','V032DomainChecks.RunBatch','V033DomainChecks.RunBatch','V036DomainChecks.RunBatch',
+$suites=@('V0454GoldenMasterChecks.RunBatch','V0460DomainChecks.RunBatch','V0461DomainChecks.RunBatch','V0462DomainChecks.RunBatch','V0463DomainChecks.RunBatch','V047LocalizationChecks.RunBatch','V048MobileChecks.RunBatch','V0454EventBusChecks.RunBatch','V0453RepositoryChecks.RunBatch','V0452DomainChecks.RunBatch','V032DomainChecks.RunBatch','V033DomainChecks.RunBatch','V036DomainChecks.RunBatch',
     'ModularCharacterChecks.Batch','ModularRefinementChecks.Batch','ModularCatalogChecks.Batch','ModularGripChecks.Batch',
     'V0452DomainChecks.PolishWithoutRegeneration','ModularWardrobeChecks.Batch','ModularGameplayChecks.Run','V046ContentPlayModeChecks.RunBatch','V047LocalizationPlayModeChecks.RunBatch','GachaPlayModeBatchChecks.Run',
     'V037PlayModeChecks.RunBatch','V038PlayModeChecks.RunBatch','V042PlayModeChecks.RunBatch','V043PlayModeChecks.RunBatch',
     'TutorialGroundRegressionChecks.RunBatch','BattlefieldTextureBatchChecks.CaptureImportedTextures')
 foreach($suite in $suites){Invoke-UnityCheck $suite ($logPrefix+'-'+$suite.Replace('.','-')+'.log')}
+Invoke-UnityCheck 'V048MobilePlayModeChecks.RunBatch' ($logPrefix+'-mobile-playmode.log') '-v048TouchTest'
 Invoke-UnityCheck 'ProceduralAvatarBatchChecks.RunBatch' ($logPrefix+'-avatar.log') '-quit'
 Invoke-UnityCheck 'V0452EquipmentChecks.RunBatch' ($logPrefix+'-equipment.log')
 $performanceOutput=Join-Path $projectRoot "Docs/$Version"

@@ -38,6 +38,7 @@ public sealed partial class NexusStartupUI : MonoBehaviour
     void Build(Transform canvas, Font font)
     {
         root = CreateRect("StartupScreen", canvas, Vector2.zero, Vector2.one).gameObject;
+        root.AddComponent<SafeAreaInset>();
         root.AddComponent<Image>().color = new Color(0.006f, 0.012f, 0.025f, 1f);
 
         Image glow = CreateRect("NexusGlow", root.transform, new Vector2(0.20f, 0.08f), new Vector2(0.80f, 0.92f)).gameObject.AddComponent<Image>();
@@ -61,10 +62,6 @@ public sealed partial class NexusStartupUI : MonoBehaviour
         Text subtitle = CreateText("Subtitle", root.transform, font, GameText.Get("startup.subtitle", GameText.Arg("world", domainName)), new Vector2(0.20f, 0.59f), new Vector2(0.80f, 0.67f), 15);
         subtitle.alignment = TextAnchor.MiddleCenter;
         subtitle.color = new Color(0.72f, 0.79f, 0.91f);
-        Text interfaceLabel = CreateText("InterfaceLabel", commandCard, font, GameText.Get("startup.interface", GameText.Arg("world", domainName)), new Vector2(0.08f, 0.87f), new Vector2(0.92f, 0.98f), 11);
-        interfaceLabel.alignment = TextAnchor.MiddleCenter;
-        interfaceLabel.color = new Color(0.88f, 0.72f, 0.36f);
-
         Button continueButton = CreateButton("Continue", root.transform, font, GameText.Get(hadSave ? "startup.continue" : "startup.noSave"), 0.35f, 0.47f, 0.65f, 0.55f, EnterNexus);
         continueButton.interactable = hadSave;
         Button newGame = CreateButton("NewGame", root.transform, font, GameText.Get("startup.newGame"), 0.35f, 0.375f, 0.65f, 0.455f, NewGame);

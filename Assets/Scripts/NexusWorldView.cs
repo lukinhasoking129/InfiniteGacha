@@ -429,6 +429,14 @@ public sealed partial class NexusWorldView : MonoBehaviour, IPointerClickHandler
 
     public void OnDrag(PointerEventData eventData)
     {
+        if (GameInput.TouchMode && Input.touchCount > 1) return;
+        if (IsEditing && GameInput.TouchMode && eventData != null && eventData.pointerId >= 0)
+        {
+            pointerDragged = true;
+            previewPinned = false;
+            OnPointerMove(eventData);
+            return;
+        }
         if ((!cameraDragging && !cameraRotating) || eventData == null) return;
         Vector2 delta = eventData.position - previousDragPosition;
         previousDragPosition = eventData.position;
@@ -452,6 +460,13 @@ public sealed partial class NexusWorldView : MonoBehaviour, IPointerClickHandler
 
     public void OnEndDrag(PointerEventData eventData)
     {
+        if (IsEditing && GameInput.TouchMode && !touchCameraGesture && eventData != null && eventData.pointerId >= 0)
+        {
+            OnPointerMove(eventData);
+            previewPinned = previewValid;
+            EditModeChanged?.Invoke(true, previewValid);
+            Emit(GameText.Get(previewValid ? "nexus.mobile.positionPinned" : "nexus.mobile.positionInvalid"));
+        }
         cameraDragging = false;
         cameraRotating = false;
         PersistCamera();
@@ -566,6 +581,7 @@ public sealed partial class NexusWorldView : MonoBehaviour, IPointerClickHandler
     void Update()
     {
         if (world == null || !gameObject.activeInHierarchy) return;
+        UpdateTouchCamera();
         if (cameraDirty && Time.unscaledTime >= cameraSaveAt) PersistCamera();
         float delta = Mathf.Min(0.05f, Time.unscaledDeltaTime);
         foreach (Resident resident in residents)

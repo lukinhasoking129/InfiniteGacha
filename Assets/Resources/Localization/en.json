@@ -84,6 +84,20 @@
     {"key":"mission.unknown","text":"UNKNOWN INFORMATION"},
     {"key":"skill.level","text":"{name} • level {level}"},
     {"key":"skill.active","text":"ACTIVE"},
-    {"key":"skill.passive","text":"PASSIVE"}
+    {"key":"skill.passive","text":"PASSIVE"},
+    {"key":"combat.mobile.controls","text":"Drag to orbit • pinch to zoom • tap a hero to focus"},
+    {"key":"combat.mobile.move","text":"MOVE"},
+    {"key":"combat.mobile.attack","text":"ATTACK"},
+    {"key":"combat.mobile.skill","text":"SKILL"},
+    {"key":"combat.mobile.focus","text":"FOCUS ▶"},
+    {"key":"combat.mobile.mode","text":"AUTO / MANUAL"},
+    {"key":"combat.mobile.camera","text":"CAMERA"},
+    {"key":"combat.mobile.info","text":"INFORMATION"},
+    {"key":"combat.mobile.orderPrevious","text":"◀ ORDER"},
+    {"key":"combat.mobile.formation","text":"FORMATION"},
+    {"key":"combat.mobile.orderNext","text":"ORDER ▶"},
+    {"key":"nexus.mobile.controls","text":"Drag to pan • use two fingers to rotate and zoom"},
+    {"key":"nexus.mobile.positionPinned","text":"Position pinned. Tap CONFIRM."},
+    {"key":"nexus.mobile.positionInvalid","text":"Invalid position; drag to an open space."}
   ]
 }

@@ -211,3 +211,12 @@ Estas entradas são **proposta — aguardando aprovação do dono**; não consti
   de eliminar os textos restantes.
 - **Alternativa descartada:** tradução automática sem revisão publicada como
   se fosse localização final, ou trocar IDs de domínio em regras/replays.
+
+### 2026-09-25 — v0.48.0: input móvel e limite de validação iOS
+
+- **Decisão:** manter o Input legado da Unity 2022.3 e introduzir `IGameInput` com provedores teclado/mouse e toque. A simulação recebe as mesmas ações e valores de antes; não há pacote novo. **Alternativa descartada:** migrar todas as telas e atalhos para o novo Input System numa única versão, aumentando o risco de regressão e exigindo nova dependência.
+- **Decisão:** Android API 26+, ARM64/IL2CPP, paisagem e Vulkan com GLES3 como fallback. iOS 15+, ARM64/IL2CPP e Metal são alvos de preparação; ícones finais e perfil em aparelho aguardam arte e dispositivo. **Alternativa descartada:** manter ARMv7 como único alvo ou declarar uma build móvel de loja sem validação.
+- **Situação confirmada pelo dono:** não há Mac nem conta Apple Developer; também não há aparelho Android disponível. O host Windows tem Android Build Support, SDK/NDK e ADB, mas nenhum aparelho conectado e nenhum emulador instalado; não tem iOS Build Support. Portanto iOS fica **[não validado em dispositivo]** e Xcode exportado permanece pendente neste host. O requisito vigente de upload da Apple em 25/09/2026 é Xcode 26+ com SDK iOS/iPadOS 26+ desde 28/04/2026: <https://developer.apple.com/news/upcoming-requirements/?id=04282026a>. Compatibilidade da exportação Unity 2022.3.62f3 com Xcode 26 não foi comprovada; não atualizar Unity sem aprovação.
+- **Decisão:** manter o save no esquema 41 porque o input móvel não acrescenta campos de campanha. Novo jogo em aparelho móvel inicia em automático; saves existentes mantêm seu modo. **Alternativa descartada:** forçar modo automático ao migrar e alterar a preferência gravada do jogador.
+- **Limitação conhecida:** sem fonte de tempo confiável de servidor, um dispositivo offline não permite impedir fraude de relógio entre reinicializações. Não alterar a lógica diária/semana/farm nesta fase sem uma regra de produto aprovada para saltos de hora; registrar como pendente em vez de afirmar proteção inexistente.
+- **Decisão:** manter o identificador Android provisório e a assinatura Debug somente nos pacotes de validação local até o dono definir identificador editorial e keystore de produção. **Alternativa descartada:** inventar um domínio/editor e tratar um AAB de teste como publicável.

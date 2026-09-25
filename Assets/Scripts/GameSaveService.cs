@@ -175,6 +175,7 @@ public static class GameSaveService
             gems = BalanceCatalog.Economy.startingGems,
             gold = BalanceCatalog.Economy.startingGold,
             randomState = CreateSeed(),
+            combatControlMode = Application.isMobilePlatform ? CombatControlMode.Automatic : CombatControlMode.ManualLeader,
             heroes = new List<HeroInstance>(),
             equipmentInventory = new List<EquipmentInstance>(),
             rankedMaterials = new List<RankedMaterialInstance>()

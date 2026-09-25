@@ -1,0 +1,6 @@
+Succeeded
+Errors: 0
+Warnings: 0
+Bytes: 371129507
+Output: C:\Users\Usuario\Documents\Projetos\Unity\Infinite Gacha\InfiniteGacha\Builds\InfiniteGacha-v0.48.0-Android.apk
+Messages:

@@ -1,4 +1,8 @@
-# Pick Me Up Infinite Gacha — v0.47.0
+# Pick Me Up Infinite Gacha — v0.48.0
+
+v0.48.0 inicia a camada de ações compartilhada para teclado/mouse e toque e
+prepara builds Android/iOS. A validação em dispositivo móvel ainda está
+pendente; veja `RELEASE_NOTES-v0.48.0.md` e `Docs/0.48.0/CHECKLIST.md`.
 
 v0.47.0 inicia a localização PT-BR/EN com tabelas JSON offline e preferências de
 acessibilidade persistidas. A migração textual completa ainda está em andamento;

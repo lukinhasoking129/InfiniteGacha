@@ -84,6 +84,20 @@
     {"key":"mission.unknown","text":"INFORMAÇÕES DESCONHECIDAS"},
     {"key":"skill.level","text":"{name} • nível {level}"},
     {"key":"skill.active","text":"ATIVA"},
-    {"key":"skill.passive","text":"PASSIVA"}
+    {"key":"skill.passive","text":"PASSIVA"},
+    {"key":"combat.mobile.controls","text":"Arraste para orbitar • pinça para zoom • toque no herói para focar"},
+    {"key":"combat.mobile.move","text":"MOVER"},
+    {"key":"combat.mobile.attack","text":"ATACAR"},
+    {"key":"combat.mobile.skill","text":"HABILIDADE"},
+    {"key":"combat.mobile.focus","text":"FOCO ▶"},
+    {"key":"combat.mobile.mode","text":"AUTO / MANUAL"},
+    {"key":"combat.mobile.camera","text":"CÂMERA"},
+    {"key":"combat.mobile.info","text":"INFORMAÇÕES"},
+    {"key":"combat.mobile.orderPrevious","text":"◀ ORDEM"},
+    {"key":"combat.mobile.formation","text":"FORMAÇÃO"},
+    {"key":"combat.mobile.orderNext","text":"ORDEM ▶"},
+    {"key":"nexus.mobile.controls","text":"Arraste para mover • dois dedos para girar e aproximar"},
+    {"key":"nexus.mobile.positionPinned","text":"Posição fixada. Toque em CONFIRMAR."},
+    {"key":"nexus.mobile.positionInvalid","text":"Posição inválida; arraste para uma área livre."}
   ]
 }

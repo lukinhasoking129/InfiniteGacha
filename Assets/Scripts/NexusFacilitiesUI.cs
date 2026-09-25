@@ -167,6 +167,7 @@ public sealed partial class NexusNavigationUI
     {
         RectTransform overlay = Rect("NexusBaseMap", parent, 0.005f, 0.005f, 0.995f, 0.91f);
         nexusBasePanel = overlay.gameObject;
+        overlay.gameObject.AddComponent<SafeAreaInset>();
         Image background = overlay.gameObject.AddComponent<Image>();
         background.color = new Color(0.008f, 0.016f, 0.030f, 1f);
         RectTransform island = Rect("NexusWorldViewport", overlay, 0.005f, 0.005f, 0.995f, 0.995f);
@@ -187,9 +188,11 @@ public sealed partial class NexusNavigationUI
         AttachTooltip(rotateCamera, "Gira a câmera 90°. A orientação é salva.");
         AttachTooltip(resetCamera, "Restaura posição, zoom e orientação da câmera.");
 
-        RectTransform toastRoot = Rect("Toast", overlay, 0.29f, 0.875f, 0.77f, 0.95f);
+        RectTransform toastRoot = Rect("Toast", overlay, GameInput.TouchMode ? 0.42f : 0.29f,
+            0.875f, 0.77f, 0.95f);
         toastRoot.gameObject.AddComponent<Image>().color = new Color(0.025f, 0.055f, 0.075f, 0.88f);
-        baseToast = Label(toastRoot, "Text", "Arraste para mover a câmera • roda do mouse para zoom", 0.035f, 0.06f, 0.965f, 0.94f, 12, TextAnchor.MiddleCenter);
+        baseToast = Label(toastRoot, "Text", GameInput.TouchMode ? GameText.Get("nexus.mobile.controls") :
+            "Arraste para mover a câmera • roda do mouse para zoom", 0.035f, 0.06f, 0.965f, 0.94f, 12, TextAnchor.MiddleCenter);
         baseToast.resizeTextForBestFit = true; baseToast.resizeTextMinSize = 9; baseToast.resizeTextMaxSize = 12;
 
         BuildConstructionCatalog(overlay);
@@ -660,9 +663,12 @@ public sealed partial class NexusNavigationUI
     }
 }
 
-public sealed class NexusTooltipTrigger : MonoBehaviour, IPointerEnterHandler, IPointerExitHandler
+public sealed class NexusTooltipTrigger : MonoBehaviour, IPointerEnterHandler, IPointerExitHandler,
+    IPointerDownHandler, IPointerUpHandler
 {
     System.Action entered, exited;
+    bool waiting, shown;
+    float heldSince;
 
     public void Initialize(System.Action onEnter, System.Action onExit)
     {
@@ -670,6 +676,19 @@ public sealed class NexusTooltipTrigger : MonoBehaviour, IPointerEnterHandler, I
         exited = onExit;
     }
 
-    public void OnPointerEnter(PointerEventData eventData) => entered?.Invoke();
-    public void OnPointerExit(PointerEventData eventData) => exited?.Invoke();
+    public void OnPointerEnter(PointerEventData eventData)
+    { if (!GameInput.TouchMode) entered?.Invoke(); }
+    public void OnPointerExit(PointerEventData eventData)
+    { waiting = false; if (shown || !GameInput.TouchMode) exited?.Invoke(); shown = false; }
+    public void OnPointerDown(PointerEventData eventData)
+    { if (GameInput.TouchMode) { waiting = true; heldSince = Time.unscaledTime; } }
+    public void OnPointerUp(PointerEventData eventData)
+    { waiting = false; if (shown) exited?.Invoke(); shown = false; }
+    void Update()
+    {
+        if (!waiting || shown || Time.unscaledTime - heldSince < 0.55f) return;
+        shown = true;
+        entered?.Invoke();
+    }
+    void OnDisable() { waiting = false; if (shown) exited?.Invoke(); shown = false; }
 }

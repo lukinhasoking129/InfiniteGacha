@@ -126,6 +126,7 @@ public sealed partial class ExpeditionArenaView : MonoBehaviour
         controller = service;
         font = uiFont;
         RectTransform root = Rect("ExpeditionScreen", canvas.transform, 0, 0, 1, 1);
+        root.gameObject.AddComponent<SafeAreaInset>();
         screen = root.gameObject;
         root.gameObject.AddComponent<Image>().color = new Color(0.015f, 0.024f, 0.042f, 1);
         Canvas overlay = root.gameObject.AddComponent<Canvas>();
@@ -183,7 +184,8 @@ public sealed partial class ExpeditionArenaView : MonoBehaviour
         status.color = new Color(0.76f, 0.94f, 0.96f);
         Image controlsPanel = Rect("CombatControlsPanel", root, 0.018f, 0.095f, 0.765f, 0.135f).gameObject.AddComponent<Image>();
         controlsPanel.color = new Color(0.015f, 0.032f, 0.060f, 0.95f);
-        Label(root, "Controls", "WASD mover  •  Espaço/E agir  •  botão direito orbita  •  roda aproxima  •  Tab troca foco", 0.026f, 0.097f, 0.757f, 0.133f, 11);
+        Text controlsHint = Label(root, "Controls", "WASD mover  •  Espaço/E agir  •  botão direito orbita  •  roda aproxima  •  Tab troca foco", 0.026f, 0.097f, 0.757f, 0.133f, 11);
+        if (GameInput.TouchMode) controlsHint.text = GameText.Get("combat.mobile.controls");
         attackButton = Button(root, "Attack", "ATACAR [ESPAÇO]", 0.025f, 0.025f, 0.19f, 0.09f, controller.QueueAttack);
         skillButton = Button(root, "Skill", "HABILIDADE [E]", 0.20f, 0.025f, 0.365f, 0.09f, controller.QueueSkill);
         skillText = skillButton.GetComponentInChildren<Text>();
@@ -210,6 +212,7 @@ public sealed partial class ExpeditionArenaView : MonoBehaviour
         returnButton = Button(root, "Return", "RECEBER E VOLTAR", 0.745f, 0.13f, 0.98f, 0.21f, controller.ReturnToNexus);
         returnCaption = returnButton.GetComponentInChildren<Text>();
         BuildBriefingOverlay(root);
+        BuildMobileControls(root);
         missionHeader.transform.SetAsLastSibling();
         heading.transform.SetAsLastSibling();
         headingAccent.transform.SetAsLastSibling();
@@ -400,6 +403,7 @@ public sealed partial class ExpeditionArenaView : MonoBehaviour
     public void RenderState(MissionRun run, bool paused)
     {
         current = run;
+        RefreshMobileControls();
         bool replay = controller.IsReplayPlayback;
         bool active = run.phase == MissionPhase.Active && !run.choosingRoute && !run.awaitingRoomChoice &&
             !(replay && controller.ReplayFinished);
@@ -413,7 +417,7 @@ public sealed partial class ExpeditionArenaView : MonoBehaviour
             briefingPanel.SetActive(true);
             briefingPanel.transform.SetAsLastSibling();
         }
-        if (active && controller.AutomaticControl && Input.GetKeyDown(KeyCode.Tab))
+        if (active && controller.AutomaticControl && GameInput.Pressed(GameAction.FocusNext))
             CycleCameraFocus(Input.GetKey(KeyCode.LeftShift) || Input.GetKey(KeyCode.RightShift) ? -1 : 1);
         if (!PresentationPerformance.Enabled || Time.unscaledTime >= nextHudUpdate ||
             lastHudPaused != paused || lastHudPhase != run.phase)
@@ -437,7 +441,14 @@ public sealed partial class ExpeditionArenaView : MonoBehaviour
         bool testExit = save != null && save.testMode;
         bool voluntaryExit = DailyDungeonRules.AllowsVoluntaryExit(run);
         retreatButton.gameObject.SetActive(active && (replay || voluntaryExit || testExit));
-        SummonResultsView.Stretch(pauseButton.transform as RectTransform,
+        if (GameInput.TouchMode)
+        {
+            SummonResultsView.Stretch(pauseButton.transform as RectTransform,
+                new Vector2(0.82f, 0.91f), new Vector2(0.98f, 0.99f));
+            SummonResultsView.Stretch(retreatButton.transform as RectTransform,
+                new Vector2(0.82f, 0.81f), new Vector2(0.98f, 0.90f));
+        }
+        else SummonResultsView.Stretch(pauseButton.transform as RectTransform,
             new Vector2(0.785f, 0.92f), new Vector2(active && (replay || voluntaryExit || testExit) ? 0.88f : 0.982f, 0.985f));
         if (active && (replay || voluntaryExit || testExit))
             retreatButton.GetComponentInChildren<Text>().text = replay ? "ENCERRAR REPLAY" : voluntaryExit ? "SAIR DA DUNGEON" : "TESTE • SAIR DA MISSÃO";

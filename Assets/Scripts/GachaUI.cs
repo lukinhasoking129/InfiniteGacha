@@ -52,10 +52,21 @@ public class GachaUI : MonoBehaviour
     public NexusStartupUI StartupUI { get; private set; }
     public PartyManager Party { get; private set; }
     public ExpeditionController Expedition { get; private set; }
-    public const string UiVersion = "0.47.0";
+    public const string UiVersion = "0.48.0";
+
+    void OnApplicationPause(bool paused)
+    {
+        if (paused && GameSaveService.HasSaveOnDisk && (Expedition == null || !Expedition.ArenaOpen)) GameSaveService.Save();
+    }
+
+    void OnApplicationFocus(bool focused)
+    {
+        if (!focused && GameSaveService.HasSaveOnDisk && (Expedition == null || !Expedition.ArenaOpen)) GameSaveService.Save();
+    }
 
     void Start()
     {
+        Application.lowMemory += OnLowMemory;
         GameText.Initialize(GameSaveService.Current);
         GameText.Changed += RefreshLocalizedChrome;
         // Serialized v0.29 scenes still contain 100; balance is authoritative
@@ -101,6 +112,11 @@ public class GachaUI : MonoBehaviour
             LocalizedCanvas.Apply(rootCanvas);
         }
         UpdateResultsStatus();
+    }
+
+    void OnLowMemory()
+    {
+        if (GameSaveService.HasSaveOnDisk) GameSaveService.Save();
     }
 
     void RestoreRecentResults()
@@ -425,7 +441,11 @@ public class GachaUI : MonoBehaviour
         }
     }
 
-    void OnDestroy() { GameText.Changed -= RefreshLocalizedChrome; }
+    void OnDestroy()
+    {
+        Application.lowMemory -= OnLowMemory;
+        GameText.Changed -= RefreshLocalizedChrome;
+    }
 
     public void RefreshAfterEquipmentChange()
     {

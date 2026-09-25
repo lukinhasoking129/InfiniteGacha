@@ -442,19 +442,19 @@ public sealed class ExpeditionController : MonoBehaviour
     void Update()
     {
         if (!ArenaOpen || Run == null) return;
-        if (PlayerAccessibility.Pressed(PlayerAction.Pause)) TogglePause();
-        if (Input.GetKeyDown(KeyCode.F1)) SetOrder(SquadOrder.Advance);
-        if (Input.GetKeyDown(KeyCode.F2)) SetOrder(SquadOrder.Retreat);
-        if (Input.GetKeyDown(KeyCode.F3)) SetOrder(SquadOrder.DefendPosition);
-        if (Input.GetKeyDown(KeyCode.F4)) SetOrder(SquadOrder.Focus);
-        if (Input.GetKeyDown(KeyCode.F5)) SetOrder(SquadOrder.SplitTeams);
-        if (Input.GetKeyDown(KeyCode.F6)) SetOrder(SquadOrder.Protect);
-        if (Input.GetKeyDown(KeyCode.F7)) SetOrder(SquadOrder.UseSkills);
-        if (Input.GetKeyDown(KeyCode.F9)) SetOrder(SquadOrder.PrioritizeSurvival);
-        if (Input.GetKeyDown(KeyCode.G)) CycleFormation();
-        if (Input.GetKeyDown(KeyCode.C)) ToggleCameraMode();
-        if (Input.GetKeyDown(KeyCode.R)) RotateCamera();
-        if (Input.GetKeyDown(KeyCode.T)) ToggleControlMode();
+        if (GameInput.Pressed(GameAction.Pause)) TogglePause();
+        if (GameInput.Pressed(GameAction.Advance)) SetOrder(SquadOrder.Advance);
+        if (GameInput.Pressed(GameAction.Retreat)) SetOrder(SquadOrder.Retreat);
+        if (GameInput.Pressed(GameAction.Defend)) SetOrder(SquadOrder.DefendPosition);
+        if (GameInput.Pressed(GameAction.FocusFire)) SetOrder(SquadOrder.Focus);
+        if (GameInput.Pressed(GameAction.Split)) SetOrder(SquadOrder.SplitTeams);
+        if (GameInput.Pressed(GameAction.Protect)) SetOrder(SquadOrder.Protect);
+        if (GameInput.Pressed(GameAction.UseSkills)) SetOrder(SquadOrder.UseSkills);
+        if (GameInput.Pressed(GameAction.Survive)) SetOrder(SquadOrder.PrioritizeSurvival);
+        if (GameInput.Pressed(GameAction.Formation)) CycleFormation();
+        if (GameInput.Pressed(GameAction.CameraMode)) ToggleCameraMode();
+        if (GameInput.Pressed(GameAction.RotateCamera)) RotateCamera();
+        if (GameInput.Pressed(GameAction.ControlMode)) ToggleControlMode();
         if (IsReplayPlayback)
         {
             if (!paused && !replayFinished && Run.phase == MissionPhase.Active)
@@ -481,15 +481,17 @@ public sealed class ExpeditionController : MonoBehaviour
         if (!paused && Run.phase == MissionPhase.Active)
         {
             bool automatic = GameSaveService.Current.combatControlMode == CombatControlMode.Automatic;
-            float x = automatic ? 0 : (PlayerAccessibility.Held(PlayerAction.Right) || Input.GetKey(KeyCode.RightArrow) ? 1 : 0) -
-                (PlayerAccessibility.Held(PlayerAction.Left) || Input.GetKey(KeyCode.LeftArrow) ? 1 : 0);
-            float z = automatic ? 0 : (PlayerAccessibility.Held(PlayerAction.Forward) || Input.GetKey(KeyCode.UpArrow) ? 1 : 0) -
-                (PlayerAccessibility.Held(PlayerAction.Back) || Input.GetKey(KeyCode.DownArrow) ? 1 : 0);
-            if (!automatic && PlayerAccessibility.Pressed(PlayerAction.Skill)) skillQueued = true;
+            Vector2 inputMove = automatic ? Vector2.zero : GameInput.Move;
+            float x = inputMove.x;
+            float z = inputMove.y;
+            bool attackPressed = GameInput.Pressed(GameAction.Attack);
+            bool skillPressed = GameInput.Pressed(GameAction.Skill1);
+            if (!automatic && attackPressed) attackQueued = true;
+            if (!automatic && skillPressed) skillQueued = true;
             accumulator += Mathf.Min(Time.deltaTime, 0.2f);
             while (accumulator >= 0.05f && Run.phase == MissionPhase.Active)
             {
-                bool attacking = !automatic && (PlayerAccessibility.Held(PlayerAction.Attack) || attackQueued);
+                bool attacking = !automatic && (GameInput.Held(GameAction.Attack) || attackQueued);
                 MissionReplayRules.CaptureInput(GameSaveService.Current, Run, x, z, attacking, skillQueued, automatic);
                 MissionSimulation.Step(Run, 0.05f, x, z, attacking, skillQueued, automatic);
                 attackQueued = skillQueued = false;
