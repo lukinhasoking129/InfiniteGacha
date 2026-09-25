@@ -52,10 +52,12 @@ public class GachaUI : MonoBehaviour
     public NexusStartupUI StartupUI { get; private set; }
     public PartyManager Party { get; private set; }
     public ExpeditionController Expedition { get; private set; }
-    public const string UiVersion = "0.46.0";
+    public const string UiVersion = "0.47.0";
 
     void Start()
     {
+        GameText.Initialize(GameSaveService.Current);
+        GameText.Changed += RefreshLocalizedChrome;
         // Serialized v0.29 scenes still contain 100; balance is authoritative
         // in code so migrated projects cannot keep the obsolete cheap summon.
         costPerPull = StandardCost;
@@ -93,7 +95,11 @@ public class GachaUI : MonoBehaviour
             StartupUI = gameObject.AddComponent<NexusStartupUI>();
             StartupUI.Initialize(this, gemsText.GetComponentInParent<Canvas>(), hadExistingSave);
         }
-        if (rootCanvas != null) AnimeUiPolish.Apply(rootCanvas);
+        if (rootCanvas != null)
+        {
+            AnimeUiPolish.Apply(rootCanvas);
+            LocalizedCanvas.Apply(rootCanvas);
+        }
         UpdateResultsStatus();
     }
 
@@ -156,7 +162,7 @@ public class GachaUI : MonoBehaviour
         SetRect(headerAccent.rectTransform, new Vector2(0.015f, 0.02f), new Vector2(0.985f, 0.045f));
 
         Text title = GetOrCreateText(rootCanvas.transform, "SummonTitle", gemsText.font);
-        title.text = "NEXUS  •  INVOCAR";
+        title.text = GameText.Get("nav.title.summon", GameText.Arg("world", NexusNamingRules.DisplayName(GameSaveService.Current)));
         title.color = new Color(0.58f, 0.86f, 1f, 1f);
         title.fontSize = 25;
         title.fontStyle = FontStyle.Bold;
@@ -221,7 +227,7 @@ public class GachaUI : MonoBehaviour
             Text label = button.GetComponentInChildren<Text>(true);
             if (label != null)
             {
-                label.text = button.name == "PullOnce" ? "INVOCAÇÃO COMUM ×1\n250 OURO" : "INVOCAÇÃO COMUM ×10\n2500 OURO • ★★ GARANTIDO";
+                label.text = GameText.Get(button.name == "PullOnce" ? "summon.common.one" : "summon.common.ten");
                 label.color = Color.white;
                 label.fontStyle = FontStyle.Bold;
                 label.fontSize = 15;
@@ -241,7 +247,7 @@ public class GachaUI : MonoBehaviour
             advanced.navigation = new Navigation { mode = Navigation.Mode.None };
             advanced.onClick.AddListener(OnPullAdvanced);
             Text label = GetOrCreateText(advancedObject.transform, "Text", gemsText.font);
-            label.text = "INVOCAÇÃO AVANÇADA\n×1 • 500 GEMAS\n2–5★ • MAGIA MUITO RARA";
+            label.text = GameText.Get("summon.advanced");
             label.color = Color.white;
             label.fontStyle = FontStyle.Bold;
             label.fontSize = 13;
@@ -260,7 +266,7 @@ public class GachaUI : MonoBehaviour
             Button premium = premiumObject.GetComponent<Button>(); premium.targetGraphic = premiumImage;
             premium.navigation = new Navigation { mode = Navigation.Mode.None }; premium.onClick.AddListener(OnPullPremium);
             Text premiumLabel = GetOrCreateText(premiumObject.transform, "Text", gemsText.font);
-            premiumLabel.text = "INVOCAÇÃO PREMIUM\n×1 • 1000 GEMAS\n★3 MAIS COMUM • MAGIA RARA";
+            premiumLabel.text = GameText.Get("summon.premium");
             premiumLabel.color = Color.white; premiumLabel.fontStyle = FontStyle.Bold; premiumLabel.fontSize = 13;
             premiumLabel.alignment = TextAnchor.MiddleCenter; premiumLabel.resizeTextForBestFit = true;
             premiumLabel.resizeTextMinSize = 9; premiumLabel.resizeTextMaxSize = 13; premiumLabel.raycastTarget = false;
@@ -388,7 +394,8 @@ public class GachaUI : MonoBehaviour
     {
         GameSaveData save = GameSaveService.Current;
         if (gemsText != null && currency != null)
-            gemsText.text = $"GEMAS  {currency.gems}   •   OURO  {currency.gold}/{NexusEconomyRules.GoldCapacity(save)}";
+            gemsText.text = GameText.Get("currency.summary", GameText.Arg("gems", currency.gems),
+                GameText.Arg("gold", currency.gold), GameText.Arg("capacity", NexusEconomyRules.GoldCapacity(save)));
         foreach (Button button in pullButtons)
         {
             bool premium = button.name == "PullPremium";
@@ -403,6 +410,22 @@ public class GachaUI : MonoBehaviour
         }
         if (equipmentSummonUI != null) equipmentSummonUI.RefreshButtons();
     }
+
+    void RefreshLocalizedChrome()
+    {
+        RefreshGems();
+        foreach (Button button in pullButtons)
+        {
+            if (button == null) continue;
+            string key = button.name == "PullOnce" ? "summon.common.one" :
+                button.name == "PullTen" ? "summon.common.ten" :
+                button.name == "PullAdvanced" ? "summon.advanced" : "summon.premium";
+            Text label = button.GetComponentInChildren<Text>(true);
+            if (label != null) label.text = GameText.Get(key);
+        }
+    }
+
+    void OnDestroy() { GameText.Changed -= RefreshLocalizedChrome; }
 
     public void RefreshAfterEquipmentChange()
     {

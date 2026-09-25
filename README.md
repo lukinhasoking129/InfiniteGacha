@@ -1,4 +1,10 @@
-# Pick Me Up Infinite Gacha — v0.46.0
+# Pick Me Up Infinite Gacha — v0.47.0
+
+v0.47.0 inicia a localização PT-BR/EN com tabelas JSON offline e preferências de
+acessibilidade persistidas. A migração textual completa ainda está em andamento;
+consulte `RELEASE_NOTES-v0.47.0.md`, `Docs/0.47.0/CHECKLIST.md` e o inventário
+`Docs/Localization/CSharpStrings.csv` antes de apresentar esta versão como
+localizada para público global.
 
 v0.46.0 move os catálogos de construções, combinações de habilidades,
 materiais, taxonomia de equipamentos, nomes de classes, missões e balanceamento

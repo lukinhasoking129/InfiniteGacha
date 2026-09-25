@@ -442,7 +442,7 @@ public sealed class ExpeditionController : MonoBehaviour
     void Update()
     {
         if (!ArenaOpen || Run == null) return;
-        if (Input.GetKeyDown(KeyCode.Escape)) TogglePause();
+        if (PlayerAccessibility.Pressed(PlayerAction.Pause)) TogglePause();
         if (Input.GetKeyDown(KeyCode.F1)) SetOrder(SquadOrder.Advance);
         if (Input.GetKeyDown(KeyCode.F2)) SetOrder(SquadOrder.Retreat);
         if (Input.GetKeyDown(KeyCode.F3)) SetOrder(SquadOrder.DefendPosition);
@@ -481,15 +481,15 @@ public sealed class ExpeditionController : MonoBehaviour
         if (!paused && Run.phase == MissionPhase.Active)
         {
             bool automatic = GameSaveService.Current.combatControlMode == CombatControlMode.Automatic;
-            float x = automatic ? 0 : (Input.GetKey(KeyCode.D) || Input.GetKey(KeyCode.RightArrow) ? 1 : 0) -
-                (Input.GetKey(KeyCode.A) || Input.GetKey(KeyCode.LeftArrow) ? 1 : 0);
-            float z = automatic ? 0 : (Input.GetKey(KeyCode.W) || Input.GetKey(KeyCode.UpArrow) ? 1 : 0) -
-                (Input.GetKey(KeyCode.S) || Input.GetKey(KeyCode.DownArrow) ? 1 : 0);
-            if (!automatic && Input.GetKeyDown(KeyCode.E)) skillQueued = true;
+            float x = automatic ? 0 : (PlayerAccessibility.Held(PlayerAction.Right) || Input.GetKey(KeyCode.RightArrow) ? 1 : 0) -
+                (PlayerAccessibility.Held(PlayerAction.Left) || Input.GetKey(KeyCode.LeftArrow) ? 1 : 0);
+            float z = automatic ? 0 : (PlayerAccessibility.Held(PlayerAction.Forward) || Input.GetKey(KeyCode.UpArrow) ? 1 : 0) -
+                (PlayerAccessibility.Held(PlayerAction.Back) || Input.GetKey(KeyCode.DownArrow) ? 1 : 0);
+            if (!automatic && PlayerAccessibility.Pressed(PlayerAction.Skill)) skillQueued = true;
             accumulator += Mathf.Min(Time.deltaTime, 0.2f);
             while (accumulator >= 0.05f && Run.phase == MissionPhase.Active)
             {
-                bool attacking = !automatic && (Input.GetKey(KeyCode.Space) || attackQueued);
+                bool attacking = !automatic && (PlayerAccessibility.Held(PlayerAction.Attack) || attackQueued);
                 MissionReplayRules.CaptureInput(GameSaveService.Current, Run, x, z, attacking, skillQueued, automatic);
                 MissionSimulation.Step(Run, 0.05f, x, z, attacking, skillQueued, automatic);
                 attackQueued = skillQueued = false;

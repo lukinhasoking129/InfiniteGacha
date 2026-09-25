@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using UnityEngine;
 
 [Serializable]
 public sealed class PartyPresetState
@@ -16,6 +17,16 @@ public sealed class GameSaveData
 {
     public const int LatestVersion = 41;
     public int saveVersion = LatestVersion;
+    // Presentation preferences are additive: old v41 saves retain every campaign field.
+    public string uiLanguage = "pt-BR";
+    public int accessibilityFontPercent = 100;
+    public int accessibilityPalette;
+    public bool accessibilityInitialized;
+    public bool accessibilityReduceMotion;
+    public bool accessibilitySubtitles = true;
+    public int accessibilityTouchButtonPercent = 100;
+    public KeyCode keyForward = KeyCode.W, keyBack = KeyCode.S, keyLeft = KeyCode.A, keyRight = KeyCode.D;
+    public KeyCode keyAttack = KeyCode.Space, keySkill = KeyCode.E, keyPause = KeyCode.Escape;
     public int gems;
     public int gold = BalanceCatalog.Economy.startingGold;
     public int pullsSinceLastLegendary;
@@ -129,6 +140,19 @@ public sealed class GameSaveData
     public void Upgrade()
     {
         int loadedVersion = saveVersion;
+        if (string.IsNullOrWhiteSpace(uiLanguage)) uiLanguage = "pt-BR";
+        if (!accessibilityInitialized) { accessibilitySubtitles = true; accessibilityInitialized = true; }
+        accessibilityFontPercent = accessibilityFontPercent == 0 ? 100 : Math.Max(80, Math.Min(150, accessibilityFontPercent));
+        accessibilityPalette = Math.Max(0, Math.Min(3, accessibilityPalette));
+        accessibilityTouchButtonPercent = accessibilityTouchButtonPercent == 0 ? 100 :
+            Math.Max(80, Math.Min(150, accessibilityTouchButtonPercent));
+        if (keyForward == KeyCode.None) keyForward = KeyCode.W;
+        if (keyBack == KeyCode.None) keyBack = KeyCode.S;
+        if (keyLeft == KeyCode.None) keyLeft = KeyCode.A;
+        if (keyRight == KeyCode.None) keyRight = KeyCode.D;
+        if (keyAttack == KeyCode.None) keyAttack = KeyCode.Space;
+        if (keySkill == KeyCode.None) keySkill = KeyCode.E;
+        if (keyPause == KeyCode.None) keyPause = KeyCode.Escape;
         if (saveVersion < 2)
         {
             gems = 1000;

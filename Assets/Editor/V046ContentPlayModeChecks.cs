@@ -105,7 +105,8 @@ public static class V046ContentPlayModeChecks
         if (world == null || !world.TextureReady || model == null ||
             model.GetComponentsInChildren<Renderer>().Length == 0)
             throw new InvalidOperationException("Observatório não apareceu no Nexus 3D.");
-        string capture = Path.GetFullPath("Docs/0.46.0/Captures/Observatorio-Nexus.png");
+        string capture = Path.GetFullPath(Path.Combine("Docs", PlayerSettings.bundleVersion,
+            "Captures", "Observatorio-Nexus.png"));
         if (!world.CaptureFrame(capture)) throw new InvalidOperationException("Captura vazia do Nexus.");
         Debug.Log("[V046 PlayMode] Observatório " + placed.instanceId + " renderizado; captura: " + capture);
 
@@ -140,7 +141,8 @@ public static class V046ContentPlayModeChecks
         if (GameObject.Find("Hero_" + hero.instanceId) == null)
             throw new InvalidOperationException("Herói com habilidade JSON não apareceu no inventário.");
         if (HeroPreviewPanel.Instance != null) HeroPreviewPanel.Instance.Show(hero);
-        string heroCapture = Path.GetFullPath("Docs/0.46.0/Captures/Habilidade-Heroi.png");
+        string heroCapture = Path.GetFullPath(Path.Combine("Docs", PlayerSettings.bundleVersion,
+            "Captures", "Habilidade-Heroi.png"));
         if (!GachaUiSmokeChecks.CaptureFullCanvas(ui.gemsText.GetComponentInParent<Canvas>(), heroCapture))
             throw new InvalidOperationException("Captura vazia do herói.");
         Debug.Log("[V046 PlayMode] Nova combinação visível no inventário, defesa " + combat.defense +

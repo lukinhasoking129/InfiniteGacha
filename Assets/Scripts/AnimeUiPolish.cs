@@ -299,8 +299,8 @@ public sealed class AnimeButtonMotion : MonoBehaviour, IPointerEnterHandler, IPo
 
     void Awake() { restingScale = transform.localScale; }
     void OnEnable() { if (restingScale == Vector3.zero) restingScale = transform.localScale; transform.localScale = restingScale; }
-    public void OnPointerEnter(PointerEventData eventData) { hovering = true; transform.localScale = restingScale * 1.025f; }
+    public void OnPointerEnter(PointerEventData eventData) { hovering = true; transform.localScale = PlayerAccessibility.ReduceMotion ? restingScale : restingScale * 1.025f; }
     public void OnPointerExit(PointerEventData eventData) { hovering = false; transform.localScale = restingScale; }
-    public void OnPointerDown(PointerEventData eventData) { transform.localScale = restingScale * 0.985f; }
-    public void OnPointerUp(PointerEventData eventData) { transform.localScale = restingScale * (hovering ? 1.025f : 1f); }
+    public void OnPointerDown(PointerEventData eventData) { transform.localScale = PlayerAccessibility.ReduceMotion ? restingScale : restingScale * 0.985f; }
+    public void OnPointerUp(PointerEventData eventData) { transform.localScale = PlayerAccessibility.ReduceMotion ? restingScale : restingScale * (hovering ? 1.025f : 1f); }
 }

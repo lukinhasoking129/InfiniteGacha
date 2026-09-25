@@ -190,3 +190,24 @@ Estas entradas são **proposta — aguardando aprovação do dono**; não consti
 - **Alternativa descartada:** ler JSON com `File.ReadAllText` em runtime ou instalar biblioteca externa.
 - **Decisão:** manter números dos enums legados e saves com `contentId` ausente. Somente construções novas usam `NexusBuildingType.Custom` e `contentId` estável; nenhuma versão de save sobe apenas por adicionar o campo opcional. Chaves `nameKey`/`descriptionKey` reservam integração com P17/P18, ainda não presentes neste repositório.
 - **Alternativa descartada:** renumerar enum ou reescrever saves existentes durante a migração de conteúdo.
+
+### 2026-09-25 — v0.47.0: localização e preferências de acessibilidade
+
+- **Decisão:** tabelas JSON `TextAsset` em `Resources/Localization`, com PT-BR
+  fonte e fallback, em vez do pacote Unity Localization. A infraestrutura é
+  pequena, offline, compatível com o carregamento já usado pelos catálogos e
+  não acrescenta dependência nem acesso a `StreamingAssets` em iOS.
+- **Alternativa descartada:** pacote novo nesta fase sem necessidade para o
+  escopo inicial; exportar todo texto como arquivo gravável externo ao app.
+- **Decisão:** campos opcionais de apresentação no save v41, sem subir o formato:
+  os dados anteriores são preservados e os defaults são preenchidos por
+  `Upgrade`. O idioma e a acessibilidade pertencem à campanha; uma campanha
+  nova começa em PT-BR até existir perfil global de usuário.
+- **Alternativa descartada:** `PlayerPrefs` como única fonte do idioma, que
+  não satisfaria persistência no save.
+- **Decisão:** ES/JA são apenas estrutura e fallback PT-BR. A UI principal usa
+  primeiro chaves estáveis; um adaptador literal cobre telas uGUI antigas
+  durante migração. A auditoria do scanner impede declarar EN completo antes
+  de eliminar os textos restantes.
+- **Alternativa descartada:** tradução automática sem revisão publicada como
+  se fosse localização final, ou trocar IDs de domínio em regras/replays.

@@ -1,0 +1,166 @@
+using System;
+using System.Collections.Generic;
+using System.Globalization;
+using System.Text;
+using System.Text.RegularExpressions;
+using UnityEngine;
+
+[Serializable]
+public sealed class StringTableDocument
+{
+    public int schemaVersion = 1;
+    public string locale;
+    public StringTableEntry[] entries;
+}
+
+[Serializable]
+public sealed class StringTableEntry
+{
+    public string key;
+    public string text;
+    public string one;
+    public string other;
+}
+
+public struct TextArgument
+{
+    public readonly string name;
+    public readonly object value;
+    public TextArgument(string name, object value) { this.name = name; this.value = value; }
+}
+
+/// <summary>Offline, presentation-only string tables. Never touches campaign RNG.</summary>
+public static class GameText
+{
+    public const string SourceLocale = "pt-BR";
+    public const string PseudoLocale = "qps-ploc";
+    static readonly string[] Supported = { SourceLocale, "en", "es", "ja", PseudoLocale };
+    static readonly Dictionary<string, Dictionary<string, StringTableEntry>> Tables =
+        new Dictionary<string, Dictionary<string, StringTableEntry>>(StringComparer.Ordinal);
+    static readonly Dictionary<string, string> SourceKeys = new Dictionary<string, string>(StringComparer.Ordinal);
+    static readonly Regex ProtectedToken = new Regex(@"(<[^>]*>|\{[a-zA-Z][a-zA-Z0-9_]*\})", RegexOptions.Compiled);
+    static string locale = SourceLocale;
+    public static event Action Changed;
+    public static string Locale => locale;
+    public static IReadOnlyList<string> SupportedLocales => Supported;
+
+    public static void Initialize(GameSaveData save)
+    {
+        Load(SourceLocale);
+        Load("en");
+        SetLocale(save == null ? SourceLocale : save.uiLanguage, false);
+    }
+
+    public static bool SetLocale(string requested, bool persist = true)
+    {
+        if (string.IsNullOrEmpty(requested)) requested = SourceLocale;
+        bool supported = Array.IndexOf(Supported, requested) >= 0;
+        if (!supported) requested = SourceLocale;
+        if (locale == requested) return supported;
+        locale = requested;
+        if (persist)
+        {
+            GameSaveService.Current.uiLanguage = locale;
+            GameSaveService.Save();
+        }
+        Changed?.Invoke();
+        return supported;
+    }
+
+    public static TextArgument Arg(string name, object value) => new TextArgument(name, value);
+
+    public static string Get(string key, params TextArgument[] arguments)
+    {
+        StringTableEntry entry = Find(key, locale) ?? Find(key, SourceLocale);
+        string value = entry == null ? key : entry.text;
+        if (locale == PseudoLocale) value = Pseudo(value);
+        return ReplaceArguments(value, arguments);
+    }
+
+    public static string Plural(string key, int count, params TextArgument[] arguments)
+    {
+        StringTableEntry entry = Find(key, locale) ?? Find(key, SourceLocale);
+        string value = entry == null ? key : count == 1 && !string.IsNullOrEmpty(entry.one) ? entry.one :
+            !string.IsNullOrEmpty(entry.other) ? entry.other : entry.text;
+        if (locale == PseudoLocale) value = Pseudo(value);
+        value = value.Replace("{count}", count.ToString(CultureInfo.InvariantCulture));
+        return ReplaceArguments(value, arguments);
+    }
+
+    public static bool TryTranslateLiteral(string source, out string translated)
+    {
+        translated = source;
+        if (string.IsNullOrEmpty(source) || locale == SourceLocale) return false;
+        Load(SourceLocale);
+        if (!SourceKeys.TryGetValue(source, out string key)) return false;
+        translated = Get(key);
+        return true;
+    }
+
+    public static string LocalizeLiteral(string source) =>
+        TryTranslateLiteral(source, out string translated) ? translated : source;
+
+    public static bool HasKey(string key, string requestedLocale)
+    {
+        return Find(key, requestedLocale) != null;
+    }
+
+    public static StringTableDocument ReadDocument(string requestedLocale)
+    {
+        TextAsset asset = Resources.Load<TextAsset>("Localization/" + requestedLocale);
+        return asset == null ? null : JsonUtility.FromJson<StringTableDocument>(asset.text);
+    }
+
+    static StringTableEntry Find(string key, string requestedLocale)
+    {
+        if (requestedLocale == PseudoLocale) requestedLocale = SourceLocale;
+        Load(requestedLocale);
+        return Tables.TryGetValue(requestedLocale, out var table) && table.TryGetValue(key, out var entry) ? entry : null;
+    }
+
+    static void Load(string requestedLocale)
+    {
+        if (Tables.ContainsKey(requestedLocale)) return;
+        var table = new Dictionary<string, StringTableEntry>(StringComparer.Ordinal);
+        StringTableDocument document = ReadDocument(requestedLocale);
+        if (document != null && document.entries != null)
+            foreach (StringTableEntry entry in document.entries)
+            {
+                if (entry == null || string.IsNullOrWhiteSpace(entry.key) || table.ContainsKey(entry.key)) continue;
+                table.Add(entry.key, entry);
+                if (requestedLocale == SourceLocale && !string.IsNullOrEmpty(entry.text) && !SourceKeys.ContainsKey(entry.text))
+                    SourceKeys.Add(entry.text, entry.key);
+            }
+        Tables[requestedLocale] = table;
+    }
+
+    static string ReplaceArguments(string value, TextArgument[] arguments)
+    {
+        if (string.IsNullOrEmpty(value) || arguments == null) return value;
+        foreach (TextArgument argument in arguments)
+            if (!string.IsNullOrEmpty(argument.name))
+                value = value.Replace("{" + argument.name + "}", Convert.ToString(argument.value, CultureInfo.InvariantCulture) ?? string.Empty);
+        return value;
+    }
+
+    static string Pseudo(string value)
+    {
+        if (string.IsNullOrEmpty(value)) return value;
+        string[] pieces = ProtectedToken.Split(value);
+        var builder = new StringBuilder(value.Length * 2 + 4);
+        builder.Append("[[");
+        foreach (string piece in pieces)
+        {
+            if (ProtectedToken.IsMatch(piece) && ProtectedToken.Match(piece).Length == piece.Length)
+            { builder.Append(piece); continue; }
+            int added = 0;
+            foreach (char character in piece)
+            {
+                builder.Append(character);
+                if (char.IsLetter(character) && (++added % 2 == 0)) builder.Append('~');
+            }
+        }
+        builder.Append("]]");
+        return builder.ToString();
+    }
+}

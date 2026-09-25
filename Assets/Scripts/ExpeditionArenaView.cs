@@ -660,7 +660,7 @@ public sealed partial class ExpeditionArenaView : MonoBehaviour
         actor.vitals.gameObject.SetActive(unit.enemy || cameraFocused || unit.id == run.controlledId ||
             unit.bleeding || unit.nearDeath || unit.dead);
         CombatUnit target = FindUnit(run, unit.lastTargetId);
-        bool showSlash = unit.attackEffect > 0 && target != null;
+        bool showSlash = !PlayerAccessibility.ReduceMotion && unit.attackEffect > 0 && target != null;
         actor.attackSlash.SetActive(showSlash);
         if (showSlash)
         {

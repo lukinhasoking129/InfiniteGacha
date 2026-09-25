@@ -11,6 +11,7 @@ public static class InfiniteGachaBuild
     {
         try
         {
+            V047LocalizationChecks.ValidateAll();
             string root = Path.GetFullPath(Path.Combine(Application.dataPath, ".."));
             string output = Path.Combine(root, "Builds", "InfiniteGacha-v" + GachaUI.UiVersion + "-Windows");
             Directory.CreateDirectory(output);
@@ -27,10 +28,11 @@ public static class InfiniteGachaBuild
             BuildReport report = BuildPipeline.BuildPlayer(options);
             BuildSummary summary = report.summary;
             if (GachaUI.UiVersion.StartsWith("0.44.") || GachaUI.UiVersion.StartsWith("0.45.") ||
-                GachaUI.UiVersion.StartsWith("0.46."))
+                GachaUI.UiVersion.StartsWith("0.46.") || GachaUI.UiVersion.StartsWith("0.47."))
             {
                 string evidence = Path.Combine(root, "Docs",
-                    GachaUI.UiVersion.StartsWith("0.45.") || GachaUI.UiVersion.StartsWith("0.46.") ?
+                    GachaUI.UiVersion.StartsWith("0.45.") || GachaUI.UiVersion.StartsWith("0.46.") ||
+                    GachaUI.UiVersion.StartsWith("0.47.") ?
                     GachaUI.UiVersion : "Visual-v044");
                 Directory.CreateDirectory(evidence);
                 File.WriteAllText(Path.Combine(evidence,"build-result.txt"),

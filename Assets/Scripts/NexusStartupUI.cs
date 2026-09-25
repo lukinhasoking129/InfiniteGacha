@@ -3,7 +3,7 @@ using UnityEngine.SceneManagement;
 using UnityEngine.UI;
 
 /// <summary>Safe title flow that keeps campaign resets outside the in-game HUD.</summary>
-public sealed class NexusStartupUI : MonoBehaviour
+public sealed partial class NexusStartupUI : MonoBehaviour
 {
     const string VolumeKey = "InfiniteGacha_MasterVolume";
     const string AutoEnterKey = "InfiniteGacha_AutoEnter";
@@ -22,6 +22,7 @@ public sealed class NexusStartupUI : MonoBehaviour
         owner = ui;
         hadSave = existingSave;
         Build(canvas.transform, ui.gemsText.font);
+        GameText.Changed += RefreshLanguage;
         AudioListener.volume = Mathf.Clamp01(PlayerPrefs.GetFloat(VolumeKey, 0.8f));
         RefreshVolume();
 
@@ -31,6 +32,8 @@ public sealed class NexusStartupUI : MonoBehaviour
             EnterNexus();
         }
     }
+
+    void OnDestroy() { GameText.Changed -= RefreshLanguage; }
 
     void Build(Transform canvas, Font font)
     {
@@ -47,30 +50,30 @@ public sealed class NexusStartupUI : MonoBehaviour
         commandBackground.raycastTarget = false;
         AnimeUiPolish.AddVisibleFrame(commandCard, new Color(0.30f, 0.78f, 1f, 0.82f));
 
-        Text title = CreateText("Title", root.transform, font, "PICK ME UP\nINFINITE GACHA", new Vector2(0.12f, 0.66f), new Vector2(0.88f, 0.91f), 38);
+        Text title = CreateText("Title", root.transform, font, GameText.Get("app.title"), new Vector2(0.12f, 0.66f), new Vector2(0.88f, 0.91f), 38);
         title.alignment = TextAnchor.MiddleCenter;
         title.fontStyle = FontStyle.Bold;
         title.color = new Color(0.64f, 0.91f, 1f);
         title.resizeTextForBestFit = true;
         title.resizeTextMinSize = 24;
         title.resizeTextMaxSize = 38;
-        string domainName = NexusNamingRules.DisplayName(GameSaveService.Current);
-        Text subtitle = CreateText("Subtitle", root.transform, font, domainName + " AGUARDA SEU MESTRE", new Vector2(0.20f, 0.59f), new Vector2(0.80f, 0.67f), 15);
+        string domainName = GameText.LocalizeLiteral(NexusNamingRules.DisplayName(GameSaveService.Current));
+        Text subtitle = CreateText("Subtitle", root.transform, font, GameText.Get("startup.subtitle", GameText.Arg("world", domainName)), new Vector2(0.20f, 0.59f), new Vector2(0.80f, 0.67f), 15);
         subtitle.alignment = TextAnchor.MiddleCenter;
         subtitle.color = new Color(0.72f, 0.79f, 0.91f);
-        Text interfaceLabel = CreateText("InterfaceLabel", commandCard, font, domainName + " // INTERFACE DO MESTRE", new Vector2(0.08f, 0.87f), new Vector2(0.92f, 0.98f), 11);
+        Text interfaceLabel = CreateText("InterfaceLabel", commandCard, font, GameText.Get("startup.interface", GameText.Arg("world", domainName)), new Vector2(0.08f, 0.87f), new Vector2(0.92f, 0.98f), 11);
         interfaceLabel.alignment = TextAnchor.MiddleCenter;
         interfaceLabel.color = new Color(0.88f, 0.72f, 0.36f);
 
-        Button continueButton = CreateButton("Continue", root.transform, font, hadSave ? "CONTINUAR" : "NENHUM SAVE", 0.35f, 0.47f, 0.65f, 0.55f, EnterNexus);
+        Button continueButton = CreateButton("Continue", root.transform, font, GameText.Get(hadSave ? "startup.continue" : "startup.noSave"), 0.35f, 0.47f, 0.65f, 0.55f, EnterNexus);
         continueButton.interactable = hadSave;
-        Button newGame = CreateButton("NewGame", root.transform, font, "NOVO JOGO", 0.35f, 0.375f, 0.65f, 0.455f, NewGame);
+        Button newGame = CreateButton("NewGame", root.transform, font, GameText.Get("startup.newGame"), 0.35f, 0.375f, 0.65f, 0.455f, NewGame);
         newGameCaption = newGame.GetComponentInChildren<Text>();
-        CreateButton("Settings", root.transform, font, "CONFIGURAÇÕES", 0.35f, 0.28f, 0.65f, 0.36f, ToggleSettings);
-        CreateButton("Quit", root.transform, font, "SAIR", 0.35f, 0.185f, 0.65f, 0.265f, Quit);
+        CreateButton("Settings", root.transform, font, GameText.Get("startup.settings"), 0.35f, 0.28f, 0.65f, 0.36f, ToggleSettings);
+        CreateButton("Quit", root.transform, font, GameText.Get("startup.quit"), 0.35f, 0.185f, 0.65f, 0.265f, Quit);
 
         status = CreateText("Status", root.transform, font,
-            hadSave ? GameSaveService.LastLoadMessage : "Comece com 0 gemas e 1000 de ouro. Seu progresso será salvo localmente.",
+            hadSave ? GameSaveService.LastLoadMessage : GameText.Get("startup.firstRun"),
             new Vector2(0.17f, 0.055f), new Vector2(0.83f, 0.16f), 13);
         status.alignment = TextAnchor.MiddleCenter;
         status.color = new Color(0.68f, 0.77f, 0.87f);
@@ -86,30 +89,13 @@ public sealed class NexusStartupUI : MonoBehaviour
         root.transform.SetAsLastSibling();
     }
 
-    void BuildSettings(Transform parent, Font font)
-    {
-        settingsPanel = CreateRect("SettingsPanel", parent, new Vector2(0.29f, 0.30f), new Vector2(0.71f, 0.70f)).gameObject;
-        settingsPanel.AddComponent<Image>().color = new Color(0.015f, 0.030f, 0.055f, 0.99f);
-        Text heading = CreateText("Title", settingsPanel.transform, font, "CONFIGURAÇÕES", new Vector2(0.08f, 0.76f), new Vector2(0.92f, 0.94f), 21);
-        heading.alignment = TextAnchor.MiddleCenter;
-        heading.fontStyle = FontStyle.Bold;
-        volumeCaption = CreateText("Volume", settingsPanel.transform, font, "", new Vector2(0.22f, 0.57f), new Vector2(0.78f, 0.72f), 16);
-        volumeCaption.alignment = TextAnchor.MiddleCenter;
-        CreateButton("VolumeDown", settingsPanel.transform, font, "−", 0.09f, 0.57f, 0.22f, 0.72f, () => ChangeVolume(-0.1f));
-        CreateButton("VolumeUp", settingsPanel.transform, font, "+", 0.78f, 0.57f, 0.91f, 0.72f, () => ChangeVolume(0.1f));
-        testModeButton = CreateButton("TestMode", settingsPanel.transform, font, "", 0.12f, 0.32f, 0.88f, 0.51f, ToggleTestMode);
-        testModeCaption = testModeButton.GetComponentInChildren<Text>();
-        CreateButton("Back", settingsPanel.transform, font, "VOLTAR", 0.24f, 0.08f, 0.76f, 0.27f, ToggleSettings);
-        RefreshTestMode();
-        settingsPanel.SetActive(false);
-    }
-
     void Update()
     {
+        UpdateKeyCapture();
         if (resetArmed && Time.unscaledTime > resetDeadline)
         {
             resetArmed = false;
-            if (newGameCaption != null) newGameCaption.text = "NOVO JOGO";
+            if (newGameCaption != null) newGameCaption.text = GameText.Get("startup.newGame");
         }
     }
 
@@ -117,7 +103,7 @@ public sealed class NexusStartupUI : MonoBehaviour
     {
         if (!hadSave && !GameSaveService.HasSaveOnDisk)
         {
-            status.text = "Crie um Novo Jogo para iniciar sua campanha.";
+            status.text = GameText.Get("startup.needNewGame");
             return;
         }
         root.SetActive(false);
@@ -130,8 +116,8 @@ public sealed class NexusStartupUI : MonoBehaviour
         {
             resetArmed = true;
             resetDeadline = Time.unscaledTime + 8f;
-            newGameCaption.text = "CONFIRMAR NOVO JOGO";
-            status.text = "O progresso atual será preservado no backup. Clique novamente para confirmar.";
+            newGameCaption.text = GameText.Get("startup.confirmNewGame");
+            status.text = GameText.Get("startup.resetWarning");
             return;
         }
         GameSaveService.StartNewGame();
@@ -142,7 +128,13 @@ public sealed class NexusStartupUI : MonoBehaviour
 
     void ToggleSettings()
     {
+        root.transform.SetAsLastSibling();
         bool opening = !settingsPanel.activeSelf;
+        Image backdrop = root.GetComponent<Image>();
+        if (backdrop != null) backdrop.color = opening ? new Color(0.005f, 0.009f, 0.025f, 1f) :
+            new Color(0.005f, 0.009f, 0.025f, 0.34f);
+        Transform art = root.transform.Find("__ManhwaScreenArt");
+        if (art != null) art.gameObject.SetActive(!opening);
         // Settings is a real modal screen. Keeping the title/menu active below
         // it made every caption and button frame show through the panel.
         foreach (Transform child in root.transform)
@@ -161,7 +153,7 @@ public sealed class NexusStartupUI : MonoBehaviour
 
     void RefreshVolume()
     {
-        if (volumeCaption != null) volumeCaption.text = "VOLUME  " + Mathf.RoundToInt(AudioListener.volume * 100f) + "%";
+        if (volumeCaption != null) volumeCaption.text = GameText.Get("settings.volume", GameText.Arg("value", Mathf.RoundToInt(AudioListener.volume * 100f)));
     }
 
     void ToggleTestMode()
@@ -181,8 +173,7 @@ public sealed class NexusStartupUI : MonoBehaviour
     {
         if (testModeCaption == null) return;
         bool active = GameSaveService.Current.testMode;
-        testModeCaption.text = active ? "MODO TESTE ∞ • ATIVO\nDESATIVAR E RESTAURAR ESTOQUE" :
-            "MODO TESTE ∞ • DESATIVADO\nATIVAR RECURSOS INFINITOS";
+        testModeCaption.text = GameText.Get(active ? "settings.testOn" : "settings.testOff");
         if (testModeButton != null) testModeButton.GetComponent<Image>().color = active ?
             new Color(0.38f, 0.20f, 0.52f, 1f) : new Color(0.075f, 0.27f, 0.38f, 1f);
     }
@@ -190,7 +181,7 @@ public sealed class NexusStartupUI : MonoBehaviour
     void Quit()
     {
 #if UNITY_EDITOR
-        status.text = "SAIR será aplicado no executável final.";
+        status.text = GameText.Get("startup.quitEditor");
 #else
         Application.Quit();
 #endif
@@ -200,6 +191,15 @@ public sealed class NexusStartupUI : MonoBehaviour
     {
         if (root != null) root.SetActive(false);
         owner.NavigationUI.Show(NexusPage.Nexus);
+    }
+
+    public void ShowForAutomatedTest(bool settings)
+    {
+        if (root == null) return;
+        root.SetActive(true);
+        root.transform.SetAsLastSibling();
+        if (settingsPanel.activeSelf != settings) ToggleSettings();
+        RefreshLanguage();
     }
 
     static RectTransform CreateRect(string objectName, Transform parent, Vector2 min, Vector2 max)
