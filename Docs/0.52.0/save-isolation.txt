@@ -1,0 +1,15 @@
+Todos os comandos Unity/runner desta entrega usam -infiniteGachaValidation.
+GameSaveService cria um fixture separado e suprime Save() nesse modo.
+Teste de migração usa cópia serializada do formato 41 anterior, não o save real.
+
+Metadados do save real consultados somente para leitura em 26/09/2026:
+infinite_gacha_save.json
+SHA256 5770DC96DE79DA7BF7E2A78544750E86FD4A42AE00B78A51769705A390C2625B
+382296 bytes; última gravação 25/09/2026 10:05:16 (hora local).
+
+infinite_gacha_save.backup.json
+SHA256 513FB9FFFC49C8A1E63E928E46DA3259C1718BA86ECC1E0558CC85BA3AF53351
+382265 bytes; última gravação 25/09/2026 10:05:16 (hora local).
+
+Hashes obtidos após os testes Windows iniciais; não são apresentados como
+uma medição anterior à implementação. A última gravação antecede a tarefa.

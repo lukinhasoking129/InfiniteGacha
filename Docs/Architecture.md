@@ -97,3 +97,35 @@ cerimônia não os republica ao virar ou pular uma carta. `SummonPresentationCue
 a revelação visual. Consumidores não alteram campanha/RNG. Texturas, modelos
 de preview e AudioClips têm lifecycle próprio; não são dados de simulação.
 O custo de seus assinantes NÃO é a medição de 0 B do núcleo do EventBus.
+
+## P12 — áudio desacoplado
+
+```text
+Regras → eventos P02 ──────────────┐
+Cerimônia → SummonPresentationCue ─┤
+Views → WorldObserver / UI events ┤
+                                 ↓
+                        GameAudioEventRouter
+                                 ↓
+                   AudioCueRequested / MusicStateRequested
+                                 ↓
+                   GameAudioManager (pool + crossfade)
+                                 ↓
+                      GameAudioCatalog → AudioMixer
+```
+
+Um evento registra um fato. As regras não conhecem AudioSource, AudioMixer,
+clips ou dispositivos. Seleção de cue, pitch e volume pertencem exclusivamente
+à apresentação e usam RNG privado. Passos/condições visuais são observados
+sem alterar a simulação. Reações solicitam texto/voz e ducking pelo bus.
+Os sources são criados uma vez: PC 24 + 3, mobile 12 + 3. Excesso é descartado
+ou rouba uma voz de prioridade inferior. IDs são validados antes de cada build.
+Save 41 recebe apenas audioPreferences; initialized identifica saves anteriores,
+inclusive quando JsonUtility materializa automaticamente campos ausentes.
+Não colocar volume da música simultaneamente no listener e no mixer.
+Reflexão de criação do mixer existe somente no Editor; player IL2CPP usa assets.
+
+O emissor genérico instalado pelo tema solicita áudio, sem republicar UiClick
+de builders que já emitem esse fato. Router e fallback compartilham UiCue e
+cooldown, evitando duas vozes pelo mesmo gesto. O teste de ponteiro exige um
+UiClick e um som em um botão instrumentado.

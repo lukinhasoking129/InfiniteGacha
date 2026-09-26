@@ -1,4 +1,4 @@
-param([string]$Unity='C:/Program Files/Unity/Hub/Editor/2022.3.62f3/Editor/Unity.exe',[string]$Version='0.51.0',[switch]$SkipBuild,[switch]$RetryFailed)
+param([string]$Unity='C:/Program Files/Unity/Hub/Editor/2022.3.62f3/Editor/Unity.exe',[string]$Version='0.52.0',[switch]$SkipBuild,[switch]$RetryFailed)
 $ErrorActionPreference='Stop'
 $projectRoot=[IO.Path]::GetFullPath((Join-Path $PSScriptRoot '..'))
 $logPrefix='v'+$Version.Replace('.','')
@@ -54,6 +54,8 @@ $suites=@('V0454GoldenMasterChecks.RunBatch','V0460DomainChecks.RunBatch','V0461
 foreach($suite in $suites){Invoke-UnityCheck $suite ($logPrefix+'-'+$suite.Replace('.','-')+'.log')}
 Invoke-UnityCheck 'V050VisualChecks.RunBatch' ($logPrefix+'-visual-checks.log')
 Invoke-UnityCheck 'V051DomainChecks.RunBatch' ($logPrefix+'-summon-domain.log')
+Invoke-UnityCheck 'V052DomainChecks.RunBatch' ($logPrefix+'-audio-domain.log')
+Invoke-UnityCheck 'V052PlayModeChecks.RunBatch' ($logPrefix+'-audio-playmode.log')
 Invoke-UnityCheck 'V051PlayModeChecks.RunBatch' ($logPrefix+'-summon-desktop.log')
 Invoke-UnityCheck 'V051PlayModeChecks.RunBatch' ($logPrefix+'-summon-touch.log') '-v048TouchTest'
 Invoke-UnityCheck 'V050VisualPlayModeChecks.RunBatch' ($logPrefix+'-visual-desktop.log')

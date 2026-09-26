@@ -252,3 +252,9 @@ A fundação visual anterior é preservada. O estado atual do revamp de UI,
 chão e ambientes está em [`../0.50.0/CHECKLIST.md`](../0.50.0/CHECKLIST.md).
 Trata-se de uma entrega parcial, com capturas para revisão, sem aprovação de
 arte final ou certificação de desempenho/dispositivo móvel.
+
+## Continuação v0.52.0 — áudio (P12)
+
+Kit visual e caminhos de arte protegidos preservados. A fundação de áudio,
+placeholders originais e evidências ficam em `../0.52.0/CHECKLIST.md` e
+`../Audio/AUDIO_BIBLE.md`. Sem novas mecânicas de memória/bênção/conquistas.

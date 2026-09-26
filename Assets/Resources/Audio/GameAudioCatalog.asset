@@ -1,0 +1,952 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9215acceca94b7446924d66c6405e8c4, type: 3}
+  m_Name: GameAudioCatalog
+  m_EditorClassIdentifier: 
+  schemaVersion: 1
+  mixer: {fileID: 24100000, guid: 4d397c581d54dfb4aa8d84dbf079f334, type: 2}
+  groups:
+  - {fileID: 24300002, guid: 4d397c581d54dfb4aa8d84dbf079f334, type: 2}
+  - {fileID: 4180803551221761357, guid: 4d397c581d54dfb4aa8d84dbf079f334, type: 2}
+  - {fileID: 8595230737242022536, guid: 4d397c581d54dfb4aa8d84dbf079f334, type: 2}
+  - {fileID: -8668712671044597577, guid: 4d397c581d54dfb4aa8d84dbf079f334, type: 2}
+  - {fileID: -244208046250908388, guid: 4d397c581d54dfb4aa8d84dbf079f334, type: 2}
+  - {fileID: -4053599150677668815, guid: 4d397c581d54dfb4aa8d84dbf079f334, type: 2}
+  cues:
+  - id: ui.click
+    clips:
+    - {fileID: 8300000, guid: b27c909363213264e9648358cedbec4b, type: 3}
+    - {fileID: 8300000, guid: d3429347f24ec704db9523e592a3a466, type: 3}
+    group: 3
+    priority: 64
+    volume: {x: 0.65, y: 0.85}
+    pitch: {x: 0.96, y: 1.04}
+    cooldown: 0.05
+    spatial: 0
+    maxDistance: 35
+    duckSeconds: 0
+    optionalVoice: 0
+  - id: ui.confirm
+    clips:
+    - {fileID: 8300000, guid: d282a439b0cc7f041a58439d376acfdf, type: 3}
+    - {fileID: 8300000, guid: 87c992deb4ade824c8522637a18ccabb, type: 3}
+    group: 3
+    priority: 64
+    volume: {x: 0.65, y: 0.85}
+    pitch: {x: 0.96, y: 1.04}
+    cooldown: 0.05
+    spatial: 0
+    maxDistance: 35
+    duckSeconds: 0
+    optionalVoice: 0
+  - id: ui.deny
+    clips:
+    - {fileID: 8300000, guid: 4412a267da5e95d4f89f7cb556f469fa, type: 3}
+    - {fileID: 8300000, guid: 2a30017bcf41f6d40aadba7ae2aac014, type: 3}
+    group: 3
+    priority: 64
+    volume: {x: 0.65, y: 0.85}
+    pitch: {x: 0.96, y: 1.04}
+    cooldown: 0.05
+    spatial: 0
+    maxDistance: 35
+    duckSeconds: 0
+    optionalVoice: 0
+  - id: ui.tab
+    clips:
+    - {fileID: 8300000, guid: 4420b214895c4b74d938c329be1816d6, type: 3}
+    - {fileID: 8300000, guid: 62c224e24d98c47458633985f652e802, type: 3}
+    group: 3
+    priority: 64
+    volume: {x: 0.65, y: 0.85}
+    pitch: {x: 0.96, y: 1.04}
+    cooldown: 0.05
+    spatial: 0
+    maxDistance: 35
+    duckSeconds: 0
+    optionalVoice: 0
+  - id: ui.favorite
+    clips:
+    - {fileID: 8300000, guid: 47e874e7f6fd8cf4c9168603841d765d, type: 3}
+    - {fileID: 8300000, guid: 738023a2b9dcfdc47a9eef45f70b6392, type: 3}
+    group: 3
+    priority: 64
+    volume: {x: 0.65, y: 0.85}
+    pitch: {x: 0.96, y: 1.04}
+    cooldown: 0.05
+    spatial: 0
+    maxDistance: 35
+    duckSeconds: 0
+    optionalVoice: 0
+  - id: step.grass
+    clips:
+    - {fileID: 8300000, guid: c89ac860cebaeba4383e7516a8905dce, type: 3}
+    - {fileID: 8300000, guid: 950bf0dc1dae73e4faa7b6f0318e9f8c, type: 3}
+    group: 2
+    priority: 220
+    volume: {x: 0.65, y: 0.85}
+    pitch: {x: 0.96, y: 1.04}
+    cooldown: 0.09
+    spatial: 1
+    maxDistance: 35
+    duckSeconds: 0
+    optionalVoice: 0
+  - id: step.stone
+    clips:
+    - {fileID: 8300000, guid: 07f498444d0a6e846bef07a26eeb9ba1, type: 3}
+    - {fileID: 8300000, guid: 59851192e8b202d46891e90ee9d766a8, type: 3}
+    group: 2
+    priority: 220
+    volume: {x: 0.65, y: 0.85}
+    pitch: {x: 0.96, y: 1.04}
+    cooldown: 0.09
+    spatial: 1
+    maxDistance: 35
+    duckSeconds: 0
+    optionalVoice: 0
+  - id: step.mud
+    clips:
+    - {fileID: 8300000, guid: 393d103eca5587549834a055e26ec2d8, type: 3}
+    - {fileID: 8300000, guid: 427d9418d8536a342b7e9b4e5928567a, type: 3}
+    group: 2
+    priority: 220
+    volume: {x: 0.65, y: 0.85}
+    pitch: {x: 0.96, y: 1.04}
+    cooldown: 0.09
+    spatial: 1
+    maxDistance: 35
+    duckSeconds: 0
+    optionalVoice: 0
+  - id: step.snow
+    clips:
+    - {fileID: 8300000, guid: c44d2179971f6c24abb3ce84129e945a, type: 3}
+    - {fileID: 8300000, guid: f0db92ef0e2bf03498edec696682519c, type: 3}
+    group: 2
+    priority: 220
+    volume: {x: 0.65, y: 0.85}
+    pitch: {x: 0.96, y: 1.04}
+    cooldown: 0.09
+    spatial: 1
+    maxDistance: 35
+    duckSeconds: 0
+    optionalVoice: 0
+  - id: step.wood
+    clips:
+    - {fileID: 8300000, guid: bc33499fa5d48154897fd525106965da, type: 3}
+    - {fileID: 8300000, guid: c750fe2154d53f14bac712fc4206b691, type: 3}
+    group: 2
+    priority: 220
+    volume: {x: 0.65, y: 0.85}
+    pitch: {x: 0.96, y: 1.04}
+    cooldown: 0.09
+    spatial: 1
+    maxDistance: 35
+    duckSeconds: 0
+    optionalVoice: 0
+  - id: weapon.sword
+    clips:
+    - {fileID: 8300000, guid: fc62a676ead058d4981d963cade66c0c, type: 3}
+    - {fileID: 8300000, guid: 874c1e4f67628c542807fa92e5510c15, type: 3}
+    group: 2
+    priority: 110
+    volume: {x: 0.65, y: 0.85}
+    pitch: {x: 0.96, y: 1.04}
+    cooldown: 0.05
+    spatial: 1
+    maxDistance: 35
+    duckSeconds: 0
+    optionalVoice: 0
+  - id: weapon.dagger
+    clips:
+    - {fileID: 8300000, guid: 5d694a6bde53aa042bee1de2c3ffdbb1, type: 3}
+    - {fileID: 8300000, guid: c0b4bb81ea4d07b48b7ac06c37e2bfbf, type: 3}
+    group: 2
+    priority: 110
+    volume: {x: 0.65, y: 0.85}
+    pitch: {x: 0.96, y: 1.04}
+    cooldown: 0.05
+    spatial: 1
+    maxDistance: 35
+    duckSeconds: 0
+    optionalVoice: 0
+  - id: weapon.axe
+    clips:
+    - {fileID: 8300000, guid: 069f4efc0c3bd364b833827478269287, type: 3}
+    - {fileID: 8300000, guid: 7e9479d9b9c9727488fd2cedac405a94, type: 3}
+    group: 2
+    priority: 110
+    volume: {x: 0.65, y: 0.85}
+    pitch: {x: 0.96, y: 1.04}
+    cooldown: 0.05
+    spatial: 1
+    maxDistance: 35
+    duckSeconds: 0
+    optionalVoice: 0
+  - id: weapon.polearm
+    clips:
+    - {fileID: 8300000, guid: 40672bec7b807674daad586146632be3, type: 3}
+    - {fileID: 8300000, guid: 54550f8b971994a478c4527e1f5e3f32, type: 3}
+    group: 2
+    priority: 110
+    volume: {x: 0.65, y: 0.85}
+    pitch: {x: 0.96, y: 1.04}
+    cooldown: 0.05
+    spatial: 1
+    maxDistance: 35
+    duckSeconds: 0
+    optionalVoice: 0
+  - id: weapon.bow
+    clips:
+    - {fileID: 8300000, guid: b3184e7aed1b5fe4cbeaec2b88f612b5, type: 3}
+    - {fileID: 8300000, guid: 911dc66fb7f585140a8d59b232583984, type: 3}
+    group: 2
+    priority: 110
+    volume: {x: 0.65, y: 0.85}
+    pitch: {x: 0.96, y: 1.04}
+    cooldown: 0.05
+    spatial: 1
+    maxDistance: 35
+    duckSeconds: 0
+    optionalVoice: 0
+  - id: weapon.crossbow
+    clips:
+    - {fileID: 8300000, guid: ed38069bacdd3d44aad91d2f65a0a8b1, type: 3}
+    - {fileID: 8300000, guid: cd64323f89e34df4fa2eb713724187e2, type: 3}
+    group: 2
+    priority: 110
+    volume: {x: 0.65, y: 0.85}
+    pitch: {x: 0.96, y: 1.04}
+    cooldown: 0.05
+    spatial: 1
+    maxDistance: 35
+    duckSeconds: 0
+    optionalVoice: 0
+  - id: weapon.impact
+    clips:
+    - {fileID: 8300000, guid: e3e451e68a9097b46ae1bd976b1bb1ee, type: 3}
+    - {fileID: 8300000, guid: f2265547f4f17af48a3035e3507d5e95, type: 3}
+    group: 2
+    priority: 110
+    volume: {x: 0.65, y: 0.85}
+    pitch: {x: 0.96, y: 1.04}
+    cooldown: 0.05
+    spatial: 1
+    maxDistance: 35
+    duckSeconds: 0
+    optionalVoice: 0
+  - id: weapon.staff
+    clips:
+    - {fileID: 8300000, guid: 26fb9f6c6e59daf41bc50434e9c3adee, type: 3}
+    - {fileID: 8300000, guid: f292c42700529f9438696350d138b7db, type: 3}
+    group: 2
+    priority: 110
+    volume: {x: 0.65, y: 0.85}
+    pitch: {x: 0.96, y: 1.04}
+    cooldown: 0.05
+    spatial: 1
+    maxDistance: 35
+    duckSeconds: 0
+    optionalVoice: 0
+  - id: weapon.firearm
+    clips:
+    - {fileID: 8300000, guid: 8ad08bd086e8dd049bf3b49d09bf3e63, type: 3}
+    - {fileID: 8300000, guid: 6a646b3f351812a418b9a41f03ee5f6c, type: 3}
+    group: 2
+    priority: 110
+    volume: {x: 0.65, y: 0.85}
+    pitch: {x: 0.96, y: 1.04}
+    cooldown: 0.05
+    spatial: 1
+    maxDistance: 35
+    duckSeconds: 0
+    optionalVoice: 0
+  - id: weapon.shield
+    clips:
+    - {fileID: 8300000, guid: b3e43e0f849d210458bec34b77ea289a, type: 3}
+    - {fileID: 8300000, guid: 5dc4155e723c5b344bb737be9e310836, type: 3}
+    group: 2
+    priority: 110
+    volume: {x: 0.65, y: 0.85}
+    pitch: {x: 0.96, y: 1.04}
+    cooldown: 0.05
+    spatial: 1
+    maxDistance: 35
+    duckSeconds: 0
+    optionalVoice: 0
+  - id: weapon.thrown
+    clips:
+    - {fileID: 8300000, guid: 8a4a154087296d74897a3dceef497d7d, type: 3}
+    - {fileID: 8300000, guid: 938f67bf5d0ec9243962a1e39f9c9098, type: 3}
+    group: 2
+    priority: 110
+    volume: {x: 0.65, y: 0.85}
+    pitch: {x: 0.96, y: 1.04}
+    cooldown: 0.05
+    spatial: 1
+    maxDistance: 35
+    duckSeconds: 0
+    optionalVoice: 0
+  - id: weapon.unarmed
+    clips:
+    - {fileID: 8300000, guid: 52519a29c53e6cb4b905723016c04d47, type: 3}
+    - {fileID: 8300000, guid: c84ec9ca6afd9334ba7a2428314273e3, type: 3}
+    group: 2
+    priority: 110
+    volume: {x: 0.65, y: 0.85}
+    pitch: {x: 0.96, y: 1.04}
+    cooldown: 0.05
+    spatial: 1
+    maxDistance: 35
+    duckSeconds: 0
+    optionalVoice: 0
+  - id: weapon.break
+    clips:
+    - {fileID: 8300000, guid: ee9330d8400852f4ea309f6d8af4ec44, type: 3}
+    - {fileID: 8300000, guid: 6752ee8b70906254b8e4b528a58f330c, type: 3}
+    group: 2
+    priority: 110
+    volume: {x: 0.65, y: 0.85}
+    pitch: {x: 0.96, y: 1.04}
+    cooldown: 0.05
+    spatial: 1
+    maxDistance: 35
+    duckSeconds: 0
+    optionalVoice: 0
+  - id: impact.cloth
+    clips:
+    - {fileID: 8300000, guid: 9fa8fde055a771d44bdcea9e83e60a90, type: 3}
+    - {fileID: 8300000, guid: 130c8dee5c5477b40979297be0fdf754, type: 3}
+    group: 2
+    priority: 110
+    volume: {x: 0.65, y: 0.85}
+    pitch: {x: 0.96, y: 1.04}
+    cooldown: 0.05
+    spatial: 1
+    maxDistance: 35
+    duckSeconds: 0
+    optionalVoice: 0
+  - id: impact.leather
+    clips:
+    - {fileID: 8300000, guid: 4b7091221e5105d4b846bc695a5d4b84, type: 3}
+    - {fileID: 8300000, guid: b9140ac29bd0e1f45911ddecd73a6e48, type: 3}
+    group: 2
+    priority: 110
+    volume: {x: 0.65, y: 0.85}
+    pitch: {x: 0.96, y: 1.04}
+    cooldown: 0.05
+    spatial: 1
+    maxDistance: 35
+    duckSeconds: 0
+    optionalVoice: 0
+  - id: impact.metal
+    clips:
+    - {fileID: 8300000, guid: 36e920aa1ca4658469c8882b807dc9f3, type: 3}
+    - {fileID: 8300000, guid: bae70436c53658e4997428b0cbe8daa8, type: 3}
+    group: 2
+    priority: 110
+    volume: {x: 0.65, y: 0.85}
+    pitch: {x: 0.96, y: 1.04}
+    cooldown: 0.05
+    spatial: 1
+    maxDistance: 35
+    duckSeconds: 0
+    optionalVoice: 0
+  - id: combat.damage
+    clips:
+    - {fileID: 8300000, guid: 42cb4919749d7ac4282477ed88f04723, type: 3}
+    - {fileID: 8300000, guid: 5c92d051ca269ee43a3257ea2e343209, type: 3}
+    group: 2
+    priority: 110
+    volume: {x: 0.65, y: 0.85}
+    pitch: {x: 0.96, y: 1.04}
+    cooldown: 0.05
+    spatial: 1
+    maxDistance: 35
+    duckSeconds: 0
+    optionalVoice: 0
+  - id: combat.critical
+    clips:
+    - {fileID: 8300000, guid: 8966dd4331f00754da58fbe4d3a0818b, type: 3}
+    - {fileID: 8300000, guid: 859eddf436060be4c887702c3380c92f, type: 3}
+    group: 2
+    priority: 110
+    volume: {x: 0.65, y: 0.85}
+    pitch: {x: 0.96, y: 1.04}
+    cooldown: 0.05
+    spatial: 1
+    maxDistance: 35
+    duckSeconds: 0
+    optionalVoice: 0
+  - id: combat.death
+    clips:
+    - {fileID: 8300000, guid: 2d661831e78835240847cf671c3fbd39, type: 3}
+    - {fileID: 8300000, guid: caef7892542b1994396c15a51b244dde, type: 3}
+    group: 2
+    priority: 24
+    volume: {x: 0.65, y: 0.85}
+    pitch: {x: 0.96, y: 1.04}
+    cooldown: 0.18
+    spatial: 1
+    maxDistance: 35
+    duckSeconds: 1.2
+    optionalVoice: 0
+  - id: combat.near-death
+    clips:
+    - {fileID: 8300000, guid: 4b822c8ae571cd34a8422b8fd431754e, type: 3}
+    - {fileID: 8300000, guid: 8a7351cc284cac742874a0442d2d3c6e, type: 3}
+    group: 2
+    priority: 24
+    volume: {x: 0.65, y: 0.85}
+    pitch: {x: 0.96, y: 1.04}
+    cooldown: 0.05
+    spatial: 1
+    maxDistance: 35
+    duckSeconds: 1.2
+    optionalVoice: 0
+  - id: combat.bleed
+    clips:
+    - {fileID: 8300000, guid: 08c5b68eb50ce1345a1699abc37ef447, type: 3}
+    - {fileID: 8300000, guid: def60ba28af593f46a1c253145e070a1, type: 3}
+    group: 2
+    priority: 110
+    volume: {x: 0.65, y: 0.85}
+    pitch: {x: 0.96, y: 1.04}
+    cooldown: 0.05
+    spatial: 1
+    maxDistance: 35
+    duckSeconds: 0
+    optionalVoice: 0
+  - id: skill.fire
+    clips:
+    - {fileID: 8300000, guid: 0daca76c65b12684691f9405b2cb6540, type: 3}
+    - {fileID: 8300000, guid: ba01196a827fcd44099efeab10a660ae, type: 3}
+    group: 2
+    priority: 110
+    volume: {x: 0.65, y: 0.85}
+    pitch: {x: 0.96, y: 1.04}
+    cooldown: 0.05
+    spatial: 1
+    maxDistance: 35
+    duckSeconds: 0
+    optionalVoice: 0
+  - id: skill.water
+    clips:
+    - {fileID: 8300000, guid: 3a1c266c89b828e4f9190b6cf5ed46a1, type: 3}
+    - {fileID: 8300000, guid: d5f259dba1134c74188c6821ffac670f, type: 3}
+    group: 2
+    priority: 110
+    volume: {x: 0.65, y: 0.85}
+    pitch: {x: 0.96, y: 1.04}
+    cooldown: 0.05
+    spatial: 1
+    maxDistance: 35
+    duckSeconds: 0
+    optionalVoice: 0
+  - id: skill.wind
+    clips:
+    - {fileID: 8300000, guid: a757a826ce8182a4ea00e77557ff3b9d, type: 3}
+    - {fileID: 8300000, guid: e160786c36d2bc949bb4921ec413755e, type: 3}
+    group: 2
+    priority: 110
+    volume: {x: 0.65, y: 0.85}
+    pitch: {x: 0.96, y: 1.04}
+    cooldown: 0.05
+    spatial: 1
+    maxDistance: 35
+    duckSeconds: 0
+    optionalVoice: 0
+  - id: skill.earth
+    clips:
+    - {fileID: 8300000, guid: fb26b99711992964db59795408f2aed6, type: 3}
+    - {fileID: 8300000, guid: 8e9705869ddd6c44f85be377ae395836, type: 3}
+    group: 2
+    priority: 110
+    volume: {x: 0.65, y: 0.85}
+    pitch: {x: 0.96, y: 1.04}
+    cooldown: 0.05
+    spatial: 1
+    maxDistance: 35
+    duckSeconds: 0
+    optionalVoice: 0
+  - id: skill.light
+    clips:
+    - {fileID: 8300000, guid: 28f1130554350ed4795e2b13d2ac47f4, type: 3}
+    - {fileID: 8300000, guid: 013f34082d886634c8916f5fa4f69a3b, type: 3}
+    group: 2
+    priority: 110
+    volume: {x: 0.65, y: 0.85}
+    pitch: {x: 0.96, y: 1.04}
+    cooldown: 0.05
+    spatial: 1
+    maxDistance: 35
+    duckSeconds: 0
+    optionalVoice: 0
+  - id: skill.shadow
+    clips:
+    - {fileID: 8300000, guid: 98f89b91836e60749a779744c9a8361d, type: 3}
+    - {fileID: 8300000, guid: bc6e75324c3efba42a01d594931da64a, type: 3}
+    group: 2
+    priority: 110
+    volume: {x: 0.65, y: 0.85}
+    pitch: {x: 0.96, y: 1.04}
+    cooldown: 0.05
+    spatial: 1
+    maxDistance: 35
+    duckSeconds: 0
+    optionalVoice: 0
+  - id: skill.space
+    clips:
+    - {fileID: 8300000, guid: 7b04d6f7d77371447b8caa958a43f34c, type: 3}
+    - {fileID: 8300000, guid: c7294731f582e1243a5a39c131a615bf, type: 3}
+    group: 2
+    priority: 110
+    volume: {x: 0.65, y: 0.85}
+    pitch: {x: 0.96, y: 1.04}
+    cooldown: 0.05
+    spatial: 1
+    maxDistance: 35
+    duckSeconds: 0
+    optionalVoice: 0
+  - id: skill.neutral
+    clips:
+    - {fileID: 8300000, guid: 3f8ba3dc3a5864245910bc508c865c63, type: 3}
+    - {fileID: 8300000, guid: bebe1a1d0d1d60842ac28c33883faf5f, type: 3}
+    group: 2
+    priority: 110
+    volume: {x: 0.65, y: 0.85}
+    pitch: {x: 0.96, y: 1.04}
+    cooldown: 0.05
+    spatial: 1
+    maxDistance: 35
+    duckSeconds: 0
+    optionalVoice: 0
+  - id: skill.awakened
+    clips:
+    - {fileID: 8300000, guid: f93104f35b4a5ca41a094efbb0c7dcf3, type: 3}
+    - {fileID: 8300000, guid: fe00522bbd7137a4e9903f8120ca6ddc, type: 3}
+    group: 2
+    priority: 110
+    volume: {x: 0.65, y: 0.85}
+    pitch: {x: 0.96, y: 1.04}
+    cooldown: 0.05
+    spatial: 1
+    maxDistance: 35
+    duckSeconds: 1.2
+    optionalVoice: 0
+  - id: mission.enter
+    clips:
+    - {fileID: 8300000, guid: ddc0c7c667d4e0142a688e26d8e9ae94, type: 3}
+    - {fileID: 8300000, guid: c708519d17b50774581c823435fbff40, type: 3}
+    group: 2
+    priority: 110
+    volume: {x: 0.65, y: 0.85}
+    pitch: {x: 0.96, y: 1.04}
+    cooldown: 0.05
+    spatial: 0
+    maxDistance: 35
+    duckSeconds: 0
+    optionalVoice: 0
+  - id: mission.progress
+    clips:
+    - {fileID: 8300000, guid: c2fe76498bab66a468546e4d300a0f03, type: 3}
+    - {fileID: 8300000, guid: ed3840c5ef9fb234b883abecc7a18136, type: 3}
+    group: 2
+    priority: 110
+    volume: {x: 0.65, y: 0.85}
+    pitch: {x: 0.96, y: 1.04}
+    cooldown: 2
+    spatial: 0
+    maxDistance: 35
+    duckSeconds: 0
+    optionalVoice: 0
+  - id: mission.victory
+    clips:
+    - {fileID: 8300000, guid: 4289c8d3d9e23014eb49e9044edd1e0b, type: 3}
+    - {fileID: 8300000, guid: 8cd4616ab1e0344408ba86e12995ec0a, type: 3}
+    group: 2
+    priority: 110
+    volume: {x: 0.65, y: 0.85}
+    pitch: {x: 0.96, y: 1.04}
+    cooldown: 0.05
+    spatial: 0
+    maxDistance: 35
+    duckSeconds: 0
+    optionalVoice: 0
+  - id: mission.defeat
+    clips:
+    - {fileID: 8300000, guid: 52ada62d1f1261b43aadc145361ecbdb, type: 3}
+    - {fileID: 8300000, guid: 45bae4627f04908409605f66d375c789, type: 3}
+    group: 2
+    priority: 110
+    volume: {x: 0.65, y: 0.85}
+    pitch: {x: 0.96, y: 1.04}
+    cooldown: 0.05
+    spatial: 0
+    maxDistance: 35
+    duckSeconds: 0
+    optionalVoice: 0
+  - id: summon.portal
+    clips:
+    - {fileID: 8300000, guid: 6b51f00ad830c3442a9dbfd49825f725, type: 3}
+    - {fileID: 8300000, guid: 9979c08db59499447b236a13e70ea342, type: 3}
+    group: 2
+    priority: 110
+    volume: {x: 0.65, y: 0.85}
+    pitch: {x: 0.96, y: 1.04}
+    cooldown: 0.05
+    spatial: 0
+    maxDistance: 35
+    duckSeconds: 1.2
+    optionalVoice: 0
+  - id: summon.bronze
+    clips:
+    - {fileID: 8300000, guid: b6e4b28f14690484c8aeedd2fbc42de3, type: 3}
+    - {fileID: 8300000, guid: 2fb627b85a9ae2d4d96eb8cd4401ffc4, type: 3}
+    group: 2
+    priority: 110
+    volume: {x: 0.65, y: 0.85}
+    pitch: {x: 0.96, y: 1.04}
+    cooldown: 0.05
+    spatial: 0
+    maxDistance: 35
+    duckSeconds: 1.2
+    optionalVoice: 0
+  - id: summon.silver
+    clips:
+    - {fileID: 8300000, guid: 2eb6d6b9ee6d76f4793a15a11126487c, type: 3}
+    - {fileID: 8300000, guid: 74ec433e7f2360b47aabc1dc02adaf62, type: 3}
+    group: 2
+    priority: 110
+    volume: {x: 0.65, y: 0.85}
+    pitch: {x: 0.96, y: 1.04}
+    cooldown: 0.05
+    spatial: 0
+    maxDistance: 35
+    duckSeconds: 1.2
+    optionalVoice: 0
+  - id: summon.gold
+    clips:
+    - {fileID: 8300000, guid: cedaa2f7948d5394bbc8ccbe80c04b30, type: 3}
+    - {fileID: 8300000, guid: fa1152be8e34ad84e8192311511dfe59, type: 3}
+    group: 2
+    priority: 110
+    volume: {x: 0.65, y: 0.85}
+    pitch: {x: 0.96, y: 1.04}
+    cooldown: 0.05
+    spatial: 0
+    maxDistance: 35
+    duckSeconds: 1.2
+    optionalVoice: 0
+  - id: summon.diamond
+    clips:
+    - {fileID: 8300000, guid: 58d8bb61f6225334dbbaa76100f491c7, type: 3}
+    - {fileID: 8300000, guid: 37f54fc375f6b024cbbe447b21b8cbc8, type: 3}
+    group: 2
+    priority: 110
+    volume: {x: 0.65, y: 0.85}
+    pitch: {x: 0.96, y: 1.04}
+    cooldown: 0.05
+    spatial: 0
+    maxDistance: 35
+    duckSeconds: 1.2
+    optionalVoice: 0
+  - id: craft.hammer
+    clips:
+    - {fileID: 8300000, guid: 53b6cb1bcc5448c44b77b583aca69a9d, type: 3}
+    - {fileID: 8300000, guid: c6cdd570a8743414684660057a2f18d4, type: 3}
+    group: 2
+    priority: 110
+    volume: {x: 0.65, y: 0.85}
+    pitch: {x: 0.96, y: 1.04}
+    cooldown: 0.05
+    spatial: 0
+    maxDistance: 35
+    duckSeconds: 0
+    optionalVoice: 0
+  - id: craft.rhythm-beat
+    clips:
+    - {fileID: 8300000, guid: 919ec87816c60ff49b77b331811bae0f, type: 3}
+    - {fileID: 8300000, guid: e70df16b3edfd164980d6cfee8092bab, type: 3}
+    group: 2
+    priority: 110
+    volume: {x: 0.65, y: 0.85}
+    pitch: {x: 0.96, y: 1.04}
+    cooldown: 0.05
+    spatial: 0
+    maxDistance: 35
+    duckSeconds: 0
+    optionalVoice: 0
+  - id: craft.rhythm-good
+    clips:
+    - {fileID: 8300000, guid: 798221c1c6b835f43896747a6d0746e4, type: 3}
+    - {fileID: 8300000, guid: fe78cef7c953800468e644e2651e7a62, type: 3}
+    group: 2
+    priority: 110
+    volume: {x: 0.65, y: 0.85}
+    pitch: {x: 0.96, y: 1.04}
+    cooldown: 0.05
+    spatial: 0
+    maxDistance: 35
+    duckSeconds: 0
+    optionalVoice: 0
+  - id: craft.rhythm-bad
+    clips:
+    - {fileID: 8300000, guid: 8b9d839d92c19024a8d7f3aaf386b652, type: 3}
+    - {fileID: 8300000, guid: ec0e1faa5e95c04428226a44da54cc64, type: 3}
+    group: 2
+    priority: 110
+    volume: {x: 0.65, y: 0.85}
+    pitch: {x: 0.96, y: 1.04}
+    cooldown: 0.05
+    spatial: 0
+    maxDistance: 35
+    duckSeconds: 0
+    optionalVoice: 0
+  - id: craft.success
+    clips:
+    - {fileID: 8300000, guid: 4b22255c5432ec6459fdd46fb802ff0e, type: 3}
+    - {fileID: 8300000, guid: 1d21f91b799502640a766046979dc84b, type: 3}
+    group: 2
+    priority: 110
+    volume: {x: 0.65, y: 0.85}
+    pitch: {x: 0.96, y: 1.04}
+    cooldown: 0.05
+    spatial: 0
+    maxDistance: 35
+    duckSeconds: 0
+    optionalVoice: 0
+  - id: craft.excellent
+    clips:
+    - {fileID: 8300000, guid: 5bcf61af06a1f1341928b5a1d720afc1, type: 3}
+    - {fileID: 8300000, guid: 510636e64fa1ea641a5772d7e20b1d7b, type: 3}
+    group: 2
+    priority: 110
+    volume: {x: 0.65, y: 0.85}
+    pitch: {x: 0.96, y: 1.04}
+    cooldown: 0.05
+    spatial: 0
+    maxDistance: 35
+    duckSeconds: 0
+    optionalVoice: 0
+  - id: craft.failure
+    clips:
+    - {fileID: 8300000, guid: 716ff5aa49db04c489831a2f9168b79d, type: 3}
+    - {fileID: 8300000, guid: 4962831656e3b884caddf3962497a294, type: 3}
+    group: 2
+    priority: 110
+    volume: {x: 0.65, y: 0.85}
+    pitch: {x: 0.96, y: 1.04}
+    cooldown: 0.05
+    spatial: 0
+    maxDistance: 35
+    duckSeconds: 0
+    optionalVoice: 0
+  - id: kitchen.prepare
+    clips:
+    - {fileID: 8300000, guid: c5ac0317c125ff543abcd603e91b4c97, type: 3}
+    - {fileID: 8300000, guid: 93eca6aa5da47d747b6936c433cc88dd, type: 3}
+    group: 2
+    priority: 110
+    volume: {x: 0.65, y: 0.85}
+    pitch: {x: 0.96, y: 1.04}
+    cooldown: 0.05
+    spatial: 0
+    maxDistance: 35
+    duckSeconds: 0
+    optionalVoice: 0
+  - id: building.complete
+    clips:
+    - {fileID: 8300000, guid: 89fdbd581bb705d448097f16a2cc40c8, type: 3}
+    - {fileID: 8300000, guid: 613a798c8c8e7324aa09dc26630a89d4, type: 3}
+    group: 2
+    priority: 110
+    volume: {x: 0.65, y: 0.85}
+    pitch: {x: 0.96, y: 1.04}
+    cooldown: 0.05
+    spatial: 0
+    maxDistance: 35
+    duckSeconds: 0
+    optionalVoice: 0
+  - id: building.upgrade
+    clips:
+    - {fileID: 8300000, guid: 4416cac60e9c3e14180771f955a06df8, type: 3}
+    - {fileID: 8300000, guid: 0bee294910924dd43a0abccac6083981, type: 3}
+    group: 2
+    priority: 110
+    volume: {x: 0.65, y: 0.85}
+    pitch: {x: 0.96, y: 1.04}
+    cooldown: 0.05
+    spatial: 0
+    maxDistance: 35
+    duckSeconds: 0
+    optionalVoice: 0
+  - id: tutorial.complete
+    clips:
+    - {fileID: 8300000, guid: 0deb32696229f7b478c7d7e456b4111a, type: 3}
+    - {fileID: 8300000, guid: c05b2885960a276459e4b74470eade10, type: 3}
+    group: 2
+    priority: 110
+    volume: {x: 0.65, y: 0.85}
+    pitch: {x: 0.96, y: 1.04}
+    cooldown: 0.05
+    spatial: 0
+    maxDistance: 35
+    duckSeconds: 0
+    optionalVoice: 0
+  - id: achievement.unlock
+    clips:
+    - {fileID: 8300000, guid: 0d7c92f079d487943a09a85176d4b24e, type: 3}
+    - {fileID: 8300000, guid: 89699b7886d74d1478d21eb8e6fc7663, type: 3}
+    group: 2
+    priority: 110
+    volume: {x: 0.65, y: 0.85}
+    pitch: {x: 0.96, y: 1.04}
+    cooldown: 0.05
+    spatial: 0
+    maxDistance: 35
+    duckSeconds: 0
+    optionalVoice: 0
+  - id: divine.blessing
+    clips:
+    - {fileID: 8300000, guid: b615ab2f1977b5848a7a06dd069cd1d2, type: 3}
+    - {fileID: 8300000, guid: 62e0a4ab3d6bb384fb1c23fe259d75bf, type: 3}
+    group: 2
+    priority: 24
+    volume: {x: 0.65, y: 0.85}
+    pitch: {x: 0.96, y: 1.04}
+    cooldown: 0.05
+    spatial: 0
+    maxDistance: 35
+    duckSeconds: 1.2
+    optionalVoice: 0
+  - id: ambience.nexus
+    clips:
+    - {fileID: 8300000, guid: d57fc9a86d2bfdd419b321f0ae625e42, type: 3}
+    group: 5
+    priority: 110
+    volume: {x: 0.65, y: 0.85}
+    pitch: {x: 0.96, y: 1.04}
+    cooldown: 0.05
+    spatial: 0
+    maxDistance: 35
+    duckSeconds: 0
+    optionalVoice: 0
+  - id: ambience.wind
+    clips:
+    - {fileID: 8300000, guid: b30ac9868a72eb045853a205193d231f, type: 3}
+    group: 5
+    priority: 110
+    volume: {x: 0.65, y: 0.85}
+    pitch: {x: 0.96, y: 1.04}
+    cooldown: 0.05
+    spatial: 0
+    maxDistance: 35
+    duckSeconds: 0
+    optionalVoice: 0
+  - id: ambience.rain
+    clips:
+    - {fileID: 8300000, guid: 9b9dadfba8ecb67469d398f52df0aa64, type: 3}
+    group: 5
+    priority: 110
+    volume: {x: 0.65, y: 0.85}
+    pitch: {x: 0.96, y: 1.04}
+    cooldown: 0.05
+    spatial: 0
+    maxDistance: 35
+    duckSeconds: 0
+    optionalVoice: 0
+  - id: ambience.storm
+    clips:
+    - {fileID: 8300000, guid: 7ac7ca31b922ecc4d825700668cfb01a, type: 3}
+    group: 5
+    priority: 110
+    volume: {x: 0.65, y: 0.85}
+    pitch: {x: 0.96, y: 1.04}
+    cooldown: 0.05
+    spatial: 0
+    maxDistance: 35
+    duckSeconds: 0
+    optionalVoice: 0
+  - id: voice.pain
+    clips: []
+    group: 4
+    priority: 110
+    volume: {x: 0.65, y: 0.85}
+    pitch: {x: 0.96, y: 1.04}
+    cooldown: 0.05
+    spatial: 0
+    maxDistance: 35
+    duckSeconds: 0
+    optionalVoice: 1
+  - id: voice.effort
+    clips: []
+    group: 4
+    priority: 110
+    volume: {x: 0.65, y: 0.85}
+    pitch: {x: 0.96, y: 1.04}
+    cooldown: 0.05
+    spatial: 0
+    maxDistance: 35
+    duckSeconds: 0
+    optionalVoice: 1
+  - id: voice.death
+    clips: []
+    group: 4
+    priority: 24
+    volume: {x: 0.65, y: 0.85}
+    pitch: {x: 0.96, y: 1.04}
+    cooldown: 0.05
+    spatial: 0
+    maxDistance: 35
+    duckSeconds: 1.2
+    optionalVoice: 1
+  - id: voice.victory
+    clips: []
+    group: 4
+    priority: 110
+    volume: {x: 0.65, y: 0.85}
+    pitch: {x: 0.96, y: 1.04}
+    cooldown: 0.05
+    spatial: 0
+    maxDistance: 35
+    duckSeconds: 0
+    optionalVoice: 1
+  - id: voice.refusal
+    clips: []
+    group: 4
+    priority: 110
+    volume: {x: 0.65, y: 0.85}
+    pitch: {x: 0.96, y: 1.04}
+    cooldown: 0.05
+    spatial: 0
+    maxDistance: 35
+    duckSeconds: 0
+    optionalVoice: 1
+  music:
+  - {fileID: 8300000, guid: 9535ff7f6a09783408276cedd4f455f7, type: 3}
+  - {fileID: 8300000, guid: 23c5f006246888a43bec4a002a6a07df, type: 3}
+  - {fileID: 8300000, guid: f9509257eb5508645823136e82b454ff, type: 3}
+  - {fileID: 8300000, guid: 3b4dbd9eea934a54794fe25ae32cbab5, type: 3}
+  - {fileID: 8300000, guid: f1fe9da0dea182e4fa270546c9b6390d, type: 3}
+  - {fileID: 8300000, guid: fde9a180d49b64e4780ef992ace28da1, type: 3}
+  - {fileID: 8300000, guid: 8053337356a08fd468d7b5b3982069dd, type: 3}
+  - {fileID: 8300000, guid: d0b70ac30893bff42aa29b5accc19d52, type: 3}
+  - {fileID: 8300000, guid: cf98d19875610a9468d5c220f2e9d45b, type: 3}
+  - {fileID: 8300000, guid: ad26910e31ff82d4699942d9430c35c6, type: 3}
+  - {fileID: 8300000, guid: 1fa2ae7f76ad89544b5c338a01a5879e, type: 3}
+  - {fileID: 8300000, guid: 312881f2670644848af7a4ce66d59eee, type: 3}
+  desktopVoices: 24
+  mobileVoices: 12
+  maxDecodedClipBytes: 8388608
+  bpm: 120
+  crossfadeSeconds: 1.5
+  duckDb: -9

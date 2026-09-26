@@ -17,6 +17,7 @@ public sealed class GameSaveData
 {
     public const int LatestVersion = 41;
     public int saveVersion = LatestVersion;
+    public GameAudioPreferences audioPreferences;
     // Presentation preferences are additive: old v41 saves retain every campaign field.
     public string uiLanguage = "pt-BR";
     public int accessibilityFontPercent = 100;
@@ -142,6 +143,7 @@ public sealed class GameSaveData
     public void Upgrade()
     {
         int loadedVersion = saveVersion;
+        if (audioPreferences != null) audioPreferences.Sanitize();
         if (string.IsNullOrWhiteSpace(uiLanguage)) uiLanguage = "pt-BR";
         if (!accessibilityInitialized) { accessibilitySubtitles = true; accessibilityInitialized = true; }
         accessibilityFontPercent = accessibilityFontPercent == 0 ? 100 : Math.Max(80, Math.Min(150, accessibilityFontPercent));

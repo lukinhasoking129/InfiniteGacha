@@ -33,10 +33,7 @@ public sealed partial class NexusStartupUI
         subtitlesCaption = CaptionButton("Subtitles", font, 0.06f, 0.23f, 0.47f, 0.33f,
             () => { PlayerAccessibility.SetSubtitles(!PlayerAccessibility.Subtitles); RefreshSettings(); });
 
-        volumeCaption = CreateText("Volume", settingsPanel.transform, font, "", new Vector2(0.62f, 0.75f), new Vector2(0.84f, 0.85f), 15);
-        volumeCaption.alignment = TextAnchor.MiddleCenter;
-        CreateButton("VolumeDown", settingsPanel.transform, font, "−", 0.53f, 0.75f, 0.62f, 0.85f, () => ChangeVolume(-0.1f));
-        CreateButton("VolumeUp", settingsPanel.transform, font, "+", 0.84f, 0.75f, 0.93f, 0.85f, () => ChangeVolume(0.1f));
+        volumeCaption = CaptionButton("AudioSettings", font, 0.53f, 0.75f, 0.93f, 0.85f, OpenAudioSettings);
         touchCaption = CaptionButton("TouchSize", font, 0.53f, 0.62f, 0.93f, 0.72f,
             () => { int next = PlayerAccessibility.TouchButtonPercent + 10; PlayerAccessibility.SetTouchButtonPercent(next > 150 ? 80 : next); RefreshSettings(); });
         testModeButton = CreateButton("TestMode", settingsPanel.transform, font, "", 0.53f, 0.49f, 0.93f, 0.59f, ToggleTestMode);
@@ -54,6 +51,7 @@ public sealed partial class NexusStartupUI
             () => { GameQualityProfile.Cycle(); RefreshSettings(); });
         CreateButton("Back", settingsPanel.transform, font, GameText.Get("startup.back"),
             0.34f, 0.055f, 0.66f, 0.155f, ToggleSettings);
+        BuildAudioSettings(font);
         RefreshSettings();
         settingsPanel.SetActive(false);
     }

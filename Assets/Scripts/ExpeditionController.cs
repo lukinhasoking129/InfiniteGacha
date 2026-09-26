@@ -14,6 +14,8 @@ public sealed class ExpeditionController : MonoBehaviour
     public string LastMessage { get; private set; } = "Prepare a equipe e escolha como deseja combater.";
     public MissionRun Run => playbackRun ?? GameSaveService.Current.activeMission;
     public bool ArenaOpen => arena != null && arena.Visible;
+    public Camera AudioCamera => arena == null ? null : arena.AudioCamera;
+    public Vector3 AudioPosition(string id) => arena == null ? Vector3.zero : arena.AudioPosition(id);
     public bool SimulationPaused => paused;
     public bool IsReplayPlayback => playbackRun != null;
     public bool ReplayFinished => replayFinished;

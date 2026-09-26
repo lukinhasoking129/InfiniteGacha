@@ -18,6 +18,7 @@ public static class V048MobileBuild
     {
         try
         {
+            AudioBuildPreparation.Prepare();
             V048MobileChecks.ValidateAll();
             PlayerSettings.bundleVersion = GachaUI.UiVersion;
             PlayerSettings.SetScriptingBackend(NamedBuildTarget.Android, ScriptingImplementation.IL2CPP);
@@ -50,6 +51,7 @@ public static class V048MobileBuild
     {
         try
         {
+            AudioBuildPreparation.Prepare();
             if (!BuildPipeline.IsBuildTargetSupported(BuildTargetGroup.iOS, BuildTarget.iOS))
                 throw new InvalidOperationException("iOS Build Support não instalado neste Unity; exportação Xcode indisponível no host atual.");
             V048MobileChecks.ValidateAll();

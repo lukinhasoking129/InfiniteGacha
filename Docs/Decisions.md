@@ -294,3 +294,54 @@ Estas entradas são **proposta — aguardando aprovação do dono**; não consti
   Android, Mac, conta Apple Developer ou iOS; iOS **[não validado em dispositivo]**.
   Nenhum pacote novo. Builds e capturas não certificam FPS, áudio perceptivo,
   dp físico, notch ou temperatura.
+
+### 2026-09-26 — P12: áudio original e desacoplado
+
+- **Decisão:** AudioMixer nativo, catálogo ScriptableObject e pool limitado;
+  nenhum pacote novo. Música crossfade equal-power no grid 120 BPM, não stems
+  de compositor inexistentes. **Alternativa descartada:** sources novos por
+  golpe ou PlayOneShot sem orçamento.
+- **Decisão:** gerar WAVs originais por ondas/ruído/envelopes em Editor. Eles
+  são placeholders e devem ser substituídos por áudio original encomendado.
+  **Alternativa descartada:** baixar áudio não licenciado ou fingir dublagem.
+- **Decisão:** áudio é consumidor de GameEventBus; passos e condição das armas
+  vêm de observação read-only das views. RNG sonoro privado, nenhum consumo da
+  seed de campanha; replays preservados. **Alternativa descartada:** sons
+  dentro de MissionSimulation ou mexer em dano para sincronizar impactos.
+- **Decisão:** volumes aditivos no save 41; sentinel initialized permite migrar
+  volume PlayerPrefs antigo mesmo quando JsonUtility cria um objeto ausente.
+  **Alternativa descartada:** aumentar formato/resetar progresso por preferências.
+- **Decisão:** não implementar Salão de Memórias, conquistas nem missão nova
+  do andar 20 para disparar som. Catálogo/hook preparado e limitação explícita.
+  **Alternativa descartada:** ampliar mecânicas fora do prompt.
+- **Decisão:** Nexus sem relógio visual próprio usa hora local apenas para
+  música dia/noite. Nenhuma regra/clima/recompensa usa essa hora.
+- **Decisão:** ADPCM para curtos, Vorbis Streaming para loops, mono22.050Hz,
+  orçamento de clips curtos8MiB. Backend e buffers precisam de medição real.
+- **Decisão:** criação do mixer usa API de autoria via reflexão só no Editor,
+  verificada no [código oficial Unity2022.3](https://github.com/Unity-Technologies/UnityCsReference/blob/2022.3/Editor/Mono/Audio/Mixer/Bindings/AudioMixerController.cs).
+  Player não usa reflexão nem gera código em runtime.
+- **Decisão:** pausa/foco/configuração de áudio retomam loops sem repetir
+  one-shots. iOS usa [stopAudioOutputOnMute](https://docs.unity3d.com/2022.3/Documentation/ScriptReference/AudioSettings.Mobile-stopAudioOutputOnMute.html);
+  Android consulta ringer mode sem nova permissão. Sem dispositivos disponíveis:
+  Android não certificado; iOS **[não validado em dispositivo]**.
+- **Decisão:** preparar as configurações existentes do ShaderGraph antes do
+  BuildPipeline e validar novamente no preprocessador. Depois de recompilar ou
+  trocar o alvo, o ShaderGraph 14.0.12 reportou um singleton já existente. A
+  primeira tentativa de apenas consultar o getter no preprocessador foi
+  insuficiente; a preparação passou a reaproveitar o objeto nativo já carregado
+  e recompor seu cache estático, sem destruir objetos nem escolher entre
+  duplicatas. O AAB expôs uma segunda ocorrência com cache vazio: nesse caso,
+  criar uma instância nativa e restaurar os três inteiros do arquivo existente,
+  sem usar o getter que carregava instâncias duplicadas. Teste de idempotência
+  e arquivo preservado incluído. Reflexão somente no Editor; nenhum shader, PackageCache ou
+  ProjectSettings é reescrito manualmente. Erros não são filtrados e mais de
+  uma instância aborta a preparação. **Alternativa descartada:** apagar Library,
+  editar o pacote gerado ou ignorar totalErrors no relatório. Referência de
+  lifecycle: [ScriptableSingleton Unity 2022.3](https://github.com/Unity-Technologies/UnityCsReference/blob/2022.3/Editor/Mono/ScriptableSingleton.cs).
+- **Decisão:** o emissor instalado no tema publica apenas AudioCueRequested,
+  não um segundo UiClick. Os builders preexistentes continuam donos do fato
+  de interface; ambos compartilham o mesmo mapeamento/cooldown sonoro. Testes
+  verificam um fato e um som por gesto de um botão já instrumentado.
+  **Alternativa descartada:** duplicar eventos e confiar somente no cooldown,
+  o que poluiria futuros consumidores de tutorial/telemetria.

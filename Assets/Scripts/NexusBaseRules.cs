@@ -382,6 +382,7 @@ public static class NexusBaseRules
         SyncFacilityLevel(save, placed);
         message = definition.name + " construída por " + definition.buildCost + " materiais e " +
             definition.buildGemCost + " gemas.";
+        GameEventBus.Publish(new BuildingCompleted());
         return true;
     }
 

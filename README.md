@@ -1,4 +1,10 @@
-# Pick Me Up Infinite Gacha — v0.51.0
+# Pick Me Up Infinite Gacha — v0.52.0
+
+v0.52.0 introduz áudio offline P12: mixer, seis volumes persistidos, pool com
+prioridades, música por contexto e reações textuais. Os WAVs são placeholders
+originais gerados no Editor, não áudio artístico final. Consulte
+`RELEASE_NOTES-v0.52.0.md`, `Docs/Audio/AUDIO_BIBLE.md` e
+`Docs/0.52.0/CHECKLIST.md`. Testes reais de áudio em celulares continuam pendentes.
 
 v0.51.0 adiciona a cerimônia de invocação P23, cartas viráveis, taxas reais,
 histórico de 100 resultados, álbum e identidades de destaque por arco.

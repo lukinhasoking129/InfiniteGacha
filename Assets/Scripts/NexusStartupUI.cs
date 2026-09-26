@@ -23,7 +23,7 @@ public sealed partial class NexusStartupUI : MonoBehaviour
         hadSave = existingSave;
         Build(canvas.transform, ui.gemsText.font);
         GameText.Changed += RefreshLanguage;
-        AudioListener.volume = Mathf.Clamp01(PlayerPrefs.GetFloat(VolumeKey, 0.8f));
+        GameAudioPreferences.Ensure(GameSaveService.Current, PlayerPrefs.GetFloat(VolumeKey, 0.8f));
         RefreshVolume();
 
         if (PlayerPrefs.GetInt(AutoEnterKey, 0) == 1)
@@ -88,6 +88,7 @@ public sealed partial class NexusStartupUI : MonoBehaviour
 
     void Update()
     {
+        UpdateAudioSettingsSave();
         UpdateKeyCapture();
         if (resetArmed && Time.unscaledTime > resetDeadline)
         {
@@ -142,15 +143,17 @@ public sealed partial class NexusStartupUI : MonoBehaviour
 
     void ChangeVolume(float amount)
     {
-        AudioListener.volume = Mathf.Clamp01(AudioListener.volume + amount);
-        PlayerPrefs.SetFloat(VolumeKey, AudioListener.volume);
-        PlayerPrefs.Save();
+        var prefs = GameAudioPreferences.Ensure(GameSaveService.Current);
+        prefs.master = Mathf.Clamp01(prefs.master + amount);
+        GameEventBus.Publish(new AudioPreferencesChanged());
+        GameSaveService.Save();
         RefreshVolume();
     }
 
     void RefreshVolume()
     {
-        if (volumeCaption != null) volumeCaption.text = GameText.Get("settings.volume", GameText.Arg("value", Mathf.RoundToInt(AudioListener.volume * 100f)));
+        if (volumeCaption != null) volumeCaption.text = GameText.Get("audio.open", GameText.Arg("value", Mathf.RoundToInt(GameAudioPreferences.Ensure(GameSaveService.Current).master * 100f)));
+        RefreshAudioSettings();
     }
 
     void ToggleTestMode()
@@ -233,6 +236,7 @@ public sealed partial class NexusStartupUI : MonoBehaviour
         button.targetGraphic = image;
         button.navigation = new Navigation { mode = Navigation.Mode.None };
         button.onClick.AddListener(action);
+        button.onClick.AddListener(() => GameEventBus.Publish(new UiClick(objectName)));
         Text caption = CreateText("Label", rect, font, value, new Vector2(0.03f, 0.05f), new Vector2(0.97f, 0.95f), 15);
         caption.alignment = TextAnchor.MiddleCenter;
         caption.fontStyle = FontStyle.Bold;

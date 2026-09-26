@@ -300,6 +300,8 @@ public sealed partial class NexusNavigationUI
         if (!craftingGameRunning || craftingSession == null || Time.unscaledTime < craftingRevealUntil) return;
         bool rhythmWindow = craftingSession.minigame != CraftingMinigameType.RhythmTrial ||
             Mathf.Abs(Time.unscaledTime - craftingNextBeat) <= 0.34f;
+        GameEventBus.Publish(new CraftingAudioFeedback(craftingProgress < craftingSession.solution.Length &&
+            ExpectedCraftingSymbol(craftingProgress) == symbol && rhythmWindow, craftingSession.minigame == CraftingMinigameType.RhythmTrial));
         if (craftingProgress < craftingSession.solution.Length && ExpectedCraftingSymbol(craftingProgress) == symbol && rhythmWindow)
         {
             craftingProgress++;
@@ -334,6 +336,7 @@ public sealed partial class NexusNavigationUI
 
     void UpdateCraftingMinigame()
     {
+        ObserveCraftingAudio();
         if (!craftingGameRunning || craftingSession == null) return;
         float remaining = craftingDeadline - Time.unscaledTime;
         craftingTimer.text = "TEMPO " + Mathf.Max(0, remaining).ToString("0.0") + "s";

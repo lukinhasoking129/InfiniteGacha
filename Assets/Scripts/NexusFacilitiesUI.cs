@@ -16,6 +16,7 @@ public sealed partial class NexusNavigationUI
     GameObject nexusBasePanel;
     GameObject constructionCatalogPanel, baseContextPanel, baseEditPanel, baseHeroCardPanel, demolitionConfirmPanel;
     NexusWorldView nexusWorldView;
+    public NexusWorldView AudioWorldView => nexusWorldView;
     Text baseTitle, baseToast, baseContextTitle, baseContextDetails, baseEditStatus, baseHeroName, baseHeroSummary;
     ScrollRect constructionCatalogScroll;
     RectTransform constructionCatalogRows;
@@ -347,7 +348,8 @@ public sealed partial class NexusNavigationUI
         if (selected != null && selected.type == NexusBuildingType.Refectory)
         {
             string mealMessage;
-            if (NexusEconomyRules.TryCookMeal(GameSaveService.Current, out mealMessage)) GameSaveService.Save();
+            if (NexusEconomyRules.TryCookMeal(GameSaveService.Current, out mealMessage))
+            { GameSaveService.Save(); GameEventBus.Publish(new KitchenPrepared()); }
             OnBaseFeedback(mealMessage);
             return;
         }

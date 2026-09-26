@@ -1,6 +1,9 @@
 <linker>
   <assembly fullname="Assembly-CSharp">
     <type fullname="GameSaveData" preserve="all" />
+    <type fullname="GameAudioPreferences" preserve="all" />
+    <type fullname="GameAudioCatalog" preserve="all" />
+    <type fullname="GameAudioCue" preserve="all" />
     <type fullname="HeroInstance" preserve="all" />
     <type fullname="MissionRun" preserve="all" />
     <type fullname="MissionReplayRecord" preserve="all" />
