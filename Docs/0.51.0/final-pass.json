@@ -1,0 +1,32 @@
+﻿[
+    {
+        "Method":  "V0454GoldenMasterChecks.RunBatch",
+        "Mode":  "golden",
+        "ExitCode":  0,
+        "Log":  "C:\\Users\\Usuario\\Documents\\Projetos\\Unity\\Infinite Gacha\\InfiniteGacha\\Logs\\p23-final-golden.log"
+    },
+    {
+        "Method":  "V051DomainChecks.RunBatch",
+        "Mode":  "domain",
+        "ExitCode":  0,
+        "Log":  "C:\\Users\\Usuario\\Documents\\Projetos\\Unity\\Infinite Gacha\\InfiniteGacha\\Logs\\p23-final-domain.log"
+    },
+    {
+        "Method":  "V051PlayModeChecks.RunBatch",
+        "Mode":  "desktop",
+        "ExitCode":  0,
+        "Log":  "C:\\Users\\Usuario\\Documents\\Projetos\\Unity\\Infinite Gacha\\InfiniteGacha\\Logs\\p23-final-desktop.log"
+    },
+    {
+        "Method":  "V051PlayModeChecks.RunBatch",
+        "Mode":  "touch",
+        "ExitCode":  0,
+        "Log":  "C:\\Users\\Usuario\\Documents\\Projetos\\Unity\\Infinite Gacha\\InfiniteGacha\\Logs\\p23-final-touch.log"
+    },
+    {
+        "Method":  "InfiniteGachaBuild.BuildWindowsBatch",
+        "Mode":  "windows-build",
+        "ExitCode":  0,
+        "Log":  "C:\\Users\\Usuario\\Documents\\Projetos\\Unity\\Infinite Gacha\\InfiniteGacha\\Logs\\p23-final-windows-build.log"
+    }
+]

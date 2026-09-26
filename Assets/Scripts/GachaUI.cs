@@ -9,7 +9,7 @@ using UnityEngine.UI;
 /// Para evitar que objetos 3D sejam instanciados "no fundo" do mundo, a flag
 /// enableWorldPreviews está desativada por padrão. Se quiser reativar previews em world space,
 /// marque enableWorldPreviews = true no Inspector (mas atenção: isso volta a instanciar objetos na cena).
-public class GachaUI : MonoBehaviour
+public partial class GachaUI : MonoBehaviour
 {
     [Header("Managers & Data")]
     public GachaSystem gacha;
@@ -52,7 +52,7 @@ public class GachaUI : MonoBehaviour
     public NexusStartupUI StartupUI { get; private set; }
     public PartyManager Party { get; private set; }
     public ExpeditionController Expedition { get; private set; }
-    public const string UiVersion = "0.50.0";
+    public const string UiVersion = "0.51.0";
 
     void OnApplicationPause(bool paused)
     {
@@ -88,6 +88,7 @@ public class GachaUI : MonoBehaviour
 
         ConfigurePrototypeStyle();
         Canvas rootCanvas = gemsText != null ? gemsText.GetComponentInParent<Canvas>() : null;
+        InitializeSummonExperience(rootCanvas);
         if (rootCanvas != null)
         {
             equipmentSummonUI = gameObject.AddComponent<EquipmentSummonUI>();
@@ -472,6 +473,7 @@ public class GachaUI : MonoBehaviour
     void ApplyAltarMode()
     {
         bool showHeroes = altarVisible && !equipmentMode;
+        RefreshSummonExperience(showHeroes);
         bool wasVisible = resultsView.gameObject.activeSelf;
         foreach (Button button in pullButtons) button.gameObject.SetActive(showHeroes);
         if (!showHeroes)
@@ -515,6 +517,7 @@ public class GachaUI : MonoBehaviour
 
     void TryPullTier(int count, SummonTier tier)
     {
+        if (Ceremony != null && Ceremony.Busy) return;
         if (currency == null || gacha == null || count <= 0) return;
 
         if (resultsView == null || resultSlotPrefab == null || resultsContainer == null)
@@ -591,6 +594,7 @@ public class GachaUI : MonoBehaviour
         // Se a flag estiver ativa, exibimos também previews world-space (desativado por padrão)
         if (enableWorldPreviews)
             ShowResults3D(results);
+        if (Ceremony != null) Ceremony.Begin(results, () => RefreshSummonExperience(altarVisible && !equipmentMode));
     }
 
     // --- UI: adiciona slots ao container (append) ---

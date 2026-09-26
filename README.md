@@ -1,4 +1,11 @@
-# Pick Me Up Infinite Gacha — v0.50.0
+# Pick Me Up Infinite Gacha — v0.51.0
+
+v0.51.0 adiciona a cerimônia de invocação P23, cartas viráveis, taxas reais,
+histórico de 100 resultados, álbum e identidades de destaque por arco.
+Custos, raridades, magia e garantia compartilhada de 300 são preservados.
+Consulte `RELEASE_NOTES-v0.51.0.md`, `Docs/0.51.0/CHECKLIST.md` e
+`Docs/Economy/GEMAS.md`. A qualidade artística final e aparelhos móveis
+continuam exigindo validação própria.
 
 v0.50.0 inicia a revisão visual P22: tema e prefabs de interface, HUD compacto
 do combate, briefing resumido e solo/cenário estilizados por bioma. A revisão

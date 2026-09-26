@@ -1,0 +1,8 @@
+{
+  "schemaVersion": 1,
+  "banners": [
+    {"id":"frontier-guide","name":"Elian Vesper","origin":"Fronteira de Aurisol","stars":3,"percentWithinRarity":20,"gender":1},
+    {"id":"ashen-watch","name":"Maera Solen","origin":"Vigília das Cinzas","stars":3,"percentWithinRarity":20,"gender":0},
+    {"id":"tidal-path","name":"Ren Orialis","origin":"Costa das Marés","stars":4,"percentWithinRarity":20,"gender":2}
+  ]
+}

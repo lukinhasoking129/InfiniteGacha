@@ -1,4 +1,4 @@
-param([string]$Unity='C:/Program Files/Unity/Hub/Editor/2022.3.62f3/Editor/Unity.exe',[string]$Version='0.50.0',[switch]$SkipBuild,[switch]$RetryFailed)
+param([string]$Unity='C:/Program Files/Unity/Hub/Editor/2022.3.62f3/Editor/Unity.exe',[string]$Version='0.51.0',[switch]$SkipBuild,[switch]$RetryFailed)
 $ErrorActionPreference='Stop'
 $projectRoot=[IO.Path]::GetFullPath((Join-Path $PSScriptRoot '..'))
 $logPrefix='v'+$Version.Replace('.','')
@@ -34,6 +34,7 @@ if($RetryFailed) {
         $extra=''
         if($item.Method -eq 'V048MobilePlayModeChecks.RunBatch'){$extra='-v048TouchTest'}
         if($item.Method -eq 'V050VisualPlayModeChecks.RunBatch' -and $item.Log -like '*visual-touch*'){$extra='-v048TouchTest'}
+        if($item.Method -eq 'V051PlayModeChecks.RunBatch' -and $item.Log -like '*summon-touch*'){$extra='-v048TouchTest'}
         if($item.Method -eq 'ProceduralAvatarBatchChecks.RunBatch'){$extra='-quit'}
         if($item.Method -eq 'V0452PlayModeChecks.RunBatch'){
             $extra="-v0452-performance -performanceQuick -performanceOutput `"$(Join-Path $projectRoot "Docs/$Version")`""
@@ -52,6 +53,9 @@ $suites=@('V0454GoldenMasterChecks.RunBatch','V0460DomainChecks.RunBatch','V0461
     'TutorialGroundRegressionChecks.RunBatch','BattlefieldTextureBatchChecks.CaptureImportedTextures')
 foreach($suite in $suites){Invoke-UnityCheck $suite ($logPrefix+'-'+$suite.Replace('.','-')+'.log')}
 Invoke-UnityCheck 'V050VisualChecks.RunBatch' ($logPrefix+'-visual-checks.log')
+Invoke-UnityCheck 'V051DomainChecks.RunBatch' ($logPrefix+'-summon-domain.log')
+Invoke-UnityCheck 'V051PlayModeChecks.RunBatch' ($logPrefix+'-summon-desktop.log')
+Invoke-UnityCheck 'V051PlayModeChecks.RunBatch' ($logPrefix+'-summon-touch.log') '-v048TouchTest'
 Invoke-UnityCheck 'V050VisualPlayModeChecks.RunBatch' ($logPrefix+'-visual-desktop.log')
 Invoke-UnityCheck 'V050VisualPlayModeChecks.RunBatch' ($logPrefix+'-visual-touch.log') '-v048TouchTest'
 Invoke-UnityCheck 'V048MobilePlayModeChecks.RunBatch' ($logPrefix+'-mobile-playmode.log') '-v048TouchTest'

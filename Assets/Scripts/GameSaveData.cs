@@ -32,6 +32,8 @@ public sealed class GameSaveData
     public int pullsSinceLastLegendary;
     public int advancedPullsSinceLegendary;
     public int totalPulls;
+    public List<SummonHistoryEntry> summonHistory = new List<SummonHistoryEntry>();
+    public List<CollectionEntry> collectionJournal = new List<CollectionEntry>();
     public int randomState;
     public List<HeroInstance> heroes = new List<HeroInstance>();
     public List<EquipmentInstance> equipmentInventory = new List<EquipmentInstance>();
@@ -421,6 +423,7 @@ public sealed class GameSaveData
             TowerRules.EnsureDefinition(this, record);
         }
         if (testMode) TestModeRules.EnsureInfinite(this);
+        SummonJournalRules.Upgrade(this);
         // v2 -> v3 adds an empty party, keeping gems, roster, pity and RNG intact.
         if (saveVersion < LatestVersion) saveVersion = LatestVersion;
     }

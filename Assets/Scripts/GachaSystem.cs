@@ -58,6 +58,7 @@ public class GachaSystem : MonoBehaviour
         GameEventBus.Publish(new SummonStarted(tier, count));
         NexusBuildingState portal = NexusBaseRules.FindFirst(save, NexusBuildingType.Altar);
         int portalLevel = portal == null ? 0 : Mathf.Max(1, portal.level);
+        int initialPity = advancedPullsSinceLegendary;
 
         for (int i = 0; i < count; i++)
         {
@@ -73,6 +74,7 @@ public class GachaSystem : MonoBehaviour
             var occupiedNames = new List<HeroInstance>(save.heroes);
             occupiedNames.AddRange(results);
             heroGenerator.AvoidRepeatedName(hero, occupiedNames, sequence);
+            SummonBannerRules.Apply(save, hero, sequence);
             WorldGenerationRules.AssignRace(save, hero);
             EquipmentGachaRules.GrantStartingEquipment(save, hero, unchecked(random.State ^ sequence * 48611));
             HeroSkillRules.ApplySummonLevelRoll(hero, unchecked(random.State ^ sequence * 65537), tier);
@@ -93,6 +95,7 @@ public class GachaSystem : MonoBehaviour
 
         save.totalPulls += results.Count;
         HeroRelationshipRules.LinkSummonSequence(save, results, random);
+        SummonJournalRules.Record(save, results, tier, initialPity);
         SaveState();
         return results;
     }

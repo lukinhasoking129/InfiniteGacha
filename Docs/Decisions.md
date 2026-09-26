@@ -258,3 +258,39 @@ Estas entradas são **proposta — aguardando aprovação do dono**; não consti
   não simula automaticamente notch e não equivale ao Device Simulator.
   **Alternativa descartada:** certificar aparelho ou zero sobreposição universal
   a partir de um runner que verifica apenas textos e pares críticos.
+
+### 2026-09-26 — P23: cerimônia, transparência e identidade de invocação
+
+- **Decisão:** sortear e salvar a lista completa antes da cerimônia. Portal,
+  câmera de preview, carta, partículas e áudio apenas apresentam os resultados.
+  Pular/virar não chama o RNG nem altera a equipe. **Alternativa descartada:**
+  sortear por clique ou fazer o suspense determinar raridade.
+- **Decisão:** manter `SummonRarityRules`, custos e garantia compartilhada
+  existentes. Mostrar taxas por enumeração dos 10.000 resultados possíveis,
+  incluindo o nível real do Altar e o próximo pull garantido. **Alternativa
+  descartada:** mostrar taxas base estáticas que omitem melhorias da instalação.
+- **Decisão:** catálogo JSON schema 1 em Resources para três identidades
+  originais nomeadas, com chance condicional de 20% somente dentro de sua
+  raridade. Rotação a cada arco de dez andares, ciclando as três identidades.
+  Canal local de seed não consome o RNG da campanha; nenhuma classe/atributo
+  é aumentada pelo banner. **Alternativa descartada:** alterar as taxas de
+  estrelas ou forçar um mago quando o destaque é sorteado. A integração global
+  de WorldBranding/P17 permanece separada; nomes do banner já estão nos dados.
+- **Decisão:** duas listas aditivas no save v41: histórico com limite 100 e
+  coleção persistente de identidades/equipamentos/materiais descobertos.
+  Saves antigos conservam contador e saldos; não fabricar pulls históricos.
+  **Alternativa descartada:** aumentar formato sem necessidade ou reconstruir
+  histórico fictício a partir do inventário atual.
+- **Decisão:** usar o modelo 3D/retrato fixo existente e meshes UI originais
+  para portal/moldura/silhueta; não tocar nos caminhos do proprietário de arte.
+  Áudio sintético original fornece hooks P12, não uma biblioteca final de som.
+  **Alternativa descartada:** baixar assets sem licença/autorização ou chamar
+  o portal em composição UI de cinematografia do Altar no mundo 3D.
+- **Decisão:** projeção econômica por regras com hipótese explícita de dez
+  vitórias/hora. Conquistas ainda não pagam gemas no código: contribuição 0,
+  sem inventar recompensa/telemetria. **Alternativa descartada:** inflar renda
+  estimada ou ajustar a economia durante apresentação.
+- **Decisão:** evidência móvel é TouchSim no Windows. Sem aparelho/emulador
+  Android, Mac, conta Apple Developer ou iOS; iOS **[não validado em dispositivo]**.
+  Nenhum pacote novo. Builds e capturas não certificam FPS, áudio perceptivo,
+  dp físico, notch ou temperatura.

@@ -10,5 +10,9 @@
     <type fullname="PotionInstance" preserve="all" />
     <type fullname="CargoItemInstance" preserve="all" />
     <type fullname="PartyPresetState" preserve="all" />
+    <type fullname="SummonHistoryEntry" preserve="all" />
+    <type fullname="CollectionEntry" preserve="all" />
+    <type fullname="SummonBannerDefinition" preserve="all" />
+    <type fullname="SummonBannerDocument" preserve="all" />
   </assembly>
 </linker>

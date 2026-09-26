@@ -79,3 +79,21 @@ listeners futuros; eles precisarão de perfil próprio no executável.
 Esta versão introduz a fronteira, mas não migra os sistemas existentes de
 tutorial/áudio/VFX para consumidores do barramento: isso exigiria alterar
 comportamento ou apresentação além da refatoração segura solicitada.
+
+## P23 — invocação e apresentação
+
+```text
+GachaSystem → SummonStarted / SummonRevealed → SummonPresentationAudio (fila)
+     │                                             │
+     ├─ resultados + journal → save v41             │
+     └─ lista pronta → SummonCeremony ── revelação ─┘
+                              │
+                              └─ SummonPresentationCue → futuros áudio/VFX P12
+```
+
+Os eventos de regras são publicados uma vez por operação/resultado; a
+cerimônia não os republica ao virar ou pular uma carta. `SummonPresentationCue`
+é um struct de apresentação (id, raridade, reduzir flashes) sincronizado com
+a revelação visual. Consumidores não alteram campanha/RNG. Texturas, modelos
+de preview e AudioClips têm lifecycle próprio; não são dados de simulação.
+O custo de seus assinantes NÃO é a medição de 0 B do núcleo do EventBus.
