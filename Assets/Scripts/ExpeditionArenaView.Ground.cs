@@ -138,6 +138,7 @@ public sealed partial class ExpeditionArenaView
             if (material.HasProperty("_ShadowColor")) material.SetColor("_ShadowColor", new Color(0.34f, 0.42f, 0.38f, 1f));
             if (material.HasProperty("_OutlineWidth")) material.SetFloat("_OutlineWidth", 0f);
             if (material.HasProperty("_RimStrength")) material.SetFloat("_RimStrength", 0.04f);
+            if (material.HasProperty("_MacroVariation")) material.SetFloat("_MacroVariation", 0.54f);
         }
         materials.Add(material);
         return material;
@@ -271,8 +272,8 @@ public sealed partial class ExpeditionArenaView
         }
 
         var random = new DeterministicRandom(unchecked(run.seed ^ 0x6E6A2D));
-        Color rock = Color.Lerp(fieldColor, new Color(0.18f, 0.22f, 0.29f), 0.68f);
-        Color foliage = Color.Lerp(fieldColor, new Color(0.035f, 0.16f, 0.13f), 0.55f);
+        Color rock = Color.Lerp(fieldColor, new Color(0.40f, 0.44f, 0.50f), 0.78f);
+        Color foliage = Color.Lerp(fieldColor, new Color(0.18f, 0.37f, 0.23f), 0.72f);
         for (int i = 0; i < 28; i++)
         {
             float angle = i * Mathf.PI * 2f / 28f + random.Range(-8, 9) * Mathf.Deg2Rad;

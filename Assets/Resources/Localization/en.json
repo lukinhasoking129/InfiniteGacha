@@ -103,6 +103,17 @@
     {"key":"settings.quality.auto","text":"Auto ({tier})"},
     {"key":"settings.quality.low","text":"Low"},
     {"key":"settings.quality.medium","text":"Medium"},
-    {"key":"settings.quality.high","text":"High"}
+    {"key":"settings.quality.high","text":"High"},
+    {"key":"combat.vitals.heading","text":"SQUAD • VITAL STATUS"},
+    {"key":"combat.vitals.dead","text":"DEAD"},
+    {"key":"combat.vitals.bleeding","text":"BLEEDING"},
+    {"key":"mission.briefing.title","text":"MISSION • KNOWN INFORMATION"},
+    {"key":"mission.briefing.summary","text":"TYPE • {type}\n\nOBJECTIVE • {objective}\n\nOPTIONAL • {optional}\n\nFAILURE • {failure}"},
+    {"key":"mission.briefing.optional.none","text":"None known"},
+    {"key":"mission.briefing.failure.default","text":"Squad defeated"},
+    {"key":"mission.briefing.details","text":"\n\nINFORMATION\n{details}"},
+    {"key":"mission.briefing.replay","text":"\n\nPREVIOUS RECORD\n{conditions}\n{enemies}"},
+    {"key":"ui.more","text":"MORE"},
+    {"key":"ui.less","text":"LESS"}
   ]
 }

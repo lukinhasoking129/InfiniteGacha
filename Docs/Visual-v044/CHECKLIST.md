@@ -245,3 +245,10 @@ ao kit, testes completos, medição do jogo e limitações atuais estão em
 [`../0.45.2/TESTES.md`](../0.45.2/TESTES.md). Os modelos e shaders protegidos
 não foram editados nesta etapa. A meta no hardware-alvo continua dependendo
 de medição nesse hardware.
+
+## Continuação v0.50.0 — sistema de design e ambientes (P22)
+
+A fundação visual anterior é preservada. O estado atual do revamp de UI,
+chão e ambientes está em [`../0.50.0/CHECKLIST.md`](../0.50.0/CHECKLIST.md).
+Trata-se de uma entrega parcial, com capturas para revisão, sem aprovação de
+arte final ou certificação de desempenho/dispositivo móvel.

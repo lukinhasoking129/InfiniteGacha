@@ -229,3 +229,32 @@ Estas entradas são **proposta — aguardando aprovação do dono**; não consti
 - **Decisão:** manter a migração URP reversível como candidata v0.49.0, sem liberar nova arte com base apenas no benchmark atual. No player Release final, o 10×30 teve −60,3% draw calls e −72,6% SetPass contra Built-in, mas o Nexus apresentou +51,6% SetPass e os tempos no Intel UHD ficaram fora das metas. A regressão do Nexus e a variabilidade entre execuções ficam registradas em `Docs/Perf/REPORT-v0.49.0.md`. **Alternativa descartada:** anunciar 60 FPS ou paridade geral por extrapolação de um único cenário.
 - **Decisão:** compartilhar materiais de cor idêntica apenas em partes estáticas do Nexus; piso, muralhas, caminhos e emissões mantêm instâncias exclusivas porque podem mudar individualmente. O contador de materiais do fixture caiu 338→176, porém SetPass não melhorou. **Alternativa descartada:** aplicar um único material global e quebrar customização, seleção ou emissão para produzir um número de benchmark artificialmente menor.
 - **Decisão:** tratar iPhone 11/iOS 15 e Android de 4 GB como alvos mínimos **provisórios** do orçamento, não como suporte certificado. O pacote URP 14.0.12 compila no Windows; APK e AAB Android IL2CPP ARM64/ASTC foram gerados após o pooling com 0 erros/0 avisos, mas não executados em aparelho. iOS IL2CPP/Metal permanece sem exportação/validação, pois faltam Mac/Xcode/módulo/conta. **Alternativa descartada:** declarar o pacote compatível em aparelho sem execução real.
+
+### 2026-09-26 — P22: sistema de design e primeira passagem de ambientes
+
+- **Decisão:** manter uGUI compatível com os builders existentes e adicionar tema
+  ScriptableObject/prefabs em `Resources/UI`, sem pacote de UI ou fonte externa.
+  Migrar primeiro ações/blocos vitais da arena. **Alternativa descartada:**
+  reescrever todas as telas e mudar a navegação/regras durante polimento visual.
+- **Decisão:** substituir polling de `AnimeUiPolish` por observadores de
+  hierarquia e aplicação coalescida no Canvas; conservar o adaptador legado
+  durante a migração. **Alternativa descartada:** continuar varrendo a árvore
+  a cada 0,65 s ou declarar o sistema incremental completo sem tê-lo feito.
+- **Decisão:** preenchimento UI sólido + bordas reais, pois os sprites sliced
+  apareciam sem preenchimento em capturas URP deste projeto. **Alternativa
+  descartada:** tratar o desaparecimento como mero ajuste de cor.
+- **Decisão:** misturar quatro amostras do chão com offsets estáveis e variação
+  macro; usar arte original de floresta/pântano, sem depender de bordas tileable
+  perfeitas. **Alternativa descartada:** aumentar apenas a escala de uma textura
+  repetida ou fingir que um splat/triplanar completo já existe. Custo adicional
+  de GPU precisa perfil; os hashes da campanha não participam do shader.
+- **Decisão:** malhas compartilhadas substitutas em `Scripts/Environment`, sem
+  tocar nos caminhos do proprietário de gráficos. Kit Nexus/biomas/cartas final
+  solicitado em `Docs/Requests/P22-Environment-Nexus-Cards.md`. **Alternativa
+  descartada:** editar arte protegida ou publicar as malhas intermediárias como
+  finalizadas.
+- **Decisão:** capturas do Unity em RenderTexture nas dimensões exigidas são
+  evidência de layout/render offscreen. “TouchSim” não é Android/iPhone/iPad real,
+  não simula automaticamente notch e não equivale ao Device Simulator.
+  **Alternativa descartada:** certificar aparelho ou zero sobreposição universal
+  a partir de um runner que verifica apenas textos e pares críticos.

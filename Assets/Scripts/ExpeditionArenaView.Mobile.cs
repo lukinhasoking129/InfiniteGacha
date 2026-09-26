@@ -36,15 +36,16 @@ public sealed partial class ExpeditionArenaView
         Text stickLabel = Label(stick, "Caption", GameText.Get("combat.mobile.move"), 0.05f, 0.35f, 0.95f, 0.65f, 12);
         stickLabel.raycastTarget = false;
         mobileJoystick = stick.gameObject;
-        MobileButton(controls, "MobileAttack", GameText.Get("combat.mobile.attack"), 0.82f, 0.24f, 0.97f, 0.38f, GameAction.Attack);
-        MobileButton(controls, "MobileSkill", GameText.Get("combat.mobile.skill"), 0.82f, 0.40f, 0.97f, 0.53f, GameAction.Skill1);
-        MobileButton(controls, "MobileFocus", GameText.Get("combat.mobile.focus"), 0.82f, 0.55f, 0.97f, 0.66f, GameAction.FocusNext);
-        MobileButton(controls, "MobileMode", GameText.Get("combat.mobile.mode"), 0.82f, 0.68f, 0.97f, 0.79f, GameAction.ControlMode);
+        MobileButton(controls, "MobileAttack", GameText.Get("combat.mobile.attack"), 0.86f, 0.24f, 0.98f, 0.32f, GameAction.Attack);
+        MobileButton(controls, "MobileSkill", GameText.Get("combat.mobile.skill"), 0.86f, 0.34f, 0.98f, 0.42f, GameAction.Skill1);
+        MobileButton(controls, "MobileFocus", GameText.Get("combat.mobile.focus"), 0.86f, 0.44f, 0.98f, 0.52f, GameAction.FocusNext);
+        MobileButton(controls, "MobileMode", GameText.Get("combat.mobile.mode"), 0.86f, 0.54f, 0.98f, 0.62f, GameAction.ControlMode);
         Button(controls, "MobileCamera", GameText.Get("combat.mobile.camera"), 0.48f, 0.82f, 0.63f, 0.91f,
             controller.ToggleCameraMode);
         Button(controls, "MobileInfo", GameText.Get("combat.mobile.info"), 0.65f, 0.82f, 0.80f, 0.91f,
             () => mobileIntelPanel.SetActive(true));
         mobileHeroCards = Rect("MobileHeroCards", controls, 0.02f, 0.805f, 0.46f, 0.905f);
+        BuildMobileCardStripP22();
         Button(controls, "MobileOrderPrevious", GameText.Get("combat.mobile.orderPrevious"),
             0.02f, 0.018f, 0.32f, 0.115f, () => controller.CycleOrder(-1));
         Button(controls, "MobileFormation", GameText.Get("combat.mobile.formation"),
@@ -70,11 +71,14 @@ public sealed partial class ExpeditionArenaView
         RectTransform rect = Rect(name, parent, x0, y0, x1, y1);
         rect.gameObject.AddComponent<Image>().color = new Color(0.025f, 0.13f, 0.20f, 0.93f);
         rect.gameObject.AddComponent<TouchActionButton>().action = action;
+        AnimeUiPolish.AddVisibleFrame(rect, new Color(0.24f, 0.64f, 0.79f, 0.64f));
+        rect.gameObject.AddComponent<AnimeButtonMotion>();
         Text label = Label(rect, "Caption", caption, 0.03f, 0.08f, 0.97f, 0.92f, 13);
         label.raycastTarget = false;
         label.alignment = TextAnchor.MiddleCenter;
         label.resizeTextForBestFit = true;
-        label.resizeTextMinSize = 10;
+        label.resizeTextMinSize = 12;
+        label.resizeTextMaxSize = 17;
     }
 
     void RefreshMobileControls()
@@ -97,16 +101,17 @@ public sealed partial class ExpeditionArenaView
                 Destroy(child.gameObject);
             }
             mobileCardButtons.Clear();
+            mobileVitalsP22.Clear();
             mobileCardRun = current;
             int count = current.heroes.Count;
-            int columns = Mathf.Max(5, count);
             for (int i = 0; i < count; i++)
             {
                 CombatUnit unit = current.heroes[i];
                 HeroInstance hero = GameSaveService.Current.heroes.Find(item => item.instanceId == unit.id);
-                float left = (float)i / columns + 0.006f;
-                float right = (float)(i + 1) / columns - 0.006f;
-                RectTransform card = Rect("MobileHeroCard" + i, mobileHeroCards, left, 0f, right, 1f);
+                RectTransform card = Rect("MobileHeroCard" + i, mobileHeroCards, 0f, 0f, 1f, 1f);
+                LayoutElement size = card.gameObject.AddComponent<LayoutElement>();
+                size.minWidth = size.preferredWidth = 84;
+                size.minHeight = 72;
                 card.gameObject.AddComponent<Image>().color = hero == null ? new Color(0.14f, 0.24f, 0.32f) :
                     Color.Lerp(new Color(0.025f, 0.075f, 0.11f), ResultSlot.RarityColor(hero.starGrade), 0.5f);
                 Button button = card.gameObject.AddComponent<Button>();
@@ -125,17 +130,19 @@ public sealed partial class ExpeditionArenaView
                     Texture2D portrait = HeroCardPortraitService.LoadCurrent(hero);
                     if (portrait != null)
                     {
-                        RawImage image = Rect("Portrait", card, 0.04f, 0.18f, 0.96f, 0.96f).gameObject.AddComponent<RawImage>();
+                        RawImage image = Rect("Portrait", card, 0.04f, 0.30f, 0.96f, 0.96f).gameObject.AddComponent<RawImage>();
                         image.texture = portrait;
                         image.raycastTarget = false;
                     }
                 }
-                RectTransform namePlate = Rect("NamePlate", card, 0f, 0f, 1f, 0.25f);
+                RectTransform namePlate = Rect("NamePlate", card, 0f, 0.12f, 1f, 0.30f);
                 namePlate.gameObject.AddComponent<Image>().color = new Color(0.005f, 0.02f, 0.04f, 0.94f);
                 Text caption = Label(namePlate, "HeroName", displayName, 0.02f, 0f, 0.98f, 1f, 10);
                 caption.raycastTarget = false;
                 caption.resizeTextForBestFit = true;
                 caption.resizeTextMinSize = 8;
+                caption.resizeTextMaxSize = 10;
+                AddMobileVitalsP22(card);
                 card.gameObject.AddComponent<Outline>().effectColor = new Color(0.24f, 0.85f, 1f);
             }
         }
@@ -143,6 +150,7 @@ public sealed partial class ExpeditionArenaView
         {
             mobileCardButtons[i].interactable = current.heroes[i].hp > 0;
             mobileCardButtons[i].GetComponent<Outline>().enabled = current.heroes[i].id == cameraFocusHeroId;
+            UpdateMobileVitalsP22(i, current.heroes[i]);
         }
     }
 }

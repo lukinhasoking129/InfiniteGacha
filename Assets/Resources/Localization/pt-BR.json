@@ -103,6 +103,17 @@
     {"key":"settings.quality.auto","text":"Auto ({tier})"},
     {"key":"settings.quality.low","text":"Baixo"},
     {"key":"settings.quality.medium","text":"Médio"},
-    {"key":"settings.quality.high","text":"Alto"}
+    {"key":"settings.quality.high","text":"Alto"},
+    {"key":"combat.vitals.heading","text":"ESQUADRÃO • ESTADO VITAL"},
+    {"key":"combat.vitals.dead","text":"MORTO"},
+    {"key":"combat.vitals.bleeding","text":"SANGRA"},
+    {"key":"mission.briefing.title","text":"MISSÃO • INFORMAÇÕES CONHECIDAS"},
+    {"key":"mission.briefing.summary","text":"TIPO • {type}\n\nOBJETIVO • {objective}\n\nOPCIONAL • {optional}\n\nFRACASSO • {failure}"},
+    {"key":"mission.briefing.optional.none","text":"Nenhum conhecido"},
+    {"key":"mission.briefing.failure.default","text":"Equipe abatida"},
+    {"key":"mission.briefing.details","text":"\n\nINFORMAÇÕES\n{details}"},
+    {"key":"mission.briefing.replay","text":"\n\nREGISTRO ANTERIOR\n{conditions}\n{enemies}"},
+    {"key":"ui.more","text":"VER MAIS"},
+    {"key":"ui.less","text":"VER MENOS"}
   ]
 }

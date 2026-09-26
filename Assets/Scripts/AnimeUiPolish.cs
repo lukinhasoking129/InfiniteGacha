@@ -5,7 +5,7 @@ using UnityEngine.UI;
 
 /// <summary>
 /// Non-destructive runtime skin for UI created from code. Dynamic roster rows
-/// and modal buttons receive the same sliced anime frame, readable text shadow
+/// and modal buttons receive the same solid anime frame, readable text shadow
 /// and pointer feedback without duplicating every screen builder.
 /// </summary>
 public sealed class AnimeUiPolish : MonoBehaviour
@@ -14,9 +14,9 @@ public sealed class AnimeUiPolish : MonoBehaviour
     readonly HashSet<int> polishedPanels = new HashSet<int>();
     readonly HashSet<int> polishedTexts = new HashSet<int>();
     Canvas canvas;
-    Sprite buttonFrame, panelFrame;
     Texture2D nexusBackdrop;
-    float nextRefresh;
+    AnimeUiTheme theme;
+    bool dirty, refreshing;
 
     static readonly Color Ink = new Color(0.012f, 0.020f, 0.045f, 0.96f);
     static readonly Color Cyan = new Color(0.22f, 0.86f, 1f, 0.98f);
@@ -29,28 +29,51 @@ public sealed class AnimeUiPolish : MonoBehaviour
         AnimeUiPolish polish = target.GetComponent<AnimeUiPolish>();
         if (polish == null) polish = target.gameObject.AddComponent<AnimeUiPolish>();
         polish.canvas = target;
+        CanvasScaler scaler = target.GetComponent<CanvasScaler>();
+        if (scaler != null)
+        {
+            scaler.uiScaleMode = CanvasScaler.ScaleMode.ScaleWithScreenSize;
+            scaler.referenceResolution = new Vector2(1920, 1080);
+            scaler.screenMatchMode = CanvasScaler.ScreenMatchMode.MatchWidthOrHeight;
+            scaler.matchWidthOrHeight = 0.5f;
+        }
         polish.EnsureAssets();
         polish.Refresh();
         return polish;
     }
 
-    void Update()
+    void OnEnable()
     {
-        if (canvas == null || Time.unscaledTime < nextRefresh) return;
-        nextRefresh = Time.unscaledTime + 0.65f;
+        Canvas.willRenderCanvases += ApplyPendingChanges;
+    }
+
+    void OnDisable()
+    {
+        Canvas.willRenderCanvases -= ApplyPendingChanges;
+    }
+
+    public void NotifyHierarchyChanged()
+    {
+        if (!refreshing) dirty = true;
+    }
+
+    void ApplyPendingChanges()
+    {
+        if (!dirty || refreshing) return;
+        dirty = false;
         Refresh();
     }
 
     void EnsureAssets()
     {
-        if (buttonFrame == null) buttonFrame = BuildRoundedSprite("AnimeButtonFrame", 9, 2, 0.94f);
-        if (panelFrame == null) panelFrame = BuildRoundedSprite("AnimePanelFrame", 7, 1, 0.98f);
         if (nexusBackdrop == null) nexusBackdrop = Resources.Load<Texture2D>("UI/NexusManhwaBackdrop-v1");
+        if (theme == null) theme = Resources.Load<AnimeUiTheme>("UI/AnimeUiThemeP22");
     }
 
     void Refresh()
     {
         if (canvas == null) return;
+        refreshing = true;
         EnsureAssets();
         EnsureGlobalBackdrop();
         EnsureScreenBackdrops();
@@ -67,6 +90,13 @@ public sealed class AnimeUiPolish : MonoBehaviour
                 name.Contains("MissionPanel") || name.Contains("PreparationPanel") || name.Contains("CombatShop")) PolishPanel(image);
         }
         foreach (Text text in canvas.GetComponentsInChildren<Text>(true)) Polish(text);
+        foreach (RectTransform rect in canvas.GetComponentsInChildren<RectTransform>(true))
+        {
+            AnimeUiHierarchyObserver observer = rect.GetComponent<AnimeUiHierarchyObserver>();
+            if (observer == null) observer = rect.gameObject.AddComponent<AnimeUiHierarchyObserver>();
+            observer.owner = this;
+        }
+        refreshing = false;
     }
 
     void Polish(Button button)
@@ -75,11 +105,13 @@ public sealed class AnimeUiPolish : MonoBehaviour
         Image image = button.targetGraphic as Image ?? button.GetComponent<Image>();
         if (image != null)
         {
-            image.sprite = buttonFrame;
-            image.type = Image.Type.Sliced;
+            // A flat fill remains visible on URP overlay canvases. The four
+            // child edges supply the frame without relying on sliced UI meshes.
+            image.sprite = null;
+            image.type = Image.Type.Simple;
             image.pixelsPerUnitMultiplier = 1f;
             Color original = image.color;
-            image.color = Color.Lerp(new Color(original.r, original.g, original.b, 1f), Ink, 0.42f);
+            image.color = Color.Lerp(new Color(original.r, original.g, original.b, 0.94f), theme != null ? theme.ink : Ink, 0.70f);
         }
         Color accent = AccentFor(button.transform);
         Outline outline = button.GetComponent<Outline>();
@@ -137,18 +169,19 @@ public sealed class AnimeUiPolish : MonoBehaviour
     void PolishPanel(Image image)
     {
         if (image == null || !polishedPanels.Add(image.GetInstanceID())) return;
-        image.sprite = panelFrame;
-        image.type = Image.Type.Sliced;
+        image.sprite = null;
+        image.type = Image.Type.Simple;
         Color source = image.color;
         RectTransform rect = image.rectTransform;
         bool majorPanel = rect != null && rect.anchorMax.x - rect.anchorMin.x > 0.62f && rect.anchorMax.y - rect.anchorMin.y > 0.45f;
         bool tacticalOpaque = image.gameObject.name == "TacticalIntelPanel" || image.gameObject.name == "CommandDockPanel" ||
             image.gameObject.name == "MissionHeaderPanel";
         float alpha = tacticalOpaque ? 0.985f : majorPanel ? 0.88f : Mathf.Clamp(source.a, 0.78f, 0.95f);
-        image.color = tacticalOpaque ? new Color(0.006f, 0.014f, 0.034f, 1f) : new Color(
-            Mathf.Lerp(source.r, Ink.r, 0.58f),
-            Mathf.Lerp(source.g, Ink.g, 0.58f),
-            Mathf.Lerp(source.b, Ink.b, 0.58f), alpha);
+        Color ink = theme != null ? theme.ink : Ink;
+        image.color = tacticalOpaque ? new Color(0.006f, 0.014f, 0.034f, 0.92f) : new Color(
+            Mathf.Lerp(source.r, ink.r, 0.58f),
+            Mathf.Lerp(source.g, ink.g, 0.58f),
+            Mathf.Lerp(source.b, ink.b, 0.58f), alpha);
         AddPanelChrome(image.transform, AccentFor(image.transform));
     }
 
@@ -219,17 +252,17 @@ public sealed class AnimeUiPolish : MonoBehaviour
         rect.offsetMin = rect.offsetMax = Vector2.zero;
     }
 
-    static Color AccentFor(Transform owner)
+    Color AccentFor(Transform owner)
     {
         string path = owner == null ? string.Empty : owner.name;
         for (Transform cursor = owner == null ? null : owner.parent; cursor != null; cursor = cursor.parent)
             path += "/" + cursor.name;
         path = path.ToLowerInvariant();
-        if (path.Contains("synthesis") || path.Contains("chamber") || path.Contains("magic")) return Violet;
-        if (path.Contains("shop") || path.Contains("book")) return Gold;
-        if (path.Contains("training") || path.Contains("forge") || path.Contains("craft")) return new Color(1f, 0.48f, 0.18f, 0.98f);
-        if (path.Contains("demol") || path.Contains("death") || path.Contains("retreat")) return new Color(1f, 0.28f, 0.38f, 0.98f);
-        return Cyan;
+        if (path.Contains("synthesis") || path.Contains("chamber") || path.Contains("magic")) return theme != null ? theme.synthesisAccent : Violet;
+        if (path.Contains("shop") || path.Contains("book")) return theme != null ? theme.shopAccent : Gold;
+        if (path.Contains("training") || path.Contains("forge") || path.Contains("craft")) return theme != null ? theme.trainingAccent : new Color(1f, 0.48f, 0.18f, 0.98f);
+        if (path.Contains("demol") || path.Contains("death") || path.Contains("retreat")) return theme != null ? theme.dangerAccent : new Color(1f, 0.28f, 0.38f, 0.98f);
+        return theme != null ? theme.nexusAccent : Cyan;
     }
 
     static void AddButtonAccent(Transform owner, Color color)
@@ -262,33 +295,6 @@ public sealed class AnimeUiPolish : MonoBehaviour
         chrome.transform.SetAsFirstSibling();
     }
 
-    static Sprite BuildRoundedSprite(string assetName, int radius, int border, float centerAlpha)
-    {
-        const int size = 32;
-        Texture2D texture = new Texture2D(size, size, TextureFormat.RGBA32, false)
-        {
-            name = assetName + "Texture",
-            wrapMode = TextureWrapMode.Clamp,
-            filterMode = FilterMode.Bilinear,
-            hideFlags = HideFlags.HideAndDontSave
-        };
-        Color[] pixels = new Color[size * size];
-        for (int y = 0; y < size; y++) for (int x = 0; x < size; x++)
-        {
-            float dx = Mathf.Max(radius - x, 0, x - (size - 1 - radius));
-            float dy = Mathf.Max(radius - y, 0, y - (size - 1 - radius));
-            float distance = Mathf.Sqrt(dx * dx + dy * dy);
-            float alpha = 1f - Mathf.SmoothStep(radius - 1f, radius + 0.5f, distance);
-            bool rim = x < border || y < border || x >= size - border || y >= size - border ||
-                distance > radius - border - 0.5f;
-            float value = rim ? 1f : centerAlpha;
-            pixels[y * size + x] = new Color(value, value, value, alpha);
-        }
-        texture.SetPixels(pixels);
-        texture.Apply(false, true);
-        return Sprite.Create(texture, new Rect(0, 0, size, size), new Vector2(0.5f, 0.5f), 64f,
-            0, SpriteMeshType.FullRect, new Vector4(9, 9, 9, 9));
-    }
 }
 
 public sealed class AnimeButtonMotion : MonoBehaviour, IPointerEnterHandler, IPointerExitHandler,
@@ -299,7 +305,7 @@ public sealed class AnimeButtonMotion : MonoBehaviour, IPointerEnterHandler, IPo
 
     void Awake() { restingScale = transform.localScale; }
     void OnEnable() { if (restingScale == Vector3.zero) restingScale = transform.localScale; transform.localScale = restingScale; }
-    public void OnPointerEnter(PointerEventData eventData) { hovering = true; transform.localScale = PlayerAccessibility.ReduceMotion ? restingScale : restingScale * 1.025f; }
+    public void OnPointerEnter(PointerEventData eventData) { if (GameInput.TouchMode) return; hovering = true; transform.localScale = PlayerAccessibility.ReduceMotion ? restingScale : restingScale * 1.025f; }
     public void OnPointerExit(PointerEventData eventData) { hovering = false; transform.localScale = restingScale; }
     public void OnPointerDown(PointerEventData eventData) { transform.localScale = PlayerAccessibility.ReduceMotion ? restingScale : restingScale * 0.985f; }
     public void OnPointerUp(PointerEventData eventData) { transform.localScale = PlayerAccessibility.ReduceMotion ? restingScale : restingScale * (hovering ? 1.025f : 1f); }

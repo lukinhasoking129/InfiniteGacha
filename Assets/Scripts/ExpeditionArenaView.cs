@@ -165,13 +165,14 @@ public sealed partial class ExpeditionArenaView : MonoBehaviour
         Outline intelOutline = intelPanel.gameObject.AddComponent<Outline>();
         intelOutline.effectColor = new Color(0.17f, 0.52f, 0.72f, 0.70f);
         intelOutline.effectDistance = new Vector2(1.5f, -1.5f);
-        Image squadCard = Rect("SquadStatusPanel", root, 0.782f, 0.375f, 0.985f, 0.57f).gameObject.AddComponent<Image>();
+        Image squadCard = Rect("SquadStatusPanel", root, 0.782f, 0.375f, 0.985f, 0.535f).gameObject.AddComponent<Image>();
         squadCard.color = new Color(0.018f, 0.045f, 0.085f, 0.98f);
-        Text squadHeading = Label(root, "SquadHeading", "ESQUADRÃO  •  ESTADO VITAL", 0.792f, 0.545f, 0.975f, 0.57f, 10);
+        Text squadHeading = Label(root, "SquadHeading", GameText.Get("combat.vitals.heading"), 0.792f, 0.545f, 0.975f, 0.57f, 12);
         squadHeading.color = new Color(0.42f, 0.90f, 1f);
         team = Label(root, "Team", "", 0.792f, 0.382f, 0.975f, 0.543f, 11);
         team.alignment = TextAnchor.UpperLeft;
         team.resizeTextForBestFit = true; team.resizeTextMinSize = 9; team.resizeTextMaxSize = 11;
+        BuildCompactRoster(squadCard);
         Image intelCard = Rect("ObjectiveIntelPanel", root, 0.782f, 0.215f, 0.985f, 0.365f).gameObject.AddComponent<Image>();
         intelCard.color = new Color(0.018f, 0.030f, 0.070f, 0.98f);
         resultText = Label(root, "Result", "", 0.792f, 0.225f, 0.975f, 0.355f, 12);
@@ -221,14 +222,14 @@ public sealed partial class ExpeditionArenaView : MonoBehaviour
 
     void BuildBriefingOverlay(RectTransform root)
     {
-        RectTransform panel = Rect("MissionBriefingPopup", root, 0.16f, 0.16f, 0.84f, 0.86f);
+        RectTransform panel = Rect("MissionBriefingPopup", root, 0.24f, 0.26f, 0.76f, 0.74f);
         briefingPanel = panel.gameObject;
         Image background = briefingPanel.AddComponent<Image>();
         background.color = new Color(0.018f, 0.028f, 0.052f, 0.985f);
         Outline outline = briefingPanel.AddComponent<Outline>();
         outline.effectColor = new Color(0.18f, 0.78f, 0.94f, 1f);
         outline.effectDistance = new Vector2(3f, -3f);
-        Text title = Label(panel, "Title", "INFORMAÇÕES CONHECIDAS ANTES DA ENTRADA", 0.06f, 0.84f, 0.94f, 0.96f, 23);
+        Text title = Label(panel, "Title", GameText.Get("mission.briefing.title"), 0.06f, 0.84f, 0.94f, 0.96f, 20);
         title.alignment = TextAnchor.MiddleCenter;
         title.fontStyle = FontStyle.Bold;
         title.color = new Color(0.60f, 0.93f, 1f);
@@ -237,7 +238,12 @@ public sealed partial class ExpeditionArenaView : MonoBehaviour
         briefingText.resizeTextForBestFit = true;
         briefingText.resizeTextMinSize = 11;
         briefingText.resizeTextMaxSize = 17;
-        Button(panel, "Enter", "ENTRAR NO ANDAR", 0.28f, 0.065f, 0.72f, 0.18f, AcceptBriefing);
+        briefingMoreButton = Button(panel, "More", GameText.Get("ui.more"), 0.08f, 0.065f, 0.38f, 0.18f, () =>
+        {
+            briefingExpanded = !briefingExpanded;
+            RefreshBriefing(current);
+        });
+        Button(panel, "Enter", "ENTRAR NO ANDAR", 0.43f, 0.065f, 0.92f, 0.18f, AcceptBriefing);
         briefingPanel.SetActive(false);
     }
 
@@ -263,6 +269,16 @@ public sealed partial class ExpeditionArenaView : MonoBehaviour
         Color roomColor = Color.Lerp(fieldColor, RoomColor(run.currentRoomType), run.currentRoomType == TowerRoomType.Boss ? 0.55f : 0.18f);
         string requestedTexture = BattlefieldRules.TextureResourcePath(run.battlefield);
         Texture2D sourceArtwork = Resources.Load<Texture2D>(requestedTexture);
+        if (run.battlefield == BattlefieldType.Forest || run.battlefield == BattlefieldType.OpenPlains)
+        {
+            Texture2D paintedForest = Resources.Load<Texture2D>("Textures/Biomes/ForestPainterlyP22");
+            if (paintedForest != null) sourceArtwork = paintedForest;
+        }
+        else if (run.battlefield == BattlefieldType.Swamp)
+        {
+            Texture2D paintedSwamp = Resources.Load<Texture2D>("Textures/Biomes/SwampPainterlyP22");
+            if (paintedSwamp != null) sourceArtwork = paintedSwamp;
+        }
         bool proceduralFallback = sourceArtwork == null;
         Texture2D floorTexture = sourceArtwork;
         if (floorTexture == null)
@@ -378,6 +394,13 @@ public sealed partial class ExpeditionArenaView : MonoBehaviour
         texture.Create();
         arenaCamera.targetTexture = texture;
         image.texture = texture;
+        // Grade only the world's render target, never the floating HUD/cards.
+        // The full lighting/skybox pass remains a separate art integration.
+        image.color = run.timeOfDay == MissionTimeOfDay.Night ? new Color(.53f, .65f, .91f, 1f) :
+            run.timeOfDay == MissionTimeOfDay.Dawn ? new Color(1f, .90f, .82f, 1f) :
+            run.timeOfDay == MissionTimeOfDay.Dusk ? new Color(.90f, .76f, .92f, 1f) : Color.white;
+        if (run.weather == MissionWeather.Rain || run.weather == MissionWeather.Storm)
+            image.color *= new Color(.84f, .90f, .97f, 1f);
         GameSaveData cameraSave = GameSaveService.Current;
         lastSavedQuarterTurns = cameraSave.isometricCameraQuarterTurns;
         cameraYaw = lastSavedQuarterTurns * 90f;
@@ -395,9 +418,8 @@ public sealed partial class ExpeditionArenaView : MonoBehaviour
             briefingPanel.SetActive(showBriefing);
             if (showBriefing)
             {
-                briefingText.text = "TIPO • " + MissionObjectiveRules.Name(run.objectiveType) + "\n\n" + run.knownInformation +
-                    (run.replayingFloor ? "\n\nREGISTRO ANTERIOR\n" + MissionObjectiveRules.ConditionIntel(run) + "\n" + MissionObjectiveRules.EnemyIntel(run) :
-                    "\n\nO restante será descoberto durante a missão.");
+                briefingExpanded = false;
+                RefreshBriefing(run);
                 briefingPanel.transform.SetAsLastSibling();
             }
         }
@@ -415,9 +437,8 @@ public sealed partial class ExpeditionArenaView : MonoBehaviour
         if (needsBriefing && briefingPanel != null && !briefingPanel.activeSelf)
         {
             controller.PauseForBriefing();
-            briefingText.text = "TIPO • " + MissionObjectiveRules.Name(run.objectiveType) + "\n\n" + run.knownInformation +
-                (run.replayingFloor ? "\n\nREGISTRO ANTERIOR\n" + MissionObjectiveRules.ConditionIntel(run) + "\n" + MissionObjectiveRules.EnemyIntel(run) :
-                "\n\nO restante será descoberto durante a missão.");
+            briefingExpanded = false;
+            RefreshBriefing(run);
             briefingPanel.SetActive(true);
             briefingPanel.transform.SetAsLastSibling();
         }
@@ -437,7 +458,7 @@ public sealed partial class ExpeditionArenaView : MonoBehaviour
             $"ANDAR {run.floor}/100  •  {TowerRules.RoomName(run.currentRoomType)}";
         heading.text = (replay ? "REPLAY  •  " : "") + (run.isTutorial ? "TUTORIAL  •  PRIMEIRO COMBATE" : run.isTutorialFirstFloor ?
             "TUTORIAL  •  ANDAR 1/100" : location) +
-            $"  •  {BattlefieldRules.Name(run.battlefield)}  •  {MissionClimateRules.Name(run)}  •  {encounterProgress}" +
+            $"  •  {BattlefieldRules.Name(run.battlefield)}  •  {encounterProgress}" +
             (paused && active ? "  •  PAUSADO" : "");
         pauseText.text = paused ? "CONTINUAR" : "PAUSAR";
         pauseButton.gameObject.SetActive(active);
@@ -517,6 +538,7 @@ public sealed partial class ExpeditionArenaView : MonoBehaviour
             teamText.AppendLine(vitalLine);
         }
         team.text = teamText.ToString();
+        RefreshCompactRoster(run);
         if (active) resultText.text = intelExpanded ? MissionObjectiveRules.Dossier(run) + "\n\n" + MissionObjectiveRules.EnemyIntel(run) :
             "OBJETIVO\n" + MissionObjectiveRules.Name(run.objectiveType).ToUpperInvariant() + "  •  " + MissionObjectiveRules.Status(run) +
             "\n" + TowerRules.MapScaleName(run.mapScale) + "  •  " + (int)(run.mapHalfWidth * 2) + "×" + (int)(run.mapHalfDepth * 2) + "m" +

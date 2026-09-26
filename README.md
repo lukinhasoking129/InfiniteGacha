@@ -1,9 +1,13 @@
-# Pick Me Up Infinite Gacha — v0.49.0
+# Pick Me Up Infinite Gacha — v0.50.0
 
-v0.49.0 migra a apresentação para URP 14 e introduz perfis de qualidade,
+v0.50.0 inicia a revisão visual P22: tema e prefabs de interface, HUD compacto
+do combate, briefing resumido e solo/cenário estilizados por bioma. A revisão
+visual completa ainda está em progresso; consulte o checklist para limites reais.
+
+v0.49.0 migrou a apresentação para URP 14 e introduziu perfis de qualidade,
 compatibilidade do kit Blender e benchmarks isolados de Nexus, combate e
 invocação. A meta de FPS em hardware-alvo ainda não está certificada; veja
-`RELEASE_NOTES-v0.49.0.md`, `Docs/0.49.0/CHECKLIST.md` e `Docs/Perf/BUDGET.md`.
+`RELEASE_NOTES-v0.50.0.md`, `Docs/0.50.0/CHECKLIST.md` e `Docs/Perf/BUDGET.md`.
 
 v0.48.0 inicia a camada de ações compartilhada para teclado/mouse e toque e
 prepara builds Android/iOS. A validação em dispositivo móvel ainda está

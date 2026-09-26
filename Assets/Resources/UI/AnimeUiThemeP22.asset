@@ -1,0 +1,32 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6684718fe06cc48419b6fa40f7d6346d, type: 3}
+  m_Name: AnimeUiThemeP22
+  m_EditorClassIdentifier: 
+  ink: {r: 0.012, g: 0.02, b: 0.045, a: 0.96}
+  nexusAccent: {r: 0.22, g: 0.86, b: 1, a: 0.98}
+  synthesisAccent: {r: 0.62, g: 0.4, b: 1, a: 0.98}
+  shopAccent: {r: 0.92, g: 0.72, b: 0.32, a: 0.98}
+  dangerAccent: {r: 1, g: 0.28, b: 0.38, a: 0.98}
+  trainingAccent: {r: 1, g: 0.48, b: 0.18, a: 0.98}
+  secondaryText: {r: 0.72, g: 0.82, b: 0.9, a: 1}
+  health: {r: 0.9, g: 0.29, b: 0.38, a: 1}
+  mana: {r: 0.25, g: 0.66, b: 1, a: 1}
+  energy: {r: 0.96, g: 0.77, b: 0.35, a: 1}
+  bronze: {r: 0.65, g: 0.38, b: 0.2, a: 1}
+  silver: {r: 0.69, g: 0.78, b: 0.85, a: 1}
+  gold: {r: 0.91, g: 0.73, b: 0.34, a: 1}
+  diamond: {r: 0.43, g: 0.89, b: 1, a: 1}
+  spacing: 12
+  actionFontSize: 17
+  compactFontSize: 15
+  minimumTouchTarget: 48

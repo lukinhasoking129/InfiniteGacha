@@ -158,8 +158,15 @@ public static class TutorialGroundRegressionChecks
         bool urpPostEnabled = urp != null && urp.renderPostProcessing;
         RenderTexture previous = RenderTexture.active;
         var image = new Texture2D(1024, 640, TextureFormat.RGB24, false);
+        Material material = ground.GetComponent<Renderer>().sharedMaterial;
+        bool stochastic = material.HasProperty("_StochasticTiling");
+        float originalTiling = stochastic ? material.GetFloat("_StochasticTiling") : 0;
+        float originalMacro = stochastic ? material.GetFloat("_MacroVariation") : 0;
         try
         {
+            // Keep the legacy periodic-UV regression exact. Production P22
+            // deliberately varies adjacent tiles; validate that pass separately.
+            if (stochastic) { material.SetFloat("_StochasticTiling", 0); material.SetFloat("_MacroVariation", 0); }
             for (int i = 0; i < renderers.Length; i++)
             { enabled[i] = renderers[i].enabled; renderers[i].enabled = renderers[i].gameObject == ground; }
             if (post != null) post.enabled = false;
@@ -181,9 +188,35 @@ public static class TutorialGroundRegressionChecks
             if (error > .025f || max - min < .08f)
                 throw new Exception($"Ground {biome}: repeated GPU samples mismatch {error:F4}, contrast {max-min:F3}.");
             Debug.Log($"[Ground GPU] {biome}: repeated tile error={error:F5}, contrast={max-min:F3}, depth={camera.targetTexture.depth}.");
+            if (stochastic)
+            {
+                material.SetFloat("_StochasticTiling", originalTiling);
+                material.SetFloat("_MacroVariation", originalMacro);
+                camera.Render(); RenderTexture.active = camera.targetTexture;
+                image.ReadPixels(new Rect(0, 0, 1024, 640), 0, 0); image.Apply();
+                float variation = 0, seam = 0; int samples = 0, edges = 0;
+                for (int y = 80; y < 560; y += 7)
+                {
+                    Color edgeA = image.GetPixel(319, y), edgeB = image.GetPixel(320, y);
+                    seam += (Mathf.Abs(edgeA.r - edgeB.r) + Mathf.Abs(edgeA.g - edgeB.g) + Mathf.Abs(edgeA.b - edgeB.b)) / 3;
+                    edges++;
+                    for (int x = 80; x < 620; x += 7)
+                    {
+                        Color a = image.GetPixel(x, y), b = image.GetPixel(x + 320, y);
+                        variation += (Mathf.Abs(a.r - b.r) + Mathf.Abs(a.g - b.g) + Mathf.Abs(a.b - b.b)) / 3;
+                        samples++;
+                    }
+                }
+                variation /= samples; seam /= edges;
+                if (variation < .003f || seam > .08f)
+                    throw new Exception($"Ground {biome}: stochastic variation={variation:F5}, edge gradient={seam:F5}.");
+                File.WriteAllBytes(Path.Combine(output, biome + "-stochastic.png"), image.EncodeToPNG());
+                Debug.Log($"[Ground GPU P22] {biome}: variation={variation:F5}, edge gradient={seam:F5} PASSOU.");
+            }
         }
         finally
         {
+            if (stochastic) { material.SetFloat("_StochasticTiling", originalTiling); material.SetFloat("_MacroVariation", originalMacro); }
             for (int i = 0; i < renderers.Length; i++) renderers[i].enabled = enabled[i];
             camera.transform.SetPositionAndRotation(position, rotation);
             camera.orthographic = orthographic; camera.orthographicSize = size;

@@ -122,10 +122,16 @@ public static class V048MobilePlayModeChecks
             enter.GetComponent<Button>().onClick.Invoke();
         else ui.Expedition.AcceptBriefing();
         yield return null;
-        Transform secondCard = canvas.transform.Find("ExpeditionScreen/MobileControls/MobileHeroCards/MobileHeroCard1");
+        Transform secondCard = canvas.transform.Find("ExpeditionScreen/MobileControls/MobileHeroCards/FocusCardsContent/MobileHeroCard1");
         ExpeditionArenaView arena = UnityEngine.Object.FindObjectOfType<ExpeditionArenaView>();
         if (secondCard == null || arena == null)
         { Finish(false, "Mini-cartas de foco ausentes no combate móvel."); yield break; }
+        if (secondCard.GetComponent<LayoutElement>().minWidth < 48 ||
+            secondCard.Find("HealthTrack/HealthFill") == null ||
+            secondCard.Find("ManaTrack/ManaFill") == null ||
+            secondCard.Find("EnergyTrack/EnergyFill") == null ||
+            secondCard.parent.parent.GetComponent<ScrollRect>() == null)
+        { Finish(false, "Cartas móveis sem barras, tamanho mínimo ou rolagem."); yield break; }
         secondCard.GetComponent<Button>().onClick.Invoke();
         if (arena.FocusedHeroId != second.instanceId)
         { Finish(false, "Toque na mini-carta não selecionou o herói para a câmera."); yield break; }

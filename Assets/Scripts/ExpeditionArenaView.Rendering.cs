@@ -84,6 +84,7 @@ public sealed partial class ExpeditionArenaView
         obj.transform.SetParent(parent, false);
         obj.transform.localPosition = position; obj.transform.localScale = scale;
         obj.GetComponent<Renderer>().sharedMaterial = Material(color);
+        StylizedBiomeMeshesP22.Apply(obj, objectName);
         Collider collider = obj.GetComponent<Collider>();
         if (collider != null) { collider.enabled = false; Destroy(collider); }
         return obj;
@@ -98,6 +99,7 @@ public sealed partial class ExpeditionArenaView
         obj.transform.localPosition = position;
         obj.transform.localScale = scale;
         obj.GetComponent<Renderer>().sharedMaterial = Material(color);
+        StylizedBiomeMeshesP22.Apply(obj, objectName);
         return obj;
     }
 
@@ -177,12 +179,18 @@ public sealed partial class ExpeditionArenaView
 
     Button Button(Transform parent, string name, string caption, float x0, float y0, float x1, float y1, UnityAction action)
     {
-        var rect = Rect(name, parent, x0, y0, x1, y1);
-        Image background = rect.gameObject.AddComponent<Image>(); background.color = new Color(0.07f, 0.20f, 0.31f);
+        GameObject template = Resources.Load<GameObject>("UI/Prefabs/ActionButtonP22");
+        RectTransform rect = template == null ? Rect(name, parent, x0, y0, x1, y1) :
+            Object.Instantiate(template, parent).GetComponent<RectTransform>();
+        rect.name = name;
+        rect.gameObject.layer = parent.gameObject.layer;
+        SummonResultsView.Stretch(rect, new Vector2(x0, y0), new Vector2(x1, y1));
+        Image background = rect.GetComponent<Image>() ?? rect.gameObject.AddComponent<Image>();
+        background.color = new Color(0.07f, 0.20f, 0.31f);
         Outline outline = rect.gameObject.AddComponent<Outline>();
         outline.effectColor = new Color(0.16f, 0.62f, 0.82f, 0.68f);
         outline.effectDistance = new Vector2(1.2f, -1.2f);
-        Button button = rect.gameObject.AddComponent<Button>(); button.targetGraphic = background;
+        Button button = rect.GetComponent<Button>() ?? rect.gameObject.AddComponent<Button>(); button.targetGraphic = background;
         ColorBlock colors = button.colors;
         colors.normalColor = Color.white;
         colors.highlightedColor = new Color(1.18f, 1.18f, 1.18f, 1f);
@@ -191,8 +199,16 @@ public sealed partial class ExpeditionArenaView
         colors.colorMultiplier = 1f;
         button.colors = colors;
         button.navigation = new Navigation { mode = Navigation.Mode.None }; button.onClick.AddListener(action);
-        Text label = Label(rect, "Label", caption, 0.02f, 0, 0.98f, 1, 13); label.alignment = TextAnchor.MiddleCenter;
-        label.resizeTextForBestFit = true; label.resizeTextMinSize = 9; label.resizeTextMaxSize = 13;
+        Text label = template == null ? Label(rect, "Label", caption, 0.02f, 0, 0.98f, 1, 13) :
+            rect.GetComponentInChildren<Text>();
+        label.name = "Label";
+        label.text = caption;
+        label.font = font;
+        AnimeUiTheme uiTheme = Resources.Load<AnimeUiTheme>("UI/AnimeUiThemeP22");
+        label.fontSize = uiTheme == null ? 17 : uiTheme.actionFontSize;
+        SummonResultsView.Stretch(label.rectTransform, new Vector2(.02f, 0), new Vector2(.98f, 1));
+        label.alignment = TextAnchor.MiddleCenter;
+        label.resizeTextForBestFit = true; label.resizeTextMinSize = 12; label.resizeTextMaxSize = label.fontSize;
         return button;
     }
 

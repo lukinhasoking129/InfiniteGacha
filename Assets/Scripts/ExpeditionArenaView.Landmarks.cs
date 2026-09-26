@@ -353,14 +353,14 @@ public sealed partial class ExpeditionArenaView
             Primitive("AncientTreeTrunk", world.transform, PrimitiveType.Cylinder,
                 new Vector3(obstacle.x, obstacle.height * 0.48f, obstacle.z),
                 new Vector3(obstacle.width * 0.32f, obstacle.height * 0.50f, obstacle.depth * 0.32f), trunk);
-            for (int i = 0; i < 4; i++)
+            for (int i = 0; i < 3; i++)
             {
                 float angle = i * Mathf.PI * 0.5f + obstacle.rotation * Mathf.Deg2Rad;
                 Vector3 crownPosition = new Vector3(obstacle.x + Mathf.Cos(angle) * obstacle.width * 0.32f,
                     obstacle.height + 0.35f + (i & 1) * 0.28f,
                     obstacle.z + Mathf.Sin(angle) * obstacle.depth * 0.30f);
                 Primitive("LayeredCanopy", world.transform, PrimitiveType.Sphere, crownPosition,
-                    new Vector3(obstacle.width * 0.72f, 0.78f + random.Range(0, 35) / 100f, obstacle.depth * 0.72f),
+                    new Vector3(obstacle.width * 0.56f, 0.70f + random.Range(0, 25) / 100f, obstacle.depth * 0.56f),
                     Color.Lerp(leaves, i % 2 == 0 ? Color.black : Color.white, i % 2 == 0 ? 0.08f : 0.06f));
             }
         }

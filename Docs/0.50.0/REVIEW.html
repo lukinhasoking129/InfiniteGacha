@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="pt-BR">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>v0.50.0 — revisão visual P22</title>
+<style>
+:root{color-scheme:dark}body{margin:0;background:#0b1420;color:#dce9f2;font:16px/1.55 system-ui,sans-serif}main{max-width:1440px;margin:auto;padding:32px}h1,h2{color:#a4e2f6;line-height:1.2}p{max-width:1000px}.note{border-left:3px solid #e1b761;padding:12px 20px;background:#182333}nav{display:flex;gap:16px;flex-wrap:wrap}a{color:#96dff4}article{background:#121f2c;border-radius:10px;padding:16px;margin:24px 0}img{display:block;width:100%;height:auto;border-radius:6px;background:#05080c}.pairs{display:grid;grid-template-columns:1fr 1fr;gap:16px}figure{margin:0}figcaption{padding:10px 0;color:#a9bdce}small{color:#9cabb9}@media(max-width:800px){main{padding:16px}.pairs{grid-template-columns:1fr}}
+</style>
+<main>
+<h1>v0.50.0 — revisão visual P22</h1>
+<p class="note">Entrega parcial. As imagens foram renderizadas pelo Unity Windows, sem edição. TouchSim representa layout de toque em RenderTexture; não é aparelho Android/iOS, Device Simulator ou prova de safe area real. Ainda não é acabamento final para publicação.</p>
+<nav><a href="CHECKLIST.md">Checklist completo</a><a href="TESTES.md">Testes e riscos</a><a href="PERF.md">Desempenho não certificado</a><a href="suite-results.json">Resultados da suíte</a><a href="ART_PROVENANCE.md">Arte original</a></nav>
+<h2>Sete telas — revisão PC</h2>
+<article><h3>Nexus</h3><a href="Captures/Nexus-1920x1080-PC.png"><img loading="lazy" src="Captures/Nexus-1920x1080-PC.png" alt="Nexus no Unity"></a><p>Construções existentes preservadas. Novo kit autoral do Nexus ainda pendente.</p></article>
+<article><h3>Cartas / inventário de heróis</h3><a href="Captures/Cartas-1920x1080-PC.png"><img loading="lazy" src="Captures/Cartas-1920x1080-PC.png" alt="Lista de heróis"></a><p>A lista ainda não usa o layout final de cartas de baralho nem o tratamento pintado dos retratos.</p></article>
+<article><h3>Síntese</h3><a href="Captures/Sintese-1920x1080-PC.png"><img loading="lazy" src="Captures/Sintese-1920x1080-PC.png" alt="Câmara de síntese"></a></article>
+<article><h3>Briefing compacto</h3><a href="Captures/PopupMissao-1920x1080-PC.png"><img loading="lazy" src="Captures/PopupMissao-1920x1080-PC.png" alt="Informações conhecidas da missão"></a></article>
+<article><h3>Combate diurno</h3><a href="Captures/CombateDia-1920x1080-PC.png"><img loading="lazy" src="Captures/CombateDia-1920x1080-PC.png" alt="Combate e HUD diurnos"></a></article>
+<article><h3>Combate noturno</h3><a href="Captures/CombateNoite-1920x1080-PC.png"><img loading="lazy" src="Captures/CombateNoite-1920x1080-PC.png" alt="Combate noturno"></a><p>Grade de cor no mundo sem alterar HUD. Iluminação/skybox por horário ainda não concluídos.</p></article>
+<article><h3>Chuva</h3><a href="Captures/CombateChuva-1920x1080-PC.png"><img loading="lazy" src="Captures/CombateChuva-1920x1080-PC.png" alt="Combate com chuva"></a></article>
+<h2>Layout móvel simulado</h2>
+<article><h3>2340×1080 — proporção Android</h3><a href="Captures/CombateDia-2340x1080-TouchSim.png"><img loading="lazy" src="Captures/CombateDia-2340x1080-TouchSim.png" alt="HUD de toque simulado"></a></article>
+<article><h3>2556×1179 — proporção iPhone</h3><a href="Captures/PopupMissao-2556x1179-TouchSim.png"><img loading="lazy" src="Captures/PopupMissao-2556x1179-TouchSim.png" alt="Briefing na proporção de iPhone"></a></article>
+<article><h3>2360×1640 — proporção iPad</h3><a href="Captures/CombateDia-2360x1640-TouchSim.png"><img loading="lazy" src="Captures/CombateDia-2360x1640-TouchSim.png" alt="HUD na proporção de tablet"></a></article>
+<p>Também há capturas de todas as sete telas em 1280×720, 1366×768, 1920×1200 (16:10), 2560×1440, 2520×1080 (21:9) e 3840×2160, na pasta Captures. O scanner registra possíveis truncamentos; a checagem de sobreposição cobre pares críticos, não toda a UI.</p>
+<h2>Chão — amostras do teste GPU</h2>
+<p>Texturas originais geradas e integradas, capturadas no fixture GPU com mistura estocástica. Estas amostras não são capturas de gameplay; comprovam a integração do material e permitem examinar o tiling. O kit artístico completo dos biomas ainda está pendente.</p>
+<div class="pairs"><figure><img loading="lazy" src="Captures/Chao-Floresta-GPU.png" alt="Amostra GPU do chão de floresta"><figcaption>Floresta — textura original</figcaption></figure><figure><img loading="lazy" src="Captures/Chao-Pantano-GPU.png" alt="Amostra GPU do chão de pântano"><figcaption>Pântano — textura original</figcaption></figure></div>
+<h2>Antes / depois no fixture de estresse</h2>
+<p>Mesma família de fixtures determinísticos de benchmark. Posições/estados no instante da captura podem diferir devido à amostragem; isto não é uma comparação pixel a pixel de um frame congelado.</p>
+<div class="pairs">
+<figure><img loading="lazy" src="../Perf/Release-p21-URP-v049-run2/WindowsPlayer-player-optimized-combat-10-vs-30.png" alt="Combate v0.49.0"><figcaption>Antes — v0.49.0, 10×30</figcaption></figure>
+<figure><img loading="lazy" src="../Perf/Release-p22-v0500/WindowsPlayer-player-optimized-combat-10-vs-30.png" alt="Combate v0.50.0"><figcaption>Depois — v0.50.0, 10×30</figcaption></figure>
+<figure><img loading="lazy" src="../Perf/Release-p21-URP-v049-run2/WindowsPlayer-player-optimized-nexus-48.png" alt="Nexus v0.49.0"><figcaption>Antes — Nexus v0.49.0</figcaption></figure>
+<figure><img loading="lazy" src="../Perf/Release-p22-v0500/WindowsPlayer-player-optimized-nexus-48.png" alt="Nexus v0.50.0"><figcaption>Depois — Nexus v0.50.0; kit artístico ainda pendente</figcaption></figure>
+</div>
+<p><small>Sem certificação em hardware-alvo. iOS: [não validado em dispositivo]. Não houve inclusão de arte protegida da obra.</small></p>
+</main>
+</html>
