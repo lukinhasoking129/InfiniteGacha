@@ -214,6 +214,7 @@ public sealed class HeroInstance
 {
     public string instanceId;
     public string sourceCharacterId;
+    public string worldCultureId, namedRoleId;
 
     public string displayName;
     public string origin;

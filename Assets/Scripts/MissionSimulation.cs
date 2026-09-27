@@ -275,6 +275,7 @@ public static partial class MissionSimulation
             run.specialMissionTitle = linkedRecord.narrativeTitle;
             run.specialMissionContext = linkedRecord.narrativeSummary;
         }
+        WorldStoryRules.BindMission(save,run);
         if (linkedRecord != null && linkedRecord.hasLinkedObjective)
         {
             run.hasLinkedObjective = true;

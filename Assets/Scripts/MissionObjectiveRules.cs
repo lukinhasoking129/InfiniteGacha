@@ -125,11 +125,13 @@ public static class MissionObjectiveRules
         run.missionMapName = run.openWorld ? BattlefieldRules.Name(run.battlefield) + " • " + MissionClimateRules.Name(run) + " • território " +
             (int)(run.mapHalfWidth * 2) + "×" + (int)(run.mapHalfDepth * 2) + "m • setor " +
             (run.objectiveStage + 1) + "/" + Math.Max(1, run.objectiveStageCount) : BattlefieldRules.Name(run.battlefield);
-        run.enemyFactionName = WorldGenerationRules.EnemyFamilyName(run.enemyArchetype);
+        var world = WorldStoryRules.MissionIdentity(run.specialMissionId);
+        run.enemyFactionName = world == null ? WorldGenerationRules.EnemyFamilyName(run.enemyArchetype) : world.factions[0].name;
         run.primaryObjectiveText = BriefingFor(run.objectiveType);
         if (run.isSpecialMission)
         {
-            string statueRole = run.twinGoddessStatueMode == 1 ? "Defenda a Estátua das Deusas Gêmeas. " :
+            string statueRole = world != null ? GameText.GetSource("world.statue."+(run.twinGoddessStatueMode==1?1:run.twinGoddessStatueMode==2?2:0),GameText.Arg("pantheon",world.pantheon)) :
+                run.twinGoddessStatueMode == 1 ? "Defenda a Estátua das Deusas Gêmeas. " :
                 run.twinGoddessStatueMode == 2 ? "Destrua o foco hostil ligado à Estátua das Deusas Gêmeas. " :
                 "Use a Estátua das Deusas Gêmeas como referência ritual da operação. ";
             run.primaryObjectiveText = statueRole + run.primaryObjectiveText;

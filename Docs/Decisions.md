@@ -1,5 +1,35 @@
 # Registro de decisões
 
+## 2026-09-27 — P17: mundo por conta e trilha de IP
+
+- **Decisão:** Trilha B padrão. Bancos, papéis e cenas novos são originais;
+  nenhuma licença da obra foi confirmada por escrito. Trilha A desativada até
+  confirmação e material autorizado do dono. Conteúdo histórico de saves e
+  replays não será apagado nem reescrito retroativamente.
+- Reutilizar worldSeed/WorldGenerationRules perfil v3, com WorldIdentity schema
+  1 persistida e seed local. Save antigo mantém nomes, raças, dificuldade,
+  multiplicadores, registros e replays; identidade compatível marcada legada.
+- Papéis ★3–6: ★6 continua não invocável; templates dessa faixa são para avanço
+  existente. Sem alteração de taxas de raridade/garantia ou novo consumo de RNG.
+- Escolhas sociais são comandos explícitos fora da missão; apresentação/log,
+  skip e áudio não alteram resultado da simulação. Não criar o Salão de Memórias
+  fora do escopo: registrar o memorial e um gancho para a futura instalação.
+- Diagnóstico inicial: sem erro C#; teste V054 assumia que save real era pré-P14,
+  mas o jogador já iniciou P14. Corrigir a premissa, não o arquivo do jogador.
+- O destaque só roda pelos nove papéis ★3–5 alcançáveis nas tabelas atuais.
+  Os três ★6 são templates de autoria/inspeção e resolução testada, ainda sem
+  vínculo ao avanço. Alternativa descartada: introduzir uma raridade de gacha
+  inexistente ou renomear/resetar automaticamente um herói no avanço.
+- O novo arco contextualiza objetivos existentes e não replica a operação
+  numérica cidade/ponte do conteúdo legado. Arcos 11–100 e o título histórico
+  exigem revisão de IP separada antes de uma publicação comercial.
+- Chave world-v1/seed no contexto já serializado do MissionRun: facção/panteão
+  sem mudar seu layout JSON/checksum. Preservar catálogo v1 quando houver v2.
+  Texto persistido usa fonte PT-BR para que locale não altere dados/hashes.
+- Bloqueio Windows 1224 em validation.txt: preservar arquivo histórico mapeado
+  e gravar a evidência real em nome único da release. Não alterar assets visuais,
+  asserções/contadores nem atribuir a falha ao gameplay.
+
 ## 2026-09-24 — Persistência das diretrizes de produção
 
 - **Decisão:** salvar o preâmbulo integral do dono do projeto em `AGENTS.md`,

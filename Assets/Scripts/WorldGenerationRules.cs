@@ -60,6 +60,7 @@ public static class WorldGenerationRules
 
     public static void AssignRace(GameSaveData save, HeroInstance hero)
     {
+        if (WorldIdentityRules.IsGenerated(save)) { WorldIdentityRules.ResolveProcedural(save, hero); return; }
         if (hero == null || hero.raceVersion >= CurrentProfileVersion) return;
         int seed = unchecked((save == null ? 0x2468ACE : save.worldSeed) ^ hero.visualSeed ^ StableHash(hero.instanceId));
         var random = new DeterministicRandom(seed);
@@ -71,6 +72,7 @@ public static class WorldGenerationRules
 
     public static int EnemyHealthPercent(GameSaveData save)
     {
+        if (WorldIdentityRules.IsGenerated(save)) return save.worldIdentity.healthPercent;
         switch (save == null ? WorldDifficulty.Standard : save.worldDifficulty)
         {
             case WorldDifficulty.Lenient: return 88;
@@ -82,6 +84,7 @@ public static class WorldGenerationRules
 
     public static int EnemyAttackPercent(GameSaveData save)
     {
+        if (WorldIdentityRules.IsGenerated(save)) return save.worldIdentity.attackPercent;
         switch (save == null ? WorldDifficulty.Standard : save.worldDifficulty)
         {
             case WorldDifficulty.Lenient: return 90;
@@ -93,12 +96,14 @@ public static class WorldGenerationRules
 
     public static int EnemyCountBonus(GameSaveData save)
     {
+        if (WorldIdentityRules.IsGenerated(save)) return save.worldIdentity.countBonus;
         WorldDifficulty difficulty = save == null ? WorldDifficulty.Standard : save.worldDifficulty;
         return difficulty == WorldDifficulty.Calamity ? 2 : difficulty == WorldDifficulty.Hostile ? 1 : 0;
     }
 
     public static int DeathRiskModifier(GameSaveData save)
     {
+        if (WorldIdentityRules.IsGenerated(save)) return save.worldIdentity.deathModifier;
         WorldDifficulty difficulty = save == null ? WorldDifficulty.Standard : save.worldDifficulty;
         return difficulty == WorldDifficulty.Lenient ? -5 : difficulty == WorldDifficulty.Hostile ? 5 : difficulty == WorldDifficulty.Calamity ? 10 : 0;
     }

@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="pt-BR"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>P17 · Mundos e cenas · v0.55.0</title>
+<style>
+body{margin:0;background:#09111e;color:#edf1f9;font:16px system-ui}main{max-width:1600px;margin:auto;padding:24px}
+h1{font-size:28px}p{line-height:1.6;color:#bfcbdc}label{display:inline-block;margin:10px 16px 16px 0}
+select{background:#172b40;color:white;border:1px solid #556c85;padding:12px;font:inherit;border-radius:8px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(360px,1fr));gap:20px}article{background:#122033;border-radius:12px;padding:16px}
+img{width:100%;border-radius:6px}a{color:#8cd5e7}h2{font-size:19px;margin:2px 0 8px}small{display:block;color:#c1cbd8;margin:10px 0}
+</style><main>
+<h1>v0.55.0 · Cada conta, um mundo</h1>
+<p>Capturas reais do runner Unity. 8 cenas em 3 seeds; escolhas sociais, log, velocidade e pular.
+Toque/formatos móveis são simulações no Windows, não teste em aparelho. Retratos reutilizam o kit atual:
+raças sem módulo aprovado ainda usam fallback; arte exclusiva e vozes permanecem pendentes.</p>
+<label>Cena <select id="scene">
+<option value="first-encounter">Primeiro encontro</option><option value="arc-opening">Abertura de arco</option>
+<option value="broken-signal">Sinal interrompido</option><option value="before-barrier">Pré-missão</option>
+<option value="nexus-reflection">Evento no Nexus</option><option value="refusal">Recusa</option>
+<option value="arc-ending">Fecho de arco</option><option value="named-farewell">Despedida</option><option value="log">Log</option>
+</select></label>
+<label>Entrada <select id="input"><option value="PC">Mouse</option><option value="TouchSim">Toque simulado</option></select></label>
+<label>Formato <select id="resolution"><option>1920x1080</option><option>1280x720</option><option>2556x1179</option></select></label>
+<div class="grid" id="gallery"></div>
+<p>Leia <a href="CHECKLIST.md">CHECKLIST</a>, <a href="TESTES.md">testes</a>,
+<a href="../Story/STORY_BIBLE.md">bíblia narrativa</a> e <a href="../Story/WORLD_GENERATION.md">gerador</a>.
+Para experimentar sem apagar progresso, use o inspector do Editor; não clique Novo Jogo sobre seu save sem backup.</p>
+<script>
+const worlds=[{seed:55001,name:'Ravessia da Brasa Azul',city:'Arco de Marfim',tier:'Difícil · especiais a cada 5'},
+{seed:95007,name:'Ravessia do Âmbar',city:'Ninho de Sálvia',tier:'Normal · especiais a cada 10'},
+{seed:210011,name:'Ostravel do Âmbar',city:'Pedra de Âmbar',tier:'Calamidade · especiais a cada 5'}];
+function show(){const scene=document.getElementById('scene').value,input=document.getElementById('input').value;
+let res=document.getElementById('resolution').value;if(scene==='log')res='1920x1080';
+document.getElementById('gallery').replaceChildren(...worlds.map(w=>{const node=document.createElement('article'),h=document.createElement('h2');h.textContent=w.name;node.append(h);
+const meta=document.createElement('small');meta.textContent=`Seed ${w.seed} · ${w.city} · ${w.tier}`;node.append(meta);
+const link=document.createElement('a'),image=document.createElement('img');image.src=`${input}/${w.seed}-${scene}-${res}.png`;image.alt=`${scene} / ${w.name}`;link.href=image.src;link.append(image);node.append(link);return node;}));}
+for(const id of ['scene','input','resolution'])document.getElementById(id).addEventListener('change',show);show();
+</script></main></html>

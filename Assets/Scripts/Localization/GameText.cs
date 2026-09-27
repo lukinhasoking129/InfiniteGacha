@@ -76,6 +76,9 @@ public static class GameText
         if (locale == PseudoLocale) value = Pseudo(value);
         return ReplaceArguments(value, arguments);
     }
+    // Persisted rule text must not depend on the current presentation locale.
+    public static string GetSource(string key, params TextArgument[] arguments) =>
+        ReplaceArguments(Find(key,SourceLocale)?.text ?? key,arguments);
 
     public static string Plural(string key, int count, params TextArgument[] arguments)
     {

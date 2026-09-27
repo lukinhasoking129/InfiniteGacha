@@ -15,6 +15,7 @@ public static class InfiniteGachaBuild
         {
             AudioBuildPreparation.Prepare();
             V047LocalizationChecks.ValidateAll();
+            WorldContentValidator.ValidateAll();
             string root = Path.GetFullPath(Path.Combine(Application.dataPath, ".."));
             string output = Path.Combine(root, "Builds", "InfiniteGacha-v" + GachaUI.UiVersion + (demo ? "-DEMO-Windows" : "-Windows"));
             Directory.CreateDirectory(output);
@@ -34,12 +35,12 @@ public static class InfiniteGachaBuild
             if (GachaUI.UiVersion.StartsWith("0.44.") || GachaUI.UiVersion.StartsWith("0.45.") ||
                 GachaUI.UiVersion.StartsWith("0.46.") || GachaUI.UiVersion.StartsWith("0.47.") ||
                 GachaUI.UiVersion.StartsWith("0.48.") || GachaUI.UiVersion.StartsWith("0.49.") ||
-                GachaUI.UiVersion.StartsWith("0.50.") || GachaUI.UiVersion.StartsWith("0.51.") || GachaUI.UiVersion.StartsWith("0.52.") || GachaUI.UiVersion.StartsWith("0.53.") || GachaUI.UiVersion.StartsWith("0.54."))
+                GachaUI.UiVersion.StartsWith("0.50.") || GachaUI.UiVersion.StartsWith("0.51.") || GachaUI.UiVersion.StartsWith("0.52.") || GachaUI.UiVersion.StartsWith("0.53.") || GachaUI.UiVersion.StartsWith("0.54.") || GachaUI.UiVersion.StartsWith("0.55."))
             {
                 string evidence = Path.Combine(root, "Docs",
                     GachaUI.UiVersion.StartsWith("0.45.") || GachaUI.UiVersion.StartsWith("0.46.") ||
                     GachaUI.UiVersion.StartsWith("0.47.") || GachaUI.UiVersion.StartsWith("0.48.") ||
-                    GachaUI.UiVersion.StartsWith("0.49.") || GachaUI.UiVersion.StartsWith("0.50.") || GachaUI.UiVersion.StartsWith("0.51.") || GachaUI.UiVersion.StartsWith("0.52.") || GachaUI.UiVersion.StartsWith("0.53.") || GachaUI.UiVersion.StartsWith("0.54.") ?
+                    GachaUI.UiVersion.StartsWith("0.49.") || GachaUI.UiVersion.StartsWith("0.50.") || GachaUI.UiVersion.StartsWith("0.51.") || GachaUI.UiVersion.StartsWith("0.52.") || GachaUI.UiVersion.StartsWith("0.53.") || GachaUI.UiVersion.StartsWith("0.54.") || GachaUI.UiVersion.StartsWith("0.55.") ?
                     GachaUI.UiVersion : "Visual-v044");
                 Directory.CreateDirectory(evidence);
                 File.WriteAllText(Path.Combine(evidence,demo ? "demo-build-result.txt" : "build-result.txt"),

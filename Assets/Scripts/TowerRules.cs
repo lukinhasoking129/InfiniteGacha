@@ -68,6 +68,7 @@ public static class TowerRules
     public static bool IsMilestoneFloor(int floor) => floor > 0 && floor % 10 == 0;
     public static bool IsSpecialMissionFloor(GameSaveData save, int floor)
     {
+        if (WorldIdentityRules.IsGenerated(save)) return floor > 0 && floor % save.worldIdentity.specialCadence == 0;
         // Regular worlds also have irregular narrative operations between the
         // ten-floor bosses. Dangerous worlds compress that cadence to every
         // five floors.
@@ -137,6 +138,7 @@ public static class TowerRules
             MapDimensions(record.mapScale, out record.mapHalfWidth, out record.mapHalfDepth);
         }
         ApplyNarrativeDefinition(record);
+        if (WorldIdentityRules.IsGenerated(save)) WorldStoryRules.ApplyFloor(save, record);
         record.definitionVersion = CurrentDefinitionVersion;
     }
 

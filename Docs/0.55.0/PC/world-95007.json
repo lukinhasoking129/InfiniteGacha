@@ -1,0 +1,50 @@
+{
+    "schemaVersion": 1,
+    "generatorVersion": 1,
+    "seed": 95007,
+    "legacy": false,
+    "worldName": "Ravessia do Âmbar",
+    "city": "Ninho de Sálvia",
+    "bridge": "Céu de Cristal",
+    "kingdom": "Rio de Sálvia",
+    "plaza": "Vale de Marfim",
+    "pantheon": "O Guardião do Horizonte",
+    "nobleTitle": "Custódio dos Jardins",
+    "themeId": "iron-aurora",
+    "accentHex": "#7ECAC4",
+    "cityArchetype": "cliff-observatory",
+    "kingdomArchetype": "sky-canton",
+    "difficulty": 0,
+    "specialCadence": 10,
+    "healthPercent": 100,
+    "attackPercent": 100,
+    "countBonus": 0,
+    "deathModifier": 0,
+    "races": [
+        0,
+        2,
+        3,
+        6
+    ],
+    "biomeKeys": [
+        "Ruins",
+        "OpenPlains"
+    ],
+    "factions": [
+        {
+            "id": "faction-0",
+            "name": "Vigília da Asa de Vidro",
+            "themeId": "iron-aurora"
+        },
+        {
+            "id": "faction-1",
+            "name": "Ordem da Asa de Vidro",
+            "themeId": "iron-aurora"
+        },
+        {
+            "id": "faction-2",
+            "name": "Pacto da Brasa Clara",
+            "themeId": "iron-aurora"
+        }
+    ]
+}

@@ -1,4 +1,12 @@
-# Pick Me Up Infinite Gacha — v0.54.0
+# Pick Me Up Infinite Gacha — v0.55.0
+
+v0.55.0 implementa mundo original por conta (P17): identidade persistida por
+seed, raças/culturas e facções coerentes, dificuldade/biomas ligados à Torre,
+12 templates de papel e oito cenas com escolhas sociais, log e memória.
+Contas anteriores mantêm identidade legada e seus registros/replays.
+Menu Editor: **Infinite Gacha > Worlds > Seed inspector**. Consulte
+`Docs/Story/WORLD_GENERATION.md`, `Docs/Story/STORY_BIBLE.md` e
+`Docs/0.55.0/CHECKLIST.md` para limites da autoria, arte e testes.
 
 v0.54.0 introduz o primeiro contato guiado P14 somente em contas novas:
 abertura, cerimônia, construção real, equipe, missão, síntese, treino e gancho

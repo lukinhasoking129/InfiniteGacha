@@ -191,3 +191,44 @@ de descoberta: não é descartada para exigir outra rolagem de treino.
 Métricas não concedem recursos, não fazem balanceamento e podem ser apagadas
 ao desligar o consentimento. DEMO separa save e define de compilação; o jogo
 completo não recebe o limite de 10.
+
+## P17 — Identidade do mundo e cenas
+
+```text
+WorldGeneration JSON ── seed local ── WorldIdentity persistida
+                                      ├─ raças/culturas → heróis procedurais
+NamedRole JSON ── papel estável ───────┤─ nome/cultura → herói nomeado
+                                      ├─ multiplicadores/biomas → novo registro da Torre
+Story JSON + StringTable ─────────────┴─ WorldStoryRules → StoryProgress
+                                              ↑ escolha explícita
+                                         WorldDialogueController
+                                              ↓ notificação somente
+                                       StoryLinePresented → P12 (slot)
+```
+
+Save aditivo com worldIdentityVersion próprio. Dados JSON em Resources são
+incluídos no pacote do aplicativo, não dependem de arquivos externos em iOS.
+Identidade válida não é recalculada por mudança de catálogo. Prévias de papel
+incluem o seed no instanceId, isolando o cache de retratos entre mundos; slots
+de voz/arte continuam pelo papel. Geração usa seed
+local misturada por multiplicação/salt, sem cancelamento XOR entre seed do
+mundo e seed visual. O RNG da campanha não é consumido por diálogo, log ou retrato.
+
+WorldStoryRules é a regra de elegibilidade, comandos Next/Complete e memória.
+Escolhas só funcionam fora de activeMission. Assinantes não alteram simulação:
+o observador de recusa conserva um ID local e apresenta uma cena depois do
+retorno. Replay nunca abre cenas. Retrato/velocidade/skip não rolam resultados.
+Completed impede recompensa social duplicada, inclusive após reload.
+
+Schema futuro fica preservado e inativo. Campanhas antigas ganham metadados
+compatíveis marcados legacy, sem trocar seus nomes, floor records ou elenco.
+Validador estático roda antes de builds em todas as plataformas. Inspector
+nunca troca GameSaveService.Current nem salva uma campanha.
+
+Briefings novos vinculam facção/panteão por chave world-v1/seed no campo de
+contexto já serializado da missão. Não acrescentar campos ao MissionRun: seu
+checksum cobre o JSON inteiro. O cache usa identidade persistida; sem cache,
+reconstrói pelo catálogo v1 imutável (manter v1 quando houver v2). Texto de regra
+persistido usa GameText.GetSource, PT-BR; texto exibido das cenas usa GameText.Get.
+Locale não altera pessoas/registros. A forma da escultura ainda é o asset
+existente; nomes e narrativa novos não entram na operação numerada legada.

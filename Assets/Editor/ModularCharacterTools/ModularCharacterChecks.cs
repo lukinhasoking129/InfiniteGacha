@@ -57,7 +57,7 @@ public static class ModularCharacterChecks
         }
         watch.Stop();Require(signatures.Count==50,"Fifty reproducible identities");Require(maxTriangles<=kit.maxLod0Triangles,"LOD0 triangle budget");Require(maxRenderers<=kit.maxActiveRenderers,"Renderer budget");
         Directory.CreateDirectory("Docs/Visual-v044/Captures");
-        File.WriteAllText("Docs/Visual-v044/validation.txt","50 deterministic generation/JSON roundtrip checks passed.\nMax active LOD0 triangles: "+maxTriangles+"\nMax LOD0 renderers: "+maxRenderers+"\nMax GameObjects including inactive modules: "+maxObjects+"\n50 generate+inspect+destroy ms: "+watch.Elapsed.TotalMilliseconds.ToString("F1")+"\nMemory delta (editor, not peak GPU): "+(Profiler.GetTotalAllocatedMemoryLong()-memoryBefore)+"\nGPU: "+SystemInfo.graphicsDeviceName+"\nCPU: "+SystemInfo.processorType+"\n");
+        EditorEvidenceWriter.WriteText("Docs/Visual-v044/validation.txt","50 deterministic generation/JSON roundtrip checks passed.\nMax active LOD0 triangles: "+maxTriangles+"\nMax LOD0 renderers: "+maxRenderers+"\nMax GameObjects including inactive modules: "+maxObjects+"\n50 generate+inspect+destroy ms: "+watch.Elapsed.TotalMilliseconds.ToString("F1")+"\nMemory delta (editor, not peak GPU): "+(Profiler.GetTotalAllocatedMemoryLong()-memoryBefore)+"\nGPU: "+SystemInfo.graphicsDeviceName+"\nCPU: "+SystemInfo.processorType+"\n");
         Capture();CaptureGrid();Debug.Log("V044_VISUAL_CHECKS_PASS");
     }
     public static void Batch(){try{Run();EditorApplication.Exit(0);}catch(Exception e){Debug.LogException(e);EditorApplication.Exit(1);}}

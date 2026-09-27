@@ -1,0 +1,2 @@
+PASS 2520
+World schema 1 / campaign format 41. Local seed channel.

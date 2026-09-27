@@ -17,5 +17,10 @@
     <type fullname="CollectionEntry" preserve="all" />
     <type fullname="SummonBannerDefinition" preserve="all" />
     <type fullname="SummonBannerDocument" preserve="all" />
+    <type fullname="WorldGenerationDocument" preserve="all" />
+    <type fullname="NamedHeroDocument" preserve="all" />
+    <type fullname="StoryDocument" preserve="all" />
+    <type fullname="WorldIdentity" preserve="all" />
+    <type fullname="StoryProgress" preserve="all" />
   </assembly>
 </linker>

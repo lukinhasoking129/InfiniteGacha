@@ -21,6 +21,9 @@ public sealed class GameSaveData
     public CombatPresentationPreferences combatPresentation;
     public bool ftueCreated; // Explicit opt-in: JsonUtility instantiates missing nested objects.
     public FtueState ftue; // Additive v41 field; pre-P14 accounts never start the new flow.
+    public int worldIdentityVersion;
+    public WorldIdentity worldIdentity;
+    public StoryProgress story;
     // Presentation preferences are additive: old v41 saves retain every campaign field.
     public string uiLanguage = "pt-BR";
     public int accessibilityFontPercent = 100;
@@ -246,6 +249,8 @@ public sealed class GameSaveData
         HeroIdentityRules.UpgradeRoster(heroes);
         RankedMaterialRules.UpgradeInventory(this);
         WorldGenerationRules.UpgradeSave(this);
+        WorldIdentityRules.Upgrade(this);
+        WorldStoryRules.Upgrade(this);
         NexusNamingRules.EnsureName(this);
         if (loadedVersion < 11)
         {

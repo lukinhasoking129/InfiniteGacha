@@ -184,7 +184,7 @@ public static class HeroIdentityRules
         string[] hairs = { "cabelo preto", "cabelo castanho", "cabelo loiro", "cabelo prateado", "cabelo azul-escuro", "cabelo vinho", "cabelo verde-azulado", "cabelo violeta" };
         string[] eyeColors = { "olhos azuis", "olhos verdes", "olhos violetas", "olhos âmbar", "olhos ciano", "olhos rubros" };
         string[] styles = { "curto em camadas", "longo", "arrepiado", "preso lateralmente" };
-        string race = WorldGenerationRules.RaceName(hero.race);
+        string race = string.IsNullOrEmpty(hero.worldCultureId) ? WorldGenerationRules.RaceName(hero.race) : WorldIdentityRules.RaceLabel(hero);
         return race + " de " + skins[skin] + ", " + hairs[hair] + " " + styles[style] + " e " + eyeColors[eyes] + ".";
     }
 

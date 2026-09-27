@@ -271,3 +271,10 @@ Trilhas por sockets e aprovação artística dos efeitos ainda dependem de revis
 Apresentação existente reutilizada na abertura/cerimônia; nenhum asset de arte
 protegido alterado. Fluxo e provas em `../0.54.0/CHECKLIST.md`.
 O ritmo humano e aprovação artística continuam pendentes até playtest/revisão.
+
+## Continuação v0.55.0 — identidade por mundo (P17)
+
+Nenhum arquivo nas pastas de arte/visual protegidas foi alterado. Diálogo usa
+retratos do kit disponível e a paleta sugerida da WorldIdentity. Testes/capturas
+e limites em `../0.55.0/CHECKLIST.md`. Arte exclusiva de papéis, ambientação
+integral por mundo e raças com geometrias próprias permanecem pendentes.

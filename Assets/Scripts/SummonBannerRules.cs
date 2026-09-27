@@ -18,6 +18,7 @@ public static class SummonBannerRules
 {
     static readonly SummonBannerDocument data = ContentCatalogLoader.Load<SummonBannerDocument>("Content/v1/summon-banners", 1);
     public static SummonBannerDefinition Current(GameSaveData save) =>
+        WorldIdentityRules.IsGenerated(save) ? WorldNamedHeroRules.Banner(save) :
         data.banners[Math.Max(0, (save.highestTowerFloor / 10)) % data.banners.Length];
     public static SummonBannerDefinition[] Definitions => data.banners;
     public static bool IsFeatured(HeroInstance hero) => hero != null && hero.instanceId != null &&
@@ -25,6 +26,7 @@ public static class SummonBannerRules
 
     public static void Apply(GameSaveData save, HeroInstance hero, int sequence)
     {
+        if (WorldIdentityRules.IsGenerated(save)) { WorldNamedHeroRules.Apply(save, hero, sequence); return; }
         SummonBannerDefinition banner = Current(save);
         if (hero.starGrade != banner.stars) return;
         // Domain-local deterministic identity channel; unrelated to UI timing or RNG state.

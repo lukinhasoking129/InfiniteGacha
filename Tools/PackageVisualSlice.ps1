@@ -1,4 +1,4 @@
-param([string]$Version='0.45.3',[string]$ArchiveSuffix='')
+param([string]$Version='0.55.0',[string]$ArchiveSuffix='')
 $ErrorActionPreference='Stop'
 Add-Type -AssemblyName System.IO.Compression
 Add-Type -AssemblyName System.IO.Compression.FileSystem
@@ -15,5 +15,14 @@ finally{$zip.Dispose()}
 $buildRoot=Join-Path $projectRoot "Builds/InfiniteGacha-v$Version-Windows"
 $buildArchive=Join-Path $projectRoot "InfiniteGacha-v$Version$ArchiveSuffix-Windows.zip"
 if(Test-Path -LiteralPath $buildArchive){throw "Build archive already exists (preserved): $buildArchive"}
-[IO.Compression.ZipFile]::CreateFromDirectory($buildRoot,$buildArchive,[IO.Compression.CompressionLevel]::Optimal,$false)
+# Unity emits debug-symbol folders explicitly marked DoNotShip. Preserve them
+# beside the build for diagnosis, but never put them in the player distribution.
+$buildZip=[IO.Compression.ZipFile]::Open($buildArchive,[IO.Compression.ZipArchiveMode]::Create)
+try{
+    foreach($file in Get-ChildItem -LiteralPath $buildRoot -Recurse -File | Where-Object { $_.FullName -notmatch 'BurstDebugInformation_DoNotShip|BackUpThisFolder_ButDontShipItWithYourGame' }){
+        $relative=$file.FullName.Substring($buildRoot.Length+1).Replace('\','/')
+        [IO.Compression.ZipFileExtensions]::CreateEntryFromFile($buildZip,$file.FullName,$relative,[IO.Compression.CompressionLevel]::Optimal)|Out-Null
+    }
+}
+finally{$buildZip.Dispose()}
 Get-Item -LiteralPath $archivePath,$buildArchive | Select-Object FullName,Length

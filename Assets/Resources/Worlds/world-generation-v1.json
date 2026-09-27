@@ -1,0 +1,392 @@
+{
+  "schemaVersion": 1,
+  "generatorVersion": 1,
+  "activeTrack": "B",
+  "cityArchetypes": ["canal-sanctuary", "terraced-market", "cliff-observatory", "grove-crossroads", "forge-refuge", "tidal-harbor"],
+  "kingdomArchetypes": ["covenant-republic", "garden-principality", "beacon-confederacy", "tide-march", "artisan-dominion", "sky-canton"],
+  "worldPrefixes": [
+    "Auralis",
+    "Vesdria",
+    "Ostravel",
+    "Celvoria",
+    "Nimbar",
+    "Toravéu",
+    "Ravessia",
+    "Dorsélia",
+    "Miralume",
+    "Sovrata",
+    "Eldomar",
+    "Quenária"
+  ],
+  "worldSuffixes": [
+    "do Âmbar",
+    "das Marés Quietas",
+    "da Brasa Azul",
+    "dos Ventos Antigos",
+    "da Pedra Cantante",
+    "do Horizonte Partido"
+  ],
+  "placePrefixes": [
+    "Céu",
+    "Rio",
+    "Vento",
+    "Pedra",
+    "Farol",
+    "Porto",
+    "Vale",
+    "Bosque",
+    "Arco",
+    "Lago",
+    "Ninho",
+    "Campo"
+  ],
+  "placeSuffixes": [
+    "de Âmbar",
+    "de Sálvia",
+    "de Cobre",
+    "de Cristal",
+    "de Sal",
+    "de Cedro",
+    "de Bruma",
+    "de Marfim"
+  ],
+  "factionPrefixes": [
+    "Companhia",
+    "Aliança",
+    "Conselho",
+    "Vigília",
+    "Liga",
+    "Ordem",
+    "Círculo",
+    "Pacto"
+  ],
+  "factionSuffixes": [
+    "do Fio Azul",
+    "da Rosa Mineral",
+    "do Carvalho Oco",
+    "da Brasa Clara",
+    "dos Sete Faróis",
+    "da Agulha de Sal",
+    "da Asa de Vidro",
+    "do Bronze Vivo"
+  ],
+  "pantheons": [
+    "As Três Testemunhas",
+    "O Guardião do Horizonte",
+    "A Tecelã das Marés",
+    "Os Quatro Custódios",
+    "A Voz da Pedra",
+    "O Círculo da Aurora"
+  ],
+  "nobleTitles": [
+    "Regente das Rotas",
+    "Guardião dos Faróis",
+    "Custódio dos Jardins",
+    "Príncipe do Sal",
+    "Margrave do Cedro",
+    "Condessa da Bruma"
+  ],
+  "themes": [
+    {
+      "id": "amber-gardens",
+      "weight": 40,
+      "accentHex": "#D4B979",
+      "races": [
+        0,
+        1,
+        3,
+        4
+      ],
+      "biomeKeys": [
+        "Forest",
+        "OpenPlains"
+      ]
+    },
+    {
+      "id": "iron-aurora",
+      "weight": 35,
+      "accentHex": "#7ECAC4",
+      "races": [
+        0,
+        2,
+        3,
+        6
+      ],
+      "biomeKeys": [
+        "Ruins",
+        "OpenPlains"
+      ]
+    },
+    {
+      "id": "tidal-veil",
+      "weight": 25,
+      "accentHex": "#A79DE1",
+      "races": [
+        0,
+        4,
+        5,
+        7
+      ],
+      "biomeKeys": [
+        "Swamp",
+        "Forest"
+      ]
+    }
+  ],
+  "difficulties": [
+    {
+      "id": "normal",
+      "nameKey": "world.difficulty.normal",
+      "tier": 0,
+      "weight": 50,
+      "specialCadence": 10,
+      "healthPercent": 100,
+      "attackPercent": 100,
+      "countBonus": 0,
+      "deathModifier": 0
+    },
+    {
+      "id": "lenient",
+      "nameKey": "world.difficulty.lenient",
+      "tier": 1,
+      "weight": 20,
+      "specialCadence": 10,
+      "healthPercent": 88,
+      "attackPercent": 90,
+      "countBonus": 0,
+      "deathModifier": -5
+    },
+    {
+      "id": "hard",
+      "nameKey": "world.difficulty.hard",
+      "tier": 2,
+      "weight": 25,
+      "specialCadence": 5,
+      "healthPercent": 118,
+      "attackPercent": 115,
+      "countBonus": 1,
+      "deathModifier": 5
+    },
+    {
+      "id": "calamity",
+      "nameKey": "world.difficulty.calamity",
+      "tier": 3,
+      "weight": 5,
+      "specialCadence": 5,
+      "healthPercent": 138,
+      "attackPercent": 132,
+      "countBonus": 2,
+      "deathModifier": 10
+    }
+  ],
+  "cultures": [
+    {
+      "id": "wayfarers",
+      "raceNameKey": "world.race.0",
+      "race": 0,
+      "weight": 60,
+      "givenNames": [
+        "Avelia",
+        "Terenan",
+        "Nimais",
+        "Osrelor",
+        "Vessel",
+        "Caorien",
+        "Sarelé",
+        "Domaas"
+      ],
+      "familyNames": [
+        "Orvial",
+        "Lerisen",
+        "Calvais",
+        "Vestior",
+        "Solrial",
+        "Naveren",
+        "Torsais",
+        "Mavrior"
+      ]
+    },
+    {
+      "id": "grove-born",
+      "raceNameKey": "world.race.1",
+      "race": 1,
+      "weight": 10,
+      "givenNames": [
+        "Avelan",
+        "Terenis",
+        "Nimaor",
+        "Osrelel",
+        "Vessen",
+        "Caorié",
+        "Sarelas",
+        "Domaia"
+      ],
+      "familyNames": [
+        "Orvien",
+        "Lerisis",
+        "Calvaor",
+        "Vestial",
+        "Solrien",
+        "Naveris",
+        "Torsaor",
+        "Mavrial"
+      ]
+    },
+    {
+      "id": "fur-kind",
+      "raceNameKey": "world.race.2",
+      "race": 2,
+      "weight": 10,
+      "givenNames": [
+        "Avelis",
+        "Terenor",
+        "Nimael",
+        "Osrelen",
+        "Vessé",
+        "Caorias",
+        "Sarelia",
+        "Domaan"
+      ],
+      "familyNames": [
+        "Orviis",
+        "Lerisor",
+        "Calvaal",
+        "Vestien",
+        "Solriis",
+        "Naveror",
+        "Torsaal",
+        "Mavrien"
+      ]
+    },
+    {
+      "id": "stone-born",
+      "raceNameKey": "world.race.3",
+      "race": 3,
+      "weight": 10,
+      "givenNames": [
+        "Avelor",
+        "Terenel",
+        "Nimaen",
+        "Osrelé",
+        "Vessas",
+        "Caoriia",
+        "Sarelan",
+        "Domais"
+      ],
+      "familyNames": [
+        "Orvior",
+        "Lerisal",
+        "Calvaen",
+        "Vestiis",
+        "Solrior",
+        "Naveral",
+        "Torsaen",
+        "Mavriis"
+      ]
+    },
+    {
+      "id": "veil-kind",
+      "raceNameKey": "world.race.4",
+      "race": 4,
+      "weight": 10,
+      "givenNames": [
+        "Avelel",
+        "Terenen",
+        "Nimaé",
+        "Osrelas",
+        "Vessia",
+        "Caorian",
+        "Sarelis",
+        "Domaor"
+      ],
+      "familyNames": [
+        "Orvial",
+        "Lerisen",
+        "Calvais",
+        "Vestior",
+        "Solrial",
+        "Naveren",
+        "Torsais",
+        "Mavrior"
+      ]
+    },
+    {
+      "id": "ember-kind",
+      "raceNameKey": "world.race.5",
+      "race": 5,
+      "weight": 10,
+      "givenNames": [
+        "Avelen",
+        "Terené",
+        "Nimaas",
+        "Osrelia",
+        "Vessan",
+        "Caoriis",
+        "Sarelor",
+        "Domael"
+      ],
+      "familyNames": [
+        "Orvien",
+        "Lerisis",
+        "Calvaor",
+        "Vestial",
+        "Solrien",
+        "Naveris",
+        "Torsaor",
+        "Mavrial"
+      ]
+    },
+    {
+      "id": "scale-kind",
+      "raceNameKey": "world.race.6",
+      "race": 6,
+      "weight": 10,
+      "givenNames": [
+        "Avelé",
+        "Terenas",
+        "Nimaia",
+        "Osrelan",
+        "Vessis",
+        "Caorior",
+        "Sarelel",
+        "Domaen"
+      ],
+      "familyNames": [
+        "Orviis",
+        "Lerisor",
+        "Calvaal",
+        "Vestien",
+        "Solriis",
+        "Naveror",
+        "Torsaal",
+        "Mavrien"
+      ]
+    },
+    {
+      "id": "echo-born",
+      "raceNameKey": "world.race.7",
+      "race": 7,
+      "weight": 10,
+      "givenNames": [
+        "Avelas",
+        "Terenia",
+        "Nimaan",
+        "Osrelis",
+        "Vessor",
+        "Caoriel",
+        "Sarelen",
+        "Domaé"
+      ],
+      "familyNames": [
+        "Orvior",
+        "Lerisal",
+        "Calvaen",
+        "Vestiis",
+        "Solrior",
+        "Naveral",
+        "Torsaen",
+        "Mavriis"
+      ]
+    }
+  ]
+}

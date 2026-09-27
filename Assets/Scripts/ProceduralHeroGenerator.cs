@@ -190,6 +190,7 @@ public sealed class ProceduralHeroGenerator
         hero.appearance = HeroIdentityRules.AppearanceFor(hero);
         hero.currentHealth = hero.maxHealth;
         hero.BindDefinition(definition);
+        WorldIdentityRules.ResolveProcedural(GameSaveService.Current, hero);
         return hero;
     }
 
@@ -221,6 +222,7 @@ public sealed class ProceduralHeroGenerator
     public void AvoidRepeatedName(HeroInstance hero, IList<HeroInstance> roster, int sequence)
     {
         if (hero == null || roster == null) return;
+        if (!string.IsNullOrEmpty(hero.worldCultureId)) { WorldIdentityRules.AvoidRepeatedName(hero,roster); return; }
         string[] pool = hero.gender == HeroGender.Feminino ? FemaleNames :
             hero.gender == HeroGender.Masculino ? MaleNames : NeutralNames;
         var usedGiven = new HashSet<string>(StringComparer.CurrentCultureIgnoreCase);

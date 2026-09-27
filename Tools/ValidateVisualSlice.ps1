@@ -1,11 +1,22 @@
-param([string]$Unity='C:/Program Files/Unity/Hub/Editor/2022.3.62f3/Editor/Unity.exe',[string]$Version='0.54.0',[switch]$SkipBuild,[switch]$RetryFailed)
+param([string]$Unity='C:/Program Files/Unity/Hub/Editor/2022.3.62f3/Editor/Unity.exe',[string]$Version='0.55.0',[switch]$SkipBuild,[switch]$RetryFailed,[switch]$ResumePassed)
 $ErrorActionPreference='Stop'
 $projectRoot=[IO.Path]::GetFullPath((Join-Path $PSScriptRoot '..'))
 $logPrefix='v'+$Version.Replace('.','')
 New-Item -ItemType Directory -Force -Path (Join-Path $projectRoot 'Logs'),(Join-Path $projectRoot "Docs/$Version") | Out-Null
 $results=[Collections.Generic.List[object]]::new()
+if($ResumePassed) {
+    if($RetryFailed){throw 'Use ResumePassed or RetryFailed, not both.'}
+    $resumeFile=Join-Path $projectRoot "Docs/$Version/suite-results.json"
+    $forceRepeat=@('V0454GoldenMasterChecks.RunBatch','V047LocalizationChecks.RunBatch','V055DomainChecks.RunBatch','V055PlayModeChecks.RunBatch','ModularCharacterChecks.Batch')
+    if(Test-Path -LiteralPath $resumeFile) {
+        foreach($saved in (ConvertFrom-Json -InputObject (Get-Content -LiteralPath $resumeFile -Raw))) {
+            if($saved.ExitCode -eq 0 -and $saved.Method -notin $forceRepeat){$results.Add($saved)}
+        }
+    }
+}
 function Invoke-UnityCheck([string]$Method,[string]$LogName,[string]$Extra='') {
     $log=Join-Path $projectRoot "Logs/$LogName"
+    if($ResumePassed -and @($results | Where-Object {$_.Method -eq $Method -and [IO.Path]::GetFileName($_.Log) -eq $LogName -and $_.ExitCode -eq 0}).Count -gt 0){return}
     $arguments="-batchmode -projectPath `"$projectRoot`" -infiniteGachaValidation -executeMethod $Method $Extra -logFile `"$log`""
     for($attempt=1;$attempt -le 3;$attempt++) {
         $process=Start-Process -FilePath $Unity -ArgumentList $arguments -WindowStyle Hidden -PassThru
@@ -36,6 +47,7 @@ if($RetryFailed) {
         if($item.Method -eq 'V050VisualPlayModeChecks.RunBatch' -and $item.Log -like '*visual-touch*'){$extra='-v048TouchTest'}
         if($item.Method -eq 'V051PlayModeChecks.RunBatch' -and $item.Log -like '*summon-touch*'){$extra='-v048TouchTest'}
         if($item.Method -eq 'V054PlayModeChecks.RunBatch' -and $item.Log -like '*ftue-touch*'){$extra='-v048TouchTest'}
+        if($item.Method -eq 'V055PlayModeChecks.RunBatch' -and $item.Log -like '*world-touch*'){$extra='-v048TouchTest'}
         if($item.Method -eq 'V054HeadlessChecks.RunBatch'){$extra='-nographics'}
         if($item.Method -eq 'ProceduralAvatarBatchChecks.RunBatch'){$extra='-quit'}
         if($item.Method -eq 'V0452PlayModeChecks.RunBatch'){
@@ -64,6 +76,9 @@ Invoke-UnityCheck 'V054DomainChecks.RunBatch' ($logPrefix+'-ftue-domain.log')
 Invoke-UnityCheck 'V054HeadlessChecks.RunBatch' ($logPrefix+'-ftue-headless.log') '-nographics'
 Invoke-UnityCheck 'V054PlayModeChecks.RunBatch' ($logPrefix+'-ftue-desktop.log')
 Invoke-UnityCheck 'V054PlayModeChecks.RunBatch' ($logPrefix+'-ftue-touch.log') '-v048TouchTest'
+Invoke-UnityCheck 'V055DomainChecks.RunBatch' ($logPrefix+'-world-domain.log')
+Invoke-UnityCheck 'V055PlayModeChecks.RunBatch' ($logPrefix+'-world-desktop.log')
+Invoke-UnityCheck 'V055PlayModeChecks.RunBatch' ($logPrefix+'-world-touch.log') '-v048TouchTest'
 Invoke-UnityCheck 'V051PlayModeChecks.RunBatch' ($logPrefix+'-summon-desktop.log')
 Invoke-UnityCheck 'V051PlayModeChecks.RunBatch' ($logPrefix+'-summon-touch.log') '-v048TouchTest'
 Invoke-UnityCheck 'V050VisualPlayModeChecks.RunBatch' ($logPrefix+'-visual-desktop.log')

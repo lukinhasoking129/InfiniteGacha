@@ -21,7 +21,7 @@ public static class FtueRules
         save.ftue = new FtueState();
         save.tutorialCompleted = true;
         save.tutorialStage = (int)TutorialStage.Completed;
-        save.worldDifficulty = WorldDifficulty.Standard;
+        if (!WorldIdentityRules.IsGenerated(save)) save.worldDifficulty = WorldDifficulty.Standard;
         save.combatControlMode = CombatControlMode.Automatic;
         // Curated introduction; immutable records still retain seed, enemies and climate.
         foreach (FtueFloor lesson in FtueContent.Definition.starterFloors)

@@ -183,9 +183,12 @@ public static class GameSaveService
         };
         RankedMaterialRules.InitializeNewGame(save);
         WorldGenerationRules.UpgradeSave(save);
+        if (!IsValidationSession) WorldIdentityRules.InitializeNew(save);
         NexusBaseRules.InitializeNewLayout(save);
         TutorialRules.InitializeNewSave(save);
+        if (!IsValidationSession) WorldIdentityRules.ResolveProcedural(save, TutorialRules.Hero(save));
         if (!IsValidationSession) FtueRules.InitializeNew(save);
+        if (!IsValidationSession) TutorialRules.Hero(save).appearance = HeroIdentityRules.AppearanceFor(TutorialRules.Hero(save));
         return save;
     }
 

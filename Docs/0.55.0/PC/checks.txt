@@ -1,0 +1,3 @@
+PASS 2007
+24 scenes, three seeds; pointer raycasts; captured real Unity Canvas/portraits.
+Mobile = simulated pointer/aspect, not device certification.

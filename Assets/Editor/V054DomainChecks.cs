@@ -55,13 +55,15 @@ public static class V054DomainChecks
                 // Read-only previous-version fixture; never serialize it back to the user's disk.
                 string disk = File.ReadAllText(GameSaveService.SavePath);
                 GameSaveData prior = JsonUtility.FromJson<GameSaveData>(disk);
+                bool priorHasFtue = prior.ftueCreated;
+                string priorFtue = priorHasFtue ? JsonUtility.ToJson(prior.ftue) : null;
                 int gold=prior.gold,gems=prior.gems,rng=prior.randomState,pity=prior.advancedPullsSinceLegendary,floor=prior.highestTowerFloor;
                 string heroes=JsonUtility.ToJson(new HeroList { values=prior.heroes });
                 string items=JsonUtility.ToJson(new ItemList { values=prior.equipmentInventory });
                 string replays=JsonUtility.ToJson(new ReplayList { values=prior.missionReplays });
                 string context=JsonUtility.ToJson(Context(prior));
                 prior.Upgrade();
-                Check(prior.ftue==null,"Previous campaign unexpectedly has FTUE state: schema="+(prior.ftue==null?-1:prior.ftue.schemaVersion));
+                Check(priorHasFtue ? JsonUtility.ToJson(prior.ftue)==priorFtue : prior.ftue==null,"Migration changed existing or absent FTUE state");
                 Check(prior.gold==gold && prior.gems==gems,"Previous campaign balances changed");
                 Check(prior.randomState==rng,"Previous campaign RNG changed");
                 Check(prior.advancedPullsSinceLegendary==pity,"Previous campaign pity changed");

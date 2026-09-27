@@ -1,0 +1,283 @@
+{
+  "schemaVersion": 1,
+  "scenes": [
+    {
+      "id": "first-encounter",
+      "trigger": "first_named",
+      "roleId": "",
+      "requiresScene": "",
+      "floor": 0,
+      "minFloor": 0,
+      "maxFloor": 100,
+      "lineKeys": [
+        "story.scene.first-encounter.0",
+        "story.scene.first-encounter.1"
+      ],
+      "choices": [
+        {
+          "id": "listen",
+          "textKey": "story.choice.listen",
+          "trustDelta": 3,
+          "approvalDelta": 2
+        },
+        {
+          "id": "demand",
+          "textKey": "story.choice.demand",
+          "trustDelta": -2,
+          "approvalDelta": -3
+        }
+      ]
+    },
+    {
+      "id": "arc-opening",
+      "trigger": "floor_cleared",
+      "roleId": "",
+      "requiresScene": "",
+      "floor": 1,
+      "minFloor": 0,
+      "maxFloor": 100,
+      "lineKeys": [
+        "story.scene.arc-opening.0",
+        "story.scene.arc-opening.1"
+      ],
+      "choices": [
+        {
+          "id": "listen",
+          "textKey": "story.choice.listen",
+          "trustDelta": 3,
+          "approvalDelta": 2
+        },
+        {
+          "id": "demand",
+          "textKey": "story.choice.demand",
+          "trustDelta": -2,
+          "approvalDelta": -3
+        }
+      ]
+    },
+    {
+      "id": "broken-signal",
+      "trigger": "floor_cleared",
+      "roleId": "",
+      "requiresScene": "arc-opening",
+      "floor": 3,
+      "minFloor": 0,
+      "maxFloor": 100,
+      "lineKeys": [
+        "story.scene.broken-signal.0",
+        "story.scene.broken-signal.1"
+      ],
+      "choices": [
+        {
+          "id": "listen",
+          "textKey": "story.choice.listen",
+          "trustDelta": 3,
+          "approvalDelta": 2
+        },
+        {
+          "id": "demand",
+          "textKey": "story.choice.demand",
+          "trustDelta": -2,
+          "approvalDelta": -3
+        }
+      ]
+    },
+    {
+      "id": "before-barrier",
+      "trigger": "pre_mission",
+      "roleId": "",
+      "requiresScene": "arc-opening",
+      "floor": 5,
+      "minFloor": 0,
+      "maxFloor": 100,
+      "lineKeys": [
+        "story.scene.before-barrier.0",
+        "story.scene.before-barrier.1"
+      ],
+      "choices": [
+        {
+          "id": "listen",
+          "textKey": "story.choice.listen",
+          "trustDelta": 3,
+          "approvalDelta": 2
+        },
+        {
+          "id": "demand",
+          "textKey": "story.choice.demand",
+          "trustDelta": -2,
+          "approvalDelta": -3
+        }
+      ]
+    },
+    {
+      "id": "nexus-reflection",
+      "trigger": "nexus",
+      "roleId": "",
+      "requiresScene": "broken-signal",
+      "floor": 8,
+      "minFloor": 8,
+      "maxFloor": 100,
+      "lineKeys": [
+        "story.scene.nexus-reflection.0",
+        "story.scene.nexus-reflection.1"
+      ],
+      "choices": [
+        {
+          "id": "listen",
+          "textKey": "story.choice.listen",
+          "trustDelta": 3,
+          "approvalDelta": 2
+        },
+        {
+          "id": "demand",
+          "textKey": "story.choice.demand",
+          "trustDelta": -2,
+          "approvalDelta": -3
+        }
+      ]
+    },
+    {
+      "id": "refusal",
+      "trigger": "refusal",
+      "roleId": "",
+      "requiresScene": "",
+      "floor": 0,
+      "minFloor": 0,
+      "maxFloor": 100,
+      "lineKeys": [
+        "story.scene.refusal.0",
+        "story.scene.refusal.1"
+      ],
+      "choices": [
+        {
+          "id": "listen",
+          "textKey": "story.choice.listen",
+          "trustDelta": 3,
+          "approvalDelta": 2
+        },
+        {
+          "id": "demand",
+          "textKey": "story.choice.demand",
+          "trustDelta": -2,
+          "approvalDelta": -3
+        }
+      ]
+    },
+    {
+      "id": "arc-ending",
+      "trigger": "floor_cleared",
+      "roleId": "",
+      "requiresScene": "arc-opening",
+      "floor": 10,
+      "minFloor": 0,
+      "maxFloor": 100,
+      "lineKeys": [
+        "story.scene.arc-ending.0",
+        "story.scene.arc-ending.1"
+      ],
+      "choices": [
+        {
+          "id": "listen",
+          "textKey": "story.choice.listen",
+          "trustDelta": 3,
+          "approvalDelta": 2
+        },
+        {
+          "id": "demand",
+          "textKey": "story.choice.demand",
+          "trustDelta": -2,
+          "approvalDelta": -3
+        }
+      ]
+    },
+    {
+      "id": "named-farewell",
+      "trigger": "named_death",
+      "roleId": "",
+      "requiresScene": "",
+      "floor": 0,
+      "minFloor": 0,
+      "maxFloor": 100,
+      "lineKeys": [
+        "story.scene.named-farewell.0",
+        "story.scene.named-farewell.1"
+      ],
+      "choices": [
+        {
+          "id": "listen",
+          "textKey": "story.choice.listen",
+          "trustDelta": 3,
+          "approvalDelta": 2
+        },
+        {
+          "id": "demand",
+          "textKey": "story.choice.demand",
+          "trustDelta": -2,
+          "approvalDelta": -3
+        }
+      ]
+    }
+  ],
+  "floors": [
+    {
+      "floor": 1,
+      "titleKey": "story.floor.1.title",
+      "summaryKey": "story.floor.summary",
+      "clueKey": "story.floor.1.clue"
+    },
+    {
+      "floor": 2,
+      "titleKey": "story.floor.2.title",
+      "summaryKey": "story.floor.summary",
+      "clueKey": "story.floor.2.clue"
+    },
+    {
+      "floor": 3,
+      "titleKey": "story.floor.3.title",
+      "summaryKey": "story.floor.summary",
+      "clueKey": "story.floor.3.clue"
+    },
+    {
+      "floor": 4,
+      "titleKey": "story.floor.4.title",
+      "summaryKey": "story.floor.summary",
+      "clueKey": "story.floor.4.clue"
+    },
+    {
+      "floor": 5,
+      "titleKey": "story.floor.5.title",
+      "summaryKey": "story.floor.summary",
+      "clueKey": "story.floor.5.clue"
+    },
+    {
+      "floor": 6,
+      "titleKey": "story.floor.6.title",
+      "summaryKey": "story.floor.summary",
+      "clueKey": "story.floor.6.clue"
+    },
+    {
+      "floor": 7,
+      "titleKey": "story.floor.7.title",
+      "summaryKey": "story.floor.summary",
+      "clueKey": "story.floor.7.clue"
+    },
+    {
+      "floor": 8,
+      "titleKey": "story.floor.8.title",
+      "summaryKey": "story.floor.summary",
+      "clueKey": "story.floor.8.clue"
+    },
+    {
+      "floor": 9,
+      "titleKey": "story.floor.9.title",
+      "summaryKey": "story.floor.summary",
+      "clueKey": "story.floor.9.clue"
+    },
+    {
+      "floor": 10,
+      "titleKey": "story.floor.10.title",
+      "summaryKey": "story.floor.summary",
+      "clueKey": "story.floor.10.clue"
+    }
+  ]
+}

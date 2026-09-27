@@ -31,7 +31,7 @@ public sealed partial class SummonArchiveUI : MonoBehaviour
     void RefreshBanner()
     {
         SummonBannerDefinition value=SummonBannerRules.Current(GameSaveService.Current);
-        banner.text=GameText.Get("summon.archive.banner",GameText.Arg("name",value.name),GameText.Arg("stars",value.stars),
+        banner.text=GameText.Get(WorldIdentityRules.IsGenerated(GameSaveService.Current)?"world.banner":"summon.archive.banner",GameText.Arg("name",value.name),GameText.Arg("stars",value.stars),
             GameText.Arg("chance",value.percentWithinRarity),GameText.Arg("pity",gacha.AdvancedPullsSinceLastLegendary));
     }
     RectTransform Open(string title)
@@ -60,7 +60,9 @@ public sealed partial class SummonArchiveUI : MonoBehaviour
             label+="\n"+GameText.Get("summon.archive.magic",GameText.Arg("chance",ProceduralHeroGenerator.MagicChancePerTenThousand(tier)/100f));
             SummonUiElements.Label("Rates"+t,safe,new Vector2(.05f+t*.30f,.27f),new Vector2(.33f+t*.30f,.72f),label,26);
         }
-        SummonUiElements.Label("Conditions",safe,new Vector2(.07f,.06f),new Vector2(.93f,.23f),GameText.Get("summon.archive.conditions"),20);
+        string conditions=GameText.Get("summon.archive.conditions");
+        if(WorldIdentityRules.IsGenerated(GameSaveService.Current)) conditions+="\n"+GameText.Get("world.banner.eligibility");
+        SummonUiElements.Label("Conditions",safe,new Vector2(.07f,.06f),new Vector2(.93f,.23f),conditions,20);
     }
     void MakeRows(Transform safe,float top)
     {
