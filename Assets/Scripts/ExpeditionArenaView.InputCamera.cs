@@ -93,6 +93,7 @@ public sealed partial class ExpeditionArenaView
 
     void ReleaseWorld()
     {
+        if (CombatPresentationController.Instance != null) CombatPresentationController.Instance.ResetPresentation();
         foreach (Actor actor in actors.Values)
         {
             if (actor.label != null) Destroy(actor.label.gameObject);

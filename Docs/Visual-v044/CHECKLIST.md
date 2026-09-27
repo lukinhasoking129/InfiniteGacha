@@ -258,3 +258,10 @@ arte final ou certificação de desempenho/dispositivo móvel.
 Kit visual e caminhos de arte protegidos preservados. A fundação de áudio,
 placeholders originais e evidências ficam em `../0.52.0/CHECKLIST.md` e
 `../Audio/AUDIO_BIBLE.md`. Sem novas mecânicas de memória/bênção/conquistas.
+
+## Continuação v0.53.0 — impacto de combate (P13)
+
+Relógio visual separado, partículas/números com orçamento e opções de
+acessibilidade. Estado e provas em `../0.53.0/CHECKLIST.md`, galeria em
+`../0.53.0/REVIEW.html`. Modelos, fontes Blender e shaders protegidos preservados.
+Trilhas por sockets e aprovação artística dos efeitos ainda dependem de revisão.

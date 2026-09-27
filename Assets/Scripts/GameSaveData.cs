@@ -18,6 +18,7 @@ public sealed class GameSaveData
     public const int LatestVersion = 41;
     public int saveVersion = LatestVersion;
     public GameAudioPreferences audioPreferences;
+    public CombatPresentationPreferences combatPresentation;
     // Presentation preferences are additive: old v41 saves retain every campaign field.
     public string uiLanguage = "pt-BR";
     public int accessibilityFontPercent = 100;

@@ -52,7 +52,7 @@ public partial class GachaUI : MonoBehaviour
     public NexusStartupUI StartupUI { get; private set; }
     public PartyManager Party { get; private set; }
     public ExpeditionController Expedition { get; private set; }
-    public const string UiVersion = "0.52.0";
+    public const string UiVersion = "0.53.0";
 
     void OnApplicationPause(bool paused)
     {
@@ -114,6 +114,7 @@ public partial class GachaUI : MonoBehaviour
         }
         UpdateResultsStatus();
         GameAudioManager.Create(this);
+        CombatPresentationController.Create(this);
     }
 
     void OnLowMemory()

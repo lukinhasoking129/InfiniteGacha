@@ -18,7 +18,7 @@ public sealed class CharacterPresentationBudget
     readonly Camera camera;
     readonly Transform root;
     readonly LODGroup lod;
-    float nextSample;
+    float nextSample, previousClock;
     int previousHp = int.MinValue, previousEquipment = int.MinValue;
     float attack, hit;
     public int SkippedSamples { get; private set; }
@@ -37,6 +37,10 @@ public sealed class CharacterPresentationBudget
 
     public bool ShouldSample(CombatUnit state, float clock)
     {
+        // Switching the display clock or resetting a visual session must not
+        // leave the distance budget waiting for the previous clock's deadline.
+        if (clock < previousClock) nextSample = clock;
+        previousClock = clock;
         if (camera == null || root == null) return true;
         int hp = state == null ? 1 : state.hp;
         int equipment = state == null ? 0 : (int)state.weapon + 100 * (int)state.armor +

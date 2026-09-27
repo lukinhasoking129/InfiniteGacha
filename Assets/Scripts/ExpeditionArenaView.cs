@@ -20,6 +20,10 @@ public sealed partial class ExpeditionArenaView : MonoBehaviour
         public Vector3 displayVelocity;
         public bool positionReady;
         public int weaponVisualState;
+        public Renderer[] flashRenderers;
+        public float[] baseGlow;
+        public float flashUntil;
+        public bool wasFlashing;
     }
     ExpeditionController controller;
     Font font;
@@ -645,6 +649,7 @@ public sealed partial class ExpeditionArenaView : MonoBehaviour
             if (actor.motion != null) actor.motion.SetPresentationCamera(arenaCamera);
             }
             actor.weaponVisualState = requestedWeaponVisual;
+            actor.flashRenderers = null;
         }
         Vector3 targetPosition = new Vector3(unit.x, unit.elevation, unit.z);
         if (!actor.positionReady)
@@ -657,9 +662,9 @@ public sealed partial class ExpeditionArenaView : MonoBehaviour
             // Simulation advances at 20 Hz. Interpolate its authoritative
             // position for display, with a speed ceiling, so a bad recovery
             // can never appear as a one-frame teleport.
-            float renderDelta = Mathf.Max(0.001f, Time.unscaledDeltaTime);
+            float renderDelta = PresentationDelta;
             Vector3 before = actor.root.transform.localPosition;
-            actor.root.transform.localPosition = Vector3.SmoothDamp(actor.root.transform.localPosition,
+            if (renderDelta > 0) actor.root.transform.localPosition = Vector3.SmoothDamp(actor.root.transform.localPosition,
                 targetPosition, ref actor.displayVelocity, 0.075f, Mathf.Max(3.5f, unit.speed * 1.8f), renderDelta);
             Vector3 movement = actor.root.transform.localPosition - before;
             movement.y = 0;
@@ -668,7 +673,13 @@ public sealed partial class ExpeditionArenaView : MonoBehaviour
                     ProceduralAvatarFactory.RotationForMovement(movement), Mathf.Clamp01(renderDelta * 14f));
         }
         ApplyVisibleInjury(actor.avatar, unit.combatInjury);
-        if (actor.motion != null) actor.motion.Apply(unit, Time.unscaledTime);
+        OwnActorPresentation(actor);
+        if (PresentationDelta > 0)
+        {
+            if (actor.motion != null) actor.motion.Apply(unit, PresentationClock);
+            else if (actor.modular != null) actor.modular.Apply(unit, PresentationClock);
+        }
+        ApplyImpactFlash(actor);
         bool cameraFocused = !unit.enemy && unit.hp > 0 && unit.id == cameraFocusHeroId;
         actor.cameraFocusIndicator.SetActive(cameraFocused);
         if (cameraFocused) actor.cameraFocusIndicator.transform.localRotation = Quaternion.Euler(0, Time.unscaledTime * 32f, 0);
@@ -697,7 +708,7 @@ public sealed partial class ExpeditionArenaView : MonoBehaviour
         actor.vitals.gameObject.SetActive(unit.enemy || cameraFocused || unit.id == run.controlledId ||
             unit.bleeding || unit.nearDeath || unit.dead);
         CombatUnit target = FindUnit(run, unit.lastTargetId);
-        bool showSlash = !PlayerAccessibility.ReduceMotion && unit.attackEffect > 0 && target != null;
+        bool showSlash = (CombatPresentationController.Instance == null || !CombatPresentationController.Instance.EffectsEnabled) && !PlayerAccessibility.ReduceMotion && unit.attackEffect > 0 && target != null;
         actor.attackSlash.SetActive(showSlash);
         if (showSlash)
         {

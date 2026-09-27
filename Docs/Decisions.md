@@ -345,3 +345,25 @@ Estas entradas são **proposta — aguardando aprovação do dono**; não consti
   verificam um fato e um som por gesto de um botão já instrumentado.
   **Alternativa descartada:** duplicar eventos e confiar somente no cooldown,
   o que poluiria futuros consumidores de tutorial/telemetria.
+
+## 2026-09-26 — P13 / v0.53.0: impacto sem regra nova
+
+- **Decisão:** IPresentationTime separado. Hit-stop/slow só afetam animação,
+  interpolação e VFX; tick, dano, RNG e replay não usam o relógio visual.
+  **Alternativa descartada:** Time.timeScale/fixedDeltaTime ou pausa da simulação.
+- **Decisão:** partículas originais em uma malha dinâmica, pools fixos PC 768/96,
+  mobile 256/32, culling por viewport/distância. Nenhum pacote ou asset de terceiros.
+  **Alternativa descartada:** criar/destroçar objetos por golpe e sistemas ilimitados.
+- **Decisão:** consumir os fatos P02 disponíveis e observar estado read-only para
+  telegraph, quebra e Berserk. Sem adicionar efeitos mecânicos novos para justificar
+  uma animação. Elemento por afinidade/equipamento/função quando o fato não tem tag.
+  **Alternativa descartada:** inventar elemento, veneno, imunidade ou ataque do líder.
+- **Decisão:** preservar arquivos visuais de propriedade do agente de gráficos;
+  pedido de sockets/trilhas em Docs/Requests/p13-combat-impact.md.
+- **Decisão:** A/B de vídeo usa a mesma sequência de estados/eventos gravados.
+  Diagnóstico demonstrou expiração por relógio real no cache legado do NavMesh,
+  causando trajetórias diferentes em duas execuções sob cargas distintas. Golden
+  P02 e comparação independente on/off continuam no domínio; transparência no relatório.
+  **Alternativa descartada:** alterar a navegação/regra fora do escopo ou esconder hashes.
+- **Decisão:** save 41 recebe somente preferências aditivas; sem migração destrutiva.
+  Android build não certifica aparelho; iOS **[não validado em dispositivo]**.

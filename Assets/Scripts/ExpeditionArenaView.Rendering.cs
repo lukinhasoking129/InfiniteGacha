@@ -25,7 +25,7 @@ public sealed partial class ExpeditionArenaView
         }
         else
         {
-            float follow = 1f - Mathf.Exp(-Mathf.Max(0.001f, Time.unscaledDeltaTime) * 6.5f);
+            float follow = 1f - Mathf.Exp(PresentationDelta * -6.5f);
             smoothedCameraFocus = Vector3.Lerp(smoothedCameraFocus, desiredFocus, follow);
         }
         Vector3 focus = smoothedCameraFocus;

@@ -129,3 +129,40 @@ O emissor genérico instalado pelo tema solicita áudio, sem republicar UiClick
 de builders que já emitem esse fato. Router e fallback compartilham UiCue e
 cooldown, evitando duas vozes pelo mesmo gesto. O teste de ponteiro exige um
 UiClick e um som em um botão instrumentado.
+
+## P13 — tempo e impacto de apresentação
+
+```text
+Input → MissionSimulation (tick lógico existente) → MissionRun / replay
+                         ↓ fatos P02                    ↓ leitura
+                  CombatPresentationController ← snapshots read-only
+                         ↓
+              IPresentationTime (clock/delta visual)
+                         ↓
+          arena/animação, partículas, números, shake/zoom
+```
+
+Nunca escrever Time.timeScale, fixedDeltaTime, estado lógico ou RNG da campanha
+para criar hit-stop/slow. O relógio visual recebe tempo real e pausa da UI;
+animação/interpolação e partículas usam seu Delta/Clock. A câmera recebe um offset
+transitório e é restaurada antes do próximo update e na saída; órbita salva intacta.
+Instâncias modular/legacy deixam de rodar Update autônomo no combate; a arena
+chama Apply com o relógio visual. Nexus/cartas não mudam seu animador.
+
+Eventos tipados entram numa fila fixa; CriticalHit enriquece o HeroHit da mesma
+batida sem duplicar o número. Observador só lê HP, sangramento, windup, arma quebrada,
+Berserk e lista de habilidades. O crash de Berserk é o debuff mecânico anterior.
+RNG privado de apresentação varia partículas; não usa DeterministicRandom da campanha.
+Uma malha de quads, materiais compartilhados e pools TMP com teto PC/mobile.
+O excesso visual é descartado, jamais retorna um comando à simulação.
+
+O relógio visual continua monotônico ao alternar efeitos. CancelModifiers limpa
+stop/slow sem rebobinar Clock: animadores guardam prazos internos e não podem
+voltar a zero no meio de um personagem vivo. Mesmo com efeitos desligados a
+arena usa esse relógio, agora sem modificadores; não troca para o tempo global.
+
+Limitação anterior: o cache de TacticalNavMeshRuntime usa Time.unscaledTime para
+recalcular caminhos. Golden P02 cobre domínio/replay sem NavMesh de cena; o vídeo
+de comparação toca os mesmos estados e eventos gravados, não duas navegações
+nativas independentes. Correção do relógio de navegação exige tarefa própria e
+novas provas golden; este P13 não modifica essa regra.

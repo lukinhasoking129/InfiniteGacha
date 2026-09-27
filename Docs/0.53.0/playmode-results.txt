@@ -1,0 +1,7 @@
+Checks: 628
+Before/after simulation hash: -1741964059
+Actual hits presented: 29
+Peak particles: 78
+Peak spawn/frame: 27
+Video: identical recorded logical samples/events; independent on/off simulation is in determinism.csv
+Mobile images: Windows aspect simulations, not devices

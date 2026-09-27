@@ -52,6 +52,7 @@ public sealed partial class NexusStartupUI
         CreateButton("Back", settingsPanel.transform, font, GameText.Get("startup.back"),
             0.34f, 0.055f, 0.66f, 0.155f, ToggleSettings);
         BuildAudioSettings(font);
+        BuildImpactSettings(font);
         RefreshSettings();
         settingsPanel.SetActive(false);
     }
@@ -119,6 +120,7 @@ public sealed partial class NexusStartupUI
         settingsHint.text = waitingForKey ? GameText.Get("settings.pressKey", GameText.Arg("action", actionCaption.text)) :
             GameText.Get("settings.remap", GameText.Arg("action", actionCaption.text), GameText.Arg("key", keyCaption.text));
         RefreshVolume();
+        RefreshImpactSettings();
         RefreshTestMode();
     }
 

@@ -1,0 +1,1 @@
+PASS: 60 actual weapon changes across six families; armor alternates; same modular body retained; return to Nexus; unchanged building cache and 12 level/position/rotation invalidations.

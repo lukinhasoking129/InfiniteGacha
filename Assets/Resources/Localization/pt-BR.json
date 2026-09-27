@@ -167,6 +167,17 @@
     {"key":"audio.reaction.defiant.effort","text":"Saiam da minha frente!"},
     {"key":"audio.reaction.defiant.death","text":"Não era… para acabar assim."},
     {"key":"audio.reaction.defiant.victory","text":"Nada mal. Por enquanto."},
-    {"key":"audio.reaction.defiant.refusal","text":"Não vou obedecer a isso."}
+    {"key":"audio.reaction.defiant.refusal","text":"Não vou obedecer a isso."},
+    {"key":"combatFx.open","text":"Impacto visual"},
+    {"key":"combatFx.title","text":"APRESENTAÇÃO DO COMBATE"},
+    {"key":"combatFx.enabled","text":"Efeitos de combate"},
+    {"key":"combatFx.reduceShake","text":"Reduzir tremor e câmera lenta"},
+    {"key":"combatFx.reduceFlashes","text":"Reduzir flashes"},
+    {"key":"combatFx.noBlood","text":"Sem sangue"},
+    {"key":"combatFx.on","text":"ATIVO"},
+    {"key":"combatFx.off","text":"DESATIVADO"},
+    {"key":"combatFx.awakened","text":"{hero} • nova habilidade: {skill}"},
+    {"key":"combatFx.exhausted","text":"{hero} • exaustão após Berserk"},
+    {"key":"combatFx.combined","text":"{hero} • habilidades combinadas: {skill}"}
   ]
 }

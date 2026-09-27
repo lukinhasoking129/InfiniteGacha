@@ -1,4 +1,11 @@
-# Pick Me Up Infinite Gacha — v0.52.0
+# Pick Me Up Infinite Gacha — v0.53.0
+
+v0.53.0 adiciona impacto visual de combate P13: relógio de apresentação separado,
+partículas e números TMP limitados, telegraphs, avisos de habilidade e opções de
+acessibilidade. Sem novas regras de combate; formato de save permanece 41.
+Consulte `RELEASE_NOTES-v0.53.0.md`, `Docs/0.53.0/CHECKLIST.md` e
+`Docs/Perf/COMBAT_VFX.md`. Certificação em aparelhos e revisão artística final
+continuam pendentes.
 
 v0.52.0 introduz áudio offline P12: mixer, seis volumes persistidos, pool com
 prioridades, música por contexto e reações textuais. Os WAVs são placeholders

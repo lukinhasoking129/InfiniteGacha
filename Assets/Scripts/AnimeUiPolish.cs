@@ -177,7 +177,7 @@ public sealed class AnimeUiPolish : MonoBehaviour
         bool majorPanel = rect != null && rect.anchorMax.x - rect.anchorMin.x > 0.62f && rect.anchorMax.y - rect.anchorMin.y > 0.45f;
         bool tacticalOpaque = image.gameObject.name == "TacticalIntelPanel" || image.gameObject.name == "CommandDockPanel" ||
             image.gameObject.name == "MissionHeaderPanel";
-        bool audioOpaque = image.gameObject.name == "AudioPanel";
+        bool audioOpaque = image.gameObject.name == "AudioPanel" || image.gameObject.name == "ImpactPanel";
         float alpha = tacticalOpaque ? 0.985f : majorPanel ? 0.88f : Mathf.Clamp(source.a, 0.78f, 0.95f);
         Color ink = theme != null ? theme.ink : Ink;
         image.color = audioOpaque ? new Color(0.012f, 0.025f, 0.052f, 1f) : tacticalOpaque ? new Color(0.006f, 0.014f, 0.034f, 0.92f) : new Color(

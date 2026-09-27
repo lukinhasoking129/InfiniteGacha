@@ -167,6 +167,17 @@
     {"key":"audio.reaction.defiant.effort","text":"Out of my way!"},
     {"key":"audio.reaction.defiant.death","text":"It was not… meant to end like this."},
     {"key":"audio.reaction.defiant.victory","text":"Not bad. For now."},
-    {"key":"audio.reaction.defiant.refusal","text":"I will not obey that."}
+    {"key":"audio.reaction.defiant.refusal","text":"I will not obey that."},
+    {"key":"combatFx.open","text":"Combat visuals"},
+    {"key":"combatFx.title","text":"COMBAT PRESENTATION"},
+    {"key":"combatFx.enabled","text":"Combat effects"},
+    {"key":"combatFx.reduceShake","text":"Reduce shake and slow motion"},
+    {"key":"combatFx.reduceFlashes","text":"Reduce flashes"},
+    {"key":"combatFx.noBlood","text":"No blood"},
+    {"key":"combatFx.on","text":"ON"},
+    {"key":"combatFx.off","text":"OFF"},
+    {"key":"combatFx.awakened","text":"{hero} • new skill: {skill}"},
+    {"key":"combatFx.exhausted","text":"{hero} • exhaustion after Berserk"},
+    {"key":"combatFx.combined","text":"{hero} • skills combined: {skill}"}
   ]
 }
