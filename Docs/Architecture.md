@@ -166,3 +166,28 @@ recalcular caminhos. Golden P02 cobre domínio/replay sem NavMesh de cena; o ví
 de comparação toca os mesmos estados e eventos gravados, não duas navegações
 nativas independentes. Correção do relógio de navegação exige tarefa própria e
 novas provas golden; este P13 não modifica essa regra.
+
+## P14 — Primeiro contato
+
+```text
+ftue-v1.json + PT-BR/EN → FtueController (orientação, Códice, abertura)
+                                ↓ ações explícitas do jogador
+                   sistemas existentes (gacha, construção, equipe, missão)
+                                ↓ estado real observado
+                       FtueRules → FtueState (save aditivo)
+                                ↓ consentimento opcional
+                    métricas locais (nenhuma transmissão)
+```
+
+Conta antiga sem `ftueCreated` nunca entra no fluxo novo: a migração elimina
+somente o objeto inline fantasma que JsonUtility cria para o campo ausente.
+Com marcador explícito, dados FTUE incompatíveis são preservados, mas inativos.
+Perfil introdutório
+de quatro andares é gravado uma vez somente na criação de conta P14 e permanece
+imutável, sem alterar records/replays anteriores. O roteiro não altera RNG pela
+cerimônia, não depende de callbacks de áudio/VFX e não força resultados.
+Uma habilidade aprendida na primeira missão/síntese pode ser revisada na etapa
+de descoberta: não é descartada para exigir outra rolagem de treino.
+Métricas não concedem recursos, não fazem balanceamento e podem ser apagadas
+ao desligar o consentimento. DEMO separa save e define de compilação; o jogo
+completo não recebe o limite de 10.

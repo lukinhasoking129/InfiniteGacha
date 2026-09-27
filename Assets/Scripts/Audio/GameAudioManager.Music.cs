@@ -76,6 +76,8 @@ public sealed partial class GameAudioManager
     }
     void ApplyMusicVolume()
     {
-        catalog.mixer.SetFloat("MusicVolume", GameAudioPreferences.Decibels(GameSaveService.Current.audioPreferences.music) + duckLevel);
+        if (catalog == null || catalog.mixer == null) return;
+        var preferences = GameAudioPreferences.Ensure(GameSaveService.Current);
+        catalog.mixer.SetFloat("MusicVolume", GameAudioPreferences.Decibels(preferences.music) + duckLevel);
     }
 }

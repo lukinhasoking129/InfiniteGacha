@@ -1,0 +1,28 @@
+{
+  "schemaVersion": 1,
+  "starterCompanions": 2,
+  "starterGems": 4,
+  "starterMaterials": 24,
+  "starterSupplies": 16,
+  "demoMaxFloor": 10,
+  "wishlistUrl": "",
+  "starterFloors": [
+    {"floor":1,"objective":0,"phases":1},
+    {"floor":2,"objective":0,"phases":1},
+    {"floor":3,"objective":1,"phases":1},
+    {"floor":4,"objective":2,"phases":1}
+  ],
+  "lessons": [
+    {"id":"opening","titleKey":"ftue.open.title","bodyKey":"ftue.open.body","actionKey":"ftue.next","targetSeconds":0},
+    {"id":"summon","titleKey":"ftue.summon.title","bodyKey":"ftue.summon.body","actionKey":"ftue.summon.action","targetSeconds":60},
+    {"id":"construction","titleKey":"ftue.build.title","bodyKey":"ftue.build.body","actionKey":"ftue.build.action","highlight":"Build","targetSeconds":90},
+    {"id":"party","titleKey":"ftue.party.title","bodyKey":"ftue.party.body","actionKey":"ftue.party.action","highlight":"TabParty","targetSeconds":180},
+    {"id":"first_floor","titleKey":"ftue.floor.title","bodyKey":"ftue.floor.body","actionKey":"ftue.floor.action","highlight":"EnterMission","targetSeconds":240},
+    {"id":"synthesis","titleKey":"ftue.synth.title","bodyKey":"ftue.synth.body","actionKey":"ftue.synth.action","highlight":"Synthesis","targetSeconds":480},
+    {"id":"skill","titleKey":"ftue.skill.title","bodyKey":"ftue.skill.body","actionKey":"ftue.skill.action","highlight":"Training","targetSeconds":600},
+    {"id":"social","titleKey":"ftue.social.title","bodyKey":"ftue.social.body","actionKey":"ftue.social.action","targetSeconds":720},
+    {"id":"climb","titleKey":"ftue.climb.title","bodyKey":"ftue.climb.body","actionKey":"ftue.floor.action","targetSeconds":840},
+    {"id":"hook","titleKey":"ftue.hook.title","bodyKey":"ftue.hook.body","actionKey":"ftue.finish","targetSeconds":900},
+    {"id":"complete","titleKey":"ftue.done.title","bodyKey":"ftue.done.body","actionKey":"ftue.close","targetSeconds":900}
+  ]
+}

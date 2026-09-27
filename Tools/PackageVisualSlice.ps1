@@ -1,5 +1,6 @@
 param([string]$Version='0.45.3',[string]$ArchiveSuffix='')
 $ErrorActionPreference='Stop'
+Add-Type -AssemblyName System.IO.Compression
 Add-Type -AssemblyName System.IO.Compression.FileSystem
 $projectRoot=[IO.Path]::GetFullPath((Join-Path $PSScriptRoot '..'))
 $archivePath=Join-Path $projectRoot "InfiniteGacha-v$Version$ArchiveSuffix-VisualSlice.zip"

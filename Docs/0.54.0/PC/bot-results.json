@@ -1,0 +1,87 @@
+{
+    "schemaVersion": 1,
+    "step": 10,
+    "skipped": false,
+    "starterClaimed": true,
+    "synthesisDeclined": false,
+    "skillReviewed": true,
+    "socialReviewed": true,
+    "metricsOptIn": true,
+    "wishlistSaved": true,
+    "openingSlide": 2,
+    "baselineSyntheses": 0,
+    "activeSeconds": 19.666872024536134,
+    "firstSummonSeconds": 2.3807196617126467,
+    "firstCombatSeconds": 9.176599502563477,
+    "initialSkills": [
+        "tutorial_0000032a/skill_4b78d4cb",
+        "hero_0000002_28c990dc/skill_dea76755"
+    ],
+    "metrics": [
+        {
+            "step": "opening",
+            "outcome": "completed",
+            "seconds": 2.057588577270508
+        },
+        {
+            "step": "summon",
+            "outcome": "first_summon",
+            "seconds": 2.3807196617126467
+        },
+        {
+            "step": "summon",
+            "outcome": "completed",
+            "seconds": 3.648407459259033
+        },
+        {
+            "step": "construction",
+            "outcome": "completed",
+            "seconds": 5.99064826965332
+        },
+        {
+            "step": "party",
+            "outcome": "skipped",
+            "seconds": 6.256667137145996
+        },
+        {
+            "step": "party",
+            "outcome": "completed",
+            "seconds": 6.886019706726074
+        },
+        {
+            "step": "first_floor",
+            "outcome": "first_combat",
+            "seconds": 9.176599502563477
+        },
+        {
+            "step": "first_floor",
+            "outcome": "completed",
+            "seconds": 10.495144844055176
+        },
+        {
+            "step": "synthesis",
+            "outcome": "completed",
+            "seconds": 11.873343467712403
+        },
+        {
+            "step": "skill",
+            "outcome": "completed",
+            "seconds": 15.317647933959961
+        },
+        {
+            "step": "social",
+            "outcome": "completed",
+            "seconds": 15.788287162780762
+        },
+        {
+            "step": "climb",
+            "outcome": "completed",
+            "seconds": 19.356346130371095
+        },
+        {
+            "step": "hook",
+            "outcome": "completed",
+            "seconds": 19.666872024536134
+        }
+    ]
+}

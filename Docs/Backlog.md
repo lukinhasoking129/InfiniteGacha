@@ -17,3 +17,17 @@
 - Metadados estáveis de elemento/rank por habilidade, para substituir o fallback
   de afinidade/equipamento/função sem inferir efeito oculto.
 - Aprovação artística de partículas/contorno/flash e medição em aparelhos reais.
+
+## P14 — validação e acabamento após o primeiro contato
+
+- Playtest humano cronometrado: metas de primeira invocação/combate, clareza,
+  primeira recusa e interesse em retornar. Bots acelerados não certificam emoção.
+- Aprovar iluminação/pose do primeiro retrato e legibilidade visual da cerimônia;
+  manter autoria de arte protegida. Nenhuma raridade excepcional garantida por estética.
+- Ensaiar a introdução com mais seeds, estratégias e recusas/óbitos: o percurso
+  automático certificado tem fixture reproduzível, não cobre toda decisão humana.
+- Revisar economia legada da capacidade inicial: captura mostra 1000 ouro/500
+  de capacidade antes de melhorias. P14 preserva 1000 e não refatora armazenamento;
+  uma futura correção deve preservar saves/golden e definir o excedente explicitamente.
+- Conectar CTA a uma URL oficial quando o dono publicar a página; hoje interesse
+  é somente local, sem email, serviços externos ou falsa confirmação de wishlist.

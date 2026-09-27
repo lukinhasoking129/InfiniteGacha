@@ -31,8 +31,9 @@ public static class GameSaveService
         }
     }
 
-    public static string SavePath => Path.Combine(Application.persistentDataPath, SaveFileName);
-    public static string BackupPath => Path.Combine(Application.persistentDataPath, BackupFileName);
+    static string CampaignDirectory => DemoBuildRules.Enabled ? Path.Combine(Application.persistentDataPath, "DEMO") : Application.persistentDataPath;
+    public static string SavePath => Path.Combine(CampaignDirectory, SaveFileName);
+    public static string BackupPath => Path.Combine(CampaignDirectory, BackupFileName);
     public static bool HasSaveOnDisk => !IsValidationSession && (File.Exists(SavePath) || File.Exists(BackupPath));
     public static bool IsValidationSession => Array.Exists(Environment.GetCommandLineArgs(), value => value == "-infiniteGachaValidation");
 
@@ -60,10 +61,10 @@ public static class GameSaveService
 
         try
         {
-            Directory.CreateDirectory(Application.persistentDataPath);
+            Directory.CreateDirectory(CampaignDirectory);
             if (recoveredFromBackup && File.Exists(BackupPath))
             {
-                string recoveryPath = Path.Combine(Application.persistentDataPath,
+                string recoveryPath = Path.Combine(CampaignDirectory,
                     "infinite_gacha_save.recovered." + DateTime.UtcNow.ToString("yyyyMMddHHmmss") + ".json");
                 File.Copy(BackupPath, recoveryPath, false);
                 recoveredFromBackup = false;
@@ -184,12 +185,14 @@ public static class GameSaveService
         WorldGenerationRules.UpgradeSave(save);
         NexusBaseRules.InitializeNewLayout(save);
         TutorialRules.InitializeNewSave(save);
+        if (!IsValidationSession) FtueRules.InitializeNew(save);
         return save;
     }
 
     private static GameSaveData CreateValidationSave()
     {
         GameSaveData save = CreateNew();
+        save.ftue = null; // Legacy runners opt into FTUE explicitly; no automatic UI interception.
         save.tutorialCompleted = true;
         save.tutorialStage = (int)TutorialStage.Completed;
         LastLoadMessage = "Campanha isolada criada para validação automatizada.";

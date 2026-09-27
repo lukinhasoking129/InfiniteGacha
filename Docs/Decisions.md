@@ -367,3 +367,60 @@ Estas entradas são **proposta — aguardando aprovação do dono**; não consti
   **Alternativa descartada:** alterar a navegação/regra fora do escopo ou esconder hashes.
 - **Decisão:** save 41 recebe somente preferências aditivas; sem migração destrutiva.
   Android build não certifica aparelho; iOS **[não validado em dispositivo]**.
+
+## 2026-09-26 — P14 / v0.54.0: primeiro contato e demo
+
+- **Decisão:** FTUE aditivo em contas novas; contas anteriores mantêm tutorial,
+  RNG, economia, missões, replays e construções. Save permanece 41; `ftue: null`
+  é uma conta anterior, não um pedido de reinicialização. Dados futuros/inválidos
+  do tutorial ficam preservados e a orientação interativa é suspensa.
+  **Alternativa descartada:** recomeçar contas existentes ou migrar por reset.
+- **Decisão:** a primeira pessoa humana já garantida pelo tutorial participa da
+  cerimônia P11; dois acompanhantes gratuitos usam a tabela Comum real, sem
+  garantir raridade excepcional. Recompensa inicial explícita de 4 gemas,
+  24 materiais e 16 suprimentos permite a Câmara (35 materiais + 4 gemas).
+  Início mantém 0 gemas e 1000 ouro antes da recompensa; Câmara começa ausente
+  somente nesse fluxo. Valores e objetivos estão em `Onboarding/ftue-v1.json`.
+  **Alternativa descartada:** manipular taxas, duplicar Câmara ou fakear gastos.
+- **Decisão:** tempos 60/240/900 segundos são metas de roteiro, não esperas
+  artificiais. O bot mede execução automatizada; o ritmo humano e qualidade
+  irresistível precisam de playtest/aprovação. Síntese mantém dupla confirmação
+  e pode ser recusada sem sacrificar ninguém; treino utiliza chance e recursos
+  reais, não dá EXP nem habilidades fictícias.
+- **Decisão:** consentimento desligado por padrão; tempo ativo, etapa e eventos
+  de conclusão/interrupção ficam somente no save local. Desligar apaga métricas.
+  Interrupção não é declarada abandono definitivo sem retorno de jogador.
+  **Alternativa descartada:** transmissão automática, identificadores e analytics externo.
+- **Decisão:** DEMO usa `extraScriptingDefines`, sem alterar define global. Limita
+  Torre a 10, preserva saves e permite rejogar. Sem URL pública fornecida, CTA
+  registra interesse local e informa que a página ainda não está publicada.
+  **Alternativa descartada:** inventar página de loja ou coletar contatos.
+- **Decisão:** evitar sobrepor os controles: orientação recolhe em faixa após
+  abrir uma ação; Códice é acessível por toque/mouse, sem hover ou atalhos únicos.
+  Mesmos comandos e handlers são usados por bots PC e de toque simulado.
+  Não há Android disponível; iOS **[não validado em dispositivo]**.
+- **Decisão:** teste real do fluxo revelou andar 3 aleatório de operação dividida,
+  impossível de completar com comandos ainda bloqueados. Contas P14 novas usam
+  dificuldade Standard e objetivos curtos definidos em dados: eliminação,
+  eliminação, sobrevivência e defesa, uma fase cada. Clima, mapas, seed, monstros
+  e estados são registros reais, imutáveis; andar 5 conserva a narrativa existente.
+  Campanhas anteriores não recebem esses registros. **Alternativa descartada:**
+  forçar vitória, liberar todas as táticas ou alterar globalmente o balanceamento.
+- **Decisão:** modo automático inicia o FTUE em PC/toque, com troca manual pelo
+  controle existente. Habilidade descoberta na primeira missão também satisfaz
+  a lição posterior, após confirmação do jogador; não exigir uma habilidade
+  duplicada ou falsa só porque foi aprendida antes da etapa de treino.
+- **Decisão:** save DEMO em subpasta própria, isolado do jogo completo. Smoke de
+  executável verifica o define/gate real; as capturas do final usam a mesma UI
+  no Editor. **Alternativa descartada:** arriscar campanha completa com a demo.
+
+## 2026-09-27 — P14: proteção de conta anterior no JSON
+
+- **Decisão:** marcador raiz aditivo `ftueCreated` só é ativado na criação de
+  uma conta P14. A migração real em memória demonstrou que JsonUtility cria
+  objetos inline ausentes (inclusive com schema 1), então testar `ftue == null`
+  sozinho era insuficiente. Sem o marcador, o objeto fantasma é descartado,
+  sem modificar qualquer recurso, herói, item, equipe, Torre ou replay.
+  Com marcador, estados futuros/inválidos ficam preservados e inativos.
+  **Alternativa descartada:** aumentar o formato, resetar campanha, mudar o
+  desserializador de todos os campos ou aceitar FTUE involuntário em conta antiga.

@@ -1,0 +1,13 @@
+P14 v0.54.0 — conferência read-only em 27/09/2026, após o build Android
+Formato do save: 41 (sem incremento).
+SHA-256 antes/depois idênticos:
+infinite_gacha_save.json
+5770DC96DE79DA7BF7E2A78544750E86FD4A42AE00B78A51769705A390C2625B
+infinite_gacha_save.backup.json
+513FB9FFFC49C8A1E63E928E46DA3259C1718BA86ECC1E0558CC85BA3AF53351
+Pasta: C:/Users/Usuario/AppData/LocalLow/DefaultCompany/InfiniteGacha
+Migração somente em memória: V054DomainChecks, final 434 verificações.
+Todas as sessões automatizadas usam -infiniteGachaValidation.
+Contas anteriores não recebem FTUE automaticamente; ftueCreated protege
+contra instanciação automática de objetos inline ausentes no JsonUtility.
+DEMO usa subpasta DEMO; não substitui a campanha normal.

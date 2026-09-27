@@ -265,3 +265,9 @@ Relógio visual separado, partículas/números com orçamento e opções de
 acessibilidade. Estado e provas em `../0.53.0/CHECKLIST.md`, galeria em
 `../0.53.0/REVIEW.html`. Modelos, fontes Blender e shaders protegidos preservados.
 Trilhas por sockets e aprovação artística dos efeitos ainda dependem de revisão.
+
+## Continuação v0.54.0 — primeiro contato (P14)
+
+Apresentação existente reutilizada na abertura/cerimônia; nenhum asset de arte
+protegido alterado. Fluxo e provas em `../0.54.0/CHECKLIST.md`.
+O ritmo humano e aprovação artística continuam pendentes até playtest/revisão.

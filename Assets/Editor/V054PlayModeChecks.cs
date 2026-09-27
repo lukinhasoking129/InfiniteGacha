@@ -1,0 +1,216 @@
+using System;
+using System.Collections;
+using System.IO;
+using System.Reflection;
+using UnityEditor;
+using UnityEditor.SceneManagement;
+using UnityEngine;
+using UnityEngine.UI;
+using UnityEngine.EventSystems;
+
+[InitializeOnLoad]
+public static partial class V054PlayModeChecks
+{
+    const string Active = "V054.Play.Active";
+    static bool started, finished;
+    static int code, checks;
+    static double deadline;
+    static string folder, unexpectedError;
+    static V054PlayModeChecks() { if (SessionState.GetBool(Active, false)) Subscribe(); }
+    public static void RunBatch()
+    {
+        if (!GameSaveService.IsValidationSession) throw new InvalidOperationException("Validation flag required");
+        SessionState.SetBool(Active, true); started = finished = false;
+        EditorSceneManager.OpenScene("Assets/Scenes/GachaDemo.unity"); Subscribe(); EditorApplication.EnterPlaymode();
+    }
+    static void Subscribe()
+    {
+        deadline = EditorApplication.timeSinceStartup + 800;
+        EditorApplication.update -= Tick; EditorApplication.update += Tick;
+        Application.logMessageReceived -= ObserveLog; Application.logMessageReceived += ObserveLog;
+    }
+    static void ObserveLog(string value, string trace, LogType type)
+    { if (!finished && unexpectedError == null && (type == LogType.Error || type == LogType.Exception || type == LogType.Assert)) unexpectedError = value; }
+    static void Tick()
+    {
+        if (finished && !EditorApplication.isPlaying) { SessionState.EraseBool(Active); EditorApplication.update -= Tick; EditorApplication.Exit(code); return; }
+        if (EditorApplication.timeSinceStartup > deadline) { Finish(false, "timeout"); return; }
+        if (unexpectedError != null && !finished) { Finish(false, unexpectedError); return; }
+        if (started || !EditorApplication.isPlaying) return;
+        GachaUI ui = UnityEngine.Object.FindObjectOfType<GachaUI>();
+        if (ui == null || ui.StartupUI == null || ui.GetComponent<FtueController>() == null) return;
+        started = true; ui.StartCoroutine(Safe(Run(ui)));
+    }
+    static IEnumerator Safe(IEnumerator work)
+    {
+        while (true)
+        {
+            bool more; object next = null;
+            try { more = work.MoveNext(); if (more) next = work.Current; }
+            catch (Exception error) { Debug.LogException(error); Finish(false, error.Message); yield break; }
+            if (!more) { Finish(true, "FTUE bot complete"); yield break; }
+            if (next is IEnumerator nested) yield return Nested(nested); else yield return next;
+        }
+    }
+    static IEnumerator Nested(IEnumerator work)
+    {
+        while (!finished)
+        {
+            bool more; object next = null;
+            try { more = work.MoveNext(); if (more) next = work.Current; }
+            catch (Exception error) { Debug.LogException(error); Finish(false, error.Message); yield break; }
+            if (!more) yield break;
+            if (next is IEnumerator nested) yield return Nested(nested); else yield return next;
+        }
+    }
+    static void Check(bool pass, string message) { checks++; if (!pass) throw new InvalidOperationException(message); }
+    static void InvokeAwake(object obj) => obj.GetType().GetMethod("Awake", BindingFlags.Instance | BindingFlags.NonPublic).Invoke(obj, null);
+    static IEnumerator Run(GachaUI ui)
+    {
+        folder = "Docs/0.54.0/" + (GameInput.TouchMode ? "TouchSim" : "PC"); Directory.CreateDirectory(folder);
+        File.WriteAllText(Path.Combine(folder,"floors.csv"),"floor,ticks,phase\n");
+        GameSaveData save = V054DomainChecks.NewFixture(810);
+        GameAudioPreferences.Ensure(save);
+        typeof(GameSaveService).GetField("current", BindingFlags.NonPublic | BindingFlags.Static).SetValue(null, save);
+        InvokeAwake(ui.inventory); InvokeAwake(ui.gacha); ui.Party.Initialize(ui.inventory);
+        ui.currency.RefreshFromSave(); ui.StartupUI.DismissForAutomatedTest(); ui.NavigationUI.Show(NexusPage.Nexus);
+        FtueController guide = ui.GetComponent<FtueController>(); Canvas canvas = ui.gemsText.GetComponentInParent<Canvas>();
+        yield return null; yield return null;
+        Check(guide.CurrentStep == FtueStep.Opening, "Automatic opening missing"); CaptureSet(canvas, "00-opening");
+        Click("FtueOpeningMetrics"); Check(save.ftue.metricsOptIn, "Metrics consent button failed"); yield return null;
+        Click("FtueOpeningNext"); yield return null; CaptureSet(canvas, "00-master"); yield return null; Click("FtueOpeningNext");
+        yield return new WaitForSecondsRealtime(.3f);
+        Check(guide.CurrentStep == FtueStep.Summon, "Opening did not lead to first call"); CaptureSet(canvas, "01-call");
+        Click("FtueAction"); yield return null;
+        Check(ui.Ceremony.Busy && save.heroes.Count == 3, "Ceremony/free summons not real");
+        int rng = save.randomState, pulls = save.totalPulls;
+        Click("SkipAll", "SummonCeremony"); yield return null;
+        CaptureSet(canvas, "01-cards"); Click("NextReveal", "SummonCeremony");
+        Check(save.randomState == rng && save.totalPulls == pulls, "Ceremony skip rerolled result");
+        Check(!FtueRules.ClaimStarter(ui), "Starter can be duplicated");
+        yield return new WaitForSecondsRealtime(.3f);
+        Check(guide.CurrentStep == FtueStep.Construction, "Construction guidance missing"); CaptureSet(canvas, "02-construction");
+        Click("FtueAction"); yield return null;
+        NexusWorldView world = UnityEngine.Object.FindObjectOfType<NexusWorldView>();
+        Check(world != null && world.IsEditing, "Real edit mode not opened");
+        Camera worldCamera = (Camera)typeof(NexusWorldView).GetField("worldCamera", BindingFlags.NonPublic | BindingFlags.Instance).GetValue(world);
+        RawImage target = (RawImage)typeof(NexusWorldView).GetField("target", BindingFlags.NonPublic | BindingFlags.Instance).GetValue(world);
+        GameObject worldRoot = (GameObject)typeof(NexusWorldView).GetField("world", BindingFlags.NonPublic | BindingFlags.Instance).GetValue(world);
+        Vector3 point = worldCamera.WorldToViewportPoint(worldRoot.transform.TransformPoint(new Vector3(-6.15f, .1f, 6.15f))); Rect rect = target.rectTransform.rect;
+        Vector3 local = new Vector3(Mathf.Lerp(rect.xMin, rect.xMax, point.x), Mathf.Lerp(rect.yMin, rect.yMax, point.y));
+        Vector2 screen = RectTransformUtility.WorldToScreenPoint(canvas.worldCamera, target.rectTransform.TransformPoint(local));
+        world.OnPointerClick(new PointerEventData(EventSystem.current) { pointerId = GameInput.TouchMode ? 0 : -1, position = screen, button = PointerEventData.InputButton.Left });
+        Check(world.PreviewPinned && world.PreviewValid, "Touch/mouse cannot pin valid construction");
+        Click("Rotate", "EditControls"); Click("Confirm", "EditControls");
+        yield return new WaitForSecondsRealtime(.3f);
+        Check(guide.CurrentStep == FtueStep.Party && NexusBaseRules.BuildingCount(save, NexusBuildingType.Temple) == 1, "Construction did not persist");
+        int resumeRng = save.randomState;
+        Click("FtueSkip"); yield return null; Check(save.ftue.skipped, "Cannot skip guidance");
+        Click("FtueHelp"); yield return null; Click("party", "FtueCodex");
+        Click("FtueResume"); yield return null;
+        Check(FtueRules.Active(save) && guide.CurrentStep == FtueStep.Party && save.randomState == resumeRng, "Codex resume resets progress/RNG");
+        Click("FtueAction"); yield return null;
+        Click("Choose", "PartySlot_0"); yield return null;
+        Click("ToggleParty", "Hero_" + save.heroes[0].instanceId); yield return null;
+        Click("ToggleParty", "Hero_" + save.heroes[1].instanceId); yield return null;
+        Check(ui.Party.Count == 2, "Cannot add actual second member by pointer");
+        Click("FtueAction"); yield return null;
+        HeroSquadDuty duty = save.heroes[1].squadDuty;
+        Click("Duty", "PartySlot_1");
+        Check(save.heroes[1].squadDuty != duty, "Duty cannot be selected by pointer");
+        CaptureSet(canvas, "03-party"); Click("FtueSecondary");
+        yield return new WaitForSecondsRealtime(.3f);
+        Check(guide.CurrentStep == FtueStep.FirstFloor, "Party confirmation failed");
+        Click("FtueAction"); yield return null; CaptureSet(canvas, "04-mission");
+        yield return PlayFloor(ui, canvas, 1);
+        yield return new WaitForSecondsRealtime(.3f);
+        Check(guide.CurrentStep == FtueStep.Synthesis, "First real floor not completed");
+        Click("FtueAction"); yield return null; CaptureSet(canvas, "05-synthesis");
+        Click("Choose", "SynthesisChamber"); yield return null;
+        int count = save.heroes.Count; Click("Commit", "SynthesisChamber");
+        Check(save.heroes.Count == count, "Synthesis destroyed hero without confirmation");
+        Click("Commit", "SynthesisChamber");
+        Check(save.heroes.Count == count - 1, "Confirmed real synthesis did not consume material");
+        yield return new WaitForSecondsRealtime(.3f);
+        Check(guide.CurrentStep == FtueStep.Skill, "Synthesis observation missing");
+        CaptureSet(canvas, "06-skill");
+        for (int i = 0; i < 18 && guide.CurrentStep == FtueStep.Skill; i++)
+        {
+            Click("FtueAction"); yield return new WaitForSecondsRealtime(.27f);
+            if (guide.CurrentStep == FtueStep.Skill && FtueRules.DiscoveredSkill(save, out _) != null)
+                CaptureSet(canvas, "06-skill");
+            if (i % 4 == 3) { Click("FtueSecondary"); yield return null; }
+        }
+        Check(guide.CurrentStep == FtueStep.Social, "Real training could not develop any skill within starter resources");
+        Click("FtueAction"); yield return null; CaptureSet(canvas, "07-social"); Click("FtueSecondary");
+        yield return new WaitForSecondsRealtime(.3f);
+        for (int floor = 2; floor <= 4; floor++)
+        {
+            if (ui.NavigationUI.CurrentPage == NexusPage.Nexus) Click("Prepare", "QuickBar");
+            else Click("TabPreparation");
+            yield return null; Click("Rest", "PreparationPanel");
+            Click("FtueAction"); yield return null;
+            yield return PlayFloor(ui, canvas, floor);
+            yield return new WaitForSecondsRealtime(.3f);
+        }
+        Check(guide.CurrentStep == FtueStep.Hook && save.highestTowerFloor == 4, "Floor 5 hook missing"); CaptureSet(canvas, "08-hook");
+        Click("FtueAction"); Check(guide.CurrentStep == FtueStep.Complete, "Guide cannot finish");
+        Click("FtueHelp"); yield return null; CaptureSet(canvas, "09-codex"); Click("FtueCodexClose");
+        guide.ShowDemoEnd(); yield return null; CaptureSet(canvas,"10-demo-end");
+        Click("DemoWishlist"); Check(save.ftue.wishlistSaved, "Local wishlist CTA failed"); Click("DemoClose");
+        string json = JsonUtility.ToJson(save); Check(JsonUtility.ToJson(JsonUtility.FromJson<GameSaveData>(json)) == json, "FTUE save resume changed state");
+        File.WriteAllText(Path.Combine(folder,"bot-results.json"), JsonUtility.ToJson(save.ftue,true));
+        Check(save.ftue.firstSummonSeconds < 60 && save.ftue.firstCombatSeconds < 240, "Bot exceeded first-use targets");
+        File.WriteAllText(Path.Combine(folder,"checks.txt"), "PASS " + checks + "\nVirtual bot; real human pacing is not certified. Mobile aspect tests are not devices.\n");
+    }
+    static IEnumerator PlayFloor(GachaUI ui, Canvas canvas, int floor)
+    {
+        Click("EnterMission"); yield return null;
+        MissionRun run = ui.Expedition.Run;
+        Check(run != null && run.floor == floor, "Mission refused/incorrect floor " + floor + ": " + ui.Expedition.LastMessage);
+        if (GameInput.TouchMode) Check(GameSaveService.Current.combatControlMode == CombatControlMode.Automatic, "Mobile FTUE not automatic");
+        Click("Enter", "MissionBriefingPopup"); ui.Expedition.enabled = false; yield return null;
+        if (floor == 1)
+        {
+            Click(GameInput.TouchMode ? "MobileFormation" : "Formation");
+            Check(run.masterFormationLockUntil > run.elapsed, "Formation not accessible by pointer");
+        }
+        GameSaveService.Current.combatControlMode = CombatControlMode.Automatic;
+        int ticks = 0;
+        while (run.phase == MissionPhase.Active && ticks++ < 10000)
+        {
+            MissionReplayRules.CaptureInput(GameSaveService.Current, run, 0, 0, false, false, true);
+            MissionSimulation.Step(run, MissionReplayRules.FixedDelta, 0, 0, false, false, true);
+            if (floor == 1 && ticks == 100) { yield return null; ui.GetComponent<ExpeditionArenaView>().RenderState(run,false); CaptureSet(canvas,"04-combat"); }
+            if (ticks % 400 == 0) yield return null;
+        }
+        File.AppendAllText(Path.Combine(folder,"floors.csv"), floor + "," + ticks + "," + run.phase + "\n");
+        Check(run.phase == MissionPhase.Victory, "Real starter team failed floor " + floor + ": " + run.phase + "/" + run.lastEvent);
+        ui.GetComponent<ExpeditionArenaView>().RenderState(run,false); yield return null;
+        Click("Return"); ui.Expedition.enabled = true; yield return null;
+        Check(GameSaveService.Current.activeMission == null && !ui.Expedition.ArenaOpen, "Return button did not settle the floor: " + ui.Expedition.LastMessage);
+    }
+    static void Click(string id, string parent = null)
+    {
+        foreach (Button button in UnityEngine.Object.FindObjectsOfType<Button>())
+        {
+            if (button.name != id || !button.interactable || parent != null && !HasParent(button.transform, parent)) continue;
+            Canvas.ForceUpdateCanvases();
+            Canvas root = button.GetComponentInParent<Canvas>().rootCanvas;
+            Vector2 screen = RectTransformUtility.WorldToScreenPoint(root.worldCamera, button.transform.TransformPoint(((RectTransform)button.transform).rect.center));
+            var pointer = new PointerEventData(EventSystem.current) { pointerId = GameInput.TouchMode ? 0 : -1, position = screen, button = PointerEventData.InputButton.Left };
+            var hits = new System.Collections.Generic.List<RaycastResult>(); EventSystem.current.RaycastAll(pointer, hits);
+            Check(hits.Count > 0 && ExecuteEvents.GetEventHandler<IPointerClickHandler>(hits[0].gameObject) == button.gameObject,
+                "Button blocked by overlay: " + id + " / " + (hits.Count == 0 ? "no hit" : hits[0].gameObject.name));
+            ExecuteEvents.Execute(button.gameObject, pointer, ExecuteEvents.pointerClickHandler); checks++; return;
+        }
+        throw new InvalidOperationException("Missing usable button " + id + " / " + parent);
+    }
+    static bool HasParent(Transform value, string name) { for (; value != null; value = value.parent) if (value.name.Contains(name)) return true; return false; }
+    static void Finish(bool success, string message)
+    {
+        if (finished) return;
+        finished = true; code = success ? 0 : 1; Debug.Log("V054_PLAYMODE_" + (success ? "PASS " : "FAIL ") + message);
+        EditorApplication.isPlaying = false;
+    }
+}

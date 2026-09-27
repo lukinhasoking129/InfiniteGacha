@@ -1,0 +1,42 @@
+[
+  {
+    "Method": "V054DomainChecks.RunBatch",
+    "ExitCode": 0,
+    "Log": "C:\\Users\\Usuario\\Documents\\Projetos\\Unity\\Infinite Gacha\\InfiniteGacha\\Logs\\v0540-final-domain.log"
+  },
+  {
+    "Method": "V054HeadlessChecks.RunBatch",
+    "ExitCode": 0,
+    "Log": "C:\\Users\\Usuario\\Documents\\Projetos\\Unity\\Infinite Gacha\\InfiniteGacha\\Logs\\v0540-final-headless.log"
+  },
+  {
+    "Method": "V054PlayModeChecks.RunBatch",
+    "ExitCode": 0,
+    "Log": "C:\\Users\\Usuario\\Documents\\Projetos\\Unity\\Infinite Gacha\\InfiniteGacha\\Logs\\v0540-final-pc.log"
+  },
+  {
+    "Method": "V054PlayModeChecks.RunBatch",
+    "ExitCode": 0,
+    "Log": "C:\\Users\\Usuario\\Documents\\Projetos\\Unity\\Infinite Gacha\\InfiniteGacha\\Logs\\v0540-final-touch.log"
+  },
+  {
+    "Method": "V0454GoldenMasterChecks.RunBatch",
+    "ExitCode": 0,
+    "Log": "C:\\Users\\Usuario\\Documents\\Projetos\\Unity\\Infinite Gacha\\InfiniteGacha\\Logs\\v0540-final-golden.log"
+  },
+  {
+    "Method": "V047LocalizationChecks.RunBatch",
+    "ExitCode": 0,
+    "Log": "C:\\Users\\Usuario\\Documents\\Projetos\\Unity\\Infinite Gacha\\InfiniteGacha\\Logs\\v0540-final-localization.log"
+  },
+  {
+    "Method": "InfiniteGachaBuild.BuildWindowsBatch",
+    "ExitCode": 0,
+    "Log": "C:\\Users\\Usuario\\Documents\\Projetos\\Unity\\Infinite Gacha\\InfiniteGacha\\Logs\\v0540-final-windows.log"
+  },
+  {
+    "Method": "InfiniteGachaBuild.BuildDemoWindowsBatch",
+    "ExitCode": 0,
+    "Log": "C:\\Users\\Usuario\\Documents\\Projetos\\Unity\\Infinite Gacha\\InfiniteGacha\\Logs\\v0540-final-demo.log"
+  }
+]

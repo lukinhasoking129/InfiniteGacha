@@ -19,6 +19,8 @@ public sealed class GameSaveData
     public int saveVersion = LatestVersion;
     public GameAudioPreferences audioPreferences;
     public CombatPresentationPreferences combatPresentation;
+    public bool ftueCreated; // Explicit opt-in: JsonUtility instantiates missing nested objects.
+    public FtueState ftue; // Additive v41 field; pre-P14 accounts never start the new flow.
     // Presentation preferences are additive: old v41 saves retain every campaign field.
     public string uiLanguage = "pt-BR";
     public int accessibilityFontPercent = 100;
@@ -427,6 +429,7 @@ public sealed class GameSaveData
         }
         if (testMode) TestModeRules.EnsureInfinite(this);
         SummonJournalRules.Upgrade(this);
+        FtueRules.Upgrade(this);
         // v2 -> v3 adds an empty party, keeping gems, roster, pity and RNG intact.
         if (saveVersion < LatestVersion) saveVersion = LatestVersion;
     }

@@ -258,6 +258,8 @@ public static class CampaignRules
             return true;
         }
         int floor = TowerRules.SelectedFloor(save);
+        if (!DemoBuildRules.AllowsFloor(floor, DemoBuildRules.Enabled))
+        { message = GameText.Get("ftue.demo.limit"); return false; }
         bool requiresTwoTeams = TowerRules.RequiresTwoTeams(floor);
         if (save.partyHeroIds.Count == 0 || save.partyHeroIds.Count > PartySelection.Capacity)
         { message = "Monte uma equipe de um a cinco heróis."; return false; }

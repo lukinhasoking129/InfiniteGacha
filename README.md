@@ -1,4 +1,12 @@
-# Pick Me Up Infinite Gacha — v0.53.0
+# Pick Me Up Infinite Gacha — v0.54.0
+
+v0.54.0 introduz o primeiro contato guiado P14 somente em contas novas:
+abertura, cerimônia, construção real, equipe, missão, síntese, treino e gancho
+do andar 5. Códice reabrível e métricas exclusivamente locais por consentimento.
+DEMO é uma compilação separada com limite de 10 andares. Consulte
+`RELEASE_NOTES-v0.54.0.md` e `Docs/0.54.0/CHECKLIST.md` para provas e pendências.
+O ritmo de 15 minutos requer playtest humano; capturas de proporções móveis
+no Windows não são certificação de aparelho.
 
 v0.53.0 adiciona impacto visual de combate P13: relógio de apresentação separado,
 partículas e números TMP limitados, telegraphs, avisos de habilidade e opções de

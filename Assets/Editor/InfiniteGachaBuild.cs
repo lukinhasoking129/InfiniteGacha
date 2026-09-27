@@ -7,14 +7,16 @@ using UnityEngine;
 /// <summary>Deterministic Windows build entry point used by release validation.</summary>
 public static class InfiniteGachaBuild
 {
-    public static void BuildWindowsBatch()
+    public static void BuildWindowsBatch() { BuildWindows(false); }
+    public static void BuildDemoWindowsBatch() { BuildWindows(true); }
+    static void BuildWindows(bool demo)
     {
         try
         {
             AudioBuildPreparation.Prepare();
             V047LocalizationChecks.ValidateAll();
             string root = Path.GetFullPath(Path.Combine(Application.dataPath, ".."));
-            string output = Path.Combine(root, "Builds", "InfiniteGacha-v" + GachaUI.UiVersion + "-Windows");
+            string output = Path.Combine(root, "Builds", "InfiniteGacha-v" + GachaUI.UiVersion + (demo ? "-DEMO-Windows" : "-Windows"));
             Directory.CreateDirectory(output);
             string executable = Path.Combine(output, "InfiniteGacha.exe");
             string[] scenes = { "Assets/Scenes/GachaDemo.unity", "Assets/Scenes/CharacterVisualSlice.unity" };
@@ -24,6 +26,7 @@ public static class InfiniteGachaBuild
                 scenes = scenes,
                 locationPathName = executable,
                 target = BuildTarget.StandaloneWindows64,
+                extraScriptingDefines = demo ? new[] { "INFINITE_GACHA_DEMO" } : new string[0],
                 options = BuildOptions.CleanBuildCache
             };
             BuildReport report = BuildPipeline.BuildPlayer(options);
@@ -31,15 +34,15 @@ public static class InfiniteGachaBuild
             if (GachaUI.UiVersion.StartsWith("0.44.") || GachaUI.UiVersion.StartsWith("0.45.") ||
                 GachaUI.UiVersion.StartsWith("0.46.") || GachaUI.UiVersion.StartsWith("0.47.") ||
                 GachaUI.UiVersion.StartsWith("0.48.") || GachaUI.UiVersion.StartsWith("0.49.") ||
-                GachaUI.UiVersion.StartsWith("0.50.") || GachaUI.UiVersion.StartsWith("0.51.") || GachaUI.UiVersion.StartsWith("0.52.") || GachaUI.UiVersion.StartsWith("0.53."))
+                GachaUI.UiVersion.StartsWith("0.50.") || GachaUI.UiVersion.StartsWith("0.51.") || GachaUI.UiVersion.StartsWith("0.52.") || GachaUI.UiVersion.StartsWith("0.53.") || GachaUI.UiVersion.StartsWith("0.54."))
             {
                 string evidence = Path.Combine(root, "Docs",
                     GachaUI.UiVersion.StartsWith("0.45.") || GachaUI.UiVersion.StartsWith("0.46.") ||
                     GachaUI.UiVersion.StartsWith("0.47.") || GachaUI.UiVersion.StartsWith("0.48.") ||
-                    GachaUI.UiVersion.StartsWith("0.49.") || GachaUI.UiVersion.StartsWith("0.50.") || GachaUI.UiVersion.StartsWith("0.51.") || GachaUI.UiVersion.StartsWith("0.52.") || GachaUI.UiVersion.StartsWith("0.53.") ?
+                    GachaUI.UiVersion.StartsWith("0.49.") || GachaUI.UiVersion.StartsWith("0.50.") || GachaUI.UiVersion.StartsWith("0.51.") || GachaUI.UiVersion.StartsWith("0.52.") || GachaUI.UiVersion.StartsWith("0.53.") || GachaUI.UiVersion.StartsWith("0.54.") ?
                     GachaUI.UiVersion : "Visual-v044");
                 Directory.CreateDirectory(evidence);
-                File.WriteAllText(Path.Combine(evidence,"build-result.txt"),
+                File.WriteAllText(Path.Combine(evidence,demo ? "demo-build-result.txt" : "build-result.txt"),
                     summary.result + "\nErrors: " + summary.totalErrors + "\nWarnings: " + summary.totalWarnings +
                     "\nBytes: " + summary.totalSize + "\nDuration: " + summary.totalTime + "\nExecutable: " + executable);
             }
