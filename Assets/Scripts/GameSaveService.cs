@@ -17,6 +17,7 @@ public static class GameSaveService
     private static GameSaveData current;
     private static bool writeProtected;
     private static bool recoveredFromBackup;
+    private static string validationDirectory;
     public static string LastLoadMessage { get; private set; } = "Save ainda não carregado.";
     public static string LastSaveMessage { get; private set; } = "Nenhuma gravação nesta sessão.";
     public static bool WriteProtected => writeProtected;
@@ -26,12 +27,12 @@ public static class GameSaveService
         get
         {
             if (current == null)
-                current = IsValidationSession ? CreateValidationSave() : LoadFromDisk();
+                current = IsValidationSession && validationDirectory == null ? CreateValidationSave() : LoadFromDisk();
             return current;
         }
     }
 
-    static string CampaignDirectory => DemoBuildRules.Enabled ? Path.Combine(Application.persistentDataPath, "DEMO") : Application.persistentDataPath;
+    static string CampaignDirectory => validationDirectory ?? (DemoBuildRules.Enabled ? Path.Combine(Application.persistentDataPath, "DEMO") : Application.persistentDataPath);
     public static string SavePath => Path.Combine(CampaignDirectory, SaveFileName);
     public static string BackupPath => Path.Combine(CampaignDirectory, BackupFileName);
     public static bool HasSaveOnDisk => !IsValidationSession && (File.Exists(SavePath) || File.Exists(BackupPath));
@@ -39,7 +40,7 @@ public static class GameSaveService
 
     public static void Save()
     {
-        if (IsValidationSession)
+        if (IsValidationSession && validationDirectory == null)
         {
             LastSaveMessage = "Sessão de validação: gravação em disco suprimida.";
             return;
@@ -57,50 +58,16 @@ public static class GameSaveService
         if (data.heroes == null)
             data.heroes = new List<HeroInstance>();
 
-        string temporaryPath = SavePath + ".tmp";
-
         try
         {
-            Directory.CreateDirectory(CampaignDirectory);
-            if (recoveredFromBackup && File.Exists(BackupPath))
-            {
-                string recoveryPath = Path.Combine(CampaignDirectory,
-                    "infinite_gacha_save.recovered." + DateTime.UtcNow.ToString("yyyyMMddHHmmss") + ".json");
-                File.Copy(BackupPath, recoveryPath, false);
-                recoveredFromBackup = false;
-            }
-            File.WriteAllText(temporaryPath, JsonUtility.ToJson(data, true));
-
-            if (File.Exists(SavePath))
-            {
-                try
-                {
-                    File.Replace(temporaryPath, SavePath, BackupPath);
-                }
-                catch (PlatformNotSupportedException)
-                {
-                    ReplaceWithFallback(temporaryPath);
-                }
-                catch (IOException)
-                {
-                    ReplaceWithFallback(temporaryPath);
-                }
-            }
-            else
-            {
-                File.Move(temporaryPath, SavePath);
-            }
+            new GameSaveDiskStore(CampaignDirectory).Write(data, recoveredFromBackup);
+            recoveredFromBackup = false;
             LastSaveMessage = "Campanha salva com segurança.";
         }
         catch (Exception exception)
         {
             LastSaveMessage = "Falha ao salvar: " + exception.Message;
             Debug.LogError($"GameSaveService: nao foi possivel salvar a campanha. {exception.Message}");
-        }
-        finally
-        {
-            if (File.Exists(temporaryPath))
-                File.Delete(temporaryPath);
         }
     }
 
@@ -157,9 +124,11 @@ public static class GameSaveService
 
         try
         {
-            string json = File.ReadAllText(path);
-            if (string.IsNullOrWhiteSpace(json)) return null;
-            return JsonUtility.FromJson<GameSaveData>(json);
+            var store = new GameSaveDiskStore(CampaignDirectory);
+            GameSaveData data = store.Read(path);
+            if (data == null && store.LastReadIssue != null)
+                Debug.LogWarning("GameSaveService: " + store.LastReadIssue);
+            return data;
         }
         catch (Exception exception)
         {
@@ -208,14 +177,33 @@ public static class GameSaveService
         return seed == 0 ? 0x13579BDF : seed;
     }
 
-    private static void ReplaceWithFallback(string temporaryPath)
+#if UNITY_EDITOR
+    /// The real service is fuzzed only under a newly allocated OS temp sandbox.
+    public static IDisposable OpenIsolatedValidationStore()
     {
-        if (File.Exists(SavePath))
-            File.Copy(SavePath, BackupPath, true);
-
-        if (File.Exists(SavePath))
-            File.Delete(SavePath);
-
-        File.Move(temporaryPath, SavePath);
+        if (!IsValidationSession || validationDirectory != null) throw new InvalidOperationException("Isolated validation session required.");
+        return new ValidationDiskScope();
     }
+    sealed class ValidationDiskScope : IDisposable
+    {
+        readonly GameSaveData previous = current;
+        readonly bool priorProtected = writeProtected, priorRecovered = recoveredFromBackup;
+        readonly string priorLoad = LastLoadMessage, priorSave = LastSaveMessage;
+        readonly string sandbox;
+        public ValidationDiskScope()
+        {
+            sandbox = Path.Combine(Path.GetTempPath(), "InfiniteGacha-SaveFuzz-" + Guid.NewGuid().ToString("N"));
+            Directory.CreateDirectory(sandbox);
+            validationDirectory = sandbox; current = null; writeProtected = recoveredFromBackup = false;
+        }
+        public void Dispose()
+        {
+            current = previous; writeProtected = priorProtected; recoveredFromBackup = priorRecovered;
+            LastLoadMessage = priorLoad; LastSaveMessage = priorSave; validationDirectory = null;
+            // Own nonce directory only, never the personal campaign directory.
+            try { Directory.Delete(sandbox, true); } catch (IOException) { }
+        }
+    }
+#endif
+
 }

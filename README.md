@@ -1,4 +1,12 @@
-# Pick Me Up Infinite Gacha — v0.55.0
+# Pick Me Up Infinite Gacha — v0.56.0
+
+v0.56.0 adiciona simuladores headless de economia, invocações, progressão,
+equipes e corrupção de saves, mais runner de uma hora no player.
+`Tools/ValidateEconomy.ps1` gera CSVs e impõe gates antes dos builds.
+Leia `Docs/Economy/SIMULACAO.md` e `Docs/0.56.0/CHECKLIST.md`: há softlocks
+registrados e os bots não completaram a campanha até o andar 100.
+O formato do save continua 41, com checksum opcional no JSON e proteção
+de backup recuperado. Não há mudança de balanceamento ou novas mecânicas.
 
 v0.55.0 implementa mundo original por conta (P17): identidade persistida por
 seed, raças/culturas e facções coerentes, dificuldade/biomas ligados à Torre,

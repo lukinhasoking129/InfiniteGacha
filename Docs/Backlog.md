@@ -31,3 +31,25 @@
   uma futura correção deve preservar saves/golden e definir o excedente explicitamente.
 - Conectar CTA a uma URL oficial quando o dono publicar a página; hoje interesse
   é somente local, sem email, serviços externos ou falsa confirmação de wishlist.
+
+## v0.56.0 — economia e robustez: riscos reproduzidos
+
+- **P0 — NO_LIVING_HERO_NO_PULL:** nenhum sobrevivente e nenhum saldo para
+  invocar bloqueiam a campanha. Definir se isso é término intencional e como a
+  interface o comunica; não adicionar resgate que contradiga a morte permanente.
+- **P1 — DUNGEON_EMPTY_EXIT_GOLD:** entrar/sair imediatamente da dungeon diária
+  sem entregar materiais paga 30 ouro. Corrigir o pagamento com regressão de
+  coleta/depósito/saída e de recompensas legítimas; sem mudar outros ganhos.
+- **P1 — CAMPAIGN_BLOCKED_F10 / TEN_HERO_GATE:** seis bots chegam ao 9, recrutam
+  tarde e param na exigência de dez membros dispostos. Antes de rebalancear,
+  testar política de farm/treino/recrutamento antecipado e comparação humana.
+- **P1 — ALL_TEAMS_REFUSE / LEVEL_CAP_CATALYST:** testar saída quando todas as
+  exigências sociais ou requisitos de avanço concorrem com saldos esgotados.
+  As opções atuais existem, mas não foi demonstrada uma saída em todo estado.
+- **P2 — cobertura:** ampliar seeds/composições e corpus histórico original;
+  campanhas adaptativas completas 1–100; economia de presentes/cozinha/alquimia.
+- **P2 — observabilidade:** medir bytes GC/frame em player com contador válido,
+  acompanhar picos de objetos/materiais e executar soak em Android/iOS reais.
+  Contadores ausentes permanecem não medidos, não são zero.
+
+Reproduções, hipóteses e CSVs: `Docs/Economy/SIMULACAO.md`.

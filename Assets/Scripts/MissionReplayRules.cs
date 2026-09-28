@@ -312,7 +312,20 @@ public static class MissionReplayRules
     static void Trim(GameSaveData save)
     {
         if (save?.missionReplays == null) return;
-        save.missionReplays.Sort((a, b) => (a?.recordedUtcTicks ?? 0).CompareTo(b?.recordedUtcTicks ?? 0));
+        // List.Sort is unstable: equal wall-clock timestamps can reorder a full archive
+        // on every load. Preserve recorded insertion order for ties and replay contents.
+        for (int i = 1; i < save.missionReplays.Count; i++)
+        {
+            MissionReplayRecord record = save.missionReplays[i];
+            long ticks = record?.recordedUtcTicks ?? 0;
+            int j = i - 1;
+            while (j >= 0 && (save.missionReplays[j]?.recordedUtcTicks ?? 0) > ticks)
+            {
+                save.missionReplays[j + 1] = save.missionReplays[j];
+                j--;
+            }
+            save.missionReplays[j + 1] = record;
+        }
         while (save.missionReplays.Count > MaximumSavedReplays) save.missionReplays.RemoveAt(0);
     }
 }

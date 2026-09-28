@@ -1,4 +1,4 @@
-param([ValidateSet('APK','AAB')][string]$Format='APK', [string]$Version='0.53.0',
+param([ValidateSet('APK','AAB')][string]$Format='APK', [string]$Version='0.56.0',
       [string]$Unity='C:/Program Files/Unity/Hub/Editor/2022.3.62f3/Editor/Unity.exe')
 $ErrorActionPreference='Stop'
 $projectRoot=[IO.Path]::GetFullPath((Join-Path $PSScriptRoot '..'))

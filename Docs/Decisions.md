@@ -454,3 +454,45 @@ Estas entradas são **proposta — aguardando aprovação do dono**; não consti
   Com marcador, estados futuros/inválidos ficam preservados e inativos.
   **Alternativa descartada:** aumentar o formato, resetar campanha, mudar o
   desserializador de todos os campos ou aceitar FTUE involuntário em conta antiga.
+
+## 2026-09-27 — v0.56.0: simuladores e robustez
+
+- **Decisão:** simulações usam APIs reais, seeds fixas e nenhuma alteração de taxas,
+  dano, recompensa ou resgate. O bot possui política documentada e pode parar;
+  varredura independente dos 100 andares não equivale a campanha completada.
+  Tempo lógico é medido; 90 segundos de preparação são hipótese configurável,
+  não tempo observado de pessoas. **Alternativa descartada:** forçar vitórias.
+- **Decisão:** riscos de design detectados (perda total sem saldo, exigência de
+  dez pessoas, recusas, catalisadores) são registrados com prioridade, não
+  resolvidos com novas mecânicas fora do escopo. P0 conhecido impede afirmar
+  que o jogo está livre de softlocks.
+- **Decisão:** store de save compartilhado com o jogo, checksum SHA256 opcional
+  no documento JSON (campo ignorado por versões anteriores), validação mínima
+  de campanhas legadas, flush do temporário e preservação de backup após
+  recuperação. Formato de gameplay permanece 41, sem reset ou novo RNG.
+  Testes do serviço completo só podem abrir diretório temporário com nonce e
+  flag de validação. **Alternativa descartada:** fuzzar save pessoal.
+- **Decisão:** nenhuma recuperação é garantida se ambas as cópias forem
+  destruídas. Nesse caso preservamos bytes e bloqueamos gravação; backup
+  representa último checkpoint, não pode inventar transações perdidas.
+- **Decisão:** CI rápido mede regras/saves; modo `-Soak` executa uma hora real
+  no player. Crescimento é comparado após warmup, GC e retornos ao mesmo Nexus.
+  Limites são metas iniciais configuráveis, não uma certificação de aparelhos.
+  Android/iOS sem dispositivo: [não validado em dispositivo]. Sem pacotes novos.
+- **Decisão:** empates de timestamp nos replays preservam ordem de entrada por
+  ordenação estável. O fuzz de arquivos longos demonstrou que `List.Sort` trocava
+  a ordem em carregamentos repetidos, mesmo com conteúdo idêntico. Nenhum dado de
+  simulação/replay foi alterado. **Alternativa descartada:** alterar timestamps
+  históricos ou ignorar diferenças de JSON no teste.
+- **Decisão:** pilotos interrompidos ficam identificados e separados; a sessão
+  longa usa renderização offscreen explícita e o limite de residentes já existente
+  no modo de estresse. Contador GC/frame indisponível é reportado como `-1`, nunca
+  como zero alocações. Memória/contagens de coleta continuam mensuráveis. Executar
+  o Editor em paralelo invalida certificação de FPS, mas não a duração real nem
+  os checkpoints de crescimento de memória. **Alternativa descartada:** declarar
+  uma hora a partir de ticks acelerados, capturas pretas ou um teste de poucos minutos.
+- **Decisão:** build Windows verifica se o player daquele destino ainda está em
+  execução e recusa sobrescrevê-lo. CI e sessão longa podem coexistir, mas o
+  build final é repetido somente após o encerramento do player. **Alternativa
+  descartada:** substituir assets mapeados de uma sessão ativa ou encerrar um
+  teste de uma hora antecipadamente para liberar seus arquivos.

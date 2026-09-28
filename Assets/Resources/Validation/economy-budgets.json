@@ -1,0 +1,21 @@
+{
+  "schemaVersion": 1,
+  "summonsPerAltar": 6000,
+  "summonSigmaLimit": 6,
+  "campaignSeeds": [810, 811, 812],
+  "minimumCampaignFloor": 9,
+  "knownCampaignBlockedFloors": [10],
+  "maxMissionTicks": 12000,
+  "maxCampaignAttempts": 180,
+  "preparationSecondsPerMission": 90,
+  "maxHeadlessSeconds": 300,
+  "saveFuzzCases": 180,
+  "teamSamples": 48,
+  "soakSeconds": 3600,
+  "soakWarmupSeconds": 300,
+  "soakSampleSeconds": 60,
+  "soakMaxManagedGrowthBytes": 33554432,
+  "soakMaxNativeGrowthBytes": 134217728,
+  "soakMaxObjectGrowth": 300,
+  "registeredRisks": ["NO_LIVING_HERO_NO_PULL", "TEN_HERO_GATE", "ALL_TEAMS_REFUSE", "LEVEL_CAP_CATALYST", "AUTOMATIC_OBJECTIVE_STALL", "DUNGEON_EMPTY_EXIT_GOLD", "FLOOR_FAILURE", "PROGRESSION_GATE"]
+}
