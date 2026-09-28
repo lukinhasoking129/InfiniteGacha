@@ -3,6 +3,9 @@
 ## Resultado e alcance
 
 Os relatórios são produzidos pelas regras reais, offline, em `Docs/Economy/v0.56.0/`.
+Suíte rápida final: 57.349 verificações em 116,064 s neste host, sem alterar os goldens econômico/de tempo.
+Regressão completa: 53 etapas de testes e build Windows, 54/54 aprovadas após aguardar o término do soak.
+Windows e APK Android IL2CPP/ARM64 compilados com 0 erros/0 avisos. O APK não foi instalado em aparelho.
 Não foram alterados dano, raridades, recompensas, recusas nem condições de avanço.
 O objetivo é detectar regressões e expor riscos, não afirmar que o balanceamento está finalizado.
 O save pessoal não é utilizado como destino de gravação.
@@ -131,7 +134,26 @@ não número de caracteres do JSON. A cópia do save anterior é um caso separad
 
 ## Sessão real de uma hora
 
-Em execução/revisão, na sessão `Soak-FullRoster-20260927-213511/`.
+**Aprovada** na sessão `Soak-FullRoster-20260927-213511/`: 3.601,622 s reais, 20 ciclos,
+60 amostras, 19 checkpoints comparáveis depois do warmup e 34.661 frames renderizados.
+O relatório final é `soak-result.json`; `progress.json` é apenas um snapshot intermediário e não decide aprovação.
+
+| Medição real | Resultado | Limite |
+| --- | ---: | ---: |
+| Maior crescimento gerenciado entre Nexus equivalentes | 7.602.176 bytes (7,25 MiB) | 33.554.432 bytes |
+| Maior crescimento nativo entre Nexus equivalentes | 2.664.583 bytes (2,54 MiB) | 134.217.728 bytes |
+| Crescimento de GameObjects entre Nexus equivalentes | 0 | 300 |
+| Pico de heap gerenciado amostrado, qualquer etapa | 35.110.912 bytes | Informativo, não certificação de aparelho |
+| Pico nativo alocado amostrado | 165.675.684 bytes | Informativo |
+| Pico nativo reservado amostrado | 282.411.008 bytes | Informativo |
+| Pico de GameObjects / materiais / texturas | 16.092 / 744 / 54 | Informativo; ainda é uma carga visual elevada |
+| Coletas GC retornadas pelo runtime no fim | 369 em cada contador 0/1/2 | Não somar os três |
+| GC/frame | Não medido: contadores indisponíveis | Não aprovado como zero alocações |
+
+O primeiro Nexus comparável ficou aos 368,929 s: heap 23.724.032 bytes, nativo 125.353.446 bytes,
+11.164 GameObjects. Valores são picos **amostrados a cada cerca de 60 s**, não máximo de cada frame.
+Revisão independente do CSV reproduziu os três crescimentos reportados. Não houve erro registrado nessa sessão.
+
 O piloto em `Soak-20260927-211449/` foi interrompido: janela oculta dava imagem preta e contador do Profiler indisponível.
 O segundo piloto, `Soak-Rendered-20260927-213109/`, validou renderização explícita, mas foi interrompido ao detectar
 que o limite visual normal exibiria somente 12 residentes, apesar da fixture de 40 heróis.
@@ -147,6 +169,8 @@ Os três contadores de geração não devem ser somados: neste runtime Mono eles
 O host é i5-10310U/Intel UHD e executa parte da suíte do Editor em paralelo: esta sessão não é um benchmark de FPS
 nas GPUs-alvo, nem certificação térmica. Capturas provam somente a renderização da carga testada.
 Benchmarks de FPS/hardware, temperatura e Android/iOS real não foram executados nesta tarefa.
+As capturas expõem limitações visuais anteriores: nomes sobrepostos quando muitos residentes se aglomeram e
+HUD que não enquadra todos os dez participantes ao mesmo tempo. Não são prova de UI/arte final; nenhum layout foi modificado aqui.
 
 ## Limiares e CI local
 

@@ -45,11 +45,21 @@ Checkpoint recuperável anterior: `checkpoint/economy-before-v056`; branch `feat
 
 ## Testes
 
-Rodada headless com os simuladores e transações: 56.702 verificações, 74,319 s neste host, aprovada.
+Rodada headless final com os simuladores e transações: 57.349 verificações, 116,064 s neste host, aprovada.
 Hash econômico: `59201B706E7BB838A73D7423E7CA70D0F2AD291AE4BB03616F685DA447CC9FCE`.
 Hash de tempo: `032EED0D239D84FF1ED38C10EF126DEBB4CE3B31072F63594150BACB2DBC4696`.
-Linha de base P02 (andares 1, 2, 5, 10 e 20) preservada antes das alterações.
-Suíte completa, build final, sessão de uma hora e preservação final dos hashes pessoais: ver checklist, em execução nesta etapa.
+Linha de base P02 (andares 1, 2, 5, 10 e 20) idêntica antes/depois: estados, trilhas e replays.
+53 etapas da suíte completas e aprovadas, incluindo domínio, apresentação, áudio, localização, FTUE, mundos e toque simulado.
+Fonte/dados/testes da rodada final: `D43E2B75E15BCE630F5EE01A07A6FBE291BEB798E61779E0DE7EEEC6CA601367`.
+O guard de build foi exercitado: recusou sobrescrever o player do soak ativo. Após seu encerramento, build Windows
+final aprovado com 0 erros e 0 avisos (129.169.007 bytes, 1 min 17,191 s de BuildReport). Suíte final: 54 etapas, 0 falhas.
+Sessão longa aprovada: 3.601,622 s, 20 ciclos, 34.661 frames; crescimento máximo gerenciado 7.602.176 bytes,
+nativo 2.664.583 bytes e GameObjects 0, entre retornos equivalentes após warmup/GC.
+GC/frame ficou indisponível, não foi reportado como zero; coletas/memória/objetos foram medidos.
+Capturas reais em `Docs/0.56.0/Captures/`. Picos amostrados, premissas e pilotos interrompidos estão em SIMULACAO.md.
+APK Android IL2CPP/ARM64 gerado com 0 erros e 0 avisos; execução em aparelho não validada.
+Save e backup pessoais com SHA256 idênticos antes/depois; evidência em `Docs/0.56.0/save-integrity.json`.
+Código preservado no commit `ee4d3b0`; os relatórios finais complementam esse checkpoint.
 Avisos nos casos de corrupção são esperados e restritos às fixtures.
 
 ## Limitações e riscos

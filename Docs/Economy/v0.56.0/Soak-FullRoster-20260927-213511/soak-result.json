@@ -1,0 +1,17 @@
+{
+    "version": "0.56.0",
+    "environment": "WindowsPlayer / Intel(R) Core(TM) i5-10310U CPU @ 1.70GHz / Intel(R) UHD Graphics",
+    "error": "",
+    "gcCounter": "unavailable",
+    "note": "Real wall-clock session with explicit 1080p offscreen rendering, synthetic immortal combat workload; not balance or mobile/FPS certification. Growth compared at equivalent Nexus checkpoints after GC. Missing counters=-1. Sampling allocations included. Main-thread allocation delta excludes other threads.",
+    "seconds": 3601.6223885,
+    "samples": 60,
+    "cycles": 20,
+    "checkpoints": 19,
+    "renderedFrames": 34661,
+    "managedGrowthBytes": 7602176,
+    "nativeGrowthBytes": 2664583,
+    "objectGrowth": 0,
+    "passed": true,
+    "completeHour": true
+}

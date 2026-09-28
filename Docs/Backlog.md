@@ -51,5 +51,9 @@
 - **P2 — observabilidade:** medir bytes GC/frame em player com contador válido,
   acompanhar picos de objetos/materiais e executar soak em Android/iOS reais.
   Contadores ausentes permanecem não medidos, não são zero.
+- **P2 — legibilidade na carga:** captura real com 40 residentes mostra nomes
+  sobrepostos em aglomeração; HUD de combate não exibe os dez blocos ao mesmo
+  tempo. Revisar culling de etiquetas/enquadramento/lista em tarefa de UI,
+  sem interpretar estas capturas de estresse como aprovação artística.
 
 Reproduções, hipóteses e CSVs: `Docs/Economy/SIMULACAO.md`.

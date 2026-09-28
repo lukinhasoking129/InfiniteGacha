@@ -1,0 +1,5 @@
+wall_seconds,stage,managed_bytes,native_allocated_bytes,native_reserved_bytes,gameobjects,materials,textures,gc0,gc1,gc2,mean_gc_bytes_frame,max_gc_bytes_frame,gc_frames,frames
+0.470,equivalent-nexus,16318464,98366589,177553408,5192,181,45,2,2,2,-1,-1,0,3
+61.988,combat-10-vs-30,21315584,141366068,213204992,10289,743,46,10,10,10,-1,-1,0,1067
+123.814,roster-equipment,23584768,112371186,229982208,5799,178,53,21,21,21,-1,-1,0,784
+184.400,equivalent-nexus,20914176,112380552,229982208,5816,183,54,23,23,23,-1,-1,0,2017

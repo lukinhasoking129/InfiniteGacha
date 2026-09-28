@@ -1,0 +1,15 @@
+{
+    "version": "0.56.0",
+    "environment": "WindowsPlayer / Intel(R) Core(TM) i5-10310U CPU @ 1.70GHz / Intel(R) UHD Graphics",
+    "error": "",
+    "note": "Real wall-clock session, synthetic immortal combat workload; not balance or mobile/FPS certification. Growth compared at equivalent Nexus checkpoints after GC. Missing counters=-1. Sampling allocations included.",
+    "seconds": 665.4828855,
+    "samples": 12,
+    "cycles": 4,
+    "checkpoints": 2,
+    "managedGrowthBytes": 335872,
+    "nativeGrowthBytes": 0,
+    "objectGrowth": 0,
+    "passed": false,
+    "completeHour": false
+}
