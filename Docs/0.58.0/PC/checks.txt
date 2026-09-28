@@ -1,0 +1,3 @@
+PASS 175
+Ticks=1269
+Real Unity render/pointer flow. Mobile = TouchSim only, not a device.

@@ -280,6 +280,14 @@ public static class MissionObjectiveRules
     {
         ObjectiveAnchor(run, out x, out z);
         if (run == null) return;
+        if (run.encounter != null && run.encounter.hiddenTarget)
+        {
+            var target = run.encounter.targetJoined ? run.heroes.Find(h => h.id == "protected-npc") : run.encounter.protectedNpc;
+            if (run.encounter.targetFound && run.objectiveType == MissionObjectiveType.Escape)
+            { x = run.extractionX; z = run.extractionZ; }
+            else if (target != null) { x = target.x; z = target.z; }
+            return;
+        }
         switch (run.objectiveType)
         {
             case MissionObjectiveType.Reconnaissance: x += run.objectiveProgress < 50 ? 5f : -5f; z += 3.4f; break;
@@ -313,7 +321,7 @@ public static class MissionObjectiveRules
         return definition == null ? "Elimine a força que bloqueia a passagem." : definition.briefing;
     }
 
-    public static string Briefing(MissionRun run) => run == null || !run.objectiveInitialized ?
+    public static string Briefing(MissionRun run) => TowerChallengeRules.HasEncounter(run) ? run.primaryObjectiveText : run == null || !run.objectiveInitialized ?
         "Objetivo ainda não identificado." : MissionSimulation.IsValemuralDefense(run) ?
         "Divida as equipes: proteja a Estátua em Valemural e mantenha a ponte do norte até os reforços atravessarem." :
         BriefingFor(run.objectiveType);
@@ -327,6 +335,12 @@ public static class MissionObjectiveRules
     public static string Status(MissionRun run)
     {
         if (run == null || !run.objectiveInitialized) return "OBJETIVO • aguardando leitura";
+        if (TowerChallengeRules.IsFloor20(run))
+        {
+            var boss = run.enemies.Find(e => e.id == run.encounter.bossId);
+            return GameText.Get("tower58.hud", GameText.Arg("name", boss.name), GameText.Arg("phase", run.encounter.phase),
+                GameText.Arg("hp", boss.hp), GameText.Arg("max", boss.maxHp));
+        }
         if (MissionSimulation.IsValemuralDefense(run))
         {
             int remaining = Math.Max(0, (int)Math.Ceiling(run.objectiveTarget - run.objectiveElapsed));

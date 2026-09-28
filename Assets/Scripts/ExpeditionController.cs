@@ -1,7 +1,7 @@
 using UnityEngine;
 
 /// Coordinates game rules, input, checkpoints and the arena presentation.
-public sealed class ExpeditionController : MonoBehaviour
+public sealed partial class ExpeditionController : MonoBehaviour
 {
     GachaUI owner;
     ExpeditionArenaView arena;
@@ -47,6 +47,7 @@ public sealed class ExpeditionController : MonoBehaviour
         arena = gameObject.AddComponent<ExpeditionArenaView>();
         arena.Initialize(this, canvas, ui.gemsText.font);
         gameObject.AddComponent<MortalityHud>().Initialize(this,canvas,ui.gemsText.font);
+        gameObject.AddComponent<TowerEncounterHud>().Initialize(this,canvas,ui.gemsText.font);
     }
 
     public void Equip(string id, HeroWeapon weapon, HeroArmor armor)

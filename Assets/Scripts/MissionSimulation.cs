@@ -248,13 +248,14 @@ public sealed class MissionRun
     public float nextEnemyCommandAt;
     public float nextInternalConflictAt;
     public bool internalConflictOccurred;
+    public TowerEncounterState encounter;
 }
 
 /// Authoritative fixed-step combat. Positions, HP and cooldowns live in the save.
 /// The Unity view only reads state and supplies player commands.
 public static partial class MissionSimulation
 {
-    public static MissionRun Create(IReadOnlyList<HeroInstance> party, int seed, int floor = 1, GameSaveData save = null)
+    public static MissionRun Create(IReadOnlyList<HeroInstance> party, int seed, int floor = 1, GameSaveData save = null, bool towerMission = true)
     {
         var run = new MissionRun { seed = seed, floor = Math.Max(1, floor), controlledId = party[0].instanceId,
             worldName = save == null ? "Mundo desconhecido" : save.worldName,
@@ -397,7 +398,17 @@ public static partial class MissionSimulation
         // The objective dossier is constructed inside TowerRules.Build. Set the
         // statue role first so protect/destroy missions never receive the generic
         // "ritual reference" briefing from the enum's default zero value.
+        if (TowerChallengeRules.Enabled(save))
+        {
+            run.encounter = new TowerEncounterState { version = 1 };
+            if (floor == 20 && towerMission)
+            {
+                run.encounter.floor20 = true;
+                run.encounter.boss = UnityEngine.JsonUtility.FromJson<UniqueBossDefinition>(UnityEngine.JsonUtility.ToJson(TowerChallengeRules.Boss(save)));
+            }
+        }
         TowerRules.Build(run);
+        if (towerMission) InitializeEncounterEffects(run);
         return run;
     }
 
@@ -635,7 +646,7 @@ public static partial class MissionSimulation
             MissionObjectiveRules.Briefing(run);
     }
 
-    public static CombatUnit Controlled(MissionRun run) => run.heroes.Find(h => h.id == run.controlledId && h.hp > 0);
+    public static CombatUnit Controlled(MissionRun run) => run.heroes.Find(h => h.id == run.controlledId && h.hp > 0 && TowerChallengeRules.IsDeployed(run, h));
     public static string SkillName(HeroRole role)
     {
         switch (role)
@@ -683,9 +694,14 @@ public static partial class MissionSimulation
         if (run == null || run.phase != MissionPhase.Active || run.choosingRoute || run.awaitingRoomChoice ||
             dt <= 0 || float.IsNaN(dt) || float.IsInfinity(dt)) return;
         dt = Math.Min(dt, 0.05f);
+        if (TowerChallengeRules.IsFloor20(run))
+        { StepFloor20(run, dt, moveX, moveZ, attacking, skill, automaticLeader); return; }
         run.elapsed += dt;
         foreach (CombatUnit hero in run.heroes) Timers(run, hero, dt);
         foreach (CombatUnit enemy in run.enemies) Timers(run, enemy, dt);
+        StepEncounterPoison(run, dt);
+        StepHiddenTarget(run, dt);
+        if (run.phase != MissionPhase.Active) return;
         if (!run.heroes.Exists(h => h.hp > 0))
         {
             run.phase = MissionPhase.Defeat;
@@ -748,6 +764,7 @@ public static partial class MissionSimulation
         {
             CombatUnit hero = run.heroes[i];
             if (hero.hp <= 0 || hero == leader) continue;
+            if (run.encounter != null && run.encounter.targetJoined && hero.id == "protected-npc") continue;
             UpdateDisobedience(run, hero, leader);
             if (hero.refusalTime > 0)
             {
@@ -894,6 +911,17 @@ public static partial class MissionSimulation
             return;
         }
         MissionObjectiveOutcome objectiveOutcome = MissionObjectiveRules.Step(run, dt);
+        if (run.encounter != null && run.encounter.hiddenTarget)
+        {
+            if (!run.encounter.targetFound) return;
+            if (objectiveOutcome == MissionObjectiveOutcome.Completed && run.objectiveType == MissionObjectiveType.ProtectStructure)
+            {
+                run.objectiveType = MissionObjectiveType.Escape; run.objectiveProgress = 0; run.objectiveTarget = 100;
+                run.primaryObjectiveText = GameText.GetSource("tower58.escapeNpc");
+                run.lastEvent = run.primaryObjectiveText;
+            }
+            if (objectiveOutcome != MissionObjectiveOutcome.Failed) return;
+        }
         if (objectiveOutcome == MissionObjectiveOutcome.Failed)
         {
             run.phase = MissionPhase.Defeat;

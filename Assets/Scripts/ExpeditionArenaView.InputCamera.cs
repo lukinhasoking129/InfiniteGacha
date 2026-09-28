@@ -20,7 +20,7 @@ public sealed partial class ExpeditionArenaView
             float heroBest = 0.09f;
             foreach (CombatUnit hero in current.heroes)
             {
-                if (hero.hp <= 0) continue;
+                if (hero.hp <= 0 || !TowerChallengeRules.IsDeployed(current, hero)) continue;
                 Vector3 projected = arenaCamera.WorldToViewportPoint(world.transform.position + new Vector3(hero.x, 0.9f, hero.z));
                 float distance = Vector2.Distance(uv, new Vector2(projected.x, projected.y));
                 if (projected.z > 0 && distance < heroBest) { heroBest = distance; focused = hero; }
@@ -61,7 +61,7 @@ public sealed partial class ExpeditionArenaView
     public void CycleCameraFocus(int direction)
     {
         if (current == null || current.phase != MissionPhase.Active || direction == 0) return;
-        var alive = current.heroes.FindAll(hero => hero.hp > 0);
+        var alive = current.heroes.FindAll(hero => hero.hp > 0 && TowerChallengeRules.IsDeployed(current, hero));
         if (alive.Count == 0) { cameraFocusHeroId = null; return; }
         int index = alive.FindIndex(hero => hero.id == cameraFocusHeroId);
         if (index < 0) index = 0;
@@ -85,7 +85,7 @@ public sealed partial class ExpeditionArenaView
 
     public void SetCameraFocus(string heroId)
     {
-        if (current == null || current.heroes.Find(hero => hero.id == heroId && hero.hp > 0) == null) return;
+        if (current == null || current.heroes.Find(hero => hero.id == heroId && hero.hp > 0 && TowerChallengeRules.IsDeployed(current, hero)) == null) return;
         cameraFocusHeroId = heroId;
     }
 

@@ -536,3 +536,60 @@ Estas entradas são **proposta — aguardando aprovação do dono**; não consti
   e eventos tipados MemorialTributeStarted/MemorialEquipmentCollected. Música Luto
   integra o observador P12; o evento da homenagem fica disponível para diálogos P17.
   Testes de toque são simulação no Editor, não validação Android/iOS em aparelho.
+
+## 2026-09-28 — v0.58.0: andar 20, imunidade e regeneração
+
+- **Decisão:** premissa do andar 20 é universal, mas chefe, habilidade,
+  fraqueza, padrão e apresentação são seed-locais. Nome/estatísticas ficam
+  persistidos e não variam com o equipamento do jogador. Trilha B original,
+  sem nomes/personagens/arte da obra. **Alternativa descartada:** reusar um
+  chefe fixo ou consumir RNG da campanha na geração de apresentação.
+- **Decisão:** formato 43 registra propriedade/consumo das Pedras, pedidos e
+  snapshots do encontro. Só missões novas ganham `encounter.version=1`;
+  missões/replays antigos não são reconstruídos. Snapshots completos (v057
+  ou v058) não passam pelo rebinding legado ao carregar. Zero é coordenada
+  válida, e arena sem obstáculos não significa save incompleto.
+  **Alternativa descartada:** recalcular mapa/compatibilidade de missão ativa.
+- **Decisão:** registros históricos do 20 não são reescritos. Nova entrada
+  usa encontro v1; replay arquivado continua o que foi gravado. Uma conta
+  antiga já acima do 5 recebe `max(1, maiorAndar/10)` pedras uma única vez
+  na migração, sem tocar moedas ou inventário. **Alternativa descartada:**
+  tornar o novo item um bloqueio sem fonte para contas já avançadas.
+- **Decisão:** 15 mobilizados participam do risco especial mesmo enquanto
+  reservas. Envio condicionado é decisão do Mestre e um comando gravado.
+  Campo aberto do 20 usa navegação matemática determinística, não o serviço
+  NavMesh ligado à câmera. A arena visual não muda trajetórias/resultados.
+- **Decisão:** bênção não atravessa imunidade; selos retomados restabelecem
+  a proteção. Buff dura 18 s e só pode repetir após 24 s desde o último uso.
+  Erro reinicia o padrão sem gasto de item. Mouse e toque têm caminhos iguais.
+- **Decisão:** reentrada jogável em chefe já concluído gasta uma pedra após
+  todas as validações de equipe. Recompensa base é igual, pedra de marco não
+  se duplica. Observação pedida por herói em chefe também gasta pedra;
+  arquivo diagnóstico do Mestre é gratuito, sem recompensa ou efeito de treino.
+  Saguão físico/observação coletiva permanece parcial, sem criar bônus fictício.
+- **Decisão:** andar 5 é uma barreira especial adicional mesmo em mundo normal;
+  os demais especiais mantêm a cadência do WorldIdentity (5 em dificuldades
+  altas, 10 nas normais). Classificação é da conta/Mestre, não classe dos heróis.
+- **Decisão:** arte protegida não foi editada. Modelos existentes substituem
+  provisoriamente o chefe e marcos; demanda artística separada registrada.
+  Nenhum pacote ou asset externo foi adicionado. Testes de celular são TouchSim;
+  sem aparelhos/Mac, não há certificação Android/iOS ou aprovação artística humana.
+- **Decisão:** contratos, coleta diária e exploração do marco 20 não são o
+  andar 20. A criação recebe explicitamente o contexto de Torre; atividades
+  paralelas conservam as próprias regras. Veneno usa uma fórmula de alquimia
+  no enum existente (ID acrescentado ao final), consumo pré-equipado e duração
+  lógica; não substitui o efeito elemental de uma arma. **Alternativa descartada:**
+  acoplar a identificação do chefe somente ao número de nível da atividade.
+- **Decisão:** a coorte econômica P19/v056 permanece em regras históricas
+  explícitas de mortalidade/encontro, para comparação com a mesma linha de base.
+  Não certifica a economia v058; os bots novos usam as regras v1 e três equipes.
+  Referências golden e limiares econômicos não foram regravados/relaxados.
+- **Decisão:** o teste de migração v057 exige o formato vigente do save em vez
+  de fixar 42. Continua exigindo regras antigas na missão ativa e integridade
+  de equipamento/economia/replays. Uma falha só por número de versão não é
+  evidência de que um replay mudou; os checksums são testados separadamente.
+- **Decisão:** objetos inline vazios materializados por JsonUtility não são
+  descobertas: versões zero não ativam encontros e chefe vazio é normalizado
+  antes da geração por seed. Golpe imune não acumula ferimento/ponto vital.
+  Pedidos de observação consideram também estresse/trauma, pois fadiga física
+  é restaurada no retorno; pedidos de participação só se cumprem na entrada.

@@ -61,13 +61,14 @@ public sealed partial class ExpeditionArenaView
         CombatUnit controlled = MissionSimulation.Controlled(run);
         if (!automatic && controlled != null)
             cameraFocusHeroId = controlled.id;
-        if (run.heroes.Find(hero => hero.id == cameraFocusHeroId && hero.hp > 0) == null)
-            cameraFocusHeroId = controlled?.id ?? run.heroes.Find(hero => hero.hp > 0)?.id;
+        if (run.heroes.Find(hero => hero.id == cameraFocusHeroId && hero.hp > 0 && TowerChallengeRules.IsDeployed(run, hero)) == null)
+            cameraFocusHeroId = controlled != null && TowerChallengeRules.IsDeployed(run, controlled) ? controlled.id :
+                run.heroes.Find(hero => hero.hp > 0 && TowerChallengeRules.IsDeployed(run, hero))?.id;
     }
 
     CombatUnit FocusedHero(MissionRun run)
     {
-        return run == null ? null : run.heroes.Find(hero => hero.id == cameraFocusHeroId && hero.hp > 0);
+        return run == null ? null : run.heroes.Find(hero => hero.id == cameraFocusHeroId && hero.hp > 0 && TowerChallengeRules.IsDeployed(run, hero));
     }
 
     static int AliveHeroCount(MissionRun run)

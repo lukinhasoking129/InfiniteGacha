@@ -89,9 +89,11 @@ public sealed partial class ExpeditionArenaView
         objectiveMarker = null;
         objectiveStageShown = run == null ? -1 : run.objectiveStage;
         objectiveTypeShown = run == null ? MissionObjectiveType.Elimination : run.objectiveType;
+        if (TowerChallengeRules.IsFloor20(run)) { BuildFloor20Landmarks(run, roomColor); return; }
         if (run != null && run.isSpecialMission) BuildTwinGoddessStatue(run, roomColor);
         if (MissionSimulation.IsValemuralDefense(run)) BuildValemuralDefenseSite(run, roomColor);
         SyncMountOpportunities(run);
+        RefreshFloor20Landmarks(run);
         if (run == null || run.objectiveType == MissionObjectiveType.Elimination || run.objectiveType == MissionObjectiveType.Boss) return;
         Color signal = Color.Lerp(roomColor, new Color(0.25f, 1f, 0.92f), 0.72f);
         float anchorX, anchorZ;

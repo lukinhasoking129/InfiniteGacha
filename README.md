@@ -1,4 +1,13 @@
-# Pick Me Up Infinite Gacha — v0.57.0
+# Pick Me Up Infinite Gacha — v0.58.0
+
+v0.58.0 adiciona o Guardião dos Três Selos no andar 20: quinze heróis,
+envio condicionado de três equipes, captura de fontes de imunidade,
+bênção por padrão, fases e lacaios. Pedras da Regeneração controlam a
+reentrada em chefes. Consulte `RELEASE_NOTES-v0.58.0.md`,
+`Docs/Balance/ANDAR20.md` e `Docs/0.58.0/CHECKLIST.md` para evidências e limites.
+Formato 43; snapshots completos de missão são preservados ao carregar.
+Cena isolada: menu **Infinite Gacha > Validation > v058 > Floor 20**,
+abrindo o Editor com `-infiniteGachaValidation`. Não usa o save pessoal.
 
 v0.57.0 integra mortalidade permanente, consequências mentais e o Salão de
 Memórias. Consulte `RELEASE_NOTES-v0.57.0.md` e `Docs/0.57.0/CHECKLIST.md`.

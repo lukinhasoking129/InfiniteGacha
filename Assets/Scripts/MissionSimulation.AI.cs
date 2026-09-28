@@ -152,6 +152,11 @@ public static partial class MissionSimulation
 
     static CombatUnit ChooseEnemyTarget(MissionRun run, CombatUnit enemy)
     {
+        if (run?.encounter != null && run.encounter.targetJoined && enemy.tacticsLevel >= 2)
+        {
+            CombatUnit npc = run.heroes.Find(h => h.id == "protected-npc" && h.hp > 0);
+            if (npc != null) return npc;
+        }
         if (run != null && (run.enemyOrder == SquadOrder.Focus || enemy != null && enemy.enemyCommander))
         {
             CombatUnit ordered = run.heroes.Find(hero => hero != null && hero.hp > 0 && hero.id == run.enemyFocusTargetId);

@@ -258,6 +258,9 @@ public static class CampaignRules
             return true;
         }
         int floor = TowerRules.SelectedFloor(save);
+        if (floor == 20 && TowerChallengeRules.Enabled(save)) return TowerChallengeCampaign.StartFloor20(save, out message);
+        if (!TowerChallengeRules.CanReplay(save, floor))
+        { message = GameText.Get("tower58.stoneRequired"); return false; }
         if (!DemoBuildRules.AllowsFloor(floor, DemoBuildRules.Enabled))
         { message = GameText.Get("ftue.demo.limit"); return false; }
         bool requiresTwoTeams = TowerRules.RequiresTwoTeams(floor);
@@ -317,7 +320,9 @@ public static class CampaignRules
         TowerFloorRecord record = TowerRules.Record(save, floor, true);
         int seed = record.seed;
         save.activeMission = MissionSimulation.Create(party, seed, floor, save);
+        TowerChallengeRules.ConsumeReplayStone(save, floor);
         save.activeMission.replayingFloor = replay;
+        TowerChallengeRules.AdmitRequestedHeroes(save, save.activeMission);
         save.activeMission.priorKnownConditionMask = record.knownConditionMask;
         save.activeMission.priorKnownEnemyMask = record.knownEnemyMask;
         MissionSimulation.ApplyPriorKnowledge(save.activeMission);
@@ -347,7 +352,7 @@ public static class CampaignRules
         if (party.Count == 0) { message = "Monte uma equipe antes do contrato diário."; return false; }
         int floor = Math.Max(1, Math.Min(save.highestTowerFloor, 5 + save.campaignDay % Math.Max(1, save.highestTowerFloor - 4)));
         int seed = unchecked(save.worldSeed ^ save.campaignDay * 982451653 ^ 0x0D4117);
-        save.activeMission = MissionSimulation.Create(party, seed, floor, save);
+        save.activeMission = MissionSimulation.Create(party, seed, floor, save, false);
         DailyMissionRules.Configure(save.activeMission, save);
         save.activeMission.replayingFloor = false;
         save.missionInProgress = true;
@@ -373,7 +378,7 @@ public static class CampaignRules
         if (party.Count == 0) { message = "Monte uma equipe antes da dungeon diária."; return false; }
         int floor = Math.Max(1, Math.Min(save.highestTowerFloor, 5 + save.campaignDay % Math.Max(1, save.highestTowerFloor - 4)));
         int seed = unchecked(save.worldSeed ^ save.campaignDay * 982451653 ^ 0x0DA11E5);
-        save.activeMission = MissionSimulation.Create(party, seed, floor, save);
+        save.activeMission = MissionSimulation.Create(party, seed, floor, save, false);
         DailyDungeonRules.Configure(save.activeMission, save);
         save.activeMission.replayingFloor = false;
         save.missionInProgress = true;
@@ -400,7 +405,7 @@ public static class CampaignRules
         }
         if (party.Count == 0) { message = "Monte uma equipe antes da dungeon de exploração."; return false; }
         int seed = unchecked(save.worldSeed ^ milestone * 982451653 ^ 0x45A10E);
-        save.activeMission = MissionSimulation.Create(party, seed, Math.Max(1, milestone), save);
+        save.activeMission = MissionSimulation.Create(party, seed, Math.Max(1, milestone), save, false);
         ExplorationDungeonRules.Configure(save.activeMission, save, milestone);
         save.activeMission.replayingFloor = false;
         save.missionInProgress = true;
@@ -723,6 +728,7 @@ public static class CampaignRules
                 consequences.Add(reveal);
             }
         }
+        TowerChallengeRules.OnSettled(save, run, won, firstClear);
         run.settled = true;
         save.activeMission = null;
         save.missionInProgress = false;

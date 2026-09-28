@@ -198,6 +198,7 @@ public sealed partial class NexusNavigationUI
         secondaryCaption = secondaryMissionButton.GetComponentInChildren<Text>();
         replayLibraryButton = Button(panel, "ReplayLibrary", "REPLAYS", 0.75f, 0.025f, 0.97f, 0.13f, OpenReplayLibrary);
         BuildReplayLibrary(panel);
+        BuildThirdTeamButton(panel);
     }
 
     void RefreshMission()
@@ -332,6 +333,7 @@ public sealed partial class NexusNavigationUI
                 startMissionButton.interactable = true;
             }
         }
+        RefreshTowerChallenges(save, selectedFloor, run);
         RebuildRows(routeRows, routeScroll);
     }
 

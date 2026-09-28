@@ -158,7 +158,7 @@ public static partial class MissionSimulation
         float halfWidth = MapHalfWidth(run), halfDepth = MapHalfDepth(run);
         foreach (CombatUnit hero in run.heroes) foreach (CombatUnit enemy in run.enemies)
         {
-            if (hero.hp <= 0 || enemy.hp <= 0) continue;
+            if (hero.hp <= 0 || enemy.hp <= 0 || !TowerChallengeRules.IsDeployed(run, hero)) continue;
             float distance = Distance(hero, enemy);
             if (distance >= 1.05f) continue;
             float dx = distance < 0.01f ? 1f : (hero.x - enemy.x) / distance;
@@ -178,7 +178,7 @@ public static partial class MissionSimulation
         for (int i = 0; i < units.Count; i++) for (int j = i + 1; j < units.Count; j++)
         {
             CombatUnit a = units[i], b = units[j];
-            if (a.hp <= 0 || b.hp <= 0) continue;
+            if (a.hp <= 0 || b.hp <= 0 || !TowerChallengeRules.IsDeployed(run, a) || !TowerChallengeRules.IsDeployed(run, b)) continue;
             float distance = Distance(a, b);
             if (distance >= 0.8f) continue;
             float dx = distance < 0.01f ? 1 : (a.x - b.x) / distance;

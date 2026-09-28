@@ -1,4 +1,4 @@
-param([string]$Unity='C:/Program Files/Unity/Hub/Editor/2022.3.62f3/Editor/Unity.exe',[string]$Version='0.57.0',[switch]$SkipBuild,[switch]$RetryFailed,[switch]$ResumePassed)
+param([string]$Unity='C:/Program Files/Unity/Hub/Editor/2022.3.62f3/Editor/Unity.exe',[string]$Version='0.58.0',[switch]$SkipBuild,[switch]$RetryFailed,[switch]$ResumePassed)
 $ErrorActionPreference='Stop'
 $projectRoot=[IO.Path]::GetFullPath((Join-Path $PSScriptRoot '..'))
 $logPrefix='v'+$Version.Replace('.','')
@@ -7,7 +7,7 @@ $results=[Collections.Generic.List[object]]::new()
 if($ResumePassed) {
     if($RetryFailed){throw 'Use ResumePassed or RetryFailed, not both.'}
     $resumeFile=Join-Path $projectRoot "Docs/$Version/suite-results.json"
-    $forceRepeat=@('V0454GoldenMasterChecks.RunBatch','V047LocalizationChecks.RunBatch','V0453RepositoryChecks.RunBatch','V055DomainChecks.RunBatch','V055PlayModeChecks.RunBatch','V056DomainChecks.RunBatch','V057DomainChecks.RunBatch','V057PlayModeChecks.RunBatch','ModularCharacterChecks.Batch','InfiniteGachaBuild.BuildWindowsBatch')
+    $forceRepeat=@('V0454GoldenMasterChecks.RunBatch','V047LocalizationChecks.RunBatch','V0453RepositoryChecks.RunBatch','V055DomainChecks.RunBatch','V055PlayModeChecks.RunBatch','V056DomainChecks.RunBatch','V057DomainChecks.RunBatch','V057PlayModeChecks.RunBatch','V058DomainChecks.RunBatch','V058PlayModeChecks.RunBatch','ModularCharacterChecks.Batch','InfiniteGachaBuild.BuildWindowsBatch')
     if(Test-Path -LiteralPath $resumeFile) {
         foreach($saved in (ConvertFrom-Json -InputObject (Get-Content -LiteralPath $resumeFile -Raw))) {
             if($saved.ExitCode -eq 0 -and $saved.Method -notin $forceRepeat){$results.Add($saved)}
@@ -49,6 +49,7 @@ if($RetryFailed) {
         if($item.Method -eq 'V054PlayModeChecks.RunBatch' -and $item.Log -like '*ftue-touch*'){$extra='-v048TouchTest'}
         if($item.Method -eq 'V055PlayModeChecks.RunBatch' -and $item.Log -like '*world-touch*'){$extra='-v048TouchTest'}
         if($item.Method -eq 'V057PlayModeChecks.RunBatch' -and $item.Log -like '*memories-touch*'){$extra='-v048TouchTest'}
+        if($item.Method -eq 'V058PlayModeChecks.RunBatch' -and $item.Log -like '*tower20-touch*'){$extra='-v048TouchTest'}
         if($item.Method -eq 'V054HeadlessChecks.RunBatch'){$extra='-nographics'}
         if($item.Method -eq 'V054HeadlessChecks.RunBatch' -and $item.Log -like '*ftue-mortality*'){$extra='-nographics -v057MortalityFtue'}
         if($item.Method -eq 'V056DomainChecks.RunBatch'){$extra='-nographics'}
@@ -87,6 +88,9 @@ Invoke-UnityCheck 'V057DomainChecks.RunBatch' ($logPrefix+'-mortality-domain.log
 Invoke-UnityCheck 'V054HeadlessChecks.RunBatch' ($logPrefix+'-ftue-mortality.log') '-nographics -v057MortalityFtue'
 Invoke-UnityCheck 'V057PlayModeChecks.RunBatch' ($logPrefix+'-memories-desktop.log')
 Invoke-UnityCheck 'V057PlayModeChecks.RunBatch' ($logPrefix+'-memories-touch.log') '-v048TouchTest'
+Invoke-UnityCheck 'V058DomainChecks.RunBatch' ($logPrefix+'-tower20-domain.log') '-nographics'
+Invoke-UnityCheck 'V058PlayModeChecks.RunBatch' ($logPrefix+'-tower20-desktop.log')
+Invoke-UnityCheck 'V058PlayModeChecks.RunBatch' ($logPrefix+'-tower20-touch.log') '-v048TouchTest'
 Invoke-UnityCheck 'V051PlayModeChecks.RunBatch' ($logPrefix+'-summon-desktop.log')
 Invoke-UnityCheck 'V051PlayModeChecks.RunBatch' ($logPrefix+'-summon-touch.log') '-v048TouchTest'
 Invoke-UnityCheck 'V050VisualPlayModeChecks.RunBatch' ($logPrefix+'-visual-desktop.log')

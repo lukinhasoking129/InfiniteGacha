@@ -15,7 +15,7 @@ public sealed class PartyPresetState
 [Serializable]
 public sealed class GameSaveData
 {
-    public const int LatestVersion = 42;
+    public const int LatestVersion = 43;
     public int saveVersion = LatestVersion;
     public int mortalityRulesVersion;
     public List<HeroMemorialRecord> heroMemorials = new List<HeroMemorialRecord>();
@@ -135,6 +135,8 @@ public sealed class GameSaveData
     public List<MissionReplayRecord> missionReplays = new List<MissionReplayRecord>();
     public MissionReplayRecord activeMissionReplay;
     public int missionReplaySequence;
+    public TowerChallengeSave towerChallenges;
+    public int specialMissionThirdPartyIndex = 2;
     public int towerRunsCompleted;
     public int dailyMissionCompletedDay;
     public int dailyMissionAttempts;
@@ -315,6 +317,7 @@ public sealed class GameSaveData
         }
         else
         {
+            if (activeMission.encounter != null && activeMission.encounter.version <= 0) activeMission.encounter = null;
             if (activeMission.isTutorial || activeMission.isTutorialFirstFloor)
             {
                 if (activeMission.heroes == null) activeMission.heroes = new List<CombatUnit>();
@@ -335,6 +338,14 @@ public sealed class GameSaveData
                 if (hero == null) continue;
                 if(!hero.isAlive)
                 { unit.dead=true;unit.hp=0;unit.nearDeath=unit.bleeding=false;continue; }
+                // Preserve complete snapshots, but never revive a dead roster
+                // member or manufacture a rescue timer for inconsistent zero HP.
+                if (activeMission.encounter != null && activeMission.encounter.version > 0 || MortalityRules.Enabled(activeMission))
+                {
+                    if (unit.hp <= 0 && !unit.dead && !unit.nearDeath)
+                        MortalityRules.MarkDead(activeMission, unit, HeroDeathCause.FatalWound);
+                    continue;
+                }
                 HeroIdentityRules.UpgradeHero(hero);
                 unit.visualSeed = hero.visualSeed;
                 unit.gender = hero.gender;
@@ -443,6 +454,7 @@ public sealed class GameSaveData
         FtueRules.Upgrade(this);
         // v2 -> v3 adds an empty party, keeping gems, roster, pity and RNG intact.
         MemorialRules.UpgradeSave(this);
+        TowerChallengeRules.Upgrade(this);
         if (saveVersion < LatestVersion) saveVersion = LatestVersion;
     }
 }

@@ -506,7 +506,8 @@ public sealed partial class ExpeditionArenaView : MonoBehaviour
         screen.transform.Find("SkillHint").GetComponent<Text>().text = leader != null ?
             (automatic ? "IA controlando " : "Controlando ") + leader.name + "  •  " + MissionSimulation.SkillName(leader) : "Equipe abatida";
         status.text = MissionObjectiveRules.Status(run) + " • FORMAÇÃO " + MissionSimulation.FormationName(run.formation) +
-            (run.openWorld ? " • NAVMESH " + (TacticalNavigationReady ? "ATIVO" : "PREPARANDO") : "") + "\n" + run.lastEvent;
+            (TowerChallengeRules.IsFloor20(run) ? " • " + GameText.Get("tower58.navigation") :
+                run.openWorld ? " • NAVMESH " + (TacticalNavigationReady ? "ATIVO" : "PREPARANDO") : "") + "\n" + run.lastEvent;
         for (int i = 0; i < orderButtons.Count; i++)
         {
             orderButtons[i].interactable = active && !replay;
@@ -558,7 +559,8 @@ public sealed partial class ExpeditionArenaView : MonoBehaviour
         UpdateObjectiveLandmark(run);
         var ids = PresentationPerformance.Enabled ? visibleActorIds : new HashSet<string>();
         ids.Clear();
-        for (int i = 0; i < run.heroes.Count; i++) { DrawUnit(run.heroes[i], run, i); ids.Add(run.heroes[i].id); }
+        for (int i = 0; i < run.heroes.Count; i++)
+        { if (!TowerChallengeRules.IsDeployed(run, run.heroes[i])) continue; DrawUnit(run.heroes[i], run, i); ids.Add(run.heroes[i].id); }
         for (int i = 0; i < run.enemies.Count; i++) { DrawUnit(run.enemies[i], run, i); ids.Add(run.enemies[i].id); }
         var removed = PresentationPerformance.Enabled ? removedActorIds : new List<string>();
         removed.Clear();
@@ -586,6 +588,7 @@ public sealed partial class ExpeditionArenaView : MonoBehaviour
             actor.positionReady = true;
             actor.avatar = ProceduralAvatarFactory.Build(unit, actor.root.transform, worldLayer, shader);
             actor.avatar.transform.localScale = actor.avatar.transform.localScale * 1.18f;
+            if (TowerChallengeRules.IsFloor20(run) && unit.id == run.encounter.bossId) actor.avatar.transform.localScale *= 1.65f;
             actor.motion = actor.avatar.GetComponent<ProceduralAvatarMotion>();
             actor.modular = actor.avatar.GetComponent<ModularCharacterView>();
             actor.mounted = unit.mounted;

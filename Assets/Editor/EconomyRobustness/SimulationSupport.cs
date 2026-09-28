@@ -59,6 +59,7 @@ public sealed class SimulationContext : IDisposable
         WorldGenerationRules.UpgradeSave(save); NexusBaseRules.InitializeNewLayout(save); save.Upgrade();
         // Preserve the P19/v056 reference cohort, not a new-game default. V057 checks exercise mortality v1 separately.
         save.mortalityRulesVersion=0;
+        save.towerChallenges=new TowerChallengeSave { rulesVersion=0 }; // Frozen v056 cohort; V058 uses its own versioned fixtures.
         return save;
     }
     public static int Simulate(MissionRun run, int maxTicks, bool replay = false, GameSaveData save = null)

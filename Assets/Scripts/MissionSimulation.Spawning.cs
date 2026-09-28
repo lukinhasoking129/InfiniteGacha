@@ -94,6 +94,7 @@ public static partial class MissionSimulation
                 z = Clamp(z, -MapHalfDepth(run) + 1f, MapHalfDepth(run) - 1f), attackCooldown = 0.6f + i * 0.15f });
         }
         CombatUnit leader = run.enemies.Find(enemy => enemy != null && enemy.enemyCommander);
+        ConfigureEncounterOpposition(run);
         run.enemyLeaderId = leader == null ? null : leader.id;
         run.enemyOrder = SquadOrder.Advance;
         run.nextEnemyCommandAt = run.elapsed + 2.5f;

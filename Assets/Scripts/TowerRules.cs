@@ -68,6 +68,7 @@ public static class TowerRules
     public static bool IsMilestoneFloor(int floor) => floor > 0 && floor % 10 == 0;
     public static bool IsSpecialMissionFloor(GameSaveData save, int floor)
     {
+        if (TowerChallengeRules.Enabled(save) && floor == 5) return true;
         if (WorldIdentityRules.IsGenerated(save)) return floor > 0 && floor % save.worldIdentity.specialCadence == 0;
         // Regular worlds also have irregular narrative operations between the
         // ten-floor bosses. Dangerous worlds compress that cadence to every
@@ -287,6 +288,9 @@ public static class TowerRules
     /// </summary>
     public static string PreEntryIntel(GameSaveData save, int floor)
     {
+        if (floor == 20 && TowerChallengeRules.Enabled(save))
+            return GameText.Get("tower58.briefing") + "\n" + GameText.Get("tower58.failure") + "\n" + TowerChallengeRules.KnownGuardian(save) + "\n" +
+                GameText.Get("tower58.stones", GameText.Arg("count", save.towerChallenges.regenerationStones));
         TowerFloorRecord record = Record(save, floor, true);
         if (record == null) return "Nenhum relatório disponível para este andar.";
         bool replay = record.clears > 0 || save != null && floor <= save.highestTowerFloor;
@@ -368,6 +372,7 @@ public static class TowerRules
     public static void Build(MissionRun run)
     {
         if (run == null) throw new ArgumentNullException(nameof(run));
+        if (TowerChallengeRules.IsFloor20(run)) { MissionSimulation.InitializeFloor20(run); return; }
         run.floor = Math.Max(1, Math.Min(MaxFloor, run.floor));
         run.towerMode = true;
         run.openWorld = true;
@@ -425,6 +430,9 @@ public static class TowerRules
     public static void UpgradeLegacyRun(MissionRun run)
     {
         if (run == null) return;
+        // Versioned simulation snapshots are complete. Zero is a valid map
+        // coordinate, and an empty obstacle list is valid in the guardian arena.
+        if (run.encounter != null && run.encounter.version > 0 || MortalityRules.Enabled(run)) return;
         if (run.heroes == null) run.heroes = new List<CombatUnit>();
         if (run.enemies == null) run.enemies = new List<CombatUnit>();
         if (run.journeyLog == null) run.journeyLog = new List<string>();

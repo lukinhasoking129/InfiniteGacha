@@ -1,0 +1,16 @@
+{
+  "schemaVersion": 1,
+  "bossHealthMin": 4400, "bossHealthMax": 5200,
+  "bossAttackMin": 60, "bossAttackMax": 72, "bossDefense": 62,
+  "secondTeamSeconds": 12, "thirdTeamSeconds": 30,
+  "captureSeconds": 12, "blessingSeconds": 18, "blessingCooldown": 24,
+  "blessingDamagePercent": 165, "missionSeconds": 300,
+  "spawnInterval": 20, "maximumLivingMinions": 9,
+  "barrierHealthPercent": 118, "barrierAttackPercent": 108,
+  "stoneFirstClearFloors": [5,10,15,20,25,30,40,50,60,70,80,90,100],
+  "bossPrefixes": ["Orven", "Zerath", "Maldren", "Velkor", "Azuren", "Neroth"],
+  "bossEpithets": ["o Coração Velado", "a Fome da Pedra", "o Guardião Cindido", "o Último Eco", "a Coroa Oca", "o Vigia Abissal"],
+  "forms": ["carapace", "winged", "horned", "serpentine"],
+  "skills": ["venom_brood", "storm_brood", "stone_brood", "flame_brood"],
+  "weaknesses": ["physical", "flame", "lightning", "frost"]
+}

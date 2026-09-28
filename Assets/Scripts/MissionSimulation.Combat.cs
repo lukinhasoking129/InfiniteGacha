@@ -116,6 +116,7 @@ public static partial class MissionSimulation
         int potency = Math.Max(1, unit.consumablePotency);
         switch (unit.consumableType)
         {
+            case PotionType.PoisonCoating: ApplyPoisonCoating(run, unit, potency, unit.consumableDuration); break;
             case PotionType.Healing: unit.hp = Math.Min(unit.maxHp, unit.hp + potency); break;
             case PotionType.Mana: unit.mana = Math.Min(unit.maxMana, unit.mana + potency); break;
             case PotionType.Energy: unit.energy = Math.Min(unit.maxEnergy, unit.energy + potency); break;
@@ -129,6 +130,7 @@ public static partial class MissionSimulation
 
     static bool ShouldUseConsumable(CombatUnit unit, PotionType type)
     {
+        if (type == PotionType.PoisonCoating) return unit.hp > 0 && !unit.nearDeath && !unit.weaponBroken && !unit.fightingUnarmed && unit.weapon != HeroWeapon.None;
         return type == PotionType.Healing ? unit.hp > 0 && unit.hp * 100 / Math.Max(1, unit.maxHp) <= 42 :
             type == PotionType.Mana ? unit.maxMana > 0 && unit.mana / unit.maxMana <= 0.28f :
             type == PotionType.Energy ? unit.maxEnergy > 0 && unit.energy / unit.maxEnergy <= 0.25f :
@@ -201,6 +203,13 @@ public static partial class MissionSimulation
         if (victim.hp <= 0) return;
         if (MortalityRules.Enabled(run) && (attacker.dead || attacker.nearDeath ||
             !MissionMentalRules.BeforeStrike(run, attacker, victim))) return;
+        if (TowerChallengeRules.IsImmune(run, victim.id, TowerChallengeRules.DamageMask(run, attacker)))
+        {
+            TowerChallengeRules.Damage(run, attacker, victim, 1); // Count the blocked hit, without vital-point damage.
+            attacker.lastTargetId = victim.id; attacker.attackEffect = .18f;
+            GameEventBus.Publish(new HeroHit(run.floor, attacker.id, victim.id, 0));
+            return;
+        }
         if (attacker.specialEffectId == "flame" || attacker.specialEffectId == "frost" || attacker.specialEffectId == "lightning")
             power += Math.Max(1, attacker.specialEffectPower);
         power = ModifiedPower(run, attacker, power);
@@ -215,6 +224,13 @@ public static partial class MissionSimulation
         int damage = Math.Max(minimumDamage, power - defense * 3 / 5);
         ResolveVitalPoint(run, attacker, victim, ref damage);
         if (victim.guardTime > 0) damage = Math.Max(1, damage / 2);
+        damage = TowerChallengeRules.Damage(run, attacker, victim, damage);
+        if (damage == 0)
+        {
+            attacker.lastTargetId = victim.id; attacker.attackEffect = .18f;
+            GameEventBus.Publish(new HeroHit(run.floor, attacker.id, victim.id, 0));
+            return;
+        }
         int before = victim.hp;
         victim.hp = Math.Max(0, victim.hp - damage);
         GameEventBus.Publish(new HeroHit(run.floor, attacker.id, victim.id, before - victim.hp));
@@ -222,6 +238,7 @@ public static partial class MissionSimulation
         if (victim.vitalStrike) GameEventBus.Publish(new CriticalHit(run.floor, attacker.id, victim.id, before - victim.hp));
         attacker.damageDealt += damage;
         victim.damageTaken += damage;
+        ApplyEncounterPoison(run, attacker, victim, before - victim.hp);
         if (!victim.enemy)
         {
             float sanityLoss = Math.Max(1f, damage * 8f / Math.Max(1, victim.maxHp));
@@ -251,6 +268,7 @@ public static partial class MissionSimulation
             if (chained != null)
             {
                 int chainDamage = Math.Max(2, attacker.specialEffectPower);
+                chainDamage = TowerChallengeRules.Damage(run, attacker, chained, chainDamage);
                 chained.hp = Math.Max(0, chained.hp - chainDamage);
                 attacker.damageDealt += chainDamage;
                 if (chained.hp == 0) attacker.kills++;

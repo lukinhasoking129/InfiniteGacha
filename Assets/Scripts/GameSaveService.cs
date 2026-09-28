@@ -143,6 +143,7 @@ public static class GameSaveService
         {
             saveVersion = CurrentSaveVersion,
             mortalityRulesVersion = IsValidationSession ? 0 : MortalityRules.CurrentVersion,
+            towerChallenges = IsValidationSession ? null : new TowerChallengeSave { rulesVersion = 1 },
             gems = BalanceCatalog.Economy.startingGems,
             gold = BalanceCatalog.Economy.startingGold,
             randomState = CreateSeed(),

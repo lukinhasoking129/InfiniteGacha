@@ -2,7 +2,7 @@ using System;
 using System.Collections.Generic;
 using System.Text;
 
-public enum PotionType { Healing, Mana, Energy, FireResistance, PainResistance, Composure }
+public enum PotionType { Healing, Mana, Energy, FireResistance, PainResistance, Composure, PoisonCoating }
 
 [Serializable]
 public sealed class PotionInstance
@@ -79,6 +79,7 @@ public static class MagicFacilityRules
         result.primaryMaterial = request.primaryMaterial;
         result.catalyst = request.catalyst;
         result.formulaName = PotionName(request.type);
+        if (request.type == PotionType.PoisonCoating) result.factors.Add(GameText.Get("tower58.poisonFormula"));
         result.artisanLevel = BestAlchemyAptitude(save, facility, out string artisan);
         int materialRank = Math.Max((int)RankedMaterialRules.FixedRank(request.primaryMaterial),
             (int)RankedMaterialRules.FixedRank(request.catalyst));
@@ -191,6 +192,7 @@ public static class MagicFacilityRules
     {
         switch (type)
         {
+            case PotionType.PoisonCoating: return GameText.GetSource("tower58.poisonPotion");
             case PotionType.Mana: return "Poção de Mana";
             case PotionType.Energy: return "Tônico de Energia";
             case PotionType.FireResistance: return "Elixir de Resistência ao Fogo";
@@ -204,6 +206,7 @@ public static class MagicFacilityRules
     {
         switch (type)
         {
+            case PotionType.PoisonCoating: return material == RankedMaterialKind.MonsterCore || material == RankedMaterialKind.ArcaneFiber;
             case PotionType.Healing: return material == RankedMaterialKind.RawMeat || material == RankedMaterialKind.LowWaterAttributeStone || material == RankedMaterialKind.LifeTreeWood;
             case PotionType.Mana: return material == RankedMaterialKind.EtherCrystal || material == RankedMaterialKind.ArcaneFiber;
             case PotionType.Energy: return material == RankedMaterialKind.MonsterCore || material == RankedMaterialKind.RawMeat;

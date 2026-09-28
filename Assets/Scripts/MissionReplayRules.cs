@@ -11,7 +11,9 @@ public enum MissionReplayCommandKind
     Target,
     EnterNode,
     ResolveChoice,
-    Retreat
+    Retreat,
+    DeployTeam,
+    BlessingNode
 }
 
 [Serializable]
@@ -159,6 +161,12 @@ public static class MissionReplayRules
     public static void RecordRetreat(GameSaveData save, MissionRun run, bool forced) =>
         Add(save, run, MissionReplayCommandKind.Retreat, forced ? 1 : 0);
 
+    public static void RecordDeploy(GameSaveData save, MissionRun run, int team) =>
+        Add(save, run, MissionReplayCommandKind.DeployTeam, team);
+
+    public static void RecordBlessingNode(GameSaveData save, MissionRun run, int node) =>
+        Add(save, run, MissionReplayCommandKind.BlessingNode, node);
+
     public static MissionReplayRecord Complete(GameSaveData save, MissionRun run)
     {
         if (save == null || run == null) return null;
@@ -250,6 +258,7 @@ public static class MissionReplayRules
     {
         if (run == null) return 0;
         string json = JsonUtility.ToJson(run);
+        if (run.encounter == null || run.encounter.version <= 0) json = TowerChallengeRules.LegacyReplayJson(json);
         if (!MortalityRules.Enabled(run)) json = MortalityRules.LegacyChecksumJson(json);
         unchecked
         {
@@ -296,6 +305,8 @@ public static class MissionReplayRules
             case MissionReplayCommandKind.Retreat:
                 MissionSimulation.Retreat(run, command.value != 0);
                 break;
+            case MissionReplayCommandKind.DeployTeam: TowerChallengeRules.Deploy(run, command.value); break;
+            case MissionReplayCommandKind.BlessingNode: TowerChallengeRules.TraceNode(run, command.value); break;
         }
     }
 

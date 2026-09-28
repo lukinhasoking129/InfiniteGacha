@@ -38,6 +38,7 @@ public static class CampaignSimulation
                     test.Require(FtueRules.ClaimStarter(save, context.Gacha, inventory), "Real starter claim failed");
                     save.Upgrade();
                     save.mortalityRulesVersion=0; // The immutable v056 campaign/time golden uses legacy mortality.
+                    save.towerChallenges = new TowerChallengeSave { rulesVersion = 0 }; // Freeze the same historical encounter cohort; v058 has its own end-to-end checks.
                     book.Record(save, 0, "ftue_starter");
                     save.ftue.skipped = true; // Skip tips only; tutorial rules and earned combat outcomes still apply.
                     int target = 1, deaths = 0; double elapsed = 0;

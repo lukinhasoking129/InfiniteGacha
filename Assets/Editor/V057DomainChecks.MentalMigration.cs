@@ -76,7 +76,7 @@ public static partial class V057DomainChecks
         var run=Run(save);run.mortalityRulesVersion=0;
         save.heroes[1].isAlive=false;save.heroes[1].deathFloor=5;
         string equipment=JsonUtility.ToJson(save.equipmentInventory[1]);int money=save.gold,gem=save.gems,random=save.randomState;
-        save.Upgrade();Check(save.saveVersion==42 && save.mortalityRulesVersion==1 && run.mortalityRulesVersion==0,"Rule-version migration changed active replay");
+        save.Upgrade();Check(save.saveVersion==GameSaveData.LatestVersion && save.mortalityRulesVersion==1 && run.mortalityRulesVersion==0,"Rule-version migration changed active replay");
         Check(MemorialRules.Find(save,save.heroes[1].instanceId).equipmentState==MemorialEquipmentState.LegacyRetained &&
             EquipmentGachaRules.Find(save,"sword-1")!=null,"Legacy items retroactively lost");
         Check(save.gold==money && save.gems==gem && save.randomState==random && JsonUtility.ToJson(save.equipmentInventory[1])==equipment,"Migration changed economy/equipment");
