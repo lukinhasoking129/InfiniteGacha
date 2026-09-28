@@ -101,6 +101,7 @@ public sealed partial class NexusWorldView
         buildingObjects.Clear();
         StylizedBuildingCount = 0;
         if (currentSave == null || currentSave.nexusBuildings == null) return;
+        BuildSettlementSections();
         NexusBuildingState core = NexusBaseRules.FindFirst(currentSave, NexusBuildingType.NexusCore);
         if (core != null)
         {
@@ -156,8 +157,8 @@ public sealed partial class NexusWorldView
 
     static bool IsVisualAnnexLink(NexusBuildingType annex, NexusBuildingType candidate)
     {
-        if (annex == NexusBuildingType.Refectory)
-            return candidate == NexusBuildingType.Inn || candidate == NexusBuildingType.Residence || candidate == NexusBuildingType.Refectory;
+        if (NexusBaseRules.IsHousingAnnex(annex))
+            return candidate == NexusBuildingType.Inn || candidate == NexusBuildingType.Residence || NexusBaseRules.IsHousingAnnex(candidate);
         if (annex == NexusBuildingType.AdvancementHall)
             return candidate == NexusBuildingType.Temple || candidate == NexusBuildingType.AdvancementHall;
         if (annex == NexusBuildingType.AlchemyLaboratory || annex == NexusBuildingType.Library)
@@ -188,9 +189,13 @@ public sealed partial class NexusWorldView
 
     void BuildBuilding(Transform parent, NexusBuildingState building)
     {
+        if (SettlementRules.Enabled(currentSave) && (building.type == NexusBuildingType.NexusCore ||
+            building.type == NexusBuildingType.BathHouse || building.type == NexusBuildingType.Lounge))
+        { BuildSettlementArchitecture(parent, building); return; }
         if(building.type==NexusBuildingType.MemoryHall){BuildMemorialArchitecture(parent,building);return;}
         Color color = BuildingColor(building.type);
-        float levelScale = 1f + (building.level - 1) * 0.08f;
+        int visualLevel = building.type == NexusBuildingType.TowerGate && SettlementRules.Enabled(currentSave) ? NexusBaseRules.CoreLevel(currentSave) : building.level;
+        float levelScale = 1f + (visualLevel - 1) * 0.08f;
         NexusBuildingDefinition buildingDefinition = NexusBuildingCatalog.Get(building);
         int footprintWidth = buildingDefinition == null ? 1 : buildingDefinition.footprintWidth;
         int footprintDepth = buildingDefinition == null ? 1 : buildingDefinition.footprintDepth;

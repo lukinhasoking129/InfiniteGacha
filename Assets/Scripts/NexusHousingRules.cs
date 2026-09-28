@@ -16,6 +16,8 @@ public static class NexusHousingRules
     public static bool IsHoused(GameSaveData save, HeroInstance hero)
     {
         if (save == null || hero == null || save.heroes == null || !hero.isAlive) return false;
+        if (SettlementRules.Enabled(save)) return DormitoryRules.Floor(save, DormitoryRules.Resident(save, hero.instanceId)?.buildingId,
+            DormitoryRules.Resident(save, hero.instanceId)?.floor ?? 0) != null;
         int capacity = NexusEconomyRules.HeroCapacity(save);
         int occupied = 0;
         foreach (HeroInstance candidate in save.heroes)
@@ -29,6 +31,7 @@ public static class NexusHousingRules
 
     public static bool ApplyDailyNeeds(GameSaveData save, out string message)
     {
+        if (SettlementRules.Enabled(save)) return DormitoryRules.ApplyDailyNeeds(save, out message);
         message = "";
         if (save == null || save.heroes == null || save.lastHousingEvaluationDay >= save.campaignDay) return false;
         save.lastHousingEvaluationDay = save.campaignDay;

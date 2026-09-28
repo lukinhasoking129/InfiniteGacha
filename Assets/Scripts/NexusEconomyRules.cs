@@ -42,7 +42,8 @@ public static class NexusEconomyRules
         foreach (NexusBuildingState building in save.nexusBuildings)
         {
             NexusBuildingDefinition definition = building == null ? null : NexusBuildingCatalog.Get(building);
-            if (definition != null) capacity += definition.heroCapacityPerLevel * Math.Max(1, building.level);
+            if (definition != null) capacity += SettlementRules.Enabled(save) && DormitoryRules.IsDormitory(building) ?
+                DormitoryRules.Capacity(building) : definition.heroCapacityPerLevel * Math.Max(1, building.level);
         }
         return capacity;
     }
@@ -168,6 +169,13 @@ public static class NexusEconomyRules
 
     public static bool TryCookMeal(GameSaveData save, out string message)
     {
+        if (SettlementRules.Enabled(save))
+        {
+            DormitoryRules.Normalize(save);
+            foreach (var floor in save.settlement.floors)
+                if (DormitoryRules.TryCook(save, floor.buildingId, floor.floor, true, out message)) return true;
+            message = SettlementText.Get("settlement.cookRequired"); return false;
+        }
         if (save == null || NexusBaseRules.FindFirst(save, NexusBuildingType.Refectory) == null)
         { message = "Construa uma Cafeteria anexa ao Dormitório para cozinhar carne."; return false; }
         HeroInstance target = null;

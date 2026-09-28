@@ -662,6 +662,9 @@ public static class CampaignRules
         save.gold += gold;
         save.trainingSupplies += supplies;
         int constructionMaterials = ConstructionMaterialsEarned(run, won);
+        if (SettlementRules.Enabled(save)) constructionMaterials = constructionMaterials * SettlementContent.Data.materialsRewardPercent / 100;
+        if (SettlementRules.Enabled(save) && run.isDailyDungeon && run.dailyMaterialDelivered > 0)
+            save.settlement.wheatStock += Math.Max(1, run.dailyMaterialDelivered / 3);
         save.nexusMaterials += constructionMaterials;
         save.heroEssence += run.essenceCollected;
         RankedMaterialInstance rankedReward = won && !tutorialBattle && towerRun ? RankedMaterialRules.AwardForFloor(save, run) : null;
@@ -672,7 +675,7 @@ public static class CampaignRules
         RankedMaterialInstance advancementReward = run.isExplorationDungeon && won ? RankedMaterialRules.Add(save,
             ExplorationDungeonRules.AdvancementStoneFor(run.explorationMilestoneFloor), EquipmentRank.F,
             1 + run.explorationMilestoneFloor / 50, "Dungeon de exploração • marco " + run.explorationMilestoneFloor) : null;
-        RankedMaterialInstance meatReward = gatheringDungeon && run.meatCollected > 0 ? RankedMaterialRules.Add(save,
+        RankedMaterialInstance meatReward = gatheringDungeon && run.meatCollected > 0 && (!SettlementRules.Enabled(save) || run.isDailyDungeon) ? RankedMaterialRules.Add(save,
             RankedMaterialKind.RawMeat, EquipmentRank.F, run.meatCollected, run.isExplorationDungeon ? "Caça na exploração" : "Caça na dungeon diária") : null;
         // Replaying a floor reproduces its complete reward table. Progression
         // still advances only on the first clear, but milestone loot is not

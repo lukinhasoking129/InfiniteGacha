@@ -72,6 +72,7 @@ public static class NexusTrainingRules
         if (save.activeMission != null) { reason = "Missão em andamento"; return false; }
         if (hero.injuryDays > 0) { reason = "Em recuperação"; return false; }
         if (hero.fatigue >= 90) { reason = "Fadiga muito alta"; return false; }
+        if (!DormitoryRules.CanAccess(save, hero, NexusBaseRules.FindFirst(save, NexusBuildingType.TrainingGround))) { reason = SettlementText.Get("settlement.accessDenied"); return false; }
         if (hero.trauma >= 70) { reason = "Trauma muito alto"; return false; }
         int cost = Math.Max(1, AssignedHeroes(save).Count);
         if (save.trainingSupplies < cost) { reason = "Exige " + cost + " suprimentos"; return false; }
@@ -87,6 +88,7 @@ public static class NexusTrainingRules
         if (NexusBaseRules.FindFirst(save, NexusBuildingType.TrainingGround) == null)
         { reason = "Campo não construído"; return false; }
         if (hero == null || !hero.isAlive) { reason = "Herói indisponível"; return false; }
+        if (!DormitoryRules.CanAccess(save, hero, NexusBaseRules.FindFirst(save, NexusBuildingType.TrainingGround))) { reason = SettlementText.Get("settlement.accessDenied"); return false; }
         if (hero.injuryDays > 0) { reason = "Em recuperação"; return false; }
         if (hero.fatigue >= 90) { reason = "Fadiga muito alta"; return false; }
         if (hero.trauma >= 70) { reason = "Trauma muito alto"; return false; }
@@ -104,6 +106,7 @@ public static class NexusTrainingRules
         NexusBuildingState ground = NexusBaseRules.FindFirst(save, NexusBuildingType.TrainingGround);
         if (ground == null) { message = "Construa um Campo de Treinamento primeiro."; return false; }
         List<HeroInstance> group = AssignedHeroes(save);
+        foreach (var person in group) if (!DormitoryRules.CanAccess(save, person, ground)) { message = SettlementText.Get("settlement.accessDenied"); return false; }
         if (group.Count == 0) { message = "Atribua de um a quatro heróis antes da sessão."; return false; }
         foreach (HeroInstance hero in group)
             if (hero.injuryDays > 0 || hero.fatigue >= 90 || hero.trauma >= 70)

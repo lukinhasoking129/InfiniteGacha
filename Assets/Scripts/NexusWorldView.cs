@@ -235,6 +235,13 @@ public sealed partial class NexusWorldView : MonoBehaviour, IPointerClickHandler
         previewState = new NexusBuildingState { type = definition.type,
             contentId = definition.type == NexusBuildingType.Custom ? definition.id : null, level = 1 };
         FindSuggestedPlacement(previewState);
+        if (!SettlementRules.CustomizerUnlocked(currentSave))
+        {
+            if (NexusBaseRules.TryPlace(currentSave, contentId, previewState.gridX, previewState.gridZ, 0, out var automatic, out message))
+            { selectedBuildingId = automatic.instanceId; FinishEditing(false); CommitAndRebuild(); SelectionChanged?.Invoke(SelectedBuilding); }
+            if (IsEditing) FinishEditing(true);
+            Emit(message); return;
+        }
         CreateOrRefreshPreview();
         SetGridVisible(true);
         EditModeChanged?.Invoke(true, previewValid);
@@ -249,6 +256,7 @@ public sealed partial class NexusWorldView : MonoBehaviour, IPointerClickHandler
             Emit("Clique primeiro em uma construção da base.");
             return;
         }
+        if (!SettlementRules.CustomizerUnlocked(currentSave)) { Emit(SettlementText.Get("settlement.customizerRequired")); return; }
         if (selected.type == NexusBuildingType.TowerGate)
         {
             RunSelectedAction(NexusBaseRules.TryRotate);
@@ -331,6 +339,7 @@ public sealed partial class NexusWorldView : MonoBehaviour, IPointerClickHandler
 
     public void CycleGroundStyle()
     {
+        if (!SettlementRules.CustomizerUnlocked(currentSave)) { Emit(SettlementText.Get("settlement.customizerRequired")); return; }
         int style = NexusBaseRules.CycleGroundStyle(currentSave);
         GameSaveService.Save();
         ApplyStyles();
@@ -339,6 +348,7 @@ public sealed partial class NexusWorldView : MonoBehaviour, IPointerClickHandler
 
     public void CycleWallStyle()
     {
+        if (!SettlementRules.CustomizerUnlocked(currentSave)) { Emit(SettlementText.Get("settlement.customizerRequired")); return; }
         int style = NexusBaseRules.CycleWallStyle(currentSave);
         GameSaveService.Save();
         ApplyStyles();
@@ -350,8 +360,8 @@ public sealed partial class NexusWorldView : MonoBehaviour, IPointerClickHandler
         if (!IsEditing || previewPinned || cameraDragging || cameraRotating || eventData == null) return;
         Vector3 point;
         if (!TryGroundPoint(eventData.position, eventData.pressEventCamera, out point)) return;
-        int gridX = Mathf.RoundToInt(point.x / 2f);
-        int gridZ = Mathf.RoundToInt(point.z / 2f);
+        int gridX = Mathf.RoundToInt(point.x / 2.05f);
+        int gridZ = Mathf.RoundToInt(point.z / 2.05f);
         if (previewState.gridX == gridX && previewState.gridZ == gridZ) return;
         previewState.gridX = gridX;
         previewState.gridZ = gridZ;
@@ -374,8 +384,8 @@ public sealed partial class NexusWorldView : MonoBehaviour, IPointerClickHandler
         if (!TryGroundPoint(eventData.position, eventData.pressEventCamera, out point)) return;
         if (IsEditing)
         {
-            previewState.gridX = Mathf.RoundToInt(point.x / 2f);
-            previewState.gridZ = Mathf.RoundToInt(point.z / 2f);
+            previewState.gridX = Mathf.RoundToInt(point.x / 2.05f);
+            previewState.gridZ = Mathf.RoundToInt(point.z / 2.05f);
             CreateOrRefreshPreview();
             previewPinned = true;
             EditModeChanged?.Invoke(true, previewValid);
@@ -452,8 +462,9 @@ public sealed partial class NexusWorldView : MonoBehaviour, IPointerClickHandler
         Vector3 forward = Vector3.Cross(right, Vector3.up); forward.Normalize();
         float scale = cameraZoom * 0.0026f;
         cameraFocus += (-right * delta.x - forward * delta.y) * scale;
-        cameraFocus.x = Mathf.Clamp(cameraFocus.x, -14f, 14f);
-        cameraFocus.z = Mathf.Clamp(cameraFocus.z, -14f, 14f);
+        float cameraLimit = SettlementRules.Enabled(currentSave) ? 55f : 14f;
+        cameraFocus.x = Mathf.Clamp(cameraFocus.x, -14f, cameraLimit);
+        cameraFocus.z = Mathf.Clamp(cameraFocus.z, -14f, cameraLimit);
         ApplyCameraPose();
         MarkCameraDirty();
     }

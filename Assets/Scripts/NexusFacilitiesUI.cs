@@ -236,6 +236,7 @@ public sealed partial class NexusNavigationUI
         if (demolitionConfirmPanel != null) demolitionConfirmPanel.SetActive(false);
         if (trainingSelectionPanel != null) trainingSelectionPanel.SetActive(false);
         if (staffingPanel != null) staffingPanel.SetActive(false);
+        if (settlementView != null) settlementView.Hide();
     }
 
     void ShowNexusBase()

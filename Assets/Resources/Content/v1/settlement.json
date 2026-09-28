@@ -1,0 +1,25 @@
+{
+  "schemaVersion": 1,
+  "upgradeXpPerLevel": 10,
+  "accountXpThresholds": [0, 200, 600, 1200, 2000, 3000, 4200, 5600, 7200, 9000],
+  "dormitoryCapacity": [10, 20, 45, 60, 80, 100, 125, 150, 180, 220],
+  "dormitoryFloors": [1, 1, 2, 2, 3, 3, 4, 4, 5, 5],
+  "sectionUnlockLevels": [1, 2, 4],
+  "sectionX": [0, 0, 20],
+  "sectionZ": [0, 20, 0],
+  "sectionRadius": 7,
+  "materialsRewardPercent": 150,
+  "furnitureMaterials": 6,
+  "bathMoraleBase": 2,
+  "loungeStressBase": 3,
+  "wellbeingLevelsPerStep": 2,
+  "nobleTerms": ["nobre", "aristocr", "diplomata", "herdeir", "noble", "aristocrat"],
+  "unlocks": [
+    {"buildingId": "BathHouse", "researchLevel": 1},
+    {"buildingId": "Lounge", "researchLevel": 1},
+    {"buildingId": "TacticsRoom", "researchLevel": 1},
+    {"buildingId": "MemoryHall", "researchLevel": 1},
+    {"buildingId": "AlchemyLaboratory", "researchLevel": 2},
+    {"buildingId": "route-observatory", "researchLevel": 2}
+  ]
+}

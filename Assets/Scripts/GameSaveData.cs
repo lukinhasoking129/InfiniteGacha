@@ -18,6 +18,8 @@ public sealed class GameSaveData
     public const int LatestVersion = 43;
     public int saveVersion = LatestVersion;
     public int mortalityRulesVersion;
+    // Additive base schema. Old replay fixtures stay on rules version zero.
+    public SettlementState settlement;
     public List<HeroMemorialRecord> heroMemorials = new List<HeroMemorialRecord>();
     public GameAudioPreferences audioPreferences;
     public CombatPresentationPreferences combatPresentation;
@@ -241,8 +243,9 @@ public sealed class GameSaveData
             }
         }
         NexusBaseRules.EnsureLayout(this);
-        nexusCameraX = Math.Max(-14f, Math.Min(14f, nexusCameraX));
-        nexusCameraZ = Math.Max(-14f, Math.Min(14f, nexusCameraZ));
+        SettlementRules.Normalize(this);
+        nexusCameraX = Math.Max(-14f, Math.Min(SettlementRules.Enabled(this) ? 55f : 14f, nexusCameraX));
+        nexusCameraZ = Math.Max(-14f, Math.Min(SettlementRules.Enabled(this) ? 55f : 14f, nexusCameraZ));
         nexusCameraZoom = Math.Max(8.5f, Math.Min(21f, nexusCameraZoom <= 0 ? 16.5f : nexusCameraZoom));
         nexusCameraQuarterTurns = ((nexusCameraQuarterTurns % 4) + 4) % 4;
         if (loadedVersion < 17) nexusCameraYaw = nexusCameraQuarterTurns * 90f;

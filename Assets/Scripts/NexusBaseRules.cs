@@ -32,7 +32,9 @@ public enum NexusBuildingType
     AdvancementHall,
     // Stable, string-addressed content definitions; legacy numeric IDs never move.
     Custom,
-    MemoryHall
+    MemoryHall,
+    BathHouse,
+    Lounge
 }
 
 public enum WorkshopDepartment { General, Blacksmithing, Carpentry, Armory }
@@ -64,7 +66,7 @@ public sealed class NexusBuildingState
 }
 
 /// <summary>Persistent construction, placement and progression rules for the Nexus.</summary>
-public static class NexusBaseRules
+public static partial class NexusBaseRules
 {
     public const int CurrentLayoutVersion = 13;
     public const int MaxBuildingLevel = 10;
@@ -280,6 +282,7 @@ public static class NexusBaseRules
         if (!CanEdit(save, out message)) return false;
         EnsureLayout(save);
         if (definition == null) { message = "Definição de construção indisponível."; return false; }
+        if (!SettlementRules.CanBuild(save, definition.id, out message)) return false;
         NexusBuildingType type = definition.type;
         if (definition.retired)
         { message = "Essa estrutura do layout antigo foi substituída pelas instalações atuais."; return false; }
@@ -306,7 +309,8 @@ public static class NexusBaseRules
         int coreLevel = CoreLevel(save);
         if (coreLevel < definition.requiredCoreLevel)
         {
-            message = "Requer Centro da Cidade Nível " + definition.requiredCoreLevel + ".";
+            message = SettlementRules.Enabled(save) ? SettlementText.Format("settlement.plazaRequired", "level", definition.requiredCoreLevel) :
+                "Requer Centro da Cidade Nível " + definition.requiredCoreLevel + ".";
             return false;
         }
         if (save.nexusMaterials < definition.buildCost)
@@ -333,6 +337,7 @@ public static class NexusBaseRules
     {
         if (save == null) { message = "Dados da base indisponíveis."; return false; }
         NexusBuildingState moving = Find(save, movingId);
+        if (moving != null && SettlementRules.Enabled(save)) return ValidateComplexMove(save, moving, gridX, gridZ, rotationQuarterTurns, out message);
         return CanOccupy(save, moving, type, gridX, gridZ, rotationQuarterTurns, out message);
     }
 
@@ -341,6 +346,7 @@ public static class NexusBaseRules
     {
         if (save == null) { message = "Dados da base indisponíveis."; return false; }
         NexusBuildingState moving = Find(save, movingId);
+        if (moving != null && SettlementRules.Enabled(save)) return ValidateComplexMove(save, moving, gridX, gridZ, rotationQuarterTurns, out message);
         NexusBuildingDefinition definition = NexusBuildingCatalog.Get(contentId);
         if (definition == null) { message = "Definição de construção indisponível."; return false; }
         return CanOccupy(save, moving, definition.type, gridX, gridZ, rotationQuarterTurns, out message, contentId);
@@ -366,6 +372,9 @@ public static class NexusBaseRules
         placed = null;
         NexusBuildingDefinition definition = NexusBuildingCatalog.Get(contentId);
         if (!CanStartBuild(save, definition, out message)) return false;
+        if (SettlementRules.Enabled(save) && !SettlementRules.CustomizerUnlocked(save) &&
+            !TryAutomaticPosition(save, contentId, out gridX, out gridZ, out rotationQuarterTurns))
+        { message = SettlementText.Get("settlement.complexOutside"); return false; }
         if (!CanOccupy(save, null, definition.type, gridX, gridZ, rotationQuarterTurns, out message, contentId)) return false;
         placed = new NexusBuildingState
         {
@@ -399,6 +408,7 @@ public static class NexusBaseRules
         EnsureLayout(save);
         NexusBuildingState building = Find(save, id);
         if (building == null) { message = "Selecione uma construção para mover."; return false; }
+        if (SettlementRules.Enabled(save)) return MoveComplex(save, building, gridX, gridZ, rotationQuarterTurns, out message);
         if (building.type == NexusBuildingType.TowerGate)
         {
             message = "O Portão é preso ao muro. Use MUDAR PAREDE para escolher norte, leste, sul ou oeste.";
@@ -417,6 +427,7 @@ public static class NexusBaseRules
         if (!CanEdit(save, out message)) return false;
         NexusBuildingState building = Find(save, id);
         if (building == null) { message = "Selecione uma construção para girar."; return false; }
+        if (!SettlementRules.CustomizerUnlocked(save)) { message = SettlementText.Get("settlement.customizerRequired"); return false; }
         if (building.type == NexusBuildingType.TowerGate)
         {
             building.rotationQuarterTurns = NormalizeRotation(building.rotationQuarterTurns + 1);
@@ -425,6 +436,7 @@ public static class NexusBaseRules
             return true;
         }
         int rotation = NormalizeRotation(building.rotationQuarterTurns + 1);
+        if (SettlementRules.Enabled(save)) return MoveComplex(save, building, building.gridX, building.gridZ, rotation, out message);
         if (!CanOccupy(save, building, building.type, building.gridX, building.gridZ, rotation, out message)) return false;
         building.rotationQuarterTurns = rotation;
         message = DisplayName(building) + " girada 90°.";
@@ -436,6 +448,8 @@ public static class NexusBaseRules
         if (!CanEdit(save, out message)) return false;
         NexusBuildingState building = Find(save, id);
         if (building == null) { message = "Selecione uma construção para melhorar."; return false; }
+        if (SettlementRules.Enabled(save) && building.type == NexusBuildingType.NexusCore)
+        { message = SettlementText.Get("settlement.plazaAutomatic"); return false; }
         if (building.type == NexusBuildingType.TowerGate)
         {
             message = "O Portão do Espaço-Tempo é uma passagem fixa e não possui níveis.";
@@ -444,9 +458,10 @@ public static class NexusBaseRules
         NexusBuildingDefinition definition = NexusBuildingCatalog.Get(building);
         int maxLevel = definition == null ? MaxBuildingLevel : definition.maxLevel;
         if (building.level >= maxLevel) { message = DisplayName(building) + " já está no nível máximo."; return false; }
-        if (building.type != NexusBuildingType.NexusCore && building.level >= CoreLevel(save))
+        if (building.type != NexusBuildingType.NexusCore && building.level >= SettlementRules.MaximumInstallationLevel(save))
         {
-            message = "Melhore o Centro da Cidade antes de elevar esta construção ao Nível " + (building.level + 1) + ".";
+            message = SettlementRules.Enabled(save) ? SettlementText.Format("settlement.plazaRequired", "level", building.level) :
+                "Melhore o Centro da Cidade antes de elevar esta construção ao Nível " + (building.level + 1) + ".";
             return false;
         }
         int cost = UpgradeCost(building);
@@ -465,6 +480,7 @@ public static class NexusBaseRules
         save.gems -= gemCost;
         building.level++;
         SyncFacilityLevel(save, building);
+        SettlementRules.RecordUpgrade(save, building);
         GameEventBus.Publish(new BuildingUpgraded(building.instanceId, building.type, building.level));
         message = DisplayName(building) + " alcançou o Nível " + building.level + " por " + cost +
             " materiais e " + gemCost + " gemas.";
@@ -497,6 +513,7 @@ public static class NexusBaseRules
     public static int CycleGroundStyle(GameSaveData save)
     {
         if (save == null) return 0;
+        if (!SettlementRules.CustomizerUnlocked(save)) return save.nexusGroundStyle;
         save.nexusGroundStyle = (ClampStyle(save.nexusGroundStyle) + 1) % 4;
         return save.nexusGroundStyle;
     }
@@ -504,6 +521,7 @@ public static class NexusBaseRules
     public static int CycleWallStyle(GameSaveData save)
     {
         if (save == null) return 0;
+        if (!SettlementRules.CustomizerUnlocked(save)) return save.nexusWallStyle;
         save.nexusWallStyle = (ClampStyle(save.nexusWallStyle) + 1) % 4;
         return save.nexusWallStyle;
     }
@@ -559,7 +577,8 @@ public static class NexusBaseRules
         return core == null ? 1 : Math.Max(1, core.level);
     }
 
-    public static int BuildRadius(GameSaveData save) => BuildRadiusForCore(CoreLevel(save));
+    public static int BuildRadius(GameSaveData save) => SettlementRules.Enabled(save) ?
+        Math.Max(save.settlement.minimumBuildRadius, BuildRadiusForCore(CoreLevel(save))) : BuildRadiusForCore(CoreLevel(save));
     public static int BuildRadiusForCore(int coreLevel) => Math.Min(MaximumGridRadius, GridRadius + Math.Max(0, coreLevel - 1));
 
     public static int BuildCost(NexusBuildingType type)
@@ -638,9 +657,10 @@ public static class NexusBaseRules
         int radius = BuildRadius(save);
         foreach (GridCell cell in Cells(gridX, gridZ, width, depth))
         {
-            if (!InsideIsland(cell.x, cell.z, radius))
+            if (SettlementRules.Enabled(save) ? SettlementRules.SectionAt(save, cell.x, cell.z) < 0 : !InsideIsland(cell.x, cell.z, radius))
             {
-                message = "Posição fora da área liberada pelo Núcleo (raio " + radius + ").";
+                message = SettlementRules.Enabled(save) ? SettlementText.Get("settlement.complexOutside") :
+                    "Posição fora da área liberada pelo Núcleo (raio " + radius + ").";
                 return false;
             }
             foreach (NexusBuildingState other in save.nexusBuildings)
@@ -675,7 +695,7 @@ public static class NexusBaseRules
 
     public static bool IsAnnex(NexusBuildingType type)
     {
-        return type == NexusBuildingType.Refectory || type == NexusBuildingType.Smithy ||
+        return type == NexusBuildingType.Refectory || type == NexusBuildingType.BathHouse || type == NexusBuildingType.Lounge || type == NexusBuildingType.Smithy ||
             type == NexusBuildingType.Carpentry || type == NexusBuildingType.ReinforcementFacility ||
             type == NexusBuildingType.AlchemyLaboratory || type == NexusBuildingType.Library ||
             type == NexusBuildingType.AdvancementHall;
@@ -683,7 +703,7 @@ public static class NexusBaseRules
 
     public static string AnnexRequirement(NexusBuildingType type)
     {
-        if (type == NexusBuildingType.Refectory) return "Dormitório";
+        if (IsHousingAnnex(type)) return "Dormitório";
         if (type == NexusBuildingType.AdvancementHall) return "Câmara de Síntese";
         if (type == NexusBuildingType.AlchemyLaboratory || type == NexusBuildingType.Library)
             return "Laboratório de Pesquisa Mágica";
@@ -750,8 +770,8 @@ public static class NexusBaseRules
 
     static bool SameAnnexNetwork(NexusBuildingType annex, NexusBuildingType candidate)
     {
-        if (annex == NexusBuildingType.Refectory)
-            return candidate == NexusBuildingType.Refectory || candidate == NexusBuildingType.Inn || candidate == NexusBuildingType.Residence;
+        if (IsHousingAnnex(annex))
+            return IsHousingAnnex(candidate) || candidate == NexusBuildingType.Inn || candidate == NexusBuildingType.Residence;
         if (annex == NexusBuildingType.AdvancementHall)
             return candidate == NexusBuildingType.AdvancementHall || candidate == NexusBuildingType.Temple;
         if (annex == NexusBuildingType.AlchemyLaboratory || annex == NexusBuildingType.Library)
@@ -789,7 +809,7 @@ public static class NexusBaseRules
 
     static bool IsParentFor(NexusBuildingType annex, NexusBuildingType parent)
     {
-        if (annex == NexusBuildingType.Refectory) return parent == NexusBuildingType.Inn || parent == NexusBuildingType.Residence;
+        if (IsHousingAnnex(annex)) return parent == NexusBuildingType.Inn || parent == NexusBuildingType.Residence;
         if (annex == NexusBuildingType.AdvancementHall) return parent == NexusBuildingType.Temple;
         if (annex == NexusBuildingType.AlchemyLaboratory || annex == NexusBuildingType.Library)
             return parent == NexusBuildingType.MagicResearchLaboratory || parent == NexusBuildingType.MagicHall;
@@ -862,7 +882,7 @@ public static class NexusBaseRules
         NexusBuildingDefinition workshop = NexusBuildingCatalog.Get(NexusBuildingType.EquipmentWorkshop);
         foreach (GridCell cell in Cells(arsenal.gridX, arsenal.gridZ, workshop.footprintWidth, workshop.footprintDepth))
         {
-            if (!InsideIsland(cell.x, cell.z, BuildRadius(save))) { message = "A Oficina grande não cabe nesta região da cidade."; return false; }
+            if (SettlementRules.Enabled(save) ? SettlementRules.SectionAt(save, cell.x, cell.z) < 0 : !InsideIsland(cell.x, cell.z, BuildRadius(save))) { message = "A Oficina grande não cabe nesta região da cidade."; return false; }
             foreach (NexusBuildingState other in save.nexusBuildings)
                 if (other != null && other != arsenal && other != smithy && other != carpentry && other != reinforcement && OccupiesCell(other, cell.x, cell.z))
                 { message = "Libere a área 3x3 ao redor do Arsenal antes da fusão."; return false; }
@@ -886,6 +906,7 @@ public static class NexusBaseRules
             type = NexusBuildingType.EquipmentWorkshop, gridX = arsenal.gridX, gridZ = arsenal.gridZ,
             rotationQuarterTurns = arsenal.rotationQuarterTurns, level = Math.Min(MaxBuildingLevel, level) };
         save.nexusBuildings.Add(fused);
+        PreserveFusionStaff(save, fused, new[] { arsenal, smithy, carpentry, reinforcement });
         SyncFacilityLevel(save, fused);
         message = "As quatro instalações se fundiram na Oficina de Equipamentos Nível " + fused.level + ".";
         return true;
@@ -904,7 +925,7 @@ public static class NexusBaseRules
         NexusBuildingDefinition hall = NexusBuildingCatalog.Get(NexusBuildingType.MagicHall);
         foreach (GridCell cell in Cells(research.gridX, research.gridZ, hall.footprintWidth, hall.footprintDepth))
         {
-            if (!InsideIsland(cell.x, cell.z, BuildRadius(save))) { message = "O Salão Mágico 3x3 não cabe nesta região."; return false; }
+            if (SettlementRules.Enabled(save) ? SettlementRules.SectionAt(save, cell.x, cell.z) < 0 : !InsideIsland(cell.x, cell.z, BuildRadius(save))) { message = "O Salão Mágico 3x3 não cabe nesta região."; return false; }
             foreach (NexusBuildingState other in save.nexusBuildings)
                 if (other != null && other != research && other != alchemy && other != library && OccupiesCell(other, cell.x, cell.z))
                 { message = "Libere a área 3x3 ao redor da Pesquisa antes da fusão."; return false; }
@@ -930,6 +951,7 @@ public static class NexusBaseRules
             level = Math.Min(MaxBuildingLevel, level)
         };
         save.nexusBuildings.Add(hall);
+        PreserveFusionStaff(save, hall, new[] { research, alchemy, library });
         message = "As três instalações se fundiram no Salão Mágico Nível " + hall.level + ".";
         return true;
     }

@@ -105,6 +105,7 @@ public static class NexusStaffingRules
         if (building == null) { message = "Selecione uma instalação válida."; return false; }
         if (!UnlockedFor(save, building)) { message = "Funda a Oficina de Equipamentos para organizar esta equipe de trabalho."; return false; }
         if (hero == null || !hero.isAlive) { message = "Escolha uma pessoa viva do Nexus."; return false; }
+        if (!DormitoryRules.CanAccess(save, hero, building)) { message = SettlementText.Get("settlement.accessDenied"); return false; }
         message = "Designação disponível.";
         return true;
     }

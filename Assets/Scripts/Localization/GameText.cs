@@ -128,6 +128,14 @@ public static class GameText
             if (extra.entries != null) entries.AddRange(extra.entries);
             document.entries = entries.ToArray();
         }
+        TextAsset settlement = Resources.Load<TextAsset>("Localization/Settlement/" + requestedLocale);
+        if (document != null && settlement != null)
+        {
+            StringTableDocument extra = JsonUtility.FromJson<StringTableDocument>(settlement.text);
+            var entries = new List<StringTableEntry>(document.entries);
+            if (extra.entries != null) entries.AddRange(extra.entries);
+            document.entries = entries.ToArray();
+        }
         return document;
     }
 

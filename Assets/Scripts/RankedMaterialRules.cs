@@ -78,6 +78,7 @@ public static class RankedMaterialRules
         var random = new DeterministicRandom(unchecked(run.seed ^ run.floor * 65537 ^ run.roomsCleared * 7919));
         EquipmentRank maximum = RankForFloor(run.floor);
         var eligible = EligibleRewards(maximum, Math.Max(0, (int)maximum - 1));
+        if (SettlementRules.Enabled(save)) eligible.Remove(RankedMaterialKind.RawMeat);
         RankedMaterialKind kind = eligible[random.Range(0, eligible.Count)];
         int quantity = 2 + Math.Min(3, Math.Max(0, run.floor / 30)) +
             (run.currentRoomType == TowerRoomType.Boss ? 2 : run.currentRoomType == TowerRoomType.Elite ? 1 : 0) +

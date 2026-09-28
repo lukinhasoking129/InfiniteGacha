@@ -77,6 +77,7 @@ public static class NexusResearchRules
         switch (track)
         {
             case NexusResearchTrack.FacilityPerformance:
+                if (SettlementRules.Enabled(save)) return SettlementText.Get(level == 0 ? "settlement.researchBenefit0" : "settlement.researchBenefit");
                 return level == 0 ? "Nível 1: melhora em 5% a produção e os sistemas das instalações." :
                     "Efeito atual: instalações operam com +" + FacilityPerformancePercent(save) + "% de eficiência.";
             case NexusResearchTrack.DungeonDepth:
@@ -198,7 +199,7 @@ public static class NexusResearchRules
     public static int ReactionCombatBonusPercent(GameSaveData save) => Math.Min(15, Level(save, NexusResearchTrack.HeroReaction) * 2);
     public static int ReactionCombatBonusPercent(GameSaveData save, HeroInstance hero) =>
         IsReactionBeneficiary(save, hero) ? ReactionCombatBonusPercent(save) : 0;
-    public static int FacilityPerformancePercent(GameSaveData save) => Math.Min(50, Level(save, NexusResearchTrack.FacilityPerformance) * 5);
+    public static int FacilityPerformancePercent(GameSaveData save) => SettlementRules.Enabled(save) ? 0 : Math.Min(50, Level(save, NexusResearchTrack.FacilityPerformance) * 5);
     public static int DungeonIntelFacts(GameSaveData save) => Math.Min(5, Level(save, NexusResearchTrack.DungeonDepth));
     public static bool HeroSelfAwarenessUnlocked(GameSaveData save) => Level(save, NexusResearchTrack.HeroReaction) >= 1;
     public static bool HeroSelfAwarenessUnlocked(GameSaveData save, HeroInstance hero) => IsReactionBeneficiary(save, hero);

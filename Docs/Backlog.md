@@ -57,3 +57,16 @@
   sem interpretar estas capturas de estresse como aprovação artística.
 
 Reproduções, hipóteses e CSVs: `Docs/Economy/SIMULACAO.md`.
+
+## Base v0.59.0 — complementos fora desta entrega
+
+- **P1 — BASE_DOOR_REACHABILITY:** o customizador valida footprints, bordas,
+  colisões e conexão dos anexos, mas pode permitir disposições que fecham
+  uma porta/passagem. Acrescentar validação global de rotas com preview de
+  acesso, preservando bases migradas e sem deslocamento silencioso.
+- **P2 — interiores:** pisos visitáveis, móveis posicionáveis e cenas de
+  moradores reassistindo replays; completar arte das seções e anexos conforme
+  `Docs/Requests/base-v059-graphics-p05.md`.
+- **P2 — equilíbrio:** playtest humano das novas curvas de Praça/conta,
+  custos/conforto e bônus de materiais. O golden econômico histórico não é
+  uma certificação dessas curvas novas.

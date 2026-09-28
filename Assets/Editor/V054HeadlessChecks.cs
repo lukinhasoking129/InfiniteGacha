@@ -10,7 +10,9 @@ public static class V054HeadlessChecks
     static int checks;
     static void Check(bool ok, string message) { checks++; if (!ok) throw new InvalidOperationException(message); }
     static void AwakeAgain(object target) => target.GetType().GetMethod("Awake",BindingFlags.Instance|BindingFlags.NonPublic).Invoke(target,null);
-    public static void RunBatch()
+    public static void RunBatch() => Run(false);
+    public static void RunSettlementBatch() => Run(true);
+    static void Run(bool settlement)
     {
         GameObject objects = null;
         try
@@ -18,7 +20,12 @@ public static class V054HeadlessChecks
             if (!GameSaveService.IsValidationSession) throw new InvalidOperationException("Validation flag required");
             var save = V054DomainChecks.NewFixture(810);
             bool newMortality=Array.IndexOf(Environment.GetCommandLineArgs(),"-v057MortalityFtue")>=0;
-            if(newMortality)save.mortalityRulesVersion=MortalityRules.CurrentVersion;
+            if(newMortality || settlement)save.mortalityRulesVersion=MortalityRules.CurrentVersion;
+            if(settlement)
+            {
+                var plaza=NexusBaseRules.FindFirst(save,NexusBuildingType.NexusCore); plaza.gridX=plaza.gridZ=0;
+                SettlementRules.Install(save);
+            }
             typeof(GameSaveService).GetField("current",BindingFlags.Static|BindingFlags.NonPublic).SetValue(null,save);
             objects = new GameObject("HeadlessFtueBot");
             InventoryManager inventory = objects.AddComponent<InventoryManager>(); AwakeAgain(inventory);
@@ -75,7 +82,7 @@ public static class V054HeadlessChecks
             Check(save.ftue.step==FtueStep.Hook,"Floor 5 hook missing"); FtueRules.Advance(save);
             Check(save.ftue.step==FtueStep.Complete && save.missionReplays.Count==4,"FTUE/replay recording incomplete");
             Check(save.ftue.metrics.Count==0,"Headless bot collected metrics without consent");
-            string evidenceFolder=newMortality?"Docs/0.57.0":"Docs/0.54.0";
+            string evidenceFolder=settlement?"Docs/0.59.0":newMortality?"Docs/0.57.0":"Docs/0.54.0";
             Directory.CreateDirectory(evidenceFolder);
             File.WriteAllText(evidenceFolder+"/headless-results.txt","PASS "+checks+"\nSeed: 810\nFloors: 1-4\nMortality rules: "+save.mortalityRulesVersion+"\nSimulation ticks: "+simulationTicks+"\nNo graphics, fake rewards, forced victories or fake skills.\n");
             Debug.Log("V054_HEADLESS_PASS "+checks); EditorApplication.Exit(0);

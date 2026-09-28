@@ -78,3 +78,31 @@ Auditoria documental de 24/09/2026, branch `feat/matriz-conformidade-atomica`, b
 - **Qualidade de prova:** testes de domínio históricos não substituem um Play Mode atual, inspeção de save real, captura de UI nas proporções exigidas ou sessão de combate. Números de FPS não foram medidos nesta auditoria.
 
 As contradições internas e propostas **aguardando aprovação do dono** estão em [DOCUMENTO_LACUNAS.md](DOCUMENTO_LACUNAS.md) e [Docs/Decisions.md](../Decisions.md). As propostas não autorizam mudanças no jogo.
+
+## Adendo de implementação — v0.59.0 / 28-09-2026
+
+O quadro acima e o CSV continuam sendo o levantamento histórico v0.45.3.
+Este adendo trata somente da revisão de base solicitada. Não recalcula os
+315 estados nem transforma captura simulada em certificação de aparelho.
+Execução final: [checklist v0.59.0](../0.59.0/CHECKLIST.md) e
+[suite-results.json](../0.59.0/suite-results.json).
+
+| Requisitos | Situação atual / evidência | Cobertura |
+| --- | --- | --- |
+| R-031–R-035 | Praça/XP/maioria/conta e portão: `SettlementRules.cs:54`, `:73`, `NexusWorldView.Buildings.cs` | `V059DomainChecks.Plaza`, capturas nv.1–10 |
+| R-036, R-276 | Seções físicas conectadas e portão selado; sem interiores verticais nem viagem: `SettlementRules.cs:92`, `NexusWorldView.Settlement.cs:78` | `Plaza`, `V059PlayModeChecks.CheckSectionPointer` |
+| R-029–R-030, R-038–R-039 | Banho/Saguão anexos e efeitos reais +2 moral/-3 estresse no nv.1; melhoram por nível: `DormitoryRules.cs:175` | `NeedsAndDeterminism`, `Complexes` |
+| R-040–R-041, R-045, R-047 | Comida por piso/ofício e qualidade por nível: `DormitoryRules.cs:145`, `:209`, `:227`. Duas categorias de prato, não catálogo culinário completo | `Dormitories`; aba Alimentação em PC/TouchSim |
+| R-042–R-044, R-050 | Capacidade 45/pisos/alocação/concentração: `DormitoryRules.cs:92`, `:164`. Interiores são gestão, não ambientes 3D | `Dormitories`; atribuição por clique real |
+| R-046 | Movimento/giro atômicos e conservação dos trabalhadores na fusão: `NexusBaseRules.Settlement.cs:72`, `:102`, `:110` | `Complexes`; ghost/cancelamento/movimento a outra seção |
+| R-048 | Parcial: camas/sofás por qualidade; não posicionamento livre de mobiliário 3D | `TrySetFurniture`, aba Conforto |
+| R-049 | Política por origem/facilidade/seção: `DormitoryRules.cs:117`, `NexusWorldView.Settlement.cs:117` | `Dormitories`, `NeedsAndDeterminism`, aba Acesso |
+| R-274 | Pesquisa de Performance desbloqueia catálogo/customizador na coorte nova; legacy/replays não recebem regras retroativas | `Plaza`, `Complexes`, golden P02 |
+| R-182 | Parcial: Saguão abre arquivo de replay; ainda sem moradores assistindo juntos em cena | aba Saguão / `OpenLoungeReplays` |
+| R-057 | Câmara de Conversão continua ausente, dependência P05. Não foi criada função apenas descritiva | [pedido](../Requests/base-v059-graphics-p05.md) |
+
+Migração é aditiva (envelope 43, esquema de base 1), conserva construções/IDs,
+e inspeciona clones do save pessoal/backup sem gravá-los. O ganho de materiais
+de construção sobe 50% na coorte nova; economia histórica não certifica esse
+balanceamento. Acabamento artístico de seções/anexos e pisos visitáveis
+continuam parciais. Caminhos gráficos protegidos não foram editados.

@@ -16,6 +16,7 @@ public sealed partial class NexusWorldView
     readonly List<Material> buildingPresentationMaterials = new List<Material>();
     GameSaveData visualSave;
     string visualSelection;
+    int visualSections;
     public int BuildingPresentationRevision { get; private set; }
 
     bool BuildingPresentationChanged()
@@ -23,12 +24,12 @@ public sealed partial class NexusWorldView
         var buildings = currentSave == null ? null : currentSave.nexusBuildings;
         int count = buildings == null ? 0 : buildings.Count;
         bool changed = visualSave != currentSave || visualSelection != selectedBuildingId ||
-            visualStamps.Count != count || buildingRoot.childCount == 0;
+            visualStamps.Count != count || buildingRoot.childCount == 0 || visualSections != SettlementRules.SectionCount(currentSave);
         if (!changed)
             for (int i = 0; i < count; i++)
                 if (!visualStamps[i].Matches(buildings[i])) { changed = true; break; }
         if (!changed) return false;
-        visualSave = currentSave; visualSelection = selectedBuildingId; visualStamps.Clear();
+        visualSave = currentSave; visualSelection = selectedBuildingId; visualSections = SettlementRules.SectionCount(currentSave); visualStamps.Clear();
         for (int i = 0; i < count; i++)
         {
             var b = buildings[i];

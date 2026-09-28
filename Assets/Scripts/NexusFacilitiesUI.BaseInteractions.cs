@@ -187,7 +187,7 @@ public sealed partial class NexusNavigationUI
             NexusBaseRules.SelectionSummary(save, building) + livingStatus + "\n\nTRABALHO • " + NexusStaffingRules.Status(save, building);
         baseContextStaff.interactable = NexusStaffingRules.UnlockedFor(save, building) && save.activeMission == null;
         baseContextStaff.GetComponentInChildren<Text>().text = NexusStaffingRules.UnlockedFor(save, building) ? "EQUIPE DE TRABALHO" : "EQUIPE • REQUER OFICINA";
-        bool hasFunction = building.type == NexusBuildingType.Temple || building.type == NexusBuildingType.AdvancementHall || building.type == NexusBuildingType.MemoryHall ||
+        bool hasFunction = IsSettlementBuilding(save, building) || building.type == NexusBuildingType.Temple || building.type == NexusBuildingType.AdvancementHall || building.type == NexusBuildingType.MemoryHall ||
             NexusResearchRules.IsResearchFacility(building) ||
             BuildingDestination(building.type).HasValue;
         baseContextOpen.gameObject.SetActive(hasFunction);
@@ -234,22 +234,25 @@ public sealed partial class NexusNavigationUI
         int upgradeCost = NexusBaseRules.UpgradeCost(building);
         int upgradeGemCost = NexusBaseRules.UpgradeGemCost(building);
         int maxLevel = definition == null ? NexusBaseRules.MaxBuildingLevel : definition.maxLevel;
-        bool levelAllowed = building.type == NexusBuildingType.NexusCore || building.level < NexusBaseRules.CoreLevel(save);
+        bool automaticPlaza = SettlementRules.Enabled(save) && building.type == NexusBuildingType.NexusCore;
+        bool levelAllowed = building.type == NexusBuildingType.NexusCore || building.level < SettlementRules.MaximumInstallationLevel(save);
         bool canUpgrade = canEdit && building.level < maxLevel && levelAllowed && save.nexusMaterials >= upgradeCost &&
             save.gems >= upgradeGemCost;
-        baseContextUpgrade.interactable = canUpgrade;
-        baseContextUpgrade.GetComponentInChildren<Text>().text = !canEdit ? "INDISPONÍVEL EM MISSÃO" :
-            building.level >= maxLevel ? "NÍVEL MÁXIMO" : !levelAllowed ? "REQUER CENTRO" :
+        baseContextUpgrade.interactable = canUpgrade && !automaticPlaza;
+        baseContextUpgrade.GetComponentInChildren<Text>().text = automaticPlaza ? SettlementText.Get("settlement.tab.overview") + " · XP" : !canEdit ? "INDISPONÍVEL EM MISSÃO" :
+            building.level >= maxLevel ? "NÍVEL MÁXIMO" : !levelAllowed ? (SettlementRules.Enabled(save) ?
+            SettlementText.Format("settlement.plazaRequired", "level", building.level) : "REQUER CENTRO") :
             save.nexusMaterials < upgradeCost ? "FALTAM " + (upgradeCost - save.nexusMaterials) + " MAT." :
             save.gems < upgradeGemCost ? "FALTAM " + (upgradeGemCost - save.gems) + " GEMAS" :
             "MELHORAR • " + upgradeCost + " MAT. + " + upgradeGemCost + " GEMAS";
         bool fixedGate = building.type == NexusBuildingType.TowerGate;
-        baseContextMove.interactable = canEdit;
+        baseContextMove.interactable = canEdit && SettlementRules.CustomizerUnlocked(save);
         baseContextMove.GetComponentInChildren<Text>().text = !canEdit ? "INDISPONÍVEL EM MISSÃO" : fixedGate ?
             "MUDAR PAREDE • " + NexusBaseRules.GateWallName(building.rotationQuarterTurns) : "MOVER";
         bool mandatory = definition != null && definition.mandatory;
         baseContextDemolish.interactable = canEdit && !mandatory;
         baseContextDemolish.GetComponentInChildren<Text>().text = mandatory ? "ESSENCIAL" : "DEMOLIR";
+        if (SettlementRules.Enabled(save)) RefreshSettlementContext(building);
     }
 
     void OnBaseHeroSelected(HeroInstance hero)
@@ -334,6 +337,7 @@ public sealed partial class NexusNavigationUI
     void OpenSelectedBuilding()
     {
         NexusBuildingState selectedBuilding = nexusWorldView == null ? null : nexusWorldView.SelectedBuilding;
+        if (IsSettlementBuilding(GameSaveService.Current, selectedBuilding)) { OpenSettlementManagement(); return; }
         if (selectedBuilding != null && selectedBuilding.type == NexusBuildingType.MemoryHall)
         { OpenMemorialHall(); return; }
         HeroInstance researchHero = selectedBaseHero != null && selectedBaseHero.isAlive ? selectedBaseHero : NexusHero();

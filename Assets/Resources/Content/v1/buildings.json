@@ -4,11 +4,11 @@
         {
             "id": "NexusCore",
             "nameKey": "building.NexusCore.name",
-            "name": "Centro da Cidade",
+            "name": "Praça",
             "shortNameKey": "building.NexusCore.short",
-            "shortName": "CENTRO",
+            "shortName": "PRAÇA",
             "descriptionKey": "building.NexusCore.description",
-            "description": "Sede administrativa da cidade. Controla a expansão e o nível máximo das instalações, sem produzir ouro.",
+            "description": "Praça da Sala de Espera. Cresce com as melhorias das instalações, sem produzir ouro.",
             "functionKey": "building.NexusCore.function",
             "function": "Progressão da cidade",
             "legacyType": 9,
@@ -759,6 +759,24 @@
             "localMaterialsCapacity": 0, "globalGoldCapacityPerLevel": 0,
             "globalMaterialsCapacityPerLevel": 0, "heroCapacityPerLevel": 0,
             "buildGemCost": 2, "upgradeGemBaseCost": 1
+        },
+        {
+            "id": "BathHouse", "legacyType": 25,
+            "nameKey": "building.BathHouse.name", "name": "Casa de Banho",
+            "shortNameKey": "building.BathHouse.short", "shortName": "BANHO",
+            "descriptionKey": "building.BathHouse.description", "description": "Anexo ao Dormitório. O banho aumenta a satisfação dos residentes com acesso permitido.",
+            "functionKey": "building.BathHouse.function", "function": "Acesso e satisfação",
+            "buildCost": 28, "upgradeBaseCost": 10, "maxLevel": 10, "requiredCoreLevel": 2,
+            "maxCount": 5, "footprintWidth": 1, "footprintDepth": 1, "buildGemCost": 2, "upgradeGemBaseCost": 1
+        },
+        {
+            "id": "Lounge", "legacyType": 26,
+            "nameKey": "building.Lounge.name", "name": "Saguão",
+            "shortNameKey": "building.Lounge.short", "shortName": "SAGUÃO",
+            "descriptionKey": "building.Lounge.description", "description": "Anexo ao Dormitório. Reduz estresse e permite reassistir andares comuns sem Pedra da Regeneração.",
+            "functionKey": "building.Lounge.function", "function": "Replays e descanso",
+            "buildCost": 30, "upgradeBaseCost": 11, "maxLevel": 10, "requiredCoreLevel": 2,
+            "maxCount": 5, "footprintWidth": 1, "footprintDepth": 1, "buildGemCost": 2, "upgradeGemBaseCost": 1
         }
     ]
 }

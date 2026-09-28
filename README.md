@@ -1,4 +1,12 @@
-# Pick Me Up Infinite Gacha — v0.58.0
+# Pick Me Up Infinite Gacha — v0.59.0
+
+v0.59.0 integra a Praça automática, XP da conta, novas seções da base e gestão
+de dormitórios por andar. Anexos encadeados acompanham a instalação principal
+ao mover/girar; a Oficina conserva os trabalhadores dos módulos absorvidos.
+Casa de Banho/Saguão, comida/acesso/conforto e desbloqueios de pesquisa usam
+regras versionadas em `Content/v1/settlement.json`. Formato externo do save: 43,
+sem reset de progresso. Consulte `RELEASE_NOTES-v0.59.0.md`,
+`Docs/0.59.0/CHECKLIST.md` e `Docs/Balance/BASE.md` para provas e limitações.
 
 v0.58.0 adiciona o Guardião dos Três Selos no andar 20: quinze heróis,
 envio condicionado de três equipes, captura de fontes de imunidade,

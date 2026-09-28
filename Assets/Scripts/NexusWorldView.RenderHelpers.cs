@@ -209,6 +209,8 @@ public sealed partial class NexusWorldView
         if (hipRoofMesh != null) Destroy(hipRoofMesh);
         if (memorialStoneMesh != null) Destroy(memorialStoneMesh);
         if (memorialArchMesh != null) Destroy(memorialArchMesh);
+        foreach (var mesh in settlementMeshes.Values) if (mesh != null) Destroy(mesh);
+        settlementMeshes.Clear();
         foreach (Material material in materials) if (material != null) Destroy(material);
         materials.Clear();
         staticColorMaterials.Clear();

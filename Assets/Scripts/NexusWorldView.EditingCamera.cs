@@ -141,6 +141,7 @@ public sealed partial class NexusWorldView
         previewValid = NexusBaseRules.CanPlaceAt(currentSave, NexusBuildingCatalog.Get(previewState).id, previewState.gridX, previewState.gridZ,
             previewState.rotationQuarterTurns, moving ? previewState.instanceId : null, out ignored);
         Material ghost = PreviewMaterial(previewValid);
+        UpdateComplexPreview();
         foreach (Renderer renderer in previewRoot.GetComponentsInChildren<Renderer>(true))
         {
             renderer.sharedMaterial = ghost;
@@ -166,6 +167,7 @@ public sealed partial class NexusWorldView
 
     void FinishEditing(bool restoreExisting)
     {
+        FinishComplexPreview(restoreExisting);
         if (restoreExisting && moving)
         {
             GameObject existing;

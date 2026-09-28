@@ -593,3 +593,58 @@ Estas entradas são **proposta — aguardando aprovação do dono**; não consti
   antes da geração por seed. Golpe imune não acumula ferimento/ponto vital.
   Pedidos de observação consideram também estresse/trauma, pois fadiga física
   é restaurada no retorno; pedidos de participação só se cumprem na entrada.
+
+## 2026-09-28 — v0.59.0 / Praça, anexos e alojamento
+
+- **Decisão:** checkpoint recuperável `checkpoint/base-before-v059-20260928`
+  (snapshot das alterações rastreadas) e branch `feat/base-plaza-v059`.
+  Alterações/capturas preexistentes não são descartadas nem incluídas como
+  implementação desta versão. Saves pessoais só são lidos em clones na memória.
+- **Decisão:** manter os IDs/valores numéricos `NexusCore` e instalações existentes;
+  o nome exibido passa a Praça. Casa de Banho/Saguão são valores acrescentados
+  ao fim do enum. Envelope 43 permanece, com `settlement.rulesVersion=1` aditivo.
+  Instalação ocorre no carregamento real/criação nova, não retroativamente
+  nos snapshots de missão/replay nem nas fixtures econômicas históricas.
+- **Decisão:** nível 2 exige ceil(N/2); 3–10 exige floor(N/2)+1 das instalações
+  construídas, excluindo Praça, portão e tipos aposentados. Conta recebe a mesma
+  XP dos upgrades (10 × novo nível; fusões têm peso 4/3 no XP), mas usa limiares
+  maiores. Praça já comprada nunca é rebaixada. Fusão conta como uma instalação;
+  seus níveis herdados não geram XP outra vez. Alternativa descartada: apagar
+  a base antiga para impor a disposição inicial.
+- **Decisão:** dormitório lv.3 comporta 45 pessoas em dois pisos; capacidade
+  limita inventário, não a existência dos heróis antigos excedentes. Distribuição
+  inicial equilibrada; concentração manual é preservada e causa desconforto.
+  Pisos superiores começam com camas/sofás melhores. Mobiliário em três graus
+  de conforto (não editor livre de móveis 3D), com custo de materiais explícito.
+- **Decisão:** plebeu/nobre decorre da origem/ofício, não da quantidade de estrelas;
+  estrelas influenciam aceitação, com exceções determinísticas por pessoa/dia.
+  Restrições bloqueiam visitas, alocação de trabalho/treino e refeições.
+- **Decisão:** comidas básicas ilimitadas não exigem estoque. Carne e trigo novos
+  só entram no retorno de dungeon diária; trigo é um estoque aditivo (1 lote
+  por 3 coletas entregues), sem invalidar materiais/receitas antigas. Cafeteria
+  precisa estar conectada ao dormitório servido; cozinheiro ausente em missão
+  conserva o ofício mas não prepara refeições. Padeiro/açougueiro especializado
+  dá qualidade adicional ao prato correspondente.
+- **Decisão:** Pesquisa de Performance passa a desbloquear tipos do catálogo e
+  customizador; o bônus genérico anterior deixa de ser aplicado nessa coorte.
+  Tipos já existentes conservam funções e níveis. Pesquisadores continuam com
+  exceção de acesso ao trabalho antes da Oficina para não bloquear a pesquisa.
+- **Decisão:** +50% de materiais de construção no encerramento de atividades
+  da nova coorte, sem alterar ouro/gemas/RNG/regras dos combates ou suas trilhas.
+- **Decisão:** seções novas são plataformas conectadas acessíveis pelo controle
+  de câmera e pela navegação; Portão Dimensional é selado sem teleporte/conteúdo
+  multiplayer. Máximo atual: três seções, desbloqueadas em conta 1/2/4.
+- **Decisão:** não tocar na propriedade do agente de gráficos. Arquitetura da
+  Praça/novos anexos utiliza malhas locais compostas fora dos caminhos protegidos;
+  acabamento definitivo/ambientes internos seguem em pedido separado. Câmara
+  de Conversão não foi encontrada no código e é dependência do P05, não uma
+  instalação apenas descritiva criada para marcar uma caixa como concluída.
+- **Decisão:** nenhum pacote novo. Android/iOS continuam sem aparelho disponível;
+  capturas TouchSim são testes de interface, não certificação em dispositivo.
+- **Decisão:** Banho/Saguão progridem em efeito diário: +2 moral/-3 estresse no
+  nível 1, mais um ponto a cada dois níveis. Vale a melhor instalação acessível,
+  não a soma de cópias. Parâmetros no catálogo. Alternativa descartada: melhoria
+  apenas cosmética ou acumular benefícios ilimitados de anexos repetidos.
+- **Decisão:** passagens entre seções partem da célula 5 para permanecerem
+  contínuas mesmo com Praça nível 2. Teste cobre o caminho real dos residentes,
+  além das células lógicas e do posicionamento por ponteiro.

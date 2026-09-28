@@ -99,8 +99,9 @@ public static class GameSaveService
         if (loaded.randomState == 0)
             loaded.randomState = CreateSeed();
 
-        bool newerSave = loaded.saveVersion > CurrentSaveVersion;
+        bool newerSave = loaded.saveVersion > CurrentSaveVersion || loaded.settlement != null && loaded.settlement.rulesVersion > 1;
         loaded.Upgrade();
+        if (!newerSave && !IsValidationSession) SettlementRules.Install(loaded);
 
         if (newerSave)
             Debug.LogWarning($"GameSaveService: save v{loaded.saveVersion} e mais novo que o jogo v{CurrentSaveVersion}.");
@@ -156,6 +157,12 @@ public static class GameSaveService
         WorldGenerationRules.UpgradeSave(save);
         if (!IsValidationSession) WorldIdentityRules.InitializeNew(save);
         NexusBaseRules.InitializeNewLayout(save);
+        if (!IsValidationSession)
+        {
+            NexusBuildingState plaza = NexusBaseRules.FindFirst(save, NexusBuildingType.NexusCore);
+            plaza.gridX = 0; plaza.gridZ = 0;
+            SettlementRules.Install(save);
+        }
         TutorialRules.InitializeNewSave(save);
         if (!IsValidationSession) WorldIdentityRules.ResolveProcedural(save, TutorialRules.Hero(save));
         if (!IsValidationSession) FtueRules.InitializeNew(save);

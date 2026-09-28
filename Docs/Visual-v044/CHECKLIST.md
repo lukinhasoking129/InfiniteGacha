@@ -278,3 +278,10 @@ Nenhum arquivo nas pastas de arte/visual protegidas foi alterado. Diálogo usa
 retratos do kit disponível e a paleta sugerida da WorldIdentity. Testes/capturas
 e limites em `../0.55.0/CHECKLIST.md`. Arte exclusiva de papéis, ambientação
 integral por mundo e raças com geometrias próprias permanecem pendentes.
+
+## Continuação v0.59.0 — Praça e dormitórios
+
+Integração da base fora das pastas de arte protegidas. Gestão responsiva e
+capturas reais por nível em `../0.59.0/`; checklist próprio separa regras
+validadas, pisos/móveis apenas gerenciais e acabamento artístico ainda parcial.
+O Portão Dimensional novo está selado. Câmara de Conversão depende do P05.

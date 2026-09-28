@@ -29,10 +29,18 @@ public sealed partial class NexusWorldView
             type = routine[seed % routine.Length];
         }
         NexusBuildingState building = FindBuildingForRoutine(type, seed);
+        if (SettlementRules.Enabled(currentSave))
+        {
+            var worker = NexusStaffingRules.AssignedBuilding(currentSave, resident.hero.instanceId);
+            if (!assigned && worker != null) building = worker;
+            if (!assigned && worker == null && type == NexusBuildingType.Inn)
+                building = NexusBaseRules.Find(currentSave, DormitoryRules.Resident(currentSave, resident.hero.instanceId)?.buildingId) ?? building;
+            if (building != null && !DormitoryRules.CanAccess(currentSave, resident.hero, building)) building = NexusBaseRules.FindFirst(currentSave, NexusBuildingType.NexusCore);
+        }
         if (building == null)
         {
             resident.state = NexusResidentActivityState.Idle;
-            resident.activity = "Descansando perto do Núcleo";
+            resident.activity = SettlementRules.Enabled(currentSave) ? SettlementText.Get("settlement.restingPlaza") : "Descansando perto do Núcleo";
             resident.wait = 2f;
             return;
         }
@@ -223,7 +231,7 @@ public sealed partial class NexusWorldView
 
     static bool IsEnclosedBuilding(NexusBuildingType type)
     {
-        return type != NexusBuildingType.TrainingGround && type != NexusBuildingType.Garden &&
+        return type != NexusBuildingType.NexusCore && type != NexusBuildingType.TrainingGround && type != NexusBuildingType.Garden &&
             type != NexusBuildingType.TowerGate;
     }
 
@@ -308,7 +316,7 @@ public sealed partial class NexusWorldView
                 // The exterior door cell must be genuinely free as well. The old
                 // exception for the goal let residents cut through an adjoining
                 // building whenever that building happened to cover the door.
-                if (visited.Contains(next) || !WalkableCell(next, radius)) continue;
+                if (visited.Contains(next) || !WalkableCell(next, radius) || !CanResidentEnterSection(resident, next)) continue;
                 visited.Add(next);
                 previous[next] = current;
                 if (next == goal) { found = true; break; }
@@ -332,7 +340,8 @@ public sealed partial class NexusWorldView
 
     bool WalkableCell(Vector2Int cell, int radius)
     {
-        if (Mathf.Abs(cell.x) > radius || Mathf.Abs(cell.y) > radius ||
+        if (SettlementRules.Enabled(currentSave)) { if (!SettlementRules.IsWalkableArea(currentSave, cell.x, cell.y)) return false; }
+        else if (Mathf.Abs(cell.x) > radius || Mathf.Abs(cell.y) > radius ||
             cell.x * cell.x + cell.y * cell.y > radius * radius + radius / 2) return false;
         if (currentSave == null || currentSave.nexusBuildings == null) return true;
         foreach (NexusBuildingState building in currentSave.nexusBuildings)
@@ -362,7 +371,7 @@ public sealed partial class NexusWorldView
             case NexusBuildingType.MagicHall: return "Estudando no Salão Mágico";
             case NexusBuildingType.AdvancementHall: return "Observando um ritual de avanço";
             case NexusBuildingType.TacticsRoom: return "Analisando uma formação";
-            default: return "Observando o Centro da Cidade";
+            default: return SettlementRules.Enabled(GameSaveService.Current) ? SettlementText.Get("settlement.observingPlaza") : "Observando o Centro da Cidade";
         }
     }
 

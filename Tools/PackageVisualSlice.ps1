@@ -1,4 +1,4 @@
-param([string]$Version='0.58.0',[string]$ArchiveSuffix='')
+param([string]$Version='0.59.0',[string]$ArchiveSuffix='')
 $ErrorActionPreference='Stop'
 Add-Type -AssemblyName System.IO.Compression
 Add-Type -AssemblyName System.IO.Compression.FileSystem
