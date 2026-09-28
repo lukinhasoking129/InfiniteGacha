@@ -104,6 +104,7 @@ public sealed partial class NexusWorldView
             case NexusBuildingType.TacticsRoom: return new Color(0.36f, 0.40f, 0.50f);
             case NexusBuildingType.CombatShop: return new Color(0.52f, 0.18f, 0.22f);
             case NexusBuildingType.AdvancementHall: return new Color(0.42f, 0.24f, 0.68f);
+            case NexusBuildingType.MemoryHall: return new Color(0.52f,0.46f,0.65f);
             default: return new Color(0.62f, 0.58f, 0.44f);
         }
     }

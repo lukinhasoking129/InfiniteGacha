@@ -23,8 +23,8 @@ public static class V0453RepositoryChecks
             foreach (string extension in new[] { "blend", "fbx", "png", "jpg", "jpeg", "psd", "webp" })
                 Require(attributes.Contains("*." + extension + " filter=lfs"), "Missing LFS rule: " + extension);
             Require(PlayerSettings.bundleVersion == GachaUI.UiVersion, "Build and UI versions differ");
-            Require(GameSaveService.CurrentSaveVersion == 41, "Save format changed during repository-only release");
-            report.AppendLine("V0453: PASS ignore rules, LFS mapping, build version, unchanged save format");
+            Require(GameSaveService.CurrentSaveVersion == GameSaveData.LatestVersion, "Repository/save format mismatch");
+            report.AppendLine("V0453: PASS ignore rules, LFS mapping, build version, matching save format contract");
         }
         catch (Exception error)
         {

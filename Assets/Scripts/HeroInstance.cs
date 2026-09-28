@@ -390,6 +390,11 @@ public sealed class HeroInstance
     public int deathFloor;
     public string deathReason;
     public string deathEpitaph;
+    public int killingAversionVersion;
+    public KillingAversion killingAversion;
+    public int crisisTolerance;
+    public int witnessedCompanionDeaths;
+    public string mourningMessage;
 
     public List<string> skills = new List<string>();
     public List<HeroSkillInstance> abilities = new List<HeroSkillInstance>();

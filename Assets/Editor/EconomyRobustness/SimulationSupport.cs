@@ -57,6 +57,8 @@ public sealed class SimulationContext : IDisposable
     {
         var save = new GameSaveData { randomState = seed, worldSeed = seed, tutorialCompleted = true, gold = 1000, gems = 0 };
         WorldGenerationRules.UpgradeSave(save); NexusBaseRules.InitializeNewLayout(save); save.Upgrade();
+        // Preserve the P19/v056 reference cohort, not a new-game default. V057 checks exercise mortality v1 separately.
+        save.mortalityRulesVersion=0;
         return save;
     }
     public static int Simulate(MissionRun run, int maxTicks, bool replay = false, GameSaveData save = null)

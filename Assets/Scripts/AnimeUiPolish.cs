@@ -101,6 +101,7 @@ public sealed class AnimeUiPolish : MonoBehaviour
 
     void Polish(Button button)
     {
+        if(button!=null && button.GetComponentInParent<MemorialHallView>(true)!=null)return;
         if (button == null || !polishedButtons.Add(button.GetInstanceID())) return;
         if (button.GetComponent<GameAudioUiEmitter>() == null) button.gameObject.AddComponent<GameAudioUiEmitter>();
         Image image = button.targetGraphic as Image ?? button.GetComponent<Image>();
@@ -169,6 +170,7 @@ public sealed class AnimeUiPolish : MonoBehaviour
 
     void PolishPanel(Image image)
     {
+        if(image!=null && image.GetComponentInParent<MemorialHallView>(true)!=null)return;
         if (image == null || !polishedPanels.Add(image.GetInstanceID())) return;
         image.sprite = null;
         image.type = Image.Type.Simple;
@@ -189,6 +191,7 @@ public sealed class AnimeUiPolish : MonoBehaviour
 
     void Polish(Text text)
     {
+        if(text!=null && text.GetComponentInParent<MemorialHallView>(true)!=null)return;
         if (text == null || !polishedTexts.Add(text.GetInstanceID())) return;
         string objectName = text.gameObject.name;
         bool heading = text.fontSize >= 17 || text.fontStyle == FontStyle.Bold || objectName == "Title" || objectName == "Heading";

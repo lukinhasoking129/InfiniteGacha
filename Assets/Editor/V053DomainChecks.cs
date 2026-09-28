@@ -84,7 +84,7 @@ public static class V053DomainChecks
                 Check(fx.DroppedParticles>0,"Crowd saturation was not bounded");
                 Check(fx.GetComponentsInChildren<MeshRenderer>().Length==1,"Particle draw objects unbounded");
                 string migrated=JsonUtility.ToJson(save);var restored=JsonUtility.FromJson<GameSaveData>(migrated);
-                Check(restored.saveVersion==41 && restored.combatPresentation!=null,"Save format/migration changed");
+                Check(restored.saveVersion==GameSaveData.LatestVersion && restored.combatPresentation!=null,"Save format/migration changed");
                 Check(restored.randomState==rng,"Presentation consumed campaign RNG");
                 File.WriteAllText("Docs/0.53.0/vfx-budget-pc.csv","requests_per_frame,frames,alive_limit,peak_alive,spawn_limit,peak_spawn,dropped\n3740,50,"+
                     fx.ParticleLimit+","+fx.PeakParticles+","+fx.FrameSpawnLimit+","+fx.PeakSpawnedPerFrame+","+fx.DroppedParticles+"\n");

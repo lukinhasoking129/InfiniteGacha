@@ -48,7 +48,7 @@ public static partial class V053PlayModeChecks
         Check(buttons.Length==5,"Four toggles and Back missing");
         for(int i=0;i<4;i++){buttons[i].onClick.Invoke();buttons[i].onClick.Invoke();}
         string json=JsonUtility.ToJson(GameSaveService.Current);var copy=JsonUtility.FromJson<GameSaveData>(json);
-        Check(copy.saveVersion==41 && copy.combatPresentation.enabled==prefs.enabled,"Preferences roundtrip failed");
+        Check(copy.saveVersion==GameSaveData.LatestVersion && copy.combatPresentation.enabled==prefs.enabled,"Preferences roundtrip failed");
         foreach(string locale in new[]{"pt-BR","en",GameText.PseudoLocale})
         {
             GameText.SetLocale(locale,false);ui.StartupUI.CloseImpactSettings();ui.StartupUI.OpenImpactSettings();yield return null;

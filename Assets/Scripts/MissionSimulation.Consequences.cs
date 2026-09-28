@@ -36,6 +36,12 @@ public static partial class MissionSimulation
         if (victim.combatInjury == CombatInjury.InternalBleeding) fatalChance += 15;
         if (random.Range(0, 100) < Math.Min(65, fatalChance))
         {
+            if (MortalityRules.Enabled(run))
+            {
+                MortalityRules.MarkDead(run, victim, victim.fatalCause == HeroDeathCause.Unknown ? HeroDeathCause.FatalWound : victim.fatalCause);
+                run.lastEvent = GameText.GetSource("mortality.died", GameText.Arg("name", victim.name));
+                return;
+            }
             victim.dead = true;
             victim.bleeding = false;
             run.lastEvent = victim.name + " morreu imediatamente devido aos ferimentos.";
@@ -43,6 +49,7 @@ public static partial class MissionSimulation
             return;
         }
         victim.nearDeath = true;
+        if (MortalityRules.Enabled(run)) victim.crisisMoments++;
         victim.bleeding = true;
         victim.bleedOutTime = Math.Max(16f, 38f - run.floor * 0.16f - overkill * 0.15f);
         run.lastEvent = victim.name + " caiu em estado de quase-morte; restam " + (int)victim.bleedOutTime + "s para encerrar a missão.";
@@ -80,6 +87,14 @@ public static partial class MissionSimulation
             victim.combatInjury = CombatInjury.SeveredLeg;
         else if (victim.lastVitalPoint == VitalPoint.Torso) victim.combatInjury = CombatInjury.InternalBleeding;
         else victim.combatInjury = (CombatInjury)(1 + random.Range(0, 5));
+        if (MortalityRules.Enabled(run))
+        {
+            victim.injuredRegion = victim.lastVitalPoint;
+            if (victim.combatInjury == CombatInjury.SeveredArm || victim.combatInjury == CombatInjury.SeveredLeg || victim.combatInjury == CombatInjury.InternalBleeding)
+                victim.bleeding = true;
+            victim.crisisMoments++;
+            MortalityRules.EnforceInjury(run, victim);
+        }
         run.lastEvent = victim.name + " sofreu " + CombatInjuryName(victim.combatInjury).ToLowerInvariant() +
             ". " + CombatInjuryEffect(victim.combatInjury);
     }

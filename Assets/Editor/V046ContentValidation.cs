@@ -62,7 +62,7 @@ public static class V046ContentValidation
             if (!ids.Add(item.id)) errors.Add("ID de construção duplicado: " + item.id);
             if (item.legacyType != (int)NexusBuildingType.Custom && !legacy.Add(item.legacyType))
                 errors.Add("ID legado de construção duplicado: " + item.legacyType);
-            if (item.legacyType < 0 || item.legacyType > (int)NexusBuildingType.Custom)
+            if (!Enum.IsDefined(typeof(NexusBuildingType), item.legacyType))
                 errors.Add(item.id + ": legacyType fora da enum estável.");
             if (item.legacyType != (int)NexusBuildingType.Custom &&
                 item.id != ((NexusBuildingType)item.legacyType).ToString())

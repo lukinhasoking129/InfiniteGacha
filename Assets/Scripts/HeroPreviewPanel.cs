@@ -425,6 +425,12 @@ public class HeroPreviewPanel : MonoBehaviour
         sb.AppendLine();
         sb.AppendLine("<color=#8D9BB3><b>ESTADO E EQUIPAMENTO</b></color>");
         sb.AppendLine($"VIDA  <b>{data.currentHealth}/{data.maxHealth}</b>      ESTRESSE  <b>{data.stress}</b>      FADIGA  <b>{data.fatigue}</b>      TRAUMA  <b>{data.trauma}</b>");
+        if(data.killingAversionVersion>0)
+            sb.AppendLine(GameText.Get("mental.ethics",GameText.Arg("targets",GameText.Get("mental.targets."+
+                ((data.killingAversion&KillingAversion.All)!=0?"all":data.killingAversion==KillingAversion.None?"none":
+                (data.killingAversion&(KillingAversion.Humans|KillingAversion.Animals))==(KillingAversion.Humans|KillingAversion.Animals)?"humansAnimals":
+                (data.killingAversion&KillingAversion.Humans)!=0?"humans":"animals"))),GameText.Arg("tolerance",data.crisisTolerance)));
+        if(!string.IsNullOrEmpty(data.mourningMessage))sb.AppendLine(GameText.LocalizeLiteral(data.mourningMessage));
         if (data.trauma > 0) sb.AppendLine($"<color=#D9A6D9>{MentalStateRules.TraumaName(data.trauma)} • recuperação gradual no Nexus</color>");
         if (data.mentalState != MentalState.Stable)
             sb.AppendLine($"<color=#FFB36B><b>{MentalStateRules.StatusMessage(data)}</b></color>");

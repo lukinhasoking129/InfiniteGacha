@@ -46,6 +46,13 @@ public static partial class MissionSimulation
 
     static CombatUnit ChooseAiTarget(MissionRun run, CombatUnit hero, CombatUnit selected, CombatUnit leader)
     {
+        if (MortalityRules.Enabled(run) && hero.killingAversion != KillingAversion.None)
+        {
+            CombatUnit target = MissionMentalRules.AllowedTarget(run, hero);
+            if (target == null && run.enemies.Exists(e => e != null && e.hp > 0))
+                MissionMentalRules.BeforeStrike(run, hero, run.enemies.Find(e => e != null && e.hp > 0));
+            return target;
+        }
         if (run.objectiveType == MissionObjectiveType.DestroyTarget && !string.IsNullOrEmpty(run.objectiveTargetId))
         {
             CombatUnit objective = run.enemies.Find(enemy => enemy != null && enemy.id == run.objectiveTargetId && enemy.hp > 0);

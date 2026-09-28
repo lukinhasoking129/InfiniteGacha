@@ -496,3 +496,43 @@ Estas entradas são **proposta — aguardando aprovação do dono**; não consti
   build final é repetido somente após o encerramento do player. **Alternativa
   descartada:** substituir assets mapeados de uma sessão ativa ou encerrar um
   teste de uma hora antecipadamente para liberar seus arquivos.
+
+## 2026-09-28 — v0.57.0: morte, memória e mentalidade
+
+- **Decisão:** prevalece o pedido explícito mais recente: morte é permanente em
+  Torre e dungeons. Não existe retorno protegido para um morto; quase-morte ainda
+  viva só se recupera ao encerrar a missão antes do prazo lógico. A frase antiga
+  do documento que preservava mortos em dungeon diária não é aplicada.
+  **Alternativa descartada:** ressuscitar silenciosamente em atividades específicas.
+- **Decisão:** feridas físicas dos sobreviventes se recuperam no retorno, conforme
+  orientação anterior do dono; lesões têm consequências durante a missão e deixam
+  histórico. Traumas e consequências mentais persistem. Amputação visual detalhada
+  requer o responsável pelos assets, solicitado em Docs/Requests/v057-memorial-art.md.
+  **Alternativa descartada:** introduzir uma economia de próteses/cura não solicitada.
+- **Decisão:** formato 42 é necessário: itens dos mortos ficam em custódia fora
+  do inventário até recolhimento, ou perdidos na aniquilação. Um leitor antigo não
+  entende essa propriedade. Migração preserva itens legados sem confiscá-los e
+  registra datas históricas desconhecidas como desconhecidas, sem inventar mortes.
+- **Decisão:** cada missão possui versão de regras. Expedição já em andamento e
+  replays anteriores conservam versão 0; missões futuras recebem versão 1. Campos
+  aditivos são excluídos do checksum legado; nenhuma referência golden é regravada.
+  **Alternativa descartada:** mudar resultados gravados para adequá-los às regras novas.
+  Correção de carregamento vale também para save antigo: zero HP sem um estado
+  de quase-morte já registrado não recebe um prazo novo de 20 s. Herói já morto
+  no roster nunca reaparece vivo numa missão ativa inconsistente. Isso corrige
+  o carregamento, não a reprodução de replays históricos.
+- **Decisão:** relíquia/aversão são sorteadas com DeterministicRandom endereçado
+  pela seed visual; não consomem RNG da campanha. Data UTC é metadado de arquivo,
+  nunca entrada da simulação. Espólio tem cópias históricas independentes dos itens
+  novamente utilizáveis para que futuras melhorias não reescrevam o passado.
+- **Decisão:** o Salão é uma construção original opcional de 24 materiais e 2
+  gemas, no catálogo existente, com até 10 níveis. Homenagem oferece consolo pequeno
+  e único por registro; jamais cura mortos nem concede item duplicado. Arquitetura
+  procedural fora dos caminhos de arte protegidos; nenhum pacote/asset foi baixado.
+- **Decisão:** all-party wipe é calculado sobre todas as equipes efetivamente
+  enviadas. Quase-morte com prazo restante conta como sobrevivência. Na derrota
+  especial todos os enviados morrem, inclusive quem ainda tinha vida.
+- **Decisão:** o modal de memória usa safe area, layout groups, alvos de 48 unidades
+  e eventos tipados MemorialTributeStarted/MemorialEquipmentCollected. Música Luto
+  integra o observador P12; o evento da homenagem fica disponível para diálogos P17.
+  Testes de toque são simulação no Editor, não validação Android/iOS em aparelho.

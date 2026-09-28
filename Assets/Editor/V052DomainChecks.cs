@@ -63,7 +63,7 @@ public static partial class V052DomainChecks
         migrated.partyPresets.Add(new PartyPresetState { name = "Anterior", heroIds = new System.Collections.Generic.List<string> { "old-hero" } });
         migrated.Upgrade(); var prefs = GameAudioPreferences.Ensure(migrated, .3f);
         Check(migrated.gems == 1234 && migrated.gold == 5678 && migrated.advancedPullsSinceLegendary == 298 && migrated.partyHeroIds[0] == "old-hero" && migrated.highestTowerFloor == 20, "Migration erased campaign");
-        Check(migrated.saveVersion == 41 && migrated.randomState == 52052 && Mathf.Approximately(prefs.master, .3f), "Legacy format/RNG/volume changed: " + migrated.saveVersion + "/" + migrated.randomState + "/" + prefs.master);
+        Check(migrated.saveVersion == GameSaveData.LatestVersion && migrated.randomState == 52052 && Mathf.Approximately(prefs.master, .3f), "Legacy format/RNG/volume changed: " + migrated.saveVersion + "/" + migrated.randomState + "/" + prefs.master);
         for (int i = 0; i < 6; i++) prefs.Set((GameAudioGroup)i, .15f + .1f * i);
         prefs.respectSilentMode = false; string json = JsonUtility.ToJson(migrated);
         var restored = JsonUtility.FromJson<GameSaveData>(json); restored.Upgrade();
@@ -113,8 +113,9 @@ public static partial class V052DomainChecks
             Check(playBytes == 0, "Active pooled playback allocated " + playBytes + " bytes");
             Check(GameSaveService.Current.randomState == rng, "Audio variations consumed campaign RNG");
             VerifyEventRouting();
-            Directory.CreateDirectory("Docs/0.52.0");
-            File.WriteAllText("Docs/0.52.0/audio-domain-results.txt", "Checks: " + checks + "\nP02 hashes: identical\nVoice limit: " + manager.VoiceLimit + "\nPeak voices: " + manager.PeakVoices + "\nDropped: " + manager.DroppedCues + "\nStolen: " + manager.StolenVoices + "\nGC hot dispatch: " + bytes + " B / 10000 events\nGC active playback: " + playBytes + " B / 1000 events\nSave format: 41\n");
+            string evidence = "Docs/" + GachaUI.UiVersion;
+            Directory.CreateDirectory(evidence);
+            File.WriteAllText(evidence + "/audio-domain-results.txt", "Checks: " + checks + "\nP02 hashes: identical\nVoice limit: " + manager.VoiceLimit + "\nPeak voices: " + manager.PeakVoices + "\nDropped: " + manager.DroppedCues + "\nStolen: " + manager.StolenVoices + "\nGC hot dispatch: " + bytes + " B / 10000 events\nGC active playback: " + playBytes + " B / 1000 events\nSave format: " + GameSaveData.LatestVersion + "\n");
         }
         finally { foot.cooldown = cooldown; UnityEngine.Object.DestroyImmediate(go); }
     }

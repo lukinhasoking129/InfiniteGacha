@@ -46,6 +46,7 @@ public sealed class ExpeditionController : MonoBehaviour
         owner = ui;
         arena = gameObject.AddComponent<ExpeditionArenaView>();
         arena.Initialize(this, canvas, ui.gemsText.font);
+        gameObject.AddComponent<MortalityHud>().Initialize(this,canvas,ui.gemsText.font);
     }
 
     public void Equip(string id, HeroWeapon weapon, HeroArmor armor)

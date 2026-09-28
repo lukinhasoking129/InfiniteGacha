@@ -79,6 +79,7 @@ public sealed class GameAudioWorldObserver : MonoBehaviour
     }
     GameMusicState Context(MissionRun run)
     {
+        if (MemorialHallView.OpenView != null && MemorialHallView.OpenView.Visible) return GameMusicState.Mourning;
         if (owner.StartupUI != null && owner.StartupUI.Visible) return GameMusicState.Menu;
         if (owner.Ceremony != null && owner.Ceremony.Busy) return GameMusicState.Summon;
         if (run != null)

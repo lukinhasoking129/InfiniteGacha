@@ -15,8 +15,10 @@ public sealed class PartyPresetState
 [Serializable]
 public sealed class GameSaveData
 {
-    public const int LatestVersion = 41;
+    public const int LatestVersion = 42;
     public int saveVersion = LatestVersion;
+    public int mortalityRulesVersion;
+    public List<HeroMemorialRecord> heroMemorials = new List<HeroMemorialRecord>();
     public GameAudioPreferences audioPreferences;
     public CombatPresentationPreferences combatPresentation;
     public bool ftueCreated; // Explicit opt-in: JsonUtility instantiates missing nested objects.
@@ -331,6 +333,8 @@ public sealed class GameSaveData
                 if (unit == null) continue;
                 HeroInstance hero = heroes.Find(item => item != null && item.instanceId == unit.id);
                 if (hero == null) continue;
+                if(!hero.isAlive)
+                { unit.dead=true;unit.hp=0;unit.nearDeath=unit.bleeding=false;continue; }
                 HeroIdentityRules.UpgradeHero(hero);
                 unit.visualSeed = hero.visualSeed;
                 unit.gender = hero.gender;
@@ -348,8 +352,8 @@ public sealed class GameSaveData
                 unit.abilityCooldownSeconds = activeSkill == null ? 8f : Math.Max(2f, activeSkill.cooldownSeconds);
                 unit.armor = hero.armor;
                 unit.awakeningLevel = hero.awakeningLevel;
-                unit.mentalState = hero.mentalState;
-                unit.mentalPenaltyPercent = hero.mentalPenaltyPercent;
+                if(!MortalityRules.Enabled(activeMission))
+                { unit.mentalState = hero.mentalState; unit.mentalPenaltyPercent = hero.mentalPenaltyPercent; }
                 unit.tactic = hero.tactic;
                 unit.temperament = hero.temperament;
                 unit.courage = hero.courage;
@@ -393,9 +397,11 @@ public sealed class GameSaveData
                     unit.carriedConsumables = CargoItemRules.BuildMissionLoadout(this, hero);
                 CargoItemRules.SyncActiveConsumable(unit);
                 if (unit.maxSanity <= 0) unit.maxSanity = 100f;
-                if (unit.sanity <= 0 && !unit.dead) unit.sanity = Math.Max(18f, 100f - hero.trauma - hero.stress * 0.45f);
+                if (unit.sanity <= 0 && !unit.dead && !MortalityRules.Enabled(activeMission)) unit.sanity = Math.Max(18f, 100f - hero.trauma - hero.stress * 0.45f);
                 unit.hasComposure = HeroSkillRules.HasAbility(hero, "Compostura");
                 unit.hasPainResistance = HeroSkillRules.HasAbility(hero, "Resistência à Dor");
+                if(MortalityRules.Enabled(activeMission))
+                { unit.hasComposure |= unit.composureLevel>0;unit.hasPainResistance |= unit.painResistanceLevel>0; }
                 unit.hasBerserk = HeroSkillRules.HasAbility(hero, "Berserk") || HeroSkillRules.HasAbility(hero, "Fúria de Sobrevivência");
                 HeroSkillInstance berserk = hero.abilities == null ? null : hero.abilities.Find(skill => skill != null &&
                     (string.Equals(skill.displayName, "Berserk", StringComparison.CurrentCultureIgnoreCase) ||
@@ -413,15 +419,15 @@ public sealed class GameSaveData
                         value.type == HeroAptitudeType.AnimalHandling && value.level >= 2);
                 if (unit.mounted && string.IsNullOrWhiteSpace(unit.mountType)) unit.mountType = hero.ownedMountType;
                 if (unit.maxMana <= 0) unit.maxMana = Math.Max(20, 22 + unit.focus * 3 + hero.starGrade * 5);
-                if (unit.mana <= 0) unit.mana = unit.maxMana;
+                if (unit.mana <= 0 && !MortalityRules.Enabled(activeMission)) unit.mana = unit.maxMana;
                 if (unit.maxEnergy <= 0) unit.maxEnergy = 100f;
-                if (unit.energy <= 0 && !unit.nearDeath && !unit.dead) unit.energy = Math.Max(25f, 100f - hero.fatigue * 0.65f);
+                if (unit.energy <= 0 && !unit.nearDeath && !unit.dead && !MortalityRules.Enabled(activeMission)) unit.energy = Math.Max(25f, 100f - hero.fatigue * 0.65f);
                 if (unit.hp <= 0 && !unit.dead && !unit.nearDeath)
                 {
-                    unit.nearDeath = true;
-                    unit.bleeding = true;
-                    unit.bleedOutTime = 20f;
+                    // A reload cannot manufacture a rescue window, including legacy campaigns.
+                    MortalityRules.MarkDead(activeMission,unit,HeroDeathCause.FatalWound);continue;
                 }
+                if(MortalityRules.Enabled(activeMission))MortalityRules.EnforceInjury(activeMission,unit);
             }
         }
         highestTowerFloor = Math.Max(0, Math.Min(TowerRules.MaxFloor, highestTowerFloor));
@@ -436,6 +442,7 @@ public sealed class GameSaveData
         SummonJournalRules.Upgrade(this);
         FtueRules.Upgrade(this);
         // v2 -> v3 adds an empty party, keeping gems, roster, pity and RNG intact.
+        MemorialRules.UpgradeSave(this);
         if (saveVersion < LatestVersion) saveVersion = LatestVersion;
     }
 }

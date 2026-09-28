@@ -207,6 +207,8 @@ public sealed partial class NexusWorldView
         if (renderTexture != null) { renderTexture.Release(); Destroy(renderTexture); }
         if (world != null) Destroy(world);
         if (hipRoofMesh != null) Destroy(hipRoofMesh);
+        if (memorialStoneMesh != null) Destroy(memorialStoneMesh);
+        if (memorialArchMesh != null) Destroy(memorialArchMesh);
         foreach (Material material in materials) if (material != null) Destroy(material);
         materials.Clear();
         staticColorMaterials.Clear();

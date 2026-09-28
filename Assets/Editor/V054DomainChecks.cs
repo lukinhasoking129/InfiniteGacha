@@ -49,7 +49,7 @@ public static class V054DomainChecks
             GameSaveData legacy = JsonUtility.FromJson<GameSaveData>(JsonUtility.ToJson(GameSaveService.Current));
             legacy.ftue = null; string before = JsonUtility.ToJson(legacy); FtueRules.Tick(legacy, 100);
             Check(before == JsonUtility.ToJson(legacy), "Existing account changed by FTUE");
-            Check(GameSaveData.LatestVersion == 41, "Unneeded save format change");
+            Check(GameSaveData.LatestVersion == GameSaveService.CurrentSaveVersion, "Save version contract mismatch");
             if (File.Exists(GameSaveService.SavePath))
             {
                 // Read-only previous-version fixture; never serialize it back to the user's disk.

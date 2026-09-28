@@ -52,7 +52,7 @@ public static class V051DomainChecks
         string json=JsonUtility.ToJson(legacy).Replace("\"summonHistory\":[],","").Replace("\"collectionJournal\":[],","");
         var migrated=JsonUtility.FromJson<GameSaveData>(json);migrated.Upgrade();
         Check(migrated.advancedPullsSinceLegendary==298&&migrated.gems==12345&&migrated.gold==6789,"Migration reset assets/pity");
-        Check(migrated.saveVersion==41&&migrated.randomState==legacy.randomState,"Migration changed format/RNG");
+        Check(migrated.saveVersion==GameSaveData.LatestVersion&&migrated.randomState==legacy.randomState,"Migration changed format/RNG");
         Check(migrated.summonHistory.Count==0,"Fabricated old history");
         var g=Gacha(Fresh(515105,299));
         var guaranteed=g.Pull(1,SummonTier.Premium);

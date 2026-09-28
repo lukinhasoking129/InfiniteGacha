@@ -124,7 +124,7 @@ public static class V055DomainChecks
     }
     static void Migration()
     {
-        Check(GameSaveData.LatestVersion==41,"Unnecessary save format bump");
+        Check(GameSaveData.LatestVersion==GameSaveService.CurrentSaveVersion,"Save version contract mismatch");
         if(!File.Exists(GameSaveService.SavePath)) return;
         string bytes=File.ReadAllText(GameSaveService.SavePath);
         var prior=JsonUtility.FromJson<GameSaveData>(bytes);

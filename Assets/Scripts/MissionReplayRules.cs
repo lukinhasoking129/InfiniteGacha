@@ -250,6 +250,7 @@ public static class MissionReplayRules
     {
         if (run == null) return 0;
         string json = JsonUtility.ToJson(run);
+        if (!MortalityRules.Enabled(run)) json = MortalityRules.LegacyChecksumJson(json);
         unchecked
         {
             uint hash = 2166136261;

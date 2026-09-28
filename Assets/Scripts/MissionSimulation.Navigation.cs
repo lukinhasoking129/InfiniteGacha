@@ -20,7 +20,7 @@ public static partial class MissionSimulation
         float fatigueSpeed = missionFatigue >= 80 ? 0.72f : missionFatigue >= 55 ? 0.87f : 1f;
         float energySpeed = unit.enemy || unit.maxEnergy <= 0 ? 1f : unit.energy < 20f ? 0.58f : unit.energy < 45f ? 0.82f : 1f;
         float mountSpeed = !unit.mounted ? 1f : unit.trainedRider || unit.enemy ? 1.42f : 0.82f;
-        float step = Math.Min(distance, unit.speed * injurySpeed * fatigueSpeed * energySpeed * mountSpeed * BattlefieldRules.SpeedMultiplier(run.battlefield) * dt);
+        float step = Math.Min(distance, unit.speed * injurySpeed * fatigueSpeed * energySpeed * mountSpeed * MissionMentalRules.WorseningFactor(run, unit) * BattlefieldRules.SpeedMultiplier(run.battlefield) * dt);
         unit.x = Clamp(unit.x + dx / distance * step, -MapHalfWidth(run), MapHalfWidth(run));
         unit.z = Clamp(unit.z + dz / distance * step, -MapHalfDepth(run), MapHalfDepth(run));
         UpdateElevation(run, unit);
@@ -97,6 +97,7 @@ public static partial class MissionSimulation
 
     static float EffectiveRange(MissionRun run, CombatUnit unit)
     {
+        if (MortalityRules.Enabled(run) && unit.fightingUnarmed) return 1.10f;
         float reach = unit.weaponBroken && unit.fightingUnarmed ? 1.10f :
             unit.weaponBroken ? Math.Min(1.25f, unit.range) : unit.range;
         // Smoke limits aiming at distant targets, not the length of a blade.
@@ -125,7 +126,8 @@ public static partial class MissionSimulation
     {
         int injuryPercent = unit.combatInjury == CombatInjury.SeveredArm ? 55 :
             unit.combatInjury == CombatInjury.CrushedHand ? 70 : unit.combatInjury == CombatInjury.InternalBleeding ? 80 : 100;
-        if (unit.hasPainResistance && injuryPercent < 100) injuryPercent = Math.Min(100, injuryPercent + 14);
+        if (unit.hasPainResistance && injuryPercent < 100) injuryPercent = Math.Min(100, injuryPercent +
+            (MortalityRules.Enabled(run) ? 14 + Math.Min(10, unit.painResistanceLevel) : 14));
         int missionFatigue = Math.Min(95, unit.fatigue + (int)(run.elapsed / 4f));
         int fatiguePercent = missionFatigue >= 80 ? 72 : missionFatigue >= 55 ? 88 : 100;
         int moralePercent = unit.enemy ? 100 : Math.Max(75, Math.Min(110, 80 + unit.morale / 3));
@@ -133,6 +135,7 @@ public static partial class MissionSimulation
         int energyPercent = unit.enemy || unit.maxEnergy <= 0 ? 100 : unit.energy < 15f ? 55 : unit.energy < 40f ? 78 : 100;
         int conditionPercent = unit.enemy ? 100 : unit.weaponBroken ? (unit.fightingUnarmed ? 48 : 61) :
             Math.Max(58, 70 + unit.weaponSharpness / 4 - unit.weaponRust / 5);
+        if (MortalityRules.Enabled(run) && unit.fightingUnarmed) conditionPercent = 48;
         int sanityPercent = unit.enemy || unit.maxSanity <= 0 ? 100 : unit.sanity < 20 ? 78 : 100;
         int berserkPercent = unit.berserkActive ? 135 : unit.mentalState == MentalState.Fury ? 125 : 100;
         int crashPercent = unit.berserkCrashRemaining > 0 ? Math.Max(35, 100 - Math.Max(1, unit.berserkCrashPenaltyPercent)) : 100;
@@ -145,7 +148,7 @@ public static partial class MissionSimulation
         double scaled = power * (injuryPercent / 100d) * (fatiguePercent / 100d) * (moralePercent / 100d) *
             (compatibilityPercent / 100d) * (energyPercent / 100d) * (conditionPercent / 100d) * (sanityPercent / 100d) *
             (berserkPercent / 100d) * (crashPercent / 100d) * (crisisPercent / 100d) * (mountPercent / 100d) *
-            (BattlefieldRules.AttackPercent(run.battlefield, unit) / 100d);
+            (BattlefieldRules.AttackPercent(run.battlefield, unit) / 100d) * MissionMentalRules.WorseningFactor(run, unit);
         return Math.Max(1, (int)Math.Round(scaled, MidpointRounding.AwayFromZero));
     }
 
@@ -166,7 +169,7 @@ public static partial class MissionSimulation
 
     static void WearWeapon(MissionRun run, CombatUnit unit)
     {
-        if (unit == null || unit.enemy || unit.weaponBroken) return;
+        if (unit == null || unit.enemy || unit.weaponBroken || MortalityRules.Enabled(run) && unit.fightingUnarmed) return;
         int rankProtection = Math.Max(0, Math.Min(6, (int)unit.equipmentRank));
         int interval = 4 + rankProtection;
         if (unit.weaponPracticeActions % interval == 0) unit.weaponDurability = Math.Max(0, unit.weaponDurability - 1);

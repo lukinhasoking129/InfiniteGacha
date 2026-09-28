@@ -111,7 +111,16 @@ public static class GameText
     public static StringTableDocument ReadDocument(string requestedLocale)
     {
         TextAsset asset = Resources.Load<TextAsset>("Localization/" + requestedLocale);
-        return asset == null ? null : JsonUtility.FromJson<StringTableDocument>(asset.text);
+        StringTableDocument document = asset == null ? null : JsonUtility.FromJson<StringTableDocument>(asset.text);
+        TextAsset mortality = Resources.Load<TextAsset>("Localization/Mortality/" + requestedLocale);
+        if (document != null && mortality != null)
+        {
+            StringTableDocument extra = JsonUtility.FromJson<StringTableDocument>(mortality.text);
+            var entries = new List<StringTableEntry>(document.entries);
+            if (extra.entries != null) entries.AddRange(extra.entries);
+            document.entries = entries.ToArray();
+        }
+        return document;
     }
 
     static StringTableEntry Find(string key, string requestedLocale)

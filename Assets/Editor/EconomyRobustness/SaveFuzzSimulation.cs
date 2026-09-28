@@ -53,8 +53,8 @@ public static class SaveFuzzSimulation
                     case 3: mutation = "parseable-bitflip"; File.WriteAllText(GameSaveService.SavePath, primary.Replace("12345", "12346")); break;
                     case 4: mutation = "absent-primary"; File.Delete(GameSaveService.SavePath); break;
                     case 5: mutation = "both-corrupt"; File.WriteAllText(GameSaveService.SavePath, "{}"); File.WriteAllText(GameSaveService.BackupPath, "["); break;
-                    case 6: mutation = "future-version"; File.WriteAllText(GameSaveService.SavePath, expected.Replace("\"saveVersion\":41", "\"saveVersion\":999")); break;
-                    case 7: mutation = "legacy-v18"; File.WriteAllText(GameSaveService.SavePath, expected.Replace("\"saveVersion\":41", "\"saveVersion\":18")); break;
+                    case 6: mutation = "future-version"; File.WriteAllText(GameSaveService.SavePath, expected.Replace("\"saveVersion\":"+GameSaveData.LatestVersion, "\"saveVersion\":999")); break;
+                    case 7: mutation = "legacy-v18"; File.WriteAllText(GameSaveService.SavePath, expected.Replace("\"saveVersion\":"+GameSaveData.LatestVersion, "\"saveVersion\":18")); break;
                     default: mutation = "interrupted-temp"; File.WriteAllText(GameSaveService.SavePath + ".tmp", "{partial"); break;
                 }
                 string damaged = File.Exists(GameSaveService.SavePath) ? File.ReadAllText(GameSaveService.SavePath) : null;

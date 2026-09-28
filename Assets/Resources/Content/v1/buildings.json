@@ -744,6 +744,21 @@
             "heroCapacityPerLevel": 0,
             "buildGemCost": 2,
             "upgradeGemBaseCost": 1
+        },
+        {
+            "id": "MemoryHall",
+            "nameKey": "building.MemoryHall.name", "name": "Salão de Memórias",
+            "shortNameKey": "building.MemoryHall.short", "shortName": "MEMÓRIAS",
+            "descriptionKey": "building.MemoryHall.description", "description": "Preserva as pessoas que não retornaram, seus retratos e relíquias. Recolhe apenas espólio trazido por sobreviventes; jamais ressuscita heróis.",
+            "functionKey": "building.MemoryHall.function", "function": "Memórias e recolhimento de espólio",
+            "legacyType": 24, "buildCost": 24, "upgradeBaseCost": 12,
+            "maxLevel": 10, "requiredCoreLevel": 1, "maxCount": 1,
+            "footprintWidth": 2, "footprintDepth": 2, "mandatory": false,
+            "retired": false, "catalogHidden": false,
+            "goldPerHour": 0, "materialsPerHour": 0, "localGoldCapacity": 0,
+            "localMaterialsCapacity": 0, "globalGoldCapacityPerLevel": 0,
+            "globalMaterialsCapacityPerLevel": 0, "heroCapacityPerLevel": 0,
+            "buildGemCost": 2, "upgradeGemBaseCost": 1
         }
     ]
 }

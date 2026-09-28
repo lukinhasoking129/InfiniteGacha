@@ -1,11 +1,16 @@
-# Pick Me Up Infinite Gacha — v0.56.0
+# Pick Me Up Infinite Gacha — v0.57.0
+
+v0.57.0 integra mortalidade permanente, consequências mentais e o Salão de
+Memórias. Consulte `RELEASE_NOTES-v0.57.0.md` e `Docs/0.57.0/CHECKLIST.md`.
+Formato do save 42; expedições/replays anteriores conservam suas regras. Saves
+pessoais não são usados como saída dos runners de validação.
 
 v0.56.0 adiciona simuladores headless de economia, invocações, progressão,
 equipes e corrupção de saves, mais runner de uma hora no player.
 `Tools/ValidateEconomy.ps1` gera CSVs e impõe gates antes dos builds.
 Leia `Docs/Economy/SIMULACAO.md` e `Docs/0.56.0/CHECKLIST.md`: há softlocks
 registrados e os bots não completaram a campanha até o andar 100.
-O formato do save continua 41, com checksum opcional no JSON e proteção
+Na v0.56.0 o formato do save era 41, com checksum opcional no JSON e proteção
 de backup recuperado. Não há mudança de balanceamento ou novas mecânicas.
 
 v0.55.0 implementa mundo original por conta (P17): identidade persistida por
@@ -26,7 +31,7 @@ no Windows não são certificação de aparelho.
 
 v0.53.0 adiciona impacto visual de combate P13: relógio de apresentação separado,
 partículas e números TMP limitados, telegraphs, avisos de habilidade e opções de
-acessibilidade. Sem novas regras de combate; formato de save permanece 41.
+acessibilidade. Naquela versão, sem novas regras de combate, o formato de save permanecia 41.
 Consulte `RELEASE_NOTES-v0.53.0.md`, `Docs/0.53.0/CHECKLIST.md` e
 `Docs/Perf/COMBAT_VFX.md`. Certificação em aparelhos e revisão artística final
 continuam pendentes.

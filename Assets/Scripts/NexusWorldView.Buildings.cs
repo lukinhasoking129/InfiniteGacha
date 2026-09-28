@@ -188,6 +188,7 @@ public sealed partial class NexusWorldView
 
     void BuildBuilding(Transform parent, NexusBuildingState building)
     {
+        if(building.type==NexusBuildingType.MemoryHall){BuildMemorialArchitecture(parent,building);return;}
         Color color = BuildingColor(building.type);
         float levelScale = 1f + (building.level - 1) * 0.08f;
         NexusBuildingDefinition buildingDefinition = NexusBuildingCatalog.Get(building);

@@ -82,6 +82,7 @@ public sealed partial class NexusNavigationUI : MonoBehaviour
     public void Show(NexusPage destination)
     {
         if (ui == null) return;
+        if (memorialHall != null && memorialHall.Visible) memorialHall.Hide();
         HideReplayLibrary();
         if (synthesisChamberPanel != null) synthesisChamberPanel.SetActive(false);
         if (HeroPreviewPanel.Instance != null) HeroPreviewPanel.Instance.Hide();

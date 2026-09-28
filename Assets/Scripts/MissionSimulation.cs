@@ -139,11 +139,22 @@ public sealed class CombatUnit
     public float attackCooldown, skillCooldown, guardTime, flash, attackEffect;
     public string lastTargetId, pendingTargetId;
     public float windup;
+    // Versioned additions: legacy replays keep their old rules/checksum.
+    public HeroDeathCause fatalCause;
+    public VitalPoint injuredRegion;
+    public KillingAversion killingAversion;
+    public int crisisTolerance, crisisMoments, witnessedDeaths, killingRefusals;
+    public bool refusesTarget;
+    public string refusedTargetId;
+    public float nextKillingRefusalNotice;
+    public int composureLevel, painResistanceLevel;
 }
 
 [Serializable]
 public sealed class MissionRun
 {
+    public int mortalityRulesVersion;
+    public bool mortalitySettled;
     public int seed, wave = 1;
     public MissionPhase phase;
     public SquadOrder order;
@@ -276,6 +287,7 @@ public static partial class MissionSimulation
             run.specialMissionContext = linkedRecord.narrativeSummary;
         }
         WorldStoryRules.BindMission(save,run);
+        run.mortalityRulesVersion = save == null ? 0 : save.mortalityRulesVersion;
         if (linkedRecord != null && linkedRecord.hasLinkedObjective)
         {
             run.hasLinkedObjective = true;
@@ -366,6 +378,7 @@ public static partial class MissionSimulation
                 squadDuty = hero.squadDuty,
                 compatibility = Math.Max(0, Math.Min(100, hero.teamwork + HeroIdentityRules.TeamFocusBonus(hero, party) * 10 - conflictPenalty * 2)),
                 x = (i - (party.Count - 1) * 0.5f) * 2.45f, z = -4 };
+            if (MortalityRules.Enabled(run)) MissionMentalRules.ConfigureHero(hero, unit);
             CargoItemRules.SyncActiveConsumable(unit);
             ApplySquadDuty(unit);
             if (unit.specialEffectId == "returning") unit.range = Math.Max(unit.range, 6.5f);

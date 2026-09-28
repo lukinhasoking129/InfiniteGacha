@@ -474,6 +474,7 @@ public static class CampaignRules
             {
                 if (deployed == null) continue;
                 bool newlyDead = !deployed.dead;
+                if (newlyDead && MortalityRules.Enabled(run)) deployed.fatalCause = HeroDeathCause.SpecialMissionFailure;
                 deployed.dead = true;
                 deployed.nearDeath = false;
                 deployed.bleeding = false;
@@ -538,6 +539,8 @@ public static class CampaignRules
                 usedEquipment.rust = Math.Max(0, Math.Min(100, unit.weaponRust));
                 if (unit.weaponBroken) consequences.Add(usedEquipment.displayName + " quebrou durante a missão e precisa de manutenção.");
             }
+            if (MortalityRules.Enabled(run) && !unit.dead && (unit.nearDeath && unit.bleedOutTime <= 0 || unit.hp <= 0 && !unit.nearDeath))
+                MortalityRules.MarkDead(run, unit, unit.bleeding ? HeroDeathCause.Hemorrhage : HeroDeathCause.FatalWound);
             hero.currentHealth = Math.Max(1, Math.Min(hero.maxHealth, unit.hp));
             int stressGain = unit.hp <= 0 ? 30 : won ? Math.Max(1, run.roomsCleared) : 12 + run.roomsCleared * 2;
             hero.stress = Math.Min(100, hero.stress + stressGain);
@@ -566,6 +569,8 @@ public static class CampaignRules
                     unit.combatInjury == CombatInjury.InternalBleeding || unit.bleeding ?
                     "hemorragia não contida no andar " + run.floor + "." : "ferimentos fatais sofridos no andar " + run.floor + ".");
                 save.nexusEventText = "O memorial de " + hero.displayName + " foi registrado no Centro da Cidade.";
+                if (MortalityRules.Enabled(run) && unit.fatalCause != HeroDeathCause.Unknown)
+                    hero.deathReason = GameText.GetSource(MortalityRules.CauseKey(unit.fatalCause));
                 consequences.Add(hero.deathEpitaph + " " + hero.deathReason);
                 save.recentDeathIds.Add(hero.instanceId);
             }
@@ -671,6 +676,7 @@ public static class CampaignRules
         int coresGained = towerRun && won && run.floor == TowerRules.MaxFloor ? 1 : 0;
         save.transcendenceSeals += sealsGained;
         save.apexCores += coresGained;
+        MemorialRules.Settle(save, run);
         HeroIdentityRules.RecordSharedExpedition(participants, won, run.solidarityBonus);
         HeroRelationshipRules.EvaluateAfterMission(save, participants, won);
         if (run.isDailyMission && won)

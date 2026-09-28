@@ -17,6 +17,8 @@ public static class V054HeadlessChecks
         {
             if (!GameSaveService.IsValidationSession) throw new InvalidOperationException("Validation flag required");
             var save = V054DomainChecks.NewFixture(810);
+            bool newMortality=Array.IndexOf(Environment.GetCommandLineArgs(),"-v057MortalityFtue")>=0;
+            if(newMortality)save.mortalityRulesVersion=MortalityRules.CurrentVersion;
             typeof(GameSaveService).GetField("current",BindingFlags.Static|BindingFlags.NonPublic).SetValue(null,save);
             objects = new GameObject("HeadlessFtueBot");
             InventoryManager inventory = objects.AddComponent<InventoryManager>(); AwakeAgain(inventory);
@@ -73,8 +75,9 @@ public static class V054HeadlessChecks
             Check(save.ftue.step==FtueStep.Hook,"Floor 5 hook missing"); FtueRules.Advance(save);
             Check(save.ftue.step==FtueStep.Complete && save.missionReplays.Count==4,"FTUE/replay recording incomplete");
             Check(save.ftue.metrics.Count==0,"Headless bot collected metrics without consent");
-            Directory.CreateDirectory("Docs/0.54.0");
-            File.WriteAllText("Docs/0.54.0/headless-results.txt","PASS "+checks+"\nSeed: 810\nFloors: 1-4\nSimulation ticks: "+simulationTicks+"\nNo graphics, fake rewards, forced victories or fake skills.\n");
+            string evidenceFolder=newMortality?"Docs/0.57.0":"Docs/0.54.0";
+            Directory.CreateDirectory(evidenceFolder);
+            File.WriteAllText(evidenceFolder+"/headless-results.txt","PASS "+checks+"\nSeed: 810\nFloors: 1-4\nMortality rules: "+save.mortalityRulesVersion+"\nSimulation ticks: "+simulationTicks+"\nNo graphics, fake rewards, forced victories or fake skills.\n");
             Debug.Log("V054_HEADLESS_PASS "+checks); EditorApplication.Exit(0);
         }
         catch(Exception error){Debug.LogException(error);EditorApplication.Exit(1);}

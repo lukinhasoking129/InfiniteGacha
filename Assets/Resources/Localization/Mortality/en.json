@@ -1,0 +1,300 @@
+{
+  "schemaVersion": 1,
+  "locale": "en",
+  "entries": [
+    {"key":"mental.warning.refusal","text":"REFUSAL • {name} cannot strike this target."},
+    {"key":"mental.warning.refusalHelp","text":"Choose another target or role. The Master's orders do not erase personal convictions."},
+    {"key":"mental.warning.despair","text":"DESPAIR • {name} • efficiency reduced by {penalty}%"},
+    {"key":"mental.warning.despairHelp","text":"Sanity has fallen too far. Movement, attack and defence suffer; protect the team."},
+    {"key":"mental.warning.fury","text":"FURY • {name} may harm an ally • {seconds}s"},
+    {"key":"mental.warning.furyHelp","text":"Hostility and pressure broke self-control. Injuries and deaths are still real."},
+    {
+      "key": "mental.targets.humansAnimals",
+      "text": "humans and animals"
+    },
+    {
+      "key": "building.MemoryHall.name",
+      "text": "Hall of Memories"
+    },
+    {
+      "key": "building.MemoryHall.short",
+      "text": "MEMORIES"
+    },
+    {
+      "key": "building.MemoryHall.description",
+      "text": "Preserves portraits and relics of the dead. Loot returns only with survivors; heroes never resurrect."
+    },
+    {
+      "key": "building.MemoryHall.function",
+      "text": "Memories and recovered equipment"
+    },
+    {
+      "key": "mortality.cause.unknown",
+      "text": "Cause not recorded in the previous campaign."
+    },
+    {
+      "key": "mortality.cause.fatal",
+      "text": "Fatal combat wounds."
+    },
+    {
+      "key": "mortality.cause.hemorrhage",
+      "text": "Uncontrolled hemorrhage."
+    },
+    {
+      "key": "mortality.cause.bleedOut",
+      "text": "Bled out before returning."
+    },
+    {
+      "key": "mortality.cause.friendlyFire",
+      "text": "Wounded by an ally in Fury."
+    },
+    {
+      "key": "mortality.cause.special",
+      "text": "Irreversible special mission defeat."
+    },
+    {
+      "key": "mortality.cause.annihilation",
+      "text": "Team annihilation."
+    },
+    {
+      "key": "mortality.died",
+      "text": "{name} died. The bond cannot be restored."
+    },
+    {
+      "key": "mortality.critical",
+      "text": "NEAR DEATH • {name} • {seconds}s to return"
+    },
+    {
+      "key": "mortality.criticalHelp",
+      "text": "Still alive. End the mission before they bleed out; death is permanent."
+    },
+    {
+      "key": "mortality.bleeding",
+      "text": "Bleeding"
+    },
+    {
+      "key": "mortality.unarmed",
+      "text": "Cannot grip • fighting unarmed"
+    },
+    {
+      "key": "mental.refusesKill",
+      "text": "{name} cannot strike {target}. Their personal restriction prevents the attack."
+    },
+    {
+      "key": "mental.stateChanged",
+      "text": "{name} is {state}. Their efficiency changed during the mission."
+    },
+    {
+      "key": "mental.mourning",
+      "text": "Mourning {count} companion(s) on floor {floor}."
+    },
+    {
+      "key": "mental.leaveAfterDeath",
+      "text": "Protests the group's losses and asks to leave. Needs to regain trust and safety."
+    },
+    {
+      "key": "mental.ethics",
+      "text": "Cannot kill: {targets} • crisis tolerance {tolerance}/100"
+    },
+    {
+      "key": "mental.targets.humans",
+      "text": "humans"
+    },
+    {
+      "key": "mental.targets.animals",
+      "text": "animals"
+    },
+    {
+      "key": "mental.targets.all",
+      "text": "any target"
+    },
+    {
+      "key": "mental.targets.none",
+      "text": "no known restriction"
+    },
+    {
+      "key": "memorial.title",
+      "text": "HALL OF MEMORIES"
+    },
+    {
+      "key": "memorial.subtitle",
+      "text": "People who departed. Bonds that remain."
+    },
+    {
+      "key": "memorial.close",
+      "text": "Return to base"
+    },
+    {
+      "key": "memorial.open",
+      "text": "View memories and loot"
+    },
+    {
+      "key": "memorial.empty",
+      "text": "No names are engraved here. May it stay that way."
+    },
+    {
+      "key": "memorial.filter.all",
+      "text": "All"
+    },
+    {
+      "key": "memorial.filter.loot",
+      "text": "With loot"
+    },
+    {
+      "key": "memorial.filter.lost",
+      "text": "Annihilated"
+    },
+    {
+      "key": "memorial.filter.search",
+      "text": "Search name or team"
+    },
+    {
+      "key": "memorial.previous",
+      "text": "Previous"
+    },
+    {
+      "key": "memorial.next",
+      "text": "Next"
+    },
+    {
+      "key": "memorial.team.unknown",
+      "text": "Team not recorded"
+    },
+    {
+      "key": "memorial.date.unknown",
+      "text": "Date not recorded"
+    },
+    {
+      "key": "memorial.metadata",
+      "text": "★{stars} • {class}\nFloor {floor} • day {day}\n{team}\n{date}"
+    },
+    {
+      "key": "memorial.model",
+      "text": "View 3D model"
+    },
+    {
+      "key": "memorial.portrait",
+      "text": "View card portrait"
+    },
+    {
+      "key": "memorial.tribute",
+      "text": "Pay tribute"
+    },
+    {
+      "key": "memorial.tributeText",
+      "text": "We keep {relic}. {name} is not a resource returned by the Tower, but a person whose story stays with us."
+    },
+    {
+      "key": "memorial.tributeClose",
+      "text": "Keep this memory"
+    },
+    {
+      "key": "memorial.collect",
+      "text": "Collect equipment"
+    },
+    {
+      "key": "memorial.collect.carrier",
+      "text": "Receive from survivor"
+    },
+    {
+      "key": "memorial.collect.unavailable",
+      "text": "This equipment is not available for collection."
+    },
+    {
+      "key": "memorial.collect.hallRequired",
+      "text": "Build the Hall of Memories or receive the equipment from the survivor who brought it back."
+    },
+    {
+      "key": "memorial.collect.success",
+      "text": "{count} item(s) collected. Death remains permanent."
+    },
+    {
+      "key": "memorial.items",
+      "text": "Equipment • {count} item(s)"
+    },
+    {
+      "key": "memorial.state.pending",
+      "text": "Brought back by a survivor • awaiting collection"
+    },
+    {
+      "key": "memorial.state.collected",
+      "text": "Equipment already collected"
+    },
+    {
+      "key": "memorial.state.lost",
+      "text": "Team annihilated • equipment lost forever"
+    },
+    {
+      "key": "memorial.state.legacy",
+      "text": "Old record • inventory preserved without retroactive loss"
+    },
+    {
+      "key": "memorial.hallPending",
+      "text": "Build the Hall to pay tribute. Equipment brought by survivors can be received here."
+    },
+    {
+      "key": "memorial.relic.hammer.name",
+      "text": "Craft hammer"
+    },
+    {
+      "key": "memorial.relic.hammer.description",
+      "text": "Marks on the handle recall {name}'s patient work. A relic, not usable equipment."
+    },
+    {
+      "key": "memorial.relic.carving.name",
+      "text": "Small wooden carving"
+    },
+    {
+      "key": "memorial.relic.carving.description",
+      "text": "{name} carved this between tasks. Preserves a memory without combat bonuses."
+    },
+    {
+      "key": "memorial.relic.cup.name",
+      "text": "Ceramic cup"
+    },
+    {
+      "key": "memorial.relic.cup.description",
+      "text": "The cup that accompanied meals prepared by {name}. A memento of their life."
+    },
+    {
+      "key": "memorial.relic.seedPouch.name",
+      "text": "Seed pouch"
+    },
+    {
+      "key": "memorial.relic.seedPouch.description",
+      "text": "{name} kept the promise of another harvest here. Not a consumable."
+    },
+    {
+      "key": "memorial.relic.weapon.name",
+      "text": "Engraved grip"
+    },
+    {
+      "key": "memorial.relic.weapon.description",
+      "text": "A memory of how {name} held their weapon. Equipment is collected separately."
+    },
+    {
+      "key": "memorial.relic.doll.name",
+      "text": "Cloth doll"
+    },
+    {
+      "key": "memorial.relic.doll.description",
+      "text": "A little companion {name} brought from their former life. A personal memento without bonuses."
+    },
+    {
+      "key": "memorial.relic.notebook.name",
+      "text": "Notebook of discoveries"
+    },
+    {
+      "key": "memorial.relic.notebook.description",
+      "text": "Unfinished questions and notes by {name}. Does not teach skills; preserves a memory."
+    },
+    {
+      "key": "memorial.relic.pendant.name",
+      "text": "Worn pendant"
+    },
+    {
+      "key": "memorial.relic.pendant.description",
+      "text": "{name}'s pendant lost its shine, not its meaning. A relic without attribute bonuses."
+    }
+  ]
+}

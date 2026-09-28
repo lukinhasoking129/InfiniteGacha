@@ -6,6 +6,11 @@ public static partial class MissionSimulation
     static void Timers(MissionRun run, CombatUnit unit, float dt)
     {
         if (unit == null || unit.dead) return;
+        if (MortalityRules.Enabled(run))
+        {
+            MortalityRules.EnforceInjury(run, unit);
+            MissionMentalRules.UpdateState(run, unit);
+        }
         unit.attackCooldown = Math.Max(0, unit.attackCooldown - dt);
         unit.skillCooldown = Math.Max(0, unit.skillCooldown - dt);
         unit.guardTime = Math.Max(0, unit.guardTime - dt);
@@ -45,6 +50,13 @@ public static partial class MissionSimulation
             unit.bleedOutTime = Math.Max(0, unit.bleedOutTime - dt);
             if (unit.bleedOutTime <= 0)
             {
+                if (MortalityRules.Enabled(run))
+                {
+                    MortalityRules.MarkDead(run, unit, unit.fatalCause == HeroDeathCause.Hemorrhage || unit.fatalCause == HeroDeathCause.FriendlyFire ?
+                        unit.fatalCause : HeroDeathCause.BleedOut);
+                    run.lastEvent = GameText.GetSource("mortality.died", GameText.Arg("name", unit.name));
+                    return;
+                }
                 unit.dead = true;
                 unit.nearDeath = false;
                 unit.bleeding = false;
@@ -65,7 +77,11 @@ public static partial class MissionSimulation
                 if (unit.hp <= 0)
                 {
                     if (unit.enemy) { unit.dead = true; run.lastEvent = unit.name + " sucumbiu à hemorragia."; }
-                    else EnterNearDeath(run, unit, 0);
+                    else
+                    {
+                        if (MortalityRules.Enabled(run)) unit.fatalCause = HeroDeathCause.Hemorrhage;
+                        EnterNearDeath(run, unit, 0);
+                    }
                 }
             }
         }
@@ -123,6 +139,7 @@ public static partial class MissionSimulation
     {
         if (target == null || target.hp <= 0 || attacker.attackCooldown > 0 || Distance(attacker, target) > EffectiveRange(run, attacker) ||
             !attacker.enemy && attacker.energy < 4f) return;
+        if (!MissionMentalRules.BeforeStrike(run, attacker, target)) return;
         if (!attacker.enemy) attacker.energy = Math.Max(0, attacker.energy - 4f);
         Hit(run, attacker, target, attacker.attack);
         if (!attacker.enemy)
@@ -182,10 +199,12 @@ public static partial class MissionSimulation
     static void Hit(MissionRun run, CombatUnit attacker, CombatUnit victim, int power)
     {
         if (victim.hp <= 0) return;
+        if (MortalityRules.Enabled(run) && (attacker.dead || attacker.nearDeath ||
+            !MissionMentalRules.BeforeStrike(run, attacker, victim))) return;
         if (attacker.specialEffectId == "flame" || attacker.specialEffectId == "frost" || attacker.specialEffectId == "lightning")
             power += Math.Max(1, attacker.specialEffectPower);
         power = ModifiedPower(run, attacker, power);
-        int defense = victim.defense + BattlefieldRules.DefenseBonus(run.battlefield);
+        int defense = (int)Math.Round(victim.defense * MissionMentalRules.WorseningFactor(run, victim)) + BattlefieldRules.DefenseBonus(run.battlefield);
         if (attacker.elevation > victim.elevation + 0.55f) power = power * 115 / 100;
         else if (victim.elevation > attacker.elevation + 0.55f) power = power * 88 / 100;
         // A damaged/old checkpoint could temporarily restore defense before the
@@ -209,6 +228,11 @@ public static partial class MissionSimulation
             if (victim.hasComposure) sanityLoss *= 0.52f;
             if (victim.hasColdBlood) sanityLoss *= 0.72f;
             victim.sanity = Math.Max(victim.hasMentalAnchor && victim.hp > 0 ? 12f : 0f, victim.sanity - sanityLoss);
+            if (MortalityRules.Enabled(run))
+            {
+                if (damage >= victim.maxHp / 3) victim.crisisMoments++;
+                MissionMentalRules.UpdateState(run, victim);
+            }
         }
         victim.injuryHitCount++;
         MissionConsumableState shattered = CargoItemRules.TryBreakFromImpact(run, victim, damage);
@@ -250,7 +274,11 @@ public static partial class MissionSimulation
                     run.meatCollected += 1;
                 }
             }
-            else EnterNearDeath(run, victim, Math.Max(0, damage - before));
+            else
+            {
+                if (MortalityRules.Enabled(run)) victim.fatalCause = attacker.enemy ? HeroDeathCause.FatalWound : HeroDeathCause.FriendlyFire;
+                EnterNearDeath(run, victim, Math.Max(0, damage - before));
+            }
         }
     }
 

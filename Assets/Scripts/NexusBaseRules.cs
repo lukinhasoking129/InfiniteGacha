@@ -31,7 +31,8 @@ public enum NexusBuildingType
     // v0.39 addition. Append-only because saves serialize enum integers.
     AdvancementHall,
     // Stable, string-addressed content definitions; legacy numeric IDs never move.
-    Custom
+    Custom,
+    MemoryHall
 }
 
 public enum WorkshopDepartment { General, Blacksmithing, Carpentry, Armory }

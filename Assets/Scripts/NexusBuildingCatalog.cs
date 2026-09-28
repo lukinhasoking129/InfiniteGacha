@@ -111,6 +111,8 @@ public sealed class NexusBuildingDefinition
                 return "Invocações • bônus de raridade do portal Nível " + level;
             case NexusBuildingType.Temple:
                 return "Síntese • transferência e chances melhoradas no Nível " + level;
+            case NexusBuildingType.MemoryHall:
+                return GameText.Get("building.MemoryHall.function");
             case NexusBuildingType.AdvancementHall:
                 return "Avanço estelar • prepara catalisadores e heróis até ★" + Math.Min(7, level + 1);
             case NexusBuildingType.TowerGate:

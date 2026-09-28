@@ -103,10 +103,11 @@ public sealed partial class NexusNavigationUI
         deathOutline.effectColor = new Color(0.65f, 0.20f, 0.26f, 1); deathOutline.effectDistance = new Vector2(3, -3);
         Text deathTitle = Label(deathPanel, "Title", "ISEL • REGISTRO DOS QUE RETORNARAM À DEUSA", 0.05f, 0.84f, 0.95f, 0.96f, 19, TextAnchor.MiddleCenter);
         deathTitle.fontStyle = FontStyle.Bold;
-        deathNoticeText = Label(deathPanel, "Message", "", 0.07f, 0.20f, 0.93f, 0.82f, 16, TextAnchor.MiddleCenter);
+        deathNoticeText = Label(deathPanel, "Message", "", 0.07f, 0.31f, 0.93f, 0.82f, 16, TextAnchor.MiddleCenter);
         deathNoticeText.resizeTextForBestFit = true; deathNoticeText.resizeTextMinSize = 11; deathNoticeText.resizeTextMaxSize = 16;
         Button(deathPanel, "Close", "PRESERVAR MEMÓRIA E FECHAR", 0.27f, 0.055f, 0.73f, 0.16f, () => deathNoticePanel.SetActive(false));
         deathNoticePanel.SetActive(false);
+        Button(deathPanel, "OpenMemorial", GameText.Get("memorial.open"), 0.12f, 0.17f, 0.88f, 0.27f, OpenMemorialHall);
         BuildNexusBase(panel);
         BuildSynthesisChamber(canvas);
         nexusLegacyAdminRoot.SetActive(false);

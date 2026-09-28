@@ -142,6 +142,7 @@ public static class GameSaveService
         var save = new GameSaveData
         {
             saveVersion = CurrentSaveVersion,
+            mortalityRulesVersion = IsValidationSession ? 0 : MortalityRules.CurrentVersion,
             gems = BalanceCatalog.Economy.startingGems,
             gold = BalanceCatalog.Economy.startingGold,
             randomState = CreateSeed(),

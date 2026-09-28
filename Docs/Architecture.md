@@ -232,3 +232,42 @@ reconstrói pelo catálogo v1 imutável (manter v1 quando houver v2). Texto de r
 persistido usa GameText.GetSource, PT-BR; texto exibido das cenas usa GameText.Get.
 Locale não altera pessoas/registros. A forma da escultura ainda é o asset
 existente; nomes e narrativa novos não entram na operação numerada legada.
+
+## v0.57 — Mortalidade e arquivo histórico
+
+```text
+MissionRun (versão de regra própria)
+  ├─ dano → sangramento/lesão → quase-morte com prazo lógico → morte definitiva
+  ├─ WitnessDeath → sanidade/Compostura → Desespero ou conflito/Fúria
+  └─ CampaignRules.SettleMission
+       ├─ sobreviventes a tempo → restauração física existente + luto persistente
+       └─ MemorialRules → HeroMemorialRecord (snapshot + relíquia + custódia)
+                            ├─ com sobrevivente → recolhimento explícito
+                            └─ aniquilação → espólio irrecuperável
+```
+
+MortalityRules/MissionMentalRules são domínio. Nada na interface, áudio, data UTC
+ou renderer determina se a unidade morre. Eventos P02 de morte/quase-morte seguem
+as transições reais. Tolerância e aversão usam seed local, não RNG da campanha.
+O relógio de sangramento/esvaimento continua sendo o da simulação.
+
+HeroMemorialRecord preserva o HeroInstance histórico; não é herói recrutável.
+Equipamentos/bolsa/doses em custódia saem do inventário comum; recolhimento devolve
+cópias com IDs originais, uma única vez. Memória permanece imutável mesmo se o
+item recuperado for melhorado. Relíquia é lembrança sem bônus, não arma duplicada.
+Anulação de morte ou ressuscitar não são APIs do arquivo.
+
+Modal MemorialHallView aplica layout/tema na criação, não varre hierarquia por
+frame. Uma página tem até oito nomes; só um preview é mantido, liberado ao trocar
+registro, fechar ou desativar. MortalityHud lê o prazo sem modificar a missão.
+Música Mourning/Luto é solicitada via GameEventBus. MemorialTributeStarted fornece
+heroId/relicId para futuros ouvintes P17; MemorialEquipmentCollected fornece
+heroId/count. Ambos são structs e não controlam os resultados da simulação.
+
+Exceção controlada à recomendação P17 de não acrescentar campos em MissionRun:
+esta versão precisa distinguir regras antigas/novas. Somente os campos aditivos
+v057 são retirados do JSON usado no checksum das missões versão 0; versão 1 usa
+o estado completo. Golden P02 e replays novos são verificados separadamente,
+sem regravar referências históricas. Formato 42 impede um executável versão 41
+de ignorar custódia e recriar equipamento. Migração não retira itens de mortos
+legados; data/transportador desconhecidos ficam explicitamente desconhecidos.

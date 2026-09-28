@@ -1,0 +1,11 @@
+{
+  "date": "2026-09-28",
+  "validation": "SHA256 before/after; tests write only isolated validation sandboxes",
+  "primaryUnchanged": true,
+  "backupUnchanged": true,
+  "primarySha256": "6755A0D547ECFDBC5CD74F896278951401E5F28E4F3F3F495225C292DAC40E39",
+  "backupSha256": "9A47E07F26E40AE629FAF29F2235331F584CA70393C7764A0DFB35CE6DECD804",
+  "originalSaveFormat": 41,
+  "newSaveFormat": 42,
+  "migrationTest": "V057DomainChecks: read-only original copied to nonce sandbox, upgraded, saved and reloaded without changing the source"
+}

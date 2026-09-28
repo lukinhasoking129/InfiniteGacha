@@ -1,0 +1,300 @@
+{
+  "schemaVersion": 1,
+  "locale": "pt-BR",
+  "entries": [
+    {"key":"mental.warning.refusal","text":"RECUSA • {name} não consegue golpear esse alvo."},
+    {"key":"mental.warning.refusalHelp","text":"Escolha outro alvo ou função. A ordem do Mestre não apaga as convicções pessoais."},
+    {"key":"mental.warning.despair","text":"DESESPERO • {name} • eficiência reduzida em {penalty}%"},
+    {"key":"mental.warning.despairHelp","text":"A sanidade caiu demais. Mobilidade, ataque e defesa pioram; proteger a equipe importa."},
+    {"key":"mental.warning.fury","text":"FÚRIA • {name} pode ferir um aliado • {seconds}s"},
+    {"key":"mental.warning.furyHelp","text":"Hostilidade e pressão romperam o autocontrole. Os ferimentos e mortes continuam reais."},
+    {
+      "key": "mental.targets.humansAnimals",
+      "text": "humanos e animais"
+    },
+    {
+      "key": "building.MemoryHall.name",
+      "text": "Salão de Memórias"
+    },
+    {
+      "key": "building.MemoryHall.short",
+      "text": "MEMÓRIAS"
+    },
+    {
+      "key": "building.MemoryHall.description",
+      "text": "Preserva retratos e relíquias dos mortos. Espólio só retorna com sobreviventes; ninguém ressuscita."
+    },
+    {
+      "key": "building.MemoryHall.function",
+      "text": "Memórias e recolhimento de espólio"
+    },
+    {
+      "key": "mortality.cause.unknown",
+      "text": "Causa não registrada na campanha anterior."
+    },
+    {
+      "key": "mortality.cause.fatal",
+      "text": "Ferimentos fatais em combate."
+    },
+    {
+      "key": "mortality.cause.hemorrhage",
+      "text": "Hemorragia não contida."
+    },
+    {
+      "key": "mortality.cause.bleedOut",
+      "text": "A vida se esvaiu antes do retorno."
+    },
+    {
+      "key": "mortality.cause.friendlyFire",
+      "text": "Ferimentos causados por um aliado em Fúria."
+    },
+    {
+      "key": "mortality.cause.special",
+      "text": "Derrota irreversível de missão especial."
+    },
+    {
+      "key": "mortality.cause.annihilation",
+      "text": "Aniquilação da equipe."
+    },
+    {
+      "key": "mortality.died",
+      "text": "{name} morreu. O vínculo não pode ser restaurado."
+    },
+    {
+      "key": "mortality.critical",
+      "text": "QUASE-MORTE • {name} • {seconds}s para retornar"
+    },
+    {
+      "key": "mortality.criticalHelp",
+      "text": "Ainda vive. Encerre a missão antes do esvaimento; a morte é definitiva."
+    },
+    {
+      "key": "mortality.bleeding",
+      "text": "Sangrando"
+    },
+    {
+      "key": "mortality.unarmed",
+      "text": "Sem empunhadura • luta desarmada"
+    },
+    {
+      "key": "mental.refusesKill",
+      "text": "{name} não consegue golpear {target}. Sua restrição pessoal impede o ataque."
+    },
+    {
+      "key": "mental.stateChanged",
+      "text": "{name} está {state}. Sua eficiência mudou durante a missão."
+    },
+    {
+      "key": "mental.mourning",
+      "text": "Luto por {count} companheiro(s) no andar {floor}."
+    },
+    {
+      "key": "mental.leaveAfterDeath",
+      "text": "Protesta contra as perdas do grupo e pede para sair. Precisa recuperar confiança e segurança."
+    },
+    {
+      "key": "mental.ethics",
+      "text": "Não consegue matar: {targets} • tolerância a crises {tolerance}/100"
+    },
+    {
+      "key": "mental.targets.humans",
+      "text": "humanos"
+    },
+    {
+      "key": "mental.targets.animals",
+      "text": "animais"
+    },
+    {
+      "key": "mental.targets.all",
+      "text": "qualquer alvo"
+    },
+    {
+      "key": "mental.targets.none",
+      "text": "sem bloqueio conhecido"
+    },
+    {
+      "key": "memorial.title",
+      "text": "SALÃO DE MEMÓRIAS"
+    },
+    {
+      "key": "memorial.subtitle",
+      "text": "Pessoas que partiram. Vínculos que permanecem."
+    },
+    {
+      "key": "memorial.close",
+      "text": "Voltar à base"
+    },
+    {
+      "key": "memorial.open",
+      "text": "Ver memórias e espólio"
+    },
+    {
+      "key": "memorial.empty",
+      "text": "Nenhum nome foi gravado aqui. Que continue assim."
+    },
+    {
+      "key": "memorial.filter.all",
+      "text": "Todos"
+    },
+    {
+      "key": "memorial.filter.loot",
+      "text": "Com espólio"
+    },
+    {
+      "key": "memorial.filter.lost",
+      "text": "Aniquilados"
+    },
+    {
+      "key": "memorial.filter.search",
+      "text": "Buscar nome ou equipe"
+    },
+    {
+      "key": "memorial.previous",
+      "text": "Anterior"
+    },
+    {
+      "key": "memorial.next",
+      "text": "Próxima"
+    },
+    {
+      "key": "memorial.team.unknown",
+      "text": "Equipe não registrada"
+    },
+    {
+      "key": "memorial.date.unknown",
+      "text": "Data não registrada"
+    },
+    {
+      "key": "memorial.metadata",
+      "text": "★{stars} • {class}\nAndar {floor} • dia {day}\n{team}\n{date}"
+    },
+    {
+      "key": "memorial.model",
+      "text": "Ver modelo 3D"
+    },
+    {
+      "key": "memorial.portrait",
+      "text": "Ver retrato da carta"
+    },
+    {
+      "key": "memorial.tribute",
+      "text": "Prestar homenagem"
+    },
+    {
+      "key": "memorial.tributeText",
+      "text": "Guardamos {relic}. {name} não é um recurso devolvido pela Torre, mas uma pessoa cuja história continua conosco."
+    },
+    {
+      "key": "memorial.tributeClose",
+      "text": "Guardar esta lembrança"
+    },
+    {
+      "key": "memorial.collect",
+      "text": "Recolher espólio"
+    },
+    {
+      "key": "memorial.collect.carrier",
+      "text": "Receber do sobrevivente"
+    },
+    {
+      "key": "memorial.collect.unavailable",
+      "text": "Este espólio não está disponível para recolhimento."
+    },
+    {
+      "key": "memorial.collect.hallRequired",
+      "text": "Construa o Salão de Memórias ou receba o espólio do sobrevivente que o trouxe."
+    },
+    {
+      "key": "memorial.collect.success",
+      "text": "{count} item(ns) recolhido(s). A morte permanece definitiva."
+    },
+    {
+      "key": "memorial.items",
+      "text": "Espólio • {count} item(ns)"
+    },
+    {
+      "key": "memorial.state.pending",
+      "text": "Trazido por sobrevivente • aguardando recolhimento"
+    },
+    {
+      "key": "memorial.state.collected",
+      "text": "Espólio já recolhido"
+    },
+    {
+      "key": "memorial.state.lost",
+      "text": "Equipe aniquilada • equipamento perdido para sempre"
+    },
+    {
+      "key": "memorial.state.legacy",
+      "text": "Registro antigo • inventário preservado sem perda retroativa"
+    },
+    {
+      "key": "memorial.hallPending",
+      "text": "Construa o Salão para prestar homenagem. Espólio trazido por sobreviventes pode ser recebido aqui."
+    },
+    {
+      "key": "memorial.relic.hammer.name",
+      "text": "Martelo de ofício"
+    },
+    {
+      "key": "memorial.relic.hammer.description",
+      "text": "As marcas no cabo recordam o trabalho paciente de {name}. Uma relíquia, não equipamento utilizável."
+    },
+    {
+      "key": "memorial.relic.carving.name",
+      "text": "Pequena escultura de madeira"
+    },
+    {
+      "key": "memorial.relic.carving.description",
+      "text": "{name} talhou esta peça nos intervalos do ofício. Preserva uma lembrança, sem bônus de combate."
+    },
+    {
+      "key": "memorial.relic.cup.name",
+      "text": "Caneca de cerâmica"
+    },
+    {
+      "key": "memorial.relic.cup.description",
+      "text": "A caneca que acompanhava as refeições preparadas por {name}. Apenas uma lembrança de sua vida."
+    },
+    {
+      "key": "memorial.relic.seedPouch.name",
+      "text": "Bolsa de sementes"
+    },
+    {
+      "key": "memorial.relic.seedPouch.description",
+      "text": "{name} guardava aqui a promessa de uma próxima colheita. Não é um consumível."
+    },
+    {
+      "key": "memorial.relic.weapon.name",
+      "text": "Empunhadura gravada"
+    },
+    {
+      "key": "memorial.relic.weapon.description",
+      "text": "Uma lembrança do modo como {name} segurava a própria arma. O espólio é recolhido separadamente."
+    },
+    {
+      "key": "memorial.relic.doll.name",
+      "text": "Boneco de tecido"
+    },
+    {
+      "key": "memorial.relic.doll.description",
+      "text": "Uma pequena companhia que {name} trouxe de sua vida anterior. Recordação pessoal, sem bônus."
+    },
+    {
+      "key": "memorial.relic.notebook.name",
+      "text": "Caderno de descobertas"
+    },
+    {
+      "key": "memorial.relic.notebook.description",
+      "text": "Perguntas inacabadas e notas de {name}. Não ensina habilidades; preserva sua memória."
+    },
+    {
+      "key": "memorial.relic.pendant.name",
+      "text": "Pingente gasto"
+    },
+    {
+      "key": "memorial.relic.pendant.description",
+      "text": "O pingente de {name} perdeu o brilho, mas não o significado. Relíquia sem bônus de atributos."
+    }
+  ]
+}

@@ -118,6 +118,12 @@ public static partial class V054PlayModeChecks
         HeroSquadDuty duty = save.heroes[1].squadDuty;
         Click("Duty", "PartySlot_1");
         Check(save.heroes[1].squadDuty != duty, "Duty cannot be selected by pointer");
+        yield return null; // RefreshParty destroys/recreates its rows at the end of this frame.
+        // Verify editing, then restore the bot's original combat strategy through real UI.
+        // Keeping an arbitrary next role is not an equivalent regression fixture.
+        for (int choice=0; choice<Enum.GetValues(typeof(HeroSquadDuty)).Length && save.heroes[1].squadDuty!=duty; choice++)
+        { Click("Duty", "PartySlot_1"); yield return null; }
+        Check(save.heroes[1].squadDuty==duty,"Duty cannot be restored by pointer");
         CaptureSet(canvas, "03-party"); Click("FtueSecondary");
         yield return new WaitForSecondsRealtime(.3f);
         Check(guide.CurrentStep == FtueStep.FirstFloor, "Party confirmation failed");
@@ -139,9 +145,12 @@ public static partial class V054PlayModeChecks
             Click("FtueAction"); yield return new WaitForSecondsRealtime(.27f);
             if (guide.CurrentStep == FtueStep.Skill && FtueRules.DiscoveredSkill(save, out _) != null)
                 CaptureSet(canvas, "06-skill");
-            if (i % 4 == 3) { Click("FtueSecondary"); yield return null; }
+            if (guide.CurrentStep == FtueStep.Skill && i % 4 == 3) { Click("FtueSecondary"); yield return null; }
         }
-        Check(guide.CurrentStep == FtueStep.Social, "Real training could not develop any skill within starter resources");
+        // A skill may be learned on the last paid attempt; still acknowledge its actual notice.
+        if (guide.CurrentStep == FtueStep.Skill && FtueRules.DiscoveredSkill(save,out _)!=null)
+        { Click("FtueAction"); yield return new WaitForSecondsRealtime(.3f); }
+        Check(guide.CurrentStep == FtueStep.Social, "Real training/skill review could not complete within starter resources; step=" + guide.CurrentStep);
         Click("FtueAction"); yield return null; CaptureSet(canvas, "07-social"); Click("FtueSecondary");
         yield return new WaitForSecondsRealtime(.3f);
         for (int floor = 2; floor <= 4; floor++)
