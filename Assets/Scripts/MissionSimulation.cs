@@ -227,6 +227,7 @@ public sealed class MissionRun
     public bool isDailyMission;
     public bool isDailyDungeon;
     public bool isExplorationDungeon;
+    public DungeonRunState dungeon;
     public int explorationMilestoneFloor;
     public DailyDungeonType dailyDungeonType;
     public DailyDungeonDifficulty dailyDungeonDifficulty;

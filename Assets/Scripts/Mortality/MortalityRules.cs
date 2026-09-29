@@ -19,7 +19,7 @@ public static class MortalityRules
         unit.fatalCause = cause;
         if (!unit.enemy)
         {
-            if (Enabled(run)) MissionMentalRules.WitnessDeath(run, unit);
+            if (Enabled(run) && !DungeonActivityRules.SafeGathering(run)) MissionMentalRules.WitnessDeath(run, unit);
             GameEventBus.Publish(new HeroDied(run.floor, unit.id));
         }
     }

@@ -258,6 +258,9 @@ public static class MissionReplayRules
     {
         if (run == null) return 0;
         string json = JsonUtility.ToJson(run);
+        if (run.dungeon == null || run.dungeon.version <= 0)
+            json = json.Replace(",\"dungeon\":null", "")
+                .Replace(",\"dungeon\":{\"version\":0,\"rotationKey\":0,\"weekly\":false}", "");
         if (run.encounter == null || run.encounter.version <= 0) json = TowerChallengeRules.LegacyReplayJson(json);
         if (!MortalityRules.Enabled(run)) json = MortalityRules.LegacyChecksumJson(json);
         unchecked

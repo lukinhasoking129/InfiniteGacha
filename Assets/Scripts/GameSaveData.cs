@@ -15,13 +15,14 @@ public sealed class PartyPresetState
 [Serializable]
 public sealed class GameSaveData
 {
-    public const int LatestVersion = 44;
+    public const int LatestVersion = 45;
     public int saveVersion = LatestVersion;
     public int mortalityRulesVersion;
     // Additive base schema. Old replay fixtures stay on rules version zero.
     public SettlementState settlement;
     public int progressionRulesVersion;
     public ProgressionAccountState progression;
+    public DungeonAccountState dungeons;
     public List<HeroMemorialRecord> heroMemorials = new List<HeroMemorialRecord>();
     public GameAudioPreferences audioPreferences;
     public CombatPresentationPreferences combatPresentation;
@@ -157,6 +158,7 @@ public sealed class GameSaveData
     public void Upgrade()
     {
         int loadedVersion = saveVersion;
+        DungeonActivityRules.Normalize(this);
         if (audioPreferences != null) audioPreferences.Sanitize();
         if (string.IsNullOrWhiteSpace(uiLanguage)) uiLanguage = "pt-BR";
         if (!accessibilityInitialized) { accessibilitySubtitles = true; accessibilityInitialized = true; }

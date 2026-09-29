@@ -12,6 +12,7 @@ public static partial class MissionSimulation
             x = steeringX;
             z = steeringZ;
         }
+        DungeonGatheringMovement.AvoidCollector(run, unit, ref x, ref z);
         float dx = x - unit.x, dz = z - unit.z;
         float distance = (float)Math.Sqrt(dx * dx + dz * dz);
         if (distance < 0.03f) return;

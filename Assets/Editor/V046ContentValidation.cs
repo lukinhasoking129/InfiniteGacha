@@ -345,7 +345,7 @@ public sealed class V046ContentBuildGate : IPreprocessBuildWithReport
 public sealed class V046ContentBrowser : EditorWindow
 {
     static readonly string[] Files = { "buildings.json", "skill-combinations.json", "skill-tags.json",
-        "materials.json", "equipment-taxonomy.json", "hero-classes.json", "mission-content.json", "balance.json", "progression.json" };
+        "materials.json", "equipment-taxonomy.json", "hero-classes.json", "mission-content.json", "balance.json", "progression.json", "dungeons.json" };
     int selected;
     Vector2 scroll;
     string draft;

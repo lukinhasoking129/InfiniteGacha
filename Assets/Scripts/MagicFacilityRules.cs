@@ -109,6 +109,8 @@ public static class MagicFacilityRules
     {
         preview = Preview(save, request);
         if (save == null || request == null) { message = "Fórmula inválida."; return false; }
+        if (request.primaryMaterial == RankedMaterialKind.AdventStone || request.catalyst == RankedMaterialKind.AdventStone)
+        { message = DungeonText.Source("adventFuture"); return false; }
         if (save.activeMission != null) { message = "Retorne da missão antes de operar o laboratório."; return false; }
         if (preview.facilityLevel <= 0) { message = "Construa o Laboratório de Alquimia ou o Salão Mágico."; return false; }
         if (save.gold < preview.goldCost) { message = "Faltam " + (preview.goldCost - save.gold) + " ouro."; return false; }

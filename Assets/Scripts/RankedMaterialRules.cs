@@ -12,7 +12,7 @@ public enum RankedMaterialKind
     // Append-only progression catalysts found primarily in exploration
     // dungeons. They are distinct materials, not alternate ranks of one item.
     AdvancementStoneLow, AdvancementStoneMid, AdvancementStoneHigh,
-    SpiritStoneBasic, EvolutionStoneIntermediate
+    SpiritStoneBasic, EvolutionStoneIntermediate, AdventStone, UncutJewel
 }
 
 [Serializable]
@@ -25,6 +25,7 @@ public sealed class RankedMaterialInstance
     public EquipmentRankModifier rankModifier;
     public int quantity = 1;
     public string origin;
+    public bool reservedForFutureUse;
 }
 
 /// <summary>
@@ -65,6 +66,7 @@ public static class RankedMaterialRules
             if (!merged.TryGetValue(old.kind, out RankedMaterialInstance item))
             {
                 item = Create(old.kind, 0, old.origin);
+                item.reservedForFutureUse = old.kind == RankedMaterialKind.AdventStone;
                 merged.Add(old.kind, item);
             }
             item.quantity += Math.Max(0, old.quantity);
@@ -145,6 +147,7 @@ public static class RankedMaterialRules
     public static bool TryConsume(GameSaveData save, RankedMaterialKind kind, EquipmentRank minimumRank, int quantity,
         out string message)
     {
+        if (kind == RankedMaterialKind.AdventStone) { message = DungeonText.Source("adventFuture"); return false; }
         quantity = Math.Max(1, quantity);
         int available = Count(save, kind, minimumRank);
         if (available < quantity)
@@ -263,7 +266,8 @@ public static class RankedMaterialRules
         return new RankedMaterialInstance
         {
             instanceId = Id(kind), kind = kind, displayName = Name(kind), rank = FixedRank(kind),
-            rankModifier = FixedModifier(kind), origin = origin, quantity = quantity
+            rankModifier = FixedModifier(kind), origin = origin, quantity = quantity,
+            reservedForFutureUse = kind == RankedMaterialKind.AdventStone
         };
     }
 

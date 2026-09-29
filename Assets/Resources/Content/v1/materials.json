@@ -173,7 +173,9 @@
             "attributeStone": false
         },
         { "id": "SpiritStoneBasic", "nameKey": "material.SpiritStoneBasic.name", "name": "Pedra do Espírito básica", "legacyKind": 19, "rank": 2, "modifier": 0, "attributeStone": false },
-        { "id": "EvolutionStoneIntermediate", "nameKey": "material.EvolutionStoneIntermediate.name", "name": "Pedra de Evolução Intermediária", "legacyKind": 20, "rank": 3, "modifier": 0, "attributeStone": false }
+        { "id": "EvolutionStoneIntermediate", "nameKey": "material.EvolutionStoneIntermediate.name", "name": "Pedra de Evolução Intermediária", "legacyKind": 20, "rank": 3, "modifier": 0, "attributeStone": false },
+        { "id": "AdventStone", "nameKey": "material.AdventStone.name", "name": "Pedra de Advento", "legacyKind": 21, "rank": 3, "modifier": 0, "attributeStone": false },
+        { "id": "UncutJewel", "nameKey": "material.UncutJewel.name", "name": "Joia Bruta", "legacyKind": 22, "rank": 2, "modifier": 0, "attributeStone": false }
     ],
     "rewardOrder": [
         5,

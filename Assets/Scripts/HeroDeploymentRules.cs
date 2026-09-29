@@ -98,6 +98,7 @@ public static class HeroDeploymentRules
 
     public static bool IsTeamLocked(GameSaveData save, int teamIndex, out string reason)
     {
+        if (DungeonActivityRules.TeamReserved(save, teamIndex)) { reason = DungeonText.Source("reserved"); return true; }
         ResolveAllTeamControl(save);
         PartyPresetState preset = Preset(save, teamIndex);
         if (preset != null && preset.outOfControl)

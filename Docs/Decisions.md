@@ -685,3 +685,63 @@ Estas entradas são **proposta — aguardando aprovação do dono**; não consti
 - **Decisão:** nenhuma dependência nova; telas com Layout Groups/safe area e
   ações por botão. Android/iOS [não validado em dispositivo]. Arte protegida
   fica em pedido gráfico separado; não alegar acabamento final de construção.
+
+## 2026-09-29 — v0.61.0 / P06 dungeons e exploração
+
+- **Decisão:** branch `feat/dungeons-v061`, checkpoint
+  `checkpoint/dungeons-before-v061-20260929` no commit f3f97b0 (v0.60.0).
+  Alterações preexistentes em InputManager, GEMAS e capturas históricas não
+  fazem parte desta entrega.
+- **Decisão:** envelope 44→45, estado aditivo de dungeons versão 1. Necessário
+  para impedir que binários anteriores eliminem a nova Pedra de Advento.
+  Instalação da coorte só na campanha real; missões ativas e replays antigos
+  conservam suas regras e hashes. Materiais/níveis/moedas não são recalculados.
+  O objeto vazio versão 0 serializado pela JsonUtility também é reconhecido
+  como legado; estados preenchidos/futuros nunca são sobrescritos por instalação.
+- **Decisão:** rotações por UTC, diária 00:00 e semanal segunda-feira 00:00.
+  Relógio injetável nos testes; high-water persistido impede retrocesso.
+  Stopwatch complementa UTC durante a sessão. Sem servidor, avanço fraudulento
+  do relógio não é integralmente impedido: não alegar anticheat offline completo.
+- **Decisão:** na coorte nova, morrer em diária/semanal retorna vivo à base.
+  É exceção explícita do pedido atual, não resgate da Torre/contratos/especiais.
+  Só cargas depositadas são recebidas; undeposited carry permanece perdida.
+- **Decisão:** farm abstrato por grupo, sem uma segunda simulação de combate:
+  quinze minutos por ciclo, até oito horas acumuladas. Roster fixo reservado,
+  ofícios conservados, recusa para o farm; outro grupo pode jogar a Torre.
+  Gemas compartilhadas com a diária: teto quatro por dia; semanal vinte por
+  semana, repetível para materiais. Alternativa descartada: gemas ilimitadas
+  por reabrir a coleta ou trocar o grupo. Valores em JSON versionado.
+- **Decisão:** exploração autônoma substitui o acesso à exploração ativa para
+  novas entradas da coorte 1; snapshots existentes continuam jogáveis. Uma
+  viagem por marco de dez andares, mesmo com retorno vazio. Carteiras por herói
+  entram em escrow; saldo não gasto é devolvido. Foco não garante recompensa.
+  Trinta minutos máximos iniciais, +3 por informação, teto 120; mínimo cinco.
+  Regiões adjacentes se ligam a pé: dez minutos por travessia no modelo abstrato.
+- **Decisão:** masmorras internas têm chance de descoberta e conclusão;
+  tesouro inclui ouro/gemas/equipamento e uma Pedra de Advento por conclusão.
+  Pedra C fixa, persistida e marcada para uso futuro, sem poder ou efeito
+  inventado. Não consumível na fabricação/alquimia/avanço nesta versão.
+- **Decisão:** recompensas integrais de replays da Torre são preservadas,
+  conforme requisito explícito. Isso mantém farm repetível de gemas na Torre;
+  a escassez global não pode ser certificada apenas pelo limite das dungeons.
+  Registrar o conflito econômico, sem reduzir silenciosamente recompensas.
+- **Decisão:** nenhuma dependência nem arte nova. UI por Layout Groups e safe
+  area, mouse/toque simulado. Android/iOS [não validado em dispositivo].
+- **Decisão:** a coleta da coorte 1 tem layout próprio dentro de 60×44 m;
+  não herda o centro/obstáculos de um andar da Torre maior. Portal, spawn e
+  depósitos ficam livres de obstáculos por construção determinística. Causa
+  medida da falha anterior: centro (34, -17,5), fora do chão cuja metade é 30 m.
+  Teste em cena usa NavMesh real e coleta até a vitória; não testa balanceamento.
+  Alternativa descartada: apenas relaxar a verificação de navegação.
+- **Decisão de teste:** o bot com NavMesh real avança dez ticks por frame,
+  sem mudar o tempo do jogo. O cache nativo usa o relógio de frames da Unity;
+  rodar 18.000 ticks numa única chamada congela sua expiração e não representa
+  gameplay em cena. A condição de vitória/entrega permanece obrigatória, com
+  retorno e crédito conferidos por botão real. O HUD recebe o estado terminal
+  antes do raycast. Os bots de domínio continuam inteiramente headless.
+- **Decisão:** diagnosticado travamento real entre coletores em direções
+  opostas, ambos vivos/com energia, a 0,8 m um do outro (14/20 entregas).
+  Coorte de coleta 1 ganha desvio lateral local, validado contra NavMesh e
+  obstáculos. Não há teleporte: o mesmo limite de velocidade continua aplicado.
+  Movimento da Torre/snapshots antigos não é alterado. Alternativa descartada:
+  desligar a colisão entre heróis ou aceitar o teste incompleto.

@@ -113,6 +113,7 @@ public static class DailyDungeonRules
         var candidates = new List<RankedMaterialKind>();
         foreach (RankedMaterialKind kind in Enum.GetValues(typeof(RankedMaterialKind)))
         {
+            if ((int)kind >= 21) continue; // New treasures must never alter historical daily tables.
             if (kind == RankedMaterialKind.RawMeat) continue;
             int rank = (int)RankedMaterialRules.FixedRank(kind);
             if (rank >= minimum && rank <= maximum) candidates.Add(kind);

@@ -144,6 +144,14 @@ public static class GameText
             if (extra.entries != null) entries.AddRange(extra.entries);
             document.entries = entries.ToArray();
         }
+        TextAsset dungeon = Resources.Load<TextAsset>("Localization/Dungeons/" + requestedLocale);
+        if (document != null && dungeon != null)
+        {
+            var extra = JsonUtility.FromJson<StringTableDocument>(dungeon.text);
+            var entries = new List<StringTableEntry>(document.entries);
+            if (extra.entries != null) entries.AddRange(extra.entries);
+            document.entries = entries.ToArray();
+        }
         return document;
     }
 

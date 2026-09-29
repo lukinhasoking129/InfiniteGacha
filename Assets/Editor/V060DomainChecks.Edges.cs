@@ -38,6 +38,6 @@ public static partial class V060DomainChecks
         }
         finally{GameEventBus.Unsubscribe(observer);}
         var old=JsonUtility.FromJson<GameSaveData>("{\"saveVersion\":43,\"gems\":147,\"gold\":2971,\"heroes\":[],\"equipmentInventory\":[]}");
-        old.Upgrade();Check(old.saveVersion==44 && old.gems==147 && old.gold==2971,"v43 to v44 migration lost currency");
+        old.Upgrade();Check(old.saveVersion==GameSaveData.LatestVersion && old.gems==147 && old.gold==2971,"v43 to current format migration lost currency");
     }
 }

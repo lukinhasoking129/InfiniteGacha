@@ -295,7 +295,8 @@ public static class TowerRules
         if (record == null) return "Nenhum relatório disponível para este andar.";
         bool replay = record.clears > 0 || save != null && floor <= save.highestTowerFloor;
         bool special = IsSpecialMissionFloor(save, floor);
-        bool objectiveKnown = replay || record.hasLinkedObjective || special || NexusResearchRules.DungeonIntelFacts(save) >= 1;
+        bool expeditionIntel = DungeonActivityRules.Enabled(save) && save.dungeons.informedFloors.Contains(floor);
+        bool objectiveKnown = replay || record.hasLinkedObjective || special || expeditionIntel || NexusResearchRules.DungeonIntelFacts(save) >= 1;
         int knownConditions = CountBits(record.knownConditionMask);
         int knownEnemies = CountBits(record.knownEnemyMask);
         var result = new StringBuilder();

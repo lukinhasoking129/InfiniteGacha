@@ -66,6 +66,7 @@ public static class NexusTrainingRules
 
     public static bool CanTrainAssigned(GameSaveData save, HeroInstance hero, out string reason)
     {
+        if (hero != null && DungeonActivityRules.IsReserved(save, hero.instanceId)) { reason = DungeonText.Source("reserved"); return false; }
         if (save == null) { reason = "Dados indisponíveis"; return false; }
         Ensure(save);
         if (hero == null || !save.nexusTrainingHeroIds.Contains(hero.instanceId))
@@ -83,6 +84,7 @@ public static class NexusTrainingRules
 
     public static bool CanAssign(GameSaveData save, HeroInstance hero, out string reason)
     {
+        if (hero != null && DungeonActivityRules.IsReserved(save, hero.instanceId)) { reason = DungeonText.Source("reserved"); return false; }
         if (save == null) { reason = "Dados indisponíveis"; return false; }
         Ensure(save);
         if (save.activeMission != null) { reason = "Missão em andamento"; return false; }

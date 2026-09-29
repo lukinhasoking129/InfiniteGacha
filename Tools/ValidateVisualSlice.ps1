@@ -1,4 +1,4 @@
-param([string]$Unity='C:/Program Files/Unity/Hub/Editor/2022.3.62f3/Editor/Unity.exe',[string]$Version='0.60.0',[switch]$SkipBuild,[switch]$RetryFailed,[switch]$ResumePassed,[switch]$BaseOnly)
+param([string]$Unity='C:/Program Files/Unity/Hub/Editor/2022.3.62f3/Editor/Unity.exe',[string]$Version='0.61.0',[switch]$SkipBuild,[switch]$RetryFailed,[switch]$ResumePassed,[switch]$BaseOnly,[switch]$DungeonsOnly)
 $ErrorActionPreference='Stop'
 $projectRoot=[IO.Path]::GetFullPath((Join-Path $PSScriptRoot '..'))
 $logPrefix='v'+$Version.Replace('.','')
@@ -7,7 +7,7 @@ $results=[Collections.Generic.List[object]]::new()
 if($ResumePassed) {
     if($RetryFailed){throw 'Use ResumePassed or RetryFailed, not both.'}
     $resumeFile=Join-Path $projectRoot "Docs/$Version/suite-results.json"
-    $forceRepeat=@('V0454GoldenMasterChecks.RunBatch','V047LocalizationChecks.RunBatch','V0453RepositoryChecks.RunBatch','V055DomainChecks.RunBatch','V055PlayModeChecks.RunBatch','V056DomainChecks.RunBatch','V057DomainChecks.RunBatch','V057PlayModeChecks.RunBatch','V058DomainChecks.RunBatch','V058PlayModeChecks.RunBatch','V059DomainChecks.RunBatch','V059PlayModeChecks.RunBatch','V060DomainChecks.RunBatch','V060PlayModeChecks.RunBatch','V054HeadlessChecks.RunProgressionBatch','ModularCharacterChecks.Batch','InfiniteGachaBuild.BuildWindowsBatch')
+    $forceRepeat=@('V0454GoldenMasterChecks.RunBatch','V047LocalizationChecks.RunBatch','V0453RepositoryChecks.RunBatch','V055DomainChecks.RunBatch','V055PlayModeChecks.RunBatch','V056DomainChecks.RunBatch','V057DomainChecks.RunBatch','V057PlayModeChecks.RunBatch','V058DomainChecks.RunBatch','V058PlayModeChecks.RunBatch','V059DomainChecks.RunBatch','V059PlayModeChecks.RunBatch','V060DomainChecks.RunBatch','V060PlayModeChecks.RunBatch','V061DomainChecks.RunBatch','V061PlayModeChecks.RunBatch','V054HeadlessChecks.RunProgressionBatch','ModularCharacterChecks.Batch','InfiniteGachaBuild.BuildWindowsBatch')
     if(Test-Path -LiteralPath $resumeFile) {
         foreach($saved in (ConvertFrom-Json -InputObject (Get-Content -LiteralPath $resumeFile -Raw))) {
             if($saved.ExitCode -eq 0 -and $saved.Method -notin $forceRepeat){$results.Add($saved)}
@@ -33,6 +33,24 @@ function Invoke-UnityCheck([string]$Method,[string]$LogName,[string]$Extra='') {
     $results.Add([pscustomobject]@{Method=$Method;ExitCode=$code;Log=$log})
     $results | ConvertTo-Json | Set-Content -LiteralPath (Join-Path $projectRoot "Docs/$Version/suite-results.json") -Encoding utf8
     Write-Output "$Method : exit $code"
+}
+if($DungeonsOnly) {
+    if($ResumePassed -or $RetryFailed -or $BaseOnly){throw 'DungeonsOnly cannot be combined with other resume modes.'}
+    $methods=@('V0454GoldenMasterChecks.RunBatch','V061DomainChecks.RunBatch','V061PlayModeChecks.RunBatch')
+    if(-not $SkipBuild){$methods+='V056DomainChecks.RunBatch';$methods+='InfiniteGachaBuild.BuildWindowsBatch'}
+    $previousFile=Join-Path $projectRoot "Docs/$Version/suite-results.json"
+    if(Test-Path -LiteralPath $previousFile){foreach($item in (Get-Content -LiteralPath $previousFile -Raw | ConvertFrom-Json)){if($item.Method -notin $methods){$results.Add($item)}}}
+    Invoke-UnityCheck 'V0454GoldenMasterChecks.RunBatch' ($logPrefix+'-V0454GoldenMasterChecks-RunBatch.log')
+    Invoke-UnityCheck 'V061DomainChecks.RunBatch' ($logPrefix+'-dungeons-domain.log') '-nographics'
+    Invoke-UnityCheck 'V061PlayModeChecks.RunBatch' ($logPrefix+'-dungeons-desktop.log')
+    Invoke-UnityCheck 'V061PlayModeChecks.RunBatch' ($logPrefix+'-dungeons-touch.log') '-v048TouchTest'
+    if(-not $SkipBuild){
+        Invoke-UnityCheck 'V056DomainChecks.RunBatch' ($logPrefix+'-economy-domain.log') '-nographics'
+        Invoke-UnityCheck 'InfiniteGachaBuild.BuildWindowsBatch' ($logPrefix+'-windows-build.log')
+    }
+    if(@($results | Where-Object ExitCode -ne 0).Count -gt 0){throw 'Dungeons validation or an earlier full-suite check failed; see suite-results.json.'}
+    Write-Output 'Dungeons checks completed; earlier full-suite results were retained.'
+    return
 }
 if($BaseOnly) {
     if($ResumePassed -or $RetryFailed){throw 'BaseOnly cannot be combined with ResumePassed/RetryFailed.'}
@@ -71,6 +89,8 @@ if($RetryFailed) {
         if($item.Method -eq 'V058PlayModeChecks.RunBatch' -and $item.Log -like '*tower20-touch*'){$extra='-v048TouchTest'}
         if($item.Method -eq 'V059PlayModeChecks.RunBatch' -and $item.Log -like '*base-touch*'){$extra='-v048TouchTest'}
         if($item.Method -eq 'V060PlayModeChecks.RunBatch' -and $item.Log -like '*progression-touch*'){$extra='-v048TouchTest'}
+        if($item.Method -eq 'V061PlayModeChecks.RunBatch' -and $item.Log -like '*dungeons-touch*'){$extra='-v048TouchTest'}
+        if($item.Method -eq 'V061DomainChecks.RunBatch'){$extra='-nographics'}
         if($item.Method -eq 'V060DomainChecks.RunBatch' -or $item.Method -eq 'V054HeadlessChecks.RunProgressionBatch'){$extra='-nographics'}
         if($item.Method -eq 'V054HeadlessChecks.RunBatch' -or $item.Method -eq 'V054HeadlessChecks.RunSettlementBatch'){$extra='-nographics'}
         if($item.Method -eq 'V054HeadlessChecks.RunBatch' -and $item.Log -like '*ftue-mortality*'){$extra='-nographics -v057MortalityFtue'}
@@ -121,6 +141,9 @@ Invoke-UnityCheck 'V060DomainChecks.RunBatch' ($logPrefix+'-progression-domain.l
 Invoke-UnityCheck 'V054HeadlessChecks.RunProgressionBatch' ($logPrefix+'-progression-ftue.log') '-nographics'
 Invoke-UnityCheck 'V060PlayModeChecks.RunBatch' ($logPrefix+'-progression-desktop.log')
 Invoke-UnityCheck 'V060PlayModeChecks.RunBatch' ($logPrefix+'-progression-touch.log') '-v048TouchTest'
+Invoke-UnityCheck 'V061DomainChecks.RunBatch' ($logPrefix+'-dungeons-domain.log') '-nographics'
+Invoke-UnityCheck 'V061PlayModeChecks.RunBatch' ($logPrefix+'-dungeons-desktop.log')
+Invoke-UnityCheck 'V061PlayModeChecks.RunBatch' ($logPrefix+'-dungeons-touch.log') '-v048TouchTest'
 Invoke-UnityCheck 'V051PlayModeChecks.RunBatch' ($logPrefix+'-summon-desktop.log')
 Invoke-UnityCheck 'V051PlayModeChecks.RunBatch' ($logPrefix+'-summon-touch.log') '-v048TouchTest'
 Invoke-UnityCheck 'V050VisualPlayModeChecks.RunBatch' ($logPrefix+'-visual-desktop.log')

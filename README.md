@@ -1,4 +1,11 @@
-# Pick Me Up Infinite Gacha — v0.60.0
+# Pick Me Up Infinite Gacha — v0.61.0
+
+v0.61.0 integra diária/semanal por data UTC, exploração autônoma com carteiras,
+foco e relatório de retorno, Masmorras internas/Pedra de Advento e farm com
+grupo fixo enquanto outro joga a Torre. Save externo 45, sem reset de recursos
+ou replays. Consulte `RELEASE_NOTES-v0.61.0.md`, `Docs/0.61.0/CHECKLIST.md` e
+`Docs/Economy/DUNGEONS-v0.61.0.md` para provas e limites. A escassez global de
+gemas não está certificada; Android/iOS não foram validados em dispositivo.
 
 v0.60.0 integra Câmara de Conversão/Pedra do Espírito, Evolução Intermediária
 no avanço ★2→★3, escolha de três classes com adiamento, instrutor/duelo nv.3,

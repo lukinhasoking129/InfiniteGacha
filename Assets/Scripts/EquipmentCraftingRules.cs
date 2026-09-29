@@ -187,6 +187,8 @@ public static class EquipmentCraftingRules
     {
         preview = Preview(save, request);
         if (save == null || request == null) { message = "Projeto de fabricação inválido."; return false; }
+        if (request.primaryMaterialKind == RankedMaterialKind.AdventStone || request.useSecondaryMaterial && request.secondaryMaterialKind == RankedMaterialKind.AdventStone)
+        { message = DungeonText.Source("adventFuture"); return false; }
         if (request.kind == EquipmentKind.Weapon && request.weapon == HeroWeapon.None ||
             request.kind == EquipmentKind.Armor && request.armor == HeroArmor.None)
         { message = "Escolha um tipo de equipamento válido."; return false; }

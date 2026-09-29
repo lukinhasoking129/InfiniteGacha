@@ -159,6 +159,7 @@ public static class CampaignRules
         hero = Find(save, id);
         if (save.activeMission != null) { message = "Conclua a missão em andamento antes de preparar os heróis."; return false; }
         if (hero == null || !hero.isAlive) { message = "Selecione um herói vivo do inventário."; return false; }
+        if (DungeonActivityRules.IsReserved(save, id)) { message = DungeonText.Source("reserved"); return false; }
         HeroIdentityRules.UpgradeHero(hero);
         message = "";
         return true;
@@ -264,6 +265,10 @@ public static class CampaignRules
             return true;
         }
         int floor = TowerRules.SelectedFloor(save);
+        if (DungeonActivityRules.TeamReserved(save, save.activePartyIndex) ||
+            (floor == 10 && DungeonActivityRules.TeamReserved(save, save.specialMissionSecondaryPartyIndex)) ||
+            (floor == 20 && (DungeonActivityRules.TeamReserved(save, save.specialMissionSecondaryPartyIndex) || DungeonActivityRules.TeamReserved(save, save.specialMissionThirdPartyIndex))))
+        { message = DungeonText.Source("reserved"); return false; }
         if (floor == 20 && TowerChallengeRules.Enabled(save)) return TowerChallengeCampaign.StartFloor20(save, out message);
         if (!TowerChallengeRules.CanReplay(save, floor))
         { message = GameText.Get("tower58.stoneRequired"); return false; }
@@ -342,6 +347,7 @@ public static class CampaignRules
 
     public static bool StartDailyMission(GameSaveData save, out string message)
     {
+        if (DungeonActivityRules.TeamReserved(save, save == null ? 0 : save.activePartyIndex)) { message = DungeonText.Source("reserved"); return false; }
         if (save == null || save.activeMission != null) { message = "Conclua a missão atual primeiro."; return false; }
         if (!DailyMissionRules.Available(save))
         { message = "Missões diárias são liberadas após concluir o andar 5."; return false; }
@@ -370,6 +376,7 @@ public static class CampaignRules
 
     public static bool StartDailyDungeon(GameSaveData save, out string message)
     {
+        if (DungeonActivityRules.Enabled(save)) return DungeonActivityRules.Start(save, false, DungeonActivityRules.Clock, out message);
         if (save == null || save.activeMission != null) { message = "Conclua a missão atual primeiro."; return false; }
         if (!save.tutorialCompleted || save.highestTowerFloor < 5)
         { message = "Dungeons diárias são liberadas após concluir o andar 5."; return false; }
@@ -396,6 +403,7 @@ public static class CampaignRules
 
     public static bool StartExplorationDungeon(GameSaveData save, int milestone, out string message)
     {
+        if (DungeonActivityRules.Enabled(save)) { message = DungeonText.Source("usePlanner"); return false; }
         if (save == null || save.activeMission != null) { message = "Conclua a missão atual primeiro."; return false; }
         if (!ExplorationDungeonRules.IsUnlocked(save, milestone))
         { message = "Esta dungeon de exploração ainda não foi revelada."; return false; }
@@ -479,6 +487,11 @@ public static class CampaignRules
         if (run == null || run.settled || run.phase == MissionPhase.Active)
         { message = "Não há uma missão concluída para receber."; return false; }
         bool won = run.phase == MissionPhase.Victory;
+        bool safeGathering = DungeonActivityRules.SafeGathering(run);
+        // Daily/weekly safety is explicit in P06; never applies to Tower, contracts or old replay snapshots.
+        if (safeGathering) foreach (var unit in run.heroes)
+            if (unit.dead || unit.nearDeath || unit.hp <= 0)
+            { unit.dead = unit.nearDeath = unit.bleeding = false; unit.hp = unit.maxHp; unit.bleedOutTime = 0; }
         if (!won && run.phase == MissionPhase.Defeat && run.isSpecialMission)
         {
             foreach (CombatUnit deployed in run.heroes)
@@ -501,7 +514,7 @@ public static class CampaignRules
         bool guided = run.isTutorialFirstFloor;
         bool tutorialBattle = run.isTutorial || guided;
         bool firstDailyDungeonClear = run.isDailyDungeon && save.dailyDungeonCompletedDay < save.campaignDay;
-        int gems = run.isExplorationDungeon ? (won ? ExplorationDungeonRules.GemReward(run.explorationMilestoneFloor) : 0) :
+        int gems = safeGathering ? DungeonActivityRules.Gems(save, run, won) : run.isExplorationDungeon ? (won ? ExplorationDungeonRules.GemReward(run.explorationMilestoneFloor) : 0) :
             run.isDailyDungeon ? (won ? (firstDailyDungeonClear ? 4 : 1) : 0) :
             run.isDailyMission ? (won ? 8 + run.floor / 10 : 0) : run.isTutorialReplay ? 0 :
             run.gemsCollected + (won && !tutorialBattle ? GemReward(save) : 0);

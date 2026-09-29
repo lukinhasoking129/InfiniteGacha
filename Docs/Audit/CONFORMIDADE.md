@@ -135,3 +135,31 @@ síntese continua pendente; consequências mentais existentes não equivalem à 
 completa. Arte da Câmara/duelo/instrutor está em pedido gráfico separado.
 Android/iOS [não validado em dispositivo]. Economia/mortalidade 1–100 com a nova
 curva não é certificada pelos golden econômicos históricos.
+
+## Adendo de implementação — v0.61.0 / P06
+
+Não substitui nem corrige o CSV histórico modificado antes desta tarefa.
+Evidências atuais: [checklist](../0.61.0/CHECKLIST.md),
+[economia medida](../Economy/DUNGEONS-v0.61.0.md),
+[resultados da suíte](../0.61.0/suite-results.json).
+Envelope 45/coorte dungeon 1; snapshots anteriores conservam as regras.
+
+| Requisitos | Situação / evidência atual | Cobertura |
+| --- | --- | --- |
+| R-197, R-200 | Cinco tipos preservados; identidade do material muda por dia UTC, rank fixo e teto de quatro gemas compartilhado com farm | `V061DomainChecks.Rotation`, `Economy` |
+| R-202–R-203 | Grupo reservado em farm periódico, sem remover ofício; outro grupo pode jogar a Torre, crédito idempotente e catch-up limitado | `Farm` / aba Farm por ponteiro |
+| R-204–R-208 | Carteiras individuais em escrow, marco de dez andares/uso único, foco e duração ampliada pela informação conhecida | `Exploration` / aba Exploração |
+| R-209–R-210 | Retorno vazio/raro possível, viagem sem câmera; relatório persistido por herói e devolução do saldo | amostra de 240 seeds / relatório real PC/TouchSim |
+| R-211–R-213 | Descoberta e resolução abstrata de Masmorra interna; ouro, joia, gemas, equipamento e Advento reservada para futuro | `Exploration`, `Migration`; captura de tesouro gerado pelas regras |
+| R-214 | Parcial: regiões adjacentes e custo de caminhada; não há mapas 3D interligados visitáveis nesta entrega | `ExplorationDelegationRules.Complete` |
+| R-215 | Semanal distinta após o 20, rotação por semana UTC, mais depósitos e teto separado de vinte gemas | `Rotation`, `GatheringBots`, entrada por ponteiro |
+| R-195–R-196, R-201 | Preservados fauna, coleta e caça existentes; dificuldade acompanha rank do material. Diversidade integral de comportamentos autônomos não certificada | testes históricos e bots de coleta |
+
+Morte em diária/semanal da coorte nova retorna à base, conforme este pedido;
+a exceção não alcança a Torre nem replays antigos. Pedra de Advento não pode
+ser consumida em fabricação/alquimia, não possui efeito inventado. Pedras
+de atributo, cozinha e recompensas integrais de replays foram preservadas.
+Limites novos de gemas não resolvem a fonte ilimitada da Torre repetível;
+esse conflito está registrado em Decisions. EN tem revisão humana pendente.
+Android/iOS [não validado em dispositivo]. Consulte CHECKLIST para o estado
+final das execuções, sem inferir validação a partir desta descrição.

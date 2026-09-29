@@ -284,8 +284,12 @@ public sealed partial class NexusNavigationUI
             if (!tutorial && save.highestTowerFloor >= 5)
             {
                 AddDailyMissionRow(save);
-                AddDailyDungeonRow(save);
-                foreach (int milestone in ExplorationDungeonRules.AvailableMilestones(save)) AddExplorationDungeonRow(save, milestone);
+                if (DungeonActivityRules.Enabled(save)) AddDungeonActivityRow();
+                else
+                {
+                    AddDailyDungeonRow(save);
+                    foreach (int milestone in ExplorationDungeonRules.AvailableMilestones(save)) AddExplorationDungeonRow(save, milestone);
+                }
             }
             missionReward.text = tutorial ? (tutorialStage == TutorialStage.FirstTowerFloor ? "RECOMPENSA • 25 gemas, 6 materiais e registro de MVP" :
                 tutorialStage == TutorialStage.BurningVillage || tutorialStage == TutorialStage.VillageCombat ? "RECOMPENSA • 500 gemas para Invocação Avançada" : "SIGA A ORIENTAÇÃO DE ISEL") :
