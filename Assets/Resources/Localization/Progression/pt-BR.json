@@ -1,0 +1,302 @@
+{
+  "schemaVersion": 1,
+  "locale": "pt-BR",
+  "entries": [
+    {
+      "key": "progression.title",
+      "text": "DESENVOLVIMENTO DOS HERÓIS"
+    },
+    {
+      "key": "progression.close",
+      "text": "FECHAR"
+    },
+    {
+      "key": "progression.next",
+      "text": "PRÓXIMO HERÓI"
+    },
+    {
+      "key": "progression.previous",
+      "text": "ANTERIOR"
+    },
+    {
+      "key": "progression.advance",
+      "text": "AVANÇAR ESTRELA"
+    },
+    {
+      "key": "progression.classTitle",
+      "text": "ESCOLHA DE CLASSE • ★3"
+    },
+    {
+      "key": "progression.classHint",
+      "text": "Escolha uma especialização. A função da equipe não muda. Você pode adiar; novas experiências podem mudar as opções."
+    },
+    {
+      "key": "progression.defer",
+      "text": "DECIDIR DEPOIS"
+    },
+    {
+      "key": "progression.deferred",
+      "text": "Escolha adiada. A cada 3 dias, existe uma chance de as opções mudarem."
+    },
+    {
+      "key": "progression.chosen",
+      "text": "{hero} escolheu a classe {class}."
+    },
+    {
+      "key": "progression.unavailable",
+      "text": "Operação indisponível durante missões ou para este herói."
+    },
+    {
+      "key": "progression.hallRequired",
+      "text": "Construa e conecte o Salão do Avanço à Câmara de Síntese."
+    },
+    {
+      "key": "progression.intermediateRecipe",
+      "text": "Receita: Pedra de Avanço Menor + Pedra do Espírito básica → Pedra de Evolução Intermediária."
+    },
+    {
+      "key": "progression.intermediateCreated",
+      "text": "Pedra de Evolução Intermediária criada; os dois ingredientes foram consumidos."
+    },
+    {
+      "key": "progression.lowRecipe",
+      "text": "PEDRA DE AVANÇO MENOR"
+    },
+    {
+      "key": "progression.intermediateButton",
+      "text": "PEDRA INTERMEDIÁRIA"
+    },
+    {
+      "key": "progression.conversionTitle",
+      "text": "CÂMARA DE CONVERSÃO"
+    },
+    {
+      "key": "progression.conversionWarning",
+      "text": "Conversão permanente: o herói desaparece. Favoritos e integrantes de equipes estão protegidos."
+    },
+    {
+      "key": "progression.conversionRequired",
+      "text": "Construa a Câmara de Conversão encostada à Síntese ou a um anexo conectado."
+    },
+    {
+      "key": "progression.favoriteProtected",
+      "text": "Favorito protegido. Remova dos favoritos antes de converter."
+    },
+    {
+      "key": "progression.teamProtected",
+      "text": "Herói em equipe. Remova de todas as equipes antes de converter."
+    },
+    {
+      "key": "progression.unequipFirst",
+      "text": "Retire os equipamentos e consumíveis antes de converter, para preservar seus itens."
+    },
+    {
+      "key": "progression.confirmRequired",
+      "text": "Confirme explicitamente a conversão permanente."
+    },
+    {
+      "key": "progression.convert",
+      "text": "CONVERTER"
+    },
+    {
+      "key": "progression.confirmConversion",
+      "text": "CONSUMIR {hero}?"
+    },
+    {
+      "key": "progression.confirm",
+      "text": "CONFIRMAR"
+    },
+    {
+      "key": "progression.cancel",
+      "text": "CANCELAR"
+    },
+    {
+      "key": "progression.converted",
+      "text": "{hero} foi convertido definitivamente em {count} Pedra(s) do Espírito básica(s)."
+    },
+    {
+      "key": "progression.noHeroes",
+      "text": "Nenhum herói vivo disponível."
+    },
+    {
+      "key": "progression.heroSummary",
+      "text": "{hero} • {stars} • Nível {level}/{cap}\n{class} • FOR {str} · INT {int} · VIT {vit} · DES {agi}"
+    },
+    {
+      "key": "progression.optionDetails",
+      "text": "Arma: {weapon} • referência: {duty}\nFavorece {stat} ao subir de nível."
+    },
+    {
+      "key": "progression.choose",
+      "text": "ESCOLHER"
+    },
+    {
+      "key": "progression.classNone",
+      "text": "A escolha de classe aparece ao avançar de ★2 para ★3. Classes existentes são preservadas."
+    },
+    {
+      "key": "progression.trainingTitle",
+      "text": "CAMPO DE TREINAMENTO"
+    },
+    {
+      "key": "progression.trainingHint",
+      "text": "Selecione os participantes. Armas/guarda/mobilidade usam recursos, sem EXP. Físico é solo e termina em 120 s."
+    },
+    {
+      "key": "progression.trainingSummary",
+      "text": "Campo nv.{level} • {count}/{capacity} participantes • {supplies} suprimentos"
+    },
+    {
+      "key": "progression.assign",
+      "text": "INCLUIR"
+    },
+    {
+      "key": "progression.remove",
+      "text": "RETIRAR"
+    },
+    {
+      "key": "progression.train",
+      "text": "TREINAR SELECIONADOS"
+    },
+    {
+      "key": "progression.physical",
+      "text": "FÍSICO SOLO"
+    },
+    {
+      "key": "progression.weapons",
+      "text": "ARMAS"
+    },
+    {
+      "key": "progression.guard",
+      "text": "GUARDA"
+    },
+    {
+      "key": "progression.mobility",
+      "text": "MOBILIDADE"
+    },
+    {
+      "key": "progression.instructor",
+      "text": "INSTRUTOR"
+    },
+    {
+      "key": "progression.duel",
+      "text": "CAMPO DE DUELO"
+    },
+    {
+      "key": "progression.instructorRequired",
+      "text": "Instrutor e campo de duelo exigem Campo de Treino nv.3."
+    },
+    {
+      "key": "progression.instructorNotReady",
+      "text": "Instrutor precisa de nível 10+, estar recuperado e fora do grupo de treino."
+    },
+    {
+      "key": "progression.instructorAssigned",
+      "text": "Instrutor designado. Novatos recebem prática adicional quando ele está disponível."
+    },
+    {
+      "key": "progression.instructorRemoved",
+      "text": "Instrutor removido."
+    },
+    {
+      "key": "progression.instructorBusy",
+      "text": "O herói está ocupado como instrutor ou em treino físico."
+    },
+    {
+      "key": "progression.clearInstructor",
+      "text": "SEM INSTRUTOR"
+    },
+    {
+      "key": "progression.instructorStatus",
+      "text": "Instrutor: {hero} • sem cura acelerada no Campo nv.3+"
+    },
+    {
+      "key": "progression.duelRequired",
+      "text": "O campo de duelo exige Campo de Treino nv.3."
+    },
+    {
+      "key": "progression.duelHint",
+      "text": "Selecione dois participantes. Ao confirmar, o Mestre autoriza o duelo; ambos ainda podem recusá-lo. Sem aposta de síntese nesta tela."
+    },
+    {
+      "key": "progression.duelConfirm",
+      "text": "CONFIRMAR DUELO"
+    },
+    {
+      "key": "progression.inferiorNoGrowth",
+      "text": "Parceiros inferiores não ajudam a refinar esta habilidade; o superior pode ser difícil de acompanhar."
+    },
+    {
+      "key": "progression.weights",
+      "text": "OBTER PESOS • 4 MATERIAIS"
+    },
+    {
+      "key": "progression.weightsRequired",
+      "text": "Pesos exigem Campo de Treino e 4 materiais."
+    },
+    {
+      "key": "progression.weightsBought",
+      "text": "Pesos adquiridos. Treino físico solo ganha intensidade, sem EXP."
+    },
+    {
+      "key": "progression.soloOnly",
+      "text": "Físico é individual. Selecione somente um herói; não pode repetir uma sessão em andamento."
+    },
+    {
+      "key": "progression.noVacancy",
+      "text": "Todas as vagas de treinamento estão ocupadas."
+    },
+    {
+      "key": "progression.suppliesRequired",
+      "text": "É necessário 1 suprimento."
+    },
+    {
+      "key": "progression.physicalStarted",
+      "text": "Treino físico iniciado: 120 s, sem EXP. Recursos pagos uma única vez."
+    },
+    {
+      "key": "progression.physicalFinished",
+      "text": "Treino físico concluído: tendências de força/vitalidade preparadas, sem EXP."
+    },
+    {
+      "key": "progression.physicalStatus",
+      "text": "Treino solo: {hero} • {seconds} s restantes"
+    },
+    {
+      "key": "progression.newSkill",
+      "text": "NOVA HABILIDADE • {hero}\n{skill}"
+    },
+    {
+      "key": "progression.combinedSkill",
+      "text": "HABILIDADES COMBINADAS • {hero}\n{skill}"
+    },
+    {
+      "key": "progression.synthesisPreview",
+      "text": "Transferência: {attributes} • potencial +{potential}. EXP residual: +{xp}."
+    },
+    {
+      "key": "building.ConversionChamber.name",
+      "text": "Câmara de Conversão"
+    },
+    {
+      "key": "building.ConversionChamber.short",
+      "text": "CONVERSÃO"
+    },
+    {
+      "key": "building.ConversionChamber.description",
+      "text": "Anexo à Câmara de Síntese. Converte definitivamente heróis não favoritados e fora de equipes em Pedras do Espírito básicas."
+    },
+    {
+      "key": "building.ConversionChamber.function",
+      "text": "Converter herói"
+    },
+    {
+      "key": "material.SpiritStoneBasic.name",
+      "text": "Pedra do Espírito básica"
+    },
+    {
+      "key": "material.EvolutionStoneIntermediate.name",
+      "text": "Pedra de Evolução Intermediária"
+    }
+  ]
+}

@@ -55,6 +55,7 @@ public static class SkillCombinationRules
                 recipe.description, Math.Max(first.fusionDepth, second.fusionDepth) + 1, signature);
             if (result == null) continue;
             message = first.displayName + " e " + second.displayName + " foram assimiladas em " + result.displayName + ".";
+            GameEventBus.Publish(new SkillCombined(hero.instanceId,result.skillId));
             return true;
         }
         return TryProceduralFusion(hero, out message);
@@ -81,6 +82,7 @@ public static class SkillCombinationRules
                 description, Math.Max(first.fusionDepth, second.fusionDepth) + 1, signature);
             if (result == null) continue;
             result.skillId = "fusion_" + unchecked((uint)StableHash(signature)).ToString("x8");
+            GameEventBus.Publish(new SkillCombined(hero.instanceId,result.skillId));
             message = first.displayName + " e " + second.displayName + " foram assimiladas em " + result.displayName + ".";
             return true;
         }

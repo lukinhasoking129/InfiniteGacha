@@ -271,3 +271,25 @@ o estado completo. Golden P02 e replays novos são verificados separadamente,
 sem regravar referências históricas. Formato 42 impede um executável versão 41
 de ignorar custódia e recriar equipamento. Migração não retira itens de mortos
 legados; data/transportador desconhecidos ficam explicitamente desconhecidos.
+
+## P05 / v0.60 — coorte de progressão e avisos
+
+Campanha real → HeroProgressionRules.Install → metadados da coorte 1 no roster.
+Snapshots históricos não recebem Install. Campo/rituais leem ProgressionContent
+JSON versionado; apresentação nunca altera o RNG de campanha para gerar telas,
+avisos ou capturas. Adiamento de classe usa DeterministicRandom local por seed,
+herói e época, e preserva decisões após reload.
+
+`SkillAwakened(heroId, skillId)` cobre aprendizagem/despertar/herança.
+`SkillCombined(heroId, skillId)` é struct emitido apenas após gravar o ID final
+da fusão; o consumidor pode resolver a habilidade já presente no roster.
+HeroSkillNoticeView reaproveita um único painel e só controla tempo unscaled
+de apresentação. Não concede skill, atributos ou XP e não chama a simulação.
+Assinantes são opcionais. A regra não depende de áudio/UI para concluir.
+
+ProgressionManagementView aplica tema/layout ao criar suas linhas; opt-out do
+polimento global evita estilo duplicado e dois emissores para o mesmo clique.
+ScrollRect mantém listas limitadas a três heróis por página. A confirmação da
+Conversão é separada da seleção e a regra valida novamente proteções/conexão.
+Timers físicos são persistidos; vagas contam união de selecionados e trabalhos
+em andamento. Migração mantém ganhos passados, mudando apenas crescimento futuro.

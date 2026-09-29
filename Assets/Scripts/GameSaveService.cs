@@ -99,9 +99,10 @@ public static class GameSaveService
         if (loaded.randomState == 0)
             loaded.randomState = CreateSeed();
 
-        bool newerSave = loaded.saveVersion > CurrentSaveVersion || loaded.settlement != null && loaded.settlement.rulesVersion > 1;
+        bool newerSave = loaded.saveVersion > CurrentSaveVersion || loaded.settlement != null && loaded.settlement.rulesVersion > 1 || loaded.progressionRulesVersion > 1;
         loaded.Upgrade();
         if (!newerSave && !IsValidationSession) SettlementRules.Install(loaded);
+        if (!newerSave && !IsValidationSession) HeroProgressionRules.Install(loaded);
 
         if (newerSave)
             Debug.LogWarning($"GameSaveService: save v{loaded.saveVersion} e mais novo que o jogo v{CurrentSaveVersion}.");
@@ -162,8 +163,10 @@ public static class GameSaveService
             NexusBuildingState plaza = NexusBaseRules.FindFirst(save, NexusBuildingType.NexusCore);
             plaza.gridX = 0; plaza.gridZ = 0;
             SettlementRules.Install(save);
+            HeroProgressionRules.Install(save);
         }
         TutorialRules.InitializeNewSave(save);
+        if (!IsValidationSession) HeroProgressionRules.Install(save);
         if (!IsValidationSession) WorldIdentityRules.ResolveProcedural(save, TutorialRules.Hero(save));
         if (!IsValidationSession) FtueRules.InitializeNew(save);
         if (!IsValidationSession) TutorialRules.Hero(save).appearance = HeroIdentityRules.AppearanceFor(TutorialRules.Hero(save));

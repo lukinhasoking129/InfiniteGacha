@@ -34,7 +34,8 @@ public enum NexusBuildingType
     Custom,
     MemoryHall,
     BathHouse,
-    Lounge
+    Lounge,
+    ConversionChamber
 }
 
 public enum WorkshopDepartment { General, Blacksmithing, Carpentry, Armory }
@@ -698,13 +699,13 @@ public static partial class NexusBaseRules
         return type == NexusBuildingType.Refectory || type == NexusBuildingType.BathHouse || type == NexusBuildingType.Lounge || type == NexusBuildingType.Smithy ||
             type == NexusBuildingType.Carpentry || type == NexusBuildingType.ReinforcementFacility ||
             type == NexusBuildingType.AlchemyLaboratory || type == NexusBuildingType.Library ||
-            type == NexusBuildingType.AdvancementHall;
+            type == NexusBuildingType.AdvancementHall || type == NexusBuildingType.ConversionChamber;
     }
 
     public static string AnnexRequirement(NexusBuildingType type)
     {
         if (IsHousingAnnex(type)) return "Dormitório";
-        if (type == NexusBuildingType.AdvancementHall) return "Câmara de Síntese";
+        if (type == NexusBuildingType.AdvancementHall || type == NexusBuildingType.ConversionChamber) return "Câmara de Síntese";
         if (type == NexusBuildingType.AlchemyLaboratory || type == NexusBuildingType.Library)
             return "Laboratório de Pesquisa Mágica";
         return "Arsenal";
@@ -772,8 +773,8 @@ public static partial class NexusBaseRules
     {
         if (IsHousingAnnex(annex))
             return IsHousingAnnex(candidate) || candidate == NexusBuildingType.Inn || candidate == NexusBuildingType.Residence;
-        if (annex == NexusBuildingType.AdvancementHall)
-            return candidate == NexusBuildingType.AdvancementHall || candidate == NexusBuildingType.Temple;
+        if (annex == NexusBuildingType.AdvancementHall || annex == NexusBuildingType.ConversionChamber)
+            return candidate == NexusBuildingType.AdvancementHall || candidate == NexusBuildingType.ConversionChamber || candidate == NexusBuildingType.Temple;
         if (annex == NexusBuildingType.AlchemyLaboratory || annex == NexusBuildingType.Library)
             return candidate == NexusBuildingType.MagicResearchLaboratory || candidate == NexusBuildingType.AlchemyLaboratory ||
                 candidate == NexusBuildingType.Library || candidate == NexusBuildingType.MagicHall;
@@ -810,7 +811,7 @@ public static partial class NexusBaseRules
     static bool IsParentFor(NexusBuildingType annex, NexusBuildingType parent)
     {
         if (IsHousingAnnex(annex)) return parent == NexusBuildingType.Inn || parent == NexusBuildingType.Residence;
-        if (annex == NexusBuildingType.AdvancementHall) return parent == NexusBuildingType.Temple;
+        if (annex == NexusBuildingType.AdvancementHall || annex == NexusBuildingType.ConversionChamber) return parent == NexusBuildingType.Temple;
         if (annex == NexusBuildingType.AlchemyLaboratory || annex == NexusBuildingType.Library)
             return parent == NexusBuildingType.MagicResearchLaboratory || parent == NexusBuildingType.MagicHall;
         return parent == NexusBuildingType.Forge || parent == NexusBuildingType.EquipmentWorkshop;

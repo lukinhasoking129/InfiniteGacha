@@ -18,6 +18,8 @@ public static class AdvancementRules
             message = "Construa o Salão do Avanço encostado à Câmara de Síntese antes de promover um herói.";
             return false;
         }
+        if (HeroProgressionRules.Enabled(save) && !NexusBaseRules.AnnexConnected(save,hall))
+        { message=ProgressionText.Get("hallRequired");return false; }
         int maximum = Math.Min(HeroIdentityRules.MaxHeroStars, Math.Max(2, hall.level + 1));
         if (targetStars > maximum)
         {
@@ -61,6 +63,8 @@ public static class AdvancementRules
         if (save.activeMission != null) { message = "Finalize a missão antes de operar o Salão do Avanço."; return false; }
         if (Hall(save) == null)
         { message = "A receita exige um Salão do Avanço construído e ligado à Câmara de Síntese."; return false; }
+        if (HeroProgressionRules.Enabled(save) && !NexusBaseRules.AnnexConnected(save,Hall(save)))
+        { message=ProgressionText.Get("hallRequired");return false; }
         RankedMaterialKind[] ingredients =
         {
             RankedMaterialKind.LowWindAttributeStone,

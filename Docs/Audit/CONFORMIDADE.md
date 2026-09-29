@@ -106,3 +106,32 @@ e inspeciona clones do save pessoal/backup sem gravá-los. O ganho de materiais
 de construção sobe 50% na coorte nova; economia histórica não certifica esse
 balanceamento. Acabamento artístico de seções/anexos e pisos visitáveis
 continuam parciais. Caminhos gráficos protegidos não foram editados.
+
+## Adendo de implementação — v0.60.0 / P05
+
+Não substitui o CSV histórico v0.45.3 nem as alterações preexistentes do dono.
+Evidências atuais em [checklist](../0.60.0/CHECKLIST.md), [calibração](../0.60.0/calibration.csv)
+e [revisão de capturas](../0.60.0/REVIEW.html). Regras de progressão usam coorte
+1; ganhos já obtidos não são recalculados. Envelope 44 evita downgrade de itens.
+
+| Requisitos | Situação / evidência atual | Cobertura |
+| --- | --- | --- |
+| R-051 | Bloqueio de cura acelerada para alunos atribuídos/solo físico no Campo nv.3+, incluindo recuperação autônoma: `TrainingFacilityRules.cs:16`, `MagicFacilityRules.cs` | `V060DomainChecks.Training` |
+| R-052–R-053 | Instrutor e duelo funcionais no nv.3: `TrainingFacilityRules.AssignInstructor`, `HeroRelationshipRules.TryDuel`; arte/encenação de arena parcial | `Training`, PlayMode seleção/consentimento |
+| R-057, R-254 | Câmara anexa e conversão irreversível em Espírito básica: `ConversionRules.cs:9`, `:26`; favoritos/equipes/itens protegidos | `Conversion`, confirmação por ponteiro |
+| R-062 | ★1 nv.9 23/11/21/21 produzido por oito subidas reais | `Calibration` / CSV |
+| R-063, R-068–R-070, R-072 | Caps e classes baixas no fluxo novo, classe ≠ função, crescimento e efeitos de classe reais; classes antigas preservadas | `Calibration`, `ClassChoices`, golden histórico |
+| R-073–R-074 | Três candidatas por trajetória/armas/atributos/skills; cobertura de cada tipo de arma. Diversidade estética/todas as combinações ainda não certificadas | `Edges`, escolha/adiamento por ponteiro |
+| R-099–R-100 | Recursos/grupo/limite até quatro; inferiores não refinam, limiar nv.4+ exige pares/superiores/combate. Compatibilidade mantém resolução probabilística existente | `Training`; testes históricos |
+| R-238, R-288 | Síntese /2, teto dois por atributo, uma EXP por estrela; preparo primário talentoso 5–6, sem talento até três | `Calibration`, `Training` |
+| R-252–R-253 | Intermediária = Avanço Menor + Espírito, consumida em ★2→★3 com Salão conectado | `Conversion`, `Edges` |
+| R-293 | Selecionar três opções ou adiar; opções podem mudar por época determinística. Sem reset de nível ou função | `ClassChoices`, PC/TouchSim |
+| R-071, R-285 | Parcial: preservada relevância de herança/self-skill e bônus de classe; não há matriz completa comprovando aquisição de todas as skills por toda classe | testes históricos / síntese |
+
+Avisos usam eventos tipados de aprendizagem e combinação após ID final da skill;
+os ingredientes da fusão são consumidos pelas regras existentes. Texto procedural
+legado ainda pode aparecer em PT-BR na UI inglesa. Loop de preguiça/medo sem
+síntese continua pendente; consequências mentais existentes não equivalem à regra
+completa. Arte da Câmara/duelo/instrutor está em pedido gráfico separado.
+Android/iOS [não validado em dispositivo]. Economia/mortalidade 1–100 com a nova
+curva não é certificada pelos golden econômicos históricos.

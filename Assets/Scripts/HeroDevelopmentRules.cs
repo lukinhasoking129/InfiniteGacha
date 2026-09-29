@@ -87,6 +87,16 @@ public static class HeroDevelopmentRules
             (string.IsNullOrEmpty(development) ? "" : " " + development);
     }
 
+    public static void PreparePhysical(HeroInstance hero, int intensity)
+    {
+        Ensure(hero);
+        hero.growthBiasStrength = ClampBias(hero.growthBiasStrength + 2 + intensity);
+        hero.growthBiasResistance = ClampBias(hero.growthBiasResistance + 1 + intensity / 2);
+        hero.trainingFocusStreak = hero.lastTrainingFocus == TrainingFocus.Attack ? hero.trainingFocusStreak + 1 : 1;
+        hero.lastTrainingFocus = TrainingFocus.Attack;
+        if (hero.trainingFocusStreak % 6 == 0 && hero.intelligence > 1) { hero.intelligence--; hero.focus = Math.Max(1,hero.focus-1); }
+    }
+
     public static string RecordMissionUse(HeroInstance hero, HeroWeapon weapon, HeroWeapon offHand, int actions, int seed)
     {
         if (hero == null || actions <= 0) return "";
@@ -108,6 +118,7 @@ public static class HeroDevelopmentRules
         if (hero == null || actions <= 0) return "";
         Ensure(hero);
         int beforeTier = hero.squadDutyExperience / 24;
+        HeroProgressionRules.RecordDuty(hero, duty, actions);
         hero.squadDutyExperience = Math.Max(0, hero.squadDutyExperience + Math.Min(18, actions));
         int afterTier = hero.squadDutyExperience / 24;
         if (afterTier <= beforeTier) return "";
@@ -245,6 +256,7 @@ public static class HeroDevelopmentRules
     {
         if (hero == null) return;
         Ensure(hero);
+        if (HeroProgressionRules.Enabled(hero)) { HeroProgressionRules.ApplyGrowth(hero); return; }
         int[] bias = { hero.growthBiasStrength, hero.growthBiasIntelligence, hero.growthBiasResistance, hero.growthBiasAgility };
         int primary = 0;
         for (int i = 1; i < bias.Length; i++) if (bias[i] > bias[primary]) primary = i;

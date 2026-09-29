@@ -648,3 +648,40 @@ Estas entradas são **proposta — aguardando aprovação do dono**; não consti
 - **Decisão:** passagens entre seções partem da célula 5 para permanecerem
   contínuas mesmo com Praça nível 2. Teste cobre o caminho real dos residentes,
   além das células lógicas e do posicionamento por ponteiro.
+
+## 2026-09-28 — v0.60.0 / P05 progressão e treinamento
+
+- **Decisão:** branch `feat/hero-progression-v060`; checkpoint recuperável
+  `checkpoint/progression-before-v060-20260928` em cf8bd6c. Não incluir alterações
+  de capturas/documentos/InputManager preexistentes no commit desta tarefa.
+- **Decisão:** envelope do save 43→44, necessário para proteger materiais novos
+  de binários antigos que não reconhecem seus enums; eles passam a tratar o
+  save como futuro/read-only. Estado aditivo `progressionRulesVersion=1`.
+  Nível/XP/atributos/classes atuais são preservados, não reequilibrados à força.
+  Novas regras só na campanha real, nunca instaladas em snapshots históricos.
+  Alternativa descartada: manter 43 e permitir downgrade silencioso dos itens.
+- **Decisão:** Espírito básica D e Evolução Intermediária C têm ranks únicos;
+  nomes/IDs mantidos em dados. Câmara em cadeia conectada à Síntese. Retirar
+  equipes/favorito/equipamento antes da conversão evita consumo acidental e
+  perda de itens. Rendimento 1 + floor((estrelas−1)/3), sem roleta oculta.
+- **Decisão:** escolhas de classe usam históricos de função/arma e geração
+  existente de nomes; três candidatas, efeito no crescimento e no combate.
+  Adiamento: três dias da campanha, 45% de substituição por RNG local. Não
+  alterar a função atribuída nem recalcular progressão passada ao escolher.
+  Alternativa descartada: mudança automática de classe ao trocar equipamento.
+- **Decisão:** calibração por incrementos racionais em dados, testada partindo
+  do nível 1. Referências são heróis controlados, não uniformização do roster.
+  Sete skills em níveis de referência são fixture autorada, não resultado de
+  gacha falsamente garantido. Potencial ≥80 + preparo primário dá 5–6; demais
+  primários preparados até três. Síntese /2, cap dois por atributo, EXP uma
+  por estrela. Não certifica a economia/mortalidade de cem andares.
+- **Decisão:** treino de armas/guarda/mobilidade por recursos; físico é exceção
+  solo temporizada (120 s) e sem EXP. Pesos quatro materiais, +2 intensidade.
+  Vagas incluem timers retirados da seleção. Capacidade cresce até quatro.
+- **Decisão:** Campo nv.3 habilita instrutor nv.10+ (+2 prática para novatos)
+  e duelo consensual pelas regras existentes; alunos no Campo não são curados
+  pelas rotas aceleradas de descanso/condicionamento autônomo. Não mexer na
+  cura de retorno fora do Campo. Sem aposta de síntese no novo painel de duelo.
+- **Decisão:** nenhuma dependência nova; telas com Layout Groups/safe area e
+  ações por botão. Android/iOS [não validado em dispositivo]. Arte protegida
+  fica em pedido gráfico separado; não alegar acabamento final de construção.

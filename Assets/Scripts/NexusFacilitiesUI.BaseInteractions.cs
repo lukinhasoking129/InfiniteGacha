@@ -180,14 +180,14 @@ public sealed partial class NexusNavigationUI
             HeroInstance target = selectedBaseHero != null && selectedBaseHero.isAlive ? selectedBaseHero : NexusHero();
             livingStatus += "\n\nRITUAL • " + (target == null ? "selecione um herói no Nexus" :
                 target.displayName + " " + target.Stars + " • nível " + target.level + "/" + NexusRules.LevelCap(target) +
-                " • exige " + AdvancementRules.CatalystRequirement(target.starGrade)) +
+                " • exige " + ConversionRules.Requirement(save,target.starGrade)) +
                 "\nRECEITA BAIXA • Vento(D-) + Fogo(D-) + Água(D-) → Pedra de Avanço Menor(D)";
         }
         baseContextDetails.text = (definition == null ? "" : definition.description + "\n" + definition.StageAt(building.level) + "\n") +
             NexusBaseRules.SelectionSummary(save, building) + livingStatus + "\n\nTRABALHO • " + NexusStaffingRules.Status(save, building);
         baseContextStaff.interactable = NexusStaffingRules.UnlockedFor(save, building) && save.activeMission == null;
         baseContextStaff.GetComponentInChildren<Text>().text = NexusStaffingRules.UnlockedFor(save, building) ? "EQUIPE DE TRABALHO" : "EQUIPE • REQUER OFICINA";
-        bool hasFunction = IsSettlementBuilding(save, building) || building.type == NexusBuildingType.Temple || building.type == NexusBuildingType.AdvancementHall || building.type == NexusBuildingType.MemoryHall ||
+        bool hasFunction = IsSettlementBuilding(save, building) || building.type == NexusBuildingType.Temple || building.type == NexusBuildingType.AdvancementHall || building.type == NexusBuildingType.ConversionChamber || building.type == NexusBuildingType.MemoryHall ||
             NexusResearchRules.IsResearchFacility(building) ||
             BuildingDestination(building.type).HasValue;
         baseContextOpen.gameObject.SetActive(hasFunction);
@@ -279,6 +279,12 @@ public sealed partial class NexusNavigationUI
     void OpenSelectedBaseHero()
     {
         if (selectedBaseHero == null) return;
+        if (HeroProgressionRules.ClassPending(selectedBaseHero))
+        {
+            CloseBasePopups();
+            progressionManagement.Show(GameSaveService.Current,ProgressionViewMode.Advance,selectedBaseHero,
+                ()=>ui.inventory.NotifyProgressChanged());return;
+        }
         nexusHeroId = selectedBaseHero.instanceId;
         if (HeroPreviewPanel.Instance != null) HeroPreviewPanel.Instance.Show(selectedBaseHero);
         else Show(NexusPage.Heroes);
@@ -337,6 +343,7 @@ public sealed partial class NexusNavigationUI
     void OpenSelectedBuilding()
     {
         NexusBuildingState selectedBuilding = nexusWorldView == null ? null : nexusWorldView.SelectedBuilding;
+        if (OpenProgressionBuilding(selectedBuilding)) return;
         if (IsSettlementBuilding(GameSaveService.Current, selectedBuilding)) { OpenSettlementManagement(); return; }
         if (selectedBuilding != null && selectedBuilding.type == NexusBuildingType.MemoryHall)
         { OpenMemorialHall(); return; }

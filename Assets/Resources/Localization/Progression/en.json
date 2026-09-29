@@ -1,0 +1,302 @@
+{
+  "schemaVersion": 1,
+  "locale": "en",
+  "entries": [
+    {
+      "key": "progression.title",
+      "text": "HERO DEVELOPMENT"
+    },
+    {
+      "key": "progression.close",
+      "text": "CLOSE"
+    },
+    {
+      "key": "progression.next",
+      "text": "NEXT HERO"
+    },
+    {
+      "key": "progression.previous",
+      "text": "PREVIOUS"
+    },
+    {
+      "key": "progression.advance",
+      "text": "ADVANCE STAR"
+    },
+    {
+      "key": "progression.classTitle",
+      "text": "CLASS CHOICE • ★3"
+    },
+    {
+      "key": "progression.classHint",
+      "text": "Choose a specialization. Squad duty remains unchanged. You may defer; new experience can change the options."
+    },
+    {
+      "key": "progression.defer",
+      "text": "DECIDE LATER"
+    },
+    {
+      "key": "progression.deferred",
+      "text": "Choice deferred. Every 3 days, the options have a chance to change."
+    },
+    {
+      "key": "progression.chosen",
+      "text": "{hero} chose {class}."
+    },
+    {
+      "key": "progression.unavailable",
+      "text": "Unavailable during missions or for this hero."
+    },
+    {
+      "key": "progression.hallRequired",
+      "text": "Build and connect the Advancement Hall to the Synthesis Chamber."
+    },
+    {
+      "key": "progression.intermediateRecipe",
+      "text": "Recipe: Lesser Advancement Stone + Basic Spirit Stone → Intermediate Evolution Stone."
+    },
+    {
+      "key": "progression.intermediateCreated",
+      "text": "Intermediate Evolution Stone created; both ingredients were consumed."
+    },
+    {
+      "key": "progression.lowRecipe",
+      "text": "LESSER ADVANCEMENT STONE"
+    },
+    {
+      "key": "progression.intermediateButton",
+      "text": "INTERMEDIATE STONE"
+    },
+    {
+      "key": "progression.conversionTitle",
+      "text": "CONVERSION CHAMBER"
+    },
+    {
+      "key": "progression.conversionWarning",
+      "text": "Permanent conversion: the hero disappears. Favorites and squad members are protected."
+    },
+    {
+      "key": "progression.conversionRequired",
+      "text": "Build the Conversion Chamber touching Synthesis or one of its connected annexes."
+    },
+    {
+      "key": "progression.favoriteProtected",
+      "text": "Favorite protected. Unfavorite before converting."
+    },
+    {
+      "key": "progression.teamProtected",
+      "text": "Hero belongs to a squad. Remove from every squad before converting."
+    },
+    {
+      "key": "progression.unequipFirst",
+      "text": "Unequip gear and consumables before converting to preserve your items."
+    },
+    {
+      "key": "progression.confirmRequired",
+      "text": "Explicitly confirm permanent conversion."
+    },
+    {
+      "key": "progression.convert",
+      "text": "CONVERT"
+    },
+    {
+      "key": "progression.confirmConversion",
+      "text": "CONSUME {hero}?"
+    },
+    {
+      "key": "progression.confirm",
+      "text": "CONFIRM"
+    },
+    {
+      "key": "progression.cancel",
+      "text": "CANCEL"
+    },
+    {
+      "key": "progression.converted",
+      "text": "{hero} was permanently converted into {count} Basic Spirit Stone(s)."
+    },
+    {
+      "key": "progression.noHeroes",
+      "text": "No living heroes available."
+    },
+    {
+      "key": "progression.heroSummary",
+      "text": "{hero} • {stars} • Level {level}/{cap}\n{class} • STR {str} · INT {int} · VIT {vit} · DEX {agi}"
+    },
+    {
+      "key": "progression.optionDetails",
+      "text": "Weapon: {weapon} • reference: {duty}\nFavors {stat} on level-up."
+    },
+    {
+      "key": "progression.choose",
+      "text": "CHOOSE"
+    },
+    {
+      "key": "progression.classNone",
+      "text": "Class choice appears on advancing from ★2 to ★3. Existing classes are preserved."
+    },
+    {
+      "key": "progression.trainingTitle",
+      "text": "TRAINING GROUND"
+    },
+    {
+      "key": "progression.trainingHint",
+      "text": "Select participants. Weapon/guard/mobility sessions cost resources, not XP. Physical training is solo and takes 120 s."
+    },
+    {
+      "key": "progression.trainingSummary",
+      "text": "Ground lv.{level} • {count}/{capacity} participants • {supplies} supplies"
+    },
+    {
+      "key": "progression.assign",
+      "text": "ADD"
+    },
+    {
+      "key": "progression.remove",
+      "text": "REMOVE"
+    },
+    {
+      "key": "progression.train",
+      "text": "TRAIN SELECTED"
+    },
+    {
+      "key": "progression.physical",
+      "text": "SOLO PHYSICAL"
+    },
+    {
+      "key": "progression.weapons",
+      "text": "WEAPONS"
+    },
+    {
+      "key": "progression.guard",
+      "text": "GUARD"
+    },
+    {
+      "key": "progression.mobility",
+      "text": "MOBILITY"
+    },
+    {
+      "key": "progression.instructor",
+      "text": "INSTRUCTOR"
+    },
+    {
+      "key": "progression.duel",
+      "text": "DUEL GROUND"
+    },
+    {
+      "key": "progression.instructorRequired",
+      "text": "Instructor and duel ground require Training Ground lv.3."
+    },
+    {
+      "key": "progression.instructorNotReady",
+      "text": "Instructor must be lv.10+, recovered and outside the training group."
+    },
+    {
+      "key": "progression.instructorAssigned",
+      "text": "Instructor assigned. Novices gain extra practice while the instructor is available."
+    },
+    {
+      "key": "progression.instructorRemoved",
+      "text": "Instructor removed."
+    },
+    {
+      "key": "progression.instructorBusy",
+      "text": "Hero is busy as instructor or in physical training."
+    },
+    {
+      "key": "progression.clearInstructor",
+      "text": "CLEAR INSTRUCTOR"
+    },
+    {
+      "key": "progression.instructorStatus",
+      "text": "Instructor: {hero} • no accelerated healing at ground lv.3+"
+    },
+    {
+      "key": "progression.duelRequired",
+      "text": "Duel ground requires Training Ground lv.3."
+    },
+    {
+      "key": "progression.duelHint",
+      "text": "Select two participants. Confirming authorizes the duel; either hero can still refuse. No synthesis wager on this screen."
+    },
+    {
+      "key": "progression.duelConfirm",
+      "text": "CONFIRM DUEL"
+    },
+    {
+      "key": "progression.inferiorNoGrowth",
+      "text": "Weaker partners do not refine this skill; a stronger partner may be difficult to follow."
+    },
+    {
+      "key": "progression.weights",
+      "text": "GET WEIGHTS • 4 MATERIALS"
+    },
+    {
+      "key": "progression.weightsRequired",
+      "text": "Weights require a Training Ground and 4 materials."
+    },
+    {
+      "key": "progression.weightsBought",
+      "text": "Weights acquired. Solo physical sessions gain intensity, not XP."
+    },
+    {
+      "key": "progression.soloOnly",
+      "text": "Physical training is individual. Select only one hero; an active session cannot be repeated."
+    },
+    {
+      "key": "progression.noVacancy",
+      "text": "All training slots are occupied."
+    },
+    {
+      "key": "progression.suppliesRequired",
+      "text": "Requires 1 supply."
+    },
+    {
+      "key": "progression.physicalStarted",
+      "text": "Physical session started: 120 s, no XP. Resources charged once."
+    },
+    {
+      "key": "progression.physicalFinished",
+      "text": "Physical session complete: strength/vitality growth prepared, no XP."
+    },
+    {
+      "key": "progression.physicalStatus",
+      "text": "Solo training: {hero} • {seconds} s remaining"
+    },
+    {
+      "key": "progression.newSkill",
+      "text": "NEW SKILL • {hero}\n{skill}"
+    },
+    {
+      "key": "progression.combinedSkill",
+      "text": "SKILLS COMBINED • {hero}\n{skill}"
+    },
+    {
+      "key": "progression.synthesisPreview",
+      "text": "Transfer: {attributes} • potential +{potential}. Residual XP: +{xp}."
+    },
+    {
+      "key": "building.ConversionChamber.name",
+      "text": "Conversion Chamber"
+    },
+    {
+      "key": "building.ConversionChamber.short",
+      "text": "CONVERSION"
+    },
+    {
+      "key": "building.ConversionChamber.description",
+      "text": "Synthesis annex. Permanently converts non-favorite heroes outside squads into Basic Spirit Stones."
+    },
+    {
+      "key": "building.ConversionChamber.function",
+      "text": "Convert hero"
+    },
+    {
+      "key": "material.SpiritStoneBasic.name",
+      "text": "Basic Spirit Stone"
+    },
+    {
+      "key": "material.EvolutionStoneIntermediate.name",
+      "text": "Intermediate Evolution Stone"
+    }
+  ]
+}

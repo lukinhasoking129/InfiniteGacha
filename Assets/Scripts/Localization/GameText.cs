@@ -136,6 +136,14 @@ public static class GameText
             if (extra.entries != null) entries.AddRange(extra.entries);
             document.entries = entries.ToArray();
         }
+        TextAsset progression = Resources.Load<TextAsset>("Localization/Progression/" + requestedLocale);
+        if (document != null && progression != null)
+        {
+            StringTableDocument extra = JsonUtility.FromJson<StringTableDocument>(progression.text);
+            var entries = new List<StringTableEntry>(document.entries);
+            if (extra.entries != null) entries.AddRange(extra.entries);
+            document.entries = entries.ToArray();
+        }
         return document;
     }
 

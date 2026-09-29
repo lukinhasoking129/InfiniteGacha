@@ -173,6 +173,7 @@ public static class HeroRelationshipRules
     public static bool TryDuel(GameSaveData save, string challengerId, string opponentId, bool synthesisStake, out string message)
     {
         if (save == null || save.activeMission != null) { message = "Duelos só podem ocorrer no Nexus, fora de missões."; return false; }
+        if (HeroProgressionRules.Enabled(save) && !TrainingFacilityRules.HasDuelGround(save)) { message = ProgressionText.Get("duelRequired"); return false; }
         HeroInstance a = save.heroes.Find(hero => hero != null && hero.isAlive && hero.instanceId == challengerId);
         HeroInstance b = save.heroes.Find(hero => hero != null && hero.isAlive && hero.instanceId == opponentId);
         if (a == null || b == null || a == b) { message = "Escolha dois heróis vivos diferentes."; return false; }

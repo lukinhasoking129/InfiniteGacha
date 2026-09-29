@@ -1,4 +1,11 @@
-# Pick Me Up Infinite Gacha — v0.59.0
+# Pick Me Up Infinite Gacha — v0.60.0
+
+v0.60.0 integra Câmara de Conversão/Pedra do Espírito, Evolução Intermediária
+no avanço ★2→★3, escolha de três classes com adiamento, instrutor/duelo nv.3,
+treino físico solo temporizado e curvas calibradas em dados. Save externo 44;
+progressão conquistada e replays históricos preservados. Consulte
+`RELEASE_NOTES-v0.60.0.md`, `Docs/0.60.0/CHECKLIST.md` e
+`Docs/Balance/PROGRESSAO.md` para evidências e limitações da validação.
 
 v0.59.0 integra a Praça automática, XP da conta, novas seções da base e gestão
 de dormitórios por andar. Anexos encadeados acompanham a instalação principal

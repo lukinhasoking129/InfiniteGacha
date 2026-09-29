@@ -181,6 +181,8 @@ public static class CampaignRules
         HeroInstance hero;
         if (!CanPrepare(save, id, out hero, out message)) return false;
         if (!Enum.IsDefined(typeof(TrainingFocus), focus)) { message = "Treino inválido."; return false; }
+        if (HeroProgressionRules.Enabled(save) && focus == TrainingFocus.Attack)
+            return TrainingFacilityRules.StartPhysical(save,hero,DateTime.UtcNow.Ticks,out message);
         if (save.trainingSupplies <= 0) { message = "Sem suprimentos de treino. Conclua missões para obter mais."; return false; }
         if (hero.fatigue > 68 || hero.injuryDays > 0 || hero.trauma >= 70) { message = "Este herói precisa se recuperar antes de treinar."; return false; }
         save.trainingSupplies--;
@@ -198,16 +200,20 @@ public static class CampaignRules
     {
         if (save.activeMission != null) { message = "Conclua ou abandone a missão antes de descansar."; return false; }
         save.campaignDay++;
+        HeroProgressionRules.RefreshDelayedOptions(save);
         int recovery = NexusRules.RestRecoveryDays(save);
         int morale = 1 + NexusRules.FacilityLevel(save, NexusFacility.Inn);
         int stressRecovery = 2 + NexusRules.FacilityLevel(save, NexusFacility.Refectory) * 2;
         foreach (HeroInstance hero in save.heroes)
         {
             if (hero == null || !hero.isAlive) continue;
-            hero.currentHealth = hero.maxHealth;
+            if (TrainingFacilityRules.CanUseAcceleratedHealing(save,hero))
+            {
+                hero.currentHealth = hero.maxHealth;
+                hero.injuryDays = Math.Max(0, hero.injuryDays - recovery);
+                hero.injurySeverity = Math.Max(0, hero.injurySeverity - recovery);
+            }
             hero.fatigue = 0;
-            hero.injuryDays = Math.Max(0, hero.injuryDays - recovery);
-            hero.injurySeverity = Math.Max(0, hero.injurySeverity - recovery);
             if (hero.injuryDays == 0) { hero.injuryType = InjuryType.None; hero.injurySeverity = 0; }
             hero.morale = Math.Min(100, hero.morale + morale);
             hero.stress = Math.Max(0, hero.stress - stressRecovery);
@@ -777,7 +783,7 @@ public static class CampaignRules
             hero.level++;
             HeroDevelopmentRules.ApplyLevelGrowth(hero);
             HeroClassRules.ApplyLevelGrowth(hero);
-            if (hero.growthType == HeroGrowthType.Specialist)
+            if (!HeroProgressionRules.Enabled(hero) && hero.growthType == HeroGrowthType.Specialist)
             {
                 if (hero.role == HeroRole.Guardian) { hero.defense++; hero.resistance++; }
                 else if (hero.role == HeroRole.Arcanist || hero.role == HeroRole.Support) { hero.focus++; hero.intelligence++; }

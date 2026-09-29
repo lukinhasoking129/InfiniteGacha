@@ -31,6 +31,7 @@ public class InventoryManager : MonoBehaviour
         if (!NexusEconomyRules.CanReceiveHeroes(GameSaveService.Current, 1, out capacityMessage)) return false;
 
         heroes.Add(hero);
+        HeroProgressionRules.Register(GameSaveService.Current, hero);
         Save();
         RosterChanged?.Invoke();
         return true;
@@ -48,6 +49,7 @@ public class InventoryManager : MonoBehaviour
                 continue;
 
             heroes.Add(hero);
+            HeroProgressionRules.Register(GameSaveService.Current, hero);
             added++;
         }
 

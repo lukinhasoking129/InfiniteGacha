@@ -89,6 +89,12 @@ public readonly struct SkillAwakened
     public readonly string heroId, skillId;
     public SkillAwakened(string heroId, string skillId) { this.heroId = heroId; this.skillId = skillId; }
 }
+
+public readonly struct SkillCombined
+{
+    public readonly string heroId, skillId;
+    public SkillCombined(string heroId,string skillId){this.heroId=heroId;this.skillId=skillId;}
+}
 public readonly struct CriticalHit
 {
     public readonly int floor, damage;

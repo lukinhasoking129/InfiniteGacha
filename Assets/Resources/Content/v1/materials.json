@@ -171,7 +171,9 @@
             "rank": 6,
             "modifier": 0,
             "attributeStone": false
-        }
+        },
+        { "id": "SpiritStoneBasic", "nameKey": "material.SpiritStoneBasic.name", "name": "Pedra do Espírito básica", "legacyKind": 19, "rank": 2, "modifier": 0, "attributeStone": false },
+        { "id": "EvolutionStoneIntermediate", "nameKey": "material.EvolutionStoneIntermediate.name", "name": "Pedra de Evolução Intermediária", "legacyKind": 20, "rank": 3, "modifier": 0, "attributeStone": false }
     ],
     "rewardOrder": [
         5,

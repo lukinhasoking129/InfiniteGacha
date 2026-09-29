@@ -161,7 +161,7 @@ public static partial class V058DomainChecks
         var save = Fixture(); var run = Begin(save);
         save.saveVersion = 42; save.gems = 123; save.gold = 456;
         var copy = JsonUtility.FromJson<GameSaveData>(JsonUtility.ToJson(save)); copy.Upgrade();
-        Check(copy.saveVersion == 43 && copy.gems == 123 && copy.gold == 456 && copy.heroes.Count == 15, "Migration lost resources/roster");
+        Check(copy.saveVersion == GameSaveData.LatestVersion && copy.gems == 123 && copy.gold == 456 && copy.heroes.Count == 15, "Migration lost resources/roster");
         if (MissionReplayRules.Checksum(copy.activeMission) != MissionReplayRules.Checksum(run))
         {
             System.IO.File.WriteAllText("Logs/v058-load-before.json", JsonUtility.ToJson(run, true));

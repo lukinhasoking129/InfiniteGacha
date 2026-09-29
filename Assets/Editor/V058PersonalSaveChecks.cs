@@ -28,7 +28,7 @@ public static class V058PersonalSaveChecks
                 string[] replays = data.missionReplays.Select(r => r.replayId + ":" + r.finalChecksum).ToArray();
                 string[] presets = data.partyPresets.Select(p => string.Join("|", p.heroIds)).ToArray();
                 data.Upgrade();
-                Require(data.saveVersion == 43 && data.gems == gems && data.gold == gold && data.pullsSinceLastLegendary == pity &&
+                Require(data.saveVersion == GameSaveData.LatestVersion && data.gems == gems && data.gold == gold && data.pullsSinceLastLegendary == pity &&
                     data.advancedPullsSinceLegendary == advancedPity && data.totalPulls == pulls && data.highestTowerFloor == floor && data.randomState == rng,
                     "Migration changed currency, pity, tower or campaign RNG");
                 Require(heroes.SequenceEqual(data.heroes.Select(h => h.instanceId)) && equipment.SequenceEqual(data.equipmentInventory.Select(e => e.instanceId)),

@@ -400,6 +400,7 @@ public static class RecoveryExperimentRules
         foreach (HeroInstance hero in save.heroes)
         {
             if (hero == null || !hero.isAlive || hero.lastSelfConditioningDay >= save.campaignDay) continue;
+            if (!TrainingFacilityRules.CanUseAcceleratedHealing(save,hero)) continue;
             hero.lastSelfConditioningDay = save.campaignDay;
             if (save.trainingSupplies < 2) continue;
             int willingness = hero.courage + hero.willpower + hero.summoningAcceptance / 2 + hero.masterApproval / 3 -

@@ -308,6 +308,8 @@ public sealed class HeroInstance
     public bool isFavorite;
 
     public int starGrade = 1;
+    public int progressionRulesVersion;
+    public HeroProgressionState progression;
     public int level = 1;
     public int experience;
     public int potential;

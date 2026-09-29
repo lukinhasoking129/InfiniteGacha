@@ -15,11 +15,13 @@ public sealed class PartyPresetState
 [Serializable]
 public sealed class GameSaveData
 {
-    public const int LatestVersion = 43;
+    public const int LatestVersion = 44;
     public int saveVersion = LatestVersion;
     public int mortalityRulesVersion;
     // Additive base schema. Old replay fixtures stay on rules version zero.
     public SettlementState settlement;
+    public int progressionRulesVersion;
+    public ProgressionAccountState progression;
     public List<HeroMemorialRecord> heroMemorials = new List<HeroMemorialRecord>();
     public GameAudioPreferences audioPreferences;
     public CombatPresentationPreferences combatPresentation;
@@ -458,6 +460,7 @@ public sealed class GameSaveData
         // v2 -> v3 adds an empty party, keeping gems, roster, pity and RNG intact.
         MemorialRules.UpgradeSave(this);
         TowerChallengeRules.Upgrade(this);
+        HeroProgressionRules.Normalize(this);
         if (saveVersion < LatestVersion) saveVersion = LatestVersion;
     }
 }

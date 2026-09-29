@@ -182,19 +182,21 @@ public static class NexusRules
             message = "Promoção custa " + materialCost + " materiais e " + essenceCost + " essência.";
             return false;
         }
-        if (!AdvancementRules.HasCatalyst(save, hero.starGrade))
+        if (!ConversionRules.HasPromotionCatalyst(save, hero.starGrade))
         {
-            message = "Promoção exige " + AdvancementRules.CatalystRequirement(hero.starGrade) +
-                ". Para estrelas baixas, sintetize Vento(D-) + Fogo(D-) + Água(D-) no Salão do Avanço.";
+            message = "Promoção exige " + ConversionRules.Requirement(save, hero.starGrade) +
+                ". " + (HeroProgressionRules.Enabled(save) && hero.starGrade == 2 ? ProgressionText.Get("intermediateRecipe") :
+                "Para estrelas baixas, sintetize Vento(D-) + Fogo(D-) + Água(D-) no Salão do Avanço.");
             return false;
         }
         save.nexusMaterials -= materialCost;
         save.heroEssence -= essenceCost;
-        AdvancementRules.TryConsumeCatalyst(save, hero.starGrade, out _);
+        ConversionRules.ConsumePromotionCatalyst(save, hero.starGrade, out _);
         int preservedLevel = hero.level;
         hero.starGrade++;
         hero.level = Math.Max(1, preservedLevel);
-        HeroClassRules.Refresh(hero);
+        if (!HeroProgressionRules.Enabled(hero) || hero.starGrade == 3) HeroClassRules.Refresh(hero);
+        HeroProgressionRules.OnPromotion(save, hero);
         hero.cardPortraitStar = 0;
         hero.cardPortraitFileName = null;
         hero.promotionCount++;
@@ -313,7 +315,8 @@ public static class NexusRules
         receiver.intelligence += transfer.intelligence;
         receiver.resistance += transfer.resistance;
         receiver.agility += transfer.agility;
-        int synthesisExperience = Math.Max(1, donor.starGrade * 2 + donor.level / 5);
+        int synthesisExperience = HeroProgressionRules.Enabled(save) ? Math.Max(1, donor.starGrade * ProgressionContent.Data.synthesisXpPerStar) :
+            Math.Max(1, donor.starGrade * 2 + donor.level / 5);
         CampaignRules.AddExperience(receiver, synthesisExperience);
         HeroSkillInstance inherited;
         int inheritanceChance;
@@ -323,6 +326,7 @@ public static class NexusRules
         // the guaranteed outcome is the permanent attribute growth above.
         bool inheritedSkill = HeroSkillRules.TryInherit(receiver, donor, inheritanceSeed, false, out inherited, out inheritanceChance,
             Math.Max(0, chamberLevel - 1) * 2);
+        if (inheritedSkill && inherited != null) GameEventBus.Publish(new SkillAwakened(receiver.instanceId,inherited.skillId));
         HeroTraitInstance inheritedTrait;
         int traitChance;
         bool inheritedCharacteristic = HeroSkillRules.TryInheritTrait(receiver, donor, unchecked(inheritanceSeed ^ 0x41C7),
@@ -332,6 +336,7 @@ public static class NexusRules
         receiver.trauma = Math.Min(100, receiver.trauma + Math.Max(2, mentalCost / 2));
         MentalStateRules.Refresh(receiver);
         receiver.synthesizedCount++;
+        if (HeroProgressionRules.Enabled(save)) save.progression.lastSynthesisDay = save.campaignDay;
         if (tutorialSynthesis) TutorialRules.RecordSynthesis(save, receiver, donor);
         if (save.partyHeroIds != null) save.partyHeroIds.Remove(donor.instanceId);
         if (save.partyPresets != null)
@@ -475,6 +480,14 @@ public static class NexusRules
             transfer.potential = Math.Min(100 - Math.Max(0, receiver == null ? 0 : receiver.potential), transfer.potential + quality);
         }
         transfer.materialFactors += " • Câmara Nível " + level + (quality > 0 ? " (transferência refinada +" + quality + ")" : "");
+        if (HeroProgressionRules.Enabled(save))
+        {
+            var rule = ProgressionContent.Data;
+            transfer.strength = Math.Min(rule.synthesisCap, transfer.strength / rule.synthesisDivisor);
+            transfer.intelligence = Math.Min(rule.synthesisCap, transfer.intelligence / rule.synthesisDivisor);
+            transfer.resistance = Math.Min(rule.synthesisCap, transfer.resistance / rule.synthesisDivisor);
+            transfer.agility = Math.Min(rule.synthesisCap, transfer.agility / rule.synthesisDivisor);
+        }
         return transfer;
     }
 
@@ -492,6 +505,8 @@ public static class NexusRules
         int chamberLevel = SynthesisChamberLevel(save);
         int skillChance = Math.Min(40, HeroSkillRules.InheritanceChance(receiver, donor) + Math.Max(0, chamberLevel - 1) * 2);
         int traitChance = Math.Min(25, HeroSkillRules.TraitInheritanceChance(receiver, donor) + Math.Max(0, chamberLevel - 1));
+        if (HeroProgressionRules.Enabled(save)) return ProgressionText.Format("synthesisPreview",GameText.Arg("attributes",transfer.AttributeText()),
+            GameText.Arg("potential",transfer.potential),GameText.Arg("xp",Math.Max(1,donor.starGrade*ProgressionContent.Data.synthesisXpPerStar)));
         return "TRANSFERÊNCIA GARANTIDA • " + transfer.AttributeText() + " • potencial +" + transfer.potential +
             ". Nível e EXP não mudam.\nMATERIAL • " + transfer.materialFactors + ".\n" +
             "RESULTADOS RAROS • habilidade " + skillChance + "% • traço " + traitChance +

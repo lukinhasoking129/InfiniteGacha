@@ -52,7 +52,7 @@ public partial class GachaUI : MonoBehaviour
     public NexusStartupUI StartupUI { get; private set; }
     public PartyManager Party { get; private set; }
     public ExpeditionController Expedition { get; private set; }
-    public const string UiVersion = "0.59.0";
+    public const string UiVersion = "0.60.0";
 
     void OnApplicationPause(bool paused)
     {
@@ -115,6 +115,7 @@ public partial class GachaUI : MonoBehaviour
         UpdateResultsStatus();
         GameAudioManager.Create(this);
         CombatPresentationController.Create(this);
+        gameObject.AddComponent<HeroSkillNoticeView>().Initialize(rootCanvas, gemsText.font);
         gameObject.AddComponent<FtueController>().Initialize(this, rootCanvas);
         gameObject.AddComponent<WorldDialogueController>().Initialize(this, rootCanvas);
     }

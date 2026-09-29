@@ -204,6 +204,7 @@ public sealed partial class NexusNavigationUI
         BuildDemolitionConfirmation(overlay);
         BuildStaffingUI(overlay);
         BuildTrainingUI(overlay);
+        BuildProgressionUI(overlay);
         BuildResearchUI(overlay);
 
         RectTransform quickBar = Rect("QuickBar", overlay, 0.015f, 0.015f, 0.985f, 0.125f);
@@ -237,6 +238,7 @@ public sealed partial class NexusNavigationUI
         if (trainingSelectionPanel != null) trainingSelectionPanel.SetActive(false);
         if (staffingPanel != null) staffingPanel.SetActive(false);
         if (settlementView != null) settlementView.Hide();
+        if (progressionManagement != null) progressionManagement.Hide();
     }
 
     void ShowNexusBase()
@@ -312,6 +314,7 @@ public sealed partial class NexusNavigationUI
         bool changed = NexusEconomyRules.Accrue(save, now) | NexusTrainingRules.Accrue(save, now, out trainingMessage);
         if (!string.IsNullOrEmpty(trainingMessage))
         {
+            if (progressionManagement != null && progressionManagement.gameObject.activeInHierarchy) progressionManagement.Refresh();
             nexusMessage = trainingMessage;
             if (baseToast != null) baseToast.text = trainingMessage;
         }

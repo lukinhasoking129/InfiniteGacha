@@ -7,6 +7,7 @@ using System;
 public static class HeroClassRules
 {
     public const int CurrentVersion = 1;
+    public static string NoviceName => catalog.novice.text;
     static readonly HeroClassCatalogDocument catalog = ContentCatalogLoader.Load<HeroClassCatalogDocument>(
         "Content/v1/hero-classes", 1);
 
@@ -73,6 +74,16 @@ public static class HeroClassRules
         string signature = AbilityQualifier(hero);
         if (!string.IsNullOrWhiteSpace(signature)) return foundation + " " + discipline + " • " + signature;
         return foundation + " " + discipline;
+    }
+
+    public static string GenerateCandidate(HeroInstance hero, HeroWeapon weapon, HeroSquadDuty duty, int axis)
+    {
+        int best = Math.Max(hero.strength, Math.Max(hero.intelligence, Math.Max(hero.resistance, hero.agility))) + 1;
+        var profile = new HeroInstance { starGrade = 3, role = hero.role, weapon = weapon, squadDuty = duty,
+            magicAffinity = hero.magicAffinity, strength = axis == 0 ? best : hero.strength,
+            intelligence = axis == 1 ? best : hero.intelligence, resistance = axis == 2 ? best : hero.resistance,
+            agility = axis == 3 ? best : hero.agility, abilities = hero.abilities };
+        return Generate(profile);
     }
 
     static HeroWeapon PreferredAffinityWeapon(HeroInstance hero)
@@ -161,6 +172,7 @@ public static class HeroClassRules
     public static void ApplyCombatClass(HeroInstance hero, ref HeroCombatStats stats)
     {
         if (hero == null || hero.starGrade < 3) return;
+        if (HeroProgressionRules.ClassPending(hero)) return;
         Ensure(hero);
         int tier = Math.Max(1, hero.starGrade - 2);
         string value = (hero.heroClassName ?? "").ToLowerInvariant();
@@ -187,6 +199,7 @@ public static class HeroClassRules
     public static void ApplyLevelGrowth(HeroInstance hero)
     {
         if (hero == null || hero.starGrade < 3) return;
+        if (HeroProgressionRules.Enabled(hero)) return;
         Ensure(hero);
         string value = (hero.heroClassName ?? "").ToLowerInvariant();
         if (value.Contains("guardião") || value.Contains("vanguard") || value.Contains("bastião") || value.Contains("resiliente")) hero.resistance++;

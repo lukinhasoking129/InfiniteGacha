@@ -777,6 +777,15 @@
             "functionKey": "building.Lounge.function", "function": "Replays e descanso",
             "buildCost": 30, "upgradeBaseCost": 11, "maxLevel": 10, "requiredCoreLevel": 2,
             "maxCount": 5, "footprintWidth": 1, "footprintDepth": 1, "buildGemCost": 2, "upgradeGemBaseCost": 1
+        },
+        {
+            "id": "ConversionChamber", "legacyType": 27,
+            "nameKey": "building.ConversionChamber.name", "name": "Câmara de Conversão",
+            "shortNameKey": "building.ConversionChamber.short", "shortName": "CONVERSÃO",
+            "descriptionKey": "building.ConversionChamber.description", "description": "Anexo à Câmara de Síntese. Converte definitivamente heróis não favoritados e fora de equipes em Pedras do Espírito básicas.",
+            "functionKey": "building.ConversionChamber.function", "function": "Converter herói",
+            "buildCost": 24, "upgradeBaseCost": 11, "maxLevel": 10, "requiredCoreLevel": 2,
+            "maxCount": 1, "footprintWidth": 1, "footprintDepth": 1, "buildGemCost": 4, "upgradeGemBaseCost": 2
         }
     ]
 }

@@ -11,6 +11,7 @@ public static class NexusTrainingRules
     {
         NexusBuildingState ground = NexusBaseRules.FindFirst(save, NexusBuildingType.TrainingGround);
         int level = ground == null ? 0 : Math.Max(1, ground.level);
+        if (HeroProgressionRules.Enabled(save)) return level <= 0 ? 0 : Math.Min(4,1+(level-1)/2);
         return level <= 0 ? 0 : Math.Min(4, 1 + (level - 1) / 3);
     }
 
@@ -88,12 +89,15 @@ public static class NexusTrainingRules
         if (NexusBaseRules.FindFirst(save, NexusBuildingType.TrainingGround) == null)
         { reason = "Campo não construído"; return false; }
         if (hero == null || !hero.isAlive) { reason = "Herói indisponível"; return false; }
+        if (HeroProgressionRules.Enabled(save) && (hero.instanceId == save.progression.instructorId ||
+            save.progression.physicalSessions.Exists(x => x.heroId == hero.instanceId)))
+        { reason = ProgressionText.Get("instructorBusy"); return false; }
         if (!DormitoryRules.CanAccess(save, hero, NexusBaseRules.FindFirst(save, NexusBuildingType.TrainingGround))) { reason = SettlementText.Get("settlement.accessDenied"); return false; }
         if (hero.injuryDays > 0) { reason = "Em recuperação"; return false; }
         if (hero.fatigue >= 90) { reason = "Fadiga muito alta"; return false; }
         if (hero.trauma >= 70) { reason = "Trauma muito alto"; return false; }
         if (save.nexusTrainingHeroIds.Contains(hero.instanceId)) { reason = "Já atribuído"; return true; }
-        if (save.nexusTrainingHeroIds.Count >= Capacity(save))
+        if ((HeroProgressionRules.Enabled(save) ? TrainingFacilityRules.OccupiedSeats(save) : save.nexusTrainingHeroIds.Count) >= Capacity(save))
         { reason = "Vagas ocupadas"; return false; }
         if (save.trainingSupplies <= 0) { reason = "Sem suprimentos"; return false; }
         reason = "Pronto para treinar";
@@ -108,6 +112,11 @@ public static class NexusTrainingRules
         List<HeroInstance> group = AssignedHeroes(save);
         foreach (var person in group) if (!DormitoryRules.CanAccess(save, person, ground)) { message = SettlementText.Get("settlement.accessDenied"); return false; }
         if (group.Count == 0) { message = "Atribua de um a quatro heróis antes da sessão."; return false; }
+        if (HeroProgressionRules.Enabled(save) && save.nexusTrainingFocus == TrainingFocus.Attack)
+            return TrainingFacilityRules.StartPhysical(save, group[0], DateTime.UtcNow.Ticks, out message);
+        foreach (HeroInstance hero in group)
+            if (HeroProgressionRules.Enabled(save) && save.progression.physicalSessions.Exists(x=>x.heroId==hero.instanceId))
+            { message=ProgressionText.Get("instructorBusy");return false; }
         foreach (HeroInstance hero in group)
             if (hero.injuryDays > 0 || hero.fatigue >= 90 || hero.trauma >= 70)
             { message = hero.displayName + " precisa se recuperar antes de treinar."; return false; }
@@ -125,8 +134,8 @@ public static class NexusTrainingRules
             int seed = unchecked(save.worldSeed ^ hero.visualSeed ^ save.nexusTrainingSessionsCompleted * 7919);
             int researchIntensity = NexusResearchRules.FacilityPerformancePercent(save) / 10;
             string development = HeroDevelopmentRules.ApplyTraining(hero, save.nexusTrainingFocus,
-                Math.Max(1, ground.level + researchIntensity), seed);
-            string cooperation = ResolveCooperativeGrowth(hero, group, seed);
+                Math.Max(1, ground.level + researchIntensity + TrainingFacilityRules.InstructorBonus(save,hero)), seed);
+            string cooperation = ResolveCooperativeGrowth(hero, group, seed, HeroProgressionRules.Enabled(save));
             outcomes.Add(hero.displayName + " — " + development + (string.IsNullOrWhiteSpace(cooperation) ? "" : " " + cooperation));
         }
         HeroDeploymentRules.ResolveAllTeamControl(save);
@@ -135,7 +144,7 @@ public static class NexusTrainingRules
         return true;
     }
 
-    static string ResolveCooperativeGrowth(HeroInstance hero, List<HeroInstance> group, int seed)
+    static string ResolveCooperativeGrowth(HeroInstance hero, List<HeroInstance> group, int seed, bool strict)
     {
         if (hero == null) return "";
         HeroSkillRules.Ensure(hero);
@@ -156,6 +165,7 @@ public static class NexusTrainingRules
             }
         }
         if (hero.abilities == null || hero.abilities.Count == 0) return relation + "; nenhuma habilidade consolidada para refinar.";
+        if (strict && group.Count > 1 && quality == 0) return ProgressionText.Get("inferiorNoGrowth");
         var random = new DeterministicRandom(unchecked(seed ^ hero.trainingSessions * 104729));
         HeroSkillInstance skill = hero.abilities[random.Range(0, hero.abilities.Count)];
         if (skill == null) return relation + ".";
@@ -198,7 +208,7 @@ public static class NexusTrainingRules
 
     public static bool Accrue(GameSaveData save, long utcTicks, out string message)
     {
-        Ensure(save); message = ""; return false;
+        Ensure(save); return TrainingFacilityRules.CompletePhysical(save, utcTicks, out message);
     }
 
     public static string Status(GameSaveData save)

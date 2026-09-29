@@ -1,0 +1,9 @@
+{
+  "schemaVersion": 1,
+  "classChoiceCount": 3, "classChangeDays": 3, "classChangeChance": 45,
+  "instructorLevel": 3, "instructorMinHeroLevel": 10, "instructorPracticeBonus": 2,
+  "physicalSeconds": 120, "weightCost": 4, "talentedPotential": 80, "trainedBonus": 3,
+  "synthesisDivisor": 2, "synthesisCap": 2, "synthesisXpPerStar": 1,
+  "oneStarGrowth": [7,1,6,6], "oneStarDenominator": 4,
+  "twoStarGrowth": [11,0,9,9], "twoStarDenominator": 5
+}

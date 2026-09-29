@@ -11,7 +11,8 @@ public enum RankedMaterialKind
     TemperedSteel, MoonSilver, LifeTreeWood, DragonScale, StarMetal,
     // Append-only progression catalysts found primarily in exploration
     // dungeons. They are distinct materials, not alternate ranks of one item.
-    AdvancementStoneLow, AdvancementStoneMid, AdvancementStoneHigh
+    AdvancementStoneLow, AdvancementStoneMid, AdvancementStoneHigh,
+    SpiritStoneBasic, EvolutionStoneIntermediate
 }
 
 [Serializable]

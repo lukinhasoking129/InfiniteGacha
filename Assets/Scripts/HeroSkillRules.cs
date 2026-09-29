@@ -226,7 +226,10 @@ public static class HeroSkillRules
     {
         if (hero == null || string.IsNullOrWhiteSpace(name)) return;
         Ensure(hero);
-        if (!HasLearned(hero, name)) Add(hero, name, 1, category, lineage, category == "Despertar" || category == "Ascensão");
+        if (HasLearned(hero, name)) return;
+        Add(hero, name, 1, category, lineage, category == "Despertar" || category == "Ascensão");
+        var created=hero.abilities.Find(skill=>skill!=null && string.Equals(skill.displayName,name,StringComparison.CurrentCultureIgnoreCase));
+        if(created!=null) GameEventBus.Publish(new SkillAwakened(hero.instanceId,created.skillId));
     }
 
     public static void AddDevelopedAbility(HeroInstance hero, string name, string category, string lineage, string development)

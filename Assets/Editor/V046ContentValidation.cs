@@ -345,7 +345,7 @@ public sealed class V046ContentBuildGate : IPreprocessBuildWithReport
 public sealed class V046ContentBrowser : EditorWindow
 {
     static readonly string[] Files = { "buildings.json", "skill-combinations.json", "skill-tags.json",
-        "materials.json", "equipment-taxonomy.json", "hero-classes.json", "mission-content.json", "balance.json" };
+        "materials.json", "equipment-taxonomy.json", "hero-classes.json", "mission-content.json", "balance.json", "progression.json" };
     int selected;
     Vector2 scroll;
     string draft;
@@ -366,7 +366,7 @@ public sealed class V046ContentBrowser : EditorWindow
         GUILayout.BeginHorizontal();
         if (GUILayout.Button("Validar"))
         {
-            try { V046ContentValidation.ValidateAll(); }
+            try { V046ContentValidation.ValidateAll(); V060ContentBuildGate.Validate(); }
             catch (Exception exception) { Debug.LogException(exception); }
         }
         if (GUILayout.Button("Salvar e validar"))
@@ -378,6 +378,7 @@ public sealed class V046ContentBrowser : EditorWindow
                 File.WriteAllText(path, draft);
                 AssetDatabase.ImportAsset(path, ImportAssetOptions.ForceUpdate);
                 V046ContentValidation.ValidateAll();
+                V060ContentBuildGate.Validate();
             }
             catch (Exception exception)
             {
