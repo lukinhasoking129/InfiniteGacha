@@ -1,0 +1,377 @@
+﻿[
+    {
+        "Method":  "V0454GoldenMasterChecks.RunBatch",
+        "ExitCode":  0,
+        "Log":  "C:\\Users\\Usuario\\Documents\\Projetos\\Unity\\Infinite Gacha\\InfiniteGacha\\Logs\\v0620-V0454GoldenMasterChecks-RunBatch.log"
+    },
+    {
+        "Method":  "V0460DomainChecks.RunBatch",
+        "ExitCode":  0,
+        "Log":  "C:\\Users\\Usuario\\Documents\\Projetos\\Unity\\Infinite Gacha\\InfiniteGacha\\Logs\\v0620-V0460DomainChecks-RunBatch.log"
+    },
+    {
+        "Method":  "V0461DomainChecks.RunBatch",
+        "ExitCode":  0,
+        "Log":  "C:\\Users\\Usuario\\Documents\\Projetos\\Unity\\Infinite Gacha\\InfiniteGacha\\Logs\\v0620-V0461DomainChecks-RunBatch.log"
+    },
+    {
+        "Method":  "V0462DomainChecks.RunBatch",
+        "ExitCode":  0,
+        "Log":  "C:\\Users\\Usuario\\Documents\\Projetos\\Unity\\Infinite Gacha\\InfiniteGacha\\Logs\\v0620-V0462DomainChecks-RunBatch.log"
+    },
+    {
+        "Method":  "V0463DomainChecks.RunBatch",
+        "ExitCode":  0,
+        "Log":  "C:\\Users\\Usuario\\Documents\\Projetos\\Unity\\Infinite Gacha\\InfiniteGacha\\Logs\\v0620-V0463DomainChecks-RunBatch.log"
+    },
+    {
+        "Method":  "V047LocalizationChecks.RunBatch",
+        "ExitCode":  0,
+        "Log":  "C:\\Users\\Usuario\\Documents\\Projetos\\Unity\\Infinite Gacha\\InfiniteGacha\\Logs\\v0620-V047LocalizationChecks-RunBatch.log"
+    },
+    {
+        "Method":  "V048MobileChecks.RunBatch",
+        "ExitCode":  0,
+        "Log":  "C:\\Users\\Usuario\\Documents\\Projetos\\Unity\\Infinite Gacha\\InfiniteGacha\\Logs\\v0620-V048MobileChecks-RunBatch.log"
+    },
+    {
+        "Method":  "V049DomainChecks.RunBatch",
+        "ExitCode":  0,
+        "Log":  "C:\\Users\\Usuario\\Documents\\Projetos\\Unity\\Infinite Gacha\\InfiniteGacha\\Logs\\v0620-V049DomainChecks-RunBatch.log"
+    },
+    {
+        "Method":  "V0454EventBusChecks.RunBatch",
+        "ExitCode":  0,
+        "Log":  "C:\\Users\\Usuario\\Documents\\Projetos\\Unity\\Infinite Gacha\\InfiniteGacha\\Logs\\v0620-V0454EventBusChecks-RunBatch.log"
+    },
+    {
+        "Method":  "V0452DomainChecks.RunBatch",
+        "ExitCode":  0,
+        "Log":  "C:\\Users\\Usuario\\Documents\\Projetos\\Unity\\Infinite Gacha\\InfiniteGacha\\Logs\\v0620-V0452DomainChecks-RunBatch.log"
+    },
+    {
+        "Method":  "V032DomainChecks.RunBatch",
+        "ExitCode":  0,
+        "Log":  "C:\\Users\\Usuario\\Documents\\Projetos\\Unity\\Infinite Gacha\\InfiniteGacha\\Logs\\v0620-V032DomainChecks-RunBatch.log"
+    },
+    {
+        "Method":  "V033DomainChecks.RunBatch",
+        "ExitCode":  0,
+        "Log":  "C:\\Users\\Usuario\\Documents\\Projetos\\Unity\\Infinite Gacha\\InfiniteGacha\\Logs\\v0620-V033DomainChecks-RunBatch.log"
+    },
+    {
+        "Method":  "V036DomainChecks.RunBatch",
+        "ExitCode":  0,
+        "Log":  "C:\\Users\\Usuario\\Documents\\Projetos\\Unity\\Infinite Gacha\\InfiniteGacha\\Logs\\v0620-V036DomainChecks-RunBatch.log"
+    },
+    {
+        "Method":  "ModularCharacterChecks.Batch",
+        "ExitCode":  0,
+        "Log":  "C:\\Users\\Usuario\\Documents\\Projetos\\Unity\\Infinite Gacha\\InfiniteGacha\\Logs\\v0620-ModularCharacterChecks-Batch.log"
+    },
+    {
+        "Method":  "ModularRefinementChecks.Batch",
+        "ExitCode":  0,
+        "Log":  "C:\\Users\\Usuario\\Documents\\Projetos\\Unity\\Infinite Gacha\\InfiniteGacha\\Logs\\v0620-ModularRefinementChecks-Batch.log"
+    },
+    {
+        "Method":  "ModularCatalogChecks.Batch",
+        "ExitCode":  0,
+        "Log":  "C:\\Users\\Usuario\\Documents\\Projetos\\Unity\\Infinite Gacha\\InfiniteGacha\\Logs\\v0620-ModularCatalogChecks-Batch.log"
+    },
+    {
+        "Method":  "ModularGripChecks.Batch",
+        "ExitCode":  0,
+        "Log":  "C:\\Users\\Usuario\\Documents\\Projetos\\Unity\\Infinite Gacha\\InfiniteGacha\\Logs\\v0620-ModularGripChecks-Batch.log"
+    },
+    {
+        "Method":  "V0452DomainChecks.PolishWithoutRegeneration",
+        "ExitCode":  0,
+        "Log":  "C:\\Users\\Usuario\\Documents\\Projetos\\Unity\\Infinite Gacha\\InfiniteGacha\\Logs\\v0620-V0452DomainChecks-PolishWithoutRegeneration.log"
+    },
+    {
+        "Method":  "ModularWardrobeChecks.Batch",
+        "ExitCode":  0,
+        "Log":  "C:\\Users\\Usuario\\Documents\\Projetos\\Unity\\Infinite Gacha\\InfiniteGacha\\Logs\\v0620-ModularWardrobeChecks-Batch.log"
+    },
+    {
+        "Method":  "ModularGameplayChecks.Run",
+        "ExitCode":  0,
+        "Log":  "C:\\Users\\Usuario\\Documents\\Projetos\\Unity\\Infinite Gacha\\InfiniteGacha\\Logs\\v0620-ModularGameplayChecks-Run.log"
+    },
+    {
+        "Method":  "V046ContentPlayModeChecks.RunBatch",
+        "ExitCode":  0,
+        "Log":  "C:\\Users\\Usuario\\Documents\\Projetos\\Unity\\Infinite Gacha\\InfiniteGacha\\Logs\\v0620-V046ContentPlayModeChecks-RunBatch.log"
+    },
+    {
+        "Method":  "V047LocalizationPlayModeChecks.RunBatch",
+        "ExitCode":  0,
+        "Log":  "C:\\Users\\Usuario\\Documents\\Projetos\\Unity\\Infinite Gacha\\InfiniteGacha\\Logs\\v0620-V047LocalizationPlayModeChecks-RunBatch.log"
+    },
+    {
+        "Method":  "GachaPlayModeBatchChecks.Run",
+        "ExitCode":  0,
+        "Log":  "C:\\Users\\Usuario\\Documents\\Projetos\\Unity\\Infinite Gacha\\InfiniteGacha\\Logs\\v0620-GachaPlayModeBatchChecks-Run.log"
+    },
+    {
+        "Method":  "V037PlayModeChecks.RunBatch",
+        "ExitCode":  0,
+        "Log":  "C:\\Users\\Usuario\\Documents\\Projetos\\Unity\\Infinite Gacha\\InfiniteGacha\\Logs\\v0620-V037PlayModeChecks-RunBatch.log"
+    },
+    {
+        "Method":  "V038PlayModeChecks.RunBatch",
+        "ExitCode":  0,
+        "Log":  "C:\\Users\\Usuario\\Documents\\Projetos\\Unity\\Infinite Gacha\\InfiniteGacha\\Logs\\v0620-V038PlayModeChecks-RunBatch.log"
+    },
+    {
+        "Method":  "V042PlayModeChecks.RunBatch",
+        "ExitCode":  0,
+        "Log":  "C:\\Users\\Usuario\\Documents\\Projetos\\Unity\\Infinite Gacha\\InfiniteGacha\\Logs\\v0620-V042PlayModeChecks-RunBatch.log"
+    },
+    {
+        "Method":  "V043PlayModeChecks.RunBatch",
+        "ExitCode":  0,
+        "Log":  "C:\\Users\\Usuario\\Documents\\Projetos\\Unity\\Infinite Gacha\\InfiniteGacha\\Logs\\v0620-V043PlayModeChecks-RunBatch.log"
+    },
+    {
+        "Method":  "TutorialGroundRegressionChecks.RunBatch",
+        "ExitCode":  0,
+        "Log":  "C:\\Users\\Usuario\\Documents\\Projetos\\Unity\\Infinite Gacha\\InfiniteGacha\\Logs\\v0620-TutorialGroundRegressionChecks-RunBatch.log"
+    },
+    {
+        "Method":  "BattlefieldTextureBatchChecks.CaptureImportedTextures",
+        "ExitCode":  0,
+        "Log":  "C:\\Users\\Usuario\\Documents\\Projetos\\Unity\\Infinite Gacha\\InfiniteGacha\\Logs\\v0620-BattlefieldTextureBatchChecks-CaptureImportedTextures.log"
+    },
+    {
+        "Method":  "V050VisualChecks.RunBatch",
+        "ExitCode":  0,
+        "Log":  "C:\\Users\\Usuario\\Documents\\Projetos\\Unity\\Infinite Gacha\\InfiniteGacha\\Logs\\v0620-visual-checks.log"
+    },
+    {
+        "Method":  "V051DomainChecks.RunBatch",
+        "ExitCode":  0,
+        "Log":  "C:\\Users\\Usuario\\Documents\\Projetos\\Unity\\Infinite Gacha\\InfiniteGacha\\Logs\\v0620-summon-domain.log"
+    },
+    {
+        "Method":  "V052DomainChecks.RunBatch",
+        "ExitCode":  0,
+        "Log":  "C:\\Users\\Usuario\\Documents\\Projetos\\Unity\\Infinite Gacha\\InfiniteGacha\\Logs\\v0620-audio-domain.log"
+    },
+    {
+        "Method":  "V052PlayModeChecks.RunBatch",
+        "ExitCode":  0,
+        "Log":  "C:\\Users\\Usuario\\Documents\\Projetos\\Unity\\Infinite Gacha\\InfiniteGacha\\Logs\\v0620-audio-playmode.log"
+    },
+    {
+        "Method":  "V053DomainChecks.RunBatch",
+        "ExitCode":  0,
+        "Log":  "C:\\Users\\Usuario\\Documents\\Projetos\\Unity\\Infinite Gacha\\InfiniteGacha\\Logs\\v0620-impact-domain.log"
+    },
+    {
+        "Method":  "V053PlayModeChecks.RunBatch",
+        "ExitCode":  0,
+        "Log":  "C:\\Users\\Usuario\\Documents\\Projetos\\Unity\\Infinite Gacha\\InfiniteGacha\\Logs\\v0620-impact-playmode.log"
+    },
+    {
+        "Method":  "V054DomainChecks.RunBatch",
+        "ExitCode":  0,
+        "Log":  "C:\\Users\\Usuario\\Documents\\Projetos\\Unity\\Infinite Gacha\\InfiniteGacha\\Logs\\v0620-ftue-domain.log"
+    },
+    {
+        "Method":  "V054HeadlessChecks.RunBatch",
+        "ExitCode":  0,
+        "Log":  "C:\\Users\\Usuario\\Documents\\Projetos\\Unity\\Infinite Gacha\\InfiniteGacha\\Logs\\v0620-ftue-headless.log"
+    },
+    {
+        "Method":  "V054PlayModeChecks.RunBatch",
+        "ExitCode":  0,
+        "Log":  "C:\\Users\\Usuario\\Documents\\Projetos\\Unity\\Infinite Gacha\\InfiniteGacha\\Logs\\v0620-ftue-desktop.log"
+    },
+    {
+        "Method":  "V054PlayModeChecks.RunBatch",
+        "ExitCode":  0,
+        "Log":  "C:\\Users\\Usuario\\Documents\\Projetos\\Unity\\Infinite Gacha\\InfiniteGacha\\Logs\\v0620-ftue-touch.log"
+    },
+    {
+        "Method":  "V055DomainChecks.RunBatch",
+        "ExitCode":  0,
+        "Log":  "C:\\Users\\Usuario\\Documents\\Projetos\\Unity\\Infinite Gacha\\InfiniteGacha\\Logs\\v0620-world-domain.log"
+    },
+    {
+        "Method":  "V055PlayModeChecks.RunBatch",
+        "ExitCode":  0,
+        "Log":  "C:\\Users\\Usuario\\Documents\\Projetos\\Unity\\Infinite Gacha\\InfiniteGacha\\Logs\\v0620-world-desktop.log"
+    },
+    {
+        "Method":  "V055PlayModeChecks.RunBatch",
+        "ExitCode":  0,
+        "Log":  "C:\\Users\\Usuario\\Documents\\Projetos\\Unity\\Infinite Gacha\\InfiniteGacha\\Logs\\v0620-world-touch.log"
+    },
+    {
+        "Method":  "V056DomainChecks.RunBatch",
+        "ExitCode":  0,
+        "Log":  "C:\\Users\\Usuario\\Documents\\Projetos\\Unity\\Infinite Gacha\\InfiniteGacha\\Logs\\v0620-economy-domain.log"
+    },
+    {
+        "Method":  "V057DomainChecks.RunBatch",
+        "ExitCode":  0,
+        "Log":  "C:\\Users\\Usuario\\Documents\\Projetos\\Unity\\Infinite Gacha\\InfiniteGacha\\Logs\\v0620-mortality-domain.log"
+    },
+    {
+        "Method":  "V054HeadlessChecks.RunBatch",
+        "ExitCode":  0,
+        "Log":  "C:\\Users\\Usuario\\Documents\\Projetos\\Unity\\Infinite Gacha\\InfiniteGacha\\Logs\\v0620-ftue-mortality.log"
+    },
+    {
+        "Method":  "V057PlayModeChecks.RunBatch",
+        "ExitCode":  0,
+        "Log":  "C:\\Users\\Usuario\\Documents\\Projetos\\Unity\\Infinite Gacha\\InfiniteGacha\\Logs\\v0620-memories-desktop.log"
+    },
+    {
+        "Method":  "V057PlayModeChecks.RunBatch",
+        "ExitCode":  0,
+        "Log":  "C:\\Users\\Usuario\\Documents\\Projetos\\Unity\\Infinite Gacha\\InfiniteGacha\\Logs\\v0620-memories-touch.log"
+    },
+    {
+        "Method":  "V058DomainChecks.RunBatch",
+        "ExitCode":  0,
+        "Log":  "C:\\Users\\Usuario\\Documents\\Projetos\\Unity\\Infinite Gacha\\InfiniteGacha\\Logs\\v0620-tower20-domain.log"
+    },
+    {
+        "Method":  "V058PlayModeChecks.RunBatch",
+        "ExitCode":  0,
+        "Log":  "C:\\Users\\Usuario\\Documents\\Projetos\\Unity\\Infinite Gacha\\InfiniteGacha\\Logs\\v0620-tower20-desktop.log"
+    },
+    {
+        "Method":  "V058PlayModeChecks.RunBatch",
+        "ExitCode":  0,
+        "Log":  "C:\\Users\\Usuario\\Documents\\Projetos\\Unity\\Infinite Gacha\\InfiniteGacha\\Logs\\v0620-tower20-touch.log"
+    },
+    {
+        "Method":  "V059DomainChecks.RunBatch",
+        "ExitCode":  0,
+        "Log":  "C:\\Users\\Usuario\\Documents\\Projetos\\Unity\\Infinite Gacha\\InfiniteGacha\\Logs\\v0620-base-domain.log"
+    },
+    {
+        "Method":  "V054HeadlessChecks.RunSettlementBatch",
+        "ExitCode":  0,
+        "Log":  "C:\\Users\\Usuario\\Documents\\Projetos\\Unity\\Infinite Gacha\\InfiniteGacha\\Logs\\v0620-base-ftue.log"
+    },
+    {
+        "Method":  "V059PlayModeChecks.RunBatch",
+        "ExitCode":  0,
+        "Log":  "C:\\Users\\Usuario\\Documents\\Projetos\\Unity\\Infinite Gacha\\InfiniteGacha\\Logs\\v0620-base-desktop.log"
+    },
+    {
+        "Method":  "V059PlayModeChecks.RunBatch",
+        "ExitCode":  0,
+        "Log":  "C:\\Users\\Usuario\\Documents\\Projetos\\Unity\\Infinite Gacha\\InfiniteGacha\\Logs\\v0620-base-touch.log"
+    },
+    {
+        "Method":  "V060DomainChecks.RunBatch",
+        "ExitCode":  0,
+        "Log":  "C:\\Users\\Usuario\\Documents\\Projetos\\Unity\\Infinite Gacha\\InfiniteGacha\\Logs\\v0620-progression-domain.log"
+    },
+    {
+        "Method":  "V054HeadlessChecks.RunProgressionBatch",
+        "ExitCode":  0,
+        "Log":  "C:\\Users\\Usuario\\Documents\\Projetos\\Unity\\Infinite Gacha\\InfiniteGacha\\Logs\\v0620-progression-ftue.log"
+    },
+    {
+        "Method":  "V060PlayModeChecks.RunBatch",
+        "ExitCode":  0,
+        "Log":  "C:\\Users\\Usuario\\Documents\\Projetos\\Unity\\Infinite Gacha\\InfiniteGacha\\Logs\\v0620-progression-desktop.log"
+    },
+    {
+        "Method":  "V060PlayModeChecks.RunBatch",
+        "ExitCode":  0,
+        "Log":  "C:\\Users\\Usuario\\Documents\\Projetos\\Unity\\Infinite Gacha\\InfiniteGacha\\Logs\\v0620-progression-touch.log"
+    },
+    {
+        "Method":  "V061DomainChecks.RunBatch",
+        "ExitCode":  0,
+        "Log":  "C:\\Users\\Usuario\\Documents\\Projetos\\Unity\\Infinite Gacha\\InfiniteGacha\\Logs\\v0620-dungeons-domain.log"
+    },
+    {
+        "Method":  "V061PlayModeChecks.RunBatch",
+        "ExitCode":  0,
+        "Log":  "C:\\Users\\Usuario\\Documents\\Projetos\\Unity\\Infinite Gacha\\InfiniteGacha\\Logs\\v0620-dungeons-desktop.log"
+    },
+    {
+        "Method":  "V061PlayModeChecks.RunBatch",
+        "ExitCode":  0,
+        "Log":  "C:\\Users\\Usuario\\Documents\\Projetos\\Unity\\Infinite Gacha\\InfiniteGacha\\Logs\\v0620-dungeons-touch.log"
+    },
+    {
+        "Method":  "V062DomainChecks.RunBatch",
+        "ExitCode":  0,
+        "Log":  "C:\\Users\\Usuario\\Documents\\Projetos\\Unity\\Infinite Gacha\\InfiniteGacha\\Logs\\v0620-feats-domain.log"
+    },
+    {
+        "Method":  "V062PlayModeChecks.RunBatch",
+        "ExitCode":  0,
+        "Log":  "C:\\Users\\Usuario\\Documents\\Projetos\\Unity\\Infinite Gacha\\InfiniteGacha\\Logs\\v0620-feats-desktop.log"
+    },
+    {
+        "Method":  "V062PlayModeChecks.RunBatch",
+        "ExitCode":  0,
+        "Log":  "C:\\Users\\Usuario\\Documents\\Projetos\\Unity\\Infinite Gacha\\InfiniteGacha\\Logs\\v0620-feats-touch.log"
+    },
+    {
+        "Method":  "V051PlayModeChecks.RunBatch",
+        "ExitCode":  0,
+        "Log":  "C:\\Users\\Usuario\\Documents\\Projetos\\Unity\\Infinite Gacha\\InfiniteGacha\\Logs\\v0620-summon-desktop.log"
+    },
+    {
+        "Method":  "V051PlayModeChecks.RunBatch",
+        "ExitCode":  0,
+        "Log":  "C:\\Users\\Usuario\\Documents\\Projetos\\Unity\\Infinite Gacha\\InfiniteGacha\\Logs\\v0620-summon-touch.log"
+    },
+    {
+        "Method":  "V050VisualPlayModeChecks.RunBatch",
+        "ExitCode":  0,
+        "Log":  "C:\\Users\\Usuario\\Documents\\Projetos\\Unity\\Infinite Gacha\\InfiniteGacha\\Logs\\v0620-visual-desktop.log"
+    },
+    {
+        "Method":  "V050VisualPlayModeChecks.RunBatch",
+        "ExitCode":  0,
+        "Log":  "C:\\Users\\Usuario\\Documents\\Projetos\\Unity\\Infinite Gacha\\InfiniteGacha\\Logs\\v0620-visual-touch.log"
+    },
+    {
+        "Method":  "V048MobilePlayModeChecks.RunBatch",
+        "ExitCode":  0,
+        "Log":  "C:\\Users\\Usuario\\Documents\\Projetos\\Unity\\Infinite Gacha\\InfiniteGacha\\Logs\\v0620-mobile-playmode.log"
+    },
+    {
+        "Method":  "V049PlayModeChecks.RunBatch",
+        "ExitCode":  0,
+        "Log":  "C:\\Users\\Usuario\\Documents\\Projetos\\Unity\\Infinite Gacha\\InfiniteGacha\\Logs\\v0620-rendering-playmode.log"
+    },
+    {
+        "Method":  "ProceduralAvatarBatchChecks.RunBatch",
+        "ExitCode":  0,
+        "Log":  "C:\\Users\\Usuario\\Documents\\Projetos\\Unity\\Infinite Gacha\\InfiniteGacha\\Logs\\v0620-avatar.log"
+    },
+    {
+        "Method":  "V0452EquipmentChecks.RunBatch",
+        "ExitCode":  0,
+        "Log":  "C:\\Users\\Usuario\\Documents\\Projetos\\Unity\\Infinite Gacha\\InfiniteGacha\\Logs\\v0620-equipment.log"
+    },
+    {
+        "Method":  "V0452PlayModeChecks.RunBatch",
+        "ExitCode":  0,
+        "Log":  "C:\\Users\\Usuario\\Documents\\Projetos\\Unity\\Infinite Gacha\\InfiniteGacha\\Logs\\v0620-performance-editor.log"
+    },
+    {
+        "Method":  "V0453RepositoryChecks.RunBatch",
+        "ExitCode":  0,
+        "Log":  "C:\\Users\\Usuario\\Documents\\Projetos\\Unity\\Infinite Gacha\\InfiniteGacha\\Logs\\v0620-V0453RepositoryChecks-RunBatch.log"
+    },
+    {
+        "Method":  "InfiniteGachaBuild.BuildWindowsBatch",
+        "ExitCode":  0,
+        "Log":  "C:\\Users\\Usuario\\Documents\\Projetos\\Unity\\Infinite Gacha\\InfiniteGacha\\Logs\\v0620-windows-build.log"
+    }
+]

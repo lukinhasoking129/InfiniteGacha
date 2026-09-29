@@ -47,7 +47,15 @@ public static class CombatShopRules
         new CombatShopBook("signals_1", "Linguagem de Sinais", "Coordenação", 240,
             "Permite transmitir ordens simples sem voz quando visibilidade, furtividade ou distância impedem comunicação."),
         new CombatShopBook("ropes_1", "Domínio de Cordas", "Exploração", 260,
-            "Aplica nós, ancoragem e descida controlada em resgate, escalada e transporte de materiais.")
+            "Aplica nós, ancoragem e descida controlada em resgate, escalada e transporte de materiais."),
+        new CombatShopBook("composure_1", "Compostura", "Mental", 540,
+            "Reduz a perda de Sanidade ao sofrer dano e melhora o foco em combate."),
+        new CombatShopBook("pain_resistance_1", "Resistência à Dor", "Mental", 590,
+            "Reduz a penalidade de ferimentos e melhora a defesa sem impedir sangramento."),
+        new CombatShopBook("hunting_1", "Rastreamento de Caça", "Sobrevivência", 440,
+            "A cada duas presas abatidas em dungeon de coleta, recupera uma porção adicional de carne."),
+        new CombatShopBook("gathering_1", "Extração Criteriosa", "Exploração", 440,
+            "A cada três coletas em dungeon, recupera uma carga adicional de material.")
     };
 
     static readonly CombatShopGift[] gifts =
@@ -76,6 +84,9 @@ public static class CombatShopRules
     public static bool Buy(GameSaveData save, HeroInstance hero, CombatShopBook book, out string message)
     {
         if (save == null || hero == null || book == null) { message = "Compra inválida."; return false; }
+        CombatShopBook listed = Array.Find(books, item => item.id == book.id);
+        if (listed == null || listed.skillName != book.skillName || listed.gemCost != book.gemCost)
+        { message = "Livro não consta no catálogo da loja."; return false; }
         if (save.activeMission != null) { message = "Conclua a missão antes de estudar um livro."; return false; }
         if (!hero.isAlive) { message = "Selecione um herói vivo."; return false; }
         HeroSkillRules.Ensure(hero);

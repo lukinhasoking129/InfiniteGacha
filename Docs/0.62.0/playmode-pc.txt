@@ -1,0 +1,2 @@
+PASS 110
+Hero detail > feats > equip > close. Touch mode is simulated, not device validation.

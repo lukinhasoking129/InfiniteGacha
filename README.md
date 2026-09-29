@@ -1,4 +1,9 @@
-# Pick Me Up Infinite Gacha — v0.61.0
+# Pick Me Up Infinite Gacha — v0.62.0
+
+v0.62.0 acrescenta feitos por herói/conta, títulos equipáveis com efeitos,
+despertares raros por crise/arma e livros suplementares da Loja de Combate.
+Save externo 46; missões/replays antigos mantêm suas regras. Consulte
+`RELEASE_NOTES-v0.62.0.md` e `Docs/0.62.0/CHECKLIST.md` para provas e limites.
 
 v0.61.0 integra diária/semanal por data UTC, exploração autônoma com carteiras,
 foco e relatório de retorno, Masmorras internas/Pedra de Advento e farm com

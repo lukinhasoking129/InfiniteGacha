@@ -604,6 +604,11 @@ public static class CampaignRules
                 consequences.Add(hero.displayName + " foi retirado antes do esvaimento e teve o corpo restaurado no Nexus.");
             }
             HeroIdentityRules.RecordMission(hero, run, unit, won);
+            if (run.featRulesVersion > 0)
+            {
+                string featOutcome = FeatRules.SettleHero(save, hero, unit, run, won);
+                if (!string.IsNullOrEmpty(featOutcome)) consequences.Add(featOutcome);
+            }
             if (!hero.isAlive) continue;
             string weaponDevelopment = HeroDevelopmentRules.RecordMissionUse(hero, unit.weapon, unit.offHandWeapon,
                 unit.weaponPracticeActions, unchecked(run.seed ^ hero.visualSeed ^ run.floor * 104729));
@@ -675,6 +680,12 @@ public static class CampaignRules
             save.lastGroupEliminated = true;
             save.lastEliminationFloor = run.floor;
             save.lastFloorsClimbed = run.floor;
+        }
+        if (run.featRulesVersion > 0)
+        {
+            string accountFeats = FeatRules.SettleAccount(save, run, won, firstClear,
+                participants.Count > 0 ? participants[0] : null);
+            if (!string.IsNullOrEmpty(accountFeats)) consequences.Add(accountFeats);
         }
         save.gems += gems;
         if (save.potions != null) save.potions.RemoveAll(item => item == null || item.quantity <= 0);

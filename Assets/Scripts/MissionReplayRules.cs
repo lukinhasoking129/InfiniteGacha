@@ -263,6 +263,7 @@ public static class MissionReplayRules
                 .Replace(",\"dungeon\":{\"version\":0,\"rotationKey\":0,\"weekly\":false}", "");
         if (run.encounter == null || run.encounter.version <= 0) json = TowerChallengeRules.LegacyReplayJson(json);
         if (!MortalityRules.Enabled(run)) json = MortalityRules.LegacyChecksumJson(json);
+        if (run.featRulesVersion <= 0) json = FeatRules.LegacyChecksumJson(json);
         unchecked
         {
             uint hash = 2166136261;

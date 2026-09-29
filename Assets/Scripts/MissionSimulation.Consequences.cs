@@ -23,6 +23,7 @@ public static partial class MissionSimulation
         if (victim.combatInjury == CombatInjury.InternalBleeding) chance += 25;
         if (random.Range(0, 100) >= chance) return;
         victim.bleeding = true;
+        if (run.featRulesVersion > 0 && victim.feat != null) victim.feat.bled = true;
         victim.bleedPulse = 0;
         run.lastEvent = victim.name + " está sangrando; a hemorragia continuará até ser estabilizada.";
     }
@@ -49,6 +50,8 @@ public static partial class MissionSimulation
             return;
         }
         victim.nearDeath = true;
+        if (run.featRulesVersion > 0 && victim.feat != null)
+        { victim.feat.enteredNearDeath = true; victim.feat.bled = true; }
         if (MortalityRules.Enabled(run)) victim.crisisMoments++;
         victim.bleeding = true;
         victim.bleedOutTime = Math.Max(16f, 38f - run.floor * 0.16f - overkill * 0.15f);

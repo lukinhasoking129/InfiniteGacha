@@ -415,6 +415,8 @@ public sealed class HeroInstance
     // Accepted unique gifts are persisted so expensive functional presents
     // cannot be farmed repeatedly on the same person.
     public List<string> receivedGiftIds = new List<string>();
+    public List<FeatProgress> feats = new List<FeatProgress>();
+    public List<string> equippedTitleIds = new List<string>();
 
     [NonSerialized] public CharacterData definition;
 

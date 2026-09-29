@@ -146,6 +146,7 @@ public static class GameSaveService
         {
             saveVersion = CurrentSaveVersion,
             mortalityRulesVersion = IsValidationSession ? 0 : MortalityRules.CurrentVersion,
+            featRulesVersion = IsValidationSession ? 0 : FeatRules.CurrentVersion,
             towerChallenges = IsValidationSession ? null : new TowerChallengeSave { rulesVersion = 1 },
             gems = BalanceCatalog.Economy.startingGems,
             gold = BalanceCatalog.Economy.startingGold,

@@ -31,6 +31,7 @@ public class HeroPreviewPanel : MonoBehaviour
     Image rarityAccent;
     Outline previewOutline;
     ScrollRect statsScroll;
+    Button featsButton;
 
     void Awake()
     {
@@ -150,6 +151,7 @@ public class HeroPreviewPanel : MonoBehaviour
         Debug.Log($"HeroPreviewPanel.Show: abrindo painel para '{data.displayName}' (id='{data.instanceId}')");
         panelRoot.SetActive(true);
         panelRoot.transform.SetAsLastSibling();
+        HeroFeatsPanel.Hide(panelRoot.transform);
 
         Color accent = RarityToColor(data.starGrade);
         if (rarityAccent != null) rarityAccent.color = accent;
@@ -219,6 +221,7 @@ public class HeroPreviewPanel : MonoBehaviour
 
     public void Hide()
     {
+        if (panelRoot != null) HeroFeatsPanel.Hide(panelRoot.transform);
         if (panelRoot != null) panelRoot.SetActive(false);
 
         if (previewHandle != null)
@@ -327,6 +330,25 @@ public class HeroPreviewPanel : MonoBehaviour
                 closeText.fontStyle = FontStyle.Bold;
                 closeText.color = Color.white;
             }
+        }
+
+        if (featsButton == null && statsText != null)
+        {
+            GameObject objectRoot = new GameObject("OpenFeats", typeof(RectTransform), typeof(CanvasRenderer), typeof(Image), typeof(Button));
+            objectRoot.transform.SetParent(panelRoot.transform, false);
+            SetRect(objectRoot.GetComponent<RectTransform>(), new Vector2(0.66f, 0.86f), new Vector2(0.81f, 0.95f));
+            Image image = objectRoot.GetComponent<Image>();
+            image.color = new Color(0.11f, 0.27f, 0.36f, 1f);
+            featsButton = objectRoot.GetComponent<Button>();
+            featsButton.targetGraphic = image;
+            featsButton.onClick.AddListener(() => HeroFeatsPanel.Show(currentData, GameSaveService.Current,
+                panelRoot.transform, statsText.font));
+            GameObject labelRoot = new GameObject("Label", typeof(RectTransform), typeof(CanvasRenderer), typeof(Text));
+            labelRoot.transform.SetParent(objectRoot.transform, false);
+            SetRect(labelRoot.GetComponent<RectTransform>(), Vector2.zero, Vector2.one);
+            Text label = labelRoot.GetComponent<Text>();
+            label.text = "FEITOS E TÍTULOS"; label.font = statsText.font; label.fontSize = 15;
+            label.color = Color.white; label.alignment = TextAnchor.MiddleCenter; label.raycastTarget = false;
         }
 
         Transform existingAccent = panelRoot.transform.Find("RarityAccent");
@@ -603,6 +625,7 @@ public class HeroPreviewPanel : MonoBehaviour
 
     void OnDestroy()
     {
+        if (panelRoot != null) HeroFeatsPanel.Hide(panelRoot.transform);
         if (previewHandle != null)
         {
             PreviewRenderer.Instance?.ReleasePreview(previewHandle);

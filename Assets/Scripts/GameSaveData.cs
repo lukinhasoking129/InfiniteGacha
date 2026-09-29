@@ -15,9 +15,11 @@ public sealed class PartyPresetState
 [Serializable]
 public sealed class GameSaveData
 {
-    public const int LatestVersion = 45;
+    public const int LatestVersion = 46;
     public int saveVersion = LatestVersion;
     public int mortalityRulesVersion;
+    public int featRulesVersion;
+    public List<FeatProgress> accountFeats = new List<FeatProgress>();
     // Additive base schema. Old replay fixtures stay on rules version zero.
     public SettlementState settlement;
     public int progressionRulesVersion;
@@ -463,6 +465,7 @@ public sealed class GameSaveData
         MemorialRules.UpgradeSave(this);
         TowerChallengeRules.Upgrade(this);
         HeroProgressionRules.Normalize(this);
+        FeatRules.UpgradeSave(this, loadedVersion);
         if (saveVersion < LatestVersion) saveVersion = LatestVersion;
     }
 }

@@ -213,6 +213,7 @@ public static partial class MissionSimulation
         if (attacker.specialEffectId == "flame" || attacker.specialEffectId == "frost" || attacker.specialEffectId == "lightning")
             power += Math.Max(1, attacker.specialEffectPower);
         power = ModifiedPower(run, attacker, power);
+        if (run.featRulesVersion > 0) power = FeatRules.OutgoingPower(attacker, victim, power);
         int defense = (int)Math.Round(victim.defense * MissionMentalRules.WorseningFactor(run, victim)) + BattlefieldRules.DefenseBonus(run.battlefield);
         if (attacker.elevation > victim.elevation + 0.55f) power = power * 115 / 100;
         else if (victim.elevation > attacker.elevation + 0.55f) power = power * 88 / 100;
@@ -224,6 +225,7 @@ public static partial class MissionSimulation
         int damage = Math.Max(minimumDamage, power - defense * 3 / 5);
         ResolveVitalPoint(run, attacker, victim, ref damage);
         if (victim.guardTime > 0) damage = Math.Max(1, damage / 2);
+        if (run.featRulesVersion > 0) damage = FeatRules.IncomingDamage(victim, attacker, damage);
         damage = TowerChallengeRules.Damage(run, attacker, victim, damage);
         if (damage == 0)
         {
@@ -236,6 +238,7 @@ public static partial class MissionSimulation
         GameEventBus.Publish(new HeroHit(run.floor, attacker.id, victim.id, before - victim.hp));
         if (!victim.enemy) GameEventBus.Publish(new HeroDamaged(run.floor, victim.id, before - victim.hp, victim.hp));
         if (victim.vitalStrike) GameEventBus.Publish(new CriticalHit(run.floor, attacker.id, victim.id, before - victim.hp));
+        if (run.featRulesVersion > 0 && victim.vitalStrike && attacker.feat != null && victim.enemy) attacker.feat.criticalHits++;
         attacker.damageDealt += damage;
         victim.damageTaken += damage;
         ApplyEncounterPoison(run, attacker, victim, before - victim.hp);
@@ -271,7 +274,11 @@ public static partial class MissionSimulation
                 chainDamage = TowerChallengeRules.Damage(run, attacker, chained, chainDamage);
                 chained.hp = Math.Max(0, chained.hp - chainDamage);
                 attacker.damageDealt += chainDamage;
-                if (chained.hp == 0) attacker.kills++;
+                if (chained.hp == 0)
+                {
+                    attacker.kills++;
+                    if (run.featRulesVersion > 0) FeatRules.RecordDefeat(attacker, chained);
+                }
             }
         }
         if (victim.hp > 0)
@@ -284,12 +291,15 @@ public static partial class MissionSimulation
             attacker.kills++;
             if (victim.enemy)
             {
+                if (run.featRulesVersion > 0) FeatRules.RecordDefeat(attacker, victim);
                 DropMount(run, victim);
                 run.lastEvent = victim.name + " foi derrotado.";
                 if (DailyDungeonRules.IsGathering(run) && !attacker.enemy)
                 {
                     attacker.huntingActions++;
                     run.meatCollected += 1;
+                    if (attacker.feat != null && attacker.feat.trainedHunter && attacker.huntingActions % 2 == 0)
+                        run.meatCollected++;
                 }
             }
             else

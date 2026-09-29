@@ -148,11 +148,13 @@ public sealed class CombatUnit
     public string refusedTargetId;
     public float nextKillingRefusalNotice;
     public int composureLevel, painResistanceLevel;
+    public CombatFeatSnapshot feat;
 }
 
 [Serializable]
 public sealed class MissionRun
 {
+    public int featRulesVersion;
     public int mortalityRulesVersion;
     public bool mortalitySettled;
     public int seed, wave = 1;
@@ -290,6 +292,7 @@ public static partial class MissionSimulation
         }
         WorldStoryRules.BindMission(save,run);
         run.mortalityRulesVersion = save == null ? 0 : save.mortalityRulesVersion;
+        run.featRulesVersion = save == null ? 0 : save.featRulesVersion;
         if (linkedRecord != null && linkedRecord.hasLinkedObjective)
         {
             run.hasLinkedObjective = true;
@@ -383,6 +386,7 @@ public static partial class MissionSimulation
             if (MortalityRules.Enabled(run)) MissionMentalRules.ConfigureHero(hero, unit);
             CargoItemRules.SyncActiveConsumable(unit);
             ApplySquadDuty(unit);
+            FeatRules.PrepareUnit(save, hero, unit);
             if (unit.specialEffectId == "returning") unit.range = Math.Max(unit.range, 6.5f);
             if (unit.armorSpecialEffectId == "ember_ward" || unit.armorSpecialEffectId == "frost_ward")
                 unit.defense += Math.Max(1, unit.armorSpecialEffectPower);

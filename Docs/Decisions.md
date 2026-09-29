@@ -745,3 +745,34 @@ Estas entradas são **proposta — aguardando aprovação do dono**; não consti
   obstáculos. Não há teleporte: o mesmo limite de velocidade continua aplicado.
   Movimento da Torre/snapshots antigos não é alterado. Alternativa descartada:
   desligar a colisão entre heróis ou aceitar o teste incompleto.
+
+## 29/09/2026 — v0.62.0, feitos e despertares
+
+- **Decisão:** progresso de feitos fica no herói ou na conta conforme o catálogo
+  versionado `feats.json`; evento, meta, efeito e intensidade possuem IDs estáveis.
+  Uma estrela permite um título equipado; o limite cresce gradualmente até
+  quatro. Alternativa descartada: bônus permanente de todos os títulos
+  desbloqueados, que escalaria sem escolha tática.
+- **Decisão:** feitos novos contam somente eventos ocorridos após a migração.
+  Saves antigos conservam moedas, roster, Torre, missão e replays; não se
+  inventam contagens retroativas sem histórico por espécie/objetivo.
+- **Decisão:** uma missão v0.61.0 já iniciada mantém `featRulesVersion=0` e seu
+  checksum histórico. A campanha ganha as regras v1 ao migrar; a próxima
+  missão cria snapshot de títulos/habilidades equipado antes da entrada.
+  Apresentação não sorteia nem modifica resultados.
+- **Decisão:** despertares usam `DeterministicRandom` derivado da seed da missão,
+  do herói e do ID da habilidade. Frequência varia por raridade e precondições
+  de atributos/arma; progredir em situação extrema pode elevar o nível.
+  Alternativa descartada: consumir RNG do gacha/campanha.
+- **Decisão:** "Assassino de Dragões" é obtido por derrotar inimigo da raça
+  `Draconid`, pois o catálogo atual ainda não tem arquétipo de dragão separado.
+  O título bonifica dano somente contra essa raça; quando houver dragões como
+  arquétipo próprio, o filtro poderá ganhar subtipo sem alterar o ID do feito.
+- **Decisão:** livros de caça e extração melhoram rendimento físico de dungeons;
+  Compostura e Resistência à Dor reutilizam os efeitos mentais existentes.
+  Sem dependências ou arte de terceiros. Android/iOS [não validado em dispositivo].
+- **Decisão:** feitos de conta chamados marcos da Torre contam vitórias da
+  Torre, inclusive replays normais, mas não dungeons, contratos diários ou
+  repetição do prólogo. Motivo: o progresso deve refletir o tipo de missão
+  mostrado no título. Alternativa descartada: qualquer vitória avançar
+  “Cartógrafo da Torre”.

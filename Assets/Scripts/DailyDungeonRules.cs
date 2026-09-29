@@ -181,6 +181,8 @@ public static class DailyDungeonRules
                     resource.collected = true;
                     hero.dailyMaterialCarry = 1;
                     hero.gatheringActions++;
+                    if (hero.feat != null && hero.feat.trainedGatherer && hero.gatheringActions % 3 == 0)
+                        hero.dailyMaterialCarry++;
                     run.lastEvent = hero.name + " coletou " + MaterialText(run) + " e está levando a carga ao portal.";
                 }
             }
