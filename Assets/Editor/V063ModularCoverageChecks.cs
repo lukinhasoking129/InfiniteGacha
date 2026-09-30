@@ -117,6 +117,21 @@ public static class V063ModularCoverageChecks
             "P17 worlds=" + WorldCount + "; real pulls per tier/world=" + PullsPerTier +
             "; synthetic mounted sample=every fifth pull; identity checksum=" + checksum + "\n", Encoding.UTF8);
         WriteWeaponCoverage();
+        int sampled = 0, ridersSampled = 0;
+        for (int tier = 0; tier < 3; tier++)
+        for (int race = 0; race < races; race++)
+        {
+            sampled += total[tier, race]; ridersSampled += mountedTotal[tier, race];
+            if (modular[tier, race] != total[tier, race] || mountedModular[tier, race] != mountedTotal[tier, race])
+                throw new InvalidOperationException("Cobertura modular incompleta: " + (SummonTier)tier + "/" + (HeroRace)race +
+                    " a pe " + modular[tier, race] + "/" + total[tier, race] +
+                    ", montado " + mountedModular[tier, race] + "/" + mountedTotal[tier, race]);
+        }
+        if (sampled != WorldCount * PullsPerTier * 3 || ridersSampled != WorldCount * PullsPerTier * 3 / 5)
+            throw new InvalidOperationException("Amostra modular incompleta: " + sampled + "/" + ridersSampled);
+        foreach (HeroWeapon weapon in Enum.GetValues(typeof(HeroWeapon)))
+            if (weapon != HeroWeapon.None && !ModularCharacterFactory.Supports(HeroRace.Human, weapon, HeroWeapon.None))
+                throw new InvalidOperationException("Familia de arma sem modulo: " + weapon);
         Debug.Log("V063_MODULAR_COVERAGE_PASS worlds=" + WorldCount + " checksum=" + checksum);
     }
 
