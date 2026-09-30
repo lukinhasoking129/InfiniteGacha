@@ -1,5 +1,31 @@
 # Backlog de produção
 
+## Kit modular por raça e montaria — auditoria de 29/09/2026
+
+- **Dwarf (prioridade 1; ~8,33% no P17):** faltam corpo/rosto robustos,
+  cabelo/barba compatíveis com as roupas e as duas anatomias; não liberar
+  `Supports` antes de FBX, LODs, sockets e capturas no Nexus/combate.
+- **Fae (~7,22%):** faltam orelhas e asas próprias, compatibilidade de capa,
+  armadura, LOD e animação sem interseções.
+- **Sylvan (~4,44%):** faltam orelhas próprias e perfis faciais coerentes.
+- **Beastkin e Draconid (~3,89% cada):** faltam respectivamente focinho/
+  orelhas/cauda e chifres/escamas/cauda, com roupa/armadura adaptadas.
+- **Demonkin e Revenant (~2,78% cada):** faltam chifres/cauda e a linguagem
+  anatômica/material de morto-vivo. A cor de pele do fallback não constitui
+  peça modular pronta.
+- **Montaria:** não há rig/pose sentada no kit. O legado eleva o cavaleiro,
+  mas mantém pernas de caminhada; produzir ação sentada, ajuste das roupas e
+  desligar apoio de pés antes de admitir `unit.mounted` no kit.
+- **Armas:** as famílias `Firearm` e `Thrown` não têm modelos modulares. A
+  taxonomia também representa funda/zarabatana por arco e varinha/grimório
+  por cajado; não marcar essas representações como arte final específica.
+
+Estimativas de frequência acima derivam dos pesos dos três temas e das
+culturas em `Worlds/world-generation-v1.json`; não são amostra empírica de
+invocações. Para legado, o percentual humano varia por save. Pedido de arte,
+critérios de liberação e plano incremental: `Docs/Requests/modular-races-v063.md`.
+O fallback de primitivas permanece obrigatório onde não houver peças prontas.
+
 ## P13 — risco anterior de determinismo da navegação
 
 - Prioridade sugerida: alta. `TacticalNavMeshRuntime` expira caminhos por
@@ -70,3 +96,20 @@ Reproduções, hipóteses e CSVs: `Docs/Economy/SIMULACAO.md`.
 - **P2 — equilíbrio:** playtest humano das novas curvas de Praça/conta,
   custos/conforto e bônus de materiais. O golden econômico histórico não é
   uma certificação dessas curvas novas.
+
+## v0.63.0 — acabamento após cobertura modular
+
+- **P1 — montarias raciais:** a pose sentada já funciona nas oito raças;
+  aprofundar vestes próprias, estribos, IK e animação prolongada de combate,
+  especialmente as proporções extremas Dwarf/Draconid.
+- **P1 — interação com rédeas:** animação/IK de ao menos uma mão nas rédeas
+  quando a arma permite, preservando arma/escudo e ações de combate.
+- **P2 — granularidade de armas:** famílias aceitas com representante visual
+  genérico ainda precisam de modelos próprios por subtipo, por exemplo
+  funda/zarabatana e varinha/grimório. Gate por família não significa que
+  cada item já tem silhueta única.
+- **P2 — leitura das raças:** melhorar face/focinho de Beastkin, expressões
+  e materiais de Revenant e anatomia das asas Fae em movimento. Capturas
+  estáticas não equivalem a aprovação de animação prolongada.
+- **P2 — hardware:** medir build no hardware-alvo P03 e em Android/iOS reais;
+  cobertura modular/triângulos locais não certificam FPS nem termal.

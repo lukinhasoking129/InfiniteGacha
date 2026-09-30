@@ -1,0 +1,4 @@
+Unity 2022.3.62f3 player in Editor, URP camera; real GachaDemo NexusWorldView and ExpeditionArenaView captures.
+Dwarf male visual seed 6300101; Human female rider 6300202; Fae female 6300302; mount Cavalo de Campanha.
+Wide captures: NexusWorldView.CaptureFrame and ExpeditionArenaView.CaptureArenaFrame. Close captures: same live scene cameras temporarily reframed at 1024x1024, 36 degree FOV.
+Combat scene paused before its first simulation tick for unobstructed model review; validation session flag, personal save untouched. Screen dimensions are in PNG headers.

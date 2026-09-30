@@ -8,6 +8,108 @@ using UnityEditor;
 public static class ModularCharacterBuild
 {
     const string DefinitionPath="Assets/Resources/VisualDefinitions/ManhwaSlice.asset";
+    [MenuItem("Infinite Gacha/Visual v063/Import dwarf and rider kit")]
+    public static void BuildRaceMountSlice()
+    {
+        AssetDatabase.Refresh();
+        var def=AssetDatabase.LoadAssetAtPath<ModularCharacterDefinition>(DefinitionPath);
+        var mat=AssetDatabase.LoadAssetAtPath<Material>("Assets/Materials/Characters/ManhwaSurface.mat");
+        if(def==null||mat==null)throw new InvalidOperationException("Existing modular definition/material is missing");
+        string[] names={"DwarfMale","DwarfFemale","RiderMale","RiderFemale"};
+        foreach(string name in names)
+        {
+            var source=AssetDatabase.LoadAssetAtPath<GameObject>("Assets/Art/Characters/Generated/"+name+"Kit.fbx");
+            if(source==null)throw new InvalidOperationException("Missing v063 FBX: "+name);
+            string required=name.StartsWith("Dwarf")?"DwarfHeadDetail_LOD0":"RiderGuards_LOD0";
+            if(!source.GetComponentsInChildren<Renderer>(true).Any(r=>r.name==required))
+                throw new InvalidOperationException("Missing authored module: "+name+"/"+required);
+            foreach(string bone in new[]{"Head","RightHand","LeftHand","RightUpperLeg","LeftUpperLeg","RightFoot","LeftFoot"})
+                if(!source.GetComponentsInChildren<Transform>(true).Any(t=>t.name==bone))
+                    throw new InvalidOperationException("Missing rig bone: "+name+"/"+bone);
+        }
+        var horseSource=AssetDatabase.LoadAssetAtPath<GameObject>("Assets/Art/Characters/Generated/MountHorse.fbx");
+        if(horseSource==null||!horseSource.GetComponentsInChildren<Renderer>(true).Any(r=>r.name=="MountHide_LOD0"))
+            throw new InvalidOperationException("Missing authored v063 horse FBX/LOD");
+        var dwarfMale=MakePrefab("DwarfMale",mat);
+        var dwarfFemale=MakePrefab("DwarfFemale",mat);
+        var riderMale=MakePrefab("RiderMale",mat);
+        var riderFemale=MakePrefab("RiderFemale",mat);
+        var mountHorse=MakeMountPrefab(horseSource,mat);
+        def.dwarfMale=dwarfMale;def.dwarfFemale=dwarfFemale;
+        def.riderMale=riderMale;def.riderFemale=riderFemale;
+        def.mountHorse=mountHorse;
+        def.revision="0.63.0-races-mounts";
+        EditorUtility.SetDirty(def);AssetDatabase.SaveAssets();
+        Debug.Log("V063_VISUAL_IMPORT_OK dwarf, rider and horse, three LODs");
+    }
+    [MenuItem("Infinite Gacha/Visual v063/Import fae and sylvan kit")]
+    public static void BuildFaeSylvanSlice()
+    {
+        AssetDatabase.Refresh();
+        var def=AssetDatabase.LoadAssetAtPath<ModularCharacterDefinition>(DefinitionPath);
+        var mat=AssetDatabase.LoadAssetAtPath<Material>("Assets/Materials/Characters/ManhwaSurface.mat");
+        if(def==null||mat==null)throw new InvalidOperationException("Existing modular definition/material is missing");
+        foreach(string name in new[]{"FaeMale","FaeFemale","SylvanMale","SylvanFemale"})
+        {
+            var source=AssetDatabase.LoadAssetAtPath<GameObject>("Assets/Art/Characters/Generated/"+name+"Kit.fbx");
+            string module=name.StartsWith("Fae")?"FaeWings_LOD0":"SylvanEars_LOD0";
+            if(source==null||!source.GetComponentsInChildren<Renderer>(true).Any(r=>r.name==module))
+                throw new InvalidOperationException("Missing authored module: "+name+"/"+module);
+            foreach(string bone in new[]{"Head","Chest","RightHand","LeftHand"})
+                if(!source.GetComponentsInChildren<Transform>(true).Any(t=>t.name==bone))
+                    throw new InvalidOperationException("Missing rig bone: "+name+"/"+bone);
+        }
+        def.faeMale=MakePrefab("FaeMale",mat);def.faeFemale=MakePrefab("FaeFemale",mat);
+        def.sylvanMale=MakePrefab("SylvanMale",mat);def.sylvanFemale=MakePrefab("SylvanFemale",mat);
+        def.revision="0.63.0-races-mounts-fae-sylvan";
+        EditorUtility.SetDirty(def);AssetDatabase.SaveAssets();
+        Debug.Log("V063_FAE_SYLVAN_IMPORT_OK gender pairs and three LODs");
+    }
+    [MenuItem("Infinite Gacha/Visual v063/Import remaining race kit")]
+    public static void BuildRemainingRaceSlice()
+    {
+        AssetDatabase.Refresh();
+        var def=AssetDatabase.LoadAssetAtPath<ModularCharacterDefinition>(DefinitionPath);
+        var mat=AssetDatabase.LoadAssetAtPath<Material>("Assets/Materials/Characters/ManhwaSurface.mat");
+        if(def==null||mat==null)throw new InvalidOperationException("Existing modular definition/material is missing");
+        foreach(string race in new[]{"Beastkin","Draconid","Revenant","Demonkin"})
+            foreach(string gender in new[]{"Male","Female"})
+            {
+                string name=race+gender;
+                var source=AssetDatabase.LoadAssetAtPath<GameObject>("Assets/Art/Characters/Generated/"+name+"Kit.fbx");
+                if(source==null||!source.GetComponentsInChildren<Renderer>(true).Any(r=>r.name==race+"Traits_LOD0"))
+                    throw new InvalidOperationException("Missing authored module: "+name+"/"+race+"Traits_LOD0");
+                foreach(string bone in new[]{"Hips","Head","Chest","RightHand","LeftHand"})
+                    if(!source.GetComponentsInChildren<Transform>(true).Any(t=>t.name==bone))
+                        throw new InvalidOperationException("Missing rig bone: "+name+"/"+bone);
+            }
+        def.beastkinMale=MakePrefab("BeastkinMale",mat);def.beastkinFemale=MakePrefab("BeastkinFemale",mat);
+        def.draconidMale=MakePrefab("DraconidMale",mat);def.draconidFemale=MakePrefab("DraconidFemale",mat);
+        def.revenantMale=MakePrefab("RevenantMale",mat);def.revenantFemale=MakePrefab("RevenantFemale",mat);
+        def.demonkinMale=MakePrefab("DemonkinMale",mat);def.demonkinFemale=MakePrefab("DemonkinFemale",mat);
+        def.revision="0.63.0-all-unmounted-races";
+        EditorUtility.SetDirty(def);AssetDatabase.SaveAssets();
+        Debug.Log("V063_REMAINING_RACES_IMPORT_OK gender pairs and three LODs");
+    }
+    [MenuItem("Infinite Gacha/Visual v063/Import firearm and thrown kit")]
+    public static void BuildExtraWeapons()
+    {
+        AssetDatabase.Refresh();
+        var def=AssetDatabase.LoadAssetAtPath<ModularCharacterDefinition>(DefinitionPath);
+        var mat=AssetDatabase.LoadAssetAtPath<Material>("Assets/Materials/Characters/ManhwaSurface.mat");
+        if(def==null||mat==null)throw new InvalidOperationException("Existing modular definition/material is missing");
+        foreach(string name in new[]{"Pistol","Musket","Rifle","Chakram"})
+        {
+            var source=AssetDatabase.LoadAssetAtPath<GameObject>("Assets/Art/Equipment/Generated/"+name+".fbx");
+            if(source==null||source.GetComponentInChildren<MeshFilter>(true)==null)
+                throw new InvalidOperationException("Missing authored v063 weapon FBX: "+name);
+        }
+        def.pistol=MakeWeaponPrefab("Pistol",mat);def.musket=MakeWeaponPrefab("Musket",mat);
+        def.rifle=MakeWeaponPrefab("Rifle",mat);def.chakram=MakeWeaponPrefab("Chakram",mat);
+        def.revision="0.63.0-all-races-weapons";
+        EditorUtility.SetDirty(def);AssetDatabase.SaveAssets();
+        Debug.Log("V063_EXTRA_WEAPONS_IMPORT_OK pistol, musket, rifle and chakram");
+    }
     [MenuItem("Infinite Gacha/Visual v044/Rebuild imported kit")]
     public static void Build()
     {
@@ -102,5 +204,12 @@ public static class ModularCharacterBuild
         var anim=go.GetComponent<Animation>();if(anim!=null)UnityEngine.Object.DestroyImmediate(anim);
         foreach(var r in go.GetComponentsInChildren<Renderer>(true)){r.sharedMaterial=mat;r.gameObject.SetActive(true);}
         var prefab=PrefabUtility.SaveAsPrefabAsset(go,"Assets/Prefabs/Characters/"+name+"Modular.prefab");UnityEngine.Object.DestroyImmediate(go);return prefab;
+    }
+    static GameObject MakeMountPrefab(GameObject source,Material mat)
+    {
+        var go=UnityEngine.Object.Instantiate(source);go.name="MountHorseModular";
+        foreach(var renderer in go.GetComponentsInChildren<Renderer>(true))renderer.sharedMaterial=mat;
+        var prefab=PrefabUtility.SaveAsPrefabAsset(go,"Assets/Prefabs/Characters/MountHorseModular.prefab");
+        UnityEngine.Object.DestroyImmediate(go);return prefab;
     }
 }

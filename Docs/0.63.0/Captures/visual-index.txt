@@ -1,0 +1,6 @@
+Unity 2022.3.62f3 Editor; RenderTexture 1024x1024; orthographic camera size 1.75.
+Seeds: dwarf 6300101/02, rider 6300201/02, fae 6300301/02, sylvan 6300401/02, beastkin 6300501/02, draconid 6300601/02, revenant 6300701/02, demonkin 6300801/02 (male/female).
+Weapon review seeds: Pistol 6300901, Musket 6300902, Rifle 6300903, Chakram 6300904; idle and attack.
+Mounted non-human review: Dwarf through Demonkin order, seeds 6310001/02 + 10 per race (male/female).
+Angles: front (0,1.45,-6), profile (6,1.45,0), back (0,1.45,6); aim (0,1.24,0).
+Runtime mesh/prefab path via ModularCharacterFactory.TryBuild; isolated validation scene.

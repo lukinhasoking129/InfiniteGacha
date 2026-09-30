@@ -1,4 +1,4 @@
-param([string]$Unity='C:/Program Files/Unity/Hub/Editor/2022.3.62f3/Editor/Unity.exe',[string]$Version='0.62.0',[switch]$SkipBuild,[switch]$RetryFailed,[switch]$ResumePassed,[switch]$BaseOnly,[switch]$DungeonsOnly)
+param([string]$Unity='C:/Program Files/Unity/Hub/Editor/2022.3.62f3/Editor/Unity.exe',[string]$Version='0.63.0',[switch]$SkipBuild,[switch]$RetryFailed,[switch]$ResumePassed,[switch]$BaseOnly,[switch]$DungeonsOnly)
 $ErrorActionPreference='Stop'
 $projectRoot=[IO.Path]::GetFullPath((Join-Path $PSScriptRoot '..'))
 $logPrefix='v'+$Version.Replace('.','')
@@ -7,7 +7,7 @@ $results=[Collections.Generic.List[object]]::new()
 if($ResumePassed) {
     if($RetryFailed){throw 'Use ResumePassed or RetryFailed, not both.'}
     $resumeFile=Join-Path $projectRoot "Docs/$Version/suite-results.json"
-    $forceRepeat=@('V0454GoldenMasterChecks.RunBatch','V047LocalizationChecks.RunBatch','V0453RepositoryChecks.RunBatch','V055DomainChecks.RunBatch','V055PlayModeChecks.RunBatch','V056DomainChecks.RunBatch','V057DomainChecks.RunBatch','V057PlayModeChecks.RunBatch','V058DomainChecks.RunBatch','V058PlayModeChecks.RunBatch','V059DomainChecks.RunBatch','V059PlayModeChecks.RunBatch','V060DomainChecks.RunBatch','V060PlayModeChecks.RunBatch','V061DomainChecks.RunBatch','V061PlayModeChecks.RunBatch','V062DomainChecks.RunBatch','V062PlayModeChecks.RunBatch','V054HeadlessChecks.RunProgressionBatch','ModularCharacterChecks.Batch','InfiniteGachaBuild.BuildWindowsBatch')
+    $forceRepeat=@('V0454GoldenMasterChecks.RunBatch','V047LocalizationChecks.RunBatch','V0453RepositoryChecks.RunBatch','V055DomainChecks.RunBatch','V055PlayModeChecks.RunBatch','V056DomainChecks.RunBatch','V057DomainChecks.RunBatch','V057PlayModeChecks.RunBatch','V058DomainChecks.RunBatch','V058PlayModeChecks.RunBatch','V059DomainChecks.RunBatch','V059PlayModeChecks.RunBatch','V060DomainChecks.RunBatch','V060PlayModeChecks.RunBatch','V061DomainChecks.RunBatch','V061PlayModeChecks.RunBatch','V062DomainChecks.RunBatch','V062PlayModeChecks.RunBatch','V063ModularCoverageChecks.RunBatch','V054HeadlessChecks.RunProgressionBatch','ModularCharacterChecks.Batch','InfiniteGachaBuild.BuildWindowsBatch')
     if(Test-Path -LiteralPath $resumeFile) {
         foreach($saved in (ConvertFrom-Json -InputObject (Get-Content -LiteralPath $resumeFile -Raw))) {
             if($saved.ExitCode -eq 0 -and $saved.Method -notin $forceRepeat){$results.Add($saved)}
@@ -109,7 +109,7 @@ if($RetryFailed) {
 }
 # Do not regenerate protected art or prefabs as a validation side effect.
 $suites=@('V0454GoldenMasterChecks.RunBatch','V0460DomainChecks.RunBatch','V0461DomainChecks.RunBatch','V0462DomainChecks.RunBatch','V0463DomainChecks.RunBatch','V047LocalizationChecks.RunBatch','V048MobileChecks.RunBatch','V049DomainChecks.RunBatch','V0454EventBusChecks.RunBatch','V0453RepositoryChecks.RunBatch','V0452DomainChecks.RunBatch','V032DomainChecks.RunBatch','V033DomainChecks.RunBatch','V036DomainChecks.RunBatch',
-    'ModularCharacterChecks.Batch','ModularRefinementChecks.Batch','ModularCatalogChecks.Batch','ModularGripChecks.Batch',
+    'ModularCharacterChecks.Batch','ModularRefinementChecks.Batch','ModularCatalogChecks.Batch','ModularGripChecks.Batch','V063ModularCoverageChecks.RunBatch',
     'V0452DomainChecks.PolishWithoutRegeneration','ModularWardrobeChecks.Batch','ModularGameplayChecks.Run','V046ContentPlayModeChecks.RunBatch','V047LocalizationPlayModeChecks.RunBatch','GachaPlayModeBatchChecks.Run',
     'V037PlayModeChecks.RunBatch','V038PlayModeChecks.RunBatch','V042PlayModeChecks.RunBatch','V043PlayModeChecks.RunBatch',
     'TutorialGroundRegressionChecks.RunBatch','BattlefieldTextureBatchChecks.CaptureImportedTextures')

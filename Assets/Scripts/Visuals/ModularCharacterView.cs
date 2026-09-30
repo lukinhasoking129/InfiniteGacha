@@ -13,6 +13,7 @@ public sealed class ModularCharacterView : MonoBehaviour
     public int PoseUpdates { get; private set; }
     public HeroWeapon VisibleWeapon { get; private set; }
     public Transform MainGrip { get; private set; }
+    public bool IsMounted { get; private set; }
     public bool BaseWorking { get; set; }
     ModularCharacterDefinition kit;
     HeroInstance hero;CombatUnit unit;
@@ -30,6 +31,7 @@ public sealed class ModularCharacterView : MonoBehaviour
     GameObject legacyCompatibility;
     Vector3 previous;float movedAt=-10,poseStarted,lastClock,refreshAt;
     int layer;
+    HeroRace race;
     bool initialized;
     static readonly string[] FingerNames={"Index","Middle","Ring","Little"};
     readonly Transform[] rightFingers=new Transform[8],leftFingers=new Transform[8];
@@ -39,15 +41,30 @@ public sealed class ModularCharacterView : MonoBehaviour
     Quaternion rightEquipmentRotation,leftEquipmentRotation;
     float transitionClock=-10,locomotionClock,movementSpeed,attackUntil,hitUntil,lastAttackSignal,lastHitSignal;
     ModularFootPlacement feet;
-    public void Initialize(ModularCharacterDefinition definition,CharacterVisualProfile profile,int renderLayer)
+    public void Initialize(ModularCharacterDefinition definition,CharacterVisualProfile profile,int renderLayer,HeroRace characterRace=HeroRace.Human,bool mounted=false)
     {
-        kit=definition;Profile=profile;layer=renderLayer;
-        Model=Instantiate(profile.female?kit.female:kit.male,transform,false).transform;
+        kit=definition;Profile=profile;layer=renderLayer;race=characterRace;IsMounted=mounted;
+        var prefab=mounted&&characterRace==HeroRace.Human?(profile.female?kit.riderFemale:kit.riderMale):
+            characterRace==HeroRace.Dwarf?(profile.female?kit.dwarfFemale:kit.dwarfMale):
+            characterRace==HeroRace.Fae?(profile.female?kit.faeFemale:kit.faeMale):
+            characterRace==HeroRace.Sylvan?(profile.female?kit.sylvanFemale:kit.sylvanMale):
+            characterRace==HeroRace.Beastkin?(profile.female?kit.beastkinFemale:kit.beastkinMale):
+            characterRace==HeroRace.Draconid?(profile.female?kit.draconidFemale:kit.draconidMale):
+            characterRace==HeroRace.Revenant?(profile.female?kit.revenantFemale:kit.revenantMale):
+            characterRace==HeroRace.Demonkin?(profile.female?kit.demonkinFemale:kit.demonkinMale):
+            (profile.female?kit.female:kit.male);
+        Model=Instantiate(prefab,transform,false).transform;
         Model.name="Model";
         // FBX conversion mirrors Blender X and maps its -Y face to Unity +Z.
         Model.localRotation=Quaternion.Euler(0,180,0);
         Model.localScale=new Vector3(profile.width,profile.height,profile.width)*kit.worldScale;
         foreach(var t in Model.GetComponentsInChildren<Transform>(true)){t.gameObject.layer=layer;bones[t.name]=t;}
+        if(mounted)
+        {
+            // Share the authored saddle anchor across all species and body sizes.
+            float hipsHeight=transform.InverseTransformPoint(bones["Hips"].position).y;
+            Model.localPosition+=Vector3.up*(1.29f-hipsHeight);
+        }
         poseBones=Model.GetComponentsInChildren<Transform>(true);
         transitionRotations=new Quaternion[poseBones.Length];transitionPositions=new Vector3[poseBones.Length];
         for(int i=0;i<4;i++)
@@ -79,7 +96,7 @@ public sealed class ModularCharacterView : MonoBehaviour
         Socket("Chest","Armor",new Vector3(0,1.35f,.12f));Socket("Head","Accessory",new Vector3(0,1.77f,0));
         lod=Model.GetComponent<LODGroup>();if(lod==null)lod=Model.gameObject.AddComponent<LODGroup>();lod.fadeMode=LODFadeMode.None;
         previous=transform.position;initialized=true;ConfigureModules(HeroArmor.None,false);
-        feet=new ModularFootPlacement(transform,Model,bones);
+        if(!mounted)feet=new ModularFootPlacement(transform,Model,bones);
         Sample("Idle",0);
     }
     Transform Socket(string bone,string name,Vector3 modelPosition)
@@ -102,8 +119,9 @@ public sealed class ModularCharacterView : MonoBehaviour
         if(!force&&hasEquipmentState&&previousWeapon==weapon&&previousOffhand==offhand&&previousArmor==armor&&previousCargo==cargo&&previousEquipmentId==equipmentId&&Mathf.Approximately(previousRust,rust))return;
         hasEquipmentState=true;previousWeapon=weapon;previousOffhand=offhand;previousArmor=armor;previousCargo=cargo;previousEquipmentId=equipmentId;previousRust=rust;
         DisposeVisual(legacyCompatibility);legacyCompatibility=null;
-        bool supported=ModularCharacterFactory.Supports(HeroRace.Human,weapon,offhand);
+        bool supported=ModularCharacterFactory.Supports(race,weapon,offhand,IsMounted);
         Model.gameObject.SetActive(supported);
+        if(IsMounted){var mount=GetComponentInChildren<ModularMountVisual>(true);if(mount!=null)mount.gameObject.SetActive(supported);}
         if(!supported)
         {
             bool prior=ModularCharacterFactory.UseLegacyForComparison;
@@ -121,7 +139,7 @@ public sealed class ModularCharacterView : MonoBehaviour
         off=MakeWeapon(offhand,leftGrip);
         offMesh=off!=null?off.GetComponentInChildren<MeshFilter>()?.transform:null;
         palette.SetFloat("_Rust",0);palette.SetFloat("_Glow",unit!=null&&(int)unit.equipmentRank>=5?.7f:0);
-        foreach(var r in GetComponentsInChildren<Renderer>(true))r.SetPropertyBlock(palette);
+        foreach(var r in modules)r.SetPropertyBlock(palette);
         palette.SetFloat("_Rust",rust);
         if(main!=null)foreach(var r in main.GetComponentsInChildren<Renderer>(true))r.SetPropertyBlock(palette);
     }
@@ -130,7 +148,8 @@ public sealed class ModularCharacterView : MonoBehaviour
     {
         if(weapon==HeroWeapon.None)return null;
         var family=EquipmentTaxonomyRules.Family(weapon);
-        var prefab=family==WeaponFamily.Bow?kit.bow:family==WeaponFamily.Crossbow?kit.crossbow:family==WeaponFamily.Staff?kit.staff:family==WeaponFamily.Shield?kit.shield:family==WeaponFamily.Polearm?kit.spear:family==WeaponFamily.Axe?kit.axe:family==WeaponFamily.Impact?kit.hammer:kit.blade;
+        var prefab=weapon==HeroWeapon.Pistol?kit.pistol:weapon==HeroWeapon.Musket?kit.musket:weapon==HeroWeapon.Rifle?kit.rifle:weapon==HeroWeapon.Chakram?kit.chakram:
+            family==WeaponFamily.Bow?kit.bow:family==WeaponFamily.Crossbow?kit.crossbow:family==WeaponFamily.Staff?kit.staff:family==WeaponFamily.Shield?kit.shield:family==WeaponFamily.Polearm?kit.spear:family==WeaponFamily.Axe?kit.axe:family==WeaponFamily.Impact?kit.hammer:kit.blade;
         var go=Instantiate(prefab,grip,false);go.name="Equipped."+weapon;
         // Socket rotates in bind space; the mesh's FBX correction stays intact.
         // A blade handle crosses the knuckles, with its guard/tip on the
@@ -161,7 +180,7 @@ public sealed class ModularCharacterView : MonoBehaviour
         foreach(var r in modules)
         {
             string n=r.name;int index=n.EndsWith("LOD1")?1:n.EndsWith("LOD2")?2:0;
-            bool on=n.StartsWith("Body")||n.StartsWith("Face"+Profile.face+"_")||n.StartsWith("Hair"+Profile.hair+"_")||n.StartsWith(top+"_")||n.StartsWith("Bottom"+bottom+"_")||n.StartsWith("Boots"+boots+"_")||n.StartsWith("Belt_")||armorSlot!=null&&n.StartsWith(armorSlot+"_")||n.StartsWith("Cargo")&&cargo;
+            bool on=n.StartsWith("Body")||n.StartsWith("Face"+Profile.face+"_")||n.StartsWith("Hair"+Profile.hair+"_")||n.StartsWith(top+"_")||n.StartsWith("Bottom"+bottom+"_")||n.StartsWith("Boots"+boots+"_")||n.StartsWith("Belt_")||armorSlot!=null&&n.StartsWith(armorSlot+"_")||n.StartsWith("Cargo")&&cargo||race==HeroRace.Dwarf&&n.StartsWith("DwarfHeadDetail_")||race==HeroRace.Fae&&n.StartsWith("FaeWings_")||race==HeroRace.Sylvan&&n.StartsWith("SylvanEars_")||race==HeroRace.Beastkin&&n.StartsWith("BeastkinTraits_")||race==HeroRace.Draconid&&n.StartsWith("DraconidTraits_")||race==HeroRace.Revenant&&n.StartsWith("RevenantTraits_")||race==HeroRace.Demonkin&&n.StartsWith("DemonkinTraits_")||IsMounted&&n.StartsWith("RiderGuards_");
             r.gameObject.SetActive(on);if(on)levels[index].Add(r);
         }
         lod.SetLODs(new[]{new LOD(.24f,levels[0].ToArray()),new LOD(.10f,levels[1].ToArray()),new LOD(.025f,levels[2].ToArray())});lod.RecalculateBounds();
@@ -175,7 +194,7 @@ public sealed class ModularCharacterView : MonoBehaviour
         return "ArmorMedium";
     }
     static bool IsCrossPalm(WeaponFamily f)=>f==WeaponFamily.Sword||f==WeaponFamily.Dagger||f==WeaponFamily.Axe||f==WeaponFamily.Impact||f==WeaponFamily.Polearm;
-    public static string AttackMotion(WeaponFamily f)=>f==WeaponFamily.Bow?"Bow":f==WeaponFamily.Crossbow?"Crossbow":f==WeaponFamily.Staff?"Cast":f==WeaponFamily.Polearm?"Thrust":f==WeaponFamily.Axe?"Chop":f==WeaponFamily.Impact?"Smash":"Slash";
+    public static string AttackMotion(WeaponFamily f)=>f==WeaponFamily.Bow?"Bow":f==WeaponFamily.Crossbow||f==WeaponFamily.Firearm?"Crossbow":f==WeaponFamily.Staff?"Cast":f==WeaponFamily.Polearm?"Thrust":f==WeaponFamily.Axe?"Chop":f==WeaponFamily.Impact?"Smash":"Slash";
     public void Apply(CombatUnit state,float clock)
     {
         if(!initialized)return;
@@ -206,6 +225,7 @@ public sealed class ModularCharacterView : MonoBehaviour
             poseBones[i].localRotation=Quaternion.Slerp(transitionRotations[i],poseBones[i].localRotation,blend);
             poseBones[i].localPosition=Vector3.Lerp(transitionPositions[i],poseBones[i].localPosition,blend);
         }
+        if(IsMounted&&desired!="Death")SeatPose();
         // Reproject tool grips after the transition, otherwise the wrist can
         // point the axe poll into the strike while the body is blending.
         SolveToolGrip(desired,clock-poseStarted);
@@ -263,7 +283,21 @@ public sealed class ModularCharacterView : MonoBehaviour
             }
         }
         SolveToolGrip(motion,seconds);
+        if(IsMounted&&motion!="Death")SeatPose();
         feet?.Solve(motion);
+    }
+    void SeatPose()
+    {
+        // The upper body keeps the weapon clip; only legs reach the stirrups.
+        for(int i=0;i<2;i++)
+        {
+            string side=i==0?"Left":"Right";float sign=i==0?1:-1;
+            var upper=bones[side+"UpperLeg"];var lower=bones[side+"LowerLeg"];var foot=bones[side+"Foot"];
+            Vector3 target=transform.TransformPoint(new Vector3(sign*.42f,.58f,.04f));
+            Vector3 knee=transform.TransformPoint(new Vector3(sign*.39f,1.07f,.31f));
+            TwoBone(upper,lower,foot,target,knee);
+            foot.rotation=Model.rotation;
+        }
     }
     void SolveToolGrip(string motion,float seconds)
     {

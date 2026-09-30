@@ -776,3 +776,19 @@ Estas entradas são **proposta — aguardando aprovação do dono**; não consti
   repetição do prólogo. Motivo: o progresso deve refletir o tipo de missão
   mostrado no título. Alternativa descartada: qualquer vitória avançar
   “Cartógrafo da Torre”.
+
+## 29/09/2026 — v0.63.0, cobertura visual modular
+
+- **Decisão:** a expansão visual usa o Blender 4.4 local, autorizado pelo dono,
+  para produzir malhas e FBX originais. O CLI `game-dev` não está instalado
+  neste host; a ausência de pacote canônico fica documentada. Alternativa
+  descartada: baixar modelos de terceiros sem licença ou declarar cubos da
+  Unity como arte final.
+- **Decisão:** `Supports` só aceita uma raça/estado quando os prefabs,
+  módulos específicos e cavalo foram importados. As oito raças montadas
+  conservam o rig racial e recebem pose sentada; Human usa corpo de cavaleiro
+  dedicado. Alternativa descartada: usar um humano recolorido para as outras
+  raças, apagando as características raciais.
+- **Decisão:** não mudar regras, save nem RNG nesta versão. A cobertura é
+  medida em 50 mundos/3.000 invocações com checksum fixo, mais coorte montada
+  sintética; esta não mede incidência real em campanha.

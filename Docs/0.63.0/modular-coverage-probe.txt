@@ -1,0 +1,1 @@
+﻿P17 worlds=50; real pulls per tier/world=20; synthetic mounted sample=every fifth pull; identity checksum=1738411824

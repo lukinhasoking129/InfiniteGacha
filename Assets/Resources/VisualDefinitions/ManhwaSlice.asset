@@ -12,9 +12,26 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: eb9fe95f48db6f74a99559fb40714118, type: 3}
   m_Name: ManhwaSlice
   m_EditorClassIdentifier: 
-  revision: 0.45.1-polish
+  revision: 0.63.0-all-races-weapons
   male: {fileID: 8346182032607517695, guid: baa60441ae55f24459ac246bc8af4c52, type: 3}
   female: {fileID: 1182189166516285027, guid: 9605026ba8be0b940964bb743da3f817, type: 3}
+  dwarfMale: {fileID: 6538059731297595509, guid: c967f34e4c6fd6a4ca603d391b9a5a55, type: 3}
+  dwarfFemale: {fileID: 6775465502875249402, guid: 377e09b89b93847478efaa7958aa596c, type: 3}
+  faeMale: {fileID: 3892965938323146393, guid: 911657f826e00a14a837397f9a3502cb, type: 3}
+  faeFemale: {fileID: 105926401801368786, guid: 03b8023e07bd68448946c99c1126ed1d, type: 3}
+  sylvanMale: {fileID: 1936238640734217566, guid: aae6777bdce30bb4d8cd97e0976d8ee4, type: 3}
+  sylvanFemale: {fileID: 5705454990327962046, guid: 08726c81675a53b498f6de33c7975568, type: 3}
+  beastkinMale: {fileID: 3796999136440118253, guid: 638d894f0bcb1264995af92137c4fccc, type: 3}
+  beastkinFemale: {fileID: 2435474676823673215, guid: 7672f0afbfe3f504e9b08175dbf15c75, type: 3}
+  draconidMale: {fileID: 6235947823883014049, guid: 8ca7a06aa03eda74297f0bafa4c34b72, type: 3}
+  draconidFemale: {fileID: 777658106813764202, guid: 6f817788c88c3014cbf9969d5ec3c48e, type: 3}
+  revenantMale: {fileID: 3980043781120820971, guid: dcbf4ded9960ea14c8b757501364dad7, type: 3}
+  revenantFemale: {fileID: 5142934321615070583, guid: 58cd4328c1d68164cbb07e90b2f8f96a, type: 3}
+  demonkinMale: {fileID: 8721477264872569747, guid: 065f109efeabce84a89ac17f2052988b, type: 3}
+  demonkinFemale: {fileID: 5072018516771236975, guid: 340c1e5d496e0bb44b39aa573b2fc235, type: 3}
+  riderMale: {fileID: 9103990401259615385, guid: 83927ce39a8a4d649a58fe418561ab81, type: 3}
+  riderFemale: {fileID: 1266177330953305195, guid: b1de8fc59bc910742becd187574c24d4, type: 3}
+  mountHorse: {fileID: 5216546779537458496, guid: f3a7f53c11ff4e5489916088a7055a2e, type: 3}
   maleAvatar: {fileID: 9000000, guid: 38695741b9147274bb89ff80b1e0f2fc, type: 2}
   femaleAvatar: {fileID: 9000000, guid: 71c4769cdc0dab44abe52a5ff8c8f75f, type: 2}
   surface: {fileID: 2100000, guid: 2212da11ae6f06e4b8ae1a26c64e5f30, type: 2}
@@ -42,6 +59,10 @@ MonoBehaviour:
   spear: {fileID: 7597365193757895700, guid: 23ddb036b6c668443af8616819daac2e, type: 3}
   axe: {fileID: 7950948418926830933, guid: edc48bcb5ca08ce4a90b76ca8f2c3fd7, type: 3}
   hammer: {fileID: 6299107388444323651, guid: c64380e6490647046991228683869fc4, type: 3}
+  pistol: {fileID: 8453313199523545962, guid: 92187a44aa35b5147952a0933c6cc8c6, type: 3}
+  musket: {fileID: 6137053972869354447, guid: ebc64254b946f0549a8380aa1c9642f8, type: 3}
+  rifle: {fileID: 3380155382341023954, guid: 929fb83d62f589f4a818a84001702874, type: 3}
+  chakram: {fileID: 4734996968899912973, guid: 1fc8ca5c3abbb16429b66270ef46c20c, type: 3}
   worldScale: 1.25
   maxLod0Triangles: 15000
   maxActiveRenderers: 14
