@@ -36,9 +36,9 @@ public static class HeroFeatsPanel
         root.gameObject.AddComponent<SafeAreaInset>();
         root.gameObject.AddComponent<Image>().color = Ink;
         RectTransform heading = Node("Heading", root, new Vector2(.055f, .82f), new Vector2(.94f, .96f));
-        Label(heading, "Title", hero.displayName.ToUpperInvariant() + "  •  FEITOS E TÍTULOS", font,
+        Label(heading, "Title", hero.displayName.ToUpperInvariant() + "  •  " + GameText.Get("feats.heading"), font,
             new Vector2(0, .46f), new Vector2(.75f, 1), 28, Accent);
-        Label(heading, "Slots", "TÍTULOS EQUIPADOS  " + (hero.equippedTitleIds?.Count ?? 0) + "/" + FeatRules.TitleSlots(hero),
+        Label(heading, "Status", GameText.Get("feats.summary", GameText.Arg("count", FeatRules.ActiveTitleCount(save, hero))),
             font, new Vector2(0, 0), new Vector2(.75f, .52f), 20, Color.white);
         Button close = Button(heading, "Close", "VOLTAR", font, new Vector2(.79f, .14f), new Vector2(1, .88f), () => Hide(modal));
         close.GetComponent<Image>().color = new Color(.16f, .32f, .40f, 1);
@@ -64,25 +64,16 @@ public static class HeroFeatsPanel
         {
             FeatProgress progress = FeatRules.Progress(save, hero, definition);
             bool unlocked = progress != null && progress.unlocked;
-            bool equipped = hero.equippedTitleIds != null && hero.equippedTitleIds.Contains(definition.id);
             RectTransform row = Node("Feat_" + definition.id, content, Vector2.zero, Vector2.one);
             row.gameObject.AddComponent<LayoutElement>().preferredHeight = 92;
             row.gameObject.AddComponent<Image>().color = unlocked ? new Color(.09f, .17f, .22f, 1) : new Color(.05f, .09f, .13f, 1);
-            string scope = definition.scope == "account" ? "CONTA" : "HERÓI";
+            string scope = GameText.Get(definition.scope == "account" ? "feats.scope.account" : "feats.scope.hero");
             string line = (unlocked ? "◆ " : "◇ ") + definition.name + "  ·  " + scope + "  ·  " +
                 Math.Min(progress?.count ?? 0, definition.target) + "/" + definition.target;
-            Label(row, "Name", line, font, new Vector2(.02f, .50f), new Vector2(.74f, .94f), 20, unlocked ? Accent : new Color(.62f, .69f, .76f));
-            Label(row, "Effect", Effect(definition), font, new Vector2(.02f, .06f), new Vector2(.74f, .52f), 17, Color.white);
-            string captured = definition.id;
-            Button toggle = Button(row, "Equip", equipped ? "REMOVER" : "EQUIPAR", font,
-                new Vector2(.77f, .14f), new Vector2(.985f, .86f), () =>
-                {
-                    if (!FeatRules.EquipTitle(save, hero, captured, out string message)) return;
-                    GameSaveService.Save();
-                    Show(hero, save, modal, font);
-                });
-            toggle.interactable = unlocked && hero.isAlive && save.activeMission == null;
-            toggle.GetComponent<Image>().color = equipped ? new Color(.36f, .27f, .12f, 1) : new Color(.10f, .30f, .36f, 1);
+            Label(row, "Name", line, font, new Vector2(.02f, .58f), new Vector2(.98f, .98f), 20, unlocked ? Accent : new Color(.62f, .69f, .76f));
+            Label(row, "Status", GameText.Get(unlocked ? "feats.active" : "feats.locked"),
+                font, new Vector2(.02f, .32f), new Vector2(.98f, .58f), 15, unlocked ? Accent : Color.gray);
+            Label(row, "Effect", Effect(definition), font, new Vector2(.02f, .02f), new Vector2(.98f, .32f), 17, Color.white);
         }
         if (!hiddenControls.ContainsKey(modal.GetInstanceID()))
         {
@@ -100,24 +91,14 @@ public static class HeroFeatsPanel
 
     static string Effect(FeatDefinition definition)
     {
-        switch (definition.effect)
-        {
-            case "attackCategory": return "Dano contra " + CategoryName(definition.category) + " +" + definition.value + "%";
-            case "guardCategory": return "Dano recebido de " + CategoryName(definition.category) + " -" + definition.value + "%";
-            case "attack": return "Ataque +" + definition.value;
-            case "defense": return "Defesa +" + definition.value;
-            case "focus": return "Foco +" + definition.value;
-            case "speed": return "Velocidade +" + definition.value + "%";
-            case "morale": return "Moral inicial +" + definition.value;
-            case "maxEnergy": return "Energia máxima +" + definition.value;
-            case "social": return "Aprovação do Mestre +" + definition.value + " ao voltar de missão";
-            default: return "Efeito indisponível";
-        }
+        string effect = definition.condition == "mounted" ? "mountedSpeed" : definition.effect;
+        return GameText.Get("feats.effect." + effect, GameText.Arg("value", FeatRules.PermanentValue(definition)),
+            GameText.Arg("category", CategoryName(definition.category)));
     }
 
     static string CategoryName(string category)
     {
-        if (category == "Draconid") return "draconídeos";
+        if (category == "Draconid") return GameText.Get("feats.category.draconid");
         return Enum.TryParse(category, out WorldEnemyArchetype archetype) ?
             WorldGenerationRules.EnemyFamilyName(archetype) : category;
     }

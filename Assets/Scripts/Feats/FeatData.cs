@@ -39,8 +39,10 @@ using System.Collections.Generic;
 
 [Serializable] public sealed class FeatDefinition
 {
-    public string id, name, scope, eventKey, effect, category;
+    public string id, name, scope, eventKey, effect, category, condition;
     public int target, value;
+    // Optional intensity for permanent passives. Historical snapshots keep value.
+    public int permanentValue;
 }
 
 [Serializable] public sealed class AwakeningDefinition

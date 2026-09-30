@@ -54,7 +54,7 @@ public static class V062PlayModeChecks
             bool more; object next = null;
             try { more = work.MoveNext(); if (more) next = work.Current; }
             catch (Exception exception) { Debug.LogException(exception); Finish(false, exception.Message); yield break; }
-            if (!more) { Finish(true, "Feitos, toque, slots e capturas"); yield break; }
+            if (!more) { Finish(true, "Feitos permanentes, toque e capturas"); yield break; }
             yield return next;
         }
     }
@@ -62,7 +62,7 @@ public static class V062PlayModeChecks
     static IEnumerator Run(GachaUI ui)
     {
         var save = V061DomainChecks.Fixture(6);
-        save.featRulesVersion = 1;
+        save.featRulesVersion = FeatRules.CurrentVersion;
         HeroInstance hero = save.heroes[0];
         hero.feats = new System.Collections.Generic.List<FeatProgress>();
         hero.equippedTitleIds = new System.Collections.Generic.List<string>();
@@ -84,12 +84,13 @@ public static class V062PlayModeChecks
             "Underlying hero detail controls remain visible above the feats tab");
         Transform entries = root.Find("Viewport/Entries");
         Check(entries != null && entries.childCount >= 30, "Catalog not visible in hero tab");
-        Button equip = entries.Find("Feat_goblin_hunter/Equip").GetComponent<Button>();
-        Check(equip.interactable, "Earned title cannot be equipped");
-        Click(equip); yield return null;
-        Check(hero.equippedTitleIds.Contains("goblin_hunter"), "Title tap did not persist selection");
-        root = preview.panelRoot.transform.Find("HeroFeatsPanel");
-        Check(root != null && root.gameObject.activeSelf, "Equipping did not refresh feats tab");
+        Check(entries.Find("Feat_goblin_hunter/Equip") == null, "Obsolete equip action remains");
+        Check(entries.Find("Feat_goblin_hunter/Status").GetComponent<Text>().text == "ATIVO PERMANENTEMENTE",
+            "Unlocked passive status missing");
+        Check(entries.Find("Feat_bandit_hunter/Status").GetComponent<Text>().text.Contains("BLOQUEADO"),
+            "Locked/progress status missing");
+        Check(hero.equippedTitleIds.Count == 0 && FeatRules.ActiveTitleCount(save, hero) == 1,
+            "Passive title requires manual selection");
         foreach (Vector2Int resolution in new[] { new Vector2Int(1280, 720), new Vector2Int(1920, 1080),
             new Vector2Int(2340, 1080) })
         {
@@ -108,9 +109,9 @@ public static class V062PlayModeChecks
         Check(notice.NoticesShown > noticesBefore && notice.LastNotice.Contains(hero.displayName),
             "Feat awakening did not reach the on-screen notice");
         Capture("AwakeningNotice-" + (GameInput.TouchMode ? "TouchSim" : "PC"), 1920, 1080, null);
-        Directory.CreateDirectory("Docs/0.62.0");
-        File.WriteAllText("Docs/0.62.0/playmode-" + (GameInput.TouchMode ? "touch" : "pc") + ".txt",
-            "PASS " + checks + "\nHero detail > feats > equip > close. Touch mode is simulated, not device validation.\n");
+        Directory.CreateDirectory("Docs/" + GachaUI.UiVersion);
+        File.WriteAllText("Docs/" + GachaUI.UiVersion + "/playmode-" + (GameInput.TouchMode ? "touch" : "pc") + ".txt",
+            "PASS " + checks + "\nHero detail > permanent feats > close. Touch mode is simulated, not device validation.\n");
     }
 
     static void Click(Button button)
@@ -131,7 +132,7 @@ public static class V062PlayModeChecks
 
     static void Capture(string name, int width, int height, Transform panel)
     {
-        string folder = "Docs/0.62.0/Captures"; Directory.CreateDirectory(folder);
+        string folder = "Docs/" + GachaUI.UiVersion + "/Captures"; Directory.CreateDirectory(folder);
         RenderMode mode = canvas.renderMode; Camera oldCamera = canvas.worldCamera; float distance = canvas.planeDistance;
         RenderTexture previous = RenderTexture.active;
         GameObject objectRoot = new GameObject("FeatCaptureCamera"); Camera camera = objectRoot.AddComponent<Camera>();

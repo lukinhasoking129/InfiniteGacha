@@ -810,3 +810,34 @@ Estas entradas são **proposta — aguardando aprovação do dono**; não consti
   não incluía os 21 novos prefabs; a repetição correta ficou incompleta na
   reinicialização. A evidência antiga é preservada como rejeitada. A cobertura
   estrita passou com os prefabs versionados; regras, save e RNG não mudaram.
+
+## 30/09/2026 — v0.64.0, feitos sempre ativos
+
+- **Decisão do dono:** todo feito/título desbloqueado passa a ser uma passiva
+  permanente, sem seleção nem limite por estrelas. Implementação em
+  `featRulesVersion=2`; formato externo do save continua 46. Alternativa
+  descartada: manter slots ou selecionar automaticamente apenas alguns títulos.
+- **Decisão:** preservar `equippedTitleIds` como metadado legado, sem controles
+  na UI nem uso nas novas missões. Missões iniciadas/replays retêm a versão e
+  os modificadores congelados; a próxima missão aplica todos os desbloqueios.
+  Motivo: não reescrever resultados históricos ou mudar um combate em andamento.
+- **Decisão:** catálogo define ordem canônica e cada ID aplica uma vez. Bônus
+  de categorias compatíveis multiplicam sucessivamente com arredondamento
+  inteiro; ataque/defesa/foco gerais somam, moral limita em 100 e dano em
+  `[1,int.MaxValue]`. Desbloqueios duplicados não duplicam efeitos.
+- **Decisão:** nove bônus gerais passam a `permanentValue=1`, conservando
+  `value` antigo para as regras v1. O teste de veterano ★2/nv.15 com tudo
+  desbloqueado elevava foco de 10 a 18 sem a redução; agora vai a 13.
+  Bônus específicos e os 15 despertares não foram reduzidos. É uma calibração
+  localizada, não certificação de toda a economia/curva de 100 andares.
+- **Decisão:** restaurar snapshots vazios de feitos dos inimigos como ausentes
+  ao ler replays. `JsonUtility` transformava o campo nulo em objeto vazio e
+  o replay registrava sangramento inexistente na gravação. Motivo: o teste
+  novo revelou divergência real; os contadores de heróis são preservados.
+- **Decisão:** manter o golden P02 histórico; acrescentar golden explícito
+  antigo/permanente para andares 1, 5 e 10. Os hashes novos mudam deliberadamente
+  porque os desbloqueios não equipados passam a afetar o combate. Não regenerar
+  automaticamente goldens nem sobrescrever evidências anteriores.
+- **Decisão:** validação gráfica isolada da aba, sem multidão ou benchmark,
+  e testes sequenciais com watchdog de RAM/tempo após a tela azul. Não atribuir
+  causa ao projeto sem análise do dump; não afirmar validação mobile real.

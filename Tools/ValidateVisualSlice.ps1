@@ -1,4 +1,4 @@
-param([string]$Unity='C:/Program Files/Unity/Hub/Editor/2022.3.62f3/Editor/Unity.exe',[string]$Version='0.63.0',[switch]$SkipBuild,[switch]$RetryFailed,[switch]$ResumePassed,[switch]$BaseOnly,[switch]$DungeonsOnly)
+param([string]$Unity='C:/Program Files/Unity/Hub/Editor/2022.3.62f3/Editor/Unity.exe',[string]$Version='0.64.0',[switch]$SkipBuild,[switch]$RetryFailed,[switch]$ResumePassed,[switch]$BaseOnly,[switch]$DungeonsOnly)
 $ErrorActionPreference='Stop'
 $projectRoot=[IO.Path]::GetFullPath((Join-Path $PSScriptRoot '..'))
 $logPrefix='v'+$Version.Replace('.','')
@@ -147,6 +147,8 @@ Invoke-UnityCheck 'V061DomainChecks.RunBatch' ($logPrefix+'-dungeons-domain.log'
 Invoke-UnityCheck 'V061PlayModeChecks.RunBatch' ($logPrefix+'-dungeons-desktop.log')
 Invoke-UnityCheck 'V061PlayModeChecks.RunBatch' ($logPrefix+'-dungeons-touch.log') '-v048TouchTest'
 Invoke-UnityCheck 'V062DomainChecks.RunBatch' ($logPrefix+'-feats-domain.log') '-nographics'
+Invoke-UnityCheck 'V064DomainChecks.RunBatch' ($logPrefix+'-permanent-feats-domain.log') '-nographics'
+Invoke-UnityCheck 'V064PlayModeChecks.RunBatch' ($logPrefix+'-permanent-feats-ui.log')
 Invoke-UnityCheck 'V062PlayModeChecks.RunBatch' ($logPrefix+'-feats-desktop.log')
 Invoke-UnityCheck 'V062PlayModeChecks.RunBatch' ($logPrefix+'-feats-touch.log') '-v048TouchTest'
 Invoke-UnityCheck 'V051PlayModeChecks.RunBatch' ($logPrefix+'-summon-desktop.log')

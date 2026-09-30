@@ -97,11 +97,10 @@ public static partial class FeatRules
             notice += " " + Record(save, hero, "situation:bleeding", 1, seed);
         if (unit.feat != null && unit.feat.criticalHits > 0) notice += " " + Record(save, hero, "situation:critical", unit.feat.criticalHits, seed);
         if (unit.mounted) notice += " " + Record(save, hero, "situation:mounted", 1, seed);
-        if (hero.equippedTitleIds != null) foreach (string id in hero.equippedTitleIds)
+        foreach (FeatDefinition title in catalog.feats)
         {
-            FeatDefinition title = Find(id);
-            if (title != null && title.effect == "social" && Unlocked(save, hero, id))
-                hero.masterApproval = Math.Min(100, hero.masterApproval + title.value);
+            if (title.effect == "social" && ActiveTitle(save, hero, title, run.featRulesVersion))
+                hero.masterApproval = Math.Min(100, hero.masterApproval + (run.featRulesVersion >= 2 ? PermanentValue(title) : title.value));
         }
         return notice.Trim();
     }

@@ -1,0 +1,10 @@
+floor,rules,earned,attack,defense,focus,hero_hp_after_30s,enemy_hp_after_30s,phase
+1,2,False,40,32,10,686.00,0.00,Active
+1,1,True,40,32,10,686.00,0.00,Active
+1,2,True,43,35,13,688.00,97.00,Active
+5,2,False,40,32,10,655.00,118.00,Victory
+5,1,True,40,32,10,656.00,20.00,Victory
+5,2,True,43,35,13,655.00,6.00,Victory
+10,2,False,40,32,10,787.00,64.00,Active
+10,1,True,40,32,10,767.00,98.00,Active
+10,2,True,43,35,13,982.00,7.00,Active

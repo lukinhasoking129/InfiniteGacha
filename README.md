@@ -1,4 +1,12 @@
-# Pick Me Up Infinite Gacha — v0.63.0
+# Pick Me Up Infinite Gacha — v0.64.0
+
+v0.64.0 torna todos os feitos/títulos desbloqueados passivas permanentes,
+sem equipar e sem slots por estrela. As missões já iniciadas e replays
+conservam seus snapshots históricos; o save externo permanece em 46.
+Consulte `RELEASE_NOTES-v0.64.0.md`, `Docs/0.64.0/CHECKLIST.md` e
+`Docs/Economy/TITULOS-PERMANENTES-v0.64.0.md` para evidências e limites.
+Use `Tools/ValidatePermanentFeats.ps1` para a suíte de domínio com proteção
+de memória. A suíte gráfica integral continua separada e não certificada.
 
 v0.63.0 expande o kit modular a todas as oito raças jogáveis a pé e
 montadas, com malhas autorais para o cavalo e novas armas de fogo/arremesso.

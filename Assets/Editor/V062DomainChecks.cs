@@ -17,7 +17,7 @@ public static class V062DomainChecks
         maxHealth = 100, currentHealth = 100
     };
     static GameSaveData Save(HeroInstance hero) => new GameSaveData
-    { featRulesVersion = 1, mortalityRulesVersion = 1, worldSeed = 97,
+    { featRulesVersion = FeatRules.CurrentVersion, mortalityRulesVersion = 1, worldSeed = 97,
         gems = 3000, gold = 7500, randomState = 12345,
         heroes = new List<HeroInstance> { hero } };
 
@@ -27,9 +27,9 @@ public static class V062DomainChecks
         {
             if (!GameSaveService.IsValidationSession) throw new InvalidOperationException("Isolation flag required");
             checks = 0; V062ContentBuildGate.Validate(); CatalogAndEffects(); MissionHandoff(); Awakenings(); Books(); Migration(); Determinism();
-            Directory.CreateDirectory("Docs/0.62.0");
-            File.WriteAllText("Docs/0.62.0/domain-checks.txt", "PASS " + checks +
-                "\n30 feats: count/unlock/equip/effect; mission handoff; 15 awakenings: trigger/effect; books; migration; deterministic title replay/RNG.\n");
+            Directory.CreateDirectory("Docs/" + GachaUI.UiVersion);
+            File.WriteAllText("Docs/" + GachaUI.UiVersion + "/v062-domain-checks.txt", "PASS " + checks +
+                "\n30 feats: count/unlock/passive/effect; mission handoff; 15 awakenings: trigger/effect; books; migration; deterministic title replay/RNG.\n");
             Debug.Log("V062_DOMAIN_PASS " + checks); EditorApplication.Exit(0);
         }
         catch (Exception error) { Debug.LogException(error); EditorApplication.Exit(1); }
@@ -63,9 +63,10 @@ public static class V062DomainChecks
             FeatRules.Record(save, hero, feat.eventKey, 1, 10);
             FeatProgress progress = FeatRules.Progress(save, hero, feat);
             Check(progress != null && progress.count >= feat.target && progress.unlocked, feat.id + " counter/unlock");
-            Check(FeatRules.EquipTitle(save, hero, feat.id, out _), feat.id + " equip");
+            Check(hero.equippedTitleIds.Count == 0, feat.id + " must work without equipping");
             var unit = new CombatUnit { attack = 10, defense = 10, focus = 10, speed = 2, morale = 50,
                 energy = 50, maxEnergy = 50 };
+            unit.mounted = feat.condition == "mounted";
             FeatRules.PrepareUnit(save, hero, unit);
             var target = new CombatUnit { enemy = true, race = HeroRace.Draconid };
             if (Enum.TryParse(feat.category, out WorldEnemyArchetype category)) target.enemyArchetype = category;
@@ -80,23 +81,20 @@ public static class V062DomainChecks
                 case "maxEnergy": Check(unit.maxEnergy > 50, feat.id + " energy"); break;
                 case "social":
                     int approval = hero.masterApproval;
-                    FeatRules.SettleHero(save, hero, unit, new MissionRun { featRulesVersion = 1 }, false);
+                    FeatRules.SettleHero(save, hero, unit, new MissionRun { featRulesVersion = FeatRules.CurrentVersion }, false);
                     Check(hero.masterApproval > approval, feat.id + " social"); break;
                 default: throw new InvalidOperationException("Untested title effect " + feat.effect);
             }
             Check(save.randomState == oldRng, feat.id + " consumed campaign RNG");
-            Check(FeatRules.EquipTitle(save, hero, feat.id, out _) && hero.equippedTitleIds.Count == 0, feat.id + " unequip");
+            Check(hero.equippedTitleIds.Count == 0, feat.id + " legacy selections changed");
         }
         var limitHero = Hero("slots"); limitHero.starGrade = 1; var limitSave = Save(limitHero);
         FeatRules.Record(limitSave, limitHero, "kill:Goblins", 5, 1);
         FeatRules.Record(limitSave, limitHero, "kill:Bandits", 5, 1);
-        Check(FeatRules.EquipTitle(limitSave, limitHero, "goblin_hunter", out _), "First title slot");
-        Check(!FeatRules.EquipTitle(limitSave, limitHero, "bandit_hunter", out _), "One-star title cap");
-        int[] expectedSlots = { 1, 1, 2, 2, 3, 3, 4 };
-        for (int grade = 1; grade <= expectedSlots.Length; grade++)
+        for (int grade = 1; grade <= 7; grade++)
         {
             limitHero.starGrade = grade;
-            Check(FeatRules.TitleSlots(limitHero) == expectedSlots[grade - 1], "Title slots at star " + grade);
+            Check(FeatRules.ActiveTitleCount(limitSave, limitHero) == 2, "All titles active at star " + grade);
         }
         var accountHero = Hero("account"); var accountSave = Save(accountHero);
         var accountRun = new MissionRun { featRulesVersion = 1, seed = 44, towerMode = false };
@@ -167,7 +165,7 @@ public static class V062DomainChecks
             heroes = new List<CombatUnit> { new CombatUnit { id = hero.instanceId, hp = 100, maxHp = 100 } } };
         string json = JsonUtility.ToJson(old);
         var migrated = JsonUtility.FromJson<GameSaveData>(json); migrated.Upgrade();
-        Check(migrated.saveVersion == 46 && migrated.featRulesVersion == 1, "v45 feat migration");
+        Check(migrated.saveVersion == 46 && migrated.featRulesVersion == FeatRules.CurrentVersion, "v45 feat migration");
         Check(migrated.gems == 721 && migrated.gold == 834 && migrated.randomState == 12 &&
             migrated.heroes.Count == 1 && migrated.highestTowerFloor == 19, "Migration lost progress");
         Check(migrated.activeMission.featRulesVersion == 0, "In-flight legacy mission changed");
@@ -183,11 +181,11 @@ public static class V062DomainChecks
         Check(JsonUtility.ToJson(a) == JsonUtility.ToJson(b) &&
             JsonUtility.ToJson(first.accountFeats) == JsonUtility.ToJson(second.accountFeats), "Seed replay diverged");
         var campaignA = V061DomainChecks.Fixture(6); var campaignB = V061DomainChecks.Fixture(6);
-        campaignA.featRulesVersion = campaignB.featRulesVersion = 1;
+        campaignA.featRulesVersion = campaignB.featRulesVersion = FeatRules.CurrentVersion;
         FeatRules.Record(campaignA, campaignA.heroes[0], "kill:Goblins", 5, 27);
         FeatRules.Record(campaignB, campaignB.heroes[0], "kill:Goblins", 5, 27);
-        Check(FeatRules.EquipTitle(campaignA, campaignA.heroes[0], "goblin_hunter", out _) &&
-            FeatRules.EquipTitle(campaignB, campaignB.heroes[0], "goblin_hunter", out _), "Title setup for replay");
+        Check(campaignA.heroes[0].equippedTitleIds.Count == 0 && campaignB.heroes[0].equippedTitleIds.Count == 0,
+            "Permanent titles unexpectedly require selection");
         int randomA = campaignA.randomState, randomB = campaignB.randomState;
         var runA = MissionSimulation.Create(new[] { campaignA.heroes[0] }, 919, 2, campaignA);
         var runB = MissionSimulation.Create(new[] { campaignB.heroes[0] }, 919, 2, campaignB);

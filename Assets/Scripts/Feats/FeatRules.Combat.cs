@@ -9,11 +9,13 @@ public static partial class FeatRules
         unit.feat = new CombatFeatSnapshot();
         unit.feat.trainedHunter = HeroSkillRules.HasLearnedAbility(hero, "Rastreamento de Caça");
         unit.feat.trainedGatherer = HeroSkillRules.HasLearnedAbility(hero, "Extração Criteriosa");
-        if (hero.equippedTitleIds != null) foreach (string titleId in hero.equippedTitleIds)
+        // Catalog order makes rounding independent of save-list order and
+        // applies each stable id once, even if a legacy save contains duplicates.
+        foreach (FeatDefinition title in catalog.feats)
         {
-            if (!Unlocked(save, hero, titleId)) continue;
-            FeatDefinition title = Find(titleId);
-            if (title != null) ApplyEffect(unit, title.effect, title.category, title.value);
+            if (ActiveTitle(save, hero, title, save.featRulesVersion) &&
+                (save.featRulesVersion < 2 || title.condition != "mounted" || unit.mounted))
+                ApplyEffect(unit, title.effect, title.category, save.featRulesVersion >= 2 ? PermanentValue(title) : title.value);
         }
         if (hero.abilities == null) return;
         foreach (HeroSkillInstance skill in hero.abilities)
@@ -29,9 +31,9 @@ public static partial class FeatRules
     {
         switch (effect)
         {
-            case "attack": unit.attack += value; break;
-            case "defense": unit.defense += value; break;
-            case "focus": unit.focus += value; break;
+            case "attack": unit.attack = (int)Math.Min(int.MaxValue, (long)unit.attack + value); break;
+            case "defense": unit.defense = (int)Math.Min(int.MaxValue, (long)unit.defense + value); break;
+            case "focus": unit.focus = (int)Math.Min(int.MaxValue, (long)unit.focus + value); break;
             case "speed": unit.speed *= 1f + value / 100f; break;
             case "morale": unit.morale = Math.Min(100, unit.morale + value); break;
             case "maxEnergy": unit.maxEnergy += value; unit.energy += value; break;
@@ -48,7 +50,7 @@ public static partial class FeatRules
         if (attacker?.feat?.modifiers == null || victim == null) return power;
         foreach (CombatFeatModifier modifier in attacker.feat.modifiers)
             if (modifier.effect == "attackCategory" && Matches(victim, modifier.category))
-                power = Math.Max(1, power * (100 + modifier.value) / 100);
+                power = (int)Math.Max(1L, Math.Min(int.MaxValue, (long)power * (100L + modifier.value) / 100L));
         return power;
     }
 
@@ -57,12 +59,21 @@ public static partial class FeatRules
         if (victim?.feat?.modifiers == null || attacker == null) return damage;
         foreach (CombatFeatModifier modifier in victim.feat.modifiers)
             if (modifier.effect == "guardCategory" && Matches(attacker, modifier.category))
-                damage = Math.Max(1, damage * Math.Max(10, 100 - modifier.value) / 100);
+                damage = (int)Math.Max(1L, Math.Min(int.MaxValue, (long)damage * Math.Max(10L, 100L - modifier.value) / 100L));
         return damage;
     }
 
+    static readonly Dictionary<WorldEnemyArchetype, string> categoryNames = CategoryNames();
+    static Dictionary<WorldEnemyArchetype, string> CategoryNames()
+    {
+        var names = new Dictionary<WorldEnemyArchetype, string>();
+        foreach (WorldEnemyArchetype value in Enum.GetValues(typeof(WorldEnemyArchetype))) names.Add(value, value.ToString());
+        return names;
+    }
+
     static bool Matches(CombatUnit unit, string category) => category == "Draconid" ?
-        unit.race == HeroRace.Draconid : string.Equals(unit.enemyArchetype.ToString(), category, StringComparison.Ordinal);
+        unit.race == HeroRace.Draconid : categoryNames.TryGetValue(unit.enemyArchetype, out string name) &&
+            string.Equals(name, category, StringComparison.Ordinal);
 
     public static void RecordDefeat(CombatUnit attacker, CombatUnit victim)
     {

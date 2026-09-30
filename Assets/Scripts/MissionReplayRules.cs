@@ -193,6 +193,16 @@ public static class MissionReplayRules
             MissionRun run = JsonUtility.FromJson<MissionRun>(record.initialRunJson);
             if (run == null || run.heroes == null || run.heroes.Count == 0) return null;
             if (run.enemies == null) run.enemies = new List<CombatUnit>();
+            // JsonUtility turns an absent enemy feat snapshot into an empty
+            // object. Restore absence so replay bleeding/kill tracking cannot
+            // mutate counters that did not exist in the recorded simulation.
+            foreach (CombatUnit enemy in run.enemies)
+                if (enemy != null && enemy.enemy && enemy.feat != null &&
+                    (enemy.feat.kills == null || enemy.feat.kills.Count == 0) &&
+                    (enemy.feat.modifiers == null || enemy.feat.modifiers.Count == 0) && enemy.feat.criticalHits == 0 &&
+                    !enemy.feat.trainedHunter && !enemy.feat.trainedGatherer &&
+                    !enemy.feat.enteredNearDeath && !enemy.feat.bled)
+                    enemy.feat = null;
             if (run.nodes == null) run.nodes = new List<TowerNode>();
             if (run.journeyLog == null) run.journeyLog = new List<string>();
             run.briefingAcknowledged = true;

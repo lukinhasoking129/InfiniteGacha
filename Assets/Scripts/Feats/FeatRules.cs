@@ -3,7 +3,7 @@ using System.Collections.Generic;
 
 public static partial class FeatRules
 {
-    public const int CurrentVersion = 1;
+    public const int CurrentVersion = 2;
     static readonly FeatCatalogDocument catalog = ContentCatalogLoader.Load<FeatCatalogDocument>("Content/v1/feats", 1);
     static readonly string legacyEmptyFeat = LegacyEmptyFeat();
     public static IReadOnlyList<FeatDefinition> All => catalog.feats;
@@ -18,14 +18,17 @@ public static partial class FeatRules
             if (hero == null) continue;
             if (hero.feats == null) hero.feats = new List<FeatProgress>();
             if (hero.equippedTitleIds == null) hero.equippedTitleIds = new List<string>();
-            var seenTitles = new HashSet<string>(StringComparer.Ordinal);
-            hero.equippedTitleIds.RemoveAll(id => !Unlocked(save, hero, id) || !seenTitles.Add(id));
-            while (hero.equippedTitleIds.Count > TitleSlots(hero)) hero.equippedTitleIds.RemoveAt(hero.equippedTitleIds.Count - 1);
+            // Retained only for historical missions/replays. Unlock progress is
+            // authoritative for all missions created under permanent-title rules.
         }
         // All historical campaigns opt in on migration. Golden fixtures use
         // the current save schema but explicitly keep featRulesVersion=0.
         // An in-flight mission retains its own old rules version.
-        if (loadedVersion <= 45) save.featRulesVersion = CurrentVersion;
+        bool hasProgress = save.accountFeats.Count > 0;
+        if (save.heroes != null) foreach (HeroInstance hero in save.heroes)
+            if (hero != null && (hero.feats.Count > 0 || hero.equippedTitleIds.Count > 0)) hasProgress = true;
+        if (loadedVersion <= 45 || save.featRulesVersion == 1 || save.featRulesVersion <= 0 && hasProgress)
+            save.featRulesVersion = CurrentVersion;
     }
 
     static string LegacyEmptyFeat()
@@ -52,7 +55,12 @@ public static partial class FeatRules
     {
         if (definition == null) return null;
         List<FeatProgress> source = definition.scope == "account" ? save?.accountFeats : hero?.feats;
-        return source?.Find(progress => progress != null && progress.id == definition.id);
+        FeatProgress result = null;
+        if (source != null) foreach (FeatProgress progress in source)
+            if (progress != null && progress.id == definition.id && (result == null ||
+                progress.unlocked && !result.unlocked || progress.unlocked == result.unlocked && progress.count > result.count))
+                result = progress;
+        return result;
     }
 
     public static bool Unlocked(GameSaveData save, HeroInstance hero, string id)
@@ -61,22 +69,13 @@ public static partial class FeatRules
         return definition != null && Progress(save, hero, definition)?.unlocked == true;
     }
 
-    public static int TitleSlots(HeroInstance hero) => hero == null ? 0 : Math.Max(1, Math.Min(4, (Math.Max(1, hero.starGrade) + 1) / 2));
+    public static int ActiveTitleCount(GameSaveData save, HeroInstance hero)
+    { int count = 0; foreach (FeatDefinition title in catalog.feats) if (Unlocked(save, hero, title.id)) count++; return count; }
 
-    public static bool EquipTitle(GameSaveData save, HeroInstance hero, string id, out string message)
-    {
-        FeatDefinition definition = Find(id);
-        if (save == null || hero == null || !hero.isAlive || definition == null || !Unlocked(save, hero, id))
-        { message = "Título indisponível para este herói."; return false; }
-        if (save.activeMission != null) { message = "Altere títulos entre missões."; return false; }
-        if (hero.equippedTitleIds == null) hero.equippedTitleIds = new List<string>();
-        if (hero.equippedTitleIds.Remove(id)) { message = definition.name + " removido."; return true; }
-        if (hero.equippedTitleIds.Count >= TitleSlots(hero))
-        { message = "Limite de títulos atingido para " + hero.Stars + "."; return false; }
-        hero.equippedTitleIds.Add(id);
-        message = definition.name + " equipado.";
-        return true;
-    }
+    public static int PermanentValue(FeatDefinition title) => title.permanentValue > 0 ? title.permanentValue : title.value;
+
+    static bool ActiveTitle(GameSaveData save, HeroInstance hero, FeatDefinition title, int version) =>
+        Unlocked(save, hero, title.id) && (version >= 2 || hero.equippedTitleIds != null && hero.equippedTitleIds.Contains(title.id));
 
     public static string Record(GameSaveData save, HeroInstance hero, string eventKey, int amount, int seed)
     {
