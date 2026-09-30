@@ -24,6 +24,7 @@ public sealed class V062ContentBuildGate : IPreprocessBuildWithReport
                 feat.target <= 0 || feat.value <= 0 || feat.value > 100 || feat.permanentValue < 0 || feat.permanentValue > 100 ||
                 feat.scope != "hero" && feat.scope != "account" ||
                 !string.IsNullOrEmpty(feat.condition) && feat.condition != "mounted" ||
+                feat.condition == "mounted" && feat.effect != "speed" ||
                 !EffectValid(feat.effect) || !EventKeyValid(feat.eventKey) ||
                 (feat.effect == "attackCategory" || feat.effect == "guardCategory") && !CategoryValid(feat.category))
                 throw new BuildFailedException("Feito inválido ou repetido: " + feat?.id);

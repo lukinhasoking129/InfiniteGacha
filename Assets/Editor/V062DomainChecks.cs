@@ -76,7 +76,7 @@ public static class V062DomainChecks
                 case "attack": Check(unit.attack > 10, feat.id + " attack"); break;
                 case "defense": Check(unit.defense > 10, feat.id + " defense"); break;
                 case "focus": Check(unit.focus > 10, feat.id + " focus"); break;
-                case "speed": Check(unit.speed > 2, feat.id + " speed"); break;
+                case "speed": Check(FeatRules.MovementSpeed(unit) > 2, feat.id + " speed"); break;
                 case "morale": Check(unit.morale > 50, feat.id + " morale"); break;
                 case "maxEnergy": Check(unit.maxEnergy > 50, feat.id + " energy"); break;
                 case "social":

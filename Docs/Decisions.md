@@ -838,6 +838,14 @@ Estas entradas são **proposta — aguardando aprovação do dono**; não consti
   antigo/permanente para andares 1, 5 e 10. Os hashes novos mudam deliberadamente
   porque os desbloqueios não equipados passam a afetar o combate. Não regenerar
   automaticamente goldens nem sobrescrever evidências anteriores.
+- **Decisão:** a condição de montaria é um modificador congelado no snapshot,
+  avaliado ao mover conforme `mounted` atual. Capturar/desmontar na missão
+  ativa/desativa o bônus sem alterar o valor-base, sem acúmulo nem mudança
+  retroativa em v1. O primeiro golden candidato foi conservado; a versão
+  final fica em `permanent-feats-golden-final.json`, sem sobrescrever o primeiro.
+- **Decisão:** cachear nomes de categorias para não chamar `Enum.ToString`
+  em cada modificador/golpe. Não muda resultado nem RNG; contador de alocação
+  cobre dano e velocidade após warmup. Não equivale a perfil completo de FPS/GC.
 - **Decisão:** validação gráfica isolada da aba, sem multidão ou benchmark,
   e testes sequenciais com watchdog de RAM/tempo após a tela azul. Não atribuir
   causa ao projeto sem análise do dump; não afirmar validação mobile real.

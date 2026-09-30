@@ -1,0 +1,3 @@
+10000 outgoing + 10000 incoming + 10000 mounted movement evaluations
+Managed bytes after warmup: 0
+Editor thread counter only; not total gameplay GC/frame or device performance.

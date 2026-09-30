@@ -21,7 +21,7 @@ public static partial class MissionSimulation
         float fatigueSpeed = missionFatigue >= 80 ? 0.72f : missionFatigue >= 55 ? 0.87f : 1f;
         float energySpeed = unit.enemy || unit.maxEnergy <= 0 ? 1f : unit.energy < 20f ? 0.58f : unit.energy < 45f ? 0.82f : 1f;
         float mountSpeed = !unit.mounted ? 1f : unit.trainedRider || unit.enemy ? 1.42f : 0.82f;
-        float step = Math.Min(distance, unit.speed * injurySpeed * fatigueSpeed * energySpeed * mountSpeed * MissionMentalRules.WorseningFactor(run, unit) * BattlefieldRules.SpeedMultiplier(run.battlefield) * dt);
+        float step = Math.Min(distance, FeatRules.MovementSpeed(unit) * injurySpeed * fatigueSpeed * energySpeed * mountSpeed * MissionMentalRules.WorseningFactor(run, unit) * BattlefieldRules.SpeedMultiplier(run.battlefield) * dt);
         unit.x = Clamp(unit.x + dx / distance * step, -MapHalfWidth(run), MapHalfWidth(run));
         unit.z = Clamp(unit.z + dz / distance * step, -MapHalfDepth(run), MapHalfDepth(run));
         UpdateElevation(run, unit);

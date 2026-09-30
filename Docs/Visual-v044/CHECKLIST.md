@@ -285,3 +285,12 @@ Integração da base fora das pastas de arte protegidas. Gestão responsiva e
 capturas reais por nível em `../0.59.0/`; checklist próprio separa regras
 validadas, pisos/móveis apenas gerenciais e acabamento artístico ainda parcial.
 O Portão Dimensional novo está selado. Câmara de Conversão depende do P05.
+
+## Continuação v0.64.0 — passivas de feitos
+
+Nenhum asset nas pastas de arte protegidas foi alterado. Aba de Feitos sem
+equipar/desequipar, com estado e gatilho, capturada em PT-BR/EN/pseudo e três
+resoluções. Provas e limites em `../0.64.0/CHECKLIST.md` e
+`../0.64.0/SUITE.md`. O recorte UI isolado não certifica toda a navegação,
+FPS ou aparelho mobile; a suíte gráfica integral continua parcial após a
+tela azul. Goldens/replays/save são tratados pelas regras versionadas.

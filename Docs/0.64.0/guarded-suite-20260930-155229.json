@@ -1,0 +1,152 @@
+[
+  {
+    "Method": "V064DomainChecks.RunBatch",
+    "Passed": true,
+    "NoGraphics": true
+  },
+  {
+    "Method": "V062DomainChecks.RunBatch",
+    "Passed": true,
+    "NoGraphics": true
+  },
+  {
+    "Method": "V0454GoldenMasterChecks.RunBatch",
+    "Passed": true,
+    "NoGraphics": true
+  },
+  {
+    "Method": "GachaDomainChecks.RunBatch",
+    "Passed": true,
+    "NoGraphics": true
+  },
+  {
+    "Method": "V032DomainChecks.RunBatch",
+    "Passed": true,
+    "NoGraphics": true
+  },
+  {
+    "Method": "V033DomainChecks.RunBatch",
+    "Passed": true,
+    "NoGraphics": true
+  },
+  {
+    "Method": "V036DomainChecks.RunBatch",
+    "Passed": true,
+    "NoGraphics": true
+  },
+  {
+    "Method": "V0454EventBusChecks.RunBatch",
+    "Passed": true,
+    "NoGraphics": true
+  },
+  {
+    "Method": "V0460DomainChecks.RunBatch",
+    "Passed": true,
+    "NoGraphics": true
+  },
+  {
+    "Method": "V0461DomainChecks.RunBatch",
+    "Passed": true,
+    "NoGraphics": true
+  },
+  {
+    "Method": "V0462DomainChecks.RunBatch",
+    "Passed": true,
+    "NoGraphics": true
+  },
+  {
+    "Method": "V0463DomainChecks.RunBatch",
+    "Passed": true,
+    "NoGraphics": true
+  },
+  {
+    "Method": "V047LocalizationChecks.RunBatch",
+    "Passed": true,
+    "NoGraphics": true
+  },
+  {
+    "Method": "V048MobileChecks.RunBatch",
+    "Passed": true,
+    "NoGraphics": true
+  },
+  {
+    "Method": "V049DomainChecks.RunBatch",
+    "Passed": true,
+    "NoGraphics": true
+  },
+  {
+    "Method": "V051DomainChecks.RunBatch",
+    "Passed": true,
+    "NoGraphics": true
+  },
+  {
+    "Method": "V052DomainChecks.RunBatch",
+    "Passed": true,
+    "NoGraphics": true
+  },
+  {
+    "Method": "V053DomainChecks.RunBatch",
+    "Passed": true,
+    "NoGraphics": true
+  },
+  {
+    "Method": "V054DomainChecks.RunBatch",
+    "Passed": true,
+    "NoGraphics": true
+  },
+  {
+    "Method": "V054HeadlessChecks.RunBatch",
+    "Passed": true,
+    "NoGraphics": true
+  },
+  {
+    "Method": "V055DomainChecks.RunBatch",
+    "Passed": true,
+    "NoGraphics": true
+  },
+  {
+    "Method": "V057DomainChecks.RunBatch",
+    "Passed": true,
+    "NoGraphics": true
+  },
+  {
+    "Method": "V058DomainChecks.RunBatch",
+    "Passed": true,
+    "NoGraphics": true
+  },
+  {
+    "Method": "V059DomainChecks.RunBatch",
+    "Passed": true,
+    "NoGraphics": true
+  },
+  {
+    "Method": "V060DomainChecks.RunBatch",
+    "Passed": true,
+    "NoGraphics": true
+  },
+  {
+    "Method": "V061DomainChecks.RunBatch",
+    "Passed": true,
+    "NoGraphics": true
+  },
+  {
+    "Method": "V054HeadlessChecks.RunSettlementBatch",
+    "Passed": true,
+    "NoGraphics": true
+  },
+  {
+    "Method": "V054HeadlessChecks.RunProgressionBatch",
+    "Passed": true,
+    "NoGraphics": true
+  },
+  {
+    "Method": "V056DomainChecks.RunBatch",
+    "Passed": true,
+    "NoGraphics": true
+  },
+  {
+    "Method": "InfiniteGachaBuild.BuildWindowsBatch",
+    "Passed": true,
+    "NoGraphics": false
+  }
+]

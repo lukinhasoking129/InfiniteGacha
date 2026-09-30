@@ -1,0 +1,47 @@
+{
+    "reason": "v0.64: all earned titles are permanent passives, with live mounted conditions; v1 represents historical equipped titles.",
+    "cases": [
+        {
+            "floor": 1,
+            "version": 1,
+            "traceHash": -661117625,
+            "finalHash": 1280638938,
+            "replayHash": 1280638938
+        },
+        {
+            "floor": 1,
+            "version": 2,
+            "traceHash": -1247196448,
+            "finalHash": 464920966,
+            "replayHash": 464920966
+        },
+        {
+            "floor": 5,
+            "version": 1,
+            "traceHash": 522563270,
+            "finalHash": -1599356597,
+            "replayHash": -1599356597
+        },
+        {
+            "floor": 5,
+            "version": 2,
+            "traceHash": -1955988016,
+            "finalHash": -1896825123,
+            "replayHash": -1896825123
+        },
+        {
+            "floor": 10,
+            "version": 1,
+            "traceHash": -889911972,
+            "finalHash": 2028250158,
+            "replayHash": 2028250158
+        },
+        {
+            "floor": 10,
+            "version": 2,
+            "traceHash": 1672157116,
+            "finalHash": -1743277249,
+            "replayHash": -1743277249
+        }
+    ]
+}

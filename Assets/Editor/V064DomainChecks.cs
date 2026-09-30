@@ -66,7 +66,7 @@ public static partial class V064DomainChecks
         try
         {
             Check(GameSaveService.IsValidationSession, "Isolation flag required"); Directory.CreateDirectory(Folder);
-            string path = Folder + "/permanent-feats-golden.json";
+            string path = Folder + "/permanent-feats-golden-final.json";
             if (File.Exists(path)) throw new InvalidOperationException("Golden already exists; cannot overwrite checkpoint.");
             File.WriteAllText(path, JsonUtility.ToJson(CaptureGolden(), true));
             Debug.Log("V064_GOLDEN_RECORDED"); EditorApplication.Exit(0);
@@ -79,7 +79,7 @@ public static partial class V064DomainChecks
         var save = Fixture(2); var h = save.heroes[0]; h.equippedTitleIds.Clear();
         var first = Unit(); first.mounted = true; FeatRules.PrepareUnit(save, h, first);
         Check(FeatRules.ActiveTitleCount(save, h) == 30, "Not all 30 titles active without selection");
-        Check(first.feat.modifiers.Count == 13, "Category passives duplicated or missing");
+        Check(first.feat.modifiers.Count == 14, "Category/conditional passives duplicated or missing");
         h.feats.Reverse(); save.accountFeats.Reverse();
         h.feats.Add(new FeatProgress { id = "dragon_slayer", count = 0 });
         h.feats.Add(new FeatProgress { id = "dragon_slayer", count = 100, unlocked = true });
@@ -101,7 +101,7 @@ public static partial class V064DomainChecks
             if (title.effect == "speed") speed *= 1f + value / 100f;
         }
         Check(first.attack == attack && first.defense == defense && first.focus == focus && first.morale == morale &&
-            first.maxEnergy == energy && Math.Abs(first.speed - speed) < .0001f, "Incorrect cumulative global passives");
+            first.maxEnergy == energy && Math.Abs(FeatRules.MovementSpeed(first) - speed) < .0001f, "Incorrect cumulative global passives");
         int approval = h.masterApproval;
         FeatRules.SettleHero(save, h, first, new MissionRun { featRulesVersion = 2, seed = 3 }, false);
         Check(h.masterApproval > approval, "Social passive still requires equipping");
@@ -124,7 +124,7 @@ public static partial class V064DomainChecks
         Check(migrated.activeMission.featRulesVersion == 1 && JsonUtility.ToJson(migrated.activeMission.heroes[0].feat) == oldModifiers,
             "Historical in-flight snapshot changed");
         var next = Unit(); FeatRules.PrepareUnit(migrated, migrated.heroes[0], next);
-        Check(next.feat.modifiers.Count == 13, "Unequipped unlocks did not activate after migration");
+        Check(next.feat.modifiers.Count == 14, "Unequipped unlocks did not activate after migration");
         var unversioned = Fixture(0); unversioned.Upgrade();
         Check(unversioned.featRulesVersion == 2 && FeatRules.ActiveTitleCount(unversioned, unversioned.heroes[0]) == 30,
             "Unversioned saved progress failed to activate");
@@ -143,7 +143,12 @@ public static partial class V064DomainChecks
         var empty = Unit(); empty.feat = new CombatFeatSnapshot();
         Check(FeatRules.OutgoingPower(empty, target, 100) == 100, "Locked titles applied");
         var mounted = Unit(); mounted.mounted = true; FeatRules.PrepareUnit(save, save.heroes[0], mounted);
-        Check(mounted.speed > unit.speed, "Mounted-title gate is not mechanical");
+        Check(FeatRules.MovementSpeed(mounted) > FeatRules.MovementSpeed(unit), "Mounted-title gate is not mechanical");
+        float onFoot = FeatRules.MovementSpeed(unit);
+        unit.mounted = true;
+        Check(FeatRules.MovementSpeed(unit) > onFoot, "Mounted passive did not activate after pickup");
+        unit.mounted = false;
+        Check(FeatRules.MovementSpeed(unit) == onFoot, "Mounted passive remained active on foot");
         var bounded = Unit(); bounded.attack = bounded.defense = bounded.focus = int.MaxValue;
         FeatRules.PrepareUnit(save, save.heroes[0], bounded);
         Check(bounded.attack == int.MaxValue && bounded.defense == int.MaxValue && bounded.focus == int.MaxValue,
@@ -156,13 +161,14 @@ public static partial class V064DomainChecks
     {
         var save = Fixture(2); var unit = Unit(); FeatRules.PrepareUnit(save, save.heroes[0], unit);
         var target = new CombatUnit { race = HeroRace.Draconid, enemyArchetype = WorldEnemyArchetype.Goblins };
-        FeatRules.OutgoingPower(unit, target, 100); FeatRules.IncomingDamage(unit, target, 100);
+        unit.mounted = true;
+        FeatRules.OutgoingPower(unit, target, 100); FeatRules.IncomingDamage(unit, target, 100); FeatRules.MovementSpeed(unit);
         long start = GC.GetAllocatedBytesForCurrentThread(); int result = 0;
         for (int i = 0; i < 10000; i++)
-            result += FeatRules.OutgoingPower(unit, target, 100) + FeatRules.IncomingDamage(unit, target, 100);
+            result += FeatRules.OutgoingPower(unit, target, 100) + FeatRules.IncomingDamage(unit, target, 100) + (int)FeatRules.MovementSpeed(unit);
         long bytes = GC.GetAllocatedBytesForCurrentThread() - start;
         Check(bytes == 0 && result > 0, "Passive hit evaluation allocated after warmup");
-        File.WriteAllText(Folder + "/passive-hit-allocations.txt", "10000 outgoing + 10000 incoming calls\nManaged bytes after warmup: " + bytes +
+        File.WriteAllText(Folder + "/passive-hit-allocations.txt", "10000 outgoing + 10000 incoming + 10000 mounted movement evaluations\nManaged bytes after warmup: " + bytes +
             "\nEditor thread counter only; not total gameplay GC/frame or device performance.\n");
     }
 
@@ -186,7 +192,7 @@ public static partial class V064DomainChecks
 
     static Golden CaptureGolden()
     {
-        var golden = new Golden { reason = "v0.64: all earned titles are permanent passives; v1 represents the historical equipped-title model." };
+        var golden = new Golden { reason = "v0.64: all earned titles are permanent passives, with live mounted conditions; v1 represents historical equipped titles." };
         foreach (int floor in new[] { 1, 5, 10 }) foreach (int version in new[] { 1, 2 })
         {
             var save = Fixture(version, floor == 10 ? 10 : 5);
@@ -219,7 +225,7 @@ public static partial class V064DomainChecks
 
     static void CompareGolden(Golden actual)
     {
-        string path = Folder + "/permanent-feats-golden.json";
+        string path = Folder + "/permanent-feats-golden-final.json";
         Check(File.Exists(path), "Reviewed permanent-title golden missing");
         var expected = JsonUtility.FromJson<Golden>(File.ReadAllText(path));
         Check(JsonUtility.ToJson(expected) == JsonUtility.ToJson(actual), "Permanent-title golden changed");

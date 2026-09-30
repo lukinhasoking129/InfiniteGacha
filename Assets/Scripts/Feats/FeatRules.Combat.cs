@@ -13,9 +13,10 @@ public static partial class FeatRules
         // applies each stable id once, even if a legacy save contains duplicates.
         foreach (FeatDefinition title in catalog.feats)
         {
-            if (ActiveTitle(save, hero, title, save.featRulesVersion) &&
-                (save.featRulesVersion < 2 || title.condition != "mounted" || unit.mounted))
-                ApplyEffect(unit, title.effect, title.category, save.featRulesVersion >= 2 ? PermanentValue(title) : title.value);
+            if (!ActiveTitle(save, hero, title, save.featRulesVersion)) continue;
+            if (save.featRulesVersion >= 2 && title.condition == "mounted")
+                unit.feat.modifiers.Add(new CombatFeatModifier { effect = "mountedSpeed", category = "mounted", value = PermanentValue(title) });
+            else ApplyEffect(unit, title.effect, title.category, save.featRulesVersion >= 2 ? PermanentValue(title) : title.value);
         }
         if (hero.abilities == null) return;
         foreach (HeroSkillInstance skill in hero.abilities)
@@ -74,6 +75,15 @@ public static partial class FeatRules
     static bool Matches(CombatUnit unit, string category) => category == "Draconid" ?
         unit.race == HeroRace.Draconid : categoryNames.TryGetValue(unit.enemyArchetype, out string name) &&
             string.Equals(name, category, StringComparison.Ordinal);
+
+    public static float MovementSpeed(CombatUnit unit)
+    {
+        float speed = unit.speed;
+        if (unit.mounted && unit.feat?.modifiers != null)
+            foreach (CombatFeatModifier modifier in unit.feat.modifiers)
+                if (modifier.effect == "mountedSpeed") speed *= 1f + modifier.value / 100f;
+        return speed;
+    }
 
     public static void RecordDefeat(CombatUnit attacker, CombatUnit victim)
     {

@@ -6,7 +6,8 @@ Todos os desbloqueios conhecidos no catálogo se aplicam ao criar a unidade
 da missão, inclusive feitos de conta. Não há slots, seleção, custo ou limite
 por estrela. Um gatilho específico continua obrigatório: Assassino de Dragões
 dá +25% contra Draconid, não contra qualquer inimigo; Cavaleiro de Campanha
-dá velocidade somente montado. Social aplica ao retornar da missão.
+dá velocidade somente montado, inclusive ao montar/desmontar durante a missão.
+Social aplica ao retornar da missão.
 
 IDs e progresso são preservados. Cada ID aplica uma vez, em ordem do catálogo,
 independentemente da ordem/duplicação do save. Ataque/defesa/foco somam; moral
@@ -63,4 +64,5 @@ slots. Não há certificação de balanceamento final ou desempenho em aparelhos
 `Tools/ValidatePermanentFeats.ps1` executa domínio, goldens e P21 com guarda
 de RAM. `-IncludeUI` captura a aba isolada; `-BuildWindows` também compila.
 O runner falha no primeiro erro, sem repetição automática. O golden novo em
-`Docs/0.64.0/permanent-feats-golden.json` não é sobrescrito automaticamente.
+`Docs/0.64.0/permanent-feats-golden-final.json` não é sobrescrito automaticamente;
+o primeiro candidato permanece em `permanent-feats-golden.json` para histórico.
