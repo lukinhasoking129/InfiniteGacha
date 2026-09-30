@@ -25,7 +25,9 @@
   `ModularCharacterView`, `ModularMountVisual`, ferramenta de importação e
   `ManhwaSlice.asset`.
 - `Assets/Editor/V063ModularCoverageChecks.cs`, verificações e capturas
-  visuais em `Assets/Editor/ModularCharacterTools/`.
+  visuais em `Assets/Editor/ModularCharacterTools/`. `V055DomainChecks` e
+  `V061DomainChecks` agora testam migração com fixtures históricas, sem
+  depender do estado atual do save pessoal.
 - `README.md`, `GachaUI.cs`, `ProjectSettings.asset`, `Docs/Decisions.md`,
   `Docs/Backlog.md`, `Docs/0.63.0/` e este arquivo.
 

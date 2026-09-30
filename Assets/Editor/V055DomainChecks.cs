@@ -125,8 +125,13 @@ public static class V055DomainChecks
     static void Migration()
     {
         Check(GameSaveData.LatestVersion==GameSaveService.CurrentSaveVersion,"Save version contract mismatch");
-        if(!File.Exists(GameSaveService.SavePath)) return;
-        string bytes=File.ReadAllText(GameSaveService.SavePath);
+        // The account on disk may already be a generated world. A historical
+        // migration test must use a historical fixture, never infer its schema
+        // from the player's current save.
+        var fixture=Fixture(550055); fixture.Upgrade();
+        fixture.worldIdentityVersion=0; fixture.worldIdentity=null;
+        fixture.worldName="Mundo legado de teste"; fixture.story=null;
+        string bytes=JsonUtility.ToJson(fixture);
         var prior=JsonUtility.FromJson<GameSaveData>(bytes);
         string heroes=JsonUtility.ToJson(new Heroes{values=prior.heroes}),items=JsonUtility.ToJson(new Items{values=prior.equipmentInventory});
         string floors=JsonUtility.ToJson(new Floors{values=prior.towerFloorRecords}),replays=JsonUtility.ToJson(new Replays{values=prior.missionReplays});
@@ -136,7 +141,7 @@ public static class V055DomainChecks
         Check(prior.gold==gold && prior.gems==gems && prior.advancedPullsSinceLegendary==pity && prior.randomState==rng && prior.highestTowerFloor==highest,"Previous balances/progression/RNG changed");
         Check(JsonUtility.ToJson(new Heroes{values=prior.heroes})==heroes && JsonUtility.ToJson(new Items{values=prior.equipmentInventory})==items,"Previous characters/items changed");
         Check(JsonUtility.ToJson(new Floors{values=prior.towerFloorRecords})==floors && JsonUtility.ToJson(new Replays{values=prior.missionReplays})==replays,"Previous floors/replays changed");
-        Check(bytes==File.ReadAllText(GameSaveService.SavePath),"Migration wrote player save");
+        Check(bytes==JsonUtility.ToJson(fixture),"Migration mutated source fixture");
     }
     static void MissionContext()
     {

@@ -792,3 +792,8 @@ Estas entradas são **proposta — aguardando aprovação do dono**; não consti
 - **Decisão:** não mudar regras, save nem RNG nesta versão. A cobertura é
   medida em 50 mundos/3.000 invocações com checksum fixo, mais coorte montada
   sintética; esta não mede incidência real em campanha.
+- **Decisão:** testes de migração antigos que liam o save pessoal passam a
+  usar fixtures seriadas dos esquemas históricos. Motivo: saves atuais já
+  possuem identidade de mundo e dungeons, invalidando suposições legadas;
+  testes não devem depender de dados privados mutáveis. Alternativa
+  descartada: resetar/copiá-lo temporariamente ou ignorar essas falhas.

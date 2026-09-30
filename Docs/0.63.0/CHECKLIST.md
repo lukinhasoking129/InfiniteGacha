@@ -20,9 +20,19 @@
 - [parcial] Mãos/rédeas não encaixam em todas as ações; animação montada
   prolongada não foi revista. Beastkin sem focinho; chakram sem projétil
   visual de arremesso. Subtipos de outras famílias compartilham modelos.
-- [pendente] Build Windows e benchmark comparável estão em execução.
-- [pendente] Suíte completa (75 métodos na v0.62.0) ainda não foi repetida
-  nesta versão. Capturas antigas já modificadas serão preservadas.
+- [validado] Build Windows v0.63.0 com renderização ativa: 0 erros,
+  0 avisos, 306.799.207 bytes (`build-result.txt`). A tentativa anterior
+  com `-nographics` teve 2 avisos de probes do Editor e foi rejeitada.
+- [parcial] Benchmark rápido comparável do executável rodou duas vezes,
+  além de duas bases v0.62.0. A variação do host impediu afirmar ausência
+  de regressão; ver `PERFORMANCE.md`.
+- [validado] Suíte completa em checkout isolado: 76/76 métodos aprovados.
+  Dois testes legados que presumiam o esquema do save pessoal foram
+  corrigidos para usar fixtures e repetidos com sucesso. Evidência em
+  `suite-results.json` e `SUITE.md`; capturas antigas modificadas no
+  checkout principal foram preservadas.
+- [validado] SHA-256 do save pessoal e backup permaneceu
+  `00BFB02B578063CEE087C005D0965F25B3E28E107DD2D1AA44AB4ADF2AC35D2A`.
 - [pendente] Certificação de desempenho no hardware P03 e em Android/iOS
   reais: nenhum aparelho disponível neste host.
 

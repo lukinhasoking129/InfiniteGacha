@@ -72,16 +72,13 @@ public static partial class V061DomainChecks
         var craft=new EquipmentCraftingRequest {kind=EquipmentKind.Weapon,weapon=HeroWeapon.Dagger,primaryMaterialKind=RankedMaterialKind.AdventStone};
         Check(!EquipmentCraftingRules.CanBegin(s,craft,out _,out _),"Advent allowed in crafting");
         Check(!MagicFacilityRules.CanBegin(s,new PotionCraftingRequest {primaryMaterial=RankedMaterialKind.AdventStone},out _,out _),"Advent allowed in alchemy");
-        string root=Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData)+"Low/DefaultCompany/InfiniteGacha/";
-        var report=new List<string>();foreach(string name in new[]{"infinite_gacha_save.json","infinite_gacha_save.backup.json"})
-        {
-            string path=Path.Combine(root,name);if(!File.Exists(path))continue;
-            var personal=JsonUtility.FromJson<GameSaveData>(File.ReadAllText(path));before=JsonUtility.ToJson(personal);DungeonActivityRules.Install(personal);
-            Check(DungeonActivityRules.Enabled(personal),"Personal legacy clone did not enable dungeon cohort");
-            personal.dungeons=null;Check(before==JsonUtility.ToJson(personal),"Read-only personal clone lost progress");
-            report.Add(name+": all campaign fields preserved; source opened read-only, never saved.");
-        }
-        Directory.CreateDirectory("Docs/0.61.0");File.WriteAllLines("Docs/0.61.0/migration-readonly.txt",report);
+        // The serialized v44 fixture above proves the migration. Do not use
+        // the real account as a fixture: a current account already has dungeon
+        // state, making the legacy-only assertion false and exposing private
+        // player data to a test that does not need it.
+        Directory.CreateDirectory("Docs/0.61.0");
+        File.WriteAllText("Docs/0.61.0/migration-readonly.txt",
+            "PASS: serialized v44 fixture migrated; personal save was not opened or written.\n");
     }
     static void Farm()
     {
