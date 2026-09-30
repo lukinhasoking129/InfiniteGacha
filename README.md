@@ -4,6 +4,9 @@ v0.63.0 expande o kit modular a todas as oito raças jogáveis a pé e
 montadas, com malhas autorais para o cavalo e novas armas de fogo/arremesso.
 Consulte
 `RELEASE_NOTES-v0.63.0.md` e `Docs/0.63.0/CHECKLIST.md` para medições e limites.
+A suíte gráfica ficou parcial após uma tela azul do host. A retomada de
+testes isolados usa `Tools/InvokeGuardedUnityCheck.ps1`, com limites de
+memória; veja `Docs/0.63.0/HOST_STABILITY.md` antes de repetir cargas longas.
 
 v0.62.0 acrescenta feitos por herói/conta, títulos equipáveis com efeitos,
 despertares raros por crise/arma e livros suplementares da Loja de Combate.

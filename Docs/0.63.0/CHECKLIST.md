@@ -26,15 +26,24 @@
 - [parcial] Benchmark rápido comparável do executável rodou duas vezes,
   além de duas bases v0.62.0. A variação do host impediu afirmar ausência
   de regressão; ver `PERFORMANCE.md`.
-- [validado] Suíte completa em checkout isolado: 76/76 métodos aprovados.
-  Dois testes legados que presumiam o esquema do save pessoal foram
-  corrigidos para usar fixtures e repetidos com sucesso. Evidência em
-  `suite-results.json` e `SUITE.md`; capturas antigas modificadas no
-  checkout principal foram preservadas.
+- [parcial] Repetição da suíte com todos os prefabs versionados: 27 métodos
+  aprovados e 1 falha operacional de gravação de captura antes da tela azul
+  do host. A rodada anterior 76/76 não certifica esta entrega, pois ainda
+  faltavam prefabs no checkout. A cobertura estrita v063 passou duas vezes
+  depois da inclusão deles. Ver `SUITE.md` e `HOST_STABILITY.md`.
+- [validado] Runner de verificação limitada por memória: análise sintática,
+  preflight e rejeição de pouca RAM passaram sem abrir Unity. Testes após
+  a queda usam uma instância, dois workers e telemetria de memória.
+- [validado] Retomada headless: V055 (2.520 verificações), V061 (1.207) e
+  golden master (5 andares/replays, 188 golpes) passaram. Menor RAM livre
+  amostrada: 7.083 MB; maior memória privada Unity: 1.547 MB. Não certifica
+  os testes gráficos pendentes nem identifica a causa da tela azul.
 - [validado] SHA-256 do save pessoal e backup permaneceu
   `00BFB02B578063CEE087C005D0965F25B3E28E107DD2D1AA44AB4ADF2AC35D2A`.
 - [pendente] Certificação de desempenho no hardware P03 e em Android/iOS
   reais: nenhum aparelho disponível neste host.
+- [pendente] Diagnóstico da causa da tela azul e conclusão dos testes
+  gráficos restantes. Nenhum benchmark prolongado foi repetido após a queda.
 
 O CLI `game-dev` do fluxo padronizado não está instalado; o dono autorizou
 Blender 4.4 local. Há fontes `.blend`, scripts e FBX, mas não pacote canônico

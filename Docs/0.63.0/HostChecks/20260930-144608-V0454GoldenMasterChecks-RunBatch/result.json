@@ -1,0 +1,12 @@
+{
+  "Method": "V0454GoldenMasterChecks.RunBatch",
+  "ExitCode": 0,
+  "StopReason": null,
+  "ElapsedSeconds": 44.61,
+  "NoGraphics": true,
+  "Workers": 2,
+  "MinimumFreeMemoryMB": 4096,
+  "MaximumCommitPercent": 80,
+  "MaximumUnityPrivateMB": 5120,
+  "Log": "C:\\Users\\Usuario\\.codex\\worktrees\\v063-validation\\InfiniteGacha\\Docs\\0.63.0\\HostChecks\\20260930-144608-V0454GoldenMasterChecks-RunBatch\\unity.log"
+}

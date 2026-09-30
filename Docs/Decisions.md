@@ -797,3 +797,16 @@ Estas entradas são **proposta — aguardando aprovação do dono**; não consti
   possuem identidade de mundo e dungeons, invalidando suposições legadas;
   testes não devem depender de dados privados mutáveis. Alternativa
   descartada: resetar/copiá-lo temporariamente ou ignorar essas falhas.
+
+## 30/09/2026 — retomada v0.63.0 após tela azul do host
+
+- **Decisão:** suspender a repetição contínua dos testes gráficos e retomar
+  verificações de domínio isoladas, com dois workers, reserva de RAM e limite
+  de memória/tempo por processo. Motivo: o dono relatou tela azul e pediu
+  cuidado; evento 1001 confirma bugcheck 0x3B, sem causa identificada.
+  Alternativa descartada: relançar toda a carga ou atribuir a falha ao Unity
+  sem análise do dump. Não foram instalados depuradores nem alterados drivers.
+- **Decisão:** retirar a certificação 76/76 do checklist. A rodada anterior
+  não incluía os 21 novos prefabs; a repetição correta ficou incompleta na
+  reinicialização. A evidência antiga é preservada como rejeitada. A cobertura
+  estrita passou com os prefabs versionados; regras, save e RNG não mudaram.

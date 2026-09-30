@@ -15,6 +15,8 @@
   sem alterar a simulação.
 - Capturas isoladas e em Nexus/combate, fonte Blender, scripts de geração,
   FBX, prefabs e verificações automáticas foram adicionados.
+- Runner de testes isolados com reserva de RAM, limite de memória do Unity,
+  dois workers e telemetria para a retomada após a tela azul do host.
 
 ## Arquivos criados e modificados
 
@@ -30,6 +32,8 @@
   depender do estado atual do save pessoal.
 - `README.md`, `GachaUI.cs`, `ProjectSettings.asset`, `Docs/Decisions.md`,
   `Docs/Backlog.md`, `Docs/0.63.0/` e este arquivo.
+- `Tools/InvokeGuardedUnityCheck.ps1`; estado da retomada em
+  `Docs/0.63.0/HOST_STABILITY.md`.
 
 ## Validação e limites
 
@@ -42,6 +46,10 @@ Não foi alterado o formato do save. Nenhum asset externo foi baixado.
 Android/iOS não foram validados em dispositivo; arte e animações ainda
 precisam de revisão artística prolongada em gameplay. Mãos nas rédeas,
 animação montada longa e arremesso visual do chakram continuam pendentes.
+A suíte completa desta revisão está parcial: a repetição com os prefabs
+versionados foi interrompida por tela azul do Windows. A rodada anterior
+76/76, feita sem esses prefabs no checkout, foi rejeitada como certificação
+final. A causa da tela azul não foi identificada.
 
 ## Como testar em cinco passos
 

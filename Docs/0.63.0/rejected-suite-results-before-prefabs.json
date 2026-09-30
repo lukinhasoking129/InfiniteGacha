@@ -1,0 +1,382 @@
+[
+  {
+    "Method": "V0454GoldenMasterChecks.RunBatch",
+    "ExitCode": 0,
+    "Log": "C:\\Users\\Usuario\\.codex\\worktrees\\v063-validation\\InfiniteGacha\\Logs\\v0630-V0454GoldenMasterChecks-RunBatch.log"
+  },
+  {
+    "Method": "V0460DomainChecks.RunBatch",
+    "ExitCode": 0,
+    "Log": "C:\\Users\\Usuario\\.codex\\worktrees\\v063-validation\\InfiniteGacha\\Logs\\v0630-V0460DomainChecks-RunBatch.log"
+  },
+  {
+    "Method": "V0461DomainChecks.RunBatch",
+    "ExitCode": 0,
+    "Log": "C:\\Users\\Usuario\\.codex\\worktrees\\v063-validation\\InfiniteGacha\\Logs\\v0630-V0461DomainChecks-RunBatch.log"
+  },
+  {
+    "Method": "V0462DomainChecks.RunBatch",
+    "ExitCode": 0,
+    "Log": "C:\\Users\\Usuario\\.codex\\worktrees\\v063-validation\\InfiniteGacha\\Logs\\v0630-V0462DomainChecks-RunBatch.log"
+  },
+  {
+    "Method": "V0463DomainChecks.RunBatch",
+    "ExitCode": 0,
+    "Log": "C:\\Users\\Usuario\\.codex\\worktrees\\v063-validation\\InfiniteGacha\\Logs\\v0630-V0463DomainChecks-RunBatch.log"
+  },
+  {
+    "Method": "V047LocalizationChecks.RunBatch",
+    "ExitCode": 0,
+    "Log": "C:\\Users\\Usuario\\.codex\\worktrees\\v063-validation\\InfiniteGacha\\Logs\\v0630-V047LocalizationChecks-RunBatch.log"
+  },
+  {
+    "Method": "V048MobileChecks.RunBatch",
+    "ExitCode": 0,
+    "Log": "C:\\Users\\Usuario\\.codex\\worktrees\\v063-validation\\InfiniteGacha\\Logs\\v0630-V048MobileChecks-RunBatch.log"
+  },
+  {
+    "Method": "V049DomainChecks.RunBatch",
+    "ExitCode": 0,
+    "Log": "C:\\Users\\Usuario\\.codex\\worktrees\\v063-validation\\InfiniteGacha\\Logs\\v0630-V049DomainChecks-RunBatch.log"
+  },
+  {
+    "Method": "V0454EventBusChecks.RunBatch",
+    "ExitCode": 0,
+    "Log": "C:\\Users\\Usuario\\.codex\\worktrees\\v063-validation\\InfiniteGacha\\Logs\\v0630-V0454EventBusChecks-RunBatch.log"
+  },
+  {
+    "Method": "V0453RepositoryChecks.RunBatch",
+    "ExitCode": 0,
+    "Log": "C:\\Users\\Usuario\\.codex\\worktrees\\v063-validation\\InfiniteGacha\\Logs\\v0630-V0453RepositoryChecks-RunBatch.log"
+  },
+  {
+    "Method": "V0452DomainChecks.RunBatch",
+    "ExitCode": 0,
+    "Log": "C:\\Users\\Usuario\\.codex\\worktrees\\v063-validation\\InfiniteGacha\\Logs\\v0630-V0452DomainChecks-RunBatch.log"
+  },
+  {
+    "Method": "V032DomainChecks.RunBatch",
+    "ExitCode": 0,
+    "Log": "C:\\Users\\Usuario\\.codex\\worktrees\\v063-validation\\InfiniteGacha\\Logs\\v0630-V032DomainChecks-RunBatch.log"
+  },
+  {
+    "Method": "V033DomainChecks.RunBatch",
+    "ExitCode": 0,
+    "Log": "C:\\Users\\Usuario\\.codex\\worktrees\\v063-validation\\InfiniteGacha\\Logs\\v0630-V033DomainChecks-RunBatch.log"
+  },
+  {
+    "Method": "V036DomainChecks.RunBatch",
+    "ExitCode": 0,
+    "Log": "C:\\Users\\Usuario\\.codex\\worktrees\\v063-validation\\InfiniteGacha\\Logs\\v0630-V036DomainChecks-RunBatch.log"
+  },
+  {
+    "Method": "ModularCharacterChecks.Batch",
+    "ExitCode": 0,
+    "Log": "C:\\Users\\Usuario\\.codex\\worktrees\\v063-validation\\InfiniteGacha\\Logs\\v0630-ModularCharacterChecks-Batch.log"
+  },
+  {
+    "Method": "ModularRefinementChecks.Batch",
+    "ExitCode": 0,
+    "Log": "C:\\Users\\Usuario\\.codex\\worktrees\\v063-validation\\InfiniteGacha\\Logs\\v0630-ModularRefinementChecks-Batch.log"
+  },
+  {
+    "Method": "ModularCatalogChecks.Batch",
+    "ExitCode": 0,
+    "Log": "C:\\Users\\Usuario\\.codex\\worktrees\\v063-validation\\InfiniteGacha\\Logs\\v0630-ModularCatalogChecks-Batch.log"
+  },
+  {
+    "Method": "ModularGripChecks.Batch",
+    "ExitCode": 0,
+    "Log": "C:\\Users\\Usuario\\.codex\\worktrees\\v063-validation\\InfiniteGacha\\Logs\\v0630-ModularGripChecks-Batch.log"
+  },
+  {
+    "Method": "V063ModularCoverageChecks.RunBatch",
+    "ExitCode": 0,
+    "Log": "C:\\Users\\Usuario\\.codex\\worktrees\\v063-validation\\InfiniteGacha\\Logs\\v0630-V063ModularCoverageChecks-RunBatch.log"
+  },
+  {
+    "Method": "V0452DomainChecks.PolishWithoutRegeneration",
+    "ExitCode": 0,
+    "Log": "C:\\Users\\Usuario\\.codex\\worktrees\\v063-validation\\InfiniteGacha\\Logs\\v0630-V0452DomainChecks-PolishWithoutRegeneration.log"
+  },
+  {
+    "Method": "ModularWardrobeChecks.Batch",
+    "ExitCode": 0,
+    "Log": "C:\\Users\\Usuario\\.codex\\worktrees\\v063-validation\\InfiniteGacha\\Logs\\v0630-ModularWardrobeChecks-Batch.log"
+  },
+  {
+    "Method": "ModularGameplayChecks.Run",
+    "ExitCode": 0,
+    "Log": "C:\\Users\\Usuario\\.codex\\worktrees\\v063-validation\\InfiniteGacha\\Logs\\v0630-ModularGameplayChecks-Run.log"
+  },
+  {
+    "Method": "V046ContentPlayModeChecks.RunBatch",
+    "ExitCode": 0,
+    "Log": "C:\\Users\\Usuario\\.codex\\worktrees\\v063-validation\\InfiniteGacha\\Logs\\v0630-V046ContentPlayModeChecks-RunBatch.log"
+  },
+  {
+    "Method": "V047LocalizationPlayModeChecks.RunBatch",
+    "ExitCode": 0,
+    "Log": "C:\\Users\\Usuario\\.codex\\worktrees\\v063-validation\\InfiniteGacha\\Logs\\v0630-V047LocalizationPlayModeChecks-RunBatch.log"
+  },
+  {
+    "Method": "GachaPlayModeBatchChecks.Run",
+    "ExitCode": 0,
+    "Log": "C:\\Users\\Usuario\\.codex\\worktrees\\v063-validation\\InfiniteGacha\\Logs\\v0630-GachaPlayModeBatchChecks-Run.log"
+  },
+  {
+    "Method": "V037PlayModeChecks.RunBatch",
+    "ExitCode": 0,
+    "Log": "C:\\Users\\Usuario\\.codex\\worktrees\\v063-validation\\InfiniteGacha\\Logs\\v0630-V037PlayModeChecks-RunBatch.log"
+  },
+  {
+    "Method": "V038PlayModeChecks.RunBatch",
+    "ExitCode": 0,
+    "Log": "C:\\Users\\Usuario\\.codex\\worktrees\\v063-validation\\InfiniteGacha\\Logs\\v0630-V038PlayModeChecks-RunBatch.log"
+  },
+  {
+    "Method": "V042PlayModeChecks.RunBatch",
+    "ExitCode": 0,
+    "Log": "C:\\Users\\Usuario\\.codex\\worktrees\\v063-validation\\InfiniteGacha\\Logs\\v0630-V042PlayModeChecks-RunBatch.log"
+  },
+  {
+    "Method": "V043PlayModeChecks.RunBatch",
+    "ExitCode": 0,
+    "Log": "C:\\Users\\Usuario\\.codex\\worktrees\\v063-validation\\InfiniteGacha\\Logs\\v0630-V043PlayModeChecks-RunBatch.log"
+  },
+  {
+    "Method": "TutorialGroundRegressionChecks.RunBatch",
+    "ExitCode": 0,
+    "Log": "C:\\Users\\Usuario\\.codex\\worktrees\\v063-validation\\InfiniteGacha\\Logs\\v0630-TutorialGroundRegressionChecks-RunBatch.log"
+  },
+  {
+    "Method": "BattlefieldTextureBatchChecks.CaptureImportedTextures",
+    "ExitCode": 0,
+    "Log": "C:\\Users\\Usuario\\.codex\\worktrees\\v063-validation\\InfiniteGacha\\Logs\\v0630-BattlefieldTextureBatchChecks-CaptureImportedTextures.log"
+  },
+  {
+    "Method": "V050VisualChecks.RunBatch",
+    "ExitCode": 0,
+    "Log": "C:\\Users\\Usuario\\.codex\\worktrees\\v063-validation\\InfiniteGacha\\Logs\\v0630-visual-checks.log"
+  },
+  {
+    "Method": "V051DomainChecks.RunBatch",
+    "ExitCode": 0,
+    "Log": "C:\\Users\\Usuario\\.codex\\worktrees\\v063-validation\\InfiniteGacha\\Logs\\v0630-summon-domain.log"
+  },
+  {
+    "Method": "V052DomainChecks.RunBatch",
+    "ExitCode": 0,
+    "Log": "C:\\Users\\Usuario\\.codex\\worktrees\\v063-validation\\InfiniteGacha\\Logs\\v0630-audio-domain.log"
+  },
+  {
+    "Method": "V052PlayModeChecks.RunBatch",
+    "ExitCode": 0,
+    "Log": "C:\\Users\\Usuario\\.codex\\worktrees\\v063-validation\\InfiniteGacha\\Logs\\v0630-audio-playmode.log"
+  },
+  {
+    "Method": "V053DomainChecks.RunBatch",
+    "ExitCode": 0,
+    "Log": "C:\\Users\\Usuario\\.codex\\worktrees\\v063-validation\\InfiniteGacha\\Logs\\v0630-impact-domain.log"
+  },
+  {
+    "Method": "V053PlayModeChecks.RunBatch",
+    "ExitCode": 0,
+    "Log": "C:\\Users\\Usuario\\.codex\\worktrees\\v063-validation\\InfiniteGacha\\Logs\\v0630-impact-playmode.log"
+  },
+  {
+    "Method": "V054DomainChecks.RunBatch",
+    "ExitCode": 0,
+    "Log": "C:\\Users\\Usuario\\.codex\\worktrees\\v063-validation\\InfiniteGacha\\Logs\\v0630-ftue-domain.log"
+  },
+  {
+    "Method": "V054HeadlessChecks.RunBatch",
+    "ExitCode": 0,
+    "Log": "C:\\Users\\Usuario\\.codex\\worktrees\\v063-validation\\InfiniteGacha\\Logs\\v0630-ftue-headless.log"
+  },
+  {
+    "Method": "V054PlayModeChecks.RunBatch",
+    "ExitCode": 0,
+    "Log": "C:\\Users\\Usuario\\.codex\\worktrees\\v063-validation\\InfiniteGacha\\Logs\\v0630-ftue-desktop.log"
+  },
+  {
+    "Method": "V054PlayModeChecks.RunBatch",
+    "ExitCode": 0,
+    "Log": "C:\\Users\\Usuario\\.codex\\worktrees\\v063-validation\\InfiniteGacha\\Logs\\v0630-ftue-touch.log"
+  },
+  {
+    "Method": "V055PlayModeChecks.RunBatch",
+    "ExitCode": 0,
+    "Log": "C:\\Users\\Usuario\\.codex\\worktrees\\v063-validation\\InfiniteGacha\\Logs\\v0630-world-desktop.log"
+  },
+  {
+    "Method": "V055PlayModeChecks.RunBatch",
+    "ExitCode": 0,
+    "Log": "C:\\Users\\Usuario\\.codex\\worktrees\\v063-validation\\InfiniteGacha\\Logs\\v0630-world-touch.log"
+  },
+  {
+    "Method": "V056DomainChecks.RunBatch",
+    "ExitCode": 0,
+    "Log": "C:\\Users\\Usuario\\.codex\\worktrees\\v063-validation\\InfiniteGacha\\Logs\\v0630-economy-domain.log"
+  },
+  {
+    "Method": "V057DomainChecks.RunBatch",
+    "ExitCode": 0,
+    "Log": "C:\\Users\\Usuario\\.codex\\worktrees\\v063-validation\\InfiniteGacha\\Logs\\v0630-mortality-domain.log"
+  },
+  {
+    "Method": "V054HeadlessChecks.RunBatch",
+    "ExitCode": 0,
+    "Log": "C:\\Users\\Usuario\\.codex\\worktrees\\v063-validation\\InfiniteGacha\\Logs\\v0630-ftue-mortality.log"
+  },
+  {
+    "Method": "V057PlayModeChecks.RunBatch",
+    "ExitCode": 0,
+    "Log": "C:\\Users\\Usuario\\.codex\\worktrees\\v063-validation\\InfiniteGacha\\Logs\\v0630-memories-desktop.log"
+  },
+  {
+    "Method": "V057PlayModeChecks.RunBatch",
+    "ExitCode": 0,
+    "Log": "C:\\Users\\Usuario\\.codex\\worktrees\\v063-validation\\InfiniteGacha\\Logs\\v0630-memories-touch.log"
+  },
+  {
+    "Method": "V058DomainChecks.RunBatch",
+    "ExitCode": 0,
+    "Log": "C:\\Users\\Usuario\\.codex\\worktrees\\v063-validation\\InfiniteGacha\\Logs\\v0630-tower20-domain.log"
+  },
+  {
+    "Method": "V058PlayModeChecks.RunBatch",
+    "ExitCode": 0,
+    "Log": "C:\\Users\\Usuario\\.codex\\worktrees\\v063-validation\\InfiniteGacha\\Logs\\v0630-tower20-desktop.log"
+  },
+  {
+    "Method": "V058PlayModeChecks.RunBatch",
+    "ExitCode": 0,
+    "Log": "C:\\Users\\Usuario\\.codex\\worktrees\\v063-validation\\InfiniteGacha\\Logs\\v0630-tower20-touch.log"
+  },
+  {
+    "Method": "V059DomainChecks.RunBatch",
+    "ExitCode": 0,
+    "Log": "C:\\Users\\Usuario\\.codex\\worktrees\\v063-validation\\InfiniteGacha\\Logs\\v0630-base-domain.log"
+  },
+  {
+    "Method": "V054HeadlessChecks.RunSettlementBatch",
+    "ExitCode": 0,
+    "Log": "C:\\Users\\Usuario\\.codex\\worktrees\\v063-validation\\InfiniteGacha\\Logs\\v0630-base-ftue.log"
+  },
+  {
+    "Method": "V059PlayModeChecks.RunBatch",
+    "ExitCode": 0,
+    "Log": "C:\\Users\\Usuario\\.codex\\worktrees\\v063-validation\\InfiniteGacha\\Logs\\v0630-base-desktop.log"
+  },
+  {
+    "Method": "V059PlayModeChecks.RunBatch",
+    "ExitCode": 0,
+    "Log": "C:\\Users\\Usuario\\.codex\\worktrees\\v063-validation\\InfiniteGacha\\Logs\\v0630-base-touch.log"
+  },
+  {
+    "Method": "V060DomainChecks.RunBatch",
+    "ExitCode": 0,
+    "Log": "C:\\Users\\Usuario\\.codex\\worktrees\\v063-validation\\InfiniteGacha\\Logs\\v0630-progression-domain.log"
+  },
+  {
+    "Method": "V054HeadlessChecks.RunProgressionBatch",
+    "ExitCode": 0,
+    "Log": "C:\\Users\\Usuario\\.codex\\worktrees\\v063-validation\\InfiniteGacha\\Logs\\v0630-progression-ftue.log"
+  },
+  {
+    "Method": "V060PlayModeChecks.RunBatch",
+    "ExitCode": 0,
+    "Log": "C:\\Users\\Usuario\\.codex\\worktrees\\v063-validation\\InfiniteGacha\\Logs\\v0630-progression-desktop.log"
+  },
+  {
+    "Method": "V060PlayModeChecks.RunBatch",
+    "ExitCode": 0,
+    "Log": "C:\\Users\\Usuario\\.codex\\worktrees\\v063-validation\\InfiniteGacha\\Logs\\v0630-progression-touch.log"
+  },
+  {
+    "Method": "V061PlayModeChecks.RunBatch",
+    "ExitCode": 0,
+    "Log": "C:\\Users\\Usuario\\.codex\\worktrees\\v063-validation\\InfiniteGacha\\Logs\\v0630-dungeons-desktop.log"
+  },
+  {
+    "Method": "V061PlayModeChecks.RunBatch",
+    "ExitCode": 0,
+    "Log": "C:\\Users\\Usuario\\.codex\\worktrees\\v063-validation\\InfiniteGacha\\Logs\\v0630-dungeons-touch.log"
+  },
+  {
+    "Method": "V062DomainChecks.RunBatch",
+    "ExitCode": 0,
+    "Log": "C:\\Users\\Usuario\\.codex\\worktrees\\v063-validation\\InfiniteGacha\\Logs\\v0630-feats-domain.log"
+  },
+  {
+    "Method": "V062PlayModeChecks.RunBatch",
+    "ExitCode": 0,
+    "Log": "C:\\Users\\Usuario\\.codex\\worktrees\\v063-validation\\InfiniteGacha\\Logs\\v0630-feats-desktop.log"
+  },
+  {
+    "Method": "V062PlayModeChecks.RunBatch",
+    "ExitCode": 0,
+    "Log": "C:\\Users\\Usuario\\.codex\\worktrees\\v063-validation\\InfiniteGacha\\Logs\\v0630-feats-touch.log"
+  },
+  {
+    "Method": "V051PlayModeChecks.RunBatch",
+    "ExitCode": 0,
+    "Log": "C:\\Users\\Usuario\\.codex\\worktrees\\v063-validation\\InfiniteGacha\\Logs\\v0630-summon-desktop.log"
+  },
+  {
+    "Method": "V051PlayModeChecks.RunBatch",
+    "ExitCode": 0,
+    "Log": "C:\\Users\\Usuario\\.codex\\worktrees\\v063-validation\\InfiniteGacha\\Logs\\v0630-summon-touch.log"
+  },
+  {
+    "Method": "V050VisualPlayModeChecks.RunBatch",
+    "ExitCode": 0,
+    "Log": "C:\\Users\\Usuario\\.codex\\worktrees\\v063-validation\\InfiniteGacha\\Logs\\v0630-visual-desktop.log"
+  },
+  {
+    "Method": "V050VisualPlayModeChecks.RunBatch",
+    "ExitCode": 0,
+    "Log": "C:\\Users\\Usuario\\.codex\\worktrees\\v063-validation\\InfiniteGacha\\Logs\\v0630-visual-touch.log"
+  },
+  {
+    "Method": "V048MobilePlayModeChecks.RunBatch",
+    "ExitCode": 0,
+    "Log": "C:\\Users\\Usuario\\.codex\\worktrees\\v063-validation\\InfiniteGacha\\Logs\\v0630-mobile-playmode.log"
+  },
+  {
+    "Method": "V049PlayModeChecks.RunBatch",
+    "ExitCode": 0,
+    "Log": "C:\\Users\\Usuario\\.codex\\worktrees\\v063-validation\\InfiniteGacha\\Logs\\v0630-rendering-playmode.log"
+  },
+  {
+    "Method": "ProceduralAvatarBatchChecks.RunBatch",
+    "ExitCode": 0,
+    "Log": "C:\\Users\\Usuario\\.codex\\worktrees\\v063-validation\\InfiniteGacha\\Logs\\v0630-avatar.log"
+  },
+  {
+    "Method": "V0452EquipmentChecks.RunBatch",
+    "ExitCode": 0,
+    "Log": "C:\\Users\\Usuario\\.codex\\worktrees\\v063-validation\\InfiniteGacha\\Logs\\v0630-equipment.log"
+  },
+  {
+    "Method": "V0452PlayModeChecks.RunBatch",
+    "ExitCode": 0,
+    "Log": "C:\\Users\\Usuario\\.codex\\worktrees\\v063-validation\\InfiniteGacha\\Logs\\v0630-performance-editor.log"
+  },
+  {
+    "Method": "InfiniteGachaBuild.BuildWindowsBatch",
+    "ExitCode": 0,
+    "Log": "C:\\Users\\Usuario\\.codex\\worktrees\\v063-validation\\InfiniteGacha\\Logs\\v0630-windows-build.log"
+  },
+  {
+    "Method": "V055DomainChecks.RunBatch",
+    "ExitCode": 0,
+    "Log": "C:\\Users\\Usuario\\.codex\\worktrees\\v063-validation\\InfiniteGacha\\Logs\\v0630-world-domain.log"
+  },
+  {
+    "Method": "V061DomainChecks.RunBatch",
+    "ExitCode": 0,
+    "Log": "C:\\Users\\Usuario\\.codex\\worktrees\\v063-validation\\InfiniteGacha\\Logs\\v0630-dungeons-domain.log"
+  }
+]
