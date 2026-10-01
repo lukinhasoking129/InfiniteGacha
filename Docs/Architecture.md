@@ -1,5 +1,41 @@
 # Arquitetura de notificações — v0.45.4
 
+## Texto contextual compartilhado — v0.66.0
+
+```text
+WorldIdentity + argumentos explícitos → TemplateTextService → GameText
+                                     ↗                   ↗
+HeroDemandText (estado vivo)           CampaignEventText
+      ↓                               Source → save/replay (bytes históricos)
+card / detalhes / equipe              Present → UI (localizado/contextual)
+```
+
+`WorldIdentityRules.Text/SourceText` delegam ao mesmo resolver. Templates
+PT-BR/EN estão em `Resources/Localization/Campaign`, schema 1; placeholders
+semânticos (`hero`, `floor`, `reward`, `world`, `rival`, etc.) substituem
+concatenadores nos emissores de evento. `GetSource` jamais muda com idioma.
+Contexto não gera nem migra mundo/herói e não consome RNG.
+
+As regras continuam escrevendo o texto histórico em `lastEvent`/
+`nexusEventText`. A apresentação reconhece esse texto, expande variáveis
+nomeadas e escolhe tom (vitória, derrota, recuperação, achado, conflito,
+luto). Não escreve de volta no save; goldens/replays não são regravados.
+Msgs novas guardam argumentos em cache limitado a 128 valores, sem reter
+referências ao save/herói. Mensagens persistidas anteriores usam padrões
+ancorados, timeout de 20 ms, sem Regex compilada dinâmica; prose genérica de
+sala sem marcador único não é adivinhada. “X usou Y” antigo é **AÇÃO**.
+Cache da saída inclui locale, save, missão, andar e identidade do mundo.
+
+HeroDemandText é uma projeção read-only dos predicados de consentimento.
+`DemandSummary` reconstitui as exigências conhecidas; a string legada é
+apenas fallback se faltam dados associados à equipe. UI oferece botão de
+ação sem executar descanso, compra, treino ou síntese automaticamente.
+
+Limites: fragmentos internos de recompensas, nomes de catálogo, epitáfios,
+briefings e validações de comandos conservam suas fontes preexistentes;
+não se trata de substituir todo o diálogo P17 nem certificar EN integral.
+Inventário reproduzível: `Tools/ExportCampaignTextInventory.ps1`.
+
 ## Fronteira
 
 ```text

@@ -82,6 +82,7 @@ public sealed partial class NexusNavigationUI : MonoBehaviour
     public void Show(NexusPage destination)
     {
         if (ui == null) return;
+        HideDemandDetails();
         if (dungeonManagement != null) dungeonManagement.Hide();
         if (memorialHall != null && memorialHall.Visible) memorialHall.Hide();
         HideReplayLibrary();
@@ -136,6 +137,9 @@ public sealed partial class NexusNavigationUI : MonoBehaviour
         title.text = GameText.Get(TitleKey(CurrentPage),
             GameText.Arg("world", GameText.LocalizeLiteral(NexusNamingRules.DisplayName(GameSaveService.Current))));
         UpdateTabs();
+        if (CurrentPage == NexusPage.Heroes) RefreshHeroes();
+        if (CurrentPage == NexusPage.Party) RefreshParty();
+        if (CurrentPage == NexusPage.Preparation) RefreshPreparation();
     }
 
     static NexusPage TutorialPage(GameSaveData save)
@@ -213,7 +217,8 @@ public sealed partial class NexusNavigationUI : MonoBehaviour
             duelTerms.GetComponentInChildren<Text>().text = duelSynthesisStake ? "DUELO • TERMO: SÍNTESE" : "DUELO • HONRA";
         });
         partyScroll = RowsScroll(panel, "PartyRows", 0.03f, 0.25f, 0.97f, 0.73f, out partyRows);
-        partySummary = Label(panel, "Summary", "", 0.03f, 0.12f, 0.97f, 0.23f, 14);
+        partySummary = Label(panel, "Summary", "", 0.03f, 0.12f, 0.74f, 0.23f, 12);
+        Button(panel, "TeamDemands", GameText.Get("demand66.teamHelp"), .76f, .12f, .97f, .23f, ShowTeamDemands);
         partyMessage = Label(panel, "Message", "Monte sua formação. Remover um integrante mantém o herói no inventário.", 0.03f, 0.02f, 0.97f, 0.10f, 13, TextAnchor.MiddleCenter);
     }
 
@@ -276,6 +281,7 @@ public sealed partial class NexusNavigationUI : MonoBehaviour
         Button(row, "Details", "DETALHES", 0.665f, 0.21f, 0.80f, 0.79f, () => OpenDetails(hero));
         Button toggle = Button(row, "ToggleParty", selected ? "REMOVER" : assignedTeam >= 0 ? "EM OUTRA EQUIPE" : "ADICIONAR", 0.815f, 0.21f, 0.975f, 0.79f, () => ToggleMember(hero.instanceId));
         toggle.interactable = selected || hero.isAlive && assignedTeam < 0;
+        AddDemandWarning(row, hero);
     }
 
     void BuildHeroCardPortrait(Transform row, HeroInstance hero, Color rarity)
@@ -354,8 +360,7 @@ public sealed partial class NexusNavigationUI : MonoBehaviour
             resistance += HeroIdentityRules.TotalResistance(hero);
             agility += HeroIdentityRules.TotalAgility(hero);
             roles.Add(hero.role);
-            string request = hero.wantsToLeaveParty ? "  •  PEDE PARA SAIR" :
-                hero.deploymentRefusalActive ? "  •  RECUSA: " + hero.deploymentDemandText : "";
+            string request = hero.wantsToLeaveParty ? "  •  PEDE PARA SAIR" : "";
             Label(row, "Name", $"{i + 1}  •  {hero.displayName}" + (i == 0 ? "  •  LÍDER" : "") + request, 0.025f, 0.52f, 0.38f, 0.95f, 15);
             Label(row, "Stats", HeroSummary(hero), 0.025f, 0.05f, 0.38f, 0.52f, 12);
             Button(row, "Duty", HeroIdentityRules.SquadDutyName(hero.squadDuty).ToUpperInvariant(), 0.40f, 0.21f, 0.53f, 0.79f, () =>
@@ -374,13 +379,15 @@ public sealed partial class NexusNavigationUI : MonoBehaviour
             leader.interactable = i != 0;
             Button(row, "Duel", "DUELO", 0.76f, 0.21f, 0.85f, 0.79f, () => SelectDuelist(hero.instanceId));
             Button(row, "Remove", "REMOVER", 0.86f, 0.21f, 0.985f, 0.79f, () => ToggleMember(hero.instanceId));
+            AddDemandWarning(row, hero);
         }
         var partyHeroes = new List<HeroInstance>();
         for (int i = 0; i < party.Count; i++) if (party.MemberAt(i) != null) partyHeroes.Add(party.MemberAt(i));
         partySummary.text = $"FORMAÇÃO  {party.Count}/5   •   {roles.Count} função(ões) representada(s)\n" +
             $"FOR {strength}   •   INT {intelligence}   •   VIT {resistance}   •   AGI {agility}\n" +
             HeroIdentityRules.FriendshipBonusText(partyHeroes) + "\n" + HeroRelationshipRules.TeamSynergyText(partyHeroes) + "\n" +
-            HeroDeploymentRules.TeamStatus(GameSaveService.Current, activeTeam);
+            GameText.Get(activePreset.outOfControl ? "demand66.warning" : "demand66.control",
+                GameText.Arg("count", partyHeroes.FindAll(hero => hero.deploymentRefusalActive).Count));
         if (!GameSaveService.Current.tutorialCompleted)
             partyMessage.text = TutorialRules.Guidance(GameSaveService.Current);
         RebuildRows(partyRows, partyScroll);

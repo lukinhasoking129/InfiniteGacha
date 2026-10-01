@@ -22,8 +22,8 @@ public static class HeroDeploymentRules
         PartyPresetState preset = Preset(save, teamIndex);
         if (preset != null && preset.outOfControl)
         {
-            message = (preset.name ?? "Equipe") + " está FORA DE CONTROLE. " +
-                (string.IsNullOrWhiteSpace(preset.outOfControlReason) ? "Atenda às exigências registradas ou sintetize um dos rebeldes." : preset.outOfControlReason);
+            message = TemplateTextService.Source(save, "demand66.locked", null,
+                GameText.Arg("team", preset.name), GameText.Arg("demands", LockedDemandSummary(save, preset)));
             return false;
         }
 
@@ -52,19 +52,20 @@ public static class HeroDeploymentRules
                 preset.outOfControl = true;
                 preset.outOfControlHeroIds = new List<string>();
                 foreach (HeroInstance hero in refusals) preset.outOfControlHeroIds.Add(hero.instanceId);
-                preset.outOfControlReason = DemandSummary(refusals) +
-                    " Somente atender essas exigências ou sintetizar um dos integrantes rompe este estado.";
+                preset.outOfControlReason = DemandSummary(save, refusals);
             }
-            message = (preset == null ? "A equipe" : preset.name) + " ficou FORA DE CONTROLE: todos recusaram o andar " + floor + ". " +
-                DemandSummary(refusals);
+            message = TemplateTextService.Source(save, "demand66.allRefused", null,
+                GameText.Arg("team", preset == null ? GameText.GetSource("demand66.team") : preset.name),
+                GameText.Arg("floor", floor), GameText.Arg("demands", DemandSummary(save, refusals)));
             return false;
         }
 
         if (refusals.Count > 0)
         {
             var names = new List<string>();
-            foreach (HeroInstance hero in refusals) names.Add(hero.displayName + " — " + hero.deploymentDemandText);
-            message = "RECUSAS • " + string.Join(" | ", names.ToArray()) + ". A missão seguirá com " + ready.Count + " integrante(s).";
+            foreach (HeroInstance hero in refusals) names.Add(hero.displayName + " — " + HeroDemandText.Full(save, hero, true));
+            message = TemplateTextService.Source(save, "demand66.partial", null,
+                GameText.Arg("demands", string.Join("\n", names.ToArray())), GameText.Arg("count", ready.Count));
         }
         return true;
     }
@@ -103,7 +104,8 @@ public static class HeroDeploymentRules
         PartyPresetState preset = Preset(save, teamIndex);
         if (preset != null && preset.outOfControl)
         {
-            reason = "FORA DE CONTROLE • " + preset.outOfControlReason;
+            reason = TemplateTextService.Get(save, "demand66.locked", null,
+                GameText.Arg("team", preset.name), GameText.Arg("demands", LockedDemandSummary(save, preset, false)));
             return true;
         }
         reason = "";
@@ -112,7 +114,7 @@ public static class HeroDeploymentRules
 
     public static string TeamStatus(GameSaveData save, int teamIndex)
     {
-        return IsTeamLocked(save, teamIndex, out string reason) ? reason : "CONTROLE • cadeia de comando funcional";
+        return IsTeamLocked(save, teamIndex, out string reason) ? reason : GameText.Get("demand66.control");
     }
 
     static bool Refuses(GameSaveData save, HeroInstance hero, HeroInstance leader, IReadOnlyList<HeroInstance> team,
@@ -140,11 +142,11 @@ public static class HeroDeploymentRules
         int seed = unchecked(save.worldSeed ^ hero.visualSeed * 7919 ^ floor * 104729 ^ save.missionsStarted * 3571);
         var random = new DeterministicRandom(seed);
         if (random.Range(0, 100) >= chance) return false;
-        RegisterDemand(hero, team, floor, recommended, readinessGap);
+        RegisterDemand(save, hero, team, floor, recommended, readinessGap);
         return true;
     }
 
-    static void RegisterDemand(HeroInstance hero, IReadOnlyList<HeroInstance> team, int floor, int recommended, int readinessGap)
+    static void RegisterDemand(GameSaveData save, HeroInstance hero, IReadOnlyList<HeroInstance> team, int floor, int recommended, int readinessGap)
     {
         hero.deploymentRefusalActive = true;
         hero.deploymentRefusalFloor = floor;
@@ -154,26 +156,23 @@ public static class HeroDeploymentRules
         {
             hero.deploymentDemandType = RestDemand;
             hero.deploymentDemandTarget = 45;
-            hero.deploymentDemandText = "exige descanso até reduzir fadiga e pressão mental";
         }
         else if (rival != null && Hostility(hero, rival) >= 45)
         {
             hero.deploymentDemandType = RivalDemand;
             hero.deploymentDemandHeroId = rival.instanceId;
-            hero.deploymentDemandText = "recusa-se a lutar ao lado de " + rival.displayName;
         }
         else if (readinessGap > 0)
         {
             hero.deploymentDemandType = TrainingDemand;
             hero.deploymentDemandTarget = hero.trainingSessions + Math.Max(1, Math.Min(3, readinessGap));
-            hero.deploymentDemandText = "exige treinamento conjunto antes de enfrentar ameaça equivalente ao nível " + recommended;
         }
         else
         {
             hero.deploymentDemandType = TrustDemand;
             hero.deploymentDemandTarget = Math.Max(40, hero.masterApproval + 8);
-            hero.deploymentDemandText = "exige que a opinião sobre o Mestre alcance " + hero.deploymentDemandTarget;
         }
+        hero.deploymentDemandText = HeroDemandText.Full(save, hero, true);
     }
 
     static bool DemandSatisfied(GameSaveData save, HeroInstance hero)
@@ -229,12 +228,20 @@ public static class HeroDeploymentRules
         return bond == null ? 0 : Math.Max(0, bond.rivalry - bond.affinity);
     }
 
-    static string DemandSummary(IReadOnlyList<HeroInstance> heroes)
+    public static string DemandSummary(GameSaveData save, IReadOnlyList<HeroInstance> heroes)
+        => HeroDemandText.Summary(save, heroes);
+
+    static string LockedDemandSummary(GameSaveData save, PartyPresetState preset, bool source = true)
     {
-        var values = new List<string>();
-        foreach (HeroInstance hero in heroes)
-            if (hero != null) values.Add(hero.displayName + ": " + (hero.deploymentDemandText ?? "recusa sem exigência declarada"));
-        return string.Join(" | ", values.ToArray());
+        var heroes = new List<HeroInstance>();
+        if (save.heroes != null) foreach (var hero in save.heroes)
+            if (hero != null && hero.deploymentRefusalActive &&
+                (preset.outOfControlHeroIds != null && preset.outOfControlHeroIds.Contains(hero.instanceId) ||
+                 preset.heroIds != null && preset.heroIds.Contains(hero.instanceId))) heroes.Add(hero);
+        string summary = HeroDemandText.Summary(save, heroes, source);
+        if (!string.IsNullOrWhiteSpace(summary)) return summary;
+        if (!string.IsNullOrWhiteSpace(preset.outOfControlReason)) return preset.outOfControlReason;
+        return source ? GameText.GetSource("demand66.missing") : GameText.Get("demand66.missing");
     }
 
     static PartyPresetState Preset(GameSaveData save, int index)

@@ -1,0 +1,3 @@
+PASS 467
+Demand cards, preparation, action routing, live progress, PT/EN/pseudo
+Captures: C:\Users\Usuario\Documents\Projetos\Unity\Infinite Gacha\InfiniteGacha\Docs\0.66.0\Captures-20261001-133528

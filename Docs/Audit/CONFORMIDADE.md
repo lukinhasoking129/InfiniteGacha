@@ -1,5 +1,24 @@
 # Matriz de conformidade — mecânicas × código
 
+## Adendo v0.66.0 — legibilidade das recusas e eventos
+
+R-117/R-119: a regra de consentimento não mudou. Cards de Heróis/Equipe e
+Preparar mostram exigência conhecida antes da tentativa, atual/alvo/ação;
+Fora de Controle reconstitui DemandSummary dos dados vivos em vez de razão
+genérica. V066DomainChecks cobre quatro predicados, valores atualizados,
+vários heróis e registros sem lista de rebeldes. V066PlayModeChecks cobre
+clique/toque simulado, cards, atalho de presente e texto em PT/EN/pseudo.
+Rival continua exigindo ausência viva; separar equipe não resolve a recusa.
+Este adendo **não** declara toda a mecânica social do documento concluída.
+
+P17 existente é compartilhado por TemplateTextService. Campanha, Nexus e
+missões possuem templates source/display; texto histórico permanece nos
+replays. Inventário completo de locais detectados/limites em
+`../0.66.0/INVENTARIO-TEXTOS.csv` e `../0.66.0/TEXTOS.md`.
+Evidências: `../0.66.0/CHECKLIST.md`, `../0.66.0/SUITE.md`, capturas reais
+Windows em `../0.66.0/`. Não reescreve o CSV histórico nem incorpora suas
+alterações preexistentes. Android/iOS [não validado em dispositivo].
+
 Auditoria documental de 24/09/2026, branch `feat/matriz-conformidade-atomica`, base executável **v0.45.3**. A matriz completa, com 315 requisitos `R-001` a `R-315`, está em [CONFORMIDADE.csv](CONFORMIDADE.csv). Nenhum script de gameplay, save, asset visual ou configuração de render foi alterado por esta auditoria.
 
 ## Fonte, método e limite de prova

@@ -1,4 +1,12 @@
-# Pick Me Up Infinite Gacha — v0.65.0
+# Pick Me Up Infinite Gacha — v0.66.0
+
+v0.66.0 torna as recusas compreensíveis: valor atual, alvo e ação recomendada
+nos cards de Heróis, Preparar e Equipe, antes de tentar partir. Exigências de
+uma equipe Fora de Controle são reconstruídas a partir dos heróis. Campanha,
+eventos sociais e missões usam templates compartilhados com o P17; a projeção
+visual conserva os bytes históricos dos replays. Save permanece em 46.
+Evidências e limites: `RELEASE_NOTES-v0.66.0.md`, `Docs/0.66.0/CHECKLIST.md`.
+Runner: `Tools/ValidateDemandText.ps1 -IncludeUI -BuildWindows`.
 
 v0.65.0 refina a cerimônia existente dos heróis e acrescenta sua equivalente
 para equipamentos. Resultados permitem abrir a ficha sem sair e repetir

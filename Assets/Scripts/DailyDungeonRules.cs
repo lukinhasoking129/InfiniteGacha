@@ -61,7 +61,7 @@ public static class DailyDungeonRules
         run.knownInformation = run.missionMapName + " • " + MissionClimateRules.Name(run) + " • MATERIAL DO DIA: " + MaterialText(run) +
             "\nOBJETIVO • " + run.primaryObjectiveText + "\nPORTAL • aberto na entrada; leve cada carga de volta até ele.";
         run.discoveredInformation = "FAUNA • " + (difficulty >= 2 ? "materiais raros atraíram criaturas mais fortes" : "presença baixa; confronto não é obrigatório");
-        run.lastEvent = "Dungeon diária aberta. Colete depósitos e devolva cada carga ao portal.";
+        run.lastEvent = CampaignEventText.Source("dailyOpen");
         run.dailyResources = new List<DailyResourceState>();
         for (int i = 0; i < run.dailyMaterialTarget; i++)
         {
@@ -183,7 +183,7 @@ public static class DailyDungeonRules
                     hero.gatheringActions++;
                     if (hero.feat != null && hero.feat.trainedGatherer && hero.gatheringActions % 3 == 0)
                         hero.dailyMaterialCarry++;
-                    run.lastEvent = hero.name + " coletou " + MaterialText(run) + " e está levando a carga ao portal.";
+                    run.lastEvent = CampaignEventText.Source("gather", null, null, GameText.Arg("hero", hero.name), GameText.Arg("material", MaterialText(run)));
                 }
             }
             else if (Distance(hero.x, hero.z, run.extractionX, run.extractionZ) <= 1.8f)
@@ -192,17 +192,17 @@ public static class DailyDungeonRules
                 hero.dailyMaterialCarry = 0;
                 run.objectiveProgress = run.dailyMaterialDelivered;
                 run.materialsCollected = run.dailyMaterialDelivered;
-                run.lastEvent = hero.name + " entregou uma carga ao Mestre: " + run.dailyMaterialDelivered + "/" + run.dailyMaterialTarget + ".";
+                run.lastEvent = CampaignEventText.Source("deliver", null, null, GameText.Arg("hero", hero.name), GameText.Arg("current", run.dailyMaterialDelivered), GameText.Arg("target", run.dailyMaterialTarget));
             }
         }
         if (run.dailyMaterialDelivered < run.dailyMaterialTarget) return false;
         if (run.isExplorationDungeon && run.enemies != null && run.enemies.Exists(enemy => enemy != null && enemy.hp > 0))
         {
-            run.lastEvent = "A coleta foi entregue, mas os guardiões da exploração ainda bloqueiam o portal.";
+            run.lastEvent = CampaignEventText.Source("guardians");
             return false;
         }
         run.phase = MissionPhase.Victory;
-        run.lastEvent = "Coleta concluída: " + run.dailyMaterialDelivered + " cargas de " + MaterialText(run) + " atravessaram o portal.";
+        run.lastEvent = CampaignEventText.Source("gatherWin", null, null, GameText.Arg("count", run.dailyMaterialDelivered), GameText.Arg("material", MaterialText(run)));
         return true;
     }
 

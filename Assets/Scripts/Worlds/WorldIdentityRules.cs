@@ -113,19 +113,7 @@ public static class WorldIdentityRules
     static bool ContainsName(IList<HeroInstance> roster,string name)
     { foreach(var other in roster) if(other != null && other.displayName == name) return true; return false; }
     public static string Text(GameSaveData save, string key, HeroInstance hero = null)
-        => ResolveText(save,key,hero,false);
+        => TemplateTextService.Get(save,key,hero);
     public static string SourceText(GameSaveData save,string key,HeroInstance hero=null)
-        => ResolveText(save,key,hero,true);
-    static string ResolveText(GameSaveData save,string key,HeroInstance hero,bool source)
-    {
-        WorldIdentity world = save.worldIdentity;
-        var arguments = new[] { GameText.Arg("world", world.worldName), GameText.Arg("city", world.city),
-            GameText.Arg("bridge", world.bridge), GameText.Arg("kingdom", world.kingdom),
-            GameText.Arg("pantheon", world.pantheon), GameText.Arg("faction", world.factions[0].name),
-            GameText.Arg("hero", hero == null ? "" : hero.displayName),
-            GameText.Arg("floor",hero == null ? save.highestTowerFloor : hero.deathFloor),
-            GameText.Arg("plaza",world.plaza), GameText.Arg("title",world.nobleTitle),
-            GameText.Arg("profession", hero == null ? "" : hero.profession) };
-        return source ? GameText.GetSource(key,arguments) : GameText.Get(key,arguments);
-    }
+        => TemplateTextService.Source(save,key,hero);
 }

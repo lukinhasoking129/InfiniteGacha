@@ -30,7 +30,7 @@ public static partial class MissionSimulation
             {
                 unit.berserkActive = false;
                 unit.berserkCrashRemaining = Math.Max(1f, unit.berserkCrashSeconds);
-                run.lastEvent = unit.name + " saiu do Berserk e sofreu exaustão temporária.";
+                run.lastEvent = CampaignEventText.Source("berserkCrash", null, null, GameText.Arg("hero", unit.name));
             }
         }
         else unit.berserkCrashRemaining = Math.Max(0, unit.berserkCrashRemaining - dt);
@@ -60,7 +60,7 @@ public static partial class MissionSimulation
                 unit.dead = true;
                 unit.nearDeath = false;
                 unit.bleeding = false;
-                run.lastEvent = unit.name + " morreu enquanto sua vida se esvaía.";
+                run.lastEvent = CampaignEventText.Source("bleedOut", null, null, GameText.Arg("hero", unit.name));
                 if (!unit.enemy) GameEventBus.Publish(new HeroDied(run.floor, unit.id));
             }
             return;
@@ -76,7 +76,7 @@ public static partial class MissionSimulation
                 if (!unit.enemy) GameEventBus.Publish(new HeroDamaged(run.floor, unit.id, bleedingDamage, unit.hp));
                 if (unit.hp <= 0)
                 {
-                    if (unit.enemy) { unit.dead = true; run.lastEvent = unit.name + " sucumbiu à hemorragia."; }
+                    if (unit.enemy) { unit.dead = true; run.lastEvent = CampaignEventText.Source("hemorrhage", null, null, GameText.Arg("hero", unit.name)); }
                     else
                     {
                         if (MortalityRules.Enabled(run)) unit.fatalCause = HeroDeathCause.Hemorrhage;
@@ -91,7 +91,7 @@ public static partial class MissionSimulation
             unit.berserkActive = true;
             unit.berserkActivations++;
             unit.berserkRemaining = Math.Max(3f, unit.berserkDurationSeconds);
-            run.lastEvent = unit.name + " entrou em Berserk por " + unit.berserkRemaining.ToString("0") + "s.";
+            run.lastEvent = CampaignEventText.Source("berserkStart", null, null, GameText.Arg("hero", unit.name), GameText.Arg("seconds", unit.berserkRemaining.ToString("0")));
         }
     }
 
@@ -107,7 +107,7 @@ public static partial class MissionSimulation
         if (carried != null && CargoItemRules.BreaksDuringHandling(run, unit, carried))
         {
             carried.broken = true;
-            run.lastEvent = unit.name + " quebrou acidentalmente " + carried.displayName + " durante o manuseio.";
+            run.lastEvent = CampaignEventText.Source("consumableBroken", null, null, GameText.Arg("hero", unit.name), GameText.Arg("item", carried.displayName));
             CargoItemRules.SyncActiveConsumable(unit);
             return;
         }
@@ -124,7 +124,7 @@ public static partial class MissionSimulation
             case PotionType.FireResistance:
             case PotionType.PainResistance: unit.guardTime = Math.Max(unit.guardTime, Math.Max(4f, unit.consumableDuration)); break;
         }
-        run.lastEvent = unit.name + " usou " + MagicFacilityRules.PotionName(unit.consumableType) + ".";
+        run.lastEvent = CampaignEventText.Source("consumableUsed", null, null, GameText.Arg("hero", unit.name), GameText.Arg("item", MagicFacilityRules.PotionName(unit.consumableType)));
         CargoItemRules.SyncActiveConsumable(unit);
     }
 
@@ -170,13 +170,13 @@ public static partial class MissionSimulation
             caster.healingDone += patient.hp - before;
             caster.lastTargetId = patient.id;
             caster.attackEffect = 0.3f;
-            run.lastEvent = caster.name + " socorreu " + patient.name + ".";
+            run.lastEvent = CampaignEventText.Source("aid", null, null, GameText.Arg("hero", caster.name), GameText.Arg("target", patient.name));
         }
         else if (caster.role == HeroRole.Guardian)
         {
             if (target == null || Distance(caster, target) > 4) return;
             foreach (CombatUnit hero in run.heroes) if (hero.hp > 0 && Distance(caster, hero) <= 4) hero.guardTime = 4;
-            run.lastEvent = caster.name + " protegeu aliados próximos por 4 segundos.";
+            run.lastEvent = CampaignEventText.Source("guardSkill", null, null, GameText.Arg("hero", caster.name));
         }
         else
         {
@@ -189,7 +189,7 @@ public static partial class MissionSimulation
                     if (enemy.hp > 0 && Distance(target, enemy) <= 2.7f) Hit(run, caster, enemy, damage);
             }
             else Hit(run, caster, target, damage);
-            run.lastEvent = caster.name + " usou " + (string.IsNullOrWhiteSpace(caster.abilityName) ? SkillName(caster.role) : caster.abilityName) + ".";
+            run.lastEvent = CampaignEventText.Source("skillUsed", null, null, GameText.Arg("hero", caster.name), GameText.Arg("skill", (string.IsNullOrWhiteSpace(caster.abilityName) ? SkillName(caster.role) : caster.abilityName)));
         }
         caster.skillCooldown = Math.Max(2f, caster.abilityCooldownSeconds > 0 ? caster.abilityCooldownSeconds :
             run.order == SquadOrder.UseSkills ? 6 : 8);
@@ -256,7 +256,7 @@ public static partial class MissionSimulation
         }
         victim.injuryHitCount++;
         MissionConsumableState shattered = CargoItemRules.TryBreakFromImpact(run, victim, damage);
-        if (shattered != null) run.lastEvent = victim.name + " sofreu um impacto e " + shattered.displayName + " se quebrou na carga.";
+        if (shattered != null) run.lastEvent = CampaignEventText.Source("cargoBroken", null, null, GameText.Arg("hero", victim.name), GameText.Arg("item", shattered.displayName));
         victim.flash = 0.16f;
         attacker.attackEffect = 0.18f;
         attacker.lastTargetId = victim.id;
@@ -293,7 +293,7 @@ public static partial class MissionSimulation
             {
                 if (run.featRulesVersion > 0) FeatRules.RecordDefeat(attacker, victim);
                 DropMount(run, victim);
-                run.lastEvent = victim.name + " foi derrotado.";
+                run.lastEvent = CampaignEventText.Source("unitDefeated", null, null, GameText.Arg("hero", victim.name));
                 if (DailyDungeonRules.IsGathering(run) && !attacker.enemy)
                 {
                     attacker.huntingActions++;

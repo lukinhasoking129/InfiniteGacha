@@ -195,13 +195,13 @@ public static partial class MissionSimulation
             unit.weaponBroken = false;
             unit.fightingUnarmed = false;
             unit.secondaryWeaponDrawn = true;
-            run.lastEvent = unit.name + " teve a arma principal quebrada e sacou " + CampaignRules.WeaponName(unit.weapon) + " da reserva.";
+            run.lastEvent = CampaignEventText.Source("reserveDrawn", null, null, GameText.Arg("hero", unit.name), GameText.Arg("weapon", CampaignRules.WeaponName(unit.weapon)));
             return;
         }
         var random = new DeterministicRandom(unchecked(run.seed ^ unit.visualSeed ^ unit.weaponPracticeActions * 48611));
         unit.fightingUnarmed = random.Range(0, 100) < 48;
-        run.lastEvent = unit.name + " teve a arma quebrada e " + (unit.fightingUnarmed ?
-            "passou a lutar desarmado provisoriamente." : "continua usando os restos da arma com alcance e eficiência reduzidos.");
+        run.lastEvent = CampaignEventText.Source("brokenWeapon", null, null, GameText.Arg("hero", unit.name), GameText.Arg("response", (unit.fightingUnarmed ?
+            "passou a lutar desarmado provisoriamente." : "continua usando os restos da arma com alcance e eficiência reduzidos.")));
     }
 
     static float WeaponRange(HeroWeapon weapon)

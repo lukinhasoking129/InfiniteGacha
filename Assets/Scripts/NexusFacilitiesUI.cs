@@ -35,7 +35,7 @@ public sealed partial class NexusNavigationUI
 
     public void ShowNexusMessage(string message)
     {
-        if (!string.IsNullOrEmpty(message)) nexusMessage = message;
+        if (!string.IsNullOrEmpty(message)) nexusMessage = CampaignEventText.Present(GameSaveService.Current, null, message);
         Show(NexusPage.Nexus);
         if (GameSaveService.Current.recentDeathIds != null && GameSaveService.Current.recentDeathIds.Count > 0)
             ShowDeathNotice(message);
@@ -562,8 +562,8 @@ public sealed partial class NexusNavigationUI
                 (building.type == NexusBuildingType.NexusCore || level < NexusBaseRules.CoreLevel(save)) &&
                 save.nexusMaterials >= cost && save.gems >= gemCost;
         }
-        nexusEvent.text = WorldGenerationRules.ProfileLine(save) + "\nISEL • RELATÓRIO DE NECESSIDADES\n" + NexusRules.AdministratorMessage(save) +
-            (string.IsNullOrEmpty(save.nexusEventText) ? "" : "\nREGISTRO • " + save.nexusEventText);
+        nexusEvent.text = WorldGenerationRules.ProfileLine(save) + "\nISEL • RELATÓRIO DE NECESSIDADES\n" + CampaignEventText.Present(save, null, NexusRules.AdministratorMessage(save)) +
+            (string.IsNullOrEmpty(save.nexusEventText) ? "" : "\nREGISTRO • " + CampaignEventText.Present(save, null, save.nexusEventText));
         nexusEvent.resizeTextForBestFit = true;
         nexusEvent.resizeTextMinSize = 8;
         nexusEvent.resizeTextMaxSize = 13;

@@ -198,7 +198,7 @@ public static partial class NexusBaseRules
         MoveStarter(FindFirst(save, NexusBuildingType.TrainingGround), 3, -2);
         MoveStarter(FindFirst(save, NexusBuildingType.Inn), -4, -3);
         MoveStarter(FindFirst(save, NexusBuildingType.Forge), 0, -4);
-        save.nexusEventText = "A Sala de Espera inicial foi reorganizada ao redor da praça central; construções personalizadas foram preservadas.";
+        save.nexusEventText = CampaignEventText.Source("baseLayout", save);
     }
 
     static bool BuildingAt(GameSaveData save, NexusBuildingType type, int x, int z)
@@ -265,7 +265,7 @@ public static partial class NexusBaseRules
         save.gold += transferredGold;
         save.nexusMaterials += transferredMaterials + materialRefund;
         save.gems += gemRefund;
-        save.nexusEventText = removed + " estrutura(s) antiga(s) foram desmontadas; estoques e gemas investidas foram devolvidos.";
+        save.nexusEventText = CampaignEventText.Source("baseCleanup", save, null, GameText.Arg("count", removed));
     }
 
     public static bool CanStartBuild(GameSaveData save, NexusBuildingType type, out string message)

@@ -24,7 +24,7 @@ public static partial class MissionSimulation
             if (Distance(aggressor, rival) > Math.Max(1.4f, EffectiveRange(run, aggressor)))
             {
                 Move(run, aggressor, rival.x, rival.z, dt);
-                run.lastEvent = aggressor.name + " perdeu o controle e avançou contra " + rival.name + ".";
+                run.lastEvent = CampaignEventText.Source("lossControl", null, null, GameText.Arg("hero", aggressor.name), GameText.Arg("target", rival.name));
                 continue;
             }
 
@@ -38,8 +38,7 @@ public static partial class MissionSimulation
             Hit(run, aggressor, rival, Math.Max(2, aggressor.attack * 115 / 100));
             aggressor.attackCooldown = Math.Max(0.5f, aggressor.attackInterval);
             run.internalConflictOccurred = true;
-            run.lastEvent = aggressor.name + " entrou em FÚRIA e atacou " + rival.name +
-                " por hostilidade interna (" + Math.Max(0, before - rival.hp) + " dano).";
+            run.lastEvent = CampaignEventText.Source("friendlyFury", null, null, GameText.Arg("hero", aggressor.name), GameText.Arg("target", rival.name), GameText.Arg("damage", Math.Max(0, before - rival.hp)));
             break;
         }
     }
@@ -133,8 +132,7 @@ public static partial class MissionSimulation
         if (random.Range(0, 100) >= refusalChance) return;
         hero.refusalTime = 2.5f + random.Range(0, 21) / 10f;
         hero.disobedienceCount++;
-        run.lastEvent = hero.name + " recusou a ordem de " + OrderName(run.order) +
-            " e deixou os demais assumirem a linha de frente.";
+        run.lastEvent = CampaignEventText.Source("orderRefused", null, null, GameText.Arg("hero", hero.name), GameText.Arg("order", OrderName(run.order)));
     }
 
     static bool AllLivingHeroesNear(MissionRun run, float x, float z, float radius)
@@ -226,8 +224,7 @@ public static partial class MissionSimulation
             if (focus == null || priority > currentPriority) focus = hero;
         }
         run.enemyFocusTargetId = focus == null ? null : focus.id;
-        run.lastEvent = commander.name + " ordenou " + OrderName(run.enemyOrder) +
-            (run.enemyOrder == SquadOrder.Focus && focus != null ? " contra " + focus.name : "") + ".";
+        run.lastEvent = CampaignEventText.Source("enemyOrder", null, null, GameText.Arg("commander", commander.name), GameText.Arg("order", OrderName(run.enemyOrder)), GameText.Arg("targetSuffix", (run.enemyOrder == SquadOrder.Focus && focus != null ? " contra " + focus.name : "")));
     }
 
 }

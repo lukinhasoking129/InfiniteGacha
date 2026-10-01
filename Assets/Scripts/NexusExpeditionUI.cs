@@ -94,6 +94,7 @@ public sealed partial class NexusNavigationUI
     {
         HeroInstance hero = PreparationHero();
         GameSaveData save = GameSaveService.Current;
+        RefreshPreparationDemand(hero);
         bool available = hero != null && save.activeMission == null;
         List<EquipmentInstance> weapons = hero == null ? new List<EquipmentInstance>() : EquipmentGachaRules.AvailableFor(save, hero, EquipmentSlot.MainHand);
         List<EquipmentInstance> offhands = hero == null ? new List<EquipmentInstance>() : EquipmentGachaRules.AvailableFor(save, hero, EquipmentSlot.OffHand);
@@ -106,7 +107,7 @@ public sealed partial class NexusNavigationUI
         consumableButton.interactable = available && save.potions != null && save.potions.Count > 0;
         cargoButton.interactable = available && save.cargoItems != null && save.cargoItems.Count > 0;
         restButton.interactable = save.activeMission == null;
-        preparationMessage.text = ui.Expedition.LastMessage;
+        preparationMessage.text = CampaignEventText.Present(save, save.activeMission, ui.Expedition.LastMessage);
         if (hero == null)
         {
             preparedName.text = "NENHUM HERÓI DISPONÍVEL";
@@ -296,7 +297,7 @@ public sealed partial class NexusNavigationUI
                 save.highestTowerFloor >= TowerRules.MaxFloor && !replaySelection ? "TORRE CONCLUÍDA • Núcleo do Ápice obtido" : replaySelection ?
                 $"REPLAY • recompensa integral preservada • {CampaignRules.GemReward(save)} gemas • {CampaignRules.GoldReward(save)} ouro" :
                 $"Bônus do Guardião: {CampaignRules.GemReward(save)} gemas • {CampaignRules.GoldReward(save)} ouro • {CampaignRules.SupplyReward(save)} suprimento(s)";
-            missionStatus.text = ui.Expedition.LastMessage;
+            missionStatus.text = CampaignEventText.Present(save, null, ui.Expedition.LastMessage);
             startMissionButton.gameObject.SetActive(true);
             startCaption.text = tutorial ? (tutorialStage == TutorialStage.FirstTowerFloor ? "ENTRAR NO ANDAR 1" :
                 tutorialStage == TutorialStage.BurningVillage || tutorialStage == TutorialStage.VillageCombat ? "INICIAR PRIMEIRO COMBATE" : "ETAPA FORA DA TORRE") :
@@ -311,7 +312,7 @@ public sealed partial class NexusNavigationUI
         else
         {
             missionReward.text = $"ESPÓLIO ATUAL\n{run.gemsCollected} gemas • {run.goldCollected} ouro • {run.suppliesCollected} suprimentos • {run.materialsCollected} materiais • {run.essenceCollected} essência";
-            missionStatus.text = (run.objectiveInitialized ? MissionObjectiveRules.Status(run) + " • " : "") + run.lastEvent;
+            missionStatus.text = (run.objectiveInitialized ? MissionObjectiveRules.Status(run) + " • " : "") + CampaignEventText.Present(save, run, run.lastEvent);
             secondaryCaption.text = DailyDungeonRules.AllowsVoluntaryExit(run) ? "SAIR DA DUNGEON" : run.phase == MissionPhase.Active ? "EQUIPE TRANCADA NA MISSÃO" : "EXPEDIÇÃO ENCERRADA";
             secondaryMissionButton.interactable = DailyDungeonRules.AllowsVoluntaryExit(run) || run.phase != MissionPhase.Active;
             if (run.awaitingRoomChoice)
@@ -331,7 +332,7 @@ public sealed partial class NexusNavigationUI
             {
                 string heading = run.phase == MissionPhase.Active ? "COMBATE EM ANDAMENTO" :
                     run.phase == MissionPhase.Victory ? "ANDAR CONCLUÍDO" : run.phase == MissionPhase.Defeat ? "EQUIPE ABATIDA" : "EXPEDIÇÃO ENCERRADA";
-                AddRouteInformation(heading, (run.objectiveInitialized ? MissionObjectiveRules.Briefing(run) + "\n" : "") + run.lastEvent);
+                AddRouteInformation(heading, (run.objectiveInitialized ? MissionObjectiveRules.Briefing(run) + "\n" : "") + CampaignEventText.Present(save, run, run.lastEvent));
                 startMissionButton.gameObject.SetActive(true);
                 startCaption.text = run.phase == MissionPhase.Active ? "RETOMAR SALA" : "VER RESULTADO E RETORNAR";
                 startMissionButton.interactable = true;

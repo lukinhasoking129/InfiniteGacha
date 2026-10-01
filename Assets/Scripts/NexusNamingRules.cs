@@ -32,6 +32,6 @@ public static class NexusNamingRules
     public static string RevealMessage(GameSaveData save)
     {
         EnsureName(save);
-        return "A Sala de Espera reconheceu o Mestre. Seu nome verdadeiro foi revelado: " + save.waitingRoomName + ".";
+        return CampaignEventText.Source("nameReveal", save, null, GameText.Arg("name", save.waitingRoomName));
     }
 }

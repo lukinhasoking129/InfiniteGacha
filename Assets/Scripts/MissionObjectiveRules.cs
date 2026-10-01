@@ -426,7 +426,7 @@ public static class MissionObjectiveRules
         run.trapTriggered = true;
         if (run.heroes != null) foreach (CombatUnit hero in run.heroes)
             if (hero != null && hero.hp > 0) hero.hp = Math.Max(1, hero.hp - Math.Max(1, hero.maxHp / 25));
-        run.lastEvent = "ARMADILHA REVELADA • " + run.trapText + ". A equipe sofreu dano leve.";
+        run.lastEvent = CampaignEventText.Source("trap", null, null, GameText.Arg("trap", run.trapText));
     }
 
     static void EvaluateOptional(MissionRun run)
@@ -475,7 +475,7 @@ public static class MissionObjectiveRules
             run.strongReinforcementsArrived = true;
             run.enemyArmyRemaining = 0;
             run.reinforcementsRemaining = 0;
-            run.lastEvent = "A ponte resistiu. A cavalaria atravessou ao som do último sino e rompeu a horda diante de Valemural.";
+            run.lastEvent = CampaignEventText.Source("bridgeReinforcement", null, null);
             return MissionObjectiveOutcome.Completed;
         }
         return MissionObjectiveOutcome.Ongoing;

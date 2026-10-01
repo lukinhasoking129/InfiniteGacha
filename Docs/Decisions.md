@@ -1,5 +1,43 @@
 # Registro de decisões
 
+## 01/10/2026 — v0.66.0: exigências e texto contextual
+
+- **Decisão:** reutilizar o P17 existente (`WorldIdentityRules` + `GameText`)
+  por um `TemplateTextService` comum. Não criar outro motor de diálogo ou
+  mudar os gatilhos/cenas narrativas. Contexto explícito tem precedência.
+- **Decisão:** separar template `.source` (PT-BR histórico exato) de
+  `.display` (texto contextual localizado). O checksum do replay inclui
+  `MissionRun.lastEvent`; substituir diretamente essa string alteraria
+  replays mesmo sem alterar combate. Alternativa descartada: regenerar
+  goldens ou acrescentar outro campo a todos os snapshots históricos.
+  Schema externo 46 mantido; nenhuma migração destrutiva. Source pode
+  guardar variáveis extras de apresentação, sem serializá-las no save.
+- **Decisão:** progresso das exigências é calculado ao abrir/atualizar a
+  interface, não lido do texto congelado `deploymentDemandText`. Descanso
+  mostra fadiga ≤25 e estresse+trauma/2 ≤alvo; treino mostra sessões
+  concluídas; confiança mostra `masterApproval`; Rival mostra os dois
+  nomes e presença viva exigida 1→0. Nenhuma condição de liberação mudou.
+- **Decisão:** explicar a regra real de Rival. Separar equipes evita
+  confrontos mas **não** libera a recusa existente; apenas remover o rival
+  vivo do inventário a encerra. Síntese é irreversível. Não implementar
+  conciliação social silenciosamente nesta tarefa; mudança exige outro
+  pedido. Confiança sobe por presente aceito e ordens aprovadas, não por
+  qualquer missão. Apontar às ações reais em vez de prometer ganho falso.
+- **Decisão:** associação da equipe Fora de Controle procura a união de
+  `heroIds` e `outOfControlHeroIds`. Exigências vivas conhecidas prevalecem
+  sobre uma razão genérica legada; quando não há vínculo/dado preservado,
+  o aviso reconhece a ausência em vez de inventar uma exigência.
+- **Decisão:** projeção de mensagens antigas usa padrões restritos e
+  timeout; registros novos guardam até 128 projeções em memória para
+  eliminar ambiguidades de concatenação. O texto antigo “X usou Y” não
+  distingue poção de habilidade: exibir **AÇÃO**, não adivinhar. Memorial
+  antigo consulta o andar do falecido; dado ausente é “não registrado”.
+- **Decisão:** testes UI medem os controles/avisos novos, não certificam
+  todo o HUD legado. Capturas em Windows com toque simulado não equivalem
+  a Android/iOS real: ambos **[não validado em dispositivo]**. Sem novas
+  dependências ou edição de arte protegida. Unity sequencial/bounded,
+  dois workers e guarda de memória após a tela azul de causa não conhecida.
+
 ## 2026-09-27 — P17: mundo por conta e trilha de IP
 
 - **Decisão:** Trilha B padrão. Bancos, papéis e cenas novos são originais;

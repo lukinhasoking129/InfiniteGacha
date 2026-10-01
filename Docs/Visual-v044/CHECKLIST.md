@@ -1,5 +1,14 @@
 # Checklist — v0.45.1 / acabamento visual em revisão
 
+## Adendo v0.66.0 — avisos de exigências
+
+Cards/preparação mostram exigências atuais e ajuda acionável antes da
+tentativa de missão. Capturas reais e teste do recorte novo em
+`../0.66.0/REVIEW.html`; estados/testes/limites em `../0.66.0/CHECKLIST.md`.
+Esta revisão é de legibilidade, não de nova arte; nenhum caminho protegido
+foi editado. Toque simulado Windows não certifica Android/iOS real nem o HUD
+inteiro. Defeitos de arte preexistentes não foram mascarados como corrigidos.
+
 Esta é a checklist do pedido **Fundação Visual e Kit Modular 3D de Personagens**.
 As mecânicas solicitadas nas versões anteriores não foram expandidas nesta versão.
 **Não é uma certificação de qualidade final.** A direção da v0.44.1 recebeu

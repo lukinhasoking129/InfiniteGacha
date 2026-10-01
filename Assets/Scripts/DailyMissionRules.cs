@@ -24,7 +24,7 @@ public static class DailyMissionRules
         run.rewardPreviewText = "Contrato diário: ouro, materiais de construção e uma pequena quantia de gemas.";
         run.knownInformation = "MISSÃO DIÁRIA • contrato de combate único do dia.\nOBJETIVO • " + run.primaryObjectiveText +
             "\nRETIRADA • indisponível após a entrada, como nos andares da Torre.";
-        run.lastEvent = "Contrato diário iniciado. Esta atividade é distinta da dungeon diária de coleta.";
+        run.lastEvent = CampaignEventText.Source("contractOpen");
         run.briefingAcknowledged = false;
         if (run.enemies != null)
         {

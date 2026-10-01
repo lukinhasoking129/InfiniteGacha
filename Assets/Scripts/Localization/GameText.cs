@@ -152,6 +152,14 @@ public static class GameText
             if (extra.entries != null) entries.AddRange(extra.entries);
             document.entries = entries.ToArray();
         }
+        TextAsset campaign = Resources.Load<TextAsset>("Localization/Campaign/" + requestedLocale);
+        if (document != null && campaign != null)
+        {
+            var extra = JsonUtility.FromJson<StringTableDocument>(campaign.text);
+            var entries = new List<StringTableEntry>(document.entries);
+            if (extra.entries != null) entries.AddRange(extra.entries);
+            document.entries = entries.ToArray();
+        }
         return document;
     }
 

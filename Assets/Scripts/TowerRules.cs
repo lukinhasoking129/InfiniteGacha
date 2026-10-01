@@ -406,8 +406,8 @@ public static class TowerRules
         ConfigureSpecialMission(run);
         GenerateTacticalObstacles(run, random);
         MissionSimulation.BeginBattle(run);
-        AddLog(run, "Entrada contínua no andar " + run.floor + ": " + run.objectiveStageCount +
-            " fase(s) do mesmo objetivo no mapa.");
+        AddLog(run, CampaignEventText.Source("floorLog", null, null, GameText.Arg("floor", run.floor),
+            GameText.Arg("count", run.objectiveStageCount)));
     }
 
     static void ConfigureSpecialMission(MissionRun run)
@@ -485,7 +485,7 @@ public static class TowerRules
         run.expeditionComplete = run.phase == MissionPhase.Victory;
         UpgradeEnemyVisuals(run);
         MissionObjectiveRules.UpgradeLegacy(run);
-        AddLog(run, "Expedição das Ruínas recuperada da v0.6.");
+        AddLog(run, CampaignEventText.Source("legacyExpedition"));
     }
 
     static void UpgradeEnemyVisuals(MissionRun run)
@@ -623,8 +623,8 @@ public static class TowerRules
         run.currentRoomType = node.roomType;
         run.choosingRoute = false;
         run.awaitingRoomChoice = IsChoiceRoom(node.roomType);
-        run.lastEvent = RoomName(node.roomType) + ": " + RoomDescription(node.roomType);
-        AddLog(run, "Entrou em " + RoomName(node.roomType) + ".");
+        run.lastEvent = CampaignEventText.Source("room", null, null, GameText.Arg("room", RoomName(node.roomType)), GameText.Arg("description", RoomDescription(node.roomType)));
+        AddLog(run, CampaignEventText.Source("roomEntered", null, null, GameText.Arg("room", RoomName(node.roomType))));
         if (!run.awaitingRoomChoice) MissionSimulation.BeginBattle(run);
         message = run.lastEvent;
         return true;
@@ -644,7 +644,7 @@ public static class TowerRules
                     foreach (CombatUnit hero in run.heroes) hero.attack += 2;
                     run.gemsCollected += 3 + run.floor / 20;
                     run.materialsCollected += 2;
-                    message = "Relíquia ofensiva escolhida: +2 FORÇA DE COMBATE nesta expedição e gemas encontradas.";
+                    message = CampaignEventText.Source("relicOffense");
                 }
                 else
                 {
@@ -652,7 +652,7 @@ public static class TowerRules
                     foreach (CombatUnit hero in run.heroes) hero.defense += 2;
                     run.suppliesCollected++;
                     run.materialsCollected += 2;
-                    message = "Relíquia defensiva escolhida: +2 RESISTÊNCIA DE COMBATE nesta expedição e 1 suprimento.";
+                    message = CampaignEventText.Source("relicDefense");
                 }
                 break;
             case TowerRoomType.Event:
@@ -665,12 +665,12 @@ public static class TowerRules
                     {
                         run.gemsCollected += 7 + run.floor / 10;
                         run.materialsCollected += 2;
-                        message = "A equipe decifrou o altar instável e recuperou um grande depósito de gemas.";
+                    message = CampaignEventText.Source("altarFind");
                     }
                     else
                     {
                         DamageLiving(run, 12);
-                        message = "O altar reagiu. A equipe escapou, mas todos os ativos perderam 12% da vida máxima.";
+                    message = CampaignEventText.Source("altarTrap");
                     }
                 }
                 else
@@ -678,21 +678,21 @@ public static class TowerRules
                     run.suppliesCollected++;
                     run.materialsCollected++;
                     HealLiving(run, 8);
-                    message = "A equipe contornou o perigo, recuperou 1 suprimento e 8% de vida.";
+                    message = CampaignEventText.Source("safeDetour");
                 }
                 break;
             case TowerRoomType.Sanctuary:
                 if (option == 0)
                 {
                     HealLiving(run, 35);
-                    message = "O santuário restaurou 35% da vida máxima de todos os heróis ativos.";
+                    message = CampaignEventText.Source("sanctuaryHeal");
                 }
                 else
                 {
                     run.focusBlessing += 2;
                     foreach (CombatUnit hero in run.heroes) hero.focus += 2;
                     HealLiving(run, 10);
-                    message = "A equipe meditou: +2 INTELECTO DE COMBATE nesta expedição e 10% de vida recuperada.";
+                    message = CampaignEventText.Source("sanctuaryMeditate");
                 }
                 break;
             case TowerRoomType.Rescue:
@@ -702,17 +702,17 @@ public static class TowerRules
                     run.essenceCollected++;
                     run.solidarityBonus += 2;
                     HealLiving(run, 10);
-                    message = "Os sobreviventes foram resgatados: +2 suprimentos, +1 essência, recuperação e afinidade adicional.";
+                    message = CampaignEventText.Source("survivorsHelped");
                 }
                 else
                 {
                     run.gemsCollected += 5 + run.floor / 12;
                     run.materialsCollected += 2;
-                    message = "A equipe priorizou o depósito abandonado e recolheu gemas.";
+                    message = CampaignEventText.Source("abandonedDepot");
                 }
                 break;
             default:
-                message = "Esta sala não possui escolhas.";
+                    message = CampaignEventText.Source("roomNoChoices");
                 return false;
         }
         CompleteNode(run, message);
@@ -756,12 +756,12 @@ public static class TowerRules
             run.phase = MissionPhase.Victory;
             run.choosingRoute = false;
             MissionSimulation.DetermineMvp(run);
-            run.lastEvent = (run.isSpecialMission ? "Missão especial superada. " : "Guardião derrotado. ") +
-                "Andar concluído; " + reward + ". " + MissionObjectiveRules.OptionalOutcome(run) + " " + MissionSimulation.MvpText(run);
+            run.lastEvent = CampaignEventText.Source("floorComplete", null, null, GameText.Arg("conclusion", (run.isSpecialMission ? "Missão especial superada. " : "Guardião derrotado. ")), GameText.Arg("reward", reward), GameText.Arg("optional", MissionObjectiveRules.OptionalOutcome(run)), GameText.Arg("mvp", MissionSimulation.MvpText(run)));
             AddLog(run, run.lastEvent);
             return;
         }
-        CompleteNode(run, RoomName(run.currentRoomType) + " vencida: " + reward + ". Escolha a próxima rota.");
+        CompleteNode(run, CampaignEventText.Source("roomCleared", null, null, GameText.Arg("room", RoomName(run.currentRoomType)),
+            GameText.Arg("reward", reward)));
     }
 
     public static int MaterialReward(MissionRun run)
@@ -779,7 +779,7 @@ public static class TowerRules
     {
         MarkCurrentNode(run);
         run.roomsCleared++;
-        AddLog(run, "Setor " + (run.objectiveStage + 1) + " concluído: " + reward + ".");
+        AddLog(run, CampaignEventText.Source("sectorCleared", null, null, GameText.Arg("current", run.objectiveStage + 1), GameText.Arg("reward", reward)));
         if (run.objectiveStage + 1 >= Math.Max(1, run.objectiveStageCount))
         {
             run.expeditionComplete = true;
@@ -791,8 +791,7 @@ public static class TowerRules
                 "O Último Sino de Valemural: a ponte resistiu, a cavalaria chegou e a Estátua das Deusas Gêmeas permaneceu de pé. " :
                 !string.IsNullOrWhiteSpace(run.specialMissionTitle) ? run.specialMissionTitle + " concluída. " :
                 run.isSpecialMission ? "Missão especial superada. " : "Guardião do território derrotado. ";
-            run.lastEvent = conclusion + "Andar contínuo concluído; " + reward + ". " +
-                MissionObjectiveRules.OptionalOutcome(run) + " " + MissionSimulation.MvpText(run);
+            run.lastEvent = CampaignEventText.Source("territoryComplete", null, null, GameText.Arg("conclusion", conclusion), GameText.Arg("reward", reward), GameText.Arg("optional", MissionObjectiveRules.OptionalOutcome(run)), GameText.Arg("mvp", MissionSimulation.MvpText(run)));
             AddLog(run, run.lastEvent);
             return;
         }
@@ -804,8 +803,8 @@ public static class TowerRules
         run.currentRoomType = next == null ? TowerRoomType.Battle : next.roomType;
         SetStagePosition(run, run.objectiveStage);
         MissionSimulation.BeginOpenWorldStage(run);
-        run.lastEvent = "SETOR " + (run.objectiveStage + 1) + "/" + run.objectiveStageCount + " LIBERADO • siga pelo mapa. " +
-            MissionObjectiveRules.Briefing(run);
+        run.lastEvent = CampaignEventText.Source("sectorUnlocked", null, null, GameText.Arg("current", run.objectiveStage + 1),
+            GameText.Arg("total", run.objectiveStageCount), GameText.Arg("briefing", MissionObjectiveRules.Briefing(run)));
         AddLog(run, run.lastEvent);
     }
 

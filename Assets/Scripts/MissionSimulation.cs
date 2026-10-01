@@ -487,9 +487,8 @@ public static partial class MissionSimulation
             hero.mountType = mount.mountType;
             hero.capturedMountType = mount.mountType;
             hero.mountControlPenaltyPercent = hero.trainedRider ? 0 : 38;
-            run.lastEvent = hero.trainedRider
-                ? hero.name + " assumiu " + mount.mountType + " e controla a montaria com segurança."
-                : hero.name + " montou " + mount.mountType + ", mas sem Hipismo seus movimentos e ataques ficaram imprecisos.";
+            run.lastEvent = CampaignEventText.Source(hero.trainedRider ? "mountTrained" : "mountUntrained", null, null,
+                GameText.Arg("hero", hero.name), GameText.Arg("mount", mount.mountType));
             return;
         }
     }
@@ -545,7 +544,7 @@ public static partial class MissionSimulation
         run.awaitingRoomChoice = false;
         run.totalWaves = 1;
         BeginBattle(run);
-        run.lastEvent = "A vila arde. Um inimigo desconhecido bloqueia a única rota de fuga.";
+        run.lastEvent = CampaignEventText.Source("prologueThreat", null, null);
         return run;
     }
 
@@ -562,8 +561,7 @@ public static partial class MissionSimulation
         run.choosingRoute = false;
         run.awaitingRoomChoice = false;
         BeginBattle(run);
-        run.lastEvent = "ANDAR 1 • três " + WorldGenerationRules.EnemyFamilyName(run.enemyArchetype) +
-            " básicos bloqueiam a passagem.";
+        run.lastEvent = CampaignEventText.Source("guidedThreat", null, null, GameText.Arg("enemy", WorldGenerationRules.EnemyFamilyName(run.enemyArchetype)));
         return run;
     }
 
@@ -647,8 +645,8 @@ public static partial class MissionSimulation
         SpawnWave(run);
         MissionObjectiveRules.Initialize(run);
         ApplyPriorKnowledge(run);
-        run.lastEvent = "SETOR " + (run.objectiveStage + 1) + "/" + Math.Max(1, run.objectiveStageCount) + " • " +
-            MissionObjectiveRules.Briefing(run);
+        run.lastEvent = CampaignEventText.Source("sector", null, null, GameText.Arg("current", run.objectiveStage + 1),
+            GameText.Arg("total", Math.Max(1, run.objectiveStageCount)), GameText.Arg("briefing", MissionObjectiveRules.Briefing(run)));
     }
 
     public static CombatUnit Controlled(MissionRun run) => run.heroes.Find(h => h.id == run.controlledId && h.hp > 0 && TowerChallengeRules.IsDeployed(run, h));
@@ -710,7 +708,7 @@ public static partial class MissionSimulation
         if (!run.heroes.Exists(h => h.hp > 0))
         {
             run.phase = MissionPhase.Defeat;
-            run.lastEvent = "Equipe abatida. Retorne antes que os heróis em estado crítico percam a vida.";
+            run.lastEvent = CampaignEventText.Source("teamCritical", null, null);
             return;
         }
         CombatUnit leader = Controlled(run);
@@ -718,7 +716,7 @@ public static partial class MissionSimulation
         {
             leader = run.heroes.Find(h => h.hp > 0);
             run.controlledId = leader.id;
-            run.lastEvent = "Controle transferido para " + leader.name + ".";
+            run.lastEvent = CampaignEventText.Source("focusChanged", null, null, GameText.Arg("hero", leader.name));
         }
         foreach (CombatUnit hero in run.heroes) TryClaimNearbyMount(run, hero);
         ResolveInternalConflict(run, dt);
@@ -901,13 +899,13 @@ public static partial class MissionSimulation
         if (DailyDungeonRules.AllowsVoluntaryExit(run) && run.order == SquadOrder.Retreat && AllLivingHeroesNear(run, ExtractionX(run), ExtractionZ(run), 2.5f))
         {
             run.phase = MissionPhase.Retreated;
-            run.lastEvent = "A equipe obedeceu à ordem de recuo e alcançou a extração.";
+            run.lastEvent = CampaignEventText.Source("retreat", null, null);
             return;
         }
         if (!run.heroes.Exists(h => h.hp > 0))
         {
             run.phase = MissionPhase.Defeat;
-            run.lastEvent = "Equipe abatida. Retorne antes que os heróis em estado crítico percam a vida.";
+            run.lastEvent = CampaignEventText.Source("teamCriticalAgain", null, null);
             return;
         }
         if (DailyDungeonRules.IsGathering(run))
@@ -930,12 +928,12 @@ public static partial class MissionSimulation
         if (objectiveOutcome == MissionObjectiveOutcome.Failed)
         {
             run.phase = MissionPhase.Defeat;
-            run.lastEvent = MissionObjectiveRules.Name(run.objectiveType) + " falhou. A equipe foi retirada sob pressão.";
+            run.lastEvent = CampaignEventText.Source("objectiveFailed", null, null, GameText.Arg("objective", MissionObjectiveRules.Name(run.objectiveType)));
             return;
         }
         if (objectiveOutcome == MissionObjectiveOutcome.Completed && !MissionObjectiveRules.RequiresEnemyElimination(run.objectiveType))
         {
-            run.lastEvent = MissionObjectiveRules.Name(run.objectiveType) + " concluída.";
+            run.lastEvent = CampaignEventText.Source("objectiveWon", null, null, GameText.Arg("objective", MissionObjectiveRules.Name(run.objectiveType)));
             TowerRules.CompleteBattle(run);
             return;
         }
@@ -952,7 +950,7 @@ public static partial class MissionSimulation
                 run.wave++;
                 run.intermission = 3;
                 foreach (CombatUnit hero in run.heroes) if (hero.hp > 0) hero.hp = Math.Min(hero.maxHp, hero.hp + 8);
-                run.lastEvent = "Onda vencida. +8 HP para os ativos; reforços chegando em 3 segundos.";
+                run.lastEvent = CampaignEventText.Source("waveHeal", null, null);
             }
         }
         else if (!MissionObjectiveRules.RequiresEnemyElimination(run.objectiveType) &&
@@ -964,7 +962,7 @@ public static partial class MissionSimulation
             run.totalWaves = Math.Max(run.totalWaves, run.wave);
             run.intermission = 3;
             run.enemyBehaviorRevealed = true;
-            run.lastEvent = "Sinais hostis confirmados: reforços entrarão em 3 segundos.";
+            run.lastEvent = CampaignEventText.Source("reinforcements", null, null);
         }
     }
 
@@ -972,7 +970,7 @@ public static partial class MissionSimulation
     {
         if (run != null && run.phase == MissionPhase.Active && !DailyDungeonRules.AllowsVoluntaryExit(run) && !force)
         {
-            run.lastEvent = "A conexão da Torre está selada: a equipe só retorna ao concluir ou cair.";
+            run.lastEvent = CampaignEventText.Source("towerSealed", null, null);
             return;
         }
         if (run != null && run.phase == MissionPhase.Active)
@@ -994,10 +992,10 @@ public static partial class MissionSimulation
             run.phase = MissionPhase.Retreated;
             run.choosingRoute = false;
             run.awaitingRoomChoice = false;
-            run.lastEvent = DailyDungeonRules.IsGathering(run) ?
-                "Saída confirmada: " + run.dailyMaterialDelivered + " carga(s) já entregues ao portal foram preservadas" +
-                (carried > 0 ? "; " + carried + " carga(s) ainda carregadas ficaram na dungeon." : ".") :
-                "Saída de teste confirmada. A missão foi encerrada sem conclusão.";
+            run.lastEvent = DailyDungeonRules.IsGathering(run) ? CampaignEventText.Source("dailyExit", null, null,
+                GameText.Arg("delivered", run.dailyMaterialDelivered), GameText.Arg("event", carried > 0 ?
+                    CampaignEventText.Source("cargoLeft", null, null, GameText.Arg("count", carried)) : ".")) :
+                CampaignEventText.Source("testExit");
         }
     }
 

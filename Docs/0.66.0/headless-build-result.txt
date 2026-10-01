@@ -1,0 +1,9 @@
+Candidate only — acceptance gate failed.
+Succeeded
+Errors: 0
+Warnings: 2
+Bytes: 306643559
+Duration: 00:01:01.5875041
+Warning root cause in both scenes: -nographics provides no GfxDevice to update sky ambient/reflection probes.
+Not suppressed. Does not meet the required zero-warning release gate.
+Host guard run: HostChecks/20261001-100910-InfiniteGachaBuild-BuildWindowsBatch

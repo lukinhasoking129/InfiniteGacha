@@ -98,10 +98,8 @@ public static partial class MissionSimulation
         run.enemyLeaderId = leader == null ? null : leader.id;
         run.enemyOrder = SquadOrder.Advance;
         run.nextEnemyCommandAt = run.elapsed + 2.5f;
-        run.lastEvent = (run.isTutorial ? "PRIMEIRO COMBATE" : run.isTutorialFirstFloor ? "ANDAR 1 • PROVA GUIADA" : TowerRules.RoomName(run.currentRoomType)) + " • " + BattlefieldRules.Name(run.battlefield) +
-            " • onda " + run.wave + "/" + run.totalWaves + ": " +
-            (run.wave == 2 ? "inimigos nos flancos!" :
-            run.currentRoomType == TowerRoomType.Boss && run.wave == run.totalWaves ? "o Guardião entrou em campo!" : "defenda sua formação.");
+        run.lastEvent = CampaignEventText.Source("encounter", null, null, GameText.Arg("encounter", (run.isTutorial ? "PRIMEIRO COMBATE" : run.isTutorialFirstFloor ? "ANDAR 1 • PROVA GUIADA" : TowerRules.RoomName(run.currentRoomType))), GameText.Arg("terrain", BattlefieldRules.Name(run.battlefield)), GameText.Arg("wave", run.wave), GameText.Arg("totalWaves", run.totalWaves), GameText.Arg("tactic", (run.wave == 2 ? "inimigos nos flancos!" :
+            run.currentRoomType == TowerRoomType.Boss && run.wave == run.totalWaves ? "o Guardião entrou em campo!" : "defenda sua formação.")));
     }
 
     static int EarlyFloorAttack(MissionRun run, int attack)

@@ -90,7 +90,7 @@ public static class ExplorationDungeonRules
             RankedMaterialRules.MaterialLabel(AdvancementStoneFor(milestone)) + " e " + GemReward(milestone) + " gemas.";
         run.knownInformation = run.missionMapName + " • EXPEDIÇÃO ÚNICA\nOBJETIVO • " + run.primaryObjectiveText +
             "\nAMEAÇA • inimigos ativos protegem materiais raros.\nRETIRADA • indisponível após a entrada.\nRECOMPENSA • " + run.rewardPreviewText;
-        run.lastEvent = "A dungeon de exploração abriu. Os guardiões já perceberam a equipe.";
+        run.lastEvent = CampaignEventText.Source("explorationOpen");
         run.dailyResources = new List<DailyResourceState>();
         for (int i = 0; i < run.dailyMaterialTarget; i++)
         {

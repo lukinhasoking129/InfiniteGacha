@@ -25,7 +25,7 @@ public static partial class MissionSimulation
         victim.bleeding = true;
         if (run.featRulesVersion > 0 && victim.feat != null) victim.feat.bled = true;
         victim.bleedPulse = 0;
-        run.lastEvent = victim.name + " está sangrando; a hemorragia continuará até ser estabilizada.";
+        run.lastEvent = CampaignEventText.Source("bleeding", null, null, GameText.Arg("hero", victim.name));
     }
 
     static void EnterNearDeath(MissionRun run, CombatUnit victim, int overkill)
@@ -45,7 +45,7 @@ public static partial class MissionSimulation
             }
             victim.dead = true;
             victim.bleeding = false;
-            run.lastEvent = victim.name + " morreu imediatamente devido aos ferimentos.";
+            run.lastEvent = CampaignEventText.Source("fatalWound", null, null, GameText.Arg("hero", victim.name));
             GameEventBus.Publish(new HeroDied(run.floor, victim.id));
             return;
         }
@@ -55,7 +55,7 @@ public static partial class MissionSimulation
         if (MortalityRules.Enabled(run)) victim.crisisMoments++;
         victim.bleeding = true;
         victim.bleedOutTime = Math.Max(16f, 38f - run.floor * 0.16f - overkill * 0.15f);
-        run.lastEvent = victim.name + " caiu em estado de quase-morte; restam " + (int)victim.bleedOutTime + "s para encerrar a missão.";
+        run.lastEvent = CampaignEventText.Source("criticalCondition", null, null, GameText.Arg("hero", victim.name), GameText.Arg("seconds", (int)victim.bleedOutTime));
         GameEventBus.Publish(new HeroNearDeath(run.floor, victim.id));
     }
 
@@ -72,7 +72,7 @@ public static partial class MissionSimulation
         if (desired == run.formation) return;
         run.formation = desired;
         run.leaderFormationChanges++;
-        run.lastEvent = leader.name + " adaptou a formação para " + FormationName(desired) + " sem alterar a ordem do Mestre.";
+        run.lastEvent = CampaignEventText.Source("leaderFormation", null, null, GameText.Arg("hero", leader.name), GameText.Arg("formation", FormationName(desired)));
     }
 
     public static void TryApplyCombatInjury(MissionRun run, CombatUnit victim, int damage)
@@ -98,8 +98,7 @@ public static partial class MissionSimulation
             victim.crisisMoments++;
             MortalityRules.EnforceInjury(run, victim);
         }
-        run.lastEvent = victim.name + " sofreu " + CombatInjuryName(victim.combatInjury).ToLowerInvariant() +
-            ". " + CombatInjuryEffect(victim.combatInjury);
+        run.lastEvent = CampaignEventText.Source("combatInjury", null, null, GameText.Arg("hero", victim.name), GameText.Arg("injury", CombatInjuryName(victim.combatInjury).ToLowerInvariant()), GameText.Arg("effect", CombatInjuryEffect(victim.combatInjury)));
     }
 
     public static string CombatInjuryName(CombatInjury injury)

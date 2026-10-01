@@ -101,7 +101,7 @@ public static class TutorialRules
         {
             save.tutorialStage = (int)TutorialStage.BurningVillage;
             save.tutorialCompleted = false;
-            save.nexusEventText = "Isel detectou uma vida em meio às ruínas de " + settlement + ".";
+            save.nexusEventText = CampaignEventText.Source("lifeFound", null, null, GameText.Arg("place", settlement));
         }
     }
 
@@ -167,7 +167,7 @@ public static class TutorialRules
             HeroSkillRules.AddAbility(hero, "Fundamentos de " + hero.profession, "Conhecimento", hero.profession);
         save.tutorialAdvancedHeroId = hero.instanceId;
         save.tutorialStage = (int)TutorialStage.PartyFormation;
-        save.nexusEventText = "Isel: " + hero.displayName + " respondeu à invocação avançada. Agora forme a equipe.";
+        save.nexusEventText = CampaignEventText.Source("advancedHero", null, null, GameText.Arg("hero", hero.displayName));
         GameEventBus.Publish(new TutorialStepCompleted(TutorialStage.AdvancedSummon));
     }
 
@@ -179,8 +179,7 @@ public static class TutorialRules
         if (survivor == null || advanced == null || !save.partyHeroIds.Contains(survivor.instanceId) ||
             !save.partyHeroIds.Contains(advanced.instanceId)) return false;
         save.tutorialStage = (int)TutorialStage.FirstTowerFloor;
-        save.nexusEventText = "Isel: formação confirmada. Cinco " + WorldGenerationRules.EnemyFamilyName(save.worldEnemyArchetype) +
-            " aguardam no primeiro andar.";
+        save.nexusEventText = CampaignEventText.Source("partyConfirmed", null, null, GameText.Arg("enemy", WorldGenerationRules.EnemyFamilyName(save.worldEnemyArchetype)));
         GameEventBus.Publish(new TutorialStepCompleted(TutorialStage.PartyFormation));
         return true;
     }
@@ -219,9 +218,9 @@ public static class TutorialRules
         if (!run.isTutorialReplay)
         {
             run.gemsCollected += AdvancedSummonGift;
-            run.lastEvent = "O último agressor caiu. Isel abriu o portal do Nexus e separou 500 gemas para uma invocação avançada.";
+            run.lastEvent = CampaignEventText.Source("prologueResolved", null, null);
         }
-        else run.lastEvent = "O último agressor caiu. O registro do prólogo foi encerrado sem novas recompensas.";
+        else run.lastEvent = CampaignEventText.Source("prologueArchive", null, null);
     }
 
     public static void CompleteFirstFloor(MissionRun run)
@@ -235,14 +234,14 @@ public static class TutorialRules
         run.gemsCollected += 25;
         run.materialsCollected += 6;
         MissionSimulation.DetermineMvp(run);
-        run.lastEvent = "Os três inimigos foram derrotados. Andar 1 concluído. " + MissionSimulation.MvpText(run);
+        run.lastEvent = CampaignEventText.Source("guidedResolved", null, null, GameText.Arg("mvp", MissionSimulation.MvpText(run)));
     }
 
     public static void RecordFirstFloor(GameSaveData save)
     {
         if (save == null || Stage(save) != TutorialStage.FirstTowerFloor) return;
         save.tutorialStage = (int)TutorialStage.Synthesis;
-        save.nexusEventText = "Isel: o primeiro andar foi registrado. Agora aprenda a Síntese no Nexus.";
+        save.nexusEventText = CampaignEventText.Source("synthesisLesson", null, null);
         GameEventBus.Publish(new TutorialStepCompleted(TutorialStage.FirstTowerFloor));
     }
 
@@ -252,8 +251,7 @@ public static class TutorialRules
         save.tutorialStage = (int)TutorialStage.Completed;
         save.tutorialCompleted = true;
         save.tutorialFlowVersion = CurrentVersion;
-        save.nexusEventText = "Isel: síntese concluída. " + receiver.displayName +
-            " carrega parte do caminho de " + donor.displayName + ". O treinamento terminou.";
+        save.nexusEventText = CampaignEventText.Source("synthesisResolved", null, null, GameText.Arg("hero", receiver.displayName), GameText.Arg("donor", donor.displayName));
         GameEventBus.Publish(new TutorialStepCompleted(TutorialStage.Synthesis));
     }
 }

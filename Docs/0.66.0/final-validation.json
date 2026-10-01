@@ -1,0 +1,64 @@
+{
+  "version": "0.66.0",
+  "date": "2026-10-01",
+  "domain": {
+    "passed": true,
+    "methods": 31,
+    "newChecks": 633,
+    "legacyMainChecks": 505,
+    "report": "guarded-suite-20261001-094909.json",
+    "note": "Domain entries all pass; original build entry was guarded interruption, later accepted run referenced below."
+  },
+  "ui": {
+    "passed": true,
+    "checks": 467,
+    "pngCount": 52,
+    "captures": "Captures-20261001-133528",
+    "sizes": [
+      "1366x768",
+      "1920x1080",
+      "2340x1080",
+      "2520x1080"
+    ],
+    "guard": "HostChecks/20261001-103452-V066PlayModeChecks-RunBatch/result.json",
+    "scope": "New demand warnings, action routing and controls only; mouse/touch pointers simulated on Windows."
+  },
+  "build": {
+    "passed": true,
+    "errors": 0,
+    "warnings": 0,
+    "bytes": 306906719,
+    "guard": "HostChecks/20261001-101410-InfiniteGachaBuild-BuildWindowsBatch/result.json",
+    "runtimeChangedAfterBuild": false
+  },
+  "economy": {
+    "passed": true,
+    "checks": 57349,
+    "seconds": 98.4261145,
+    "report": "../Economy/v0.66.0/result.json"
+  },
+  "golden": {
+    "unchanged": true,
+    "floors": [
+      1,
+      2,
+      5,
+      10,
+      20
+    ],
+    "regenerated": false
+  },
+  "save": {
+    "schema": 46,
+    "personalSaveWritten": false,
+    "personalBackupWritten": false,
+    "sha256BeforeAndAfter": "00BFB02B578063CEE087C005D0965F25B3E28E107DD2D1AA44AB4ADF2AC35D2A"
+  },
+  "limits": {
+    "android": "não validado em dispositivo",
+    "ios": "não validado em dispositivo",
+    "fps": "não medido",
+    "gcPerFrame": "não medido",
+    "en": "revisão humana pendente"
+  }
+}

@@ -1,0 +1,1191 @@
+{
+  "schemaVersion": 1,
+  "locale": "pt-BR",
+  "entries": [
+    { "key": "demand66.cityFallback", "text": "a cidade" },
+    {
+      "key": "demand66.rest",
+      "text": "DESCANSO • Fadiga: {fatigue}/25 ou menos; pressão mental: {pressure}/{target} ou menos."
+    },
+    {
+      "key": "demand66.restAction",
+      "text": "Use DESCANSAR em Preparar. Pode exigir vários dias; pressão mental = estresse + metade do trauma."
+    },
+    {
+      "key": "demand66.training",
+      "text": "TREINO • Sessões: {current}/{target}. Faltam {remaining}."
+    },
+    {
+      "key": "demand66.trainingAction",
+      "text": "Abra o Campo de Treino, selecione este herói e conclua sessões. Só sessões concluídas contam; preparo físico leva tempo."
+    },
+    {
+      "key": "demand66.trust",
+      "text": "CONFIANÇA • Opinião sobre o Mestre: {current}/{target}."
+    },
+    {
+      "key": "demand66.trustAction",
+      "text": "Ofereça um presente compatível na Loja de Combate: se aceito, melhora a opinião. Ordens aprovadas também ajudam; ferimentos graves e luto podem piorá-la."
+    },
+    {
+      "key": "demand66.rival",
+      "text": "RIVAL • {hero} recusa lutar com {rival}. Rival vivo: {current}/0 exigido."
+    },
+    {
+      "key": "demand66.rivalAction",
+      "text": "Separe-os para evitar confrontos. Pela regra atual, isso não encerra esta recusa: ela só termina quando o rival deixa de estar vivo no inventário. Síntese é irreversível."
+    },
+    {
+      "key": "demand66.rivalMissing",
+      "text": "rival registrado (não encontrado)"
+    },
+    {
+      "key": "demand66.unknown",
+      "text": "RECUSA • Exigência antiga sem tipo reconhecido; progresso e alvo não registrados."
+    },
+    {
+      "key": "demand66.unknownAction",
+      "text": "Consulte os detalhes e o registro do herói; não há dados suficientes para recomendar uma ação específica."
+    },
+    {
+      "key": "demand66.locked",
+      "text": "{team} • FORA DE CONTROLE\n{demands}"
+    },
+    {
+      "key": "demand66.allRefused",
+      "text": "{team} ficou FORA DE CONTROLE no andar {floor}: todos recusaram.\n{demands}"
+    },
+    {
+      "key": "demand66.partial",
+      "text": "RECUSAS\n{demands}\nA missão seguirá com {count} integrante(s)."
+    },
+    {
+      "key": "demand66.missing",
+      "text": "Nenhuma exigência específica foi preservada neste registro antigo. Consulte os heróis rebeldes."
+    },
+    {
+      "key": "demand66.team",
+      "text": "Equipe"
+    },
+    {
+      "key": "demand66.control",
+      "text": "CONTROLE • cadeia de comando funcional"
+    },
+    {
+      "key": "demand66.help",
+      "text": "COMO RESOLVER"
+    },
+    {
+      "key": "demand66.title",
+      "text": "{hero} • EXIGÊNCIA"
+    },
+    {
+      "key": "demand66.action",
+      "text": "ABRIR AÇÃO RECOMENDADA"
+    },
+    {
+      "key": "demand66.close",
+      "text": "VOLTAR"
+    },
+    {
+      "key": "demand66.buildTraining",
+      "text": "Construa um Campo de Treino para concluir sessões."
+    },
+    {
+      "key": "demand66.teamHelp",
+      "text": "VER EXIGÊNCIAS"
+    },
+    {
+      "key": "demand66.warning",
+      "text": "RECUSAS PENDENTES • {count}"
+    },
+    {
+      "key": "campaign66.specialFailure.source",
+      "text": "A missão especial falhou. O vínculo da Estátua das Deusas Gêmeas consumiu todos os integrantes enviados."
+    },
+    {
+      "key": "campaign66.specialFailure.display",
+      "text": "DERROTA • Andar {floor}. O vínculo da missão especial encerrou a vida de todos os heróis enviados."
+    },
+    {
+      "key": "campaign66.memorial.source",
+      "text": "O memorial de {hero} foi registrado no Centro da Cidade."
+    },
+    {
+      "key": "campaign66.memorial.display",
+      "text": "LUTO • {hero} morreu no andar {floor}. Sua memória foi registrada; consulte o Salão de Memórias."
+    },
+    {
+      "key": "campaign66.tutorialReward.source",
+      "text": "Isel: o sobrevivente foi salvo. Entreguei 500 gemas; use-as na Invocação Avançada."
+    },
+    {
+      "key": "campaign66.tutorialReward.display",
+      "text": "RETORNO • O sobrevivente chegou à Sala de Espera. As 500 gemas foram entregues: abra Invocar e escolha o Altar Avançado."
+    },
+    {
+      "key": "campaign66.silent.source",
+      "text": "O Nexus permaneceu silencioso."
+    },
+    {
+      "key": "campaign66.silent.display",
+      "text": "DESCANSO • A Sala de Espera está silenciosa; nenhum herói vivo participou dos eventos do dia."
+    },
+    {
+      "key": "campaign66.found.source",
+      "text": "{hero} encontrou {count} material(is) nos depósitos antigos."
+    },
+    {
+      "key": "campaign66.found.display",
+      "text": "ACHADO • {hero} recuperou {count} materiais nos depósitos antigos. Eles já estão no estoque da base."
+    },
+    {
+      "key": "campaign66.meal.source",
+      "text": "{hero} fez uma boa refeição: moral +{amount} e estresse reduzido."
+    },
+    {
+      "key": "campaign66.meal.display",
+      "text": "RECUPERAÇÃO • {hero} fez uma boa refeição. Moral +{amount}; estresse −{amount}, respeitando os limites."
+    },
+    {
+      "key": "campaign66.bond.source",
+      "text": "{hero} e {other} compartilharam histórias nas estalagens e ficaram mais próximos."
+    },
+    {
+      "key": "campaign66.bond.display",
+      "text": "VÍNCULO • {hero} e {other} conversaram no dormitório. A convivência fortaleceu a afinidade entre os dois."
+    },
+    {
+      "key": "campaign66.argument.source",
+      "text": "{hero} e {other} discutiram durante o treino."
+    },
+    {
+      "key": "campaign66.argument.display",
+      "text": "CONFLITO • {hero} e {other} discutiram no treino. A rivalidade cresceu e ambos perderam 2 de moral."
+    },
+    {
+      "key": "campaign66.restDay.source",
+      "text": "Dia {day}: recuperação de {days} dia(s). {event}{extra}"
+    },
+    {
+      "key": "campaign66.restDay.display",
+      "text": "DESCANSO • Dia {day}. Recuperação física equivalente a {days} dia(s); efeitos mentais aplicados.\n{event}{extra}"
+    },
+    {
+      "key": "campaign66.missionEntry.source",
+      "text": "{mode} andar {floor}/100 em {world}. O mapa e os encontros usam o mesmo registro; informações já descobertas começam reveladas.{notice}"
+    },
+    {
+      "key": "campaign66.missionEntry.display",
+      "text": "TORRE • {world}, andar {floor}/100. Mapa e inimigos preservados; descobertas anteriores já estão visíveis.{notice}"
+    },
+    {
+      "key": "campaign66.brokenReserve.source",
+      "text": "{item} quebrou; {hero} usou a arma guardada."
+    },
+    {
+      "key": "campaign66.brokenReserve.display",
+      "text": "EQUIPAMENTO • {hero}: {item} quebrou. A arma guardada foi usada na missão."
+    },
+    {
+      "key": "campaign66.broken.source",
+      "text": "{item} quebrou durante a missão e precisa de manutenção."
+    },
+    {
+      "key": "campaign66.broken.display",
+      "text": "EQUIPAMENTO • {item} voltou quebrado. Faça manutenção na Instalação de Reforço."
+    },
+    {
+      "key": "campaign66.fury.source",
+      "text": "{hero} atacou um aliado em Fúria {count} vez(es). A ruptura deixou uma lesão mental persistente."
+    },
+    {
+      "key": "campaign66.fury.display",
+      "text": "CONFLITO • {hero} atacou um aliado {count} vez(es) em Fúria. A lesão mental permanece após o retorno."
+    },
+    {
+      "key": "campaign66.nearDeath.source",
+      "text": "{hero} foi retirado antes do esvaimento e teve o corpo restaurado no Nexus."
+    },
+    {
+      "key": "campaign66.nearDeath.display",
+      "text": "RECUPERAÇÃO • A missão terminou a tempo de salvar {hero} da quase-morte. O corpo foi restaurado na Sala de Espera."
+    },
+    {
+      "key": "campaign66.mount.source",
+      "text": "{hero} trouxe {mount} ao Nexus{detail}"
+    },
+    {
+      "key": "campaign66.mount.display",
+      "text": "MONTARIA • {hero} retornou com {mount}{detail}"
+    },
+    {
+      "key": "campaign66.trauma.source",
+      "text": "{hero} retornou com {state}; isso não desaparece com uma única noite de descanso."
+    },
+    {
+      "key": "campaign66.trauma.display",
+      "text": "TRAUMA • {hero} voltou com {state}. Um único descanso não remove essa consequência mental."
+    },
+    {
+      "key": "campaign66.injury.source",
+      "text": "{hero} sofreu {injury} durante a missão, mas o Nexus restaurou seu corpo no retorno."
+    },
+    {
+      "key": "campaign66.injury.display",
+      "text": "FERIMENTO • {hero} sofreu {injury}. A Sala de Espera restaurou o corpo no retorno; as consequências mentais são avaliadas separadamente."
+    },
+    {
+      "key": "campaign66.nameReveal.source",
+      "text": "A Sala de Espera reconheceu o Mestre. Seu nome verdadeiro foi revelado: {name}."
+    },
+    {
+      "key": "campaign66.nameReveal.display",
+      "text": "DESCOBERTA • A Sala de Espera reconheceu o Mestre. Seu nome foi revelado: {name}."
+    },
+    {
+      "key": "campaign66.clue.source",
+      "text": " Pista do próximo andar: {clue}"
+    },
+    {
+      "key": "campaign66.clue.display",
+      "text": "PISTA • Próximo andar: {clue}"
+    },
+    {
+      "key": "campaign66.prologueReplay.source",
+      "text": "Prólogo revisto. O registro foi fechado sem repetir recompensas."
+    },
+    {
+      "key": "campaign66.prologueReplay.display",
+      "text": "REGISTRO • Prólogo revisto; nenhuma recompensa de primeira conclusão foi repetida."
+    },
+    {
+      "key": "campaign66.prologueWin.source",
+      "text": "A vila caiu, mas o sobrevivente alcançou o Nexus. Isel entregou +{gems} gemas para a Invocação Avançada e +{xp} XP.{consequences}"
+    },
+    {
+      "key": "campaign66.prologueWin.display",
+      "text": "RETORNO • A vila caiu, mas o sobrevivente chegou à Sala de Espera. Recebido: {gems} gemas para o Altar Avançado e {xp} EXP.\n{consequences}"
+    },
+    {
+      "key": "campaign66.guidedWin.source",
+      "text": "Andar 1/100 concluído! {mvp} +{gems} gemas, +{materials} materiais e +{xp} XP.{consequences} Isel aguarda no Nexus para ensinar Síntese."
+    },
+    {
+      "key": "campaign66.guidedWin.display",
+      "text": "VITÓRIA • Andar 1 concluído. {mvp}\nRecebido: {gems} gemas, {materials} materiais e {xp} EXP. Próximo passo: aprender Síntese na Sala de Espera.\n{consequences}"
+    },
+    {
+      "key": "campaign66.explorationWin.source",
+      "text": "Dungeon de exploração concluída para sempre! +{gems} gemas, +{gold} ouro, +{materials} materiais de construção, {loot}.{consequences}"
+    },
+    {
+      "key": "campaign66.explorationWin.display",
+      "text": "EXPLORAÇÃO • Marco concluído; não pode ser repetido. Recebido: {gems} gemas, {gold} ouro, {materials} materiais de construção e {loot}.\n{consequences}"
+    },
+    {
+      "key": "campaign66.explorationReturn.source",
+      "text": "Saída antecipada da exploração: cargas entregues preservadas — +{gold} ouro, +{materials} materiais e {loot}. O marco continua disponível.{consequences}"
+    },
+    {
+      "key": "campaign66.explorationReturn.display",
+      "text": "EXPLORAÇÃO • Retorno antecipado. Cargas entregues: {gold} ouro, {materials} materiais e {loot}. O marco continua disponível.\n{consequences}"
+    },
+    {
+      "key": "campaign66.explorationEmpty.source",
+      "text": "Saída da exploração sem cargas entregues; o marco continua disponível.{consequences}"
+    },
+    {
+      "key": "campaign66.explorationEmpty.display",
+      "text": "EXPLORAÇÃO • Nenhuma carga entregue. O marco permanece disponível.\n{consequences}"
+    },
+    {
+      "key": "campaign66.dailyWin.source",
+      "text": "Dungeon diária concluída! +{gems} gemas, +{gold} ouro, +{materials} materiais de construção e {loot}{meat}{consequences}"
+    },
+    {
+      "key": "campaign66.dailyWin.display",
+      "text": "COLETA • Dungeon diária concluída. Recebido: {gems} gemas, {gold} ouro, {materials} materiais de construção e {loot}{meat}\n{consequences}"
+    },
+    {
+      "key": "campaign66.dailyReturn.source",
+      "text": "Saída da dungeon: {count} carga(s) já entregues foram recebidas — +{gold} ouro, +{materials} materiais de construção e {loot}{meat} Cargas não entregues ficaram para trás.{consequences}"
+    },
+    {
+      "key": "campaign66.dailyReturn.display",
+      "text": "COLETA • Retorno com {count} cargas entregues: {gold} ouro, {materials} materiais e {loot}{meat} Cargas não entregues foram perdidas.\n{consequences}"
+    },
+    {
+      "key": "campaign66.dailyEmpty.source",
+      "text": "Saída da dungeon sem cargas entregues ao portal; nenhum material foi recebido.{consequences}"
+    },
+    {
+      "key": "campaign66.dailyEmpty.display",
+      "text": "COLETA • Nenhuma carga chegou ao portal. Nenhum material recebido.\n{consequences}"
+    },
+    {
+      "key": "campaign66.contractWin.source",
+      "text": "Missão diária concluída! +{gems} gemas, +{gold} ouro, +{materials} materiais e +{xp} XP-base.{consequences}"
+    },
+    {
+      "key": "campaign66.contractWin.display",
+      "text": "CONTRATO • Missão diária concluída. Recebido: {gems} gemas, {gold} ouro, {materials} materiais e {xp} EXP-base.\n{consequences}"
+    },
+    {
+      "key": "campaign66.floorWin.source",
+      "text": "Andar {floor}/100 concluído! {mvp} +{gems} gemas, +{gold} ouro, +{supplies} suprimentos{resources} e +{xp} XP-base por sobrevivente.{consequences}"
+    },
+    {
+      "key": "campaign66.floorWin.display",
+      "text": "VITÓRIA • Andar {floor}/100 concluído. {mvp}\nRecebido: {gems} gemas, {gold} ouro, {supplies} suprimentos{resources}; {xp} EXP-base por sobrevivente.\n{consequences}"
+    },
+    {
+      "key": "campaign66.return.source",
+      "text": "Retorno ao Nexus: +{gems} gemas, +{gold} ouro, +{supplies} suprimentos{resources}.{consequences}{elimination}"
+    },
+    {
+      "key": "campaign66.return.display",
+      "text": "RETORNO • Missão encerrada sem vitória. Recebido: {gems} gemas, {gold} ouro, {supplies} suprimentos{resources}.\n{consequences}{elimination}"
+    },
+    {
+      "key": "campaign66.dailyOpen.source",
+      "text": "Dungeon diária aberta. Colete depósitos e devolva cada carga ao portal."
+    },
+    {
+      "key": "campaign66.dailyOpen.display",
+      "text": "COLETA • Portal aberto. Recolha depósitos e entregue cada carga; sair não recolhe o que ficou no terreno."
+    },
+    {
+      "key": "campaign66.gather.source",
+      "text": "{hero} coletou {material} e está levando a carga ao portal."
+    },
+    {
+      "key": "campaign66.gather.display",
+      "text": "COLETA • {hero} recolheu {material}. Ainda precisa entregar a carga ao portal."
+    },
+    {
+      "key": "campaign66.deliver.source",
+      "text": "{hero} entregou uma carga ao Mestre: {current}/{target}."
+    },
+    {
+      "key": "campaign66.deliver.display",
+      "text": "ENTREGA • {hero} depositou uma carga no portal. Objetivo: {current}/{target}."
+    },
+    {
+      "key": "campaign66.guardians.source",
+      "text": "A coleta foi entregue, mas os guardiões da exploração ainda bloqueiam o portal."
+    },
+    {
+      "key": "campaign66.guardians.display",
+      "text": "EXPLORAÇÃO • Coleta entregue. Derrote os guardiões que ainda bloqueiam o portal."
+    },
+    {
+      "key": "campaign66.gatherWin.source",
+      "text": "Coleta concluída: {count} cargas de {material} atravessaram o portal."
+    },
+    {
+      "key": "campaign66.gatherWin.display",
+      "text": "COLETA CONCLUÍDA • {count} cargas de {material} foram entregues ao Mestre."
+    },
+    {
+      "key": "campaign66.contractOpen.source",
+      "text": "Contrato diário iniciado. Esta atividade é distinta da dungeon diária de coleta."
+    },
+    {
+      "key": "campaign66.contractOpen.display",
+      "text": "CONTRATO • Missão diária iniciada; cumpra seu objetivo. Não é a dungeon de coleta."
+    },
+    {
+      "key": "campaign66.explorationOpen.source",
+      "text": "A dungeon de exploração abriu. Os guardiões já perceberam a equipe."
+    },
+    {
+      "key": "campaign66.explorationOpen.display",
+      "text": "EXPLORAÇÃO • A equipe foi avistada pelos guardiões. Prepare-se para combate antes de recolher os materiais."
+    },
+    {
+      "key": "campaign66.lossControl.source",
+      "text": "{hero} perdeu o controle e avançou contra {target}."
+    },
+    {
+      "key": "campaign66.lossControl.display",
+      "text": "REAÇÃO • {hero} perdeu o controle e avançou contra {target}."
+    },
+    {
+      "key": "campaign66.friendlyFury.source",
+      "text": "{hero} entrou em FÚRIA e atacou {target} por hostilidade interna ({damage} dano)."
+    },
+    {
+      "key": "campaign66.friendlyFury.display",
+      "text": "FÚRIA • {hero} atacou {target}; dano causado: {damage}."
+    },
+    {
+      "key": "campaign66.orderRefused.source",
+      "text": "{hero} recusou a ordem de {order} e deixou os demais assumirem a linha de frente."
+    },
+    {
+      "key": "campaign66.orderRefused.display",
+      "text": "RECUSA • {hero} não aceitou a ordem de {order}. Os demais assumiram a frente."
+    },
+    {
+      "key": "campaign66.enemyOrder.source",
+      "text": "{commander} ordenou {order}{targetSuffix}."
+    },
+    {
+      "key": "campaign66.enemyOrder.display",
+      "text": "TÁTICA INIMIGA • {commander} ordenou {order}{targetSuffix}."
+    },
+    {
+      "key": "campaign66.berserkCrash.source",
+      "text": "{hero} saiu do Berserk e sofreu exaustão temporária."
+    },
+    {
+      "key": "campaign66.berserkCrash.display",
+      "text": "BERSERK • {hero}: efeito encerrado; exaustão temporária ativa."
+    },
+    {
+      "key": "campaign66.bleedOut.source",
+      "text": "{hero} morreu enquanto sua vida se esvaía."
+    },
+    {
+      "key": "campaign66.bleedOut.display",
+      "text": "MORTE • {hero} morreu por esvaimento."
+    },
+    {
+      "key": "campaign66.hemorrhage.source",
+      "text": "{hero} sucumbiu à hemorragia."
+    },
+    {
+      "key": "campaign66.hemorrhage.display",
+      "text": "MORTE • {hero} sucumbiu à hemorragia."
+    },
+    {
+      "key": "campaign66.berserkStart.source",
+      "text": "{hero} entrou em Berserk por {seconds}s."
+    },
+    {
+      "key": "campaign66.berserkStart.display",
+      "text": "BERSERK • {hero}: ativo por {seconds}s. A exaustão temporária virá depois."
+    },
+    {
+      "key": "campaign66.consumableBroken.source",
+      "text": "{hero} quebrou acidentalmente {item} durante o manuseio."
+    },
+    {
+      "key": "campaign66.consumableBroken.display",
+      "text": "CARGA • {hero} quebrou {item} no manuseio; a dose foi perdida."
+    },
+    {
+      "key": "campaign66.consumableUsed.source",
+      "text": "{hero} usou {item}."
+    },
+    {
+      "key": "campaign66.consumableUsed.display",
+      "text": "CONSUMÍVEL • {hero} usou {item}."
+    },
+    {
+      "key": "campaign66.aid.source",
+      "text": "{hero} socorreu {target}."
+    },
+    {
+      "key": "campaign66.aid.display",
+      "text": "SOCORRO • {hero} curou {target}."
+    },
+    {
+      "key": "campaign66.guardSkill.source",
+      "text": "{hero} protegeu aliados próximos por 4 segundos."
+    },
+    {
+      "key": "campaign66.guardSkill.display",
+      "text": "DEFESA • {hero} protegeu os aliados próximos por 4s."
+    },
+    {
+      "key": "campaign66.skillUsed.source",
+      "text": "{hero} usou {skill}."
+    },
+    {
+      "key": "campaign66.skillUsed.display",
+      "text": "HABILIDADE • {hero} usou {skill}."
+    },
+    {
+      "key": "campaign66.cargoBroken.source",
+      "text": "{hero} sofreu um impacto e {item} se quebrou na carga."
+    },
+    {
+      "key": "campaign66.cargoBroken.display",
+      "text": "CARGA • O impacto em {hero} quebrou {item}."
+    },
+    {
+      "key": "campaign66.unitDefeated.source",
+      "text": "{hero} foi derrotado."
+    },
+    {
+      "key": "campaign66.unitDefeated.display",
+      "text": "COMBATE • {hero} foi derrotado."
+    },
+    {
+      "key": "campaign66.bleeding.source",
+      "text": "{hero} está sangrando; a hemorragia continuará até ser estabilizada."
+    },
+    {
+      "key": "campaign66.bleeding.display",
+      "text": "HEMORRAGIA • {hero} está sangrando. Sem estabilização, a vida continuará caindo."
+    },
+    {
+      "key": "campaign66.fatalWound.source",
+      "text": "{hero} morreu imediatamente devido aos ferimentos."
+    },
+    {
+      "key": "campaign66.fatalWound.display",
+      "text": "MORTE • {hero} sofreu ferimentos imediatamente fatais."
+    },
+    {
+      "key": "campaign66.criticalCondition.source",
+      "text": "{hero} caiu em estado de quase-morte; restam {seconds}s para encerrar a missão."
+    },
+    {
+      "key": "campaign66.criticalCondition.display",
+      "text": "QUASE-MORTE • {hero}: restam {seconds}s. Encerre a missão a tempo para salvar sua vida."
+    },
+    {
+      "key": "campaign66.leaderFormation.source",
+      "text": "{hero} adaptou a formação para {formation} sem alterar a ordem do Mestre."
+    },
+    {
+      "key": "campaign66.leaderFormation.display",
+      "text": "LIDERANÇA • {hero} mudou a formação para {formation}; a ordem do Mestre foi preservada."
+    },
+    {
+      "key": "campaign66.combatInjury.source",
+      "text": "{hero} sofreu {injury}. {effect}"
+    },
+    {
+      "key": "campaign66.combatInjury.display",
+      "text": "LESÃO • {hero}: {injury}. {effect}"
+    },
+    {
+      "key": "campaign66.reserveDrawn.source",
+      "text": "{hero} teve a arma principal quebrada e sacou {weapon} da reserva."
+    },
+    {
+      "key": "campaign66.reserveDrawn.display",
+      "text": "ARMA • {hero} sacou {weapon} após perder a arma principal."
+    },
+    {
+      "key": "campaign66.brokenWeapon.source",
+      "text": "{hero} teve a arma quebrada e {response}"
+    },
+    {
+      "key": "campaign66.brokenWeapon.display",
+      "text": "ARMA • {hero} teve sua arma quebrada: {response}"
+    },
+    {
+      "key": "campaign66.prologueThreat.source",
+      "text": "A vila arde. Um inimigo desconhecido bloqueia a única rota de fuga."
+    },
+    {
+      "key": "campaign66.prologueThreat.display",
+      "text": "FUGA • A vila arde. Um agressor desconhecido bloqueia a única saída."
+    },
+    {
+      "key": "campaign66.guidedThreat.source",
+      "text": "ANDAR 1 • três {enemy} básicos bloqueiam a passagem."
+    },
+    {
+      "key": "campaign66.guidedThreat.display",
+      "text": "ANDAR 1 • Derrote os três {enemy} que bloqueiam a passagem."
+    },
+    {
+      "key": "campaign66.teamCritical.source",
+      "text": "Equipe abatida. Retorne antes que os heróis em estado crítico percam a vida."
+    },
+    {
+      "key": "campaign66.teamCritical.display",
+      "text": "EQUIPE ABATIDA • Retorne imediatamente; heróis em quase-morte ainda podem morrer."
+    },
+    {
+      "key": "campaign66.focusChanged.source",
+      "text": "Controle transferido para {hero}."
+    },
+    {
+      "key": "campaign66.focusChanged.display",
+      "text": "CONTROLE • Agora o foco é {hero}."
+    },
+    {
+      "key": "campaign66.retreat.source",
+      "text": "A equipe obedeceu à ordem de recuo e alcançou a extração."
+    },
+    {
+      "key": "campaign66.retreat.display",
+      "text": "RETIRADA • A equipe obedeceu ao recuo e alcançou a extração."
+    },
+    {
+      "key": "campaign66.teamCriticalAgain.source",
+      "text": "Equipe abatida. Retorne antes que os heróis em estado crítico percam a vida."
+    },
+    {
+      "key": "campaign66.teamCriticalAgain.display",
+      "text": "EQUIPE ABATIDA • Retorne imediatamente; heróis em quase-morte ainda podem morrer."
+    },
+    {
+      "key": "campaign66.objectiveFailed.source",
+      "text": "{objective} falhou. A equipe foi retirada sob pressão."
+    },
+    {
+      "key": "campaign66.objectiveFailed.display",
+      "text": "DERROTA • Objetivo {objective} falhou. A equipe foi retirada sob pressão."
+    },
+    {
+      "key": "campaign66.objectiveWon.source",
+      "text": "{objective} concluída."
+    },
+    {
+      "key": "campaign66.objectiveWon.display",
+      "text": "VITÓRIA • Objetivo {objective} concluído."
+    },
+    {
+      "key": "campaign66.waveHeal.source",
+      "text": "Onda vencida. +8 HP para os ativos; reforços chegando em 3 segundos."
+    },
+    {
+      "key": "campaign66.waveHeal.display",
+      "text": "ONDA VENCIDA • Ativos recuperaram 8 HP. Reforços em 3s."
+    },
+    {
+      "key": "campaign66.reinforcements.source",
+      "text": "Sinais hostis confirmados: reforços entrarão em 3 segundos."
+    },
+    {
+      "key": "campaign66.reinforcements.display",
+      "text": "REFORÇOS • Inimigos adicionais chegarão em 3s."
+    },
+    {
+      "key": "campaign66.towerSealed.source",
+      "text": "A conexão da Torre está selada: a equipe só retorna ao concluir ou cair."
+    },
+    {
+      "key": "campaign66.towerSealed.display",
+      "text": "TORRE SELADA • Não há retirada voluntária. A equipe só volta ao concluir ou cair."
+    },
+    {
+      "key": "campaign66.encounter.source",
+      "text": "{encounter} • {terrain} • onda {wave}/{totalWaves}: {tactic}"
+    },
+    {
+      "key": "campaign66.encounter.display",
+      "text": "ENCONTRO • {encounter}, {terrain}. Onda {wave}/{totalWaves}: {tactic}"
+    },
+    {
+      "key": "campaign66.trap.source",
+      "text": "ARMADILHA REVELADA • {trap}. A equipe sofreu dano leve."
+    },
+    {
+      "key": "campaign66.trap.display",
+      "text": "ARMADILHA • {trap}. A equipe recebeu dano leve."
+    },
+    {
+      "key": "campaign66.bridgeReinforcement.source",
+      "text": "A ponte resistiu. A cavalaria atravessou ao som do último sino e rompeu a horda diante de Valemural."
+    },
+    {
+      "key": "campaign66.bridgeReinforcement.display",
+      "text": "REFORÇOS • A ponte resistiu. A cavalaria cruzou e rompeu a horda diante de {city}."
+    },
+    {
+      "key": "campaign66.room.source",
+      "text": "{room}: {description}"
+    },
+    {
+      "key": "campaign66.room.display",
+      "text": "{room} • {description}"
+    },
+    {
+      "key": "campaign66.floorComplete.source",
+      "text": "{conclusion}Andar concluído; {reward}. {optional} {mvp}"
+    },
+    {
+      "key": "campaign66.floorComplete.display",
+      "text": "VITÓRIA • {conclusion}Andar concluído: {reward}. {optional} {mvp}"
+    },
+    {
+      "key": "campaign66.territoryComplete.source",
+      "text": "{conclusion}Andar contínuo concluído; {reward}. {optional} {mvp}"
+    },
+    {
+      "key": "campaign66.territoryComplete.display",
+      "text": "VITÓRIA • {conclusion}Território concluído: {reward}. {optional} {mvp}"
+    },
+    {
+      "key": "campaign66.lifeFound.source",
+      "text": "Isel detectou uma vida em meio às ruínas de {place}."
+    },
+    {
+      "key": "campaign66.lifeFound.display",
+      "text": "DESCOBERTA • Uma vida foi detectada nas ruínas de {place}."
+    },
+    {
+      "key": "campaign66.advancedHero.source",
+      "text": "Isel: {hero} respondeu à invocação avançada. Agora forme a equipe."
+    },
+    {
+      "key": "campaign66.advancedHero.display",
+      "text": "INVOCAÇÃO • {hero} chegou pelo Altar Avançado. Próximo passo: montar a equipe."
+    },
+    {
+      "key": "campaign66.partyConfirmed.source",
+      "text": "Isel: formação confirmada. Cinco {enemy} aguardam no primeiro andar."
+    },
+    {
+      "key": "campaign66.partyConfirmed.display",
+      "text": "EQUIPE CONFIRMADA • Cinco {enemy} aguardam no primeiro andar."
+    },
+    {
+      "key": "campaign66.prologueResolved.source",
+      "text": "O último agressor caiu. Isel abriu o portal do Nexus e separou 500 gemas para uma invocação avançada."
+    },
+    {
+      "key": "campaign66.prologueResolved.display",
+      "text": "PRÓLOGO CONCLUÍDO • Portal aberto; 500 gemas reservadas para o Altar Avançado."
+    },
+    {
+      "key": "campaign66.prologueArchive.source",
+      "text": "O último agressor caiu. O registro do prólogo foi encerrado sem novas recompensas."
+    },
+    {
+      "key": "campaign66.prologueArchive.display",
+      "text": "REGISTRO • Prólogo encerrado sem novas recompensas."
+    },
+    {
+      "key": "campaign66.guidedResolved.source",
+      "text": "Os três inimigos foram derrotados. Andar 1 concluído. {mvp}"
+    },
+    {
+      "key": "campaign66.guidedResolved.display",
+      "text": "ANDAR 1 CONCLUÍDO • Os três inimigos caíram. {mvp}"
+    },
+    {
+      "key": "campaign66.synthesisLesson.source",
+      "text": "Isel: o primeiro andar foi registrado. Agora aprenda a Síntese no Nexus."
+    },
+    {
+      "key": "campaign66.synthesisLesson.display",
+      "text": "PRÓXIMO PASSO • Andar registrado. Aprenda Síntese na Sala de Espera."
+    },
+    {
+      "key": "campaign66.synthesisResolved.source",
+      "text": "Isel: síntese concluída. {hero} carrega parte do caminho de {donor}. O treinamento terminou."
+    },
+    {
+      "key": "campaign66.synthesisResolved.display",
+      "text": "SÍNTESE • {hero} herdou parte do caminho de {donor}. O tutorial foi concluído."
+    }
+    ,
+      {
+        "key": "campaign66.mountTrained.source",
+        "text": "{hero} assumiu {mount} e controla a montaria com segurança."
+      },
+      {
+        "key": "campaign66.mountTrained.display",
+        "text": "MONTARIA • {hero} assumiu {mount}. Hipismo garante controle seguro."
+      },
+      {
+        "key": "campaign66.mountUntrained.source",
+        "text": "{hero} montou {mount}, mas sem Hipismo seus movimentos e ataques ficaram imprecisos."
+      },
+      {
+        "key": "campaign66.mountUntrained.display",
+        "text": "MONTARIA • {hero} assumiu {mount} sem Hipismo: movimento e ataque sofrem penalidade."
+      },
+      {
+        "key": "campaign66.sector.source",
+        "text": "SETOR {current}/{total} • {briefing}"
+      },
+      {
+        "key": "campaign66.sector.display",
+        "text": "SETOR {current}/{total} • {briefing}"
+      },
+      {
+        "key": "campaign66.sectorUnlocked.source",
+        "text": "SETOR {current}/{total} LIBERADO • siga pelo mapa. {briefing}"
+      },
+      {
+        "key": "campaign66.sectorUnlocked.display",
+        "text": "PRÓXIMA FASE • Setor {current}/{total} liberado. {briefing}"
+      },
+      {
+        "key": "campaign66.dailyExit.source",
+        "text": "Saída confirmada: {delivered} carga(s) já entregues ao portal foram preservadas{event}"
+      },
+      {
+        "key": "campaign66.dailyExit.display",
+        "text": "RETORNO • {delivered} cargas entregues ao portal foram preservadas. {event}"
+      },
+      {
+        "key": "campaign66.cargoLeft.source",
+        "text": "; {count} carga(s) ainda carregadas ficaram na dungeon."
+      },
+      {
+        "key": "campaign66.cargoLeft.display",
+        "text": "{count} cargas não entregues ficaram na dungeon."
+      },
+      {
+        "key": "campaign66.testExit.source",
+        "text": "Saída de teste confirmada. A missão foi encerrada sem conclusão."
+      },
+      {
+        "key": "campaign66.testExit.display",
+        "text": "MODO DE TESTE • Saída confirmada sem concluir a missão."
+      },
+      {
+        "key": "campaign66.floorLog.source",
+        "text": "Entrada contínua no andar {floor}: {count} fase(s) do mesmo objetivo no mapa."
+      },
+      {
+        "key": "campaign66.floorLog.display",
+        "text": "ANDAR {floor} • {count} fases do mesmo objetivo, sem sair do mapa."
+      },
+      {
+        "key": "campaign66.legacyExpedition.source",
+        "text": "Expedição das Ruínas recuperada da v0.6."
+      },
+      {
+        "key": "campaign66.legacyExpedition.display",
+        "text": "REGISTRO RECUPERADO • Expedição antiga das Ruínas preservada."
+      },
+      {
+        "key": "campaign66.roomEntered.source",
+        "text": "Entrou em {room}."
+      },
+      {
+        "key": "campaign66.roomEntered.display",
+        "text": "EXPLORAÇÃO • Equipe entrou em {room}."
+      },
+      {
+        "key": "campaign66.roomCleared.source",
+        "text": "{room} vencida: {reward}. Escolha a próxima rota."
+      },
+      {
+        "key": "campaign66.roomCleared.display",
+        "text": "ROTA LIBERADA • {room} concluída. {reward}. Escolha a próxima passagem."
+      },
+      {
+        "key": "campaign66.sectorCleared.source",
+        "text": "Setor {current} concluído: {reward}."
+      },
+      {
+        "key": "campaign66.sectorCleared.display",
+        "text": "FASE CONCLUÍDA • Setor {current}: {reward}."
+      },
+      {
+        "key": "campaign66.baseLayout.source",
+        "text": "A Sala de Espera inicial foi reorganizada ao redor da praça central; construções personalizadas foram preservadas."
+      },
+      {
+        "key": "campaign66.baseLayout.display",
+        "text": "SALA DE ESPERA • Praça reorganizada. Suas construções personalizadas foram preservadas."
+      },
+      {
+        "key": "campaign66.baseCleanup.source",
+        "text": "{count} estrutura(s) antiga(s) foram desmontadas; estoques e gemas investidas foram devolvidos."
+      },
+      {
+        "key": "campaign66.baseCleanup.display",
+        "text": "BASE • {count} estruturas antigas desmontadas. Materiais e gemas investidos foram devolvidos."
+      },
+      {
+        "key": "campaign66.unknownMission.source",
+        "text": "A missão ainda não revelou todas as condições. Proteja sua equipe e observe o terreno."
+      },
+      {
+        "key": "campaign66.unknownMission.display",
+        "text": "RECONHECIMENTO • Condições ainda desconhecidas. Observe o terreno e proteja a equipe."
+      },
+      {
+        "key": "campaign66.saveGreeting.source",
+      "text": "O Nexus aguarda o retorno da equipe."
+      },
+      {
+        "key": "campaign66.saveGreeting.display",
+        "text": "SALA DE ESPERA • Escolha a próxima ação da equipe."
+      }
+    ,
+      {
+        "key": "campaign66.relicOffense.source",
+        "text": "Relíquia ofensiva escolhida: +2 FORÇA DE COMBATE nesta expedição e gemas encontradas."
+      },
+      {
+        "key": "campaign66.relicOffense.display",
+        "text": "RELÍQUIA • +2 de ataque nesta expedição. Gemas recolhidas."
+      },
+      {
+        "key": "campaign66.relicDefense.source",
+        "text": "Relíquia defensiva escolhida: +2 RESISTÊNCIA DE COMBATE nesta expedição e 1 suprimento."
+      },
+      {
+        "key": "campaign66.relicDefense.display",
+        "text": "RELÍQUIA • +2 de defesa nesta expedição e 1 suprimento recolhido."
+      },
+      {
+        "key": "campaign66.altarFind.source",
+        "text": "A equipe decifrou o altar instável e recuperou um grande depósito de gemas."
+      },
+      {
+        "key": "campaign66.altarFind.display",
+        "text": "ACHADO • Altar decifrado. Depósito de gemas recolhido."
+      },
+      {
+        "key": "campaign66.altarTrap.source",
+        "text": "O altar reagiu. A equipe escapou, mas todos os ativos perderam 12% da vida máxima."
+      },
+      {
+        "key": "campaign66.altarTrap.display",
+        "text": "ARMADILHA • Altar instável: cada herói ativo perdeu 12% da vida máxima."
+      },
+      {
+        "key": "campaign66.safeDetour.source",
+        "text": "A equipe contornou o perigo, recuperou 1 suprimento e 8% de vida."
+      },
+      {
+        "key": "campaign66.safeDetour.display",
+        "text": "ROTA SEGURA • Perigo contornado. +1 suprimento e 8% de vida recuperada."
+      },
+      {
+        "key": "campaign66.sanctuaryHeal.source",
+        "text": "O santuário restaurou 35% da vida máxima de todos os heróis ativos."
+      },
+      {
+        "key": "campaign66.sanctuaryHeal.display",
+        "text": "RECUPERAÇÃO • Santuário restaurou 35% da vida máxima de cada herói ativo."
+      },
+      {
+        "key": "campaign66.sanctuaryMeditate.source",
+        "text": "A equipe meditou: +2 INTELECTO DE COMBATE nesta expedição e 10% de vida recuperada."
+      },
+      {
+        "key": "campaign66.sanctuaryMeditate.display",
+        "text": "MEDITAÇÃO • +2 de foco nesta expedição e 10% de vida recuperada."
+      },
+      {
+        "key": "campaign66.survivorsHelped.source",
+        "text": "Os sobreviventes foram resgatados: +2 suprimentos, +1 essência, recuperação e afinidade adicional."
+      },
+      {
+        "key": "campaign66.survivorsHelped.display",
+        "text": "RESGATE • Sobreviventes salvos. +2 suprimentos, +1 essência, recuperação e afinidade."
+      },
+      {
+        "key": "campaign66.abandonedDepot.source",
+        "text": "A equipe priorizou o depósito abandonado e recolheu gemas."
+      },
+      {
+        "key": "campaign66.abandonedDepot.display",
+        "text": "EXPLORAÇÃO • Equipe priorizou o depósito abandonado e recolheu gemas."
+      },
+      {
+        "key": "campaign66.roomNoChoices.source",
+        "text": "Esta sala não possui escolhas."
+      },
+      {
+        "key": "campaign66.roomNoChoices.display",
+        "text": "EXPLORAÇÃO • Não há decisões disponíveis nesta sala."
+      }
+    ,
+      {
+        "key": "campaign66.adminUnavailable.source",
+        "text": "Mestre, os registros do Nexus estão indisponíveis."
+      },
+      {
+        "key": "campaign66.adminUnavailable.display",
+        "text": "REGISTROS • Sala de Espera indisponível no momento."
+      },
+      {
+        "key": "campaign66.adminPrologue.source",
+        "text": "Mestre, estou acompanhando o sobrevivente. A vila está em chamas e a identidade dos invasores continua oculta."
+      },
+      {
+        "key": "campaign66.adminPrologue.display",
+        "text": "PRÓLOGO • Acompanhe o sobrevivente na vila em chamas. Os invasores ainda não foram identificados."
+      },
+      {
+        "key": "campaign66.adminGuided.source",
+        "text": "Mestre, a equipe enfrenta três inimigos básicos no primeiro andar. Estou registrando o futuro MVP."
+      },
+      {
+        "key": "campaign66.adminGuided.display",
+        "text": "ANDAR 1 • Derrote os três inimigos básicos. O desempenho da equipe está sendo registrado."
+      },
+      {
+        "key": "campaign66.adminMourning.source",
+        "text": "Mestre… uma luz retornou à Deusa. O memorial de {hero} foi preservado."
+      },
+      {
+        "key": "campaign66.adminMourning.display",
+        "text": "LUTO • A memória de {hero} foi preservada. Consulte o Salão de Memórias."
+      },
+      {
+        "key": "campaign66.adminMission.source",
+        "text": "A conexão com a equipe permanece estável. Eu acompanharei cada sinal vindo da Torre."
+      },
+      {
+        "key": "campaign66.adminMission.display",
+        "text": "TORRE • Equipe em missão. Acompanhe os sinais e o objetivo atual."
+      },
+      {
+        "key": "campaign66.adminFirstSummon.source",
+        "text": "Bem-vindo ao Nexus, Mestre. Sou Isel. O altar aguarda sua primeira invocação."
+      },
+      {
+        "key": "campaign66.adminFirstSummon.display",
+        "text": "PRIMEIRO PASSO • Abra o altar para invocar seu primeiro herói."
+      },
+      {
+        "key": "campaign66.adminNeed.source",
+        "text": "Mestre, relatório sobre {hero}: {need}"
+      },
+      {
+        "key": "campaign66.adminNeed.display",
+        "text": "NECESSIDADE • {hero}: {need}"
+      },
+      {
+        "key": "campaign66.adminReady.source",
+        "text": "Nenhum herói possui uma necessidade urgente. A equipe está pronta para receber ordens, Mestre."
+      },
+      {
+        "key": "campaign66.adminReady.display",
+        "text": "EQUIPE • Nenhuma necessidade urgente. Confira a formação antes de partir."
+      },
+      {
+        "key": "campaign66.needNone.source",
+        "text": "nenhum herói foi selecionado."
+      },
+      {
+        "key": "campaign66.needNone.display",
+        "text": "Selecione um herói para ver suas necessidades."
+      },
+      {
+        "key": "campaign66.needDead.source",
+        "text": "seu nome permanece apenas no memorial do Nexus."
+      },
+      {
+        "key": "campaign66.needDead.display",
+        "text": "Herói morto; consulte seu memorial."
+      },
+      {
+        "key": "campaign66.needPanic.source",
+        "text": "{mental} O Refeitório e as Estalagens são urgentes."
+      },
+      {
+        "key": "campaign66.needPanic.display",
+        "text": "{mental} Priorize alimentação e descanso no Dormitório."
+      },
+      {
+        "key": "campaign66.needTrauma.source",
+        "text": "carrega {trauma}; precisa de vários dias seguros no Alojamento."
+      },
+      {
+        "key": "campaign66.needTrauma.display",
+        "text": "Trauma: {trauma}. Reserve vários dias seguros no Dormitório."
+      },
+      {
+        "key": "campaign66.needInjury.source",
+        "text": "precisa repousar; recuperação estimada em {days} dia(s)."
+      },
+      {
+        "key": "campaign66.needInjury.display",
+        "text": "Repouso necessário. Recuperação estimada: {days} dias."
+      },
+      {
+        "key": "campaign66.needLowHealth.source",
+        "text": "está com a vida baixa e precisa descansar."
+      },
+      {
+        "key": "campaign66.needLowHealth.display",
+        "text": "Vida baixa; use Descansar antes de outra missão."
+      },
+      {
+        "key": "campaign66.needFatigue.source",
+        "text": "está exausto e precisa descansar antes de outra expedição."
+      },
+      {
+        "key": "campaign66.needFatigue.display",
+        "text": "Exausto; use Descansar antes de outra expedição."
+      },
+      {
+        "key": "campaign66.needStress.source",
+        "text": "está sob estresse grave; o Refeitório e um dia de descanso são recomendados."
+      },
+      {
+        "key": "campaign66.needStress.display",
+        "text": "Estresse grave; priorize alimentação e um dia de descanso."
+      },
+      {
+        "key": "campaign66.needMorale.source",
+        "text": "está com a moral baixa e precisa de descanso ou companhia."
+      },
+      {
+        "key": "campaign66.needMorale.display",
+        "text": "Moral baixa; descanso ou companhia podem ajudar."
+      },
+      {
+        "key": "campaign66.needBothEquipment.source",
+        "text": "receberá somente uma espada enferrujada temporária na missão; ainda precisa de arma e armadura próprias."
+      },
+      {
+        "key": "campaign66.needBothEquipment.display",
+        "text": "Sem equipamento próprio. Na missão recebe apenas a espada enferrujada temporária."
+      },
+      {
+        "key": "campaign66.needWeapon.source",
+        "text": "receberá uma espada enferrujada temporária até obter uma arma forjada."
+      },
+      {
+        "key": "campaign66.needWeapon.display",
+        "text": "Sem arma própria; recebe uma espada enferrujada temporária na missão."
+      },
+      {
+        "key": "campaign66.needArmor.source",
+        "text": "precisa de uma armadura antes de entrar na Torre."
+      },
+      {
+        "key": "campaign66.needArmor.display",
+        "text": "Sem armadura; equipe uma antes de entrar na Torre."
+      },
+      {
+        "key": "campaign66.needAdvance.source",
+        "text": "alcançou o limite de nível e já pode buscar a próxima evolução."
+      },
+      {
+        "key": "campaign66.needAdvance.display",
+        "text": "Limite de nível atingido. Consulte os requisitos do Salão do Avanço."
+      },
+      {
+        "key": "campaign66.needSeven.source",
+        "text": "alcançou 6 estrelas; a Ascensão ★7 exige o 100º andar, dez selos e o Núcleo do Ápice."
+      },
+      {
+        "key": "campaign66.needSeven.display",
+        "text": "Ascensão ★7 exige andar 100, dez selos e o Núcleo do Ápice."
+      },
+      {
+        "key": "campaign66.needReady.source",
+        "text": "não possui uma necessidade urgente e está disponível para a equipe."
+      },
+      {
+        "key": "campaign66.needReady.display",
+        "text": "Sem necessidade urgente; disponível para a equipe."
+      },
+      {
+        "key": "campaign66.elimination.source",
+        "text": "O grupo 1 foi eliminado.\nVocês perderam.\nAndares escalados: {count}."
+      },
+      {
+        "key": "campaign66.elimination.display",
+        "text": "ANIQUILAÇÃO • Grupo 1 eliminado. Andares escalados: {count}."
+      },
+      {
+        "key": "campaign66.legacyAction.display",
+        "text": "AÇÃO • {hero} usou {action}."
+      }
+    , { "key": "demand66.unrecorded", "text": "não registrado" }
+  ]
+}

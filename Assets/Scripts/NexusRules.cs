@@ -549,20 +549,20 @@ public static class NexusRules
 
     public static string AdministratorMessage(GameSaveData save)
     {
-        if (save == null) return "Mestre, os registros do Nexus estão indisponíveis.";
+        if (save == null) return CampaignEventText.Source("adminUnavailable", save);
         if (save.activeMission != null && save.activeMission.isTutorial)
-            return "Mestre, estou acompanhando o sobrevivente. A vila está em chamas e a identidade dos invasores continua oculta.";
+            return CampaignEventText.Source("adminPrologue", save);
         if (save.activeMission != null && save.activeMission.isTutorialFirstFloor)
-            return "Mestre, a equipe enfrenta três inimigos básicos no primeiro andar. Estou registrando o futuro MVP.";
+            return CampaignEventText.Source("adminGuided", save);
         if (!save.tutorialCompleted)
             return TutorialRules.Guidance(save);
         HeroInstance dead = save.heroes == null ? null : save.heroes.FindLast(hero => hero != null && !hero.isAlive);
         if (dead != null && !string.IsNullOrEmpty(dead.deathEpitaph) && !string.IsNullOrEmpty(save.nexusEventText) &&
             save.nexusEventText.IndexOf(dead.displayName, StringComparison.CurrentCultureIgnoreCase) >= 0)
-            return "Mestre… uma luz retornou à Deusa. O memorial de " + dead.displayName + " foi preservado.";
-        if (save.activeMission != null) return "A conexão com a equipe permanece estável. Eu acompanharei cada sinal vindo da Torre.";
+            return CampaignEventText.Source("adminMourning", save, dead);
+        if (save.activeMission != null) return CampaignEventText.Source("adminMission", save);
         if (save.heroes == null || !save.heroes.Exists(hero => hero != null && hero.isAlive))
-            return "Bem-vindo ao Nexus, Mestre. Sou Isel. O altar aguarda sua primeira invocação.";
+            return CampaignEventText.Source("adminFirstSummon", save);
         HeroInstance priorityHero = null;
         int priority = 0;
         foreach (HeroInstance hero in save.heroes)
@@ -573,32 +573,32 @@ public static class NexusRules
             priorityHero = hero;
         }
         if (priorityHero != null)
-            return "Mestre, relatório sobre " + priorityHero.displayName + ": " + HeroNeed(save, priorityHero);
-        return "Nenhum herói possui uma necessidade urgente. A equipe está pronta para receber ordens, Mestre.";
+            return CampaignEventText.Source("adminNeed", save, priorityHero, GameText.Arg("need", HeroNeed(save, priorityHero)));
+        return CampaignEventText.Source("adminReady", save);
     }
 
     public static string HeroNeed(GameSaveData save, HeroInstance hero)
     {
-        if (hero == null) return "nenhum herói foi selecionado.";
-        if (!hero.isAlive) return "seu nome permanece apenas no memorial do Nexus.";
+        if (hero == null) return CampaignEventText.Source("needNone", save, hero);
+        if (!hero.isAlive) return CampaignEventText.Source("needDead", save, hero);
         MentalStateRules.UpgradeHero(hero);
-        if (hero.mentalState >= MentalState.Panic) return MentalStateRules.StatusMessage(hero).Replace("\n", " ") + " O Refeitório e as Estalagens são urgentes.";
-        if (hero.trauma >= 45) return "carrega " + MentalStateRules.TraumaName(hero.trauma) + "; precisa de vários dias seguros no Alojamento.";
-        if (hero.injuryDays > 0) return "precisa repousar; recuperação estimada em " + hero.injuryDays + " dia(s).";
-        if (hero.currentHealth * 2 <= Math.Max(1, hero.maxHealth)) return "está com a vida baixa e precisa descansar.";
-        if (hero.fatigue >= 70) return "está exausto e precisa descansar antes de outra expedição.";
-        if (hero.stress >= 65) return "está sob estresse grave; o Refeitório e um dia de descanso são recomendados.";
-        if (hero.morale <= 35) return "está com a moral baixa e precisa de descanso ou companhia.";
+        if (hero.mentalState >= MentalState.Panic) return CampaignEventText.Source("needPanic", save, hero, GameText.Arg("mental", MentalStateRules.StatusMessage(hero).Replace("\n", " ")));
+        if (hero.trauma >= 45) return CampaignEventText.Source("needTrauma", save, hero, GameText.Arg("trauma", MentalStateRules.TraumaName(hero.trauma)));
+        if (hero.injuryDays > 0) return CampaignEventText.Source("needInjury", save, hero, GameText.Arg("days", hero.injuryDays));
+        if (hero.currentHealth * 2 <= Math.Max(1, hero.maxHealth)) return CampaignEventText.Source("needLowHealth", save, hero);
+        if (hero.fatigue >= 70) return CampaignEventText.Source("needFatigue", save, hero);
+        if (hero.stress >= 65) return CampaignEventText.Source("needStress", save, hero);
+        if (hero.morale <= 35) return CampaignEventText.Source("needMorale", save, hero);
         bool noWeapon = string.IsNullOrEmpty(hero.equippedMainHandId);
         bool noArmor = string.IsNullOrEmpty(hero.equippedArmorId);
-        if (noWeapon && noArmor) return "receberá somente uma espada enferrujada temporária na missão; ainda precisa de arma e armadura próprias.";
-        if (noWeapon) return "receberá uma espada enferrujada temporária até obter uma arma forjada.";
-        if (noArmor) return "precisa de uma armadura antes de entrar na Torre.";
+        if (noWeapon && noArmor) return CampaignEventText.Source("needBothEquipment", save, hero);
+        if (noWeapon) return CampaignEventText.Source("needWeapon", save, hero);
+        if (noArmor) return CampaignEventText.Source("needArmor", save, hero);
         if (hero.level >= LevelCap(hero) && hero.starGrade < MaxPromotionStars())
-            return "alcançou o limite de nível e já pode buscar a próxima evolução.";
+            return CampaignEventText.Source("needAdvance", save, hero);
         if (hero.level >= LevelCap(hero) && hero.starGrade == 6)
-            return "alcançou 6 estrelas; a Ascensão ★7 exige o 100º andar, dez selos e o Núcleo do Ápice.";
-        return "não possui uma necessidade urgente e está disponível para a equipe.";
+            return CampaignEventText.Source("needSeven", save, hero);
+        return CampaignEventText.Source("needReady", save, hero);
     }
 
     static int HeroNeedPriority(HeroInstance hero)
@@ -645,7 +645,7 @@ public static class NexusRules
         if (save == null || save.heroes == null || save.lastNexusEventDay == save.campaignDay) return save == null ? "" : save.nexusEventText;
         save.lastNexusEventDay = save.campaignDay;
         var living = save.heroes.FindAll(hero => hero != null && hero.isAlive);
-        if (living.Count == 0) return save.nexusEventText = "O Nexus permaneceu silencioso.";
+        if (living.Count == 0) return save.nexusEventText = CampaignEventText.Source("silent", save);
         var random = new DeterministicRandom(unchecked(save.campaignDay * 92821 + living.Count * 3571));
         HeroInstance first = living[random.Range(0, living.Count)];
         int eventIndex = random.Range(0, living.Count > 1 ? 4 : 2);
@@ -653,25 +653,25 @@ public static class NexusRules
         {
             int found = 1 + FacilityLevel(save, NexusFacility.Storage) / 2;
             save.nexusMaterials += found;
-            return save.nexusEventText = first.displayName + " encontrou " + found + " material(is) nos depósitos antigos.";
+            return save.nexusEventText = CampaignEventText.Source("found", save, first, GameText.Arg("count", found));
         }
         if (eventIndex == 1)
         {
             int morale = 3 + FacilityLevel(save, NexusFacility.Refectory);
             first.morale = Math.Min(100, first.morale + morale);
             first.stress = Math.Max(0, first.stress - morale);
-            return save.nexusEventText = first.displayName + " fez uma boa refeição: moral +" + morale + " e estresse reduzido.";
+            return save.nexusEventText = CampaignEventText.Source("meal", save, first, GameText.Arg("amount", morale));
         }
         HeroInstance second = living[(living.IndexOf(first) + 1 + random.Range(0, living.Count - 1)) % living.Count];
         if (eventIndex == 2)
         {
             HeroIdentityRules.RecordNexusInteraction(first, second, 5 + FacilityLevel(save, NexusFacility.Inn), 0);
-            return save.nexusEventText = first.displayName + " e " + second.displayName + " compartilharam histórias nas estalagens e ficaram mais próximos.";
+            return save.nexusEventText = CampaignEventText.Source("bond", save, first, GameText.Arg("other", second.displayName));
         }
         HeroIdentityRules.RecordNexusInteraction(first, second, 1, 3);
         first.morale = Math.Max(0, first.morale - 2);
         second.morale = Math.Max(0, second.morale - 2);
-        return save.nexusEventText = first.displayName + " e " + second.displayName + " discutiram durante o treino.";
+        return save.nexusEventText = CampaignEventText.Source("argument", save, first, GameText.Arg("other", second.displayName));
     }
 
     static string AwakeningName(HeroRole role)

@@ -223,8 +223,8 @@ public static class CampaignRules
         }
         string dailyEvent = NexusRules.ResolveDailyEvent(save);
         string autonomousConditioning = RecoveryExperimentRules.ResolveAutonomousChoices(save);
-        message = "Dia " + save.campaignDay + ": recuperação de " + recovery + " dia(s). " + dailyEvent +
-            (string.IsNullOrWhiteSpace(autonomousConditioning) ? "" : " " + autonomousConditioning);
+        message = CampaignEventText.Source("restDay", save, null, GameText.Arg("day", save.campaignDay), GameText.Arg("days", recovery),
+            GameText.Arg("event", dailyEvent), GameText.Arg("extra", string.IsNullOrWhiteSpace(autonomousConditioning) ? "" : " " + autonomousConditioning));
         return true;
     }
 
@@ -339,9 +339,8 @@ public static class CampaignRules
         MissionSimulation.ApplyPriorKnowledge(save.activeMission);
         save.missionInProgress = true;
         save.missionsStarted++;
-        message = (replay ? "Rejogando" : "Entrando no") + " andar " + floor + "/100 em " + save.worldName +
-            ". O mapa e os encontros usam o mesmo registro; informações já descobertas começam reveladas." +
-            (string.IsNullOrWhiteSpace(deploymentNotice) ? "" : " " + deploymentNotice);
+        message = CampaignEventText.Source("missionEntry", save, null, GameText.Arg("mode", replay ? "Rejogando" : "Entrando no"),
+            GameText.Arg("floor", floor), GameText.Arg("world", save.worldName), GameText.Arg("notice", string.IsNullOrWhiteSpace(deploymentNotice) ? "" : " " + deploymentNotice));
         return true;
     }
 
@@ -505,7 +504,7 @@ public static class CampaignRules
                 deployed.hp = 0;
                 if (newlyDead && deployed.id != null) GameEventBus.Publish(new HeroDied(run.floor, deployed.id));
             }
-            run.lastEvent = "A missão especial falhou. O vínculo da Estátua das Deusas Gêmeas consumiu todos os integrantes enviados.";
+            run.lastEvent = CampaignEventText.Source("specialFailure", save, null, GameText.Arg("floor", run.floor));
         }
         bool gatheringDungeon = DailyDungeonRules.IsGathering(run);
         bool towerRun = !run.isDailyMission && !gatheringDungeon && !run.isTutorial && !run.isTutorialFirstFloor;
@@ -544,7 +543,7 @@ public static class CampaignRules
             {
                 EquipmentGachaRules.EnsureCondition(brokenPrimary);
                 brokenPrimary.durability = 0;
-                consequences.Add(brokenPrimary.displayName + " quebrou; " + hero.displayName + " usou a arma guardada.");
+                consequences.Add(CampaignEventText.Source("brokenReserve", save, hero, GameText.Arg("item", brokenPrimary.displayName)));
             }
             if (unit.carriedConsumables != null && unit.carriedConsumables.Count > 0)
                 CargoItemRules.SettleMissionLoadout(save, hero, unit, consequences);
@@ -561,7 +560,7 @@ public static class CampaignRules
                 usedEquipment.durability = Math.Max(0, Math.Min(usedEquipment.maxDurability, unit.weaponDurability));
                 usedEquipment.sharpness = Math.Max(0, Math.Min(100, unit.weaponSharpness));
                 usedEquipment.rust = Math.Max(0, Math.Min(100, unit.weaponRust));
-                if (unit.weaponBroken) consequences.Add(usedEquipment.displayName + " quebrou durante a missão e precisa de manutenção.");
+                if (unit.weaponBroken) consequences.Add(CampaignEventText.Source("broken", save, null, GameText.Arg("item", usedEquipment.displayName)));
             }
             if (MortalityRules.Enabled(run) && !unit.dead && (unit.nearDeath && unit.bleedOutTime <= 0 || unit.hp <= 0 && !unit.nearDeath))
                 MortalityRules.MarkDead(run, unit, unit.bleeding ? HeroDeathCause.Hemorrhage : HeroDeathCause.FatalWound);
@@ -580,7 +579,7 @@ public static class CampaignRules
                 hero.stress = Math.Min(100, hero.stress + 8 * unit.friendlyFireAttacks);
                 hero.trauma = Math.Min(100, hero.trauma + 4 * unit.friendlyFireAttacks);
                 HeroIdentityRules.AddMentalScar(hero, "Fúria contra um aliado no andar " + run.floor);
-                consequences.Add(hero.displayName + " atacou um aliado em Fúria " + unit.friendlyFireAttacks + " vez(es). A ruptura deixou uma lesão mental persistente.");
+                consequences.Add(CampaignEventText.Source("fury", save, hero, GameText.Arg("count", unit.friendlyFireAttacks)));
             }
             if (unit.dead)
             {
@@ -592,7 +591,7 @@ public static class CampaignRules
                     "ferimentos causados por " + unit.lastFriendlyAttackerName + " durante um conflito interno no andar " + run.floor + "." :
                     unit.combatInjury == CombatInjury.InternalBleeding || unit.bleeding ?
                     "hemorragia não contida no andar " + run.floor + "." : "ferimentos fatais sofridos no andar " + run.floor + ".");
-                save.nexusEventText = "O memorial de " + hero.displayName + " foi registrado no Centro da Cidade.";
+                save.nexusEventText = CampaignEventText.Source("memorial", save, hero, GameText.Arg("floor", run.floor));
                 if (MortalityRules.Enabled(run) && unit.fatalCause != HeroDeathCause.Unknown)
                     hero.deathReason = GameText.GetSource(MortalityRules.CauseKey(unit.fatalCause));
                 consequences.Add(hero.deathEpitaph + " " + hero.deathReason);
@@ -601,7 +600,7 @@ public static class CampaignRules
             else if (unit.nearDeath || unit.hp <= 0)
             {
                 HeroIdentityRules.RecordHealedInjury(hero, run.floor, "Estado de quase-morte");
-                consequences.Add(hero.displayName + " foi retirado antes do esvaimento e teve o corpo restaurado no Nexus.");
+                consequences.Add(CampaignEventText.Source("nearDeath", save, hero));
             }
             HeroIdentityRules.RecordMission(hero, run, unit, won);
             if (run.featRulesVersion > 0)
@@ -627,21 +626,18 @@ public static class CampaignRules
             {
                 hero.ownedMountType = unit.capturedMountType;
                 hero.ridingExperience = Math.Max(0, hero.ridingExperience) + (unit.trainedRider ? 3 : 1);
-                consequences.Add(hero.displayName + " trouxe " + unit.capturedMountType +
-                    " ao Nexus" + (unit.trainedRider ? " e já sabe conduzi-la." :
-                    ", mas precisa aprender Hipismo para usá-la com eficiência.") );
+                consequences.Add(CampaignEventText.Source("mount", save, hero, GameText.Arg("mount", unit.capturedMountType),
+                    GameText.Arg("detail", unit.trainedRider ? " e já sabe conduzi-la." : ", mas precisa aprender Hipismo para usá-la com eficiência.")));
             }
             if (traumaGain >= 8)
             {
                 HeroIdentityRules.AddMentalScar(hero, "Eco traumático do andar " + run.floor);
-                consequences.Add(hero.displayName + " retornou com " + MentalStateRules.TraumaName(hero.trauma) +
-                    "; isso não desaparece com uma única noite de descanso.");
+                consequences.Add(CampaignEventText.Source("trauma", save, hero, GameText.Arg("state", MentalStateRules.TraumaName(hero.trauma))));
             }
             if (unit.hp > 0 && unit.combatInjury != CombatInjury.None)
             {
                 HeroIdentityRules.RecordHealedInjury(hero, run.floor, MissionSimulation.CombatInjuryName(unit.combatInjury));
-                consequences.Add(hero.displayName + " sofreu " + MissionSimulation.CombatInjuryName(unit.combatInjury).ToLowerInvariant() +
-                    " durante a missão, mas o Nexus restaurou seu corpo no retorno.");
+                consequences.Add(CampaignEventText.Source("injury", save, hero, GameText.Arg("injury", MissionSimulation.CombatInjuryName(unit.combatInjury).ToLowerInvariant())));
             }
             hero.currentHealth = hero.maxHealth;
             hero.fatigue = 0;
@@ -737,7 +733,7 @@ public static class CampaignRules
         {
             save.introductionCleared = true;
             save.tutorialStage = (int)TutorialStage.AdvancedSummon;
-            save.nexusEventText = "Isel: o sobrevivente foi salvo. Entreguei 500 gemas; use-as na Invocação Avançada.";
+            save.nexusEventText = CampaignEventText.Source("tutorialReward", save);
         }
         else if (won && guided)
         {
@@ -775,26 +771,25 @@ public static class CampaignRules
         string explorationText = explorationRareReward == null ? "nenhum depósito entregue" :
             RankedMaterialRules.MaterialLabel(explorationRareReward.kind) + " x" + Math.Max(2, run.dailyMaterialDelivered / 2) +
             (advancementReward == null ? "" : " e " + RankedMaterialRules.MaterialLabel(advancementReward.kind));
-        if (!string.IsNullOrWhiteSpace(run.nextFloorClue)) consequenceText += " Pista do próximo andar: " + run.nextFloorClue;
+        if (!string.IsNullOrWhiteSpace(run.nextFloorClue)) consequenceText += CampaignEventText.Source("clue", save, null, GameText.Arg("clue", run.nextFloorClue));
         string eliminationText = groupEliminated ? "\n" + GroupEliminationMessage(save.lastFloorsClimbed) : "";
-        message = won && run.isTutorialReplay ? "Prólogo revisto. O registro foi fechado sem repetir recompensas." :
-            won && run.isTutorial ? $"A vila caiu, mas o sobrevivente alcançou o Nexus. Isel entregou +{gems} gemas para a Invocação Avançada e +{experience} XP.{consequenceText}" :
-            won && guided ? $"Andar 1/100 concluído! {MissionSimulation.MvpText(run)} +{gems} gemas, +{constructionMaterials} materiais e +{experience} XP.{consequenceText} Isel aguarda no Nexus para ensinar Síntese." :
-            won && run.isExplorationDungeon ? $"Dungeon de exploração concluída para sempre! +{gems} gemas, +{gold} ouro, +{constructionMaterials} materiais de construção, {explorationText}." + consequenceText :
-            run.isExplorationDungeon && explorationRareReward != null ? $"Saída antecipada da exploração: cargas entregues preservadas — +{gold} ouro, +{constructionMaterials} materiais e {explorationText}. O marco continua disponível." + consequenceText :
-            run.isExplorationDungeon ? "Saída da exploração sem cargas entregues; o marco continua disponível." + consequenceText :
-            won && run.isDailyDungeon ? $"Dungeon diária concluída! +{gems} gemas, +{gold} ouro, +{constructionMaterials} materiais de construção e {dailyRankedText}" + (meatReward == null ? "." : $", mais Carne Fresca(F) x{run.meatCollected}.") + consequenceText :
-            run.isDailyDungeon && dailyReward != null ? $"Saída da dungeon: {run.dailyMaterialDelivered} carga(s) já entregues foram recebidas — +{gold} ouro, +{constructionMaterials} materiais de construção e {RankedMaterialRules.MaterialLabel(dailyReward.kind)} x{Math.Max(1, run.dailyMaterialDelivered / 2)}" + (meatReward == null ? "." : $", mais Carne Fresca(F) x{run.meatCollected}.") + " Cargas não entregues ficaram para trás." + consequenceText :
-            run.isDailyDungeon ? "Saída da dungeon sem cargas entregues ao portal; nenhum material foi recebido." + consequenceText :
-            won && run.isDailyMission ? $"Missão diária concluída! +{gems} gemas, +{gold} ouro, +{constructionMaterials} materiais e +{experience} XP-base." + consequenceText :
-            won ? $"Andar {run.floor}/100 concluído! {MissionSimulation.MvpText(run)} +{gems} gemas, +{gold} ouro, +{supplies} suprimentos{resources} e +{experience} XP-base por sobrevivente.{consequenceText}" :
-            $"Retorno ao Nexus: +{gems} gemas, +{gold} ouro, +{supplies} suprimentos{resources}.{consequenceText}{eliminationText}";
+        string resultKey = won && run.isTutorialReplay ? "prologueReplay" : won && run.isTutorial ? "prologueWin" :
+            won && guided ? "guidedWin" : won && run.isExplorationDungeon ? "explorationWin" :
+            run.isExplorationDungeon && explorationRareReward != null ? "explorationReturn" : run.isExplorationDungeon ? "explorationEmpty" :
+            won && run.isDailyDungeon ? "dailyWin" : run.isDailyDungeon && dailyReward != null ? "dailyReturn" : run.isDailyDungeon ? "dailyEmpty" :
+            won && run.isDailyMission ? "contractWin" : won ? "floorWin" : "return";
+        message = CampaignEventText.Source(resultKey, save, null, GameText.Arg("floor", run.floor), GameText.Arg("mvp", MissionSimulation.MvpText(run)),
+            GameText.Arg("gems", gems), GameText.Arg("gold", gold), GameText.Arg("materials", constructionMaterials), GameText.Arg("supplies", supplies),
+            GameText.Arg("xp", experience), GameText.Arg("resources", resources), GameText.Arg("consequences", consequenceText),
+            GameText.Arg("elimination", eliminationText), GameText.Arg("count", run.dailyMaterialDelivered),
+            GameText.Arg("loot", run.isExplorationDungeon ? explorationText : dailyRankedText),
+            GameText.Arg("meat", meatReward == null ? "." : $", mais Carne Fresca(F) x{run.meatCollected}."));
         return true;
     }
 
     public static string GroupEliminationMessage(int floorsClimbed)
     {
-        return "O grupo 1 foi eliminado.\nVocês perderam.\nAndares escalados: " + Math.Max(0, floorsClimbed) + ".";
+        return CampaignEventText.Source("elimination", null, null, GameText.Arg("count", Math.Max(0, floorsClimbed)));
     }
 
     public static void AddExperience(HeroInstance hero, int amount)

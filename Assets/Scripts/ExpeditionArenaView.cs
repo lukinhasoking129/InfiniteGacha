@@ -507,7 +507,7 @@ public sealed partial class ExpeditionArenaView : MonoBehaviour
             (automatic ? "IA controlando " : "Controlando ") + leader.name + "  •  " + MissionSimulation.SkillName(leader) : "Equipe abatida";
         status.text = MissionObjectiveRules.Status(run) + " • FORMAÇÃO " + MissionSimulation.FormationName(run.formation) +
             (TowerChallengeRules.IsFloor20(run) ? " • " + GameText.Get("tower58.navigation") :
-                run.openWorld ? " • NAVMESH " + (TacticalNavigationReady ? "ATIVO" : "PREPARANDO") : "") + "\n" + run.lastEvent;
+                run.openWorld ? " • NAVMESH " + (TacticalNavigationReady ? "ATIVO" : "PREPARANDO") : "") + "\n" + CampaignEventText.Present(GameSaveService.Current, run, run.lastEvent);
         for (int i = 0; i < orderButtons.Count; i++)
         {
             orderButtons[i].interactable = active && !replay;
@@ -548,7 +548,7 @@ public sealed partial class ExpeditionArenaView : MonoBehaviour
             "OBJETIVO\n" + MissionObjectiveRules.Name(run.objectiveType).ToUpperInvariant() + "  •  " + MissionObjectiveRules.Status(run) +
             "\n" + TowerRules.MapScaleName(run.mapScale) + "  •  " + (int)(run.mapHalfWidth * 2) + "×" + (int)(run.mapHalfDepth * 2) + "m" +
             (string.IsNullOrEmpty(run.enemyLeaderId) ? "" : "\n⚠ LÍDER INIMIGO  •  " + MissionSimulation.OrderName(run.enemyOrder));
-        else resultText.text = run.phase == MissionPhase.Victory ? run.lastEvent +
+        else resultText.text = run.phase == MissionPhase.Victory ? CampaignEventText.Present(GameSaveService.Current, run, run.lastEvent) +
             (run.lastEvent.Contains("MVP:") ? "" : "\n\n" + MissionSimulation.MvpText(run)) :
             run.phase == MissionPhase.Defeat ? $"EQUIPE ABATIDA\nRetorne imediatamente: heróis em quase-morte continuam se esvaindo. Mortes confirmadas são permanentes.\nEspólio: {run.gemsCollected} gemas • {run.materialsCollected} materiais." :
             $"RETIRADA\nEspólio conservado: {run.gemsCollected} gemas • {run.suppliesCollected} suprimentos.";
