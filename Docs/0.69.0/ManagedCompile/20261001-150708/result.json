@@ -1,0 +1,8 @@
+{
+  "Assembly": "Assembly-CSharp",
+  "ExitCode": 125,
+  "StopReason": "Memory guard exceeded.",
+  "Seconds": 6.9,
+  "Log": "C:\\Users\\Usuario\\Documents\\Projetos\\Unity\\Infinite Gacha\\InfiniteGacha\\Docs\\0.69.0\\ManagedCompile\\20261001-150708\\Assembly-CSharp.log",
+  "Scope": "Managed compilation only; not Unity tests/player build."
+}

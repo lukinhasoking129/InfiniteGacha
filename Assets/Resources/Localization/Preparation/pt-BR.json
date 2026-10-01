@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "locale": "pt-BR",
+  "entries": [
+    { "key": "prepare69.team", "text": "EQUIPE {team}" },
+    { "key": "prepare69.heading", "text": "Equipe {team} · {name} · {count}/5" },
+    { "key": "prepare69.empty", "text": "A Equipe {team} está vazia.\nAdicione integrantes em Heróis antes de preparar." },
+    { "key": "prepare69.formTeam", "text": "IR A HERÓIS · FORMAR EQUIPE" },
+    { "key": "prepare69.editTeam", "text": "IR A HERÓIS · EDITAR EQUIPE" },
+    { "key": "prepare69.hero", "text": "{hero} · Nível {level}" },
+    { "key": "prepare69.duty", "text": "Função: {duty}" },
+    { "key": "prepare69.selected", "text": "{hero} {stars}\nNível {level} · {class} · Função: {duty}" },
+    { "key": "prepare69.noMember", "text": "SEM INTEGRANTES NESTA EQUIPE" },
+    { "key": "prepare69.noMemberHint", "text": "Somente integrantes da equipe selecionada podem ser preparados aqui." },
+    { "key": "prepare69.noActions", "text": "Forme a equipe em Heróis para liberar equipamentos e descanso." },
+    { "key": "prepare69.status", "text": "Dia {day} · Nenhum integrante selecionado." },
+    { "key": "prepare69.condition", "text": "Dia {day} · Fadiga {fatigue}/100 · Recuperação: {injury} dia(s)\n{rest}" },
+    { "key": "prepare69.rest", "text": "DESCANSAR EQUIPE · 1 DIA" },
+    { "key": "prepare69.restHint", "text": "Descansa só esta equipe. Avança um dia da base. Treinos: Campo de Treino." },
+    { "key": "prepare69.previous", "text": "◀ HERÓI" },
+    { "key": "prepare69.next", "text": "HERÓI ▶" }
+  ]
+}

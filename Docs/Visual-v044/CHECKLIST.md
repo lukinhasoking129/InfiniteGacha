@@ -329,3 +329,13 @@ tela azul. Goldens/replays/save são tratados pelas regras versionadas.
 - [pendente] Capturas e comparação visual, suíte Unity, build e certificação
   dos modelos exibidos. Orientação do dono: sem testes gráficos; watchdog
   também interrompeu a tentativa headless. Não há captura nova aprovada.
+
+## Continuação v0.69.0 — Preparar por equipe
+
+- [validado] Fonte real de seleção/descanso em 39 checks leves, cinco
+  equipes, exclusão de livres e estado vazio; sete funções traduzidas.
+- [parcial] Abas/lista/atalho e ações restritas integrados ao fluxo oficial,
+  sem modificar arte protegida. Ver `../0.69.0/DIAGNOSTICO.md`.
+- [pendente] Compilação/suíte/PlayMode/build e aceite visual. Compilador
+  interrompido por 81% de commit; gráficos continuam suspensos. Não há
+  screenshot nova nem prova de layout/dispositivo nesta entrega.

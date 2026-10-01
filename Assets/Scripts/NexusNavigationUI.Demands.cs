@@ -91,7 +91,11 @@ public sealed partial class NexusNavigationUI
                 if (building == null) { OnBaseFeedback(GameText.Get("demand66.buildTraining")); break; }
                 trainingBuildingId = building.instanceId; CloseBasePopups();
                 trainingSelectionPanel.SetActive(true); trainingSelectionPanel.transform.SetAsLastSibling(); RefreshTrainingSelection(); break;
-            case "Rest": preparedHeroId = hero.instanceId; Show(NexusPage.Preparation); break;
+            case "Rest":
+                int team = party.TeamForHero(hero.instanceId);
+                if (team < 0) { Show(NexusPage.Heroes); break; }
+                if (team != party.ActiveTeamIndex) party.SwitchTeam(team, out _);
+                preparedHeroId = hero.instanceId; Show(NexusPage.Preparation); break;
             default: Show(NexusPage.Party); break;
         }
     }
@@ -100,15 +104,15 @@ public sealed partial class NexusNavigationUI
     {
         if (preparationDemand == null)
         {
-            var warning = Rect("PreparationDemandWarning", preparationPanel.transform, .53f, .485f, .97f, .745f);
+            var warning = Rect("PreparationDemandWarning", preparationPanel.transform, .53f, .075f, .97f, .165f);
             preparationDemand = warning.gameObject;
             warning.gameObject.AddComponent<Image>().color = new Color(.16f, .095f, .06f, 1);
-            preparationDemandText = Label(warning, "DemandProgress", "", .035f, .40f, .965f, .94f, 14);
+            preparationDemandText = Label(warning, "DemandProgress", "", .035f, .04f, .70f, .96f, 12);
             preparationDemandText.supportRichText = false;
-            Button(warning, "DemandHelp", GameText.Get("demand66.help"), .04f, .03f, .96f, .36f, () => ShowDemandDetails(PreparationHero()));
+            Button(warning, "DemandHelp", GameText.Get("demand66.help"), .73f, .04f, .97f, .96f, () => ShowDemandDetails(PreparationHero()));
         }
         bool active = hero != null && hero.deploymentRefusalActive;
         preparationDemand.SetActive(active); trainingStatus.gameObject.SetActive(!active);
-        if (active) preparationDemandText.text = HeroDemandText.Full(GameSaveService.Current, hero);
+        if (active) preparationDemandText.text = HeroDemandText.Progress(GameSaveService.Current, hero);
     }
 }

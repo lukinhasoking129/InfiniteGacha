@@ -21,11 +21,12 @@ public sealed partial class NexusNavigationUI
     {
         RectTransform panel = Panel("PreparationPanel", canvas);
         preparationPanel = panel.gameObject;
-        Button(panel, "PreviousHero", "< HERÓI", 0.03f, 0.85f, 0.17f, 0.97f, () => ChangePreparedHero(-1));
-        preparedName = Label(panel, "PreparedName", "", 0.19f, 0.85f, 0.81f, 0.97f, 18, TextAnchor.MiddleCenter);
+        BuildPreparationTeams(panel);
+        preparationPrevious = Button(panel, "PreviousHero", GameText.Get("prepare69.previous"), 0.03f, 0.755f, 0.17f, 0.865f, () => ChangePreparedHero(-1));
+        preparedName = Label(panel, "PreparedName", "", 0.19f, 0.755f, 0.81f, 0.865f, 18, TextAnchor.MiddleCenter);
         preparedName.resizeTextForBestFit = true; preparedName.resizeTextMinSize = 12; preparedName.resizeTextMaxSize = 18;
-        Button(panel, "NextHero", "HERÓI >", 0.83f, 0.85f, 0.97f, 0.97f, () => ChangePreparedHero(1));
-        preparedStats = Label(panel, "PreparedStats", "", 0.03f, 0.60f, 0.48f, 0.83f, 13);
+        preparationNext = Button(panel, "NextHero", GameText.Get("prepare69.next"), 0.83f, 0.755f, 0.97f, 0.865f, () => ChangePreparedHero(1));
+        preparedStats = Label(panel, "PreparedStats", "", 0.03f, 0.60f, 0.48f, 0.75f, 13);
         Label(panel, "ArsenalTitle", "ARSENAL • PRINCIPAL / SECUNDÁRIA / ARMADURA", 0.03f, 0.535f, 0.48f, 0.59f, 12);
         weaponButton = Button(panel, "MainHand", "PRINCIPAL", 0.03f, 0.48f, 0.48f, 0.54f, () =>
         {
@@ -56,37 +57,30 @@ public sealed partial class NexusNavigationUI
         consumableButton = Button(panel, "Consumable", "CONSUMÍVEIS", 0.03f, 0.155f, 0.48f, 0.215f, CyclePreparedConsumable);
         consumableCaption = consumableButton.GetComponentInChildren<Text>();
         gripButton = Button(panel, "Grip", "EMPUNHADURA", 0.03f, 0.09f, 0.48f, 0.15f, () =>
-        { HeroInstance hero = PreparationHero(); if (hero != null) ui.Expedition.ToggleGrip(hero.instanceId); RefreshPreparation(); });
+        { HeroInstance hero = PreparationHero(); if (hero != null && CanPrepareHero(hero.instanceId)) ui.Expedition.ToggleGrip(hero.instanceId); RefreshPreparation(); });
         gripCaption = gripButton.GetComponentInChildren<Text>();
         Label(panel, "EquipmentHint", "ARMA GUARDADA: somente armas pequenas. Sem bolsa: 1 consumível pequeno. Bolsa de cintura: 3 pequenos ou 1 médio; frascos ainda podem quebrar no manuseio.", 0.03f, 0.005f, 0.48f, 0.085f, 9);
-        Label(panel, "PreparationSection", "PREPARAÇÃO DA EXPEDIÇÃO", 0.53f, 0.75f, 0.97f, 0.83f, 17, TextAnchor.MiddleCenter);
-        trainingStatus = Label(panel, "PreparationStatus", "", 0.53f, 0.49f, 0.97f, 0.74f, 13);
-        Button(panel, "PartySubtab", "MONTAR EQUIPE", 0.53f, 0.355f, 0.97f, 0.465f, () => Show(NexusPage.Party));
-        restButton = Button(panel, "Rest", "DESCANSAR TODOS • 1 DIA", 0.53f, 0.215f, 0.97f, 0.325f, () =>
-        { ui.Expedition.Rest(); RefreshPreparation(); });
-        Label(panel, "RestHint", "O descanso avança um dia, restaura condições físicas e aplica a recuperação mental possível.\nTreinamentos são administrados diretamente pelo Campo de Treino no Nexus.", 0.53f, 0.105f, 0.97f, 0.215f, 11);
-        preparationMessage = Label(panel, "PreparationMessage", "", 0.03f, 0.01f, 0.97f, 0.10f, 13, TextAnchor.MiddleCenter);
+        trainingStatus = Label(panel, "PreparationStatus", "", 0.53f, 0.075f, 0.97f, 0.165f, 12);
+        preparationFormTeam = Button(panel, "PartySubtab", "", 0.53f, 0.285f, 0.97f, 0.385f, () => Show(NexusPage.Heroes));
+        restButton = Button(panel, "Rest", GameText.Get("prepare69.rest"), 0.53f, 0.175f, 0.97f, 0.275f, RestPreparationTeam);
+        preparationMessage = Label(panel, "PreparationMessage", "", 0.53f, 0.005f, 0.97f, 0.07f, 11, TextAnchor.MiddleCenter);
         BuildEquipmentSelection(canvas);
     }
 
     HeroInstance PreparationHero()
     {
-        HeroInstance hero = ui.inventory.FindByInstanceId(preparedHeroId);
-        if (hero != null && hero.isAlive) return hero;
-        HeroInstance leader = party.MemberAt(0);
-        if (leader != null && leader.isAlive) { preparedHeroId = leader.instanceId; return leader; }
-        foreach (HeroInstance candidate in ui.inventory.Heroes)
-            if (candidate != null && candidate.isAlive) { preparedHeroId = candidate.instanceId; return candidate; }
-        return null;
+        RefreshPreparationMembers();
+        HeroInstance hero = PreparationTeamRoster.Selected(preparationMembers, preparedHeroId);
+        preparedHeroId = hero?.instanceId;
+        return hero;
     }
 
     void ChangePreparedHero(int direction)
     {
-        var living = ui.inventory.GetLivingHeroes();
-        if (living.Count == 0) return;
-        int index = living.FindIndex(hero => hero.instanceId == preparedHeroId);
-        index = (Mathf.Max(0, index) + direction + living.Count) % living.Count;
-        preparedHeroId = living[index].instanceId;
+        RefreshPreparationMembers();
+        var hero = PreparationTeamRoster.Move(preparationMembers, preparedHeroId, direction);
+        if (hero == null) return;
+        HideEquipmentSelection(); preparedHeroId = hero.instanceId;
         RefreshPreparation();
     }
 
@@ -94,6 +88,8 @@ public sealed partial class NexusNavigationUI
     {
         HeroInstance hero = PreparationHero();
         GameSaveData save = GameSaveService.Current;
+        if (hero != null) HeroIdentityRules.UpgradeHero(hero);
+        RefreshPreparationTeams();
         RefreshPreparationDemand(hero);
         bool available = hero != null && save.activeMission == null;
         List<EquipmentInstance> weapons = hero == null ? new List<EquipmentInstance>() : EquipmentGachaRules.AvailableFor(save, hero, EquipmentSlot.MainHand);
@@ -106,28 +102,27 @@ public sealed partial class NexusNavigationUI
         armorButton.interactable = available && (armors.Count > 0 || !string.IsNullOrEmpty(hero.equippedArmorId));
         consumableButton.interactable = available && save.potions != null && save.potions.Count > 0;
         cargoButton.interactable = available && save.cargoItems != null && save.cargoItems.Count > 0;
-        restButton.interactable = save.activeMission == null;
+        restButton.interactable = available;
         preparationMessage.text = CampaignEventText.Present(save, save.activeMission, ui.Expedition.LastMessage);
         if (hero == null)
         {
-            preparedName.text = "NENHUM HERÓI DISPONÍVEL";
-            preparedStats.text = "Invoque um herói no altar para começar.";
-            trainingStatus.text = $"Equipe {party.Count}/5\nDia {save.campaignDay} • Suprimentos {save.trainingSupplies}";
+            preparedName.text = GameText.Get("prepare69.noMember");
+            preparedStats.text = GameText.Get("prepare69.noMemberHint");
+            trainingStatus.text = GameText.Get("prepare69.status", GameText.Arg("day", save.campaignDay));
+            preparationMessage.text = GameText.Get("prepare69.noActions");
             weaponCaption.text = "PRINCIPAL"; offhandCaption.text = "SECUNDÁRIA"; storedWeaponCaption.text = "ARMA GUARDADA"; armorCaption.text = "ARMADURA";
             cargoCaption.text = "ITEM DE CARGA"; consumableCaption.text = "CONSUMÍVEIS";
             gripCaption.text = "EMPUNHADURA"; gripButton.interactable = false;
             return;
         }
-        HeroIdentityRules.UpgradeHero(hero);
-        preparedName.text = $"{hero.displayName}  {hero.Stars}\nNível {hero.level} (EXP {hero.experience}/{CampaignRules.ExperienceRequired(hero)}) • {HeroClassRules.DisplayClass(hero)} • {hero.profession}";
+        preparedName.text = GameText.Get("prepare69.selected", GameText.Arg("hero", hero.displayName), GameText.Arg("stars", hero.Stars),
+            GameText.Arg("level", hero.level), GameText.Arg("class", HeroClassRules.DisplayClass(hero)), GameText.Arg("duty", GameText.Get("roster68.duty." + hero.squadDuty)));
         preparedStats.text = $"FORÇA {HeroIdentityRules.TotalStrength(hero)}/{HeroIdentityRules.MaximumStrength(hero)}  •  INTELECTO {HeroIdentityRules.TotalIntelligence(hero)}/{HeroIdentityRules.MaximumIntelligence(hero)}\n" +
             $"VITALIDADE {HeroIdentityRules.TotalResistance(hero)}/{HeroIdentityRules.MaximumResistance(hero)}  •  AGILIDADE {HeroIdentityRules.TotalAgility(hero)}/{HeroIdentityRules.MaximumAgility(hero)}\n" +
-            $"HABILIDADE: {HeroIdentityRules.EffectiveSkillLabel(hero)}\nVIDA {hero.currentHealth}/{hero.maxHealth}\n" +
+            $"HABILIDADE: {HeroIdentityRules.EffectiveSkillLabel(hero)}\nVIDA {hero.currentHealth}/{hero.maxHealth} • EXP {hero.experience}/{CampaignRules.ExperienceRequired(hero)}\n" +
             (hero.mentalState == MentalState.Stable ? "MENTAL: ESTÁVEL" : MentalStateRules.StatusMessage(hero));
-        string growth = hero.growthRevealed ? HeroIdentityRules.GrowthName(hero.growthType) : "não revelado";
-        trainingStatus.text = $"EQUIPE ATIVA • {party.Count}/5 • {WorldGenerationRules.RaceName(hero.race)} • {HeroIdentityRules.DriveName(hero.drive)}\nCrescimento: {growth} • Trabalho em equipe: {hero.teamwork}\n" +
-            $"Dia {save.campaignDay} • Suprimentos {save.trainingSupplies} • Fadiga {hero.fatigue}/100\n" +
-            (hero.injuryDays > 0 ? $"{NexusRules.InjuryName(hero.injuryType).ToUpperInvariant()} • recuperação: {hero.injuryDays} dia(s)" : "Sem ferimentos");
+        trainingStatus.text = GameText.Get("prepare69.condition", GameText.Arg("day", save.campaignDay), GameText.Arg("fatigue", hero.fatigue),
+            GameText.Arg("injury", hero.injuryDays), GameText.Arg("rest", GameText.Get("prepare69.restHint")));
         EquipmentInstance weapon = EquipmentGachaRules.Find(save, hero.equippedMainHandId);
         EquipmentInstance offhand = EquipmentGachaRules.Find(save, hero.equippedOffHandId);
         EquipmentInstance storedWeapon = EquipmentGachaRules.Find(save, hero.storedSecondaryWeaponId);
@@ -151,7 +146,7 @@ public sealed partial class NexusNavigationUI
     {
         HeroInstance hero = PreparationHero();
         GameSaveData save = GameSaveService.Current;
-        if (hero == null || save == null) return;
+        if (hero == null || save == null || !CanPrepareHero(hero.instanceId)) return;
         CargoItemRules.TryCycleConsumable(save, hero, out string message);
         preparationMessage.text = message;
         GameSaveService.Save();
@@ -161,7 +156,7 @@ public sealed partial class NexusNavigationUI
     void CyclePreparedCargo()
     {
         HeroInstance hero = PreparationHero();
-        if (hero == null) return;
+        if (hero == null || !CanPrepareHero(hero.instanceId)) return;
         CargoItemRules.TryCycleCargo(GameSaveService.Current, hero, out string message);
         preparationMessage.text = message;
         GameSaveService.Save();

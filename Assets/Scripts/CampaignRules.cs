@@ -199,6 +199,22 @@ public static class CampaignRules
 
     public static bool Rest(GameSaveData save, out string message)
     {
+        return RestHeroes(save, null, out message);
+    }
+
+    public static bool RestActiveTeam(GameSaveData save, out string message)
+    {
+        if (save == null || save.partyHeroIds == null)
+        { message = GameText.GetSource("prepare69.noActions"); return false; }
+        bool hasMember = false;
+        foreach (string id in save.partyHeroIds)
+            if (Find(save, id)?.isAlive == true) { hasMember = true; break; }
+        if (!hasMember) { message = GameText.GetSource("prepare69.noActions"); return false; }
+        return RestHeroes(save, save.partyHeroIds, out message);
+    }
+
+    static bool RestHeroes(GameSaveData save, IReadOnlyList<string> restingMembers, out string message)
+    {
         if (save.activeMission != null) { message = "Conclua ou abandone a missão antes de descansar."; return false; }
         save.campaignDay++;
         HeroProgressionRules.RefreshDelayedOptions(save);
@@ -208,6 +224,7 @@ public static class CampaignRules
         foreach (HeroInstance hero in save.heroes)
         {
             if (hero == null || !hero.isAlive) continue;
+            if (restingMembers != null && !PreparationTeamRoster.Contains(restingMembers, hero.instanceId)) continue;
             if (TrainingFacilityRules.CanUseAcceleratedHealing(save,hero))
             {
                 hero.currentHealth = hero.maxHealth;
@@ -222,7 +239,7 @@ public static class CampaignRules
             MentalStateRules.Refresh(hero);
         }
         string dailyEvent = NexusRules.ResolveDailyEvent(save);
-        string autonomousConditioning = RecoveryExperimentRules.ResolveAutonomousChoices(save);
+        string autonomousConditioning = RecoveryExperimentRules.ResolveAutonomousChoices(save, restingMembers);
         message = CampaignEventText.Source("restDay", save, null, GameText.Arg("day", save.campaignDay), GameText.Arg("days", recovery),
             GameText.Arg("event", dailyEvent), GameText.Arg("extra", string.IsNullOrWhiteSpace(autonomousConditioning) ? "" : " " + autonomousConditioning));
         return true;

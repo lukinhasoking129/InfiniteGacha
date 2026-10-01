@@ -37,7 +37,7 @@ public sealed partial class NexusNavigationUI
 
     void OpenEquipmentSelection(HeroInstance hero, EquipmentSlot slot)
     {
-        if (hero == null || equipmentSelectionPanel == null) return;
+        if (hero == null || equipmentSelectionPanel == null || !CanPrepareHero(hero.instanceId)) return;
         equipmentSelectionHeroId = hero.instanceId;
         equipmentSelectionSlot = slot;
         equipmentSelectionMessage.text = slot == EquipmentSlot.StoredSecondary
@@ -57,7 +57,7 @@ public sealed partial class NexusNavigationUI
     {
         if (equipmentSelectionRows == null) return;
         HeroInstance hero = ui.inventory.FindByInstanceId(equipmentSelectionHeroId);
-        if (hero == null || !hero.isAlive)
+        if (hero == null || !CanPrepareHero(hero.instanceId))
         {
             HideEquipmentSelection();
             return;
@@ -143,6 +143,7 @@ public sealed partial class NexusNavigationUI
 
     void EquipFromSelection(string heroId, string equipmentId)
     {
+        if (!CanPrepareHero(heroId)) { HideEquipmentSelection(); return; }
         ui.Expedition.EquipItem(heroId, equipmentId, equipmentSelectionSlot);
         HeroInstance hero = ui.inventory.FindByInstanceId(heroId);
         if (hero != null && (hero.equippedMainHandId == equipmentId || hero.equippedOffHandId == equipmentId ||
@@ -161,6 +162,7 @@ public sealed partial class NexusNavigationUI
 
     void TogglePersonalEquipment(string heroId, string equipmentId)
     {
+        if (!CanPrepareHero(heroId)) { HideEquipmentSelection(); return; }
         EquipmentInstance item = EquipmentGachaRules.Find(GameSaveService.Current, equipmentId);
         bool personal = item == null || item.personalHeroId != heroId;
         string message;
@@ -174,7 +176,7 @@ public sealed partial class NexusNavigationUI
     void UnequipSelectedSlot()
     {
         HeroInstance hero = ui.inventory.FindByInstanceId(equipmentSelectionHeroId);
-        if (hero == null) return;
+        if (hero == null || !CanPrepareHero(hero.instanceId)) { HideEquipmentSelection(); return; }
         ui.Expedition.UnequipItem(hero.instanceId, equipmentSelectionSlot);
         equipmentSelectionMessage.text = ui.Expedition.LastMessage;
         RefreshPreparation();

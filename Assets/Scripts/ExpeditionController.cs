@@ -116,6 +116,13 @@ public sealed partial class ExpeditionController : MonoBehaviour
         if (changed) Commit();
     }
 
+    public void RestActiveTeam()
+    {
+        bool changed = CampaignRules.RestActiveTeam(GameSaveService.Current, out string message);
+        LastMessage = message;
+        if (changed) Commit();
+    }
+
     public void StartOrResume()
     {
         if (Run == null && !owner.NavigationUI.RequireTutorialPage(NexusPage.Mission)) return;

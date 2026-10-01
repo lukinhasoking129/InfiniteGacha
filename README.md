@@ -1,4 +1,15 @@
-# Pick Me Up Infinite Gacha — v0.68.0
+# Pick Me Up Infinite Gacha — v0.69.0
+
+v0.69.0 restringe Preparar à equipe ativa, com abas 1–5 e lista mostrando
+as funções atribuídas. Equipe vazia bloqueia ações e oferece Heróis para
+montá-la. Descanso/equipamento da tela não operam em heróis livres;
+seleção continua compartilhada com Torre/dungeons. Save permanece em 46.
+39 checks leves passaram; compilação foi interrompida por pressão de
+memória e PlayMode/suíte/build/capturas estão pendentes. Sem teste gráfico.
+Veja `RELEASE_NOTES-v0.69.0.md` e `Docs/0.69.0/CHECKLIST.md`.
+Runner leve: `Tools/CheckPreparationTeamLightweight.ps1`;
+Unity guardado: `Tools/ValidatePreparationTeam.ps1 -CoreOnly`.
+`-IncludeUI` depende de autorização/margem; não há executável novo validado.
 
 v0.68.0 separa Heróis por equipe (1–5) e Sem equipe; os filtros usam as
 sete funções atribuídas e as oito raças. Retratos pré-P23 são invalidados

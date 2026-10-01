@@ -1,4 +1,4 @@
-param([switch]$IncludeUI,[switch]$BuildWindows,[switch]$CoreOnly)
+param([switch]$IncludeUI,[switch]$BuildWindows,[switch]$CoreOnly,[string]$Version='0.68.0')
 $ErrorActionPreference='Stop'
 $projectRoot=[IO.Path]::GetFullPath((Join-Path $PSScriptRoot '..'))
 $methods=@('V068DomainChecks.RunBatch','V067DomainChecks.RunBatch','V066DomainChecks.RunBatch',
@@ -14,11 +14,11 @@ if(-not $CoreOnly){
         'V060DomainChecks.RunBatch','V061DomainChecks.RunBatch','V054HeadlessChecks.RunSettlementBatch',
         'V054HeadlessChecks.RunProgressionBatch','V054HeadlessChecks.RunFreshBatch','V056DomainChecks.RunBatch')
 }
-$report=Join-Path $projectRoot ('Docs/0.68.0/guarded-suite-'+(Get-Date -Format 'yyyyMMdd-HHmmss')+'.json')
+$report=Join-Path $projectRoot ("Docs/$Version/guarded-suite-"+(Get-Date -Format 'yyyyMMdd-HHmmss')+'.json')
 $results=[Collections.Generic.List[object]]::new()
 function Run-Check([string]$Method,[bool]$Headless){
     $passed=$false
-    try{& (Join-Path $PSScriptRoot 'InvokeGuardedUnityCheck.ps1') -Project $projectRoot -Method $Method -Version 0.68.0 -NoGraphics:$Headless -TimeoutSeconds 600;$passed=$true}
+    try{& (Join-Path $PSScriptRoot 'InvokeGuardedUnityCheck.ps1') -Project $projectRoot -Method $Method -Version $Version -NoGraphics:$Headless -TimeoutSeconds 600;$passed=$true}
     finally{$results.Add([pscustomobject]@{Method=$Method;Passed=$passed;NoGraphics=$Headless});$results | ConvertTo-Json | Set-Content -LiteralPath $report -Encoding utf8}
 }
 # Sequential, fail-fast on a safety stop, no retries or loosened memory limits.

@@ -397,11 +397,17 @@ public static class RecoveryExperimentRules
     /// </summary>
     public static string ResolveAutonomousChoices(GameSaveData save)
     {
+        return ResolveAutonomousChoices(save, null);
+    }
+
+    public static string ResolveAutonomousChoices(GameSaveData save, IReadOnlyList<string> restingMembers)
+    {
         NexusBuildingState inn = NexusBaseRules.FindFirst(save, NexusBuildingType.Inn);
         if (save == null || inn == null || save.heroes == null) return "";
         foreach (HeroInstance hero in save.heroes)
         {
             if (hero == null || !hero.isAlive || hero.lastSelfConditioningDay >= save.campaignDay) continue;
+            if (restingMembers != null && !PreparationTeamRoster.Contains(restingMembers, hero.instanceId)) continue;
             if (!TrainingFacilityRules.CanUseAcceleratedHealing(save,hero)) continue;
             hero.lastSelfConditioningDay = save.campaignDay;
             if (save.trainingSupplies < 2) continue;

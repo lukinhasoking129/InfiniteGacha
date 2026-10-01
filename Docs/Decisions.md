@@ -998,3 +998,27 @@ Estas entradas são **proposta — aguardando aprovação do dono**; não consti
   parciais, não equivalentes a PlayMode, suíte integral ou build. Capturas
   e aprovação visual ficam pendentes. CLI/adaptador game-dev ausentes;
   sem instalação, reutilizam-se runners locais existentes.
+
+## 01/10/2026 — v0.69: Preparar por equipe
+
+- **Decisão:** usar `PartyManager.SwitchTeam`/`MemberIds` como única seleção;
+  não manter índice de equipe exclusivo da UI. Motivo: evitar preparar uma
+  equipe e enviar outra. Especiais continuam com seus grupos adicionais.
+- **Decisão:** excluir livres/mortos/IDs inválidos da projeção; vazio é um
+  estado explícito com atalho Heróis, nunca um fallback para todo inventário.
+  Cinco linhas são reutilizadas, com LayoutGroup/scroll e botões de toque.
+- **Decisão:** mostrar a função atribuída `HeroSquadDuty`, não substituir
+  por classe/arquétipo. Reusar as sete traduções já existentes no inventário.
+- **Decisão:** descanso acionado em Preparar passa a usar `RestActiveTeam`;
+  caminho global `Rest` mantém comportamento para os fluxos anteriores.
+  Dia da base, eventos sociais globais e opções de classe por tempo ainda
+  avançam; recuperação direta/condicionamento só para a equipe. Alternativa
+  descartada: botão restrito à equipe que ainda cura todo o inventário.
+- **Decisão:** arsenal revalida associação no callback, não apenas ao abrir;
+  remoção/troca fecha modal. Atalho de exigência não adiciona herói livre.
+- **Decisão:** nenhuma alteração de schema/arte/dependência. EN novo tem
+  revisão humana pendente; textos novos seguem tabelas nomeadas existentes.
+- **Decisão:** manter gráficos suspensos. Compilador guardado foi parado ao
+  atingir 81% de commit; não repetir nem relaxar limite. Harness leve é
+  evidência parcial, não PlayMode, migração ou build. Nova ampliação também
+  recusada no preflight; deixar pendente, sem encerrar aplicativos do dono.

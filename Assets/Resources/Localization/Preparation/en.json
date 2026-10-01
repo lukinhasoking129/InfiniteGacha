@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "locale": "en",
+  "entries": [
+    { "key": "prepare69.team", "text": "TEAM {team}" },
+    { "key": "prepare69.heading", "text": "Team {team} · {name} · {count}/5" },
+    { "key": "prepare69.empty", "text": "Team {team} is empty.\nAdd members in Heroes before preparing." },
+    { "key": "prepare69.formTeam", "text": "OPEN HEROES · FORM TEAM" },
+    { "key": "prepare69.editTeam", "text": "OPEN HEROES · EDIT TEAM" },
+    { "key": "prepare69.hero", "text": "{hero} · Level {level}" },
+    { "key": "prepare69.duty", "text": "Duty: {duty}" },
+    { "key": "prepare69.selected", "text": "{hero} {stars}\nLevel {level} · {class} · Duty: {duty}" },
+    { "key": "prepare69.noMember", "text": "NO MEMBERS IN THIS TEAM" },
+    { "key": "prepare69.noMemberHint", "text": "Only members of the selected team can be prepared here." },
+    { "key": "prepare69.noActions", "text": "Form a team in Heroes to enable equipment and rest." },
+    { "key": "prepare69.status", "text": "Day {day} · No member selected." },
+    { "key": "prepare69.condition", "text": "Day {day} · Fatigue {fatigue}/100 · Recovery: {injury} day(s)\n{rest}" },
+    { "key": "prepare69.rest", "text": "REST TEAM · 1 DAY" },
+    { "key": "prepare69.restHint", "text": "Rests this team only. Advances the base by one day. Training: Training Ground." },
+    { "key": "prepare69.previous", "text": "◀ HERO" },
+    { "key": "prepare69.next", "text": "HERO ▶" }
+  ]
+}
