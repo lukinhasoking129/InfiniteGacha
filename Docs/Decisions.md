@@ -1022,3 +1022,40 @@ Estas entradas são **proposta — aguardando aprovação do dono**; não consti
   atingir 81% de commit; não repetir nem relaxar limite. Harness leve é
   evidência parcial, não PlayMode, migração ou build. Nova ampliação também
   recusada no preflight; deixar pendente, sem encerrar aplicativos do dono.
+
+## 01/10/2026 — v0.70: Itens, ficha e capacidade
+
+- **Decisão:** reutilizar o arsenal de Preparar na ficha, mas com escopo explícito:
+  ficha permite integrante de qualquer equipe, Preparar só a equipe ativa.
+  Não trocar `activePartyIndex` para equipar um herói de outro grupo. Alternativa
+  descartada: seleção de missão mudar silenciosamente ao abrir detalhes.
+- **Decisão:** antes/depois executa `EquipmentGachaRules.Equip/Unequip` em cópias
+  de herói/equipamentos, inclui estado mental, empunhadura e liberação de escudo.
+  Confirmar revalida elegibilidade e resultado; cancelar não modifica save/RNG.
+  Alternativa descartada: equipar temporariamente no herói real para calcular.
+- **Decisão:** manter filtro categoria/subtipo/ordem existente, apenas separar
+  subabas e tornar Subtipo claro e destacado depois da categoria.
+- **Decisão:** materiais de construção/treino e ingredientes ranqueados são
+  estoques distintos. Mostrar ambos, sem conversão implícita; agregação de pilhas
+  é apenas apresentação. Usos refletem as receitas existentes, inclusive
+  penalidades e Advento reservado, sem criar receitas/consumir recursos.
+- **Diagnóstico:** `GoldCapacity` usa base 500 mais definições. Recompensas da
+  campanha/farm/exploração somam ouro sem corte; `TryCollect` só coleta o que
+  cabe e mantém resto no depósito. Produção local para quando enche. Não há
+  descarte do saldo acima da capacidade nesses caminhos.
+- **Decisão:** corrigir a omissão pós-aposentadoria do Armazém. Só ele tinha
+  +1.500 ouro/nível; Arsenal/Oficina tinham zero, apesar do aviso recomendá-los.
+  Transferir esse benefício no catálogo para ambos, sem produção passiva e sem
+  mudar saldo/recompensas/coleta. A Oficina substitui o Arsenal na fusão;
+  capacidade de materiais continua +100/+200. Alteração intencional, não
+  alegar golden aprovado sem executar. Alternativa descartada: link para
+  construção aposentada ou promessa de upgrade que não aumenta capacidade.
+- **Decisão:** nenhuma mudança de schema (46), arte protegida ou dependência.
+  Textos novos em tabela Items PT-BR/EN; EN marcado para revisão humana.
+- **Decisão:** respeitar suspensão gráfica. Uma suíte sem gráficos iniciou após
+  queda a 77% e parou a 81% pelo watchdog, sem repetição. Compilação gerenciada
+  isolada é alternativa leve, não certifica Unity/player/testes; 0 erros/avisos.
+  Corrigido cache de handle do compilador em Windows PowerShell: ExitCode null
+  não é sucesso. Logs anteriores foram preservados, não sobrescritos.
+- **Decisão:** capturas, suite/golden/migração no Unity e build permanecem
+  pendentes; Android/iOS não certificados. Save pessoal e backup preservados.

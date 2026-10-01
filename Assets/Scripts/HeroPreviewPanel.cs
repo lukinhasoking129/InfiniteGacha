@@ -7,7 +7,7 @@ using System.Text;
 /// HeroPreviewPanel - mostra versão grande do herói (RenderTexture via PreviewRenderer),
 /// além do nome, raridade, ícone, level e outros status.
 /// Esta versão inclui logs de debug para ajudar a identificar se os dados chegam corretamente.
-public class HeroPreviewPanel : MonoBehaviour
+public partial class HeroPreviewPanel : MonoBehaviour
 {
     public static HeroPreviewPanel Instance { get; private set; }
 
@@ -150,6 +150,7 @@ public class HeroPreviewPanel : MonoBehaviour
         }
 
         currentData = data;
+        RefreshEquipmentActions();
 
         if (panelRoot == null)
         {
@@ -230,6 +231,7 @@ public class HeroPreviewPanel : MonoBehaviour
 
     public void Hide()
     {
+        FindObjectOfType<GachaUI>()?.NavigationUI?.CancelHeroEquipmentDetails(currentData?.instanceId);
         if(returnSortingOrder.HasValue&&panelRoot!=null)
         {panelRoot.GetComponent<Canvas>().sortingOrder=returnSortingOrder.Value;returnSortingOrder=null;}
         if (panelRoot != null) HeroFeatsPanel.Hide(panelRoot.transform);
@@ -284,7 +286,7 @@ public class HeroPreviewPanel : MonoBehaviour
 
         if (bigPreviewRaw != null)
         {
-            SetRect(bigPreviewRaw.rectTransform, new Vector2(0.055f, 0.14f), new Vector2(0.46f, 0.83f));
+            SetRect(bigPreviewRaw.rectTransform, new Vector2(0.055f, 0.16f), new Vector2(0.46f, 0.83f));
             bigPreviewRaw.raycastTarget = false;
             bigPreviewRaw.uvRect = new Rect(0, 0, 1, 1);
             bigPreviewRaw.color = Color.white;
@@ -362,6 +364,7 @@ public class HeroPreviewPanel : MonoBehaviour
             label.color = Color.white; label.alignment = TextAnchor.MiddleCenter; label.raycastTarget = false;
         }
 
+        BuildEquipmentActions();
         Transform existingAccent = panelRoot.transform.Find("RarityAccent");
         if (existingAccent != null)
         {

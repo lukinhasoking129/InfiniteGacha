@@ -83,6 +83,7 @@ public sealed partial class NexusNavigationUI : MonoBehaviour
     {
         if (ui == null) return;
         if (!RequireTutorialPage(destination)) return;
+        HideResourceCapacity();
         HideDemandDetails();
         if (dungeonManagement != null) dungeonManagement.Hide();
         if (memorialHall != null && memorialHall.Visible) memorialHall.Hide();
@@ -141,6 +142,7 @@ public sealed partial class NexusNavigationUI : MonoBehaviour
         if (CurrentPage == NexusPage.Heroes) RefreshHeroes();
         if (CurrentPage == NexusPage.Party) RefreshParty();
         if (CurrentPage == NexusPage.Preparation) RefreshPreparation();
+        if (CurrentPage == NexusPage.Equipment) RefreshEquipmentInventory();
     }
 
     static NexusPage TutorialPage(GameSaveData save)

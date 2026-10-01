@@ -35,6 +35,9 @@ foreach($assembly in @('Assembly-CSharp','Assembly-CSharp-Editor')){
     $lines | Set-Content -LiteralPath $rsp -Encoding utf8
     $log=Join-Path $folder "$assembly.log";$err=Join-Path $folder "$assembly.stderr.log"
     $process=Start-Process -FilePath $runtime -ArgumentList ('"'+$compiler+'" @"'+$rsp+'"') -WorkingDirectory $projectRoot -WindowStyle Hidden -PassThru -RedirectStandardOutput $log -RedirectStandardError $err
+    # Keep the process handle alive before a short compiler can exit. Windows
+    # PowerShell otherwise sometimes reports a null ExitCode after WaitForExit.
+    $compilerHandle=$process.Handle
     try{$process.PriorityClass='BelowNormal'}catch{}
     $stop=$null;$samples=[Collections.Generic.List[object]]::new();$timer=[Diagnostics.Stopwatch]::StartNew()
     try{
@@ -48,6 +51,7 @@ foreach($assembly in @('Assembly-CSharp','Assembly-CSharp-Editor')){
             if($stop){Stop-Process -Id $process.Id -ErrorAction SilentlyContinue;$process.WaitForExit(5000)|Out-Null;break}
         }
         $exit=if($stop){125}else{$process.ExitCode}
+        if($null -eq $exit){$stop='Compiler exit code unavailable; compilation not certified.';$exit=126}
     }finally{if(-not $process.HasExited){Stop-Process -Id $process.Id -ErrorAction SilentlyContinue}}
     $samples | Export-Csv -LiteralPath (Join-Path $folder "$assembly-host.csv") -NoTypeInformation -Encoding utf8
     $results.Add([pscustomobject]@{Assembly=$assembly;ExitCode=$exit;StopReason=$stop;Seconds=[math]::Round($timer.Elapsed.TotalSeconds,2);Log=$log;Scope='Managed compilation only; not Unity tests/player build.'})

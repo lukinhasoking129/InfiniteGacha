@@ -120,8 +120,8 @@ public sealed class NexusBuildingDefinition
             case NexusBuildingType.Storage:
                 return "+" + (globalGoldCapacityPerLevel * level) + " ouro • +" + (globalMaterialsCapacityPerLevel * level) + " materiais";
             case NexusBuildingType.Forge:
-                return "Arsenal Nível " + level + " • +" + (globalMaterialsCapacityPerLevel * level) +
-                    " de capacidade • suporta anexos a partir do Nível 2";
+                return GameText.Get("items70.arsenalBenefit", GameText.Arg("level", level),
+                    GameText.Arg("gold", globalGoldCapacityPerLevel * level), GameText.Arg("materials", globalMaterialsCapacityPerLevel * level));
             case NexusBuildingType.Smithy:
                 return "Ferraria Nível " + level + " • reduz penalidade em armas e armaduras metálicas";
             case NexusBuildingType.Carpentry:
@@ -129,8 +129,8 @@ public sealed class NexusBuildingDefinition
             case NexusBuildingType.ReinforcementFacility:
                 return "Reforço Nível " + level + " • sustenta equipamentos de rank elevado";
             case NexusBuildingType.EquipmentWorkshop:
-                return "Oficina integrada Nível " + level + " • +" + (globalMaterialsCapacityPerLevel * level) +
-                    " de capacidade • todos os anexos trabalham como uma instalação";
+                return GameText.Get("items70.workshopBenefit", GameText.Arg("level", level),
+                    GameText.Arg("gold", globalGoldCapacityPerLevel * level), GameText.Arg("materials", globalMaterialsCapacityPerLevel * level));
             case NexusBuildingType.MagicResearchLaboratory:
                 return "Pesquisa mágica Nível " + level + " • novas linhas de estudo e aprendizado";
             case NexusBuildingType.AlchemyLaboratory:

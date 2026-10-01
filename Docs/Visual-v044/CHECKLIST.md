@@ -339,3 +339,16 @@ tela azul. Goldens/replays/save são tratados pelas regras versionadas.
 - [pendente] Compilação/suíte/PlayMode/build e aceite visual. Compilador
   interrompido por 81% de commit; gráficos continuam suspensos. Não há
   screenshot nova nem prova de layout/dispositivo nesta entrega.
+
+## Adendo v0.70.0 — Itens/ficha/estoque (01/10/2026)
+
+- [validado] 206 checks de dados/estrutura e compilação gerenciada runtime/Editor
+  sem erros/avisos; essas provas não substituem gameplay nem build.
+- [parcial] Troca pela ficha com prévia/confirmar/cancelar; subtipo destacado;
+  aba Materiais com estoque, filtros e usos; explicação/atalho da capacidade.
+- [validado] Correção no catálogo: Arsenal/Oficina +1.500 ouro por nível;
+  base 500 mantida, sem cortar saldo ou criar ouro passivo.
+- [pendente] Capturas/PlayMode/aceitação visual: gráficos suspensos pelo dono.
+  Unity sem gráficos também foi parado a 81% de commit; não repetir sem margem.
+- [pendente] Suíte completa/golden/migração no Unity, build e dispositivos.
+  Evidências e cinco passos em `Docs/0.70.0/CHECKLIST.md`.

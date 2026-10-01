@@ -19,19 +19,22 @@ public sealed partial class NexusNavigationUI
     {
         RectTransform panel = Panel("EquipmentInventory", canvas);
         equipmentInventoryPanel = panel.gameObject;
-        Label(panel, "Heading", "COLEÇÃO COMPLETA", 0.03f, 0.89f, 0.25f, 0.97f, 18);
-        Button category = Button(panel, "CategoryFilter", "CATEGORIA: TODOS", 0.27f, 0.89f, 0.50f, 0.97f, CycleEquipmentCategory);
+        Button category = Button(panel, "CategoryFilter", "CATEGORIA: TODOS", 0.03f, 0.78f, 0.33f, 0.885f, CycleEquipmentCategory);
+        equipmentCategoryButton = category;
         equipmentCategoryCaption = category.GetComponentInChildren<Text>();
-        equipmentTypeButton = Button(panel, "TypeFilter", "TIPO: TODOS", 0.515f, 0.89f, 0.745f, 0.97f, CycleEquipmentSubtype);
+        equipmentTypeButton = Button(panel, "TypeFilter", "TIPO: TODOS", 0.35f, 0.78f, 0.65f, 0.885f, CycleEquipmentSubtype);
         equipmentTypeCaption = equipmentTypeButton.GetComponentInChildren<Text>();
-        Button order = Button(panel, "EquipmentOrder", "ORDEM: RANK", 0.76f, 0.89f, 0.97f, 0.97f, CycleEquipmentOrder);
+        Button order = Button(panel, "EquipmentOrder", "ORDEM: RANK", 0.67f, 0.78f, 0.97f, 0.885f, CycleEquipmentOrder);
+        equipmentOrderButton = order;
         equipmentOrderCaption = order.GetComponentInChildren<Text>();
-        equipmentInventoryCount = Label(panel, "Count", "", 0.03f, 0.81f, 0.97f, 0.88f, 13);
-        equipmentInventoryScroll = RowsScroll(panel, "EquipmentRows", 0.03f, 0.08f, 0.97f, 0.80f, out equipmentInventoryRows);
+        equipmentInventoryCount = Label(panel, "Count", "", 0.03f, 0.70f, 0.97f, 0.775f, 13);
+        equipmentInventoryScroll = RowsScroll(panel, "EquipmentRows", 0.03f, 0.14f, 0.97f, 0.695f, out equipmentInventoryRows);
         equipmentInventoryDetails = gameObject.AddComponent<EquipmentDetailsUI>();
         equipmentInventoryDetails.Initialize(canvas.GetComponent<Canvas>(), font, "EquipmentInventoryDetails", RefreshEquipmentInventory);
-        equipmentCraftingButton = Button(panel, "OpenCrafting", "⚒ FABRICAR", 0.03f, 0.008f, 0.20f, 0.07f, OpenCrafting);
-        cargoCraftingButton = Button(panel, "CraftCargo", "COSTURAR BOLSA", 0.21f, 0.008f, 0.40f, 0.07f, CraftLeatherWaistBag);
+        equipmentCraftingButton = Button(panel, "OpenCrafting", "⚒ FABRICAR", 0.03f, 0.008f, 0.25f, 0.12f, OpenCrafting);
+        cargoCraftingButton = Button(panel, "CraftCargo", "COSTURAR BOLSA", 0.27f, 0.008f, 0.56f, 0.12f, CraftLeatherWaistBag);
+        BuildMaterialInventory(panel);
+        BuildResourceCapacity(canvas);
         BuildCraftingUI(canvas);
         BuildPotionUI(canvas);
     }
@@ -81,12 +84,13 @@ public sealed partial class NexusNavigationUI
 
         equipmentCategoryCaption.text = "CATEGORIA: " + (equipmentCategoryFilter == 1 ? "ARMAS" : equipmentCategoryFilter == 2 ? "ARMADURAS" : "TODOS");
         equipmentTypeButton.interactable = equipmentCategoryFilter != 0;
-        equipmentTypeCaption.text = "TIPO: " + EquipmentSubtypeCaption();
+        equipmentTypeCaption.text = GameText.Get(equipmentCategoryFilter == 0 ? "items70.chooseCategory" : "items70.subtype",
+            GameText.Arg("value", EquipmentSubtypeCaption()));
+        equipmentTypeButton.GetComponent<Image>().color = equipmentCategoryFilter == 0 ? new Color(.04f,.07f,.11f) : new Color(.10f,.30f,.39f);
         equipmentOrderCaption.text = "ORDEM: " + new[] { "RANK", "RECENTES", "NOME" }[equipmentInventoryOrder];
         int total = save.equipmentInventory == null ? 0 : save.equipmentInventory.Count;
         int cargoCount = save.cargoItems == null ? 0 : save.cargoItems.Count;
-        equipmentInventoryCount.text = total + " equipamento(s)  •  " + cargoCount + " item(ns) de carga  •  " + items.Count + " encontrado(s)  •  MATERIAIS: " +
-            RankedMaterialRules.InventorySummary(save, 3);
+        equipmentInventoryCount.text = GameText.Get("items70.equipmentCount", GameText.Arg("total", total), GameText.Arg("cargo", cargoCount), GameText.Arg("count", items.Count));
         bool hasWorkshop = NexusBaseRules.FindFirst(save, NexusBuildingType.EquipmentWorkshop) != null ||
             NexusBaseRules.FindFirst(save, NexusBuildingType.Smithy) != null;
         if (equipmentCraftingButton != null)
@@ -113,6 +117,7 @@ public sealed partial class NexusNavigationUI
         if (equipmentCategoryFilter == 0 && save.cargoItems != null)
             foreach (CargoItemInstance cargo in save.cargoItems) AddCargoInventoryRow(cargo);
         RebuildRows(equipmentInventoryRows, equipmentInventoryScroll);
+        ShowItemsSection(showingMaterials);
     }
 
     void CraftLeatherWaistBag()

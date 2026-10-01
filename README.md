@@ -1,15 +1,16 @@
-# Pick Me Up Infinite Gacha — v0.69.0
+# Pick Me Up Infinite Gacha — v0.70.0
 
-v0.69.0 restringe Preparar à equipe ativa, com abas 1–5 e lista mostrando
-as funções atribuídas. Equipe vazia bloqueia ações e oferece Heróis para
-montá-la. Descanso/equipamento da tela não operam em heróis livres;
-seleção continua compartilhada com Torre/dungeons. Save permanece em 46.
-39 checks leves passaram; compilação foi interrompida por pressão de
-memória e PlayMode/suíte/build/capturas estão pendentes. Sem teste gráfico.
-Veja `RELEASE_NOTES-v0.69.0.md` e `Docs/0.69.0/CHECKLIST.md`.
-Runner leve: `Tools/CheckPreparationTeamLightweight.ps1`;
-Unity guardado: `Tools/ValidatePreparationTeam.ps1 -CoreOnly`.
-`-IncludeUI` depende de autorização/margem; não há executável novo validado.
+v0.70.0 permite trocar arma/armadura pela ficha de integrante de equipe,
+com antes/depois e confirmação. Itens ganha aba Materiais com estoque e filtros;
+subtipo de equipamento fica destacado. Ouro explica a capacidade e abre o
+Arsenal/Oficina, cujo aumento de capacidade foi restaurado no catálogo.
+Save permanece em 46. 206 checks de dados/estrutura e compilação gerenciada
+runtime/Editor passaram (0 erros/avisos); não equivalem a gameplay/build.
+Unity sem gráficos parou pela proteção de memória. PlayMode/suíte completa/
+build/capturas permanecem pendentes. Testes gráficos continuam suspensos.
+Veja `RELEASE_NOTES-v0.70.0.md` e `Docs/0.70.0/CHECKLIST.md`.
+Runner leve: `Tools/CheckItemsData.ps1`; Unity: `Tools/ValidateItemsDetails.ps1`.
+`-IncludeUI` depende de autorização/margem; não há executável novo certificado.
 
 v0.68.0 separa Heróis por equipe (1–5) e Sem equipe; os filtros usam as
 sete funções atribuídas e as oito raças. Retratos pré-P23 são invalidados
