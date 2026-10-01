@@ -1,4 +1,17 @@
-# Pick Me Up Infinite Gacha — v0.67.0
+# Pick Me Up Infinite Gacha — v0.68.0
+
+v0.68.0 separa Heróis por equipe (1–5) e Sem equipe; os filtros usam as
+sete funções atribuídas e as oito raças. Retratos pré-P23 são invalidados
+por revisão visual e recapturados ao abrir cada página, pelo mesmo modelo
+do preview, sem apagar os PNGs antigos. A fotografia continua fixa até
+o próximo avanço. Save permanece em 46.
+53 verificações leves e compilação C# isolada passaram; execução Unity,
+comparação visual, suíte integral e build estão pendentes após interrupção
+por segurança de memória. Não houve teste gráfico nesta entrega.
+Veja `RELEASE_NOTES-v0.68.0.md` e `Docs/0.68.0/CHECKLIST.md`.
+Runner leve: `Tools/CheckHeroRosterLightweight.ps1`.
+Runner Unity guardado: `Tools/ValidateHeroRoster.ps1 -CoreOnly`;
+`-IncludeUI` é explícito e só deve ser usado após autorização para gráficos.
 
 v0.67.0 torna o tutorial parte do fluxo normal: Novo Jogo inicia a abertura,
 abas/funções dependentes mostram bloqueio com atalho de continuação e pular

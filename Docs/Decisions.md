@@ -970,3 +970,31 @@ Estas entradas são **proposta — aguardando aprovação do dono**; não consti
   shader e pixels; CLI/adaptador `game-dev` indisponíveis. Runner Unity local
   usado sem instalar dependências. Executar só cargas pequenas, sequenciais,
   protegidas por watchdog de RAM/tempo após a tela azul anterior.
+
+## 01/10/2026 — v0.68: inventário de Heróis
+
+- **Decisão:** ordenar primeiro por associação aos cinco partyPresets,
+  com seções numeradas/nomeadas e livres no fim. A ordem selecionada
+  atua dentro das seções. Alternativa descartada: só acrescentar Equipe N
+  ao nome, que mantém a mistura observada. Cabeçalho reaparece no início
+  de uma página que continua a mesma seção; não conta como herói paginado.
+- **Decisão:** filtro de função usa HeroSquadDuty (sete valores), não o
+  arquétipo HeroRole. Acrescentar raça (oito valores) e classe à busca;
+  não criar seletor enumerando classes procedurais potencialmente infinitas.
+  Novos captions em PT-BR/EN, sem dependência nova.
+- **Decisão:** revisão de imagem P23kit1 no cache/arquivo, sem subir schema
+  46 nem consumir RNG. Recaptura única sob demanda, preservando PNGs
+  antigos e os três IDs do equipamento fotografado onde ainda existem.
+  Alternativas descartadas: reutilizar PNG obsoleto só porque tem pixels;
+  fotografar novamente a cada troca de equipamento. Bolsa/consumível não
+  tinham snapshot; item antigo removido não tem aparência recuperável.
+- **Decisão:** usar a mesma cadeia PreviewRenderer/ProceduralAvatarFactory/
+  ModularCharacterFactory. Nada foi alterado em arte protegida. Fallback
+  genuinamente sem arte continua permitido e marcado como legacy; falha
+  em arte declarada suportada deixa retrato pendente, não foto enganosa.
+- **Decisão:** não iniciar gráficos, respeitando pedido anterior do dono.
+  A tentativa Unity sem gráficos também excedeu 80% de commit; não repetir
+  nem relaxar watchdog. Compilação Roslyn isolada e harness leve são provas
+  parciais, não equivalentes a PlayMode, suíte integral ou build. Capturas
+  e aprovação visual ficam pendentes. CLI/adaptador game-dev ausentes;
+  sem instalação, reutilizam-se runners locais existentes.

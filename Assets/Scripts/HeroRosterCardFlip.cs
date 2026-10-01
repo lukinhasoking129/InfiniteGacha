@@ -38,7 +38,7 @@ public sealed class HeroRosterCardFlip : MonoBehaviour
             livePreview = PreviewRenderer.Instance == null ? null : PreviewRenderer.Instance.CreateHeroPreview(hero, portrait, 320, 1f,
                 new Color(0.018f, 0.026f, 0.055f, 1f));
             showingModel = livePreview != null;
-            if (caption != null) caption.text = showingModel ? hero.Stars + " • MODELO 3D • VOLTAR" : hero.Stars + " • RETRATO INDISPONÍVEL";
+            if (caption != null) caption.text = hero.Stars + " • " + GameText.Get(showingModel ? "roster68.live" : "roster68.unavailable");
         }
         else ShowFront();
     }
@@ -53,7 +53,7 @@ public sealed class HeroRosterCardFlip : MonoBehaviour
             portrait.texture = fixedPortrait;
             portrait.color = fixedPortrait == null ? new Color(1f, 1f, 1f, 0.15f) : Color.white;
         }
-        if (caption != null) caption.text = (hero == null ? "" : hero.Stars) + " • VIRAR";
+        if (caption != null) caption.text = (hero == null ? "" : hero.Stars) + " • " + GameText.Get(fixedPortrait == null ? "roster68.unavailable" : "roster68.flip");
     }
 
     void ReleaseLive()

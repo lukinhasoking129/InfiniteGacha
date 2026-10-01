@@ -52,7 +52,7 @@ public partial class GachaUI : MonoBehaviour
     public NexusStartupUI StartupUI { get; private set; }
     public PartyManager Party { get; private set; }
     public ExpeditionController Expedition { get; private set; }
-    public const string UiVersion = "0.67.0";
+    public const string UiVersion = "0.68.0";
 
     void OnApplicationPause(bool paused)
     {

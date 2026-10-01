@@ -316,3 +316,16 @@ resoluções. Provas e limites em `../0.64.0/CHECKLIST.md` e
 `../0.64.0/SUITE.md`. O recorte UI isolado não certifica toda a navegação,
 FPS ou aparelho mobile; a suíte gráfica integral continua parcial após a
 tela azul. Goldens/replays/save são tratados pelas regras versionadas.
+
+## Continuação v0.68.0 — inventário e cache P23
+
+- [validado] Investigação confirmou filtro por HeroRole em vez de função
+  atribuída e cache PNG anterior ao P23 aceito indefinidamente.
+- [validado] 53 verificações leves de agrupamento/ordem/função/raça/chave
+  de foto e compilação C# isolada, sem diagnósticos.
+- [parcial] Lista agrupada e migração automática de retratos implementadas,
+  sem editar kit protegido. PNGs antigos preservados; fotografia continua
+  fixa até avanço. Ver `../0.68.0/DIAGNOSTICO.md`.
+- [pendente] Capturas e comparação visual, suíte Unity, build e certificação
+  dos modelos exibidos. Orientação do dono: sem testes gráficos; watchdog
+  também interrompeu a tentativa headless. Não há captura nova aprovada.

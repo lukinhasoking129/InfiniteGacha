@@ -1,0 +1,8 @@
+{
+  "Status": "PASS",
+  "ManagedProjectionAndKeyChecks": 53,
+  "DutyFilters": 7,
+  "RaceFilters": 8,
+  "LocalizedKeys": 31,
+  "Scope": "Actual projection/key source with DTO doubles, JSON key/argument validation. NOT Unity PlayMode, capture, migration or build."
+}

@@ -7,7 +7,8 @@ using UnityEngine.UI;
 /// <summary>
 /// Captures the visual identity of a hero into a persistent PNG. Equipment
 /// changes do not alter the front of the card; a new photograph is taken only
-/// when the star grade changes. The live model remains available on the back.
+/// when the star grade changes (or once on a visual-kit revision). The live
+/// model remains available on the back. Legacy PNGs are preserved, not shown.
 /// </summary>
 public static class HeroCardPortraitService
 {
@@ -17,24 +18,20 @@ public static class HeroCardPortraitService
     {
         if (hero == null || target == null) return null;
         string path = PortraitPath(hero);
-        if (hero.cardPortraitStar == hero.starGrade && File.Exists(path))
+        if (HeroPortraitRevision.IsCurrent(hero, UsesModular(hero)) && File.Exists(path))
         {
             Texture2D loaded = Load(path);
-            if (IsUsefulPortrait(loaded)) return loaded;
-            Discard(path, loaded);
+            if (loaded != null) return loaded;
         }
         return Capture(hero, target, Math.Max(256, size), scale, path);
     }
 
     public static Texture2D LoadCurrent(HeroInstance hero)
     {
-        if (hero == null || hero.cardPortraitStar != hero.starGrade) return null;
+        if (!HeroPortraitRevision.IsCurrent(hero, UsesModular(hero))) return null;
         string path = PortraitPath(hero);
         if (!File.Exists(path)) return null;
-        Texture2D loaded = Load(path);
-        if (IsUsefulPortrait(loaded)) return loaded;
-        Discard(path, loaded);
-        return null;
+        return Load(path);
     }
 
     static Texture2D Capture(HeroInstance hero, RawImage target, int size, float scale, string path)
@@ -45,15 +42,18 @@ public static class HeroCardPortraitService
         RenderTexture previous = RenderTexture.active;
         try
         {
+            HeroInstance appearance = HeroPortraitRevision.CaptureAppearance(hero, GameSaveService.Current);
             Color portraitBackground = Color.Lerp(new Color(0.012f,0.018f,0.03f),ResultSlot.RarityColor(hero.starGrade),.12f);
-            handle = renderer.CreateHeroPreview(hero, target, size, scale, portraitBackground);
+            handle = renderer.CreateHeroPreview(appearance, target, size, scale, portraitBackground);
             if (handle == null || handle.cam == null || handle.rt == null) return null;
             PreviewRotator rotator = handle.instance == null ? null : handle.instance.GetComponent<PreviewRotator>();
             if (rotator != null) rotator.enabled = false;
             ModularCharacterView modular = handle.instance == null ? null : handle.instance.GetComponentInChildren<ModularCharacterView>();
+            // Do not label a fallback as a P23 portrait if the kit should exist.
+            if (UsesModular(hero) && (modular == null || !modular.Model.gameObject.activeSelf)) return null;
             if (modular != null)
             {
-                modular.Sample(hero.weapon == HeroWeapon.None ? "Idle" : "Guard", .28f);
+                modular.Sample(appearance.weapon == HeroWeapon.None ? "Idle" : "Guard", .28f);
                 // Card face is a portrait, not the tiny full-body inspection view.
                 // Skinned bounds include the entire animation envelope. Use
                 // the common rig's torso/head region, not inflated LOD bounds.
@@ -86,9 +86,9 @@ public static class HeroCardPortraitService
             File.WriteAllBytes(path, portrait.EncodeToPNG());
             hero.cardPortraitStar = Math.Max(1, hero.starGrade);
             hero.cardPortraitFileName = Path.GetFileName(path);
-            hero.cardPortraitMainHandId = hero.equippedMainHandId;
-            hero.cardPortraitOffHandId = hero.equippedOffHandId;
-            hero.cardPortraitArmorId = hero.equippedArmorId;
+            hero.cardPortraitMainHandId = appearance.equippedMainHandId;
+            hero.cardPortraitOffHandId = appearance.equippedOffHandId;
+            hero.cardPortraitArmorId = appearance.equippedArmorId;
             Cache[path] = portrait;
             GameSaveService.Save();
             return portrait;
@@ -116,7 +116,7 @@ public static class HeroCardPortraitService
                 name = Path.GetFileNameWithoutExtension(path),
                 hideFlags = HideFlags.DontSave
             };
-            if (!texture.LoadImage(bytes, false))
+            if (!texture.LoadImage(bytes, false) || !IsUsefulPortrait(texture))
             {
                 UnityEngine.Object.Destroy(texture);
                 return null;
@@ -149,21 +149,19 @@ public static class HeroCardPortraitService
         return opaque >= 8 && max - min >= 18;
     }
 
-    static void Discard(string path, Texture2D texture)
-    {
-        Cache.Remove(path);
-        if (texture != null) UnityEngine.Object.Destroy(texture);
-        try { if (File.Exists(path)) File.Delete(path); }
-        catch (Exception exception) { Debug.LogWarning("Não foi possível remover retrato inválido: " + exception.Message); }
-    }
-
     static string PortraitPath(HeroInstance hero)
     {
-        string file = hero != null && hero.cardPortraitStar == hero.starGrade && !string.IsNullOrWhiteSpace(hero.cardPortraitFileName)
-            ? hero.cardPortraitFileName
-            : SafeName(hero == null ? "hero" : hero.instanceId) + "_star" + Math.Max(1, hero == null ? 1 : hero.starGrade) + ".png";
-        string root = GameSaveService.IsValidationSession ? Path.Combine(Application.temporaryCachePath,"V044Validation") : Application.persistentDataPath;
-        return Path.Combine(root, "HeroCards", file);
+        string root = GameSaveService.IsValidationSession ? Path.Combine(Application.temporaryCachePath,"V044Validation") : Path.GetDirectoryName(GameSaveService.SavePath);
+        return Path.Combine(root, "HeroCards", HeroPortraitRevision.FileName(hero, UsesModular(hero)));
+    }
+
+    static bool UsesModular(HeroInstance hero)
+    {
+        if (hero == null) return false;
+        bool snapshot = hero.cardPortraitStar == hero.starGrade && !string.IsNullOrWhiteSpace(hero.cardPortraitFileName);
+        HeroWeapon main = snapshot ? EquipmentGachaRules.Find(GameSaveService.Current, hero.cardPortraitMainHandId)?.weapon ?? HeroWeapon.None : hero.weapon;
+        HeroWeapon off = snapshot ? EquipmentGachaRules.Find(GameSaveService.Current, hero.cardPortraitOffHandId)?.weapon ?? HeroWeapon.None : hero.offHandWeapon;
+        return ModularCharacterFactory.Supports(hero.race, main, off);
     }
 
     static string SafeName(string value)

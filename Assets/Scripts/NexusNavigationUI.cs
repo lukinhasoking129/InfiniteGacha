@@ -152,38 +152,23 @@ public sealed partial class NexusNavigationUI : MonoBehaviour
     {
         RectTransform panel = Panel("HeroesInventory", canvas);
         heroesPanel = panel.gameObject;
-        RectTransform searchRoot = Rect("Search", panel, 0.03f, 0.88f, 0.43f, 0.97f);
+        RectTransform searchRoot = Rect("Search", panel, 0.03f, 0.88f, 0.97f, 0.98f);
         Image searchBackground = searchRoot.gameObject.AddComponent<Image>();
         searchBackground.color = new Color(0.07f, 0.10f, 0.15f, 1);
         search = searchRoot.gameObject.AddComponent<InputField>();
         search.targetGraphic = searchBackground;
         search.textComponent = Label(searchRoot, "InputText", "", 0.04f, 0.08f, 0.96f, 0.92f, 15);
         search.textComponent.supportRichText = false;
-        Text placeholder = Label(searchRoot, "Placeholder", "Buscar nome ou origem…", 0.04f, 0.08f, 0.96f, 0.92f, 15);
+        Text placeholder = Label(searchRoot, "Placeholder", GameText.Get("roster68.search"), 0.04f, 0.08f, 0.96f, 0.92f, 15);
         placeholder.color = new Color(0.55f, 0.65f, 0.77f, 1);
         search.placeholder = placeholder;
         search.characterLimit = 80;
         search.lineType = InputField.LineType.SingleLine;
         search.onValueChanged.AddListener(_ => { page = 0; RefreshHeroes(); });
 
-        Button filter = Button(panel, "FilterRole", "FUNÇÃO: TODAS", 0.45f, 0.88f, 0.71f, 0.97f, () =>
-        {
-            roleFilter = roleFilter == 5 ? -1 : roleFilter + 1;
-            roleLabel.text = "FUNÇÃO: " + (roleFilter < 0 ? "TODAS" : RoleName((HeroRole)roleFilter).ToUpperInvariant());
-            page = 0;
-            RefreshHeroes();
-        });
-        roleLabel = filter.GetComponentInChildren<Text>();
-        Button sort = Button(panel, "SortHeroes", "ORDEM: RECENTES", 0.73f, 0.88f, 0.97f, 0.97f, () =>
-        {
-            sortMode = (sortMode + 1) % 3;
-            sortLabel.text = "ORDEM: " + new[] { "RECENTES", "ESTRELAS", "NOME" }[sortMode];
-            page = 0;
-            RefreshHeroes();
-        });
-        sortLabel = sort.GetComponentInChildren<Text>();
-        rosterCount = Label(panel, "Count", "", 0.03f, 0.81f, 0.97f, 0.87f, 13);
-        rosterScroll = RowsScroll(panel, "HeroRows", 0.03f, 0.22f, 0.97f, 0.80f, out rosterRows);
+        BuildRosterFilters(panel);
+        rosterCount = Label(panel, "Count", "", 0.03f, 0.705f, 0.97f, 0.76f, 13);
+        rosterScroll = RowsScroll(panel, "HeroRows", 0.03f, 0.22f, 0.97f, 0.695f, out rosterRows);
         previous = Button(panel, "PreviousPage", "ANTERIOR", 0.2f, 0.115f, 0.38f, 0.195f, () => { page--; RefreshHeroes(); });
         pagination = Label(panel, "Page", "", 0.39f, 0.115f, 0.61f, 0.195f, 14, TextAnchor.MiddleCenter);
         next = Button(panel, "NextPage", "PRÓXIMA", 0.62f, 0.115f, 0.80f, 0.195f, () => { page++; RefreshHeroes(); });
@@ -227,35 +212,31 @@ public sealed partial class NexusNavigationUI : MonoBehaviour
     {
         if (rosterRows == null) return;
         if (ui.gacha != null) ui.inventory.BindDefinitions(ui.gacha.pool);
-        filtered.Clear();
-        string term = search.text.Trim();
+        RefreshRosterFilterLabels();
+        ((Text)search.placeholder).text = GameText.Get("roster68.search");
         IReadOnlyList<HeroInstance> heroes = ui.inventory.Heroes;
-        for (int i = heroes.Count - 1; i >= 0; i--)
-        {
-            HeroInstance hero = heroes[i];
-            if (hero == null || (roleFilter >= 0 && (int)hero.role != roleFilter)) continue;
-            if (term.Length > 0 && !Matches(hero.displayName, term) && !Matches(hero.origin, term)) continue;
-            filtered.Add(hero);
-        }
-        if (sortMode == 1) filtered.Sort((a, b) =>
-        {
-            int stars = b.starGrade.CompareTo(a.starGrade);
-            return stars != 0 ? stars : CompareNames(a, b);
-        });
-        else if (sortMode == 2) filtered.Sort(CompareNames);
+        HeroRosterProjection.Fill(filtered, heroes, GameSaveService.Current, roleFilter, raceFilter, sortMode, search.text);
 
         int pages = Mathf.Max(1, (filtered.Count + PageSize - 1) / PageSize);
         page = Mathf.Clamp(page, 0, pages - 1);
         ClearRows(rosterRows);
         int end = Mathf.Min(filtered.Count, (page + 1) * PageSize);
-        for (int i = page * PageSize; i < end; i++) AddHeroRow(filtered[i]);
+        int start = page * PageSize;
+        for (int i = start; i < end; i++)
+        {
+            int team = HeroRosterProjection.TeamIndex(GameSaveService.Current, filtered[i].instanceId);
+            if (HeroRosterProjection.StartsSection(filtered, GameSaveService.Current, i, start))
+                AddRosterSection(team, HeroRosterProjection.SectionCount(filtered, GameSaveService.Current, team));
+            AddHeroRow(filtered[i]);
+        }
         if (filtered.Count == 0)
         {
             RectTransform row = Row(rosterRows, "Empty");
-            Label(row, "Text", heroes.Count == 0 ? "Seu inventário está vazio. Abra INVOCAR para obter seu primeiro herói."
-                : "Nenhum herói encontrado. Altere a busca ou clique em FUNÇÃO para trocar o filtro.", 0.04f, 0.1f, 0.96f, 0.9f, 15, TextAnchor.MiddleCenter);
+            Label(row, "Text", GameText.Get(heroes.Count == 0 ? "roster68.empty" : "roster68.noMatch"), 0.04f, 0.1f, 0.96f, 0.9f, 15, TextAnchor.MiddleCenter);
         }
-        rosterCount.text = $"{heroes.Count} herói(s) no inventário  •  {filtered.Count} encontrado(s)  •  Equipe {party.Count}/5";
+        int free = HeroRosterProjection.SectionCount(filtered, GameSaveService.Current, -1);
+        rosterCount.text = GameText.Get("roster68.count", GameText.Arg("total", heroes.Count), GameText.Arg("found", filtered.Count),
+            GameText.Arg("assigned", filtered.Count - free), GameText.Arg("free", free));
         pagination.text = $"{page + 1} / {pages}";
         previous.interactable = page > 0;
         next.interactable = page < pages - 1;
@@ -274,8 +255,7 @@ public sealed partial class NexusNavigationUI : MonoBehaviour
         Color cardColor = ResultSlot.RarityColor(hero.starGrade);
         AnimeUiPolish.AddVisibleFrame(row, cardColor);
         BuildHeroCardPortrait(row, hero, cardColor);
-        string teamTag = selected ? "  •  EQUIPE " + (party.ActiveTeamIndex + 1) : assignedTeam >= 0 ? "  •  EQUIPE " + (assignedTeam + 1) : "";
-        Label(row, "Name", (hero.isFavorite ? "★ " : "") + hero.displayName + teamTag, 0.20f, 0.52f, 0.56f, 0.95f, 16);
+        Label(row, "Name", (hero.isFavorite ? "★ " : "") + hero.displayName, 0.20f, 0.52f, 0.56f, 0.95f, 16);
         Label(row, "Stats", HeroSummary(hero), 0.20f, 0.05f, 0.56f, 0.52f, 12);
         Button favorite = Button(row, "Favorite", hero.isFavorite ? "★" : "☆", 0.58f, 0.21f, 0.65f, 0.79f, () => ToggleFavorite(hero.instanceId));
         favorite.GetComponentInChildren<Text>().color = hero.isFavorite ? new Color(1f, 0.78f, 0.20f) : new Color(0.68f, 0.75f, 0.82f);
@@ -287,20 +267,11 @@ public sealed partial class NexusNavigationUI : MonoBehaviour
 
     void BuildHeroCardPortrait(Transform row, HeroInstance hero, Color rarity)
     {
-        Color skin, hair, outfit, eyes;
-        ProceduralAvatarFactory.PortraitColors(hero, out skin, out hair, out outfit, out eyes);
         RectTransform portrait = Rect("AnimeCardPortrait", row, 0.018f, 0.055f, 0.185f, 0.945f);
         Image portraitBackground = portrait.gameObject.AddComponent<Image>();
         portraitBackground.color = Color.Lerp(new Color(0.015f, 0.025f, 0.05f), rarity, 0.18f);
         AnimeUiPolish.AddVisibleFrame(portrait, rarity);
         CardShape(portrait, "InnerCard", 0.06f, 0.05f, 0.94f, 0.95f, new Color(rarity.r, rarity.g, rarity.b, 0.12f));
-        CardShape(portrait, "Shoulders", 0.15f, 0.02f, 0.85f, 0.38f, outfit);
-        CardShape(portrait, "Face", 0.25f, 0.28f, 0.75f, 0.78f, skin);
-        CardShape(portrait, "HairTop", 0.20f, 0.67f, 0.80f, 0.91f, hair);
-        CardShape(portrait, "FringeL", 0.22f, 0.54f, 0.43f, 0.76f, hair);
-        CardShape(portrait, "FringeR", 0.56f, 0.54f, 0.78f, 0.76f, hair);
-        CardShape(portrait, "EyeL", 0.32f, 0.50f, 0.42f, 0.57f, eyes);
-        CardShape(portrait, "EyeR", 0.58f, 0.50f, 0.68f, 0.57f, eyes);
         RawImage fixedImage = Rect("FixedHeroImage", portrait, 0.055f, 0.075f, 0.945f, 0.94f).gameObject.AddComponent<RawImage>();
         fixedImage.raycastTarget = false;
         Text stars = Rect("Stars", portrait, 0.05f, 0.01f, 0.95f, 0.20f).gameObject.AddComponent<Text>();

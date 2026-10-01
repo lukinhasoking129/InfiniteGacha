@@ -46,13 +46,13 @@ public static class InfiniteGachaBuild
                 foreach (var message in step.messages)
                     if (message.type == LogType.Warning || message.type == LogType.Error || message.type == LogType.Exception)
                         Debug.Log("[Build diagnostic] " + step.name + " • " + message.type + " • " + message.content);
-            if (GachaUI.UiVersion.StartsWith("0.67.") || GachaUI.UiVersion.StartsWith("0.66.") || GachaUI.UiVersion.StartsWith("0.44.") || GachaUI.UiVersion.StartsWith("0.45.") ||
+            if (GachaUI.UiVersion.StartsWith("0.68.") || GachaUI.UiVersion.StartsWith("0.67.") || GachaUI.UiVersion.StartsWith("0.66.") || GachaUI.UiVersion.StartsWith("0.44.") || GachaUI.UiVersion.StartsWith("0.45.") ||
                 GachaUI.UiVersion.StartsWith("0.46.") || GachaUI.UiVersion.StartsWith("0.47.") ||
                 GachaUI.UiVersion.StartsWith("0.48.") || GachaUI.UiVersion.StartsWith("0.49.") ||
                 GachaUI.UiVersion.StartsWith("0.50.") || GachaUI.UiVersion.StartsWith("0.51.") || GachaUI.UiVersion.StartsWith("0.52.") || GachaUI.UiVersion.StartsWith("0.53.") || GachaUI.UiVersion.StartsWith("0.54.") || GachaUI.UiVersion.StartsWith("0.55.") || GachaUI.UiVersion.StartsWith("0.56.") || GachaUI.UiVersion.StartsWith("0.57.") || GachaUI.UiVersion.StartsWith("0.58.") || GachaUI.UiVersion.StartsWith("0.59.") || GachaUI.UiVersion.StartsWith("0.60.") || GachaUI.UiVersion.StartsWith("0.61.") || GachaUI.UiVersion.StartsWith("0.62.") || GachaUI.UiVersion.StartsWith("0.63.") || GachaUI.UiVersion.StartsWith("0.64.") || GachaUI.UiVersion.StartsWith("0.65."))
             {
                 string evidence = Path.Combine(root, "Docs",
-                    GachaUI.UiVersion.StartsWith("0.67.") || GachaUI.UiVersion.StartsWith("0.66.") || GachaUI.UiVersion.StartsWith("0.45.") || GachaUI.UiVersion.StartsWith("0.46.") ||
+                    GachaUI.UiVersion.StartsWith("0.68.") || GachaUI.UiVersion.StartsWith("0.67.") || GachaUI.UiVersion.StartsWith("0.66.") || GachaUI.UiVersion.StartsWith("0.45.") || GachaUI.UiVersion.StartsWith("0.46.") ||
                     GachaUI.UiVersion.StartsWith("0.47.") || GachaUI.UiVersion.StartsWith("0.48.") ||
                     GachaUI.UiVersion.StartsWith("0.49.") || GachaUI.UiVersion.StartsWith("0.50.") || GachaUI.UiVersion.StartsWith("0.51.") || GachaUI.UiVersion.StartsWith("0.52.") || GachaUI.UiVersion.StartsWith("0.53.") || GachaUI.UiVersion.StartsWith("0.54.") || GachaUI.UiVersion.StartsWith("0.55.") || GachaUI.UiVersion.StartsWith("0.56.") || GachaUI.UiVersion.StartsWith("0.57.") || GachaUI.UiVersion.StartsWith("0.58.") || GachaUI.UiVersion.StartsWith("0.59.") || GachaUI.UiVersion.StartsWith("0.60.") || GachaUI.UiVersion.StartsWith("0.61.") || GachaUI.UiVersion.StartsWith("0.62.") || GachaUI.UiVersion.StartsWith("0.63.") || GachaUI.UiVersion.StartsWith("0.64.") || GachaUI.UiVersion.StartsWith("0.65.") ?
                     GachaUI.UiVersion : "Visual-v044");
