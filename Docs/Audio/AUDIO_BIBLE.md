@@ -129,3 +129,13 @@ AchievementUnlocked e divine.blessing são hooks dormentes pelos motivos acima.
 
 Nenhuma referência musical protegida é embutida no build. Referências de tom
 acima descrevem intenção e não pedem reprodução de trilhas de outros jogos.
+
+## v0.65 — cerimônia de equipamento
+
+`EquipmentSummonPresentationStarted` toca `summon.portal` e pede o estado
+musical Invocação; `EquipmentSummonPresentationCue` só é emitido ao revelar
+e escolhe bronze/prata/ouro/diamante por rank convertido em intensidade 1–7.
+Não há novo cue órfão nem evento de herói/artesanato falsificado. Som de heróis
+continua pelo `SummonPresentationCue` já existente. Pular não repete prêmio
+nem consome RNG. Estes cues ainda são WAVs sintetizados: direção auditiva
+profissional e comportamento real mobile continuam pendentes.

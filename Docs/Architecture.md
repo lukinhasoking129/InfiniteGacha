@@ -293,3 +293,19 @@ ScrollRect mantém listas limitadas a três heróis por página. A confirmação
 Conversão é separada da seleção e a regra valida novamente proteções/conexão.
 Timers físicos são persistidos; vagas contam união de selecionados e trabalhos
 em andamento. Migração mantém ganhos passados, mudando apenas crescimento futuro.
+
+## v0.65 — cerimônias separadas do resultado
+
+`GachaSystem` / `EquipmentGachaRules` → resultado já concedido →
+`SummonCeremony` / `EquipmentSummonCeremony` → `CeremonyFrame` e portal →
+eventos **de apresentação** → áudio. A cerimônia não sorteia, paga ou concede.
+
+`SummonSpendConfirmation` guarda pedido/custo, revalida regras/saldo e só
+depois chama o mesmo comando do altar. Latch impede gasto repetido por
+confirmação duplicada. Cancelar não chama comando. Modal 400, fichas 350,
+cerimônia 250: abrir/fechar ficha não troca de página nem destrói resultados.
+
+Item usa `EquipmentSummonPresentationStarted`/`EquipmentSummonPresentationCue`
+em vez de eventos de regra `SummonRevealed`/`ItemCrafted`; herói conserva seus
+eventos existentes. Relógio unscaled/ManualClock controla só apresentação.
+Raça/equipamento do herói chegam à fábrica modular existente sem alterar RNG.

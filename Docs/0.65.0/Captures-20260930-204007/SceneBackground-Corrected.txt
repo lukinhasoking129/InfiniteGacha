@@ -1,0 +1,4 @@
+Magenta pixels=0
+Material=SummonStageGroundURP
+Shader=InfiniteGacha/AnimeToonURP
+Pipeline=UniversalPipeline

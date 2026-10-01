@@ -10,10 +10,12 @@ public sealed class SummonPortalGraphic : MaskableGraphic
     public bool Reduced;
     public string HeroId;
     float revealPhase=-100;
-    protected override void OnEnable(){base.OnEnable();GameEventBus.Subscribe<SummonPresentationCue>(OnReveal);}
-    protected override void OnDisable(){GameEventBus.Unsubscribe<SummonPresentationCue>(OnReveal);base.OnDisable();}
+    protected override void OnEnable(){base.OnEnable();GameEventBus.Subscribe<SummonPresentationCue>(OnReveal);GameEventBus.Subscribe<EquipmentSummonPresentationCue>(OnItemReveal);}
+    protected override void OnDisable(){GameEventBus.Unsubscribe<SummonPresentationCue>(OnReveal);GameEventBus.Unsubscribe<EquipmentSummonPresentationCue>(OnItemReveal);base.OnDisable();}
     void OnReveal(SummonPresentationCue cue)
     {if(cue.heroId==HeroId){revealPhase=Phase;Reduced=cue.reducedFlashes;SetVerticesDirty();}}
+    void OnItemReveal(EquipmentSummonPresentationCue cue)
+    {if(cue.itemId==HeroId){revealPhase=Phase;Reduced=cue.reducedFlashes;SetVerticesDirty();}}
     public void ResetReveal(){revealPhase=-100;Phase=0;SetVerticesDirty();}
     protected override void OnPopulateMesh(VertexHelper vh)
     {

@@ -32,6 +32,15 @@ public class HeroPreviewPanel : MonoBehaviour
     Outline previewOutline;
     ScrollRect statsScroll;
     Button featsButton;
+    int? returnSortingOrder;
+    public bool Visible => panelRoot != null && panelRoot.activeInHierarchy;
+    public void HideSummonDetails(){if(returnSortingOrder.HasValue)Hide();}
+    public void ShowFromSummon(HeroInstance hero)
+    {
+        Show(hero);
+        Canvas modal=panelRoot==null?null:panelRoot.GetComponent<Canvas>();
+        if(modal!=null){if(!returnSortingOrder.HasValue)returnSortingOrder=modal.sortingOrder;modal.sortingOrder=350;}
+    }
 
     void Awake()
     {
@@ -221,6 +230,8 @@ public class HeroPreviewPanel : MonoBehaviour
 
     public void Hide()
     {
+        if(returnSortingOrder.HasValue&&panelRoot!=null)
+        {panelRoot.GetComponent<Canvas>().sortingOrder=returnSortingOrder.Value;returnSortingOrder=null;}
         if (panelRoot != null) HeroFeatsPanel.Hide(panelRoot.transform);
         if (panelRoot != null) panelRoot.SetActive(false);
 

@@ -1,5 +1,6 @@
 using UnityEngine;
 using UnityEngine.UI;
+using System;
 
 /// Actual fixed portrait on the front; preview renderer exclusively owns the live back.
 public sealed class SummonHeroCard : MonoBehaviour
@@ -10,13 +11,14 @@ public sealed class SummonHeroCard : MonoBehaviour
     Texture portrait;
     Text flipLabel;
     PreviewRenderer.PreviewHandle handle;
+    Action<HeroInstance> details;
 
-    public static SummonHeroCard Create(Transform parent, HeroInstance hero, bool best, bool compact = false)
+    public static SummonHeroCard Create(Transform parent, HeroInstance hero, bool best, bool compact = false, Action<HeroInstance> onDetails = null)
     {
         Color rarity = ResultSlot.RarityColor(hero.starGrade);
         RectTransform frame = SummonUiElements.Rect("CeremonyCard",parent,Vector2.zero,Vector2.one);
         var decoration=frame.gameObject.AddComponent<SummonCardFrameGraphic>();decoration.color=rarity;decoration.raycastTarget=false;
-        var card = frame.gameObject.AddComponent<SummonHeroCard>(); card.Hero = hero;
+        var card = frame.gameObject.AddComponent<SummonHeroCard>(); card.Hero = hero;card.details=onDetails;
         Transform body = SummonUiElements.Rect("CardContents",frame.transform,new Vector2(.04f,.025f),new Vector2(.96f,.975f));
         RectTransform portraitArea=SummonUiElements.Rect("PortraitArea",body,new Vector2(.025f,.35f),new Vector2(.975f,.90f));
         card.image = SummonUiElements.Rect("Portrait",portraitArea,Vector2.zero,Vector2.one).gameObject.AddComponent<RawImage>();
@@ -30,12 +32,14 @@ public sealed class SummonHeroCard : MonoBehaviour
         SummonUiElements.Label("Identity",body,new Vector2(.03f,.22f),new Vector2(.97f,.35f),
             hero.displayName + "\n" + GameText.LocalizeLiteral(HeroClassRules.DisplayClass(hero)),compact?17:25);
         SummonUiElements.Label("Stars",body,new Vector2(.05f,.15f),new Vector2(.95f,.22f),hero.Stars,compact?18:25).color=rarity;
-        Button flip = SummonUiElements.Button("Flip",body,new Vector2(.02f,.01f),new Vector2(.98f,.145f),
+        Button flip = SummonUiElements.Button("Flip",body,new Vector2(.02f,.01f),new Vector2(onDetails==null?.98f:.49f,.145f),
             GameText.Get("summon.ceremony.flip"),card.Flip);
         card.flipLabel = flip.GetComponentInChildren<Text>();
+        if(onDetails!=null)SummonUiElements.Button("HeroDetails",body,new Vector2(.51f,.01f),new Vector2(.98f,.145f),GameText.Get("summon.ceremony.details"),card.ShowDetails);
         if (best) SummonUiElements.Label("Best",body,new Vector2(.025f,.855f),new Vector2(.975f,.905f),GameText.Get("summon.ceremony.best"),compact?15:19).color=rarity;
         return card;
     }
+    public void ShowDetails()=>details?.Invoke(Hero);
 
     public void Flip()
     {

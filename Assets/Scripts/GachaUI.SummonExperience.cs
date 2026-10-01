@@ -4,9 +4,15 @@ public partial class GachaUI
 {
     public SummonCeremony Ceremony { get; private set; }
     SummonArchiveUI summonArchive;
+    Canvas summonCanvas;
+    SummonSpendConfirmation heroSpendConfirmation;
+    public SummonTier LastHeroSummonTier { get; private set; }
+    public int LastHeroSummonCount { get; private set; }
     void InitializeSummonExperience(Canvas canvas)
     {
         if(canvas==null)return;
+        summonCanvas=canvas;
+        heroSpendConfirmation=gameObject.AddComponent<SummonSpendConfirmation>();
         // Reserve a distinct utility row below the existing hero/equipment selector.
         if(resultsView!=null)SetRect(resultsView.transform as RectTransform,new Vector2(.055f,.19f),new Vector2(.945f,.62f));
         Ceremony=gameObject.AddComponent<SummonCeremony>();Ceremony.Initialize(canvas);
@@ -16,5 +22,23 @@ public partial class GachaUI
     {
         if(summonArchive!=null)summonArchive.SetVisible(visible);
         if(!visible&&Ceremony!=null)Ceremony.Close();
+        if(!visible&&heroSpendConfirmation!=null)heroSpendConfirmation.Close();
+    }
+    public void RequestRepeatHeroSummon()
+    {
+        if(LastHeroSummonCount<=0||heroSpendConfirmation==null)return;
+        int count=LastHeroSummonCount;SummonTier tier=LastHeroSummonTier;
+        int cost=tier==SummonTier.Standard?costPerPull*count:tier==SummonTier.Premium?PremiumCost:AdvancedCost;
+        string request=GameText.Get("summon.repeat.heroes",GameText.Arg("count",count),GameText.Arg("altar",GameText.Get("summon.repeat.altar."+(int)tier)));
+        heroSpendConfirmation.Show(summonCanvas,request,cost,tier!=SummonTier.Standard,()=>RepeatHeroUnavailable(count,tier,cost),()=>
+        {Ceremony.Close();currency.RefreshFromSave();TryPullTier(count,tier);});
+    }
+    string RepeatHeroUnavailable(int count,SummonTier tier,int cost)
+    {
+        var save=GameSaveService.Current;
+        if((tier==SummonTier.Standard?save.gold:save.gems)<cost)return GameText.Get("summon.repeat.insufficient");
+        if(!NexusEconomyRules.CanReceiveHeroes(save,count,out string message))return GameText.LocalizeLiteral(message);
+        if(tier==SummonTier.Standard?!TutorialRules.CanUseStandardSummon(save):!TutorialRules.CanUseAdvancedSummon(save))return GameText.LocalizeLiteral(TutorialRules.Guidance(save));
+        return gacha!=null&&gacha.CanPull(count)?null:GameText.Get("summon.repeat.unavailable");
     }
 }

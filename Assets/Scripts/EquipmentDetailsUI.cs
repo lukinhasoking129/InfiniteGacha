@@ -14,6 +14,16 @@ public sealed class EquipmentDetailsUI : MonoBehaviour
     EquipmentInstance shownItem;
     Action changed;
     Font font;
+    int? returnSortingOrder;
+    public bool Visible=>root!=null&&root.activeInHierarchy;
+    public void ShowFromSummon(EquipmentInstance item)
+    {
+        Canvas modal=root.GetComponent<Canvas>();
+        if(modal==null){modal=root.AddComponent<Canvas>();root.AddComponent<GraphicRaycaster>();}
+        if(!returnSortingOrder.HasValue)returnSortingOrder=modal.sortingOrder;
+        modal.overrideSorting=true;modal.sortingOrder=350;
+        Show(item);
+    }
 
     public void Initialize(Canvas canvas, Font sourceFont, string rootName = "EquipmentDetails", Action onChanged = null)
     {
@@ -132,6 +142,7 @@ public sealed class EquipmentDetailsUI : MonoBehaviour
 
     public void Hide()
     {
+        if(returnSortingOrder.HasValue&&root!=null){root.GetComponent<Canvas>().sortingOrder=returnSortingOrder.Value;returnSortingOrder=null;}
         if (root != null) root.SetActive(false);
     }
 

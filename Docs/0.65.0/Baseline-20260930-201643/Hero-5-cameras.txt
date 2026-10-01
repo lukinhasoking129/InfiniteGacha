@@ -1,0 +1,5 @@
+URP=True
+V065Capture clear=SolidColor bg=RGBA(0.000, 0.000, 0.000, 1.000) target= (UnityEngine.RenderTexture)
+PreviewCam_hero_0 clear=SolidColor bg=RGBA(0.012, 0.020, 0.045, 0.000) target=RT_hero_v065-baseline-5 (UnityEngine.RenderTexture)
+NexusWorldCamera clear=SolidColor bg=RGBA(0.055, 0.120, 0.190, 1.000) target=NexusLivingBaseRT (UnityEngine.RenderTexture)
+Main Camera clear=Skybox bg=RGBA(0.018, 0.026, 0.045, 1.000) target=

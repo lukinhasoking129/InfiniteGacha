@@ -1,4 +1,12 @@
-# Pick Me Up Infinite Gacha — v0.64.0
+# Pick Me Up Infinite Gacha — v0.65.0
+
+v0.65.0 refina a cerimônia existente dos heróis e acrescenta sua equivalente
+para equipamentos. Resultados permitem abrir a ficha sem sair e repetir
+o mesmo altar/quantidade com confirmação de gasto. O chão legado da cena
+principal usa agora uma referência válida ao shader URP, corrigindo o magenta.
+Taxas, RNG, garantia e formato de save 46 permanecem. Evidências/limites em
+`RELEASE_NOTES-v0.65.0.md` e `Docs/0.65.0/CHECKLIST.md`.
+Runner: `Tools/ValidateSummonCeremonies.ps1 -IncludeUI -BuildWindows`.
 
 v0.64.0 torna todos os feitos/títulos desbloqueados passivas permanentes,
 sem equipar e sem slots por estrela. As missões já iniciadas e replays

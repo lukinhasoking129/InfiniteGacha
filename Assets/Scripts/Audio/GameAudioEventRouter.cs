@@ -25,6 +25,8 @@ public sealed class GameAudioEventRouter : MonoBehaviour
         GameEventBus.Subscribe<AchievementUnlocked>(Achievement); GameEventBus.Subscribe<CraftingAudioFeedback>(CraftFeedback);
         GameEventBus.Subscribe<KitchenPrepared>(Cook); GameEventBus.Subscribe<BuildingCompleted>(Built);
         GameEventBus.Subscribe<DivineBlessingObserved>(Blessing);
+        GameEventBus.Subscribe<EquipmentSummonPresentationStarted>(ItemSummon);
+        GameEventBus.Subscribe<EquipmentSummonPresentationCue>(ItemReveal);
     }
     void OnDisable()
     {
@@ -42,6 +44,8 @@ public sealed class GameAudioEventRouter : MonoBehaviour
         GameEventBus.Unsubscribe<AchievementUnlocked>(Achievement); GameEventBus.Unsubscribe<CraftingAudioFeedback>(CraftFeedback);
         GameEventBus.Unsubscribe<KitchenPrepared>(Cook); GameEventBus.Unsubscribe<BuildingCompleted>(Built);
         GameEventBus.Unsubscribe<DivineBlessingObserved>(Blessing);
+        GameEventBus.Unsubscribe<EquipmentSummonPresentationStarted>(ItemSummon);
+        GameEventBus.Unsubscribe<EquipmentSummonPresentationCue>(ItemReveal);
     }
     void OnDestroy() { OnDisable(); }
     CombatUnit Unit(string id)
@@ -93,6 +97,8 @@ public sealed class GameAudioEventRouter : MonoBehaviour
         if (owner == null) Cue(GameAudioMappings.RarityCue(e.rarity));
     }
     void Reveal(SummonPresentationCue e) { Cue(GameAudioMappings.RarityCue(e.rarity)); }
+    void ItemSummon(EquipmentSummonPresentationStarted e) { Cue("summon.portal"); GameEventBus.Publish(new MusicStateRequested(GameMusicState.Summon)); }
+    void ItemReveal(EquipmentSummonPresentationCue e) { Cue(GameAudioMappings.RarityCue(Math.Min(7,(int)e.rank+1))); }
     void Crafted(ItemCrafted e) { Cue(e.quality == CraftingResultGrade.TotalFailure ? "craft.failure" : e.quality == CraftingResultGrade.SuperSuccess ? "craft.excellent" : "craft.success"); }
     void Upgraded(BuildingUpgraded e) { Cue("building.upgrade"); }
     void Click(UiClick e) { Cue(GameAudioMappings.UiCue(e.controlId)); }

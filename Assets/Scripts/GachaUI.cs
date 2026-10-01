@@ -52,7 +52,7 @@ public partial class GachaUI : MonoBehaviour
     public NexusStartupUI StartupUI { get; private set; }
     public PartyManager Party { get; private set; }
     public ExpeditionController Expedition { get; private set; }
-    public const string UiVersion = "0.64.0";
+    public const string UiVersion = "0.65.0";
 
     void OnApplicationPause(bool paused)
     {
@@ -523,7 +523,7 @@ public partial class GachaUI : MonoBehaviour
 
     void TryPullTier(int count, SummonTier tier)
     {
-        if (Ceremony != null && Ceremony.Busy) return;
+        if (Ceremony != null && Ceremony.Busy || heroSpendConfirmation != null && heroSpendConfirmation.Busy) return;
         if (currency == null || gacha == null || count <= 0) return;
 
         if (resultsView == null || resultSlotPrefab == null || resultsContainer == null)
@@ -568,6 +568,7 @@ public partial class GachaUI : MonoBehaviour
             return;
         }
 
+        LastHeroSummonCount=count;LastHeroSummonTier=tier;
         HandleResults(results, advanced);
     }
 
@@ -600,7 +601,7 @@ public partial class GachaUI : MonoBehaviour
         // Se a flag estiver ativa, exibimos também previews world-space (desativado por padrão)
         if (enableWorldPreviews)
             ShowResults3D(results);
-        if (Ceremony != null) Ceremony.Begin(results, () => RefreshSummonExperience(altarVisible && !equipmentMode));
+        if (Ceremony != null) Ceremony.Begin(results, () => RefreshSummonExperience(altarVisible && !equipmentMode),RequestRepeatHeroSummon);
     }
 
     // --- UI: adiciona slots ao container (append) ---

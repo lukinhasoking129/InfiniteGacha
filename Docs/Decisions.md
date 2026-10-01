@@ -849,3 +849,35 @@ Estas entradas são **proposta — aguardando aprovação do dono**; não consti
 - **Decisão:** validação gráfica isolada da aba, sem multidão ou benchmark,
   e testes sequenciais com watchdog de RAM/tempo após a tela azul. Não atribuir
   causa ao projeto sem análise do dump; não afirmar validação mobile real.
+
+## 01/10/2026 — v0.65.0, refino das cerimônias (P24/P25)
+
+- **Decisão:** preservar `SummonCeremony` e criar uma classe irmã para itens,
+  compartilhando `CeremonyFrame`, portal, ritmo, fileira e confirmação. Não
+  introduzir união genérica que force reescrever o fluxo já testado de heróis.
+- **Decisão:** repetir guarda apenas altar/quantidade da última chamada bem
+  sucedida, nunca seed ou resultado. Saldo/capacidade/tutorial revalidados
+  antes de confirmar; cancelar não paga e a confirmação só executa uma vez.
+  Nada altera taxas, garantia, custos, sorteio ou schema externo 46.
+- **Decisão:** usar a cadeia existente `PreviewRenderer` →
+  `ProceduralAvatarFactory` → `ModularCharacterFactory`, com cobertura P23;
+  não modificar arte/fábricas protegidas. `HeroInstance` não possui estado
+  montado de combate; a prévia continua usando o equipamento/aparência real
+  desse registro, sem inventar montaria permanente para uma carta.
+- **Decisão:** equipamento usa o ícone vetorial real de `EquipmentAppearanceView`
+  (modelo 3D não exigido pelo pedido). Não produzir novas armas/artes nem
+  afirmar que a cerimônia renderiza um modelo 3D de equipamento.
+- **Decisão:** corrigir referência de shader no `Ground` da `GachaDemo`;
+  `Standard` não é compatível com a URP ativa, mesmo com `isSupported=true`.
+  Material novo serializado reutiliza o shader URP existente. Alternativa
+  descartada: mascarar a falha trocando somente a cor de fundo.
+- **Decisão:** áudio de heróis já existia no P12. Itens emitem eventos de
+  apresentação próprios e reutilizam cues originais sintetizados; não
+  falsificam `SummonRevealed` (herói) nem `ItemCrafted` (artesanato).
+- **Decisão:** duas raridades por tipo são fixtures visuais, não sorteios
+  manipulados. Repetições de altar são testes pagos reais em save isolado.
+  Captura de layout mobile no Windows não é aprovação em Android/iOS.
+- **Decisão:** skill de diagnóstico visual usada para capturar material,
+  shader e pixels; CLI/adaptador `game-dev` indisponíveis. Runner Unity local
+  usado sem instalar dependências. Executar só cargas pequenas, sequenciais,
+  protegidas por watchdog de RAM/tempo após a tela azul anterior.
