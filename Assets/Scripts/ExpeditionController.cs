@@ -118,6 +118,7 @@ public sealed partial class ExpeditionController : MonoBehaviour
 
     public void StartOrResume()
     {
+        if (Run == null && !owner.NavigationUI.RequireTutorialPage(NexusPage.Mission)) return;
         if (IsReplayPlayback) StopReplay();
         if (Run == null)
         {
@@ -149,6 +150,7 @@ public sealed partial class ExpeditionController : MonoBehaviour
 
     public void StartTutorialReplay()
     {
+        if (!owner.NavigationUI.RequireTutorialPage(NexusPage.Mission)) return;
         if (IsReplayPlayback) StopReplay();
         string message;
         if (!CampaignRules.StartTutorialReplay(GameSaveService.Current, out message)) { LastMessage = message; return; }
@@ -163,6 +165,7 @@ public sealed partial class ExpeditionController : MonoBehaviour
 
     public void StartDailyMission()
     {
+        if (!owner.NavigationUI.RequireTutorialPage(NexusPage.Mission)) return;
         if (IsReplayPlayback) StopReplay();
         string message;
         if (!CampaignRules.StartDailyMission(GameSaveService.Current, out message)) { LastMessage = message; return; }
@@ -178,6 +181,7 @@ public sealed partial class ExpeditionController : MonoBehaviour
 
     public void StartDailyDungeon()
     {
+        if (!owner.NavigationUI.RequireTutorialPage(NexusPage.Mission)) return;
         string message;
         if (!CampaignRules.StartDailyDungeon(GameSaveService.Current, out message)) { LastMessage = message; return; }
         OpenNewRun(message);
@@ -185,6 +189,7 @@ public sealed partial class ExpeditionController : MonoBehaviour
 
     public void StartExplorationDungeon(int milestone)
     {
+        if (!owner.NavigationUI.RequireTutorialPage(NexusPage.Mission)) return;
         string message;
         if (!CampaignRules.StartExplorationDungeon(GameSaveService.Current, milestone, out message)) { LastMessage = message; return; }
         OpenNewRun(message);
@@ -415,6 +420,7 @@ public sealed partial class ExpeditionController : MonoBehaviour
 
     public void StartReplay(string replayId)
     {
+        if (!owner.NavigationUI.RequireTutorialPage(NexusPage.Mission)) return;
         if (string.IsNullOrWhiteSpace(replayId) || GameSaveService.Current.activeMission != null)
         {
             LastMessage = "Conclua a missão atual antes de assistir a uma gravação.";

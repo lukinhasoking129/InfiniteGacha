@@ -1,0 +1,12 @@
+{
+  "Method": "GachaDomainChecks.RunBatch",
+  "ExitCode": 0,
+  "StopReason": null,
+  "ElapsedSeconds": 35.13,
+  "NoGraphics": true,
+  "Workers": 2,
+  "MinimumFreeMemoryMB": 4096,
+  "MaximumCommitPercent": 80,
+  "MaximumUnityPrivateMB": 5120,
+  "Log": "C:\\Users\\Usuario\\Documents\\Projetos\\Unity\\Infinite Gacha\\InfiniteGacha\\Docs\\0.67.0\\HostChecks\\20261001-111758-GachaDomainChecks-RunBatch\\unity.log"
+}

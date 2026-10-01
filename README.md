@@ -1,4 +1,16 @@
-# Pick Me Up Infinite Gacha — v0.66.0
+# Pick Me Up Infinite Gacha — v0.67.0
+
+v0.67.0 torna o tutorial parte do fluxo normal: Novo Jogo inicia a abertura,
+abas/funções dependentes mostram bloqueio com atalho de continuação e pular
+exige confirmação. O FTUE novo governa a navegação sem reativar o prólogo
+legado. A DEMO não pula tutorial. Save permanece em 46.
+Evidências e limites: `RELEASE_NOTES-v0.67.0.md`, `Docs/0.67.0/CHECKLIST.md`.
+Runner headless: `Tools/ValidateTutorialFlow.ps1 -CoreOnly` (sem P21 pesado).
+31 métodos de domínio aprovados; gráficos, P21 completo e build desta
+entrega estão pendentes/interrompidos por segurança. `-IncludeUI` e builds
+só devem ser usados com margem no host; `-NoGraphicsBuild` é opcional para
+o build, não prova de paridade visual. Veja `Docs/0.67.0/SUITE.md`.
+
 
 v0.66.0 torna as recusas compreensíveis: valor atual, alvo e ação recomendada
 nos cards de Heróis, Preparar e Equipe, antes de tentar partir. Exigências de

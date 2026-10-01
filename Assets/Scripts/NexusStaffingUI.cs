@@ -32,6 +32,7 @@ public sealed partial class NexusNavigationUI
 
     void OpenStaffing()
     {
+        if (!RequireTutorialAction("Facilities")) return;
         NexusBuildingState building = nexusWorldView == null ? null : nexusWorldView.SelectedBuilding;
         if (building == null) { OnBaseFeedback("Selecione uma instalação."); return; }
         if (!NexusStaffingRules.UnlockedFor(GameSaveService.Current, building))

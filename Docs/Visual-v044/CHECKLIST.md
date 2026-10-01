@@ -1,5 +1,18 @@
 # Checklist — v0.45.1 / acabamento visual em revisão
 
+## Adendo v0.67.0 — tutorial padrão
+
+- [parcial] Navegação gradual por FTUE, com botões bloqueados visíveis,
+  continuação e confirmação explícita de pular. Código e testes de domínio
+  em `../0.67.0/`; não confundir compilação com aprovação visual.
+- [pendente] Capturas do bloqueio/skip, PlayMode com mouse/toque e primeiro
+  contato no executável DEMO. Watchdog interrompeu a tentativa gráfica e
+  o dono pediu continuar sem testes gráficos nesta entrega.
+- [validado] Pastas de arte/visual protegidas não alteradas. Nenhuma nova
+  mecânica, pacote ou asset de terceiros. Checklist completo e resultados:
+  `../0.67.0/CHECKLIST.md`.
+
+
 ## Adendo v0.66.0 — avisos de exigências
 
 Cards/preparação mostram exigências atuais e ajuda acionável antes da

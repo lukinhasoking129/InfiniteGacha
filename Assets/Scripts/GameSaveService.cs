@@ -18,6 +18,9 @@ public static class GameSaveService
     private static bool writeProtected;
     private static bool recoveredFromBackup;
     private static string validationDirectory;
+    private static bool freshAccountValidation;
+    private static int freshAccountSeed;
+    static bool ProductionInitialization => !IsValidationSession || freshAccountValidation;
     public static string LastLoadMessage { get; private set; } = "Save ainda não carregado.";
     public static string LastSaveMessage { get; private set; } = "Nenhuma gravação nesta sessão.";
     public static bool WriteProtected => writeProtected;
@@ -35,7 +38,7 @@ public static class GameSaveService
     static string CampaignDirectory => validationDirectory ?? (DemoBuildRules.Enabled ? Path.Combine(Application.persistentDataPath, "DEMO") : Application.persistentDataPath);
     public static string SavePath => Path.Combine(CampaignDirectory, SaveFileName);
     public static string BackupPath => Path.Combine(CampaignDirectory, BackupFileName);
-    public static bool HasSaveOnDisk => !IsValidationSession && (File.Exists(SavePath) || File.Exists(BackupPath));
+    public static bool HasSaveOnDisk => ProductionInitialization && (File.Exists(SavePath) || File.Exists(BackupPath));
     public static bool IsValidationSession => Array.Exists(Environment.GetCommandLineArgs(), value => value == "-infiniteGachaValidation");
 
     public static void Save()
@@ -101,9 +104,9 @@ public static class GameSaveService
 
         bool newerSave = loaded.saveVersion > CurrentSaveVersion || loaded.settlement != null && loaded.settlement.rulesVersion > 1 || loaded.progressionRulesVersion > 1 || loaded.dungeons != null && loaded.dungeons.rulesVersion > 1;
         loaded.Upgrade();
-        if (!newerSave && !IsValidationSession) SettlementRules.Install(loaded);
-        if (!newerSave && !IsValidationSession) HeroProgressionRules.Install(loaded);
-        if (!newerSave && !IsValidationSession) DungeonActivityRules.Install(loaded);
+        if (!newerSave && ProductionInitialization) SettlementRules.Install(loaded);
+        if (!newerSave && ProductionInitialization) HeroProgressionRules.Install(loaded);
+        if (!newerSave && ProductionInitialization) DungeonActivityRules.Install(loaded);
 
         if (newerSave)
             Debug.LogWarning($"GameSaveService: save v{loaded.saveVersion} e mais novo que o jogo v{CurrentSaveVersion}.");
@@ -145,9 +148,9 @@ public static class GameSaveService
         var save = new GameSaveData
         {
             saveVersion = CurrentSaveVersion,
-            mortalityRulesVersion = IsValidationSession ? 0 : MortalityRules.CurrentVersion,
-            featRulesVersion = IsValidationSession ? 0 : FeatRules.CurrentVersion,
-            towerChallenges = IsValidationSession ? null : new TowerChallengeSave { rulesVersion = 1 },
+            mortalityRulesVersion = ProductionInitialization ? MortalityRules.CurrentVersion : 0,
+            featRulesVersion = ProductionInitialization ? FeatRules.CurrentVersion : 0,
+            towerChallenges = ProductionInitialization ? new TowerChallengeSave { rulesVersion = 1 } : null,
             gems = BalanceCatalog.Economy.startingGems,
             gold = BalanceCatalog.Economy.startingGold,
             randomState = CreateSeed(),
@@ -158,9 +161,9 @@ public static class GameSaveService
         };
         RankedMaterialRules.InitializeNewGame(save);
         WorldGenerationRules.UpgradeSave(save);
-        if (!IsValidationSession) WorldIdentityRules.InitializeNew(save);
+        if (ProductionInitialization) WorldIdentityRules.InitializeNew(save);
         NexusBaseRules.InitializeNewLayout(save);
-        if (!IsValidationSession)
+        if (ProductionInitialization)
         {
             NexusBuildingState plaza = NexusBaseRules.FindFirst(save, NexusBuildingType.NexusCore);
             plaza.gridX = 0; plaza.gridZ = 0;
@@ -168,11 +171,11 @@ public static class GameSaveService
             HeroProgressionRules.Install(save);
         }
         TutorialRules.InitializeNewSave(save);
-        if (!IsValidationSession) HeroProgressionRules.Install(save);
-        if (!IsValidationSession) DungeonActivityRules.Install(save);
-        if (!IsValidationSession) WorldIdentityRules.ResolveProcedural(save, TutorialRules.Hero(save));
-        if (!IsValidationSession) FtueRules.InitializeNew(save);
-        if (!IsValidationSession) TutorialRules.Hero(save).appearance = HeroIdentityRules.AppearanceFor(TutorialRules.Hero(save));
+        if (ProductionInitialization) HeroProgressionRules.Install(save);
+        if (ProductionInitialization) DungeonActivityRules.Install(save);
+        if (ProductionInitialization) WorldIdentityRules.ResolveProcedural(save, TutorialRules.Hero(save));
+        if (ProductionInitialization) FtueRules.InitializeNew(save);
+        if (ProductionInitialization) TutorialRules.Hero(save).appearance = HeroIdentityRules.AppearanceFor(TutorialRules.Hero(save));
         return save;
     }
 
@@ -188,16 +191,23 @@ public static class GameSaveService
 
     private static int CreateSeed()
     {
+        if (freshAccountValidation && freshAccountSeed != 0) return freshAccountSeed;
         int seed = unchecked((int)DateTime.UtcNow.Ticks ^ Environment.TickCount);
         return seed == 0 ? 0x13579BDF : seed;
     }
 
-#if UNITY_EDITOR
     /// The real service is fuzzed only under a newly allocated OS temp sandbox.
     public static IDisposable OpenIsolatedValidationStore()
     {
         if (!IsValidationSession || validationDirectory != null) throw new InvalidOperationException("Isolated validation session required.");
         return new ValidationDiskScope();
+    }
+    /// Same initialization as a player's account, with disk isolation and optional deterministic test seed.
+    /// Explicit validation flag is mandatory; never changes a real campaign or the default release flow.
+    public static IDisposable OpenFreshAccountValidationStore(int seed = 0)
+    {
+        if (!IsValidationSession || validationDirectory != null) throw new InvalidOperationException("Isolated validation session required.");
+        return new ValidationDiskScope(true, seed);
     }
     sealed class ValidationDiskScope : IDisposable
     {
@@ -205,20 +215,21 @@ public static class GameSaveService
         readonly bool priorProtected = writeProtected, priorRecovered = recoveredFromBackup;
         readonly string priorLoad = LastLoadMessage, priorSave = LastSaveMessage;
         readonly string sandbox;
-        public ValidationDiskScope()
+        public ValidationDiskScope(bool fresh = false, int seed = 0)
         {
             sandbox = Path.Combine(Path.GetTempPath(), "InfiniteGacha-SaveFuzz-" + Guid.NewGuid().ToString("N"));
             Directory.CreateDirectory(sandbox);
             validationDirectory = sandbox; current = null; writeProtected = recoveredFromBackup = false;
+            freshAccountValidation = fresh; freshAccountSeed = seed;
         }
         public void Dispose()
         {
             current = previous; writeProtected = priorProtected; recoveredFromBackup = priorRecovered;
             LastLoadMessage = priorLoad; LastSaveMessage = priorSave; validationDirectory = null;
+            freshAccountValidation = false; freshAccountSeed = 0;
             // Own nonce directory only, never the personal campaign directory.
             try { Directory.Delete(sandbox, true); } catch (IOException) { }
         }
     }
-#endif
 
 }

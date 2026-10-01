@@ -18,7 +18,7 @@ public sealed partial class FtueController
         dockExtra = SummonUiElements.Button("FtueSecondary", ribbon.transform, new Vector2(.72f,.12f), new Vector2(.98f,.88f), "", Secondary);
         dockExtraLabel = dockExtra.GetComponentInChildren<Text>();
         dock.SetActive(false);
-        Image plate = SummonUiElements.Plate("FtueGuide", layer, new Vector2(.02f,.145f), new Vector2(.34f,.535f), new Color(.012f,.032f,.060f,.97f));
+        Image plate = SummonUiElements.Plate("FtueGuide", layer, new Vector2(.02f,.145f), new Vector2(.34f,.565f), new Color(.012f,.032f,.060f,.97f));
         guide = plate.gameObject;
         AnimeUiPolish.AddVisibleFrame(plate.rectTransform, new Color(.76f,.66f,.4f));
         var layout = guide.AddComponent<VerticalLayoutGroup>();
@@ -29,9 +29,9 @@ public sealed partial class FtueController
         action = FlowButton(guide.transform, "FtueAction", "", Primary, out actionLabel);
         extra = FlowButton(guide.transform, "FtueSecondary", "", Secondary, out extraLabel);
         Text skipLabel;
-        FlowButton(guide.transform, "FtueSkip", GameText.Get("ftue.skip"), () => { FtueRules.Skip(GameSaveService.Current); SaveRefresh(); }, out skipLabel);
+        FlowButton(guide.transform, "FtueSkip", GameText.Get("tutorial67.skip"), ConfirmSkipTutorial, out skipLabel);
         guide.SetActive(false);
-        SummonUiElements.Button("FtueCollapse", layer, new Vector2(.02f,.54f), new Vector2(.20f,.61f), GameText.Get("ftue.collapse"), () => { compact = !compact; Refresh(); });
+        SummonUiElements.Button("FtueCollapse", layer, new Vector2(.02f,.57f), new Vector2(.20f,.64f), GameText.Get("ftue.collapse"), () => { compact = !compact; Refresh(); });
     }
     Text FlowLabel(Transform parent, string id, int height, int size)
     {
@@ -78,13 +78,13 @@ public sealed partial class FtueController
         SummonUiElements.Button("FtueOpeningMetrics", safe, new Vector2(.04f,.04f), new Vector2(.34f,.13f),
             GameText.Get(save.ftue.metricsOptIn ? "ftue.metrics.on" : "ftue.metrics.off"), () =>
             { FtueRules.SetMetrics(save, !save.ftue.metricsOptIn); GameSaveService.Save(); ShowOpening(); });
+        SummonUiElements.Button("TutorialSkip", safe, new Vector2(.39f,.04f), new Vector2(.66f,.13f), GameText.Get("tutorial67.skip"), ConfirmSkipTutorial);
     }
     public void NextOpening()
     {
         FtueState state = GameSaveService.Current.ftue;
         if (state == null) return;
-        if (++state.openingSlide < 2) { ShowOpening(); return; }
-        if (state.step == FtueStep.Opening) FtueRules.Advance(GameSaveService.Current);
+        if (!FtuePlayerCommands.NextOpening(GameSaveService.Current)) { ShowOpening(); return; }
         CloseModal(); SaveRefresh();
     }
     public void ShowCodex()

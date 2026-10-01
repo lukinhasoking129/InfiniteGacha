@@ -51,6 +51,7 @@ public sealed partial class NexusNavigationUI
 
     void OpenTrainingSelection()
     {
+        if (!RequireTutorialAction("Training")) return;
         NexusBuildingState building = nexusWorldView == null ? null : nexusWorldView.SelectedBuilding;
         if (building == null || building.type != NexusBuildingType.TrainingGround)
         { OnBaseFeedback("Selecione o Campo de Treino."); return; }

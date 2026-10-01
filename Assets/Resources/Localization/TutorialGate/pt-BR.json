@@ -1,0 +1,11 @@
+{"schemaVersion":1,"locale":"pt-BR","entries":[
+ {"key":"tutorial67.locked","text":"Bloqueado · tutorial"},
+ {"key":"tutorial67.gate.title","text":"Vamos por etapas"},
+ {"key":"tutorial67.gate.body","text":"Esta função será liberada durante o tutorial.\n\nAgora: {step}"},
+ {"key":"tutorial67.continue","text":"Continuar tutorial"},
+ {"key":"tutorial67.skip","text":"Pular tutorial"},
+ {"key":"tutorial67.skip.title","text":"Pular o tutorial?"},
+ {"key":"tutorial67.skip.body","text":"Você liberará a navegação sem concluir as dicas. Nenhuma recompensa será concedida. O progresso fica salvo e você pode retomar pelo Códice de Ajuda."},
+ {"key":"tutorial67.skip.cancel","text":"Continuar aprendendo"},
+ {"key":"tutorial67.skip.confirm","text":"Sim, pular tutorial"}
+]}

@@ -42,6 +42,7 @@ public sealed partial class NexusNavigationUI
 
     void OpenResearch(NexusBuildingState building)
     {
+        if (!RequireTutorialAction("Facilities")) return;
         if (!NexusResearchRules.IsResearchFacility(building)) { OnBaseFeedback("Selecione uma instalação de pesquisa."); return; }
         researchBuildingId = building.instanceId;
         selectedResearchTrack = (NexusResearchTrack)Mathf.Clamp(GameSaveService.Current.selectedResearchTrack, 0, 2);

@@ -28,10 +28,10 @@ public static partial class V054PlayModeChecks
             canvas.renderMode = RenderMode.ScreenSpaceCamera; canvas.worldCamera = camera; canvas.planeDistance = 1;
             Canvas.ForceUpdateCanvases(); camera.Render();
             foreach (Text text in canvas.GetComponentsInChildren<Text>())
-                if (HasParent(text.transform,"Ftue") && !text.canvasRenderer.cull && !string.IsNullOrEmpty(text.text))
+                if ((HasParent(text.transform,"Ftue") || HasParent(text.transform,"Tutorial")) && !text.canvasRenderer.cull && !string.IsNullOrEmpty(text.text))
                     Check(text.cachedTextGenerator.characterCountVisible + 1 >= text.text.Length, "Truncated FTUE text " + text.name + " at " + width);
             foreach (Transform child in canvas.transform)
-                if (child.name.StartsWith("Ftue")) AuditButtons(child);
+                if (child.name.StartsWith("Ftue") || child.name.StartsWith("Tutorial")) AuditButtons(child);
             RenderTexture.active = target; frame.ReadPixels(new Rect(0,0,width,height),0,0); frame.Apply();
             File.WriteAllBytes(path, frame.EncodeToPNG());
         }

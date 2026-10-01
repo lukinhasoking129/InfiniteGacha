@@ -23,6 +23,7 @@ public sealed partial class NexusNavigationUI
     }
     public void OpenSettlementManagement()
     {
+        if (!RequireTutorialAction("Facilities")) return;
         var save = GameSaveService.Current;
         if (!SettlementRules.Enabled(save)) { OnBaseFeedback(SettlementText.Get("settlement.legacyFixture")); return; }
         CloseBasePopups();

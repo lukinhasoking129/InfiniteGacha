@@ -217,6 +217,10 @@ public sealed partial class NexusNavigationUI
         Button shop = Button(quickBar, "CombatShop", "◆ LOJA", 0.68f, 0.12f, 0.79f, 0.88f, () => Show(NexusPage.CombatShop));
         Button prepare = Button(quickBar, "Prepare", "⚔ PREPARAR", 0.795f, 0.12f, 0.895f, 0.88f, () => Show(NexusPage.Preparation));
         Button tower = Button(quickBar, "Tower", "▲ TORRE", 0.90f, 0.12f, 0.995f, 0.88f, () => Show(NexusPage.Mission));
+        RememberTutorialShortcut(build, action: "Build"); RememberTutorialShortcut(summon, NexusPage.Altar);
+        RememberTutorialShortcut(synthesis, action: "Synthesis"); RememberTutorialShortcut(heroes, NexusPage.Heroes);
+        RememberTutorialShortcut(items, NexusPage.Equipment); RememberTutorialShortcut(shop, NexusPage.CombatShop);
+        RememberTutorialShortcut(prepare, NexusPage.Preparation); RememberTutorialShortcut(tower, NexusPage.Mission);
         AttachTooltip(build, "Abra o catálogo para comprar e posicionar estruturas.");
         AttachTooltip(summon, "Acesse as invocações do Portal.");
         AttachTooltip(synthesis, "Entre na Câmara de Síntese. O material escolhido será removido permanentemente.");
@@ -283,6 +287,7 @@ public sealed partial class NexusNavigationUI
 
     void OpenSynthesisTemple()
     {
+        if (!RequireTutorialAction("Synthesis")) return;
         HideNexusBase();
         synthesisArmed = false;
         lastSynthesisResult = null;
@@ -341,6 +346,7 @@ public sealed partial class NexusNavigationUI
     void CollectOrCycleTrainingFocus()
     {
         NexusBuildingState selected = nexusWorldView == null ? null : nexusWorldView.SelectedBuilding;
+        if (!RequireTutorialBuilding(selected)) return;
         if (selected != null && selected.type == NexusBuildingType.TrainingGround)
         {
             GameSaveData save = GameSaveService.Current;

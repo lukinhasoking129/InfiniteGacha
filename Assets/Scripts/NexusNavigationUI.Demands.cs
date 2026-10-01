@@ -85,6 +85,7 @@ public sealed partial class NexusNavigationUI
                 combatShopHeroIndex = Mathf.Max(0, GameSaveService.Current.heroes.IndexOf(hero));
                 Show(NexusPage.CombatShop); break;
             case "Training":
+                if (!RequireTutorialAction("Training")) break;
                 Show(NexusPage.Nexus);
                 var building = NexusBaseRules.FindFirst(GameSaveService.Current, NexusBuildingType.TrainingGround);
                 if (building == null) { OnBaseFeedback(GameText.Get("demand66.buildTraining")); break; }

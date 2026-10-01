@@ -57,7 +57,7 @@ public sealed partial class FtueController : MonoBehaviour
         if (guide == null || owner.StartupUI == null) return;
         bool visible = !owner.StartupUI.Visible && FtueRules.Active(GameSaveService.Current) &&
             !owner.Expedition.ArenaOpen && !owner.Ceremony.Busy && modal == null && CurrentStep != FtueStep.Opening;
-        if (displayed != CurrentStep) { compact = false; displayed = CurrentStep; GameSaveService.Save(); }
+        if (displayed != CurrentStep) { compact = false; displayed = CurrentStep; GameSaveService.Save(); owner.NavigationUI.RefreshTutorialIndicators(); owner.RefreshAfterEquipmentChange(); }
         guide.SetActive(visible && !compact);
         dock.SetActive(visible && compact);
         Transform collapse = guide.transform.parent.Find("FtueCollapse");
@@ -108,7 +108,7 @@ public sealed partial class FtueController : MonoBehaviour
                 if (first != null) heroes.Add(first);
                 foreach (HeroInstance hero in save.heroes) if (hero != null && hero != first && heroes.Count < 3) heroes.Add(hero);
                 owner.NavigationUI.Show(NexusPage.Altar);
-                owner.Ceremony.Begin(heroes, () => { if (CurrentStep == FtueStep.Summon) FtueRules.Advance(save); SaveRefresh(); });
+                owner.Ceremony.Begin(heroes, () => { FtuePlayerCommands.CompleteStarterReveal(save); SaveRefresh(); });
                 GameSaveService.Save();
                 break;
             case FtueStep.Construction: owner.NavigationUI.BeginGuidedConstruction(); break;
@@ -122,7 +122,7 @@ public sealed partial class FtueController : MonoBehaviour
             case FtueStep.Synthesis: owner.NavigationUI.OpenGuidedSynthesis(); break;
             case FtueStep.Skill:
                 if (FtueRules.DiscoveredSkill(save, out _) != null)
-                { save.ftue.skillReviewed = true; owner.NavigationUI.Show(NexusPage.Heroes); SaveRefresh(); break; }
+                { FtuePlayerCommands.ReviewSkill(save); owner.NavigationUI.Show(NexusPage.Heroes); SaveRefresh(); break; }
                 if (save.trainingSupplies <= 0) { owner.NavigationUI.Show(NexusPage.Mission); break; }
                 HeroInstance trainee = owner.Party.MemberAt(0);
                 if (trainee == null) { owner.NavigationUI.Show(NexusPage.Party); break; }
@@ -134,7 +134,7 @@ public sealed partial class FtueController : MonoBehaviour
                 owner.NavigationUI.RefreshAfterGuidedAction(result);
                 SaveRefresh(); break;
             case FtueStep.Social: owner.NavigationUI.Show(NexusPage.Heroes); break;
-            case FtueStep.Hook: FtueRules.Advance(save); SaveRefresh(); break;
+            case FtueStep.Hook: FtuePlayerCommands.CompleteHook(save); SaveRefresh(); break;
         }
         Refresh();
     }
@@ -144,11 +144,11 @@ public sealed partial class FtueController : MonoBehaviour
         if (!FtueRules.Active(save)) return;
         if (CurrentStep == FtueStep.Party) FtueRules.ConfirmParty(save);
         else if (CurrentStep == FtueStep.Synthesis) save.ftue.synthesisDeclined = true;
-        else if (CurrentStep == FtueStep.Social) save.ftue.socialReviewed = true;
+        else if (CurrentStep == FtueStep.Social) FtuePlayerCommands.ReviewSocial(save);
         else if (CurrentStep == FtueStep.Skill) owner.Expedition.Rest();
         SaveRefresh();
     }
-    void SaveRefresh() { FtueRules.Tick(GameSaveService.Current, 0); GameSaveService.Save(); Refresh(); }
+    void SaveRefresh() { FtueRules.Tick(GameSaveService.Current, 0); GameSaveService.Save(); owner.NavigationUI.RefreshTutorialIndicators(); owner.RefreshAfterEquipmentChange(); Refresh(); }
     void ClearHighlight() { if (highlight != null) Destroy(highlight); highlight = null; }
     void Highlight(string id)
     {

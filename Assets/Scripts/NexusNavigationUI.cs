@@ -82,6 +82,7 @@ public sealed partial class NexusNavigationUI : MonoBehaviour
     public void Show(NexusPage destination)
     {
         if (ui == null) return;
+        if (!RequireTutorialPage(destination)) return;
         HideDemandDetails();
         if (dungeonManagement != null) dungeonManagement.Hide();
         if (memorialHall != null && memorialHall.Visible) memorialHall.Hide();
@@ -476,6 +477,7 @@ public sealed partial class NexusNavigationUI : MonoBehaviour
         for (int i = 0; i < tabs.Length; i++)
             tabs[i].GetComponent<Image>().color = i == selectedTab
                 ? new Color(0.11f, 0.38f, 0.49f, 1) : new Color(0.06f, 0.13f, 0.20f, 1);
+        RefreshTutorialIndicators();
         ui.UpdateResultsStatus();
     }
 

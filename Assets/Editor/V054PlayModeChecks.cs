@@ -16,8 +16,19 @@ public static partial class V054PlayModeChecks
     static int code, checks;
     static double deadline;
     static string folder, unexpectedError;
+    static bool Fresh => SessionState.GetBool("V054.Play.Fresh", false);
+    static IDisposable freshStore;
+    static GameObject coroutineHost;
+    static bool autoEnterExisted;
+    static int previousAutoEnter;
     static V054PlayModeChecks() { if (SessionState.GetBool(Active, false)) Subscribe(); }
     public static void RunBatch()
+    { SessionState.SetBool("V054.Play.Fresh", false); SessionState.SetBool("V054.Play.Touch", false); Begin(); }
+    public static void RunFreshBatch()
+    { SessionState.SetBool("V054.Play.Fresh", true); SessionState.SetBool("V054.Play.Touch", false); Begin(); }
+    public static void RunFreshTouchBatch()
+    { SessionState.SetBool("V054.Play.Fresh", true); SessionState.SetBool("V054.Play.Touch", true); Begin(); }
+    static void Begin()
     {
         if (!GameSaveService.IsValidationSession) throw new InvalidOperationException("Validation flag required");
         SessionState.SetBool(Active, true); started = finished = false;
@@ -25,6 +36,7 @@ public static partial class V054PlayModeChecks
     }
     static void Subscribe()
     {
+        if(SessionState.GetBool("V054.Play.Touch",false)) GameInput.ForceTouchForTests=true;
         deadline = EditorApplication.timeSinceStartup + 800;
         EditorApplication.update -= Tick; EditorApplication.update += Tick;
         Application.logMessageReceived -= ObserveLog; Application.logMessageReceived += ObserveLog;
@@ -39,7 +51,13 @@ public static partial class V054PlayModeChecks
         if (started || !EditorApplication.isPlaying) return;
         GachaUI ui = UnityEngine.Object.FindObjectOfType<GachaUI>();
         if (ui == null || ui.StartupUI == null || ui.GetComponent<FtueController>() == null) return;
-        started = true; ui.StartCoroutine(Safe(Run(ui)));
+        started = true;
+        if (Fresh)
+        {
+            coroutineHost = new GameObject("FreshTutorialBot"); UnityEngine.Object.DontDestroyOnLoad(coroutineHost);
+            coroutineHost.AddComponent<V067CoroutineHost>().StartCoroutine(Safe(Run(ui)));
+        }
+        else ui.StartCoroutine(Safe(Run(ui)));
     }
     static IEnumerator Safe(IEnumerator work)
     {
@@ -67,21 +85,61 @@ public static partial class V054PlayModeChecks
     static void InvokeAwake(object obj) => obj.GetType().GetMethod("Awake", BindingFlags.Instance | BindingFlags.NonPublic).Invoke(obj, null);
     static IEnumerator Run(GachaUI ui)
     {
-        folder = "Docs/0.54.0/" + (GameInput.TouchMode ? "TouchSim" : "PC"); Directory.CreateDirectory(folder);
+        folder = "Docs/" + (Fresh ? "0.67.0" : "0.54.0") + "/" + (GameInput.TouchMode ? "TouchSim" : "PC"); Directory.CreateDirectory(folder);
         File.WriteAllText(Path.Combine(folder,"floors.csv"),"floor,ticks,phase\n");
-        GameSaveData save = V054DomainChecks.NewFixture(810);
+        GameSaveData save;
+        if (Fresh)
+        {
+            autoEnterExisted = PlayerPrefs.HasKey("InfiniteGacha_AutoEnter"); previousAutoEnter = PlayerPrefs.GetInt("InfiniteGacha_AutoEnter",0);
+            freshStore = GameSaveService.OpenFreshAccountValidationStore(810);
+            Check(!GameSaveService.HasSaveOnDisk, "Fresh slot already contains a save");
+            Click("NewGame", "Startup");
+            yield return null; yield return null;
+            for (int wait=0; wait<200; wait++)
+            {
+                ui = UnityEngine.Object.FindObjectOfType<GachaUI>();
+                if (ui != null && ui.StartupUI != null && ui.GetComponent<FtueController>() != null && !ui.StartupUI.Visible) break;
+                yield return null;
+            }
+            Check(ui != null && !ui.StartupUI.Visible, "New Game did not enter the normal account flow");
+            save = GameSaveService.Current;
+            Check(FtueRules.Active(save) && save.ftue.step == FtueStep.Opening && save.heroes.Count==1, "Normal initialization skipped tutorial");
+            Check(GameSaveService.HasSaveOnDisk && save.worldIdentity != null, "Fresh bot used legacy fixture instead of production account");
+        }
+        else
+        {
+            save = V054DomainChecks.NewFixture(810);
+            typeof(GameSaveService).GetField("current", BindingFlags.NonPublic | BindingFlags.Static).SetValue(null, save);
+            InvokeAwake(ui.inventory); InvokeAwake(ui.gacha); ui.Party.Initialize(ui.inventory);
+            ui.currency.RefreshFromSave(); ui.StartupUI.DismissForAutomatedTest(); ui.NavigationUI.Show(NexusPage.Nexus);
+        }
         GameAudioPreferences.Ensure(save);
-        typeof(GameSaveService).GetField("current", BindingFlags.NonPublic | BindingFlags.Static).SetValue(null, save);
-        InvokeAwake(ui.inventory); InvokeAwake(ui.gacha); ui.Party.Initialize(ui.inventory);
-        ui.currency.RefreshFromSave(); ui.StartupUI.DismissForAutomatedTest(); ui.NavigationUI.Show(NexusPage.Nexus);
         FtueController guide = ui.GetComponent<FtueController>(); Canvas canvas = ui.gemsText.GetComponentInParent<Canvas>();
         yield return null; yield return null;
         Check(guide.CurrentStep == FtueStep.Opening, "Automatic opening missing"); CaptureSet(canvas, "00-opening");
+        if (Fresh)
+        {
+            Click("TutorialSkip", "FtueOpening"); yield return null;
+            Check(!save.ftue.skipped && TutorialNavigationRules.Pending(save), "Skip has no confirmation"); CaptureSet(canvas,"00-skip-confirmation");
+            Click("TutorialSkipCancel"); yield return null;
+        }
         Click("FtueOpeningMetrics"); Check(save.ftue.metricsOptIn, "Metrics consent button failed"); yield return null;
         Click("FtueOpeningNext"); yield return null; CaptureSet(canvas, "00-master"); yield return null; Click("FtueOpeningNext");
         yield return new WaitForSecondsRealtime(.3f);
         Check(guide.CurrentStep == FtueStep.Summon, "Opening did not lead to first call"); CaptureSet(canvas, "01-call");
-        Click("FtueAction"); yield return null;
+        if (Fresh)
+        {
+            int guardedRng=save.randomState,guardedGold=save.gold;
+            Click("Tower", "QuickBar"); yield return null;
+            Check(ui.NavigationUI.CurrentPage==NexusPage.Nexus && save.activeMission==null,"Quick tower bypassed tutorial");
+            CaptureSet(canvas,"01-soft-gate"); Click("TutorialGateBack"); yield return null;
+            ui.Expedition.StartOrResume(); yield return null; Check(save.activeMission==null,"Direct expedition bypassed tutorial"); Click("TutorialGateBack"); yield return null;
+            ui.OnPullPremium(); yield return null; Check(guardedRng==save.randomState && guardedGold==save.gold,"Blocked summon consumed resources/RNG"); Click("TutorialGateBack"); yield return null;
+            Click("Tower", "QuickBar"); yield return null; Click("TutorialContinue");
+        }
+        else
+            Click("FtueAction");
+        yield return null;
         Check(ui.Ceremony.Busy && save.heroes.Count == 3, "Ceremony/free summons not real");
         int rng = save.randomState, pulls = save.totalPulls;
         Click("SkipAll", "SummonCeremony"); yield return null;
@@ -105,9 +163,14 @@ public static partial class V054PlayModeChecks
         yield return new WaitForSecondsRealtime(.3f);
         Check(guide.CurrentStep == FtueStep.Party && NexusBaseRules.BuildingCount(save, NexusBuildingType.Temple) == 1, "Construction did not persist");
         int resumeRng = save.randomState;
-        Click("FtueSkip"); yield return null; Check(save.ftue.skipped, "Cannot skip guidance");
-        Click("FtueHelp"); yield return null; Click("party", "FtueCodex");
-        Click("FtueResume"); yield return null;
+        Click("FtueSkip"); yield return null; Check(!save.ftue.skipped,"Skip committed before confirmation");
+        if(Fresh) { Click("TutorialSkipCancel"); yield return null; }
+        else
+        {
+            Click("TutorialSkipConfirm"); yield return null; Check(save.ftue.skipped, "Cannot skip guidance");
+            Click("FtueHelp"); yield return null; Click("party", "FtueCodex");
+            Click("FtueResume"); yield return null;
+        }
         Check(FtueRules.Active(save) && guide.CurrentStep == FtueStep.Party && save.randomState == resumeRng, "Codex resume resets progress/RNG");
         Click("FtueAction"); yield return null;
         Click("Choose", "PartySlot_0"); yield return null;
@@ -127,6 +190,7 @@ public static partial class V054PlayModeChecks
         CaptureSet(canvas, "03-party"); Click("FtueSecondary");
         yield return new WaitForSecondsRealtime(.3f);
         Check(guide.CurrentStep == FtueStep.FirstFloor, "Party confirmation failed");
+        Check(TutorialNavigationRules.Allows(save,NexusPage.Mission),"Tower remains locked after team confirmation");
         Click("FtueAction"); yield return null; CaptureSet(canvas, "04-mission");
         yield return PlayFloor(ui, canvas, 1);
         yield return new WaitForSecondsRealtime(.3f);
@@ -155,6 +219,19 @@ public static partial class V054PlayModeChecks
         yield return new WaitForSecondsRealtime(.3f);
         for (int floor = 2; floor <= 4; floor++)
         {
+            if(Fresh && floor==4)
+            {
+                Click("Summon","QuickBar"); yield return null;
+                for(int recruit=0;recruit<2;recruit++)
+                {
+                    int prior=save.heroes.Count;
+                    Click("PullOnce"); yield return null; Click("SkipAll","SummonCeremony"); yield return null; Click("NextReveal","SummonCeremony"); yield return null;
+                    Check(save.heroes.Count==prior+1,"Paid reinforcement unavailable");
+                }
+                Click("TabHeroes"); yield return null;
+                foreach(var hero in save.heroes)
+                    if(!ui.Party.Contains(hero.instanceId)) { Click("ToggleParty","Hero_"+hero.instanceId); yield return null; }
+            }
             if (ui.NavigationUI.CurrentPage == NexusPage.Nexus) Click("Prepare", "QuickBar");
             else Click("TabPreparation");
             yield return null; Click("Rest", "PreparationPanel");
@@ -170,6 +247,25 @@ public static partial class V054PlayModeChecks
         string json = JsonUtility.ToJson(save); Check(JsonUtility.ToJson(JsonUtility.FromJson<GameSaveData>(json)) == json, "FTUE save resume changed state");
         File.WriteAllText(Path.Combine(folder,"bot-results.json"), JsonUtility.ToJson(save.ftue,true));
         Check(save.ftue.firstSummonSeconds < 60 && save.ftue.firstCombatSeconds < 240, "Bot exceeded first-use targets");
+        if(Fresh)
+        {
+            // A separate second account proves an explicit skip without shortening the natural bot above.
+            ui.GetComponent<WorldDialogueController>()?.Close();
+            ui.StartupUI.ShowForAutomatedTest(false); yield return null;
+            Click("NewGame","Startup"); Click("NewGame","Startup"); yield return null; yield return null;
+            for(int wait=0; wait<200; wait++)
+            {
+                ui=UnityEngine.Object.FindObjectOfType<GachaUI>();
+                if(ui!=null && ui.StartupUI!=null && !ui.StartupUI.Visible && ui.GetComponent<FtueController>()!=null) break;
+                yield return null;
+            }
+            yield return null; yield return null;
+            var second=GameSaveService.Current; int secondRng=second.randomState,secondGold=second.gold;
+            Click("TutorialSkip","FtueOpening"); yield return null; Click("TutorialSkipConfirm"); yield return null;
+            Check(!TutorialNavigationRules.Pending(second) && second.ftue.skipped,"Confirmed skip did not unlock navigation");
+            Check(second.randomState==secondRng && second.gold==secondGold,"Skip consumed RNG/currency");
+            Check(TutorialNavigationRules.Allows(second,NexusPage.Mission),"Explicit skip still locks Tower");
+        }
         File.WriteAllText(Path.Combine(folder,"checks.txt"), "PASS " + checks + "\nVirtual bot; real human pacing is not certified. Mobile aspect tests are not devices.\n");
     }
     static IEnumerator PlayFloor(GachaUI ui, Canvas canvas, int floor)
@@ -220,6 +316,12 @@ public static partial class V054PlayModeChecks
     {
         if (finished) return;
         finished = true; code = success ? 0 : 1; Debug.Log("V054_PLAYMODE_" + (success ? "PASS " : "FAIL ") + message);
+        if (freshStore != null)
+        {
+            freshStore.Dispose(); freshStore=null;
+            if(autoEnterExisted) PlayerPrefs.SetInt("InfiniteGacha_AutoEnter",previousAutoEnter); else PlayerPrefs.DeleteKey("InfiniteGacha_AutoEnter");
+            PlayerPrefs.Save();
+        }
         EditorApplication.isPlaying = false;
     }
 }

@@ -1,5 +1,56 @@
 # Registro de decisões
 
+## 01/10/2026 — v0.67.0: tutorial no fluxo normal
+
+- **Decisão:** FTUE P14/P15 é a fonte da navegação para contas novas; o
+  `TutorialStage` legado continua atendendo saves com prólogo em andamento.
+  Não voltar `tutorialCompleted` para false: isso iniciaria outro combate
+  introdutório e alteraria regras/goldens. Gate é política de UI/entrada,
+  não mudança de RNG ou condições de vitória.
+- **Decisão:** liberação gradual e monotônica. Base acessível; páginas
+  bloqueadas continuam visíveis/clicáveis, com indicação e explicação,
+  continuar/voltar/pular. Torre exige confirmar equipe, mas depois fica
+  disponível para obter suprimentos. Detalhes de cartas/moradores são
+  leitura e continuam acessíveis. Inspeção e estilos do piso/muro não
+  exigem completar toda a introdução.
+- **Decisão:** Pular tutorial exige confirmação explícita. Não dá presentes
+  nem simula conclusão de missão; guarda o ponto do FTUE para retomar no
+  Códice. Nenhum campo/schema novo de save.
+- **Decisão:** adiar diálogos automáticos do mundo durante a introdução para
+  que P17 não cubra o FTUE. Eventos narrativos disponíveis posteriormente,
+  sem descarte de fila.
+- **Decisão:** Windows/DEMO começa em `GachaDemo`, com tutorial padrão.
+  `INFINITE_GACHA_DEMO` limita conteúdo, **não pula** tutorial. Não adicionar
+  flag de produção de skip sem necessidade. `-infiniteGachaValidation`
+  mantém fixtures QA antigas só quando explicitamente solicitado;
+  não usar essa linha de comando para demonstrar o primeiro contato.
+- **Decisão:** sandbox de conta fresca com inicialização real e seed de
+  teste injetável, protegido por flag de validação. O bot novo usa os mesmos
+  comandos de confirmação da UI; não escreve `ftue.step`, não instala
+  fixture por reflexão nem força vitórias. Bots antigos conservados.
+- **Segurança / decisão do dono:** watchdog interrompeu primeiro teste
+  gráfico ao atingir 81% de memória comprometida (limite 80%). O dono pediu
+  continuar **sem testes gráficos**. Não relaxar limites, fechar apps nem
+  repetir capturas nesta entrega. PlayMode visual/capturas e execução
+  interativa da DEMO pendentes. Builds tentados sem renderização, com mesmo
+  watchdog. Android/iOS não certificados.
+- **Resultado / segurança:** 31 métodos de domínio encerraram com exit 0;
+  P21 foi interrompido por memória. Bot fresco: 57 checks com exit 0;
+  execução posterior chegou a 65 checks (incluindo quatro replays), mas
+  sofreu interrupção na saída e não é PASS integral do processo. Build
+  sem gráficos também interrompido antes do BuildReport. Não repetir
+  jobs Unity nesta entrega nem afirmar que há build v0.67 aprovado.
+- **Decisão de teste:** a dupla inicial perdeu a defesa do quarto andar;
+  o bot passou a gastar recompensas reais em duas invocações comuns e
+  reorganizar a equipe antes da defesa. Foram mantidos inimigos, RNG,
+  dificuldade e recompensas. Tentativas fracassadas preservadas. Não
+  enfraquecer o combate nem injetar recursos para aprovar o teste.
+- **Runner:** `-CoreOnly` exclui P21 e conserva os testes centrais/goldens e
+  o bot fresco. A suíte completa permanece o padrão sem essa opção. Build
+  normalmente usa renderizador; `-NoGraphicsBuild` é alternativa explícita
+  que não certifica shader/UI ou ausência de avisos no build gráfico.
+
+
 ## 01/10/2026 — v0.66.0: exigências e texto contextual
 
 - **Decisão:** reutilizar o P17 existente (`WorldIdentityRules` + `GameText`)

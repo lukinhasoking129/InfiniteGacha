@@ -35,6 +35,7 @@ public sealed partial class NexusNavigationUI
 
     void OpenReplayLibrary()
     {
+        if (!RequireTutorialPage(NexusPage.Mission)) return;
         GameSaveData save = GameSaveService.Current;
         if (save == null || save.activeMission != null) return;
         pendingReplayDeleteId = null;

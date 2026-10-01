@@ -52,7 +52,7 @@ public partial class GachaUI : MonoBehaviour
     public NexusStartupUI StartupUI { get; private set; }
     public PartyManager Party { get; private set; }
     public ExpeditionController Expedition { get; private set; }
-    public const string UiVersion = "0.66.0";
+    public const string UiVersion = "0.67.0";
 
     void OnApplicationPause(bool paused)
     {
@@ -471,6 +471,7 @@ public partial class GachaUI : MonoBehaviour
 
     public void SetAltarMode(bool showEquipment)
     {
+        if (showEquipment && NavigationUI != null && !NavigationUI.RequireTutorialAction("ItemSummon")) return;
         equipmentMode = showEquipment;
         ApplyAltarMode();
         UpdateResultsStatus();
@@ -523,6 +524,7 @@ public partial class GachaUI : MonoBehaviour
 
     void TryPullTier(int count, SummonTier tier)
     {
+        if (NavigationUI != null && !NavigationUI.RequireTutorialAction("HeroSummon")) return;
         if (Ceremony != null && Ceremony.Busy || heroSpendConfirmation != null && heroSpendConfirmation.Busy) return;
         if (currency == null || gacha == null || count <= 0) return;
 

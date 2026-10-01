@@ -160,6 +160,14 @@ public static class GameText
             if (extra.entries != null) entries.AddRange(extra.entries);
             document.entries = entries.ToArray();
         }
+        TextAsset tutorial = Resources.Load<TextAsset>("Localization/TutorialGate/" + requestedLocale);
+        if (document != null && tutorial != null)
+        {
+            var extra = JsonUtility.FromJson<StringTableDocument>(tutorial.text);
+            var entries = new List<StringTableEntry>(document.entries);
+            if (extra.entries != null) entries.AddRange(extra.entries);
+            document.entries = entries.ToArray();
+        }
         return document;
     }
 

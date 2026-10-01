@@ -1,0 +1,11 @@
+{"schemaVersion":1,"locale":"en","entries":[
+ {"key":"tutorial67.locked","text":"Locked · tutorial"},
+ {"key":"tutorial67.gate.title","text":"One step at a time"},
+ {"key":"tutorial67.gate.body","text":"This feature unlocks during the tutorial.\n\nNext: {step}"},
+ {"key":"tutorial67.continue","text":"Continue tutorial"},
+ {"key":"tutorial67.skip","text":"Skip tutorial"},
+ {"key":"tutorial67.skip.title","text":"Skip the tutorial?"},
+ {"key":"tutorial67.skip.body","text":"Navigation will unlock without completing the guide. No rewards are granted. Progress is saved; resume from the Help Codex at any time."},
+ {"key":"tutorial67.skip.cancel","text":"Keep learning"},
+ {"key":"tutorial67.skip.confirm","text":"Yes, skip tutorial"}
+]}

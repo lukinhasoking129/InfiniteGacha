@@ -36,8 +36,8 @@ public sealed partial class NexusNavigationUI
         baseContextOpen = Button(panel, "OpenFunction", "ABRIR", 0.05f, 0.42f, 0.95f, 0.50f, OpenSelectedBuilding);
         baseContextStaff = Button(panel, "Staff", "EQUIPE DE TRABALHO", 0.05f, 0.33f, 0.95f, 0.41f, OpenStaffing);
         baseContextCollect = Button(panel, "Collect", "COLETAR", 0.05f, 0.24f, 0.48f, 0.32f, CollectOrCycleTrainingFocus);
-        baseContextUpgrade = Button(panel, "Upgrade", "MELHORAR", 0.52f, 0.24f, 0.95f, 0.32f, () => nexusWorldView?.UpgradeSelected());
-        baseContextMove = Button(panel, "Move", "MOVER", 0.05f, 0.15f, 0.48f, 0.23f, () => nexusWorldView?.BeginMoveSelected());
+        baseContextUpgrade = Button(panel, "Upgrade", "MELHORAR", 0.52f, 0.24f, 0.95f, 0.32f, () => { if (RequireTutorialAction("Facilities")) nexusWorldView?.UpgradeSelected(); });
+        baseContextMove = Button(panel, "Move", "MOVER", 0.05f, 0.15f, 0.48f, 0.23f, () => { if (RequireTutorialAction("Facilities")) nexusWorldView?.BeginMoveSelected(); });
         baseContextDemolish = Button(panel, "Demolish", "DEMOLIR", 0.52f, 0.15f, 0.95f, 0.23f, RequestDemolition);
         Button(panel, "GroundStyle", "PISO", 0.05f, 0.055f, 0.48f, 0.135f, () => nexusWorldView?.CycleGroundStyle());
         Button(panel, "WallStyle", "MUROS", 0.52f, 0.055f, 0.95f, 0.135f, () => nexusWorldView?.CycleWallStyle());
@@ -87,6 +87,7 @@ public sealed partial class NexusNavigationUI
 
     void ToggleConstructionCatalog()
     {
+        if (!RequireTutorialAction("Build")) return;
         if (constructionCatalogPanel == null || nexusWorldView == null || nexusWorldView.IsEditing) return;
         bool show = !constructionCatalogPanel.activeSelf;
         CloseBasePopups();
@@ -126,6 +127,11 @@ public sealed partial class NexusNavigationUI
 
     void BeginCatalogPlacement(string contentId)
     {
+        if (!RequireTutorialAction("Build")) return;
+        var save = GameSaveService.Current;
+        var definition = NexusBuildingCatalog.Get(contentId);
+        if (FtueRules.Active(save) && save.ftue.step == FtueStep.Construction && definition?.type != NexusBuildingType.Temple)
+        { ui.GetComponent<FtueController>()?.ShowNavigationGate(); return; }
         constructionCatalogPanel.SetActive(false);
         nexusWorldView?.BeginPlacement(contentId);
     }
@@ -326,6 +332,7 @@ public sealed partial class NexusNavigationUI
 
     void RequestDemolition()
     {
+        if (!RequireTutorialAction("Facilities")) return;
         NexusBuildingState building = nexusWorldView == null ? null : nexusWorldView.SelectedBuilding;
         NexusBuildingDefinition definition = NexusBuildingCatalog.Get(building);
         if (building == null) { OnBaseFeedback("Selecione uma construção para demolir."); return; }
@@ -343,6 +350,7 @@ public sealed partial class NexusNavigationUI
     void OpenSelectedBuilding()
     {
         NexusBuildingState selectedBuilding = nexusWorldView == null ? null : nexusWorldView.SelectedBuilding;
+        if (!RequireTutorialBuilding(selectedBuilding)) return;
         if (OpenProgressionBuilding(selectedBuilding)) return;
         if (IsSettlementBuilding(GameSaveService.Current, selectedBuilding)) { OpenSettlementManagement(); return; }
         if (selectedBuilding != null && selectedBuilding.type == NexusBuildingType.MemoryHall)

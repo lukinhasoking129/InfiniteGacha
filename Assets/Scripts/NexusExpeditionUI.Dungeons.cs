@@ -12,6 +12,7 @@ public sealed partial class NexusNavigationUI
     }
     public void OpenDungeonActivities()
     {
+        if (!RequireTutorialPage(NexusPage.Mission)) return;
         if(dungeonManagement==null)dungeonManagement=DungeonManagementView.Create(ui.gemsText.GetComponentInParent<Canvas>().transform,ui.gemsText.font);
         dungeonManagement.Show(GameSaveService.Current,RefreshMission,weekly=>{
             if(weekly)

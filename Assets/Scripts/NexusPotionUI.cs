@@ -55,6 +55,7 @@ public sealed partial class NexusNavigationUI
 
     void OpenPotionCrafting()
     {
+        if (!RequireTutorialAction("Facilities")) return;
         if (potionPanel == null) return;
         if (MagicFacilityRules.AlchemyFacility(GameSaveService.Current) == null)
         { OnBaseFeedback("Construa o Laboratório de Alquimia ou o Salão Mágico."); return; }

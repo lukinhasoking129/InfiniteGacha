@@ -112,6 +112,7 @@ public sealed partial class NexusNavigationUI
 
     void OpenCrafting()
     {
+        if (!RequireTutorialPage(NexusPage.Equipment)) return;
         if (craftingPanel == null) return;
         GameSaveData save = GameSaveService.Current;
         if (NexusBaseRules.FindFirst(save, NexusBuildingType.EquipmentWorkshop) == null &&

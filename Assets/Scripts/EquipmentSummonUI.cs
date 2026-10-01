@@ -95,6 +95,7 @@ public sealed class EquipmentSummonUI : MonoBehaviour
 
     void Pull(int count)
     {
+        if (!owner.NavigationUI.RequireTutorialAction("ItemSummon")) return;
         if(Ceremony!=null&&Ceremony.Busy||confirmation!=null&&confirmation.Busy)return;
         List<EquipmentInstance> results;
         string message;
