@@ -1,0 +1,4 @@
+{"schemaVersion":1,"locale":"en","entries":[
+ {"key":"production71.ceiling","text":"Production ceiling: {rank} (facility, trade, materials and difficulty)."},
+ {"key":"production71.featReward","text":"Account milestone: +{gems} gems, once only."}
+]}

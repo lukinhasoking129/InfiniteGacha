@@ -58,7 +58,7 @@ public static class DailyFarmRules
                 s.nexusMaterials+=cargo*BalanceCatalog.Economy.dailyCargoMaterialMultiplier;
                 s.gold+=cargo*10;
                 if(SettlementRules.Enabled(s))s.settlement.wheatStock+=Math.Max(1,cargo/3);
-                int gems=DungeonActivityRules.PayGems(s,false,key,1);s.gems+=gems;farm.gemsEarned+=gems;
+                int gems=DungeonActivityRules.PayGems(s,false,key,GemIncomeRules.Data.farmGemsPerCycle);s.gems+=gems;farm.gemsEarned+=gems;
                 farm.materialsDelivered+=cargo;farm.cycles++;
             }
             farm.nextTicks+=interval;changed=true;

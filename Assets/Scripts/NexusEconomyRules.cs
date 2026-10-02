@@ -191,6 +191,9 @@ public static class NexusEconomyRules
             foreach (HeroAptitudeInstance aptitude in target.aptitudes)
                 if (aptitude != null && aptitude.type == HeroAptitudeType.Cooking) cooking = Math.Max(cooking, aptitude.level);
         int quality = Math.Max(1, NexusRules.FacilityLevel(save, NexusFacility.Refectory)) + cooking;
+        var cafeteria = NexusBaseRules.FindFirst(save, NexusBuildingType.Refectory);
+        int artisan = ProductionRankRules.WorkerSkill(save, cafeteria, HeroAptitudeType.Cooking, out _);
+        quality = ProductionRankRules.FoodQuality(cafeteria, artisan, quality);
         target.morale = Math.Min(100, target.morale + 8 + quality * 2);
         target.fatigue = Math.Max(0, target.fatigue - 14 - quality * 2);
         target.stress = Math.Max(0, target.stress - 8 - quality * 2);

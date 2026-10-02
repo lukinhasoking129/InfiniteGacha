@@ -91,8 +91,11 @@ public static partial class FeatRules
             state.count = (int)Math.Min((long)int.MaxValue, (long)Math.Max(0, state.count) + amount);
             if (state.unlocked || state.count < Math.Max(1, definition.target)) continue;
             state.unlocked = true;
+            int gemReward = GemIncomeRules.FeatReward(definition);
+            save.gems += gemReward;
             GameEventBus.Publish(new AchievementUnlocked(definition.id));
             notices += " Feito desbloqueado: " + definition.name + ".";
+            if (gemReward > 0) notices += " " + GameText.Get("production71.featReward", GameText.Arg("gems", gemReward));
             if (hero != null) notices += TryAwaken(hero, "feat:" + definition.id, seed);
         }
         if (hero != null) notices += TryAwaken(hero, eventKey, seed);

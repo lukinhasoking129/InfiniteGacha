@@ -418,6 +418,11 @@ public static class EquipmentGachaRules
         int requiredLevel = Math.Min(10, 2 + (int)nextRank);
         if (facilityLevel < requiredLevel)
         { message = "Elevar para " + nextRank + " exige Reforço/Oficina nível " + requiredLevel + "."; return false; }
+        var facility = workshop ?? reinforcement;
+        int artisan = ProductionRankRules.WorkerSkill(save, facility, HeroAptitudeType.Smithing, out _, WorkshopDepartment.Armory);
+        EquipmentRank ceiling = ProductionRankRules.Limit(facility, artisan, CraftingMode.Automatic, CraftingDifficulty.Normal, -1);
+        if (nextRank > ceiling)
+        { message = GameText.Get("production71.ceiling", GameText.Arg("rank", ceiling)); return false; }
         int requiredEnhancement = Math.Min(8, 2 + (int)item.rank / 2);
         if (item.enhancementLevel < requiredEnhancement)
         { message = "Elevar o rank exige melhoria +" + requiredEnhancement + " antes da ascensão."; return false; }

@@ -255,7 +255,11 @@ public static class CargoItemRules
             instanceId = "cargo_leather_belt_" + save.cargoCraftingSequence.ToString("D4"),
             type = CargoItemType.LeatherWaistBag,
             displayName = "Bolsa de cintura de couro",
-            rank = EquipmentRank.E,
+            rank = ProductionRankRules.Clamp(EquipmentRank.E, ProductionRankRules.Limit(
+                NexusBaseRules.FindFirst(save, NexusBuildingType.EquipmentWorkshop) ?? NexusBaseRules.FindFirst(save, NexusBuildingType.Carpentry),
+                ProductionRankRules.WorkerSkill(save, NexusBaseRules.FindFirst(save, NexusBuildingType.EquipmentWorkshop) ??
+                    NexusBaseRules.FindFirst(save, NexusBuildingType.Carpentry), HeroAptitudeType.Carpentry, out _),
+                CraftingMode.Automatic, CraftingDifficulty.Normal, (int)RankedMaterialRules.FixedRank(RankedMaterialKind.Leather))),
             smallConsumableCapacity = 3,
             mediumConsumableCapacity = 1,
             generalItemCapacity = 2,

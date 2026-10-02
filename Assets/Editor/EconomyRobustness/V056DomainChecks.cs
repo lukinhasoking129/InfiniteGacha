@@ -24,6 +24,10 @@ public static class V056DomainChecks
         return GameSaveDiskStore.Hash(text.ToString());
     }
     public static void RunBatch()
+    { Execute(false); }
+    public static void RecordReviewedBalanceBatch()
+    { Execute(true); }
+    static void Execute(bool reviewedBalance)
     {
         var result = new Result { version = GachaUI.UiVersion, dateUtc = DateTime.UtcNow.ToString("O") };
         var watch = System.Diagnostics.Stopwatch.StartNew(); var assertions = new SimulationAssertions();
@@ -38,14 +42,17 @@ public static class V056DomainChecks
             TeamAndSoftlockSimulation.Run(Folder, budget, assertions, line => trace.AppendLine(line));
             TransactionSimulation.Run(Folder, assertions);
             SaveFuzzSimulation.Run(Folder, budget, assertions);
+            bool newBalance = GemIncomeRules.Data.schemaVersion == 1;
+            if (newBalance) GemIncomeSimulation.Run(Folder, assertions);
             result.deterministicHash = GameSaveDiskStore.Hash(trace.ToString());
-            string golden = "Docs/0.56.0/economy-golden.txt";
+            string golden = newBalance ? "Docs/0.71.0/economy-golden.txt" : "Docs/0.56.0/economy-golden.txt";
+            if (reviewedBalance && (GachaUI.UiVersion != "0.71.0" || File.Exists(golden))) throw new InvalidOperationException("Reviewed recording requires v071 and a new, non-overwritten checkpoint.");
             if (Array.IndexOf(Environment.GetCommandLineArgs(), "-economyRecord") >= 0)
             {
                 if (File.Exists(golden)) throw new InvalidOperationException("Golden cannot be overwritten. Explicitly review changed rules first.");
                 File.WriteAllText(golden, result.deterministicHash);
             }
-            else assertions.Require(File.Exists(golden) && File.ReadAllText(golden) == result.deterministicHash, "Economy/progression/teams golden changed");
+            else if (!reviewedBalance) assertions.Require(File.Exists(golden) && File.ReadAllText(golden) == result.deterministicHash, "Economy/progression/teams golden changed");
             string timingGolden = "Docs/0.56.0/time-to-floor-golden.txt";
             string timingHash = GameSaveDiskStore.Hash(File.ReadAllText(Folder + "/time-to-floor.csv"));
             if (Array.IndexOf(Environment.GetCommandLineArgs(), "-economyTimingRecord") >= 0)
@@ -56,6 +63,7 @@ public static class V056DomainChecks
             else assertions.Require(File.Exists(timingGolden) && File.ReadAllText(timingGolden) == timingHash, "Time-to-floor metric changed; inspect the censored/observed results");
             assertions.Require(watch.Elapsed.TotalSeconds < budget.maxHeadlessSeconds, "Headless suite time budget exceeded (host-dependent gate)");
             assertions.Require(result.sourceHash == SourceHash(), "Sources/content changed during the run; evidence is not fresh");
+            if (reviewedBalance) File.WriteAllText(golden, result.deterministicHash);
             result.passed = true;
         }
         catch (Exception error) { result.error = error.ToString(); Debug.LogException(error); }

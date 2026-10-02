@@ -1,4 +1,18 @@
-# Pick Me Up Infinite Gacha — v0.70.0
+# Pick Me Up Infinite Gacha — v0.71.0
+
+v0.71.0 aumenta gemas com alvo explícito de uma Avançada em 7–9 dias de
+rotina antes da semanal e 5–7 depois (modelo, não medição humana). Produção
+tem teto por nível/ofício/modo/dificuldade; Forja nv.1 sem trabalhador Ultra
+Inferno perfeito no máximo D. Itens já criados não são rebaixados; schema 46.
+P21 antes/depois, 1.400 combinações e regressão headless aprovada em
+`Docs/0.71.0/`. Windows gerado: 0 erros, dois avisos de iluminação por execução
+sem GPU; zero avisos e aceite visual ainda pendentes, capturas suspensas.
+Consulte `RELEASE_NOTES-v0.71.0.md`,
+`Docs/0.71.0/CHECKLIST.md`, `Docs/Economy/GEMAS.md` e
+`Docs/Balance/PRODUCAO-v0.71.0.md`. Runner sem gráficos e com watchdog:
+`Tools/ValidateEconomyProduction.ps1 -FullSuite -BuildWindows`.
+
+## Histórico recente
 
 v0.70.0 permite trocar arma/armadura pela ficha de integrante de equipe,
 com antes/depois e confirmação. Itens ganha aba Materiais com estoque e filtros;

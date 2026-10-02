@@ -36,6 +36,7 @@ public sealed class PotionCraftingPreview
     public int successChance, goldCost, facilityLevel, artisanLevel, penaltyTotal;
     public RankedMaterialKind primaryMaterial, catalyst;
     public EquipmentRank expectedRank;
+    public EquipmentRank rankCeiling;
     public string formulaName;
     public List<string> factors = new List<string>();
 
@@ -102,6 +103,9 @@ public static class MagicFacilityRules
         if (researchBonus > 0)
         { chance += researchBonus; result.factors.Add("Pesquisa de Performance das Instalações: +" + researchBonus + "%."); }
         result.successChance = Math.Max(0, Math.Min(96, chance));
+        result.rankCeiling = ProductionRankRules.Limit(facility, result.artisanLevel, request.mode, request.difficulty, materialRank);
+        result.factors.Add(GameText.Get("production71.ceiling", GameText.Arg("rank", result.rankCeiling)));
+        result.expectedRank = ProductionRankRules.Clamp(result.expectedRank, result.rankCeiling);
         return result;
     }
 
@@ -124,6 +128,7 @@ public static class MagicFacilityRules
 
     public static bool TryAutomatic(GameSaveData save, PotionCraftingRequest request, out string message)
     {
+        if (request != null) { request = Clone(request); request.mode = CraftingMode.Automatic; }
         if (!CanBegin(save, request, out PotionCraftingPreview preview, out message)) return false;
         int seed = ConsumeAndSeed(save, request, preview);
         var random = new DeterministicRandom(seed);
@@ -141,6 +146,7 @@ public static class MagicFacilityRules
     public static bool TryBeginManual(GameSaveData save, PotionCraftingRequest request, out PotionManualSession session, out string message)
     {
         session = null;
+        if (request != null) { request = Clone(request); request.mode = CraftingMode.Manual; }
         if (!CanBegin(save, request, out PotionCraftingPreview preview, out message)) return false;
         int seed = ConsumeAndSeed(save, request, preview);
         var random = new DeterministicRandom(seed);
@@ -220,24 +226,7 @@ public static class MagicFacilityRules
 
     static int BestAlchemyAptitude(GameSaveData save, NexusBuildingState facility, out string artisan)
     {
-        artisan = "nenhum";
-        if (save == null || save.heroes == null || facility == null) return 0;
-        var ids = new List<string>();
-        if (!string.IsNullOrWhiteSpace(facility.chiefWorkerId)) ids.Add(facility.chiefWorkerId);
-        if (facility.assistantWorkerIds != null) ids.AddRange(facility.assistantWorkerIds);
-        int best = 0;
-        foreach (string id in ids)
-        {
-            HeroInstance hero = save.heroes.Find(value => value != null && value.instanceId == id && value.isAlive);
-            if (hero == null) continue;
-            int level = 0;
-            if ((hero.profession ?? "").IndexOf("alquim", StringComparison.CurrentCultureIgnoreCase) >= 0 ||
-                (hero.profession ?? "").IndexOf("herbal", StringComparison.CurrentCultureIgnoreCase) >= 0) level += 2;
-            HeroAptitudeInstance aptitude = hero.aptitudes == null ? null : hero.aptitudes.Find(value => value != null && value.type == HeroAptitudeType.Herbalism);
-            level += aptitude == null ? 0 : aptitude.level;
-            if (level > best) { best = level; artisan = hero.displayName; }
-        }
-        return Math.Min(10, best);
+        return ProductionRankRules.WorkerSkill(save, facility, HeroAptitudeType.Herbalism, out artisan);
     }
 
     static int ConsumeAndSeed(GameSaveData save, PotionCraftingRequest request, PotionCraftingPreview preview)
@@ -254,6 +243,8 @@ public static class MagicFacilityRules
     {
         if (save.potions == null) save.potions = new List<PotionInstance>();
         EquipmentRank rank = (EquipmentRank)Math.Min((int)EquipmentRank.Z, (int)preview.expectedRank + (super ? 1 : 0));
+        var current = Preview(save, request);
+        rank = ProductionRankRules.Clamp(rank, ProductionRankRules.Clamp(preview.rankCeiling, current.rankCeiling));
         int potency = 18 + (int)rank * 8 + preview.facilityLevel * 2 + (super ? 10 : 0);
         string id = "potion_" + request.type.ToString().ToLowerInvariant() + "_" + rank + "_" + unchecked((uint)seed).ToString("X8");
         PotionInstance existing = save.potions.Find(item => item != null && item.type == request.type && item.rank == rank && item.potency == potency);

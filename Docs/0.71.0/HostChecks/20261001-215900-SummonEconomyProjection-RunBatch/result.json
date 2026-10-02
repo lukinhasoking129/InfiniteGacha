@@ -1,0 +1,12 @@
+{
+  "Method": "SummonEconomyProjection.RunBatch",
+  "ExitCode": 0,
+  "StopReason": null,
+  "ElapsedSeconds": 32.02,
+  "NoGraphics": true,
+  "Workers": 2,
+  "MinimumFreeMemoryMB": 4096,
+  "MaximumCommitPercent": 80,
+  "MaximumUnityPrivateMB": 5120,
+  "Log": "C:\\Users\\Usuario\\Documents\\Projetos\\Unity\\Infinite Gacha\\InfiniteGacha\\Docs\\0.71.0\\HostChecks\\20261001-215900-SummonEconomyProjection-RunBatch\\unity.log"
+}

@@ -54,9 +54,9 @@ public static class V0463DomainChecks
             HeroBalanceRules.ExperienceRequired(15, 7) == 600,
             "Curva de experiência por estrelas mudou.", ref checks);
         var floor = new GameSaveData { selectedTowerFloor = 1 };
-        Check(CampaignRules.GemReward(floor) == 6 && CampaignRules.GoldReward(floor) == 420 &&
+        Check(CampaignRules.GemReward(floor) == 10 && CampaignRules.GoldReward(floor) == 420 &&
             CampaignRules.SupplyReward(floor) == 1,
-            "Recompensas do primeiro andar mudaram.", ref checks);
+            "Recompensas do primeiro andar divergiram da curva v071 (ouro/suprimentos preservados).", ref checks);
         return checks;
     }
 

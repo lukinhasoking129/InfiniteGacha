@@ -352,3 +352,18 @@ tela azul. Goldens/replays/save são tratados pelas regras versionadas.
   Unity sem gráficos também foi parado a 81% de commit; não repetir sem margem.
 - [pendente] Suíte completa/golden/migração no Unity, build e dispositivos.
   Evidências e cinco passos em `Docs/0.70.0/CHECKLIST.md`.
+
+## Adendo v0.71.0 — economia/produção (01/10/2026)
+
+- [validado] Linha de base P21 e candidata antes/depois; projeção explicita
+  sessões de 40 minutos, reserva e limite do bot. Ver `Economy/GEMAS.md`.
+- [validado] 1.400 combinações de teto; 5.384 checks de produção/gemas/migração.
+  Forja nv.1 sem artífice Ultra Inferno perfeito = D; itens antigos preservados.
+- [parcial] Preview informa o teto; fecho visual ainda não capturado.
+- [validado] Regressão headless/P02 e P21 (57.552) aprovados; itens/save
+  pessoal e backup preservados. Windows gerado com 0 erros.
+- [parcial] Build com dois avisos de sondas sem GfxDevice; gate zero avisos
+  não cumprido, avisos não ocultados. Estado final e evidências
+  em `Docs/0.71.0/CHECKLIST.md`; não confundir com aceite gráfico.
+- [pendente] PlayMode gráfico/capturas suspensos pelo dono; Android e iOS
+  [não validado em dispositivo]. Nenhuma arte protegida alterada.

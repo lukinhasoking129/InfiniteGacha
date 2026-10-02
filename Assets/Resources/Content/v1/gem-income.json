@@ -1,0 +1,12 @@
+{
+  "schemaVersion": 1,
+  "dailyContractBase": 18,
+  "dailyContractFloorDivisor": 5,
+  "dailyContractMaxExtra": 12,
+  "farmGemsPerCycle": 2,
+  "accountFeats": [
+    {"id":"first_clear","gems":15},
+    {"id":"five_clears","gems":25},
+    {"id":"ten_clears","gems":40}
+  ]
+}

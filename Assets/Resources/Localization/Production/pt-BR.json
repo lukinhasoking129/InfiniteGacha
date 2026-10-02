@@ -1,0 +1,4 @@
+{"schemaVersion":1,"locale":"pt-BR","entries":[
+ {"key":"production71.ceiling","text":"Teto de produção: {rank} (instalação, ofício, materiais e dificuldade)."},
+ {"key":"production71.featReward","text":"Marco da conta: +{gems} gemas, uma única vez."}
+]}

@@ -54,7 +54,10 @@ public static class V070DomainChecks
         Check(JsonUtility.ToJson(save) == initial, "Preview mutated live hero/items/RNG");
         Check(preview.ComparisonText().Contains("20 → 24") && preview.ComparisonText().Contains("+4"), "Unclear delta");
         var actual = JsonUtility.FromJson<GameSaveData>(initial);
-        Check(EquipmentGachaRules.Equip(actual, hero.instanceId, "sword", EquipmentSlot.MainHand, out _), "Actual equip rejected preview");
+        // JsonUtility expands an inline null MissionRun into an empty object.
+        // This is an idle fixture, not a loaded/in-progress expedition.
+        actual.activeMission = save.activeMission;
+        Check(EquipmentGachaRules.Equip(actual, hero.instanceId, "sword", EquipmentSlot.MainHand, out var reason), "Actual equip rejected preview: " + reason);
         Check(preview.after.Equals(EquipmentChangePreview.Attributes.Read(actual.heroes[0])), "Preview differs from authoritative equip");
         Check(EquipmentChangePreview.TryCreate(save, save.heroes[2].instanceId, "armor", EquipmentSlot.Armor, out var armor, out _), "Other team hero blocked");
         Check(armor.after.resistance > armor.before.resistance && armor.after.agility > armor.before.agility, "Armor changes omitted");
@@ -73,6 +76,7 @@ public static class V070DomainChecks
         hero.stress = 60; MentalStateRules.Refresh(hero);
         Check(EquipmentChangePreview.TryCreate(save, hero.instanceId, "armor", EquipmentSlot.Armor, out armor, out _), "Mental-state preview failed");
         actual = JsonUtility.FromJson<GameSaveData>(JsonUtility.ToJson(save));
+        actual.activeMission = save.activeMission;
         EquipmentGachaRules.Equip(actual, hero.instanceId, "armor", EquipmentSlot.Armor, out _);
         Check(armor.after.Equals(EquipmentChangePreview.Attributes.Read(actual.heroes[0])), "Mental rounding mismatch");
         Check(!preview.SameOutcome(armor), "Stale outcomes accepted");

@@ -1059,3 +1059,59 @@ Estas entradas são **proposta — aguardando aprovação do dono**; não consti
   não é sucesso. Logs anteriores foram preservados, não sobrescritos.
 - **Decisão:** capturas, suite/golden/migração no Unity e build permanecem
   pendentes; Android/iOS não certificados. Save pessoal e backup preservados.
+
+## 2026-10-01 — v0.71.0: gemas alcançáveis e teto de produção
+
+- **Decisão:** meta de 500 gemas (Avançada) em 7–9 sessões/dias antes da semanal,
+  5–7 após o andar 20. Modelo explícito de 40 minutos/dia, três vitórias comuns,
+  contrato e dungeon, com reserva de 10/15 gemas por dia. Não é medição humana.
+  Aumentar bases de recompensa, não reduzir preço/pity nem alterar taxas.
+  Alternativa descartada: avançada barata/garantida diariamente, incompatível
+  com gemas raras e sem suporte do playtest. Antes/depois em `Economy/GEMAS.md`.
+- **Decisão:** ampliar buckets já existentes para 24/dia e 84/semana UTC,
+  compartilhados por farm/conclusão. Três feitos de conta existentes pagam
+  15/25/40 gemas somente no novo desbloqueio. Não pagar por herói/cópia, nem
+  retroativamente pelos feitos já desbloqueados. Contratos antigos legados
+  mantêm regra histórica. Sem mudar schema 46 nem campos persistidos.
+- **Decisão:** teto determinístico comum de produção em JSON, por nível,
+  profissional presente no ofício/instalação, modo e dificuldade. Materiais e
+  aptidão também limitam. Perfeição manual e sufixos +/++ não atravessam teto;
+  Forja nv.1 sem artífice + Ultra Inferno perfeito = D. Resultado ainda depende
+  de roleta/minijogo e pode falhar. Alternativa descartada: material Z ou
+  dificuldade extrema, sozinhos, tornarem uma instalação básica onipotente.
+- **Decisão:** aplicar a equipamentos, bolsas, poções, ascensão de rank e
+  qualidade de refeições. Cozinha e Reforço não têm manual/minijogo hoje:
+  registrar indisponível na matriz; não criar modos fora do escopo. Receitas
+  de pedras de identidade fixa mantidas. Não rebaixar nenhum item/poção/bolsa
+  já produzido; manutenção/melhoria + continuam possíveis no item antigo.
+- **Decisão:** revisar somente o golden econômico P21, pois gemas/qualidade
+  futura mudam deliberadamente. Novo arquivo v0.71, sem sobrescrever v0.56.
+  Timing/golden P02 e replays históricos continuam sendo verificados.
+  Limites de progresso do bot no andar 10 e softlocks históricos não foram
+  escondidos nem corrigidos fora do escopo; não alegar campanha 1–100 validada.
+- **Decisão:** preservar farm ilimitado dos replays e relógio de campanha do
+  contrato. Risco de superar a renda média documentado. Alternativa descartada:
+  limitar replays/trocar relógio sem solicitação do dono.
+- **Decisão:** diagnóstico de V070: JsonUtility expande MissionRun inline nulo
+  em objeto vazio no clone do teste; Equip corretamente o rejeita como missão.
+  Normalizar somente a cópia do teste ocioso para a missão original (nula),
+  mantendo o guard de gameplay. A regra do jogo não foi afrouxada.
+- **Decisão:** corrigir a fixture V068, que abria Heróis antes de inicializar
+  os cinco presets como o runtime faz. Round-trip compara progresso/inventário
+  e continua exercitando disk/Upgrade, não igualdade de shells nulos inline.
+  Revisar asserts antigos de GachaDomainChecks/V0463 somente onde a mudança
+  aprovada exige: rank baixo não ganha efeito raro automaticamente no Super
+  Sucesso, e andar 1 comum paga dez gemas. Ouro, suprimentos, taxas e pity
+  continuam com valores de regressão explícitos.
+- **Decisão:** nenhuma dependência nem arte protegida alterada. Textos novos
+  em tabela PT-BR/EN com revisão humana pendente. Gráficos/capturas permanecem
+  suspensos pelo dono; só processos headless sequenciais, com watchdog de 80%
+  commit/4 GB livres/5 GB Unity e dois workers, sem relaxar limites de segurança.
+- **Decisão:** trabalhador no farm/exploração é indisponível para o teto de
+  produção, mas mantém ofício/designação. Cozinheiro ausente não prepara prato
+  no dormitório. Usar IsReserved existente, sem criar estado paralelo.
+- **Decisão:** build headless produziu exe com zero erros e dois warnings de
+  Ambient/Reflection Probe (um por cena, GfxDevice nulo). Manter o gate estrito
+  falhando por warnings. Alternativa descartada: suprimir aviso ou alterar
+  iluminação só para afirmar zero avisos. Certificação completa de build/render
+  aguarda autorização/margem para execução com dispositivo gráfico.

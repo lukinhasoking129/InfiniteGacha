@@ -1,0 +1,14 @@
+[
+  {
+    "Method": "V071DomainChecks.RunBatch",
+    "Passed": true
+  },
+  {
+    "Method": "GemIncomeSimulation.RunBatch",
+    "Passed": true
+  },
+  {
+    "Method": "V056DomainChecks.RecordReviewedBalanceBatch",
+    "Passed": true
+  }
+]

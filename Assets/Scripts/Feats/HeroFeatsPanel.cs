@@ -71,7 +71,9 @@ public static class HeroFeatsPanel
             string line = (unlocked ? "◆ " : "◇ ") + definition.name + "  ·  " + scope + "  ·  " +
                 Math.Min(progress?.count ?? 0, definition.target) + "/" + definition.target;
             Label(row, "Name", line, font, new Vector2(.02f, .58f), new Vector2(.98f, .98f), 20, unlocked ? Accent : new Color(.62f, .69f, .76f));
-            Label(row, "Status", GameText.Get(unlocked ? "feats.active" : "feats.locked"),
+            int gemReward = GemIncomeRules.FeatReward(definition);
+            Label(row, "Status", GameText.Get(unlocked ? "feats.active" : "feats.locked") +
+                (gemReward > 0 && !unlocked ? " · " + GameText.Get("production71.featReward", GameText.Arg("gems", gemReward)) : ""),
                 font, new Vector2(.02f, .32f), new Vector2(.98f, .58f), 15, unlocked ? Accent : Color.gray);
             Label(row, "Effect", Effect(definition), font, new Vector2(.02f, .02f), new Vector2(.98f, .32f), 17, Color.white);
         }

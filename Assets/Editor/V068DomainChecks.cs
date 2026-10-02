@@ -18,6 +18,7 @@ public static class V068DomainChecks
     public static GameSaveData RosterFixture()
     {
         var save = V054DomainChecks.NewFixture(681);
+        save.Upgrade(); // Runtime initializes the five team presets before opening Heróis.
         save.heroes.Clear(); save.partyHeroIds.Clear(); save.activePartyIndex = 0;
         foreach (var preset in save.partyPresets) preset.heroIds.Clear();
         save.partyPresets[0].name = "Aurora"; save.partyPresets[1].name = "Horizonte";
@@ -79,7 +80,13 @@ public static class V068DomainChecks
             foreach (var entry in GameText.ReadDocument("pt-BR").entries.Where(e=>e.key.StartsWith("roster68.")))
                 Check(GameText.HasKey(entry.key,"en"), "Missing EN "+entry.key);
             string serialized=JsonUtility.ToJson(save); var restored=JsonUtility.FromJson<GameSaveData>(serialized);
-            Check(JsonUtility.ToJson(restored)==serialized, "Save 46 round-trip lost roster/loadout/progress");
+            // Unity inline null shells need not round-trip byte-identically;
+            // compare progress, then exercise the authoritative disk/Upgrade path below.
+            Check(restored.heroes.Select(h=>h.instanceId).SequenceEqual(save.heroes.Select(h=>h.instanceId)) &&
+                restored.partyPresets.SelectMany(p=>p.heroIds).SequenceEqual(save.partyPresets.SelectMany(p=>p.heroIds)) &&
+                restored.gold==save.gold && restored.gems==save.gems && restored.randomState==save.randomState &&
+                restored.equipmentInventory.Select(e=>e.instanceId).SequenceEqual(save.equipmentInventory.Select(e=>e.instanceId)),
+                "Save 46 round-trip lost roster/loadout/progress");
             Check(restored.saveVersion==46 && GameSaveData.LatestVersion==46, "Unnecessary schema change");
             using (GameSaveService.OpenIsolatedValidationStore())
             {

@@ -90,7 +90,7 @@ public static partial class V061DomainChecks
         int hash=MissionReplayRules.Checksum(s.activeMission);clock.now=clock.now.AddMinutes(60);
         Check(DungeonActivityRules.Accrue(s,clock),"Farm did not accrue while Tower open");
         Check(s.dungeons.farm.cycles==4 && s.dungeons.farm.materialsDelivered>=16,"Farm transactions missing");
-        Check(s.gems==104,"Daily gem cap not four");Check(s.randomState==rng && MissionReplayRules.Checksum(s.activeMission)==hash,"Farm mutated Tower/RNG");
+        Check(s.gems==100+Math.Min(DungeonContent.Data.dailyGemCap,4*GemIncomeRules.Data.farmGemsPerCycle),"Farm gem income differs from current capped curve");Check(s.randomState==rng && MissionReplayRules.Checksum(s.activeMission)==hash,"Farm mutated Tower/RNG");
         int gold=s.gold;Check(!DungeonActivityRules.Accrue(s,clock)&&s.gold==gold,"Same timestamp double paid");
         var clone=JsonUtility.FromJson<GameSaveData>(JsonUtility.ToJson(s));clone.Upgrade();DungeonActivityRules.Accrue(clone,clock);
         Check(clone.gold==s.gold && clone.dungeons.farm.cycles==4,"Reload double paid farm");
@@ -145,10 +145,11 @@ public static partial class V061DomainChecks
     {
         var s=Fixture();int day=DungeonActivityRules.Day(new Clock().now.Ticks);int paid=0;
         for(int i=0;i<1000;i++)paid+=DungeonActivityRules.PayGems(s,false,day,4);
-        Check(paid==4,"Repeated clears exceed daily budget");paid=0;
+        Check(paid==DungeonContent.Data.dailyGemCap,"Repeated clears exceed daily budget");paid=0;
         for(int i=0;i<1000;i++)paid+=DungeonActivityRules.PayGems(s,true,day/7,20);
-        Check(paid==20,"Repeated weekly clears exceed budget");
-        Check(DungeonActivityRules.PayGems(s,false,day+1,4)==4 && DungeonActivityRules.PayGems(s,true,day/7+1,20)==20,"Next date entitlement unavailable");
+        Check(paid==DungeonContent.Data.weeklyGemCap,"Repeated weekly clears exceed budget");
+        Check(DungeonActivityRules.PayGems(s,false,day+1,4)==Math.Min(4,DungeonContent.Data.dailyGemCap) &&
+            DungeonActivityRules.PayGems(s,true,day/7+1,20)==Math.Min(20,DungeonContent.Data.weeklyGemCap),"Next date entitlement unavailable");
         foreach(float dpi in new[]{160f,320f,480f})foreach(float scale in new[]{.667f,1f,1.4f})
             Check(72*DungeonManagementView.MobileSizing(dpi,scale)*scale/dpi*160>=47.99f,"Mobile target below48dp");
     }

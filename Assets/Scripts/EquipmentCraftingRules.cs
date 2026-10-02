@@ -45,6 +45,7 @@ public sealed class EquipmentCraftingPreview
     public string alloyName;
     public int alloyChanceModifier;
     public string rankOdds;
+    public EquipmentRank rankCeiling;
     public int goldCost;
     public int penaltyTotal;
     public List<string> factors = new List<string>();
@@ -178,7 +179,9 @@ public static class EquipmentCraftingRules
             preview.factors.Add("Pesquisa de Performance das Instalações: +" + researchBonus + "%");
         }
         preview.successChance = Math.Max(5, Math.Min(97, chance));
+        preview.rankCeiling = ProductionRankRules.EquipmentLimit(save, request);
         preview.rankOdds = RankOdds(preview, rank);
+        preview.rankOdds += " • " + GameText.Get("production71.ceiling", GameText.Arg("rank", preview.rankCeiling));
         return preview;
     }
 
@@ -230,6 +233,7 @@ public static class EquipmentCraftingRules
     public static bool TryAutomatic(GameSaveData save, EquipmentCraftingRequest request, out EquipmentCraftingResult result)
     {
         result = null;
+        if (request != null) { request = Clone(request); request.mode = CraftingMode.Automatic; }
         if (!CanBegin(save, request, out EquipmentCraftingPreview preview, out string message))
         { result = new EquipmentCraftingResult { grade = CraftingResultGrade.TotalFailure, message = message }; return false; }
         Consume(save, preview);
@@ -248,6 +252,7 @@ public static class EquipmentCraftingRules
         out CraftingManualSession session, out string message)
     {
         session = null;
+        if (request != null) { request = Clone(request); request.mode = CraftingMode.Manual; }
         if (!CanBegin(save, request, out EquipmentCraftingPreview preview, out message)) return false;
         Consume(save, preview);
         int seed = NextSeed(save, request);
@@ -306,6 +311,8 @@ public static class EquipmentCraftingRules
     {
         if (grade == CraftingResultGrade.TotalFailure)
             return new EquipmentCraftingResult { grade = grade, message = "Falha total: os materiais foram perdidos e nenhum equipamento foi criado." };
+        EquipmentRank ceiling = ProductionRankRules.EquipmentLimit(save, request);
+        rank = ProductionRankRules.Clamp(rank, ceiling);
         EquipmentRankModifier modifier = EquipmentRankModifier.Standard;
         string quality;
         if (grade == CraftingResultGrade.Flawed)
@@ -328,6 +335,7 @@ public static class EquipmentCraftingRules
             }
             quality = "Bem construído";
         }
+        if (rank == ceiling && modifier > EquipmentRankModifier.Standard) modifier = EquipmentRankModifier.Standard;
         EquipmentInstance item = EquipmentGachaRules.CreateCraftedItem(save, request.kind, request.weapon, request.armor,
             rank, modifier, seed, artisan, quality, request.primaryMaterialKind,
             request.useSecondaryMaterial ? request.secondaryMaterialKind : request.primaryMaterialKind);
@@ -429,9 +437,9 @@ public static class EquipmentCraftingRules
     static string RankOdds(EquipmentCraftingPreview preview, int materialRank)
     {
         int center = Math.Max(0, Math.Min((int)EquipmentRank.Z, materialRank + preview.successChance / 28 - 1 + preview.alloyChanceModifier / 10));
-        EquipmentRank commonLow = (EquipmentRank)Math.Max(0, center - 2);
-        EquipmentRank commonHigh = (EquipmentRank)Math.Min((int)EquipmentRank.Z, center + 1);
-        return commonLow + "–" + commonHigh + " mais provável; ranks superiores continuam possíveis pela roleta";
+        EquipmentRank commonLow = ProductionRankRules.Clamp((EquipmentRank)Math.Max(0, center - 2), preview.rankCeiling);
+        EquipmentRank commonHigh = ProductionRankRules.Clamp((EquipmentRank)Math.Min((int)EquipmentRank.Z, center + 1), preview.rankCeiling);
+        return commonLow + "–" + commonHigh + " mais provável dentro do teto da instalação";
     }
 
     static int ConnectedAnnexes(GameSaveData save, EquipmentCraftingRequest request)
@@ -493,21 +501,8 @@ public static class EquipmentCraftingRules
 
     static int BestArtisanLevel(GameSaveData save, HeroAptitudeType aptitude, out string name)
     {
-        name = "Nenhum";
-        if (save?.heroes == null) return 0;
-        int best = 0;
-        foreach (HeroInstance hero in save.heroes)
-        {
-            if (hero == null || !hero.isAlive || hero.aptitudes == null) continue;
-            if (!NexusStaffingRules.IsCraftingWorker(save, hero.instanceId)) continue;
-            foreach (HeroAptitudeInstance skill in hero.aptitudes)
-            {
-                if (skill == null || skill.type != aptitude && skill.type != HeroAptitudeType.Crafting) continue;
-                if (skill.level <= best) continue;
-                best = skill.level; name = hero.displayName;
-            }
-        }
-        return best;
+        var request = new EquipmentCraftingRequest { weapon = aptitude == HeroAptitudeType.Carpentry ? HeroWeapon.Bow : HeroWeapon.Sword };
+        return ProductionRankRules.WorkerSkill(save, ProductionRankRules.EquipmentFacility(save, request), aptitude, out name);
     }
 
     static string BestArtisanName(GameSaveData save, HeroAptitudeType aptitude)

@@ -1,0 +1,12 @@
+{
+  "schemaVersion": 1,
+  "facilities": [12,13,14,15,17,19,3],
+  "withoutWorker": [0,1,1,2,2,3,3,4,4,5],
+  "withWorker": [1,2,3,3,4,4,5,5,6,6],
+  "manualWithoutWorker": [0,0,0,1,2],
+  "manualWithWorker": [0,0,1,1,1],
+  "workerSkillBase": 2,
+  "workerSkillDivisor": 2,
+  "materialHeadroom": 1,
+  "foodQualityPerRank": 2
+}

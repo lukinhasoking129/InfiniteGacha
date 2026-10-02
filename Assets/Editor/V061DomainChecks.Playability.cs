@@ -41,7 +41,8 @@ public static partial class V061DomainChecks
             report.Add(weekly+","+run.seed+","+ticks+","+run.dailyMaterialDelivered+","+run.dailyMaterialTarget+","+run.phase);
             Directory.CreateDirectory("Docs/0.61.0");File.WriteAllLines("Docs/0.61.0/gathering-bots.csv",report);
             Check(run.phase==MissionPhase.Victory && run.dailyMaterialDelivered>=run.dailyMaterialTarget,"Gathering bot cannot finish "+weekly+" / "+run.lastEvent);
-            Check(CampaignRules.SettleMission(s,out _) && s.gems==(weekly?120:104),"Gather bot settlement incorrect");
+            int gemReward=weekly?Math.Min(DungeonContent.Data.weeklyClearGems,DungeonContent.Data.weeklyGemCap):Math.Min(DungeonContent.Data.dailyClearGems,DungeonContent.Data.dailyGemCap);
+            Check(CampaignRules.SettleMission(s,out _) && s.gems==100+gemReward,"Gather bot settlement incorrect");
         }
     }
 }

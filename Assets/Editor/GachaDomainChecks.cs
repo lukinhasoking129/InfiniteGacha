@@ -392,8 +392,9 @@ public static class GachaDomainChecks
             manualSession.targetSteps, true, true);
         Check(crafted.grade == CraftingResultGrade.SuperSuccess && crafted.item != null &&
             constructionSave.equipmentInventory.Contains(crafted.item) && !crafted.item.displayName.Contains("da Oficina") &&
-            !string.IsNullOrWhiteSpace(crafted.item.specialEffectId),
-            "Super sucesso manual não criou equipamento superior com identidade/efeito especial.", ref checks);
+            crafted.item.rank <= craftPreview.rankCeiling &&
+            (crafted.item.rank < EquipmentRank.A || !string.IsNullOrWhiteSpace(crafted.item.specialEffectId)),
+            "Super sucesso manual não respeitou teto/identidade/efeito reservado a rank alto.", ref checks);
         var favorableAlloy = new EquipmentCraftingRequest { kind = EquipmentKind.Weapon, weapon = HeroWeapon.Sword,
             primaryMaterialKind = RankedMaterialKind.IronOre, primaryMaterialRank = EquipmentRank.C,
             secondaryMaterialKind = RankedMaterialKind.EtherCrystal, secondaryMaterialRank = EquipmentRank.C,

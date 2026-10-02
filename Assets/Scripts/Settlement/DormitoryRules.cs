@@ -221,9 +221,10 @@ public static class DormitoryRules
         if (cafeteria == null) return 0;
         int quality = Math.Max(1, cafeteria.level);
         var cook = Alive(save, floor.cookHeroId) ?? Alive(save, cafeteria.chiefWorkerId);
-        if (cook != null && !IsDeployed(save, cook.instanceId) && CanAccess(save, cook, cafeteria) &&
-            CanAccess(save, cook, NexusBaseRules.Find(save, floor.buildingId))) quality += Math.Min(5, CookingTalent(cook));
-        return quality;
+        bool present = cook != null && !IsDeployed(save, cook.instanceId) && !DungeonActivityRules.IsReserved(save, cook.instanceId) && CanAccess(save, cook, cafeteria) &&
+            CanAccess(save, cook, NexusBaseRules.Find(save, floor.buildingId));
+        if (present) quality += Math.Min(5, CookingTalent(cook));
+        return ProductionRankRules.FoodQuality(cafeteria, present ? CookingTalent(cook) : 0, quality);
     }
     static NexusBuildingState Cafeteria(GameSaveData save, DormitoryFloorState floor)
     {
@@ -241,7 +242,7 @@ public static class DormitoryRules
         var cook = Alive(save, floor.cookHeroId);
         if (cook == null)
         { var cafe = Cafeteria(save, floor); cook = Alive(save, cafe?.chiefWorkerId); }
-        if (CookingTalent(cook) == 0 || IsDeployed(save, cook.instanceId)) { message = SettlementText.Get("settlement.cookRequired"); return false; }
+        if (CookingTalent(cook) == 0 || IsDeployed(save, cook.instanceId) || DungeonActivityRules.IsReserved(save, cook.instanceId)) { message = SettlementText.Get("settlement.cookRequired"); return false; }
         if (!CanAccess(save, cook, NexusBaseRules.Find(save, buildingId)) || !CanAccess(save, cook, Cafeteria(save, floor)))
         { message = SettlementText.Get("settlement.accessDenied"); return false; }
         bool served = false;
@@ -260,6 +261,7 @@ public static class DormitoryRules
             if (quality <= 0) continue;
             string job = (cook.profession ?? "").ToLowerInvariant();
             if (meat ? job.Contains("açou") || job.Contains("butcher") : job.Contains("pade") || job.Contains("baker")) quality += 2;
+            quality = ProductionRankRules.FoodQuality(Cafeteria(save, floor), CookingTalent(cook), quality);
             hero.morale = Math.Min(100, hero.morale + 4 + quality);
             hero.stress = Math.Max(0, hero.stress - 3 - quality); hero.fatigue = Math.Max(0, hero.fatigue - 5 - quality);
             MentalStateRules.Refresh(hero);

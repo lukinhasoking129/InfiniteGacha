@@ -532,7 +532,7 @@ public static class CampaignRules
         bool firstDailyDungeonClear = run.isDailyDungeon && save.dailyDungeonCompletedDay < save.campaignDay;
         int gems = safeGathering ? DungeonActivityRules.Gems(save, run, won) : run.isExplorationDungeon ? (won ? ExplorationDungeonRules.GemReward(run.explorationMilestoneFloor) : 0) :
             run.isDailyDungeon ? (won ? (firstDailyDungeonClear ? 4 : 1) : 0) :
-            run.isDailyMission ? (won ? 8 + run.floor / 10 : 0) : run.isTutorialReplay ? 0 :
+            run.isDailyMission ? (won ? GemIncomeRules.Contract(run.floor) : 0) : run.isTutorialReplay ? 0 :
             run.gemsCollected + (won && !tutorialBattle ? GemReward(save) : 0);
         int gold = run.isExplorationDungeon ? Math.Max(80, run.dailyMaterialDelivered * 35 + (won ? 400 + run.explorationMilestoneFloor * 40 : 0)) :
             run.isDailyDungeon ? Math.Max(30, run.dailyMaterialDelivered * 20 + (won ? 90 : 0)) :

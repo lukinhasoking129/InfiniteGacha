@@ -1,0 +1,12 @@
+{
+  "Method": "InfiniteGachaBuild.BuildWindowsBatch",
+  "ExitCode": 1,
+  "StopReason": null,
+  "ElapsedSeconds": 71.56,
+  "NoGraphics": true,
+  "Workers": 2,
+  "MinimumFreeMemoryMB": 4096,
+  "MaximumCommitPercent": 80,
+  "MaximumUnityPrivateMB": 5120,
+  "Log": "C:\\Users\\Usuario\\Documents\\Projetos\\Unity\\Infinite Gacha\\InfiniteGacha\\Docs\\0.71.0\\HostChecks\\20261001-220627-InfiniteGachaBuild-BuildWindowsBatch\\unity.log"
+}
