@@ -94,7 +94,7 @@ public sealed partial class NexusWorldView
     void RebuildBuildings()
     {
         if (buildingRoot == null) return;
-        if (PresentationPerformance.Enabled && !BuildingPresentationChanged()) return;
+        if (PresentationPerformance.Enabled && !BuildingPresentationChanged()) { RefreshLivingEnvironment(); return; }
         ReleaseBuildingPresentationMaterials();
         int materialStart = materials.Count;
         for (int i = buildingRoot.childCount - 1; i >= 0; i--) Destroy(buildingRoot.GetChild(i).gameObject);
@@ -153,6 +153,7 @@ public sealed partial class NexusWorldView
                     new Vector3(1.35f, 0.025f, 1.35f), new Color(1f, 0.72f, 0.08f));
         }
         RememberBuildingPresentationMaterials(materialStart);
+        RefreshLivingEnvironment();
     }
 
     static bool IsVisualAnnexLink(NexusBuildingType annex, NexusBuildingType candidate)

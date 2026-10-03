@@ -1,0 +1,12 @@
+[
+  {
+    "Method": "V072DomainChecks.RunBatch",
+    "Passed": true,
+    "NoGraphics": true
+  },
+  {
+    "Method": "V072PlayModeChecks.RunHeadlessBatch",
+    "Passed": false,
+    "NoGraphics": true
+  }
+]

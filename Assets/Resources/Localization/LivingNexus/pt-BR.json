@@ -1,0 +1,19 @@
+{"schemaVersion":1,"locale":"pt-BR","entries":[
+ {"key":"living.settings","text":"⚙\nAjustes"},
+ {"key":"living.help","text":"{guide} • ao seu lado"},
+ {"key":"living.context","text":"Dica desta tela"},
+ {"key":"living.hideTip","text":"Ocultar dica"},
+ {"key":"living.built","text":"{subject} está pronta. Toque na instalação para abrir suas funções e designar trabalhadores."},
+ {"key":"living.plaza","text":"Praça • nível {level}\nInstalações podem chegar ao nível {cap}. O portão mudou de aparência. Seções abertas: {sections}."},
+ {"key":"living.death","text":"Perdemos {subject}. A morte na Torre é permanente. No Salão de Memórias, confira o registro e os itens recuperáveis antes de reorganizar a equipe."},
+ {"key":"living.tip.tutorial","text":"Vamos dar um passo por vez. Use Continuar tutorial para seguir a dica atual; o Códice permite rever cada lição."},
+ {"key":"living.tip.team","text":"Confira a função e as exigências de cada integrante. Preparar trabalha apenas com a equipe selecionada; heróis livres precisam primeiro entrar em um grupo."},
+ {"key":"living.tip.items","text":"Compare atributos antes de equipar. O teto de fabricação depende da instalação, dos materiais e dos trabalhadores presentes, não apenas da dificuldade do minijogo."},
+ {"key":"living.tip.tower","text":"Leia o objetivo e o fracasso no briefing. A missão da Torre não permite retirada livre: equipe, equipamento e formação precisam estar prontos antes de entrar."},
+ {"key":"living.tip.daily","text":"A diária muda pelo dia UTC e divide o limite de gemas entre coleta e farm. Trabalhadores enviados mantêm o ofício, mas ficam ausentes da produção enquanto exploram."},
+ {"key":"living.tip.base","text":"Toque em uma construção para abrir sua função. Os moradores passam pelas portas; mantenha os acessos e a passagem entre seções livres ao mover anexos."},
+ {"key":"living.tip.memory","text":"O Salão guarda quem não voltou. Só há itens recuperáveis quando alguém sobrevive à missão; a aniquilação da equipe perde todo o equipamento levado."},
+ {"key":"living.resident.bench","text":"Conversando junto ao banco"},
+ {"key":"living.resident.queue","text":"Na fila da Cafeteria"},
+ {"key":"living.resident.react","text":"Observando a mudança na Praça"}
+]}

@@ -80,9 +80,9 @@ public sealed partial class NexusWorldView
         bool enabled = SettlementRules.Enabled(currentSave);
         foreach (Transform child in world.transform)
             if (child.name.StartsWith("CentralPlaza") || child.name == "PlazaRune") child.gameObject.SetActive(!enabled);
-        foreach (var wall in wallRenderers)
-            if (wall != null) wall.gameObject.SetActive(!(enabled && ((SettlementRules.SectionCount(currentSave) > 1 && wall.transform.localPosition.z > 18) ||
-                (SettlementRules.SectionCount(currentSave) > 2 && wall.transform.localPosition.x > 18))));
+        // LivingEnvironment builds a complete perimeter per section; the legacy
+        // twelve pieces are no longer the wall of every expansion.
+        foreach (var wall in wallRenderers) if (wall != null) wall.gameObject.SetActive(false);
         if (!enabled) return;
         var data = SettlementContent.Data;
         for (int section = 1; section < SettlementRules.SectionCount(currentSave); section++)
@@ -90,11 +90,9 @@ public sealed partial class NexusWorldView
             var root = new GameObject("SettlementSection-" + section).transform; root.SetParent(buildingRoot, false);
             root.gameObject.layer = worldLayer;
             root.localPosition = new Vector3(data.sectionX[section] * 2.05f, 0, data.sectionZ[section] * 2.05f);
-            string key = "SettlementTerrace";
-            if (!settlementMeshes.ContainsKey(key)) settlementMeshes.Add(key, DodecagonMesh((data.sectionRadius + .6f) * 2.05f, 1.1f));
+            string key = "SettlementGardenTerrace";
+            if (!settlementMeshes.ContainsKey(key)) settlementMeshes.Add(key, DodecagonMesh(NexusEnvironmentLayout.Radius(currentSave, section), 1.1f));
             MeshPrimitive("SectionTerrace", root, settlementMeshes[key], Vector3.zero, Vector3.one, new Color(.74f, .79f, .77f));
-            var rim = SettlementMesh("SectionRim", (v, f) => SettlementRing(v, f, 14.5f, 14.8f, .06f, .22f));
-            MeshPrimitive("TerraceRim", root, rim, Vector3.zero, Vector3.one, new Color(.31f, .43f, .47f));
             var bridge = SettlementMesh("SectionBridge", (v, f) => MemorialBlock(v, f, Vector3.zero, new Vector3(6.5f, .22f, 11)));
             var link = MeshPrimitive("SectionWalkway", buildingRoot, bridge,
                 section == 1 ? new Vector3(0, -.13f, 23.4f) : new Vector3(23.4f, -.13f, 0), Vector3.one, new Color(.70f, .74f, .72f));
@@ -105,7 +103,7 @@ public sealed partial class NexusWorldView
                 MemorialBlock(v, f, new Vector3(0, 2.85f, 0), new Vector3(2.5f, .34f, .65f));
                 for (int i = 0; i < 5; i++) MemorialBlock(v, f, new Vector3(-.8f + i * .4f, 1.4f, 0), new Vector3(.08f, 2.5f, .10f));
             });
-            MeshPrimitive("DimensionalGate-Sealed", root, arch, new Vector3(0, 0, 13), Vector3.one, new Color(.28f, .34f, .42f));
+            MeshPrimitive("DimensionalGate-Sealed", root, arch, new Vector3(0, 0, NexusEnvironmentLayout.WallRadius(currentSave, section) * .966f - .25f), Vector3.one, new Color(.28f, .34f, .42f));
         }
     }
     public void FocusSettlementSection(int section)

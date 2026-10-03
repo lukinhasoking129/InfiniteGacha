@@ -15,6 +15,9 @@ public sealed partial class FtueController : MonoBehaviour
     FtueStep displayed = (FtueStep)(-1);
     float poll;
     bool demoShown, introShown, compact;
+    bool guideOccluded;
+    public bool ModalVisible => modal != null && modal.activeSelf;
+    public void OccludeGuide(bool value) { guideOccluded = value; Refresh(); }
     public FtueStep CurrentStep => GameSaveService.Current.ftue == null ? FtueStep.Complete : GameSaveService.Current.ftue.step;
 
     public void Initialize(GachaUI ui, Canvas target)
@@ -30,8 +33,8 @@ public sealed partial class FtueController : MonoBehaviour
     {
         if (owner == null || canvas == null || owner.StartupUI == null) return;
         bool playing = !owner.StartupUI.Visible;
-        helpButton.SetActive(playing && !owner.Expedition.ArenaOpen && modal == null);
-        if (!playing) { guide.SetActive(false); dock.SetActive(false); return; }
+        helpButton.SetActive(NexusCompanionUI.Instance == null && playing && !owner.Expedition.ArenaOpen && modal == null);
+        if (!playing) { guide.SetActive(false); dock.SetActive(false); var hide = guide.transform.parent.Find("FtueCollapse"); if (hide != null) hide.gameObject.SetActive(false); return; }
         GameSaveData save = GameSaveService.Current;
         if (FtueRules.Active(save)) FtueRules.Tick(save, Time.unscaledDeltaTime);
         poll += Time.unscaledDeltaTime;
@@ -55,7 +58,7 @@ public sealed partial class FtueController : MonoBehaviour
     void Refresh()
     {
         if (guide == null || owner.StartupUI == null) return;
-        bool visible = !owner.StartupUI.Visible && FtueRules.Active(GameSaveService.Current) &&
+        bool visible = !guideOccluded && !owner.StartupUI.Visible && FtueRules.Active(GameSaveService.Current) &&
             !owner.Expedition.ArenaOpen && !owner.Ceremony.Busy && modal == null && CurrentStep != FtueStep.Opening;
         if (displayed != CurrentStep) { compact = false; displayed = CurrentStep; GameSaveService.Save(); owner.NavigationUI.RefreshTutorialIndicators(); owner.RefreshAfterEquipmentChange(); }
         guide.SetActive(visible && !compact);

@@ -35,6 +35,9 @@ public sealed partial class NexusWorldView : MonoBehaviour, IPointerClickHandler
         public bool homeless;
         public bool insideBuilding;
         public bool enteringBuilding;
+        public bool cafeQueue, waitingAtCafe;
+        public float reactionTime;
+        public string activityBeforeReaction;
         public readonly Queue<Vector3> path = new Queue<Vector3>();
     }
 
@@ -518,11 +521,11 @@ public sealed partial class NexusWorldView : MonoBehaviour, IPointerClickHandler
         if (residentRoot == null || roster == null) return;
         var ordered = new List<HeroInstance>();
         HeroInstance assignedHero = NexusTrainingRules.AssignedHero(currentSave);
-        if (assignedHero != null) ordered.Add(assignedHero);
+        if (assignedHero != null && !ResidentAway(assignedHero)) ordered.Add(assignedHero);
         for (int i = 0; i < roster.Count; i++)
         {
             HeroInstance candidate = roster[i];
-            if (candidate != null && candidate.isAlive && candidate != assignedHero) ordered.Add(candidate);
+            if (candidate != null && candidate.isAlive && candidate != assignedHero && !ResidentAway(candidate)) ordered.Add(candidate);
         }
         var desired = new HashSet<string>();
         int residentLimit = PresentationPerformance.ResidentDisplayLimit;
@@ -593,9 +596,10 @@ public sealed partial class NexusWorldView : MonoBehaviour, IPointerClickHandler
     void Update()
     {
         if (world == null || !gameObject.activeInHierarchy) return;
-        UpdateTouchCamera();
+        if (!NexusCompanionUI.BlocksWorldInput) UpdateTouchCamera();
         if (cameraDirty && Time.unscaledTime >= cameraSaveAt) PersistCamera();
         float delta = Mathf.Min(0.05f, Time.unscaledDeltaTime);
+        UpdateResidentReactions(delta);
         foreach (Resident resident in residents)
         {
             if (resident.root == null) continue;
@@ -658,6 +662,7 @@ public sealed partial class NexusWorldView : MonoBehaviour, IPointerClickHandler
                 resident.state = resident.state == NexusResidentActivityState.Assigned ?
                     NexusResidentActivityState.Assigned : NexusResidentActivityState.Interacting;
                 resident.wait = 2.4f + Positive(StableHash(resident.hero.instanceId) + resident.routineStep * 17) % 35 / 10f;
+                if (resident.cafeQueue) { resident.waitingAtCafe = true; resident.cafeQueue = false; resident.wait = 3f; }
                 if (resident.enteringBuilding)
                 {
                     resident.insideBuilding = true;

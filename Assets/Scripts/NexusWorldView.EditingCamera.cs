@@ -71,6 +71,7 @@ public sealed partial class NexusWorldView
             if (renderer != null) renderer.sharedMaterial.color = Color.Lerp(ground[groundIndex], Color.black, 0.16f);
         foreach (Renderer renderer in wallRenderers)
             if (renderer != null) renderer.sharedMaterial.color = walls[wallIndex];
+        ApplyLivingStyles();
     }
 
     void Emit(string message)

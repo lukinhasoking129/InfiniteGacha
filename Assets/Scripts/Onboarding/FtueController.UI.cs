@@ -31,7 +31,7 @@ public sealed partial class FtueController
         Text skipLabel;
         FlowButton(guide.transform, "FtueSkip", GameText.Get("tutorial67.skip"), ConfirmSkipTutorial, out skipLabel);
         guide.SetActive(false);
-        SummonUiElements.Button("FtueCollapse", layer, new Vector2(.02f,.57f), new Vector2(.20f,.64f), GameText.Get("ftue.collapse"), () => { compact = !compact; Refresh(); });
+        SummonUiElements.Button("FtueCollapse", layer, new Vector2(.02f,.57f), new Vector2(.20f,.64f), GameText.Get("living.hideTip"), () => { compact = true; Refresh(); });
     }
     Text FlowLabel(Transform parent, string id, int height, int size)
     {

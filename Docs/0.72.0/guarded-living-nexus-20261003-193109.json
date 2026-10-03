@@ -1,0 +1,57 @@
+[
+  {
+    "Method": "V072DomainChecks.RunBatch",
+    "Passed": true,
+    "NoGraphics": true
+  },
+  {
+    "Method": "V072PlayModeChecks.RunHeadlessBatch",
+    "Passed": true,
+    "NoGraphics": true
+  },
+  {
+    "Method": "V0454GoldenMasterChecks.RunBatch",
+    "Passed": true,
+    "NoGraphics": true
+  },
+  {
+    "Method": "V059DomainChecks.RunBatch",
+    "Passed": true,
+    "NoGraphics": true
+  },
+  {
+    "Method": "V047LocalizationChecks.RunBatch",
+    "Passed": true,
+    "NoGraphics": true
+  },
+  {
+    "Method": "V071DomainChecks.RunBatch",
+    "Passed": true,
+    "NoGraphics": true
+  },
+  {
+    "Method": "GemIncomeSimulation.RunBatch",
+    "Passed": true,
+    "NoGraphics": true
+  },
+  {
+    "Method": "V070DomainChecks.RunBatch",
+    "Passed": true,
+    "NoGraphics": true
+  },
+  {
+    "Method": "V069DomainChecks.RunBatch",
+    "Passed": true,
+    "NoGraphics": true
+  },
+  {
+    "Method": "V0452DomainChecks.RunBatch",
+    "Passed": true,
+    "NoGraphics": true
+  },
+  {
+    "Method": "V0453RepositoryChecks.RunBatch",
+    "Passed": true,
+    "NoGraphics": true
+  }
+]

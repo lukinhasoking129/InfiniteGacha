@@ -200,6 +200,14 @@ public static class GameText
             if (extra.entries != null) entries.AddRange(extra.entries);
             document.entries = entries.ToArray();
         }
+        TextAsset living = Resources.Load<TextAsset>("Localization/LivingNexus/" + requestedLocale);
+        if (document != null && living != null)
+        {
+            var extra = JsonUtility.FromJson<StringTableDocument>(living.text);
+            var entries = new List<StringTableEntry>(document.entries);
+            if (extra.entries != null) entries.AddRange(extra.entries);
+            document.entries = entries.ToArray();
+        }
         return document;
     }
 

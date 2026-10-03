@@ -10,6 +10,7 @@ public sealed partial class NexusWorldView
     {
         resident.routineStep++;
         int seed = Positive(StableHash(resident.hero.instanceId) + resident.routineStep * 7);
+        if (TryBenchRoutine(resident, seed)) return;
         NexusBuildingType type;
         bool assigned = NexusTrainingRules.IsAssigned(currentSave, resident.hero);
         if (resident.hero.injuryDays > 0) type = NexusBuildingType.Refectory;
@@ -28,7 +29,8 @@ public sealed partial class NexusWorldView
             };
             type = routine[seed % routine.Length];
         }
-        NexusBuildingState building = FindBuildingForRoutine(type, seed);
+        if (resident.waitingAtCafe) type = NexusBuildingType.Refectory;
+        NexusBuildingState building = resident.waitingAtCafe ? NexusBaseRules.Find(currentSave, resident.targetBuildingId) : FindBuildingForRoutine(type, seed);
         if (SettlementRules.Enabled(currentSave))
         {
             var worker = NexusStaffingRules.AssignedBuilding(currentSave, resident.hero.instanceId);
@@ -58,6 +60,10 @@ public sealed partial class NexusWorldView
             return;
         }
         Vector2Int goal = InteractionCell(building, seed);
+        bool queuedVisit = building.type == NexusBuildingType.Refectory && !resident.insideBuilding && !resident.waitingAtCafe &&
+            !assigned && NexusStaffingRules.AssignedBuilding(currentSave, resident.hero.instanceId) == null;
+        if (queuedVisit) goal = CafeQueueCell(building, seed);
+        resident.cafeQueue = queuedVisit; resident.waitingAtCafe = false;
         Vector2Int start = new Vector2Int(Mathf.RoundToInt(resident.root.transform.localPosition.x / 2.05f),
             Mathf.RoundToInt(resident.root.transform.localPosition.z / 2.05f));
         bool leavingInterior = resident.insideBuilding && previousBuilding != null;
@@ -91,7 +97,8 @@ public sealed partial class NexusWorldView
             resident.activity = "Aguardando a passagem da porta ficar livre";
             return;
         }
-        resident.enteringBuilding = resident.path.Count > 0 && IsEnclosedBuilding(building.type);
+        if (resident.path.Count == 0 && start == goal) resident.path.Enqueue(new Vector3(goal.x * 2.05f, .12f, goal.y * 2.05f));
+        resident.enteringBuilding = !queuedVisit && resident.path.Count > 0 && IsEnclosedBuilding(building.type);
         if (resident.enteringBuilding)
         {
             resident.path.Enqueue(DoorThresholdPosition(building));
@@ -108,6 +115,7 @@ public sealed partial class NexusWorldView
             resident.activity = "Conversando no Jardim";
         else if (resident.hero.injuryDays == 0 && type == NexusBuildingType.Refectory)
             resident.activity = "Sentado no Refeitório";
+        if (queuedVisit) resident.activity = GameText.Get("living.resident.queue");
         if (resident.path.Count > 0) resident.destination = resident.path.Peek();
         else { resident.wait = 1.2f; resident.activity = "Aguardando a porta ficar livre"; }
         if (resident.label != null) resident.label.text = resident.hero.displayName + "\nA caminho de " + NexusBuildingCatalog.Get(type).shortName;

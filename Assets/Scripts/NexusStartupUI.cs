@@ -126,6 +126,7 @@ public sealed partial class NexusStartupUI : MonoBehaviour
 
     void ToggleSettings()
     {
+        if (inGameSettings) { CloseInGameSettings(); return; }
         root.transform.SetAsLastSibling();
         bool opening = !settingsPanel.activeSelf;
         Image backdrop = root.GetComponent<Image>();

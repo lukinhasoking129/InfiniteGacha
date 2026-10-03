@@ -1,4 +1,16 @@
-# Pick Me Up Infinite Gacha — v0.71.0
+# Pick Me Up Infinite Gacha — v0.72.0
+
+v0.72.0 implementa jardins/relevo externo, piso com a técnica P22 das arenas
+e muralha própria em cada seção. Rotinas ganham bancos, fila da Cafeteria e
+reações; Isel/Códice e Configurações ficam acessíveis dentro do jogo, com
+aviso de nível da Praça. Grade, regras, RNG e save schema 46 preservados.
+Aceite visual e desempenho P03 ainda não certificados: gráficos continuam
+suspensos pelo dono. Estado honesto, testes e cinco passos de verificação
+em `Docs/0.72.0/CHECKLIST.md` e `RELEASE_NOTES-v0.72.0.md`.
+Runner sem GPU e com proteção de memória:
+`Tools/ValidateLivingNexus.ps1 -FullSuite -BuildWindows`.
+
+## Histórico recente
 
 v0.71.0 aumenta gemas com alvo explícito de uma Avançada em 7–9 dias de
 rotina antes da semanal e 5–7 depois (modelo, não medição humana). Produção
@@ -11,8 +23,6 @@ Consulte `RELEASE_NOTES-v0.71.0.md`,
 `Docs/0.71.0/CHECKLIST.md`, `Docs/Economy/GEMAS.md` e
 `Docs/Balance/PRODUCAO-v0.71.0.md`. Runner sem gráficos e com watchdog:
 `Tools/ValidateEconomyProduction.ps1 -FullSuite -BuildWindows`.
-
-## Histórico recente
 
 v0.70.0 permite trocar arma/armadura pela ficha de integrante de equipe,
 com antes/depois e confirmação. Itens ganha aba Materiais com estoque e filtros;

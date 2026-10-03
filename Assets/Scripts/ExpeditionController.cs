@@ -458,6 +458,7 @@ public sealed partial class ExpeditionController : MonoBehaviour
 
     void Update()
     {
+        if (NexusCompanionUI.BlocksWorldInput) return;
         if (!ArenaOpen || Run == null) return;
         if (GameInput.Pressed(GameAction.Pause)) TogglePause();
         if (GameInput.Pressed(GameAction.Advance)) SetOrder(SquadOrder.Advance);

@@ -201,6 +201,7 @@ public sealed partial class NexusWorldView
 
     void OnDestroy()
     {
+        ReleaseLivingEnvironment();
         ClearResidents();
         if (target != null && target.texture == renderTexture) target.texture = null;
         if (worldCamera != null) worldCamera.targetTexture = null;

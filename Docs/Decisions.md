@@ -1115,3 +1115,31 @@ Estas entradas são **proposta — aguardando aprovação do dono**; não consti
   falhando por warnings. Alternativa descartada: suprimir aviso ou alterar
   iluminação só para afirmar zero avisos. Certificação completa de build/render
   aguarda autorização/margem para execução com dispositivo gráfico.
+
+## 03/10/2026 — v0.72.0 Base viva
+
+- **Decisão:** reusar malhas autorais e shader estocástico/macro P22 nas
+  margens do Nexus, com grade de construção/navegação intacta e áreas planas.
+  Alternativa descartada: relevo sobre rotas e novo shader/asset protegido.
+  Não chamar a técnica de triplanar: o shader atual usa mistura estocástica.
+- **Decisão:** perímetro completo por seção, mais corredor no sentido da
+  origem e abertura do Portão na parede escolhida. A margem de jardim é
+  somente visual, não aumenta área lógica nem muda custo/nível de base.
+- **Decisão:** rotinas e áudio P12 existentes são a base; adicionar fila/
+  bancos/reações sem RNG/estado de campanha novos. Assentos são paradas junto
+  ao banco até revisão de animações pelo dono dos caminhos de arte.
+- **Decisão:** Isel observa GameEventBus e oferece ajuda contextual/Códice;
+  notificações limitadas/coalescidas. Reusar Settings com retorno/pausa, não
+  duplicar preferências/menu. Textos configuráveis em JSON PT-BR/EN.
+- **Decisão:** respeitar orientação de não rodar testes gráficos, inclusive
+  capturas/P03. Domínio/cena headless com watchdog são permitidos, mas não
+  equivalem a aceite visual/FPS. Runners gráficos são opt-in; não reduzir
+  reservas de memória após o histórico de tela azul. Dispositivos mobile
+  permanecem não validados, não instalar dependências para contornar isso.
+- **Decisão:** fila/banco são apresentação, sem bônus econômico/social novo.
+  Isel usa nome configurado e textos PT-BR/EN existentes por chaves. A ajuda
+  tem texto rolável, viewport seguro e alvos dimensionados por densidade;
+  Configurações pausa/restaura o combate sem avançar o relógio lógico.
+- **Decisão:** comparação P03 terá tolerância inicial de 5% em draws/SetPass/p95,
+  sujeita a três execuções equivalentes, além dos limites P03. Não substituir
+  a comparação por contagem de renderers nem afirmar desempenho sem CSV.

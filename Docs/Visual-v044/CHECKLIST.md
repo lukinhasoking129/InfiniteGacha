@@ -367,3 +367,16 @@ tela azul. Goldens/replays/save são tratados pelas regras versionadas.
   em `Docs/0.71.0/CHECKLIST.md`; não confundir com aceite gráfico.
 - [pendente] PlayMode gráfico/capturas suspensos pelo dono; Android e iOS
   [não validado em dispositivo]. Nenhuma arte protegida alterada.
+
+## Adendo v0.72.0 — Base viva (03/10/2026)
+
+- [validado] Planejamento por seed, reservas de circulação/portas/construções,
+  perímetros independentes e passagem entre seções; apresentação não usa RNG.
+- [parcial] Jardins/relevo/piso estocástico P22 e vegetação agrupada integrados;
+  ainda sem comparação renderizada. Nenhum shader/kit protegido alterado.
+- [parcial] Banco/fila/reações, Isel persistente, Códice, toast e Configurações
+  no jogo integrados. Parada junto ao banco, sem clip final de sentar.
+- [pendente] Capturas e P03: testes gráficos continuam suspensos pelo dono;
+  contagens de geometria não certificam FPS/draw calls ou acabamento visual.
+- [pendente] Android/iOS [não validado em dispositivo]. Resultados finais de
+  domínio/PlayMode sem GPU/golden/build em `Docs/0.72.0/TESTES.md`.

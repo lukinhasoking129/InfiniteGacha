@@ -1,0 +1,19 @@
+{"schemaVersion":1,"locale":"en","entries":[
+ {"key":"living.settings","text":"⚙\nSettings"},
+ {"key":"living.help","text":"{guide} • by your side"},
+ {"key":"living.context","text":"Tip for this screen"},
+ {"key":"living.hideTip","text":"Hide tip"},
+ {"key":"living.built","text":"{subject} is ready. Select the facility to open its functions and assign workers."},
+ {"key":"living.plaza","text":"Plaza • level {level}\nFacilities can reach level {cap}. The gate has a new appearance. Open sections: {sections}."},
+ {"key":"living.death","text":"We lost {subject}. Tower deaths are permanent. Check the Hall of Memories and recoverable items before rebuilding the team."},
+ {"key":"living.tip.tutorial","text":"One step at a time. Continue tutorial follows your current tip; the Codex lets you revisit each lesson."},
+ {"key":"living.tip.team","text":"Check each member's role and demands. Prepare only acts on the selected team; unassigned heroes must join a group first."},
+ {"key":"living.tip.items","text":"Compare stats before equipping. Crafting ceilings depend on the facility, materials and present workers, not just minigame difficulty."},
+ {"key":"living.tip.tower","text":"Read the objective and failure condition in the briefing. Tower missions do not allow free withdrawal: prepare your team, equipment and formation before entering."},
+ {"key":"living.tip.daily","text":"Daily dungeons rotate by UTC day and share their gem limit with farming. Deployed workers keep their job, but are absent from production while exploring."},
+ {"key":"living.tip.base","text":"Select a building to open its function. Residents use doors; keep entrances and bridges clear when moving annexes."},
+ {"key":"living.tip.memory","text":"The Hall preserves those who never returned. Items can only be recovered if someone survived; a team wipe loses all equipment brought along."},
+ {"key":"living.resident.bench","text":"Talking by the bench"},
+ {"key":"living.resident.queue","text":"Queuing at the Cafeteria"},
+ {"key":"living.resident.react","text":"Watching the Plaza change"}
+]}
