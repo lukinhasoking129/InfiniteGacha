@@ -385,9 +385,10 @@ public sealed partial class NexusNavigationUI
     void AddTutorialReplayRow()
     {
         RectTransform row = Row(routeRows, "TutorialReplay");
-        Label(row, "Name", "PRÓLOGO • VILA EM CHAMAS", 0.025f, 0.52f, 0.67f, 0.95f, 14);
-        Label(row, "Detail", "Reveja a origem do sobrevivente sem perder sua equipe e sem repetir recompensas.", 0.025f, 0.05f, 0.67f, 0.52f, 11);
-        Button(row, "Replay", "REJOGAR", 0.72f, 0.18f, 0.975f, 0.82f, () => ui.Expedition.StartTutorialReplay());
+        Label(row, "Name", GameText.Get(PrologueFlowRules.StatusKey(GameSaveService.Current)), 0.025f, 0.52f, 0.67f, 0.95f, 14);
+        Label(row, "Detail", GameText.Get("prologue77.archive.detail"), 0.025f, 0.05f, 0.67f, 0.52f, 11);
+        Button replay = Button(row, "Replay", GameText.Get("prologue77.replay.action"), 0.72f, 0.18f, 0.975f, 0.82f, () => ui.GetComponent<FtueController>().ConfirmPrologueReplay());
+        replay.interactable = !FtueRules.Active(GameSaveService.Current);
     }
 
     void AddDailyMissionRow(GameSaveData save)

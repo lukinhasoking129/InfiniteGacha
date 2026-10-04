@@ -1,4 +1,13 @@
-# Pick Me Up Infinite Gacha — v0.76.0
+# Pick Me Up Infinite Gacha — v0.77.0
+
+v0.77.0 integra a batalha do prólogo ao Novo Jogo: abertura → vila em
+chamas → invocação → construção/equipe → Torre. Não é preciso procurar
+uma missão na aba Torre. O arquivo antigo mostra concluído/pulado e exige
+confirmação para rever. Pular tutorial também pula o prólogo pendente.
+Save 46 e contas antigas preservados; nenhuma arte ou dependência nova.
+Guia: `Docs/0.77.0/CHECKLIST.md`; capturas: `Docs/0.77.0/REVIEW.html`.
+Runner: `Tools/ValidatePrologueFlow.ps1 -FullSuite -CaptureUI -BuildWindows`.
+As capturas são delimitadas a este fluxo; não certificam dispositivos móveis.
 
 v0.76.0 adiciona a Agenda offline: metas no Nexus, missões diárias/semanais
 por data UTC após o andar 5, sequência de visitas, Códice com marcos,

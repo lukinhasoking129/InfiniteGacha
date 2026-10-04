@@ -248,6 +248,8 @@ public static class CampaignRules
     public static bool StartMission(GameSaveData save, out string message)
     {
         if (save.activeMission != null) { message = "Já existe uma missão em andamento. Use Retomar."; return false; }
+        if (PrologueFlowRules.Pending(save) && FtueRules.Active(save))
+        { message = GameText.GetSource("prologue77.entry.body"); return false; }
         if (!save.tutorialCompleted)
         {
             if (TutorialRules.Hero(save) == null) TutorialRules.InitializeNewSave(save);
@@ -453,6 +455,8 @@ public static class CampaignRules
 
     public static bool StartTutorialReplay(GameSaveData save, out string message)
     {
+        if (FtueRules.Active(save))
+        { message = GameText.GetSource("prologue77.archive.pending"); return false; }
         if (save == null || save.activeMission != null)
         { message = "Conclua a missão atual antes de rever o prólogo."; return false; }
         if (TutorialRules.Hero(save) == null) TutorialRules.InitializeNewSave(save, true);
@@ -753,7 +757,7 @@ public static class CampaignRules
             if (!save.completedExplorationDungeons.Contains(run.explorationMilestoneFloor))
                 save.completedExplorationDungeons.Add(run.explorationMilestoneFloor);
         }
-        if (won && run.isTutorial && !run.isTutorialReplay)
+        if (won && run.isTutorial && !run.isTutorialReplay && !run.isFtuePrologue)
         {
             save.introductionCleared = true;
             save.tutorialStage = (int)TutorialStage.AdvancedSummon;
@@ -783,6 +787,7 @@ public static class CampaignRules
         }
         TowerChallengeRules.OnSettled(save, run, won, firstClear);
         ReturnRules.SettleMission(save, run, won, DungeonActivityRules.Clock);
+        PrologueFlowRules.Settled(save, run, won);
         run.settled = true;
         save.activeMission = null;
         save.missionInProgress = false;

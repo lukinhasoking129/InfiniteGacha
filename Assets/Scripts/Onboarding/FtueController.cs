@@ -14,7 +14,7 @@ public sealed partial class FtueController : MonoBehaviour
     Outline highlight;
     FtueStep displayed = (FtueStep)(-1);
     float poll;
-    bool demoShown, introShown, compact;
+    bool demoShown, introShown, compact, prologueIntroShown;
     bool guideOccluded;
     public bool ModalVisible => modal != null && modal.activeSelf;
     public void OccludeGuide(bool value) { guideOccluded = value; Refresh(); }
@@ -41,6 +41,8 @@ public sealed partial class FtueController : MonoBehaviour
         if (poll >= .25f) { poll = 0; Refresh(); }
         if (!introShown && FtueRules.Active(save) && CurrentStep == FtueStep.Opening && modal == null)
         { introShown = true; ShowOpening(); }
+        if (!prologueIntroShown && PrologueFlowRules.Entry(save) && save.activeMission == null && modal == null)
+        { prologueIntroShown = true; ShowPrologueTransition(); }
         if (DemoBuildRules.Enabled && !demoShown && save.highestTowerFloor >= FtueContent.Definition.demoMaxFloor && save.activeMission == null)
         { demoShown = true; ShowDemoEnd(); }
     }
@@ -72,6 +74,12 @@ public sealed partial class FtueController : MonoBehaviour
         actionLabel.text = GameText.Get(lesson.actionKey);
         dockTitle.text = title.text;
         dockActionLabel.text = actionLabel.text;
+        if (PrologueFlowRules.Entry(GameSaveService.Current))
+        {
+            title.text = dockTitle.text = GameText.Get("prologue77.entry.title");
+            body.text = GameText.Get("prologue77.entry.body");
+            actionLabel.text = dockActionLabel.text = GameText.Get("prologue77.entry.action");
+        }
         bool secondary = CurrentStep == FtueStep.Party || CurrentStep == FtueStep.Synthesis || CurrentStep == FtueStep.Skill || CurrentStep == FtueStep.Social;
         extra.gameObject.SetActive(secondary);
         dockExtra.gameObject.SetActive(secondary);
@@ -105,10 +113,11 @@ public sealed partial class FtueController : MonoBehaviour
         switch (CurrentStep)
         {
             case FtueStep.Summon:
+                if (PrologueFlowRules.Entry(save)) { ShowPrologueTransition(); break; }
                 if (!save.ftue.starterClaimed && !FtueRules.ClaimStarter(owner)) return;
                 var heroes = new List<HeroInstance>();
                 HeroInstance first = TutorialRules.Hero(save);
-                if (first != null) heroes.Add(first);
+                if (first != null && first.isAlive) heroes.Add(first);
                 foreach (HeroInstance hero in save.heroes) if (hero != null && hero != first && heroes.Count < 3) heroes.Add(hero);
                 owner.NavigationUI.Show(NexusPage.Altar);
                 owner.Ceremony.Begin(heroes, () => { FtuePlayerCommands.CompleteStarterReveal(save); SaveRefresh(); });

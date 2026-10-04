@@ -438,3 +438,18 @@ tela azul. Goldens/replays/save são tratados pelas regras versionadas.
   [não validado em dispositivo]. Arte/profiler/soak fora deste escopo.
 - [validado] 51 métodos de teste distintos, P21/goldens/save preservados;
   build Windows 0 erros/0 avisos. Detalhes em ../0.76.0/CHECKLIST.md.
+
+## Adendo v0.77.0 — prólogo no Novo Jogo (04/10/2026)
+
+- [validado] Transição automática após a abertura, batalha real antes da
+  primeira cerimônia, sem visitar a Torre. Arquivo antigo com estado e
+  confirmação; salto explícito também pula prólogo pendente.
+- [validado] Domínio PASS 45, mouse/toque simulado PASS 35 cada, bot FTUE
+  completo PASS 67. Contas antigas/save pessoal/goldens P02 preservados.
+- [validado] PlayMode gráfico PASS 174; sete estados × cinco tamanhos,
+  35 capturas reais e checks nos novos modais; ../0.77.0/REVIEW.html.
+- [parcial] Proporções de celular renderizadas no Windows; Android/iOS
+  [não validado em dispositivo]. Não aprova a arte legada nem FPS.
+- [validado] 53 métodos headless distintos mais o gráfico específico;
+  P21 PASS 57.552, hashes preservados. Build Windows 0 erros / 0 avisos;
+  resultado final em ../0.77.0/TESTES.md e CHECKLIST.md.

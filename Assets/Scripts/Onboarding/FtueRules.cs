@@ -15,10 +15,12 @@ public static class FtueRules
             state.skipped = true; // Preserve unsupported data; offer the read-only Codex.
         if (float.IsNaN(state.activeSeconds) || float.IsInfinity(state.activeSeconds)) state.activeSeconds = 0;
     }
-    public static void InitializeNew(GameSaveData save)
+    public static void InitializeNew(GameSaveData save, bool includePrologue = true)
     {
         save.ftueCreated = true;
         save.ftue = new FtueState();
+        if (includePrologue)
+        { save.ftue.prologueVersion = PrologueFlowRules.Version; save.ftue.prologueState = FtuePrologueState.Pending; }
         save.tutorialCompleted = true;
         save.tutorialStage = (int)TutorialStage.Completed;
         if (!WorldIdentityRules.IsGenerated(save)) save.worldDifficulty = WorldDifficulty.Standard;
@@ -132,6 +134,7 @@ public static class FtueRules
         if (save.ftue == null) return;
         Metric(save.ftue, "skipped");
         save.ftue.skipped = true;
+        PrologueFlowRules.Skip(save);
     }
 
     public static bool ConfirmParty(GameSaveData save)
@@ -149,7 +152,7 @@ public static class FtueRules
 
     public static bool ClaimStarter(GameSaveData save, GachaSystem gacha, InventoryManager inventory)
     {
-        if (!ReferenceEquals(save, GameSaveService.Current) || save.ftue == null || save.ftue.starterClaimed) return false;
+        if (!ReferenceEquals(save, GameSaveService.Current) || save.ftue == null || save.ftue.starterClaimed || PrologueFlowRules.Pending(save)) return false;
         FtueDefinition data = FtueContent.Definition;
         // Explicit one-time reward. Standard table, pity and campaign RNG stay authoritative.
         if (!gacha.CanPull(data.starterCompanions) || !NexusEconomyRules.CanReceiveHeroes(save, data.starterCompanions, out _)) return false;

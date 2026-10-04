@@ -18,6 +18,9 @@ public sealed class FtueState
     public FtueStep step;
     public bool skipped, starterClaimed, synthesisDeclined, skillReviewed, socialReviewed, metricsOptIn, wishlistSaved;
     public int openingSlide, baselineSyntheses;
+    // Additive flow revision: absent in older saves, which keep their existing lesson.
+    public int prologueVersion;
+    public FtuePrologueState prologueState;
     public float activeSeconds, firstSummonSeconds = -1, firstCombatSeconds = -1;
     public List<string> initialSkills = new List<string>();
     public List<FtueMetric> metrics = new List<FtueMetric>();

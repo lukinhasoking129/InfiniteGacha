@@ -14,6 +14,7 @@ public sealed partial class FtueController
     {
         var save = GameSaveService.Current;
         if (!FtueRules.Active(save)) return GameText.LocalizeLiteral(TutorialRules.Guidance(save));
+        if (PrologueFlowRules.Entry(save)) return GameText.Get("prologue77.entry.title") + "\n" + GameText.Get("prologue77.entry.body");
         var lesson = FtueContent.Lesson(save.ftue.step);
         return GameText.Get(lesson.titleKey) + "\n" + GameText.Get(lesson.bodyKey);
     }

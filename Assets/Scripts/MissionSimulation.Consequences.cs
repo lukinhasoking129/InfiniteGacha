@@ -195,9 +195,9 @@ public static partial class MissionSimulation
             b.x = Clamp(b.x - dx * push, -halfWidth, halfWidth);
             b.z = Clamp(b.z - dz * push, -halfDepth, halfDepth);
             float projectedX, projectedZ;
-            if (TacticalNavMeshRuntime.TryConstrain(a.x, a.z, out projectedX, out projectedZ))
+            if (!run.isFtuePrologue && TacticalNavMeshRuntime.TryConstrain(a.x, a.z, out projectedX, out projectedZ))
             { a.x = projectedX; a.z = projectedZ; }
-            if (TacticalNavMeshRuntime.TryConstrain(b.x, b.z, out projectedX, out projectedZ))
+            if (!run.isFtuePrologue && TacticalNavMeshRuntime.TryConstrain(b.x, b.z, out projectedX, out projectedZ))
             { b.x = projectedX; b.z = projectedZ; }
         }
     }

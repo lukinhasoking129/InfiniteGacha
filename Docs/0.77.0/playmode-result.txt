@@ -1,0 +1,2 @@
+PASS 35
+Default New Game -> opening -> real prologue -> starter ceremony; explicit skip and Tower archive confirmation.

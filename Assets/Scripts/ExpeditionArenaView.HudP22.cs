@@ -137,5 +137,7 @@ public sealed partial class ExpeditionArenaView
                     GameText.Arg("enemies", MissionObjectiveRules.EnemyIntel(run))) : "") : "");
         if (briefingMoreButton != null)
             briefingMoreButton.GetComponentInChildren<Text>().text = GameText.Get(briefingExpanded ? "ui.less" : "ui.more");
+        var enter = briefingPanel.transform.Find("Enter");
+        if (enter != null) enter.GetComponentInChildren<Text>().text = GameText.Get(run.isFtuePrologue ? "prologue77.begin" : "mission.enter");
     }
 }

@@ -460,7 +460,7 @@ public sealed partial class ExpeditionArenaView : MonoBehaviour
             run.isDailyDungeon ? DailyDungeonRules.DungeonName(run.dailyDungeonType, run.dailyDungeonDifficulty) + "  •  " + DailyDungeonRules.MaterialText(run) :
             run.isDailyMission ? "MISSÃO DIÁRIA  •  CONTRATO DO DIA" : run.openWorld ? $"ANDAR {run.floor}/100  •  MAPA CONTÍNUO  •  SETOR {run.objectiveStage + 1}/{Mathf.Max(1, run.objectiveStageCount)}" :
             $"ANDAR {run.floor}/100  •  {TowerRules.RoomName(run.currentRoomType)}";
-        heading.text = (replay ? "REPLAY  •  " : "") + (run.isTutorial ? "TUTORIAL  •  PRIMEIRO COMBATE" : run.isTutorialFirstFloor ?
+        heading.text = (replay ? "REPLAY  •  " : "") + (run.isFtuePrologue ? GameText.Get("prologue77.entry.title") : run.isTutorial ? "TUTORIAL  •  PRIMEIRO COMBATE" : run.isTutorialFirstFloor ?
             "TUTORIAL  •  ANDAR 1/100" : location) +
             $"  •  {BattlefieldRules.Name(run.battlefield)}  •  {encounterProgress}" +
             (paused && active ? "  •  PAUSADO" : "");

@@ -1284,3 +1284,44 @@ Estas entradas são **proposta — aguardando aprovação do dono**; não consti
   testes térmicos. Proporções mobile em Windows não certificam aparelhos.
   Build Windows com renderer será tentado sem suprimir avisos. Nenhum pacote
   novo, nenhuma alteração de arte sob propriedade do agente de gráficos.
+
+## 04/10/2026 — v0.77.0 prólogo no fluxo padrão (P36)
+
+- **Decisão:** batalha após a abertura e antes da primeira cerimônia. Usa o
+  sobrevivente inicial e o encontro já existente, com transição narrativa e
+  entrada direta. Alternativa descartada: depois da equipe, porque o encontro
+  original é solo e limparia a composição que o jogador acabou de montar.
+- **Decisão:** conservar enum/etapas do FTUE e formato externo 46; revisão
+  aditiva de prólogo apenas na inicialização de contas novas. Saves anteriores
+  continuam na etapa em que estavam e snapshots legados não são recalculados.
+  Fixture v054 congelado explicitamente sem prólogo; bot de conta nova roda
+  encontro real. Nenhum golden histórico deve ser regravado.
+- **Decisão:** não duplicar as 500 gemas do tutorial legado. O FTUE moderno
+  continua com duas chamadas comuns/4 gemas de apoio já definidas em dados;
+  experiência/consequências da batalha existente são reais. Este pedido é
+  integração de entrada, não rebalanceamento de renda. Contas legadas mantêm
+  sua recompensa e suas regras originais.
+- **Decisão:** pular tutorial pula também prólogo pendente, sem resultado,
+  recompensa ou ressurreição. Retomar dicas não desfaz esse salto; rever é
+  ação consciente no arquivo da Torre. Derrota encerrada libera a invocação
+  seguinte sem tornar morte reversível. Não confundir prólogo com andar 1.
+- **Decisão:** manter arquivo da Torre, com estado explícito, bloqueado durante
+  FTUE e confirmação antes do combate arquivado. Preservar o comportamento
+  legado do replay: combate rejogado tem consequências e não repete prêmios;
+  a confirmação avisa. Alternativa descartada: outro botão de missão normal.
+- **Decisão:** somente capturas delimitadas solicitadas neste prompt, watchdog
+  sequencial/RAM e build com renderer; não retomar a suíte gráfica geral.
+  Android/iOS [não validado em dispositivo], sem aparelhos/Mac disponíveis.
+- **Correção delimitada:** o encontro herdava território aberto do andar 1;
+  o NavMesh de apresentação usa cache por Time.unscaledTime, que não acompanha
+  ticks acelerados do bot/replay. O novo prólogo usa rua compacta livre, com
+  coordenadas no snapshot e sem consulta ao NavMesh da cena. Só isFtuePrologue
+  muda; Torre/prólogo legado conservam navegação. Dívida geral fora do escopo.
+- **Correção delimitada:** replay novo preserva andar 0. Deserialização restaura
+  ausência de feat inimigo vazio e ignora registro inline sem snapshot no novo
+  fluxo. Sem isso, JsonUtility inventava um feat vazio/registro interrompido;
+  o primeiro capturava sangramento e divergência artificial no checksum.
+- **Compatibilidade de replay:** campo aditivo isFtuePrologue=false é retirado
+  da representação canônica de checksum dos snapshots anteriores. O valor
+  true identifica o fluxo novo. Não atualizar baseline histórico para acomodar
+  campo de apresentação/entrada; manter hashes P02 exatamente iguais.

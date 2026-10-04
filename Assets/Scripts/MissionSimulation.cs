@@ -168,6 +168,7 @@ public sealed class MissionRun
     public float elapsed, intermission;
     public bool settled;
     public bool isTutorial, isTutorialReplay, isTutorialFirstFloor;
+    public bool isFtuePrologue;
     public BattlefieldType battlefield;
     public WorldEnemyArchetype enemyArchetype;
     public string worldName, worldDifficultyName;

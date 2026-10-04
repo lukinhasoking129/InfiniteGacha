@@ -215,12 +215,12 @@ public static class TutorialRules
         run.phase = MissionPhase.Victory;
         run.choosingRoute = false;
         run.awaitingRoomChoice = false;
-        if (!run.isTutorialReplay)
+        if (!run.isTutorialReplay && !run.isFtuePrologue)
         {
             run.gemsCollected += AdvancedSummonGift;
             run.lastEvent = CampaignEventText.Source("prologueResolved", null, null);
         }
-        else run.lastEvent = CampaignEventText.Source("prologueArchive", null, null);
+        else run.lastEvent = run.isFtuePrologue ? GameText.GetSource("prologue77.aftermath.win") : CampaignEventText.Source("prologueArchive", null, null);
     }
 
     public static void CompleteFirstFloor(MissionRun run)

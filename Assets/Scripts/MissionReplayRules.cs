@@ -86,6 +86,10 @@ public static class MissionReplayRules
         if (save == null || run == null || run.isTutorialReplay) return null;
         UpgradeSave(save);
         MissionReplayRecord active = save.activeMissionReplay;
+        // JsonUtility can materialize a null inline record on checkpoint load.
+        // Only the new prologue path is normalized; older recordings keep their semantics.
+        if (run.isFtuePrologue && active != null && string.IsNullOrWhiteSpace(active.initialRunJson))
+        { save.activeMissionReplay = null; active = null; }
         if (active != null && !active.completed && active.seed == run.seed && active.floor == run.floor)
             return active;
 
@@ -101,7 +105,7 @@ public static class MissionReplayRules
         {
             replayId = "replay-" + save.missionReplaySequence + "-" + DateTime.UtcNow.Ticks,
             title = Title(run),
-            floor = Math.Max(1, run.floor),
+            floor = run.isFtuePrologue ? 0 : Math.Max(1, run.floor),
             seed = run.seed,
             recordedUtcTicks = DateTime.UtcNow.Ticks,
             initialRunJson = JsonUtility.ToJson(run),
@@ -268,6 +272,7 @@ public static class MissionReplayRules
     {
         if (run == null) return 0;
         string json = JsonUtility.ToJson(run);
+        if (!run.isFtuePrologue) json = json.Replace(",\"isFtuePrologue\":false", ""); // Preserve checksums of pre-v077 snapshots.
         json = MissionSimulation.LegacyCompositionJson(json);
         if (run.dungeon == null || run.dungeon.version <= 0)
             json = json.Replace(",\"dungeon\":null", "")

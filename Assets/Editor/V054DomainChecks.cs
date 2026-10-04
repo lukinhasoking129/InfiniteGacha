@@ -37,7 +37,7 @@ public static class V054DomainChecks
     {
         var save = new GameSaveData { randomState = seed, worldSeed = seed, gold = 1000, gems = 0 };
         WorldGenerationRules.UpgradeSave(save); NexusBaseRules.InitializeNewLayout(save);
-        TutorialRules.InitializeNewSave(save); FtueRules.InitializeNew(save);
+        TutorialRules.InitializeNewSave(save); FtueRules.InitializeNew(save, false); // Frozen v054 fixture; production new accounts include v077 prologue.
         return save;
     }
     public static void RunBatch()

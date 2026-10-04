@@ -7,7 +7,7 @@ public static partial class MissionSimulation
     {
         if (unit == null || unit.dead || unit.nearDeath || !unit.enemy && unit.energy <= 0.5f) return;
         float steeringX, steeringZ;
-        if (!TowerChallengeRules.IsFloor20(run) && TacticalNavMeshRuntime.TrySteer(unit.id, unit.x, unit.z, x, z, out steeringX, out steeringZ))
+        if (!run.isFtuePrologue && !TowerChallengeRules.IsFloor20(run) && TacticalNavMeshRuntime.TrySteer(unit.id, unit.x, unit.z, x, z, out steeringX, out steeringZ))
         {
             x = steeringX;
             z = steeringZ;

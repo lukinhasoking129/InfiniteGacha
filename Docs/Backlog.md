@@ -135,3 +135,16 @@ Reproduções, hipóteses e CSVs: `Docs/Economy/SIMULACAO.md`.
 - **P2 — tradução:** revisão humana das 175 chaves de composição e leitura
   de nomes/personas/técnicas geradas; QA linguístico fonético não realizado
   por linguista. CSV específico em Localization.
+
+## v0.77.0 — integração do prólogo: débito fora do escopo
+
+- **P1 — NavMesh/simulação:** cache global de navegação guiado por
+  Time.unscaledTime pode alterar trajetos em ticks acelerados e replays com
+  cena carregada. O novo prólogo compacto/livre não consulta esse cache;
+  isso não corrige nem muda a navegação dos andares existentes. Separar
+  contexto de navegação determinístico da apresentação em tarefa própria,
+  com goldens/replays e comparação gráfica/headless.
+- **P2 — apresentação legada:** props, território informado e molduras do
+  combate original continuam usando a apresentação existente; este pedido
+  integra a entrada, não aprova o cenário como arte final. Melhorar apenas
+  após alinhamento com o responsável pelos caminhos protegidos.

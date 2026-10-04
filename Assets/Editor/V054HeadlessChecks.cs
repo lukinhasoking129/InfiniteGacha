@@ -49,6 +49,7 @@ public static class V054HeadlessChecks
                 Check(!FtuePlayerCommands.CompleteStarterReveal(save),"Reveal command advances wrong lesson");
                 Check(!FtuePlayerCommands.NextOpening(save),"Opening only had one slide");
                 Check(FtuePlayerCommands.NextOpening(save),"Opening command cannot complete");
+                V077DomainChecks.CompletePrologue(save); // Default new-account encounter, not a shortcut to Tower.
             }
             else FtueRules.Advance(save);
             Check(FtueRules.ClaimStarter(save,gacha,inventory),"Headless first summon unavailable");
@@ -123,7 +124,7 @@ public static class V054HeadlessChecks
             }
             Check(save.ftue.step==FtueStep.Hook,"Floor 5 hook missing");
             if(fresh)Check(FtuePlayerCommands.CompleteHook(save),"Cannot conclude hook"); else FtueRules.Advance(save);
-            Check(save.ftue.step==FtueStep.Complete && save.missionReplays.Count==4,"FTUE/replay recording incomplete");
+            Check(save.ftue.step==FtueStep.Complete && save.missionReplays.Count==(fresh?5:4),"FTUE/replay recording incomplete");
             Check(save.ftue.metrics.Count==0,"Headless bot collected metrics without consent");
             if(fresh)
             {
@@ -140,7 +141,7 @@ public static class V054HeadlessChecks
             }
             string evidenceFolder=fresh?"Docs/0.67.0":progression?"Docs/0.60.0":settlement?"Docs/0.59.0":newMortality?"Docs/0.57.0":"Docs/0.54.0";
             Directory.CreateDirectory(evidenceFolder);
-            File.WriteAllText(evidenceFolder+"/headless-results.txt","PASS "+checks+"\nSeed: 810\nFloors: 1-4\nMortality rules: "+save.mortalityRulesVersion+"\nSimulation ticks: "+simulationTicks+"\nNo graphics, fake rewards, forced victories or fake skills.\n"+(fresh?"Production initialization; 2 paid reinforcements before defense; 4 replay checksums verified; no direct step assignment.\n":""));
+            File.WriteAllText(evidenceFolder+"/headless-results.txt","PASS "+checks+"\nSeed: 810\nFloors: 1-4\nMortality rules: "+save.mortalityRulesVersion+"\nSimulation ticks: "+simulationTicks+"\nNo graphics, fake rewards, forced victories or fake skills.\n"+(fresh?"Production initialization; real v077 prologue before summons; 2 paid reinforcements before defense; 5 replay checksums verified; no direct step assignment.\n":""));
             Debug.Log("V054_HEADLESS_PASS "+checks); EditorApplication.Exit(0);
         }
         catch(Exception error){Debug.LogException(error);EditorApplication.Exit(1);}

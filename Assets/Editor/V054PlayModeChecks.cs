@@ -127,6 +127,7 @@ public static partial class V054PlayModeChecks
         Click("FtueOpeningNext"); yield return null; CaptureSet(canvas, "00-master"); yield return null; Click("FtueOpeningNext");
         yield return new WaitForSecondsRealtime(.3f);
         Check(guide.CurrentStep == FtueStep.Summon, "Opening did not lead to first call"); CaptureSet(canvas, "01-call");
+        if (Fresh) yield return PlayPrologue(ui, canvas);
         if (Fresh)
         {
             int guardedRng=save.randomState,guardedGold=save.gold;

@@ -340,6 +340,7 @@ public sealed class GameSaveData
             }
             else if (DailyDungeonRules.IsGathering(activeMission)) DailyDungeonRules.UpgradeActive(activeMission);
             else TowerRules.UpgradeLegacyRun(activeMission);
+            PrologueFlowRules.NormalizeSnapshot(activeMission);
             // Active v0.8 runs did not serialize the new avatar identity. Rebind
             // it from the persistent roster without changing combat stats.
             foreach (CombatUnit unit in activeMission.heroes)

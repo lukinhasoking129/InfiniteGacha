@@ -1,0 +1,32 @@
+[
+  {
+    "Method": "V077DomainChecks.RunBatch",
+    "Passed": true,
+    "NoGraphics": true
+  },
+  {
+    "Method": "V077PlayModeChecks.RunHeadlessBatch",
+    "Passed": true,
+    "NoGraphics": true
+  },
+  {
+    "Method": "V077PlayModeChecks.RunTouchBatch",
+    "Passed": true,
+    "NoGraphics": true
+  },
+  {
+    "Method": "V054HeadlessChecks.RunFreshBatch",
+    "Passed": true,
+    "NoGraphics": true
+  },
+  {
+    "Method": "GachaDomainChecks.RunBatch",
+    "Passed": true,
+    "NoGraphics": true
+  },
+  {
+    "Method": "V0454GoldenMasterChecks.RunBatch",
+    "Passed": false,
+    "NoGraphics": true
+  }
+]
