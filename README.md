@@ -1,4 +1,15 @@
-# Pick Me Up Infinite Gacha — v0.72.0
+# Pick Me Up Infinite Gacha — v0.73.0
+
+v0.73.0 formaliza ligação principal–anexo/anexo–anexo por borda e reserva
+o conjunto completo de anexos + footprint fundido na auto-colocação.
+Oficina e Salão Mágico compartilham a busca; escolhas manuais e layouts
+existentes preservados, sem alteração no save schema 46 ou RNG.
+Regras, testes e limitações em `Docs/0.73.0/REGRAS-FUSAO.md`,
+`Docs/0.73.0/CHECKLIST.md` e `RELEASE_NOTES-v0.73.0.md`.
+Runner guardado: `Tools/ValidateFusionPlacement.ps1 -FullSuite -BuildWindows`.
+Capturas continuam pendentes enquanto os testes gráficos estão suspensos.
+
+## Histórico recente
 
 v0.72.0 implementa jardins/relevo externo, piso com a técnica P22 das arenas
 e muralha própria em cada seção. Rotinas ganham bancos, fila da Cafeteria e
@@ -9,8 +20,6 @@ suspensos pelo dono. Estado honesto, testes e cinco passos de verificação
 em `Docs/0.72.0/CHECKLIST.md` e `RELEASE_NOTES-v0.72.0.md`.
 Runner sem GPU e com proteção de memória:
 `Tools/ValidateLivingNexus.ps1 -FullSuite -BuildWindows`.
-
-## Histórico recente
 
 v0.71.0 aumenta gemas com alvo explícito de uma Avançada em 7–9 dias de
 rotina antes da semanal e 5–7 depois (modelo, não medição humana). Produção

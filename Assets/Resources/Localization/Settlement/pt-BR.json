@@ -91,5 +91,6 @@
 {"key":"building.NexusCore.function","text":"Progressão da cidade"},
 {"key":"settlement.plazaRequired","text":"Requer Praça nv.{level}."},
 {"key":"settlement.restingPlaza","text":"Descansando perto da Praça"},
-{"key":"settlement.observingPlaza","text":"Observando a Praça"}
+{"key":"settlement.observingPlaza","text":"Observando a Praça"},
+{"key":"settlement.noFusionSafeSpace","text":"Sem espaço automático que preserve os anexos e a área de fusão. Expanda a base ou use o customizador para reorganizar as instalações."}
 ]}

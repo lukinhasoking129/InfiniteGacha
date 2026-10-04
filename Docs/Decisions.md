@@ -1143,3 +1143,25 @@ Estas entradas são **proposta — aguardando aprovação do dono**; não consti
 - **Decisão:** comparação P03 terá tolerância inicial de 5% em draws/SetPass/p95,
   sujeita a três execuções equivalentes, além dos limites P03. Não substituir
   a comparação por contagem de renderers nem afirmar desempenho sem CSV.
+
+## 03/10/2026 — v0.73.0 Fusão e auto-colocação
+
+- **Decisão:** ligação é fronteira compartilhada dos footprints, incluindo
+  principal-anexo e anexo-anexo da mesma rede. Cadeias valem; diagonal,
+  isolamento ou construção alheia intermediária não valem. A fusão continua
+  explícita e exige receita completa + área livre do resultado (3x3 atual).
+- **Decisão:** reservar um plano geométrico completo (anexos ausentes e
+  footprint da fusão) antes de sugerir/finalizar cada posição automática.
+  Reservas são recalculadas, sem campos de save, RNG ou custos adicionais.
+  Alternativa descartada: halo fixo que protege lados, mas não garante que
+  as peças restantes e a construção final caibam.
+- **Decisão:** raízes nível 1 reservam futura expansão ao nível 2, sem burlar
+  o requisito de upgrade para construir anexos. Rede mágica/equipamentos
+  compartilham o planejador. Customizador manual permanece livre.
+- **Decisão:** layouts antigos geometricamente bloqueados não são movidos
+  nem impedem toda construção. Protegem-se os planos que ainda são viáveis;
+  raízes novas só são auto-colocadas se houver plano completo. Reservas de
+  várias raízes têm precedência estável pela ordem persistida das construções.
+- **Decisão:** manter suspensão de gráficos determinada pelo dono; capturas
+  solicitadas ficam pendentes, com runner opt-in. PlayMode sem GPU testa
+  entrypoints e confirmação real, não raycast da textura nem aceite visual.

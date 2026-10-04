@@ -1,0 +1,2 @@
+PASS 23
+BeginPlacement uses shared planner; six unrelated facilities, both recipes and suggested preview confirmation

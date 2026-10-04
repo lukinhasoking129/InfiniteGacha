@@ -91,5 +91,6 @@
 {"key":"building.NexusCore.function","text":"Town progression"},
 {"key":"settlement.plazaRequired","text":"Requires Plaza lv.{level}."},
 {"key":"settlement.restingPlaza","text":"Resting near the Plaza"},
-{"key":"settlement.observingPlaza","text":"Watching the Plaza"}
+{"key":"settlement.observingPlaza","text":"Watching the Plaza"},
+{"key":"settlement.noFusionSafeSpace","text":"No automatic placement preserves the annexes and fusion footprint. Expand the base or use the customizer to rearrange facilities."}
 ]}

@@ -380,3 +380,12 @@ tela azul. Goldens/replays/save são tratados pelas regras versionadas.
   contagens de geometria não certificam FPS/draw calls ou acabamento visual.
 - [pendente] Android/iOS [não validado em dispositivo]. Resultados finais de
   domínio/PlayMode sem GPU/golden/build em `Docs/0.72.0/TESTES.md`.
+
+## Adendo v0.73.0 — auto-colocação/fusão (03/10/2026)
+
+- [validado] Adjacência por borda compartilhada, cadeia de anexos e reserva
+  das peças ausentes + área fundida, com 12 ordens de construções sucessivas.
+- [parcial] Integração da sugestão/posição automática e conectores nas vistas,
+  exercitada sem GPU; não altera malhas, shaders ou arte protegidos.
+- [pendente] Capturas do layout/raycast e aceite visual: gráficos continuam
+  suspensos pelo dono. Estado final em `../0.73.0/CHECKLIST.md`.

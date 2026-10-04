@@ -5,15 +5,7 @@ public static partial class NexusBaseRules
 {
     public static bool TryAutomaticPosition(GameSaveData save, string id, out int x, out int z, out int rotation)
     {
-        var data = SettlementContent.Data;
-        for (int section = 0; section < SettlementRules.SectionCount(save); section++)
-        {
-            int radius = section == 0 ? BuildRadius(save) : data.sectionRadius;
-            int cx = data.sectionX[section], cz = data.sectionZ[section];
-            for (int r = 0; r < 4; r++) for (int dz = -radius; dz <= radius; dz++) for (int dx = -radius; dx <= radius; dx++)
-                if (CanPlaceAt(save, id, cx + dx, cz + dz, r, null, out _)) { x = cx + dx; z = cz + dz; rotation = r; return true; }
-        }
-        x = z = rotation = 0; return false;
+        return FindAutomaticFusionSafePosition(save, id, out x, out z, out rotation);
     }
     public static bool IsHousingAnnex(NexusBuildingType type) => type == NexusBuildingType.Refectory ||
         type == NexusBuildingType.BathHouse || type == NexusBuildingType.Lounge;

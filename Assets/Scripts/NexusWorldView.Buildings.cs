@@ -126,7 +126,7 @@ public sealed partial class NexusWorldView
         {
             if (annex == null || !NexusBaseRules.IsAnnex(annex.type)) continue;
             NexusBuildingState parent = currentSave.nexusBuildings.Find(candidate => candidate != null && candidate != annex &&
-                IsVisualAnnexLink(annex.type, candidate.type) && VisualFootprintsTouch(annex, candidate));
+                NexusBaseRules.FacilitiesDirectlyLinked(annex, candidate));
             if (parent == null) continue;
             Vector3 from = new Vector3(parent.gridX * 2.05f, 0.105f, parent.gridZ * 2.05f);
             Vector3 to = new Vector3(annex.gridX * 2.05f, 0.105f, annex.gridZ * 2.05f);
@@ -154,38 +154,6 @@ public sealed partial class NexusWorldView
         }
         RememberBuildingPresentationMaterials(materialStart);
         RefreshLivingEnvironment();
-    }
-
-    static bool IsVisualAnnexLink(NexusBuildingType annex, NexusBuildingType candidate)
-    {
-        if (NexusBaseRules.IsHousingAnnex(annex))
-            return candidate == NexusBuildingType.Inn || candidate == NexusBuildingType.Residence || NexusBaseRules.IsHousingAnnex(candidate);
-        if (annex == NexusBuildingType.AdvancementHall)
-            return candidate == NexusBuildingType.Temple || candidate == NexusBuildingType.AdvancementHall;
-        if (annex == NexusBuildingType.AlchemyLaboratory || annex == NexusBuildingType.Library)
-            return candidate == NexusBuildingType.MagicResearchLaboratory || candidate == NexusBuildingType.AlchemyLaboratory ||
-                candidate == NexusBuildingType.Library || candidate == NexusBuildingType.MagicHall;
-        return candidate == NexusBuildingType.Forge || candidate == NexusBuildingType.EquipmentWorkshop ||
-            candidate == NexusBuildingType.Smithy || candidate == NexusBuildingType.Carpentry ||
-            candidate == NexusBuildingType.ReinforcementFacility;
-    }
-
-    static bool VisualFootprintsTouch(NexusBuildingState first, NexusBuildingState second)
-    {
-        NexusBuildingDefinition a = NexusBuildingCatalog.Get(first), b = NexusBuildingCatalog.Get(second);
-        if (a == null || b == null) return false;
-        int ar = ((first.rotationQuarterTurns % 4) + 4) % 4, br = ((second.rotationQuarterTurns % 4) + 4) % 4;
-        int aw = ar % 2 == 0 ? a.footprintWidth : a.footprintDepth;
-        int ad = ar % 2 == 0 ? a.footprintDepth : a.footprintWidth;
-        int bw = br % 2 == 0 ? b.footprintWidth : b.footprintDepth;
-        int bd = br % 2 == 0 ? b.footprintDepth : b.footprintWidth;
-        int aminX = first.gridX - (aw - 1) / 2, amaxX = aminX + aw - 1;
-        int aminZ = first.gridZ - (ad - 1) / 2, amaxZ = aminZ + ad - 1;
-        int bminX = second.gridX - (bw - 1) / 2, bmaxX = bminX + bw - 1;
-        int bminZ = second.gridZ - (bd - 1) / 2, bmaxZ = bminZ + bd - 1;
-        bool horizontal = (amaxX + 1 == bminX || bmaxX + 1 == aminX) && aminZ <= bmaxZ && bminZ <= amaxZ;
-        bool vertical = (amaxZ + 1 == bminZ || bmaxZ + 1 == aminZ) && aminX <= bmaxX && bminX <= amaxX;
-        return horizontal || vertical;
     }
 
     void BuildBuilding(Transform parent, NexusBuildingState building)

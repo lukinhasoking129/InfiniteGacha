@@ -375,7 +375,7 @@ public static partial class NexusBaseRules
         if (!CanStartBuild(save, definition, out message)) return false;
         if (SettlementRules.Enabled(save) && !SettlementRules.CustomizerUnlocked(save) &&
             !TryAutomaticPosition(save, contentId, out gridX, out gridZ, out rotationQuarterTurns))
-        { message = SettlementText.Get("settlement.complexOutside"); return false; }
+        { message = SettlementText.Get("settlement.noFusionSafeSpace"); return false; }
         if (!CanOccupy(save, null, definition.type, gridX, gridZ, rotationQuarterTurns, out message, contentId)) return false;
         placed = new NexusBuildingState
         {
@@ -872,9 +872,9 @@ public static partial class NexusBaseRules
         if (arsenal != null && arsenal.type != NexusBuildingType.Forge)
             arsenal = FindFirst(save, NexusBuildingType.Forge);
         if (arsenal == null) { message = "Construa um Arsenal antes de formar a Oficina de Equipamentos."; return false; }
-        NexusBuildingState smithy = FindConnectedType(save, arsenal, NexusBuildingType.Smithy);
-        NexusBuildingState carpentry = FindConnectedType(save, arsenal, NexusBuildingType.Carpentry);
-        NexusBuildingState reinforcement = FindConnectedType(save, arsenal, NexusBuildingType.ReinforcementFacility);
+        NexusBuildingState smithy = ConnectedFacility(save, arsenal, NexusBuildingType.Smithy);
+        NexusBuildingState carpentry = ConnectedFacility(save, arsenal, NexusBuildingType.Carpentry);
+        NexusBuildingState reinforcement = ConnectedFacility(save, arsenal, NexusBuildingType.ReinforcementFacility);
         if (smithy == null || carpentry == null || reinforcement == null)
         {
             message = "A fusão exige Forja, Carpintaria e Instalação de Reforço na mesma rede física do Arsenal.";
@@ -897,9 +897,9 @@ public static partial class NexusBaseRules
         if (!CanEdit(save, out message) || !CanFuseEquipmentWorkshop(save, selectedId, out message)) return false;
         NexusBuildingState arsenal = Find(save, selectedId);
         if (arsenal == null || arsenal.type != NexusBuildingType.Forge) arsenal = FindFirst(save, NexusBuildingType.Forge);
-        NexusBuildingState smithy = FindConnectedType(save, arsenal, NexusBuildingType.Smithy);
-        NexusBuildingState carpentry = FindConnectedType(save, arsenal, NexusBuildingType.Carpentry);
-        NexusBuildingState reinforcement = FindConnectedType(save, arsenal, NexusBuildingType.ReinforcementFacility);
+        NexusBuildingState smithy = ConnectedFacility(save, arsenal, NexusBuildingType.Smithy);
+        NexusBuildingState carpentry = ConnectedFacility(save, arsenal, NexusBuildingType.Carpentry);
+        NexusBuildingState reinforcement = ConnectedFacility(save, arsenal, NexusBuildingType.ReinforcementFacility);
         int level = Math.Max(2, Math.Max(arsenal.level, Math.Max(smithy.level, Math.Max(carpentry.level, reinforcement.level))));
         save.nexusBuildings.Remove(arsenal); save.nexusBuildings.Remove(smithy);
         save.nexusBuildings.Remove(carpentry); save.nexusBuildings.Remove(reinforcement);
@@ -919,8 +919,8 @@ public static partial class NexusBaseRules
         if (research == null || research.type != NexusBuildingType.MagicResearchLaboratory)
             research = FindFirst(save, NexusBuildingType.MagicResearchLaboratory);
         if (research == null) { message = "Construa o Laboratório de Pesquisa Mágica antes de formar o Salão."; return false; }
-        NexusBuildingState alchemy = FindConnectedMagicType(save, research, NexusBuildingType.AlchemyLaboratory);
-        NexusBuildingState library = FindConnectedMagicType(save, research, NexusBuildingType.Library);
+        NexusBuildingState alchemy = ConnectedFacility(save, research, NexusBuildingType.AlchemyLaboratory);
+        NexusBuildingState library = ConnectedFacility(save, research, NexusBuildingType.Library);
         if (alchemy == null || library == null)
         { message = "A fusão exige Alquimia e Biblioteca na mesma rede física da Pesquisa Mágica."; return false; }
         NexusBuildingDefinition hall = NexusBuildingCatalog.Get(NexusBuildingType.MagicHall);
@@ -941,8 +941,8 @@ public static partial class NexusBaseRules
         NexusBuildingState research = Find(save, selectedId);
         if (research == null || research.type != NexusBuildingType.MagicResearchLaboratory)
             research = FindFirst(save, NexusBuildingType.MagicResearchLaboratory);
-        NexusBuildingState alchemy = FindConnectedMagicType(save, research, NexusBuildingType.AlchemyLaboratory);
-        NexusBuildingState library = FindConnectedMagicType(save, research, NexusBuildingType.Library);
+        NexusBuildingState alchemy = ConnectedFacility(save, research, NexusBuildingType.AlchemyLaboratory);
+        NexusBuildingState library = ConnectedFacility(save, research, NexusBuildingType.Library);
         int level = Math.Max(2, Math.Max(research.level, Math.Max(alchemy.level, library.level)));
         save.nexusBuildings.Remove(research); save.nexusBuildings.Remove(alchemy); save.nexusBuildings.Remove(library);
         var hall = new NexusBuildingState
@@ -955,62 +955,6 @@ public static partial class NexusBaseRules
         PreserveFusionStaff(save, hall, new[] { research, alchemy, library });
         message = "As três instalações se fundiram no Salão Mágico Nível " + hall.level + ".";
         return true;
-    }
-
-    static NexusBuildingState FindConnectedMagicType(GameSaveData save, NexusBuildingState root, NexusBuildingType type)
-    {
-        if (save == null || root == null || save.nexusBuildings == null) return null;
-        var frontier = new Queue<NexusBuildingState>();
-        var visited = new HashSet<string>();
-        frontier.Enqueue(root);
-        while (frontier.Count > 0)
-        {
-            NexusBuildingState current = frontier.Dequeue();
-            if (current == null || !visited.Add(current.instanceId)) continue;
-            if (current.type == type) return current;
-            NexusBuildingDefinition definition = NexusBuildingCatalog.Get(current);
-            if (definition == null) continue;
-            int width = NormalizeRotation(current.rotationQuarterTurns) % 2 == 0 ? definition.footprintWidth : definition.footprintDepth;
-            int depth = NormalizeRotation(current.rotationQuarterTurns) % 2 == 0 ? definition.footprintDepth : definition.footprintWidth;
-            foreach (NexusBuildingState candidate in save.nexusBuildings)
-                if (candidate != null && !visited.Contains(candidate.instanceId) &&
-                    SameAnnexNetwork(NexusBuildingType.AlchemyLaboratory, candidate.type) &&
-                    FootprintsTouch(current.gridX, current.gridZ, width, depth, candidate)) frontier.Enqueue(candidate);
-        }
-        return null;
-    }
-
-    static NexusBuildingState FindTouching(GameSaveData save, NexusBuildingState parent, NexusBuildingType type)
-    {
-        if (save == null || parent == null || save.nexusBuildings == null) return null;
-        NexusBuildingDefinition parentDefinition = NexusBuildingCatalog.Get(parent);
-        int width = NormalizeRotation(parent.rotationQuarterTurns) % 2 == 0 ? parentDefinition.footprintWidth : parentDefinition.footprintDepth;
-        int depth = NormalizeRotation(parent.rotationQuarterTurns) % 2 == 0 ? parentDefinition.footprintDepth : parentDefinition.footprintWidth;
-        return save.nexusBuildings.Find(building => building != null && building.type == type &&
-            FootprintsTouch(parent.gridX, parent.gridZ, width, depth, building));
-    }
-
-    static NexusBuildingState FindConnectedType(GameSaveData save, NexusBuildingState root, NexusBuildingType type)
-    {
-        if (save == null || root == null || save.nexusBuildings == null) return null;
-        var frontier = new Queue<NexusBuildingState>();
-        var visited = new HashSet<string>();
-        frontier.Enqueue(root);
-        while (frontier.Count > 0)
-        {
-            NexusBuildingState current = frontier.Dequeue();
-            if (current == null || !visited.Add(current.instanceId)) continue;
-            if (current.type == type) return current;
-            NexusBuildingDefinition definition = NexusBuildingCatalog.Get(current);
-            if (definition == null) continue;
-            int width = NormalizeRotation(current.rotationQuarterTurns) % 2 == 0 ? definition.footprintWidth : definition.footprintDepth;
-            int depth = NormalizeRotation(current.rotationQuarterTurns) % 2 == 0 ? definition.footprintDepth : definition.footprintWidth;
-            foreach (NexusBuildingState candidate in save.nexusBuildings)
-                if (candidate != null && !visited.Contains(candidate.instanceId) &&
-                    SameAnnexNetwork(NexusBuildingType.Smithy, candidate.type) &&
-                    FootprintsTouch(current.gridX, current.gridZ, width, depth, candidate)) frontier.Enqueue(candidate);
-        }
-        return null;
     }
 
     static IEnumerable<GridCell> Cells(int x, int z, int width, int depth)

@@ -113,17 +113,9 @@ public sealed partial class NexusWorldView
     void FindSuggestedPlacement(NexusBuildingState state)
     {
         if (state == null || currentSave == null) return;
-        int radius = NexusBaseRules.BuildRadius(currentSave);
-        string ignored;
-        for (int z = -radius; z <= radius; z++)
-            for (int x = -radius; x <= radius; x++)
-                if (NexusBaseRules.CanPlaceAt(currentSave, NexusBuildingCatalog.Get(state).id, x, z, state.rotationQuarterTurns,
-                    moving ? state.instanceId : null, out ignored))
-                {
-                    state.gridX = x;
-                    state.gridZ = z;
-                    return;
-                }
+        if (!moving && NexusBaseRules.TryAutomaticPosition(currentSave, NexusBuildingCatalog.Get(state).id,
+            out int x, out int z, out int rotation))
+        { state.gridX = x; state.gridZ = z; state.rotationQuarterTurns = rotation; }
     }
 
     void CreateOrRefreshPreview()

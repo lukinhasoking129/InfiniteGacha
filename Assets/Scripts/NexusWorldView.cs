@@ -240,7 +240,7 @@ public sealed partial class NexusWorldView : MonoBehaviour, IPointerClickHandler
         FindSuggestedPlacement(previewState);
         if (!SettlementRules.CustomizerUnlocked(currentSave))
         {
-            if (NexusBaseRules.TryPlace(currentSave, contentId, previewState.gridX, previewState.gridZ, 0, out var automatic, out message))
+            if (NexusBaseRules.TryPlaceAutomatically(currentSave, contentId, out var automatic, out message))
             { selectedBuildingId = automatic.instanceId; FinishEditing(false); CommitAndRebuild(); SelectionChanged?.Invoke(SelectedBuilding); }
             if (IsEditing) FinishEditing(true);
             Emit(message); return;
