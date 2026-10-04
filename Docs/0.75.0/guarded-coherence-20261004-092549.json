@@ -1,0 +1,77 @@
+[
+  {
+    "Method": "V075DomainChecks.RunBatch",
+    "Passed": true,
+    "NoGraphics": true
+  },
+  {
+    "Method": "V075PlayModeChecks.RunHeadlessBatch",
+    "Passed": true,
+    "NoGraphics": true
+  },
+  {
+    "Method": "V0454GoldenMasterChecks.RunBatch",
+    "Passed": true,
+    "NoGraphics": true
+  },
+  {
+    "Method": "V047LocalizationChecks.RunBatch",
+    "Passed": true,
+    "NoGraphics": true
+  },
+  {
+    "Method": "V074DomainChecks.RunBatch",
+    "Passed": true,
+    "NoGraphics": true
+  },
+  {
+    "Method": "V074PlayModeChecks.RunHeadlessBatch",
+    "Passed": true,
+    "NoGraphics": true
+  },
+  {
+    "Method": "V073DomainChecks.RunBatch",
+    "Passed": true,
+    "NoGraphics": true
+  },
+  {
+    "Method": "V073PlayModeChecks.RunHeadlessBatch",
+    "Passed": true,
+    "NoGraphics": true
+  },
+  {
+    "Method": "V072DomainChecks.RunBatch",
+    "Passed": true,
+    "NoGraphics": true
+  },
+  {
+    "Method": "V072PlayModeChecks.RunHeadlessBatch",
+    "Passed": true,
+    "NoGraphics": true
+  },
+  {
+    "Method": "V071DomainChecks.RunBatch",
+    "Passed": true,
+    "NoGraphics": true
+  },
+  {
+    "Method": "V070DomainChecks.RunBatch",
+    "Passed": true,
+    "NoGraphics": true
+  },
+  {
+    "Method": "V069DomainChecks.RunBatch",
+    "Passed": true,
+    "NoGraphics": true
+  },
+  {
+    "Method": "V0452DomainChecks.RunBatch",
+    "Passed": true,
+    "NoGraphics": true
+  },
+  {
+    "Method": "V0453RepositoryChecks.RunBatch",
+    "Passed": true,
+    "NoGraphics": true
+  }
+]

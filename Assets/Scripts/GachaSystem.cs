@@ -9,6 +9,7 @@ public class GachaSystem : MonoBehaviour
     public GachaPool pool;
     // Immutable historical benchmark cohorts opt out explicitly; production defaults on.
     [System.NonSerialized] public bool composeNewContent = true;
+    [System.NonSerialized] public bool coherentNewContent = true;
 
     [Header("Pity")]
     public int pityThreshold = 0; // altar comum não distribui ★4/★5 nem possui garantia excepcional
@@ -78,6 +79,7 @@ public class GachaSystem : MonoBehaviour
             heroGenerator.AvoidRepeatedName(hero, occupiedNames, sequence);
             SummonBannerRules.Apply(save, hero, sequence);
             WorldGenerationRules.AssignRace(save, hero);
+            if (coherentNewContent) SummonCoherenceRules.Prepare(hero, tier, unchecked(random.State ^ sequence * 7919));
             if (composeNewContent)
             {
                 ComposedIdentityRules.Install(hero,save);
@@ -85,6 +87,7 @@ public class GachaSystem : MonoBehaviour
             }
             EquipmentGachaRules.GrantStartingEquipment(save, hero, unchecked(random.State ^ sequence * 48611));
             HeroSkillRules.ApplySummonLevelRoll(hero, unchecked(random.State ^ sequence * 65537), tier);
+            if (coherentNewContent) SummonCoherenceRules.Complete(hero);
             results.Add(hero);
             GameEventBus.Publish(new SummonRevealed(hero.instanceId, hero.starGrade));
 

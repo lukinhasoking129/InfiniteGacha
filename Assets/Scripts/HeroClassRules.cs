@@ -70,7 +70,12 @@ public static class HeroClassRules
             default: foundation = RoleFoundation(hero.role); break;
         }
 
+        if (hero.summonCoherenceVersion == SummonCoherenceRules.Version && hero.role == HeroRole.Support)
+            foundation = RoleFoundation(hero.role); // First aid is not a staff/magic combat class.
+
         string discipline = DisciplineQualifier(hero);
+        if (hero.summonCoherenceVersion == SummonCoherenceRules.Version && hero.role == HeroRole.Support && DominantStat(hero) == "INT")
+            discipline = catalog.intelligenceController.text;
         string signature = AbilityQualifier(hero);
         if (!string.IsNullOrWhiteSpace(signature)) return foundation + " " + discipline + " • " + signature;
         return foundation + " " + discipline;

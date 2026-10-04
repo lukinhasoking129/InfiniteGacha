@@ -125,7 +125,7 @@ public sealed class ProceduralHeroGenerator
         this.random = random ?? throw new ArgumentNullException(nameof(random));
     }
 
-    public HeroInstance Generate(CharacterData definition, int sequence, SummonTier summonTier = SummonTier.Standard, bool compose = false)
+    public HeroInstance Generate(CharacterData definition, int sequence, SummonTier summonTier = SummonTier.Standard, bool compose = false, bool coherent = false)
     {
         if (definition == null)
             throw new ArgumentNullException(nameof(definition));
@@ -191,7 +191,9 @@ public sealed class ProceduralHeroGenerator
         hero.currentHealth = hero.maxHealth;
         hero.BindDefinition(definition);
         WorldIdentityRules.ResolveProcedural(GameSaveService.Current, hero);
+        if (coherent) SummonCoherenceRules.Prepare(hero, summonTier, random.State);
         if (compose) ComposedIdentityRules.Install(hero,GameSaveService.Current);
+        if (coherent) SummonCoherenceRules.Complete(hero);
         return hero;
     }
 

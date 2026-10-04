@@ -155,6 +155,55 @@ public static class HeroSkillRules
         if (hero.abilities.Count > 0) hero.primarySkillLevel = hero.abilities[0].level;
     }
 
+    // Birth-only: retain the original count, levels and active/passive rolls,
+    // but rebuild their identities after a banner/class/weapon was resolved.
+    public static void RealignSummonSkills(HeroInstance hero, HeroWeapon discipline)
+    {
+        if (hero == null || hero.abilities == null) return;
+        var previous = new List<HeroSkillInstance>(hero.abilities);
+        hero.abilities.Clear(); hero.skills.Clear();
+        for (int i = 0; i < previous.Count; i++)
+        {
+            var old = previous[i];
+            string category = i == 0 ? old.activeCombat ? "Habilidade ativa" : "Domínio" :
+                i == 1 ? "Conhecimento" : i == 2 ? "Mentalidade" : "Potencial";
+            Add(hero, SummonSkillName(hero, discipline, i, old.activeCombat), old.level, category, hero.profession, old.activeCombat);
+        }
+        hero.primarySkillName = null;
+        hero.primarySkillLevel = 1;
+        Ensure(hero);
+        ApplyMagicIdentity(hero);
+    }
+
+    static string SummonSkillName(HeroInstance h, HeroWeapon discipline, int slot, bool active)
+    {
+        if (slot == 0)
+        {
+            if (active) return RoleActiveName(h.role);
+            string tier = h.starGrade >= 5 ? "superior" : h.starGrade >= 3 ? "intermediária" : "inferior";
+            return h.role == HeroRole.Support ? "Primeiros socorros " + tier : MasteryName(discipline, h.role, tier);
+        }
+        if (slot == 1) return h.starGrade >= 3 ? "Lógica de combate" : RoleFoundation(h.role);
+        return slot == 2 ? MentalityName(h.profession) : SignaturePotential(h.role);
+    }
+
+    public static bool SummonSkillCompatible(HeroInstance h, HeroWeapon discipline, int slot, HeroSkillInstance skill)
+    {
+        if (skill == null) return false;
+        string expected = SummonSkillName(h, discipline, slot, skill.activeCombat);
+        if (h.role == HeroRole.Arcanist)
+        {
+            string lower = expected.ToLowerInvariant();
+            if (lower.Contains("arcano") || lower.Contains("mágic"))
+            {
+                string school = MagicName(h.magicAffinity), original = expected;
+                expected = expected.Replace("arcana", school).Replace("arcano", school).Replace("mágico", school).Replace("mágica", school);
+                if (expected == original) expected += " • " + school;
+            }
+        }
+        return skill.displayName == expected && (!skill.activeCombat || slot == 0);
+    }
+
     public static void ApplyMagicIdentity(HeroInstance hero)
     {
         if (hero == null || hero.role != HeroRole.Arcanist || hero.magicAffinity == MagicAffinity.None) return;

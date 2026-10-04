@@ -219,6 +219,9 @@ public sealed class HeroInstance
     // Zero is the immutable legacy cohort. Installed only when a new person is generated.
     public int compositionVersion;
     public ComposedPersonality composedPersonality;
+    // Birth-package cohort, never retroactively installed on existing heroes.
+    public int summonCoherenceVersion;
+    public HeroWeapon summonArchetypeWeapon;
 
     public string displayName;
     public string origin;

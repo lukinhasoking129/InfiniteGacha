@@ -400,3 +400,16 @@ tela azul. Goldens/replays/save são tratados pelas regras versionadas.
   cards/fichas/HUD; gráficos continuam suspensos pelo dono.
 - [pendente] Avaliação perceptual de silhuetas e P03/mobile. Relatório
   numérico em `../0.74.0/REPETICAO.md` não substitui essas validações.
+
+## Adendo v0.75.0 — coerência das novas invocações (04/10/2026)
+
+- [validado] Arquétipo, atributos, skills e item coerentes antes da revelação;
+  30.000 pulls sem incoerências pelas regras documentadas. Fonte e números
+  em `../0.75.0/GERACAO.md` e AMOSTRA, com pares de raridade/RNG idênticos.
+- [validado] 48 métodos headless passaram; P02/P21 históricos preservados;
+  saves antigos não recalculados. Sem editar arte ou caminhos protegidos.
+- [parcial] Build Windows 0 erros / 2 avisos de iluminação por `-nographics`;
+  gate de zero avisos reprovado, não silenciado. Ver `../0.75.0/TESTES.md`.
+- [pendente] Capturas dos pacotes na carta/ficha, comprimento dos nomes e
+  aceite visual: testes gráficos continuam suspensos pelo dono.
+- [pendente] Android/iOS [não validado em dispositivo].

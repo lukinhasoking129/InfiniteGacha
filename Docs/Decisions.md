@@ -1203,3 +1203,29 @@ Estas entradas são **proposta — aguardando aprovação do dono**; não consti
   O comparador compila regras do checkpoint numa DLL fora de Assets, só
   para diagnóstico Editor read-only; um adaptador JSON registra os DTOs
   no Unity. Não adiciona reflexão nem DLL externa ao player/IL2CPP.
+
+## 04/10/2026 — v0.75.0 Coerência do pacote invocado
+
+- **Decisão:** arquétipo/família fechados após banner, magia e condição civil;
+  técnicas e item dependem desse perfil. O texto final da classe é cunhado
+  depois do nível das skills. Alternativa descartada: rerrolar estrelas até
+  obter um conjunto plausível ou selecionar classe pelo item aleatório.
+- **Decisão:** JSON com IDs estáveis de perfis/papéis, famílias vindas de
+  EquipmentTaxonomyRules, validador de cobertura e referências no build.
+  Nenhum pacote novo ou taxonomia paralela.
+- **Decisão:** reordenar os valores básicos já sorteados sem aumentar a soma;
+  civis mantêm seus valores. Preservar chances de skill pronta, quantidade,
+  níveis e chances/ranks de item. Banners mantêm história, nome e classe;
+  espadachins de assinatura restringem a família a espada.
+- **Decisão:** somente novos pulls recebem summonCoherenceVersion 1;
+  formato 46 mantido, sem correção retroativa de heróis/equipamentos/carta.
+  O gerador histórico e os goldens P02/P21 permanecem congelados, e uma
+  amostra pareada independente mede a nova coorte no serviço real do P21.
+- **Decisão:** não substituir role por magia para consertar um pacote. Magia
+  conserva rolagem/altar; banners mundanos não carregam escola do roll
+  anterior. Suporte comum é socorrista, não automaticamente mago do cajado.
+- **Decisão:** manter rolagens antigas na ordem e escolher refinamentos em
+  DeterministicRandom local. Preserva a sequência de raridades/pity/RNG,
+  inclusive nos pulls posteriores e independentemente da cerimônia.
+- **Decisão:** manter suspensão dos testes gráficos, watchdog sequencial,
+  nenhum arquivo de arte protegido alterado; mobile não validado em aparelho.

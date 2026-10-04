@@ -44,12 +44,13 @@ public sealed class SimulationContext : IDisposable
     readonly GameObject owner;
     public GachaSystem Gacha { get; private set; }
     public SimulationContext() { owner = new GameObject("IsolatedEconomySimulation"); }
-    public void Use(GameSaveData save, bool composeNewContent = false)
+    public void Use(GameSaveData save, bool composeNewContent = false, bool coherentNewContent = false)
     {
         Current.SetValue(null, save);
         if (Gacha != null) UnityEngine.Object.DestroyImmediate(Gacha);
         Gacha = owner.AddComponent<GachaSystem>();
         Gacha.composeNewContent = composeNewContent; // Freeze P21 v056 names/skill cohort; v074 explicitly tests the new generator.
+        Gacha.coherentNewContent = coherentNewContent; // P21/P02 historical rolls are not new-game defaults.
         Gacha.pool = AssetDatabase.LoadAssetAtPath<GachaPool>("Assets/Data/GachaPool.asset");
         typeof(GachaSystem).GetMethod("Awake", BindingFlags.Instance | BindingFlags.NonPublic).Invoke(Gacha, null);
     }

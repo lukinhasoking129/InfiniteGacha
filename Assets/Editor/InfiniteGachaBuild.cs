@@ -61,6 +61,14 @@ public static class InfiniteGachaBuild
                     summary.result + "\nErrors: " + summary.totalErrors + "\nWarnings: " + summary.totalWarnings +
                     "\nBytes: " + summary.totalSize + "\nDuration: " + summary.totalTime + "\nExecutable: " + executable);
             }
+            if (GachaUI.UiVersion.StartsWith("0.75."))
+            {
+                string evidence = Path.Combine(root, "Docs", GachaUI.UiVersion);
+                Directory.CreateDirectory(evidence);
+                File.WriteAllText(Path.Combine(evidence, demo ? "demo-build-result.txt" : "build-result.txt"),
+                    summary.result + "\nErrors: " + summary.totalErrors + "\nWarnings: " + summary.totalWarnings +
+                    "\nBytes: " + summary.totalSize + "\nDuration: " + summary.totalTime + "\nExecutable: " + executable);
+            }
             Debug.Log("[Build v" + GachaUI.UiVersion + "] " + summary.result +
                 " • " + summary.totalErrors + " erro(s) • " + summary.totalWarnings +
                 " aviso(s) • " + summary.totalSize + " bytes • " + executable);

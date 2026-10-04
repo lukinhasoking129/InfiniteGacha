@@ -570,6 +570,7 @@ public static class EquipmentGachaRules
         HeroWeapon weapon = hero.role == HeroRole.Ranger ? (random.Range(0, 2) == 0 ? HeroWeapon.Bow : HeroWeapon.Crossbow) :
             hero.role == HeroRole.Arcanist || hero.role == HeroRole.Support ? HeroWeapon.Staff :
             hero.role == HeroRole.Guardian ? HeroWeapon.Spear : hero.role == HeroRole.Duelist ? HeroWeapon.ShortSword : HeroWeapon.LongSword;
+        if (hero.summonCoherenceVersion == SummonCoherenceRules.Version) weapon = hero.summonArchetypeWeapon;
         EquipmentRank rank = (EquipmentRank)Math.Max((int)EquipmentRank.F, Math.Min((int)EquipmentRank.A, hero.starGrade - 2));
         EquipmentInstance main = CreateStartingItem(save, random, hero, EquipmentKind.Weapon, weapon, HeroArmor.None, rank);
         granted.Add(main);
@@ -579,6 +580,7 @@ public static class EquipmentGachaRules
         {
             HeroArmor armor = hero.role == HeroRole.Arcanist || hero.role == HeroRole.Support ? HeroArmor.Cloth :
                 hero.role == HeroRole.Ranger || hero.role == HeroRole.Duelist ? HeroArmor.Leather : HeroArmor.Plate;
+            if (hero.summonCoherenceVersion == SummonCoherenceRules.Version) armor = SummonCoherenceRules.Profile(hero).armor;
             EquipmentInstance protection = CreateStartingItem(save, random, hero, EquipmentKind.Armor, HeroWeapon.None, armor, rank);
             granted.Add(protection);
             hero.equippedArmorId = protection.instanceId;
