@@ -1,0 +1,34 @@
+{
+  "schemaVersion": 1,
+  "dailyCount": 2,
+  "weeklyCount": 2,
+  "login": [
+    {"gems": 0, "gold": 60, "materials": 2},
+    {"gems": 0, "gold": 80, "materials": 2},
+    {"gems": 1, "gold": 80, "materials": 3},
+    {"gems": 0, "gold": 100, "materials": 3},
+    {"gems": 1, "gold": 100, "materials": 4},
+    {"gems": 0, "gold": 120, "materials": 4},
+    {"gems": 3, "gold": 150, "materials": 5}
+  ],
+  "daily": [
+    {"id":"day-tower","nameKey":"return.task.tower","trigger":"tower","target":1,"minFloor":5,"reward":{"gems":1,"gold":80,"materials":4}},
+    {"id":"day-contract","nameKey":"return.task.contract","trigger":"contract","target":1,"minFloor":5,"reward":{"gems":1,"gold":80,"materials":4}},
+    {"id":"day-gather","nameKey":"return.task.gather","trigger":"gather","target":1,"minFloor":5,"reward":{"gems":1,"gold":80,"materials":4}}
+  ],
+  "weekly": [
+    {"id":"week-tower","nameKey":"return.task.weekTower","trigger":"tower","target":5,"minFloor":5,"reward":{"gems":3,"gold":250,"materials":12}},
+    {"id":"week-contract","nameKey":"return.task.weekContract","trigger":"contract","target":3,"minFloor":5,"reward":{"gems":3,"gold":250,"materials":12}},
+    {"id":"week-gather","nameKey":"return.task.weekGather","trigger":"gather","target":3,"minFloor":5,"reward":{"gems":3,"gold":250,"materials":12}}
+  ],
+  "events": [
+    {"id":"arc-one-supply","nameKey":"return.event.name","bodyKey":"return.event.body","trigger":"tower","startFloor":5,"endFloor":10,"target":3,"reward":{"gems":5,"gold":300,"materials":16}}
+  ],
+  "codex": [
+    {"id":"codex-heroes-10","category":"hero","target":10,"reward":{"gems":2,"gold":100,"materials":4}},
+    {"id":"codex-monsters-5","category":"monster","target":5,"reward":{"gems":2,"gold":100,"materials":4}},
+    {"id":"codex-materials-8","category":"material","target":8,"reward":{"gems":2,"gold":100,"materials":4}},
+    {"id":"codex-floors-5","category":"floor","target":5,"reward":{"gems":2,"gold":100,"materials":4}},
+    {"id":"codex-feats-5","category":"feat","target":5,"reward":{"gems":2,"gold":100,"materials":4}}
+  ]
+}

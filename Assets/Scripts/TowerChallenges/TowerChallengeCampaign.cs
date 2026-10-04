@@ -40,6 +40,7 @@ public static class TowerChallengeCampaign
         TowerChallengeRules.ConsumeReplayStone(save, 20);
         TowerChallengeRules.AdmitRequestedHeroes(save, run);
         save.activeMission = run; save.missionInProgress = true; save.missionsStarted++;
+        ReturnRules.BeginMission(save, DungeonActivityRules.Clock);
         message = GameText.Get("tower58.briefing");
         return true;
     }

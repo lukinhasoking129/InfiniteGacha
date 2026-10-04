@@ -109,6 +109,7 @@ public static class NexusRules
         if (save.gems < gemCost) { message = "Gemas insuficientes: são necessárias " + gemCost + "."; return false; }
         save.nexusMaterials -= cost;
         save.gems -= gemCost;
+        GameEventBus.Publish(new GemSpent(gemCost, "facility_upgrade"));
         level++;
         switch (facility)
         {

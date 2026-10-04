@@ -147,6 +147,7 @@ public static class NexusResearchRules
         { message = "Designe ao menos um mago, estudioso ou profissional intelectual como chefe/assistente desta instalação."; return false; }
         if (save.gems < GemCostPerPoint) { message = "Cada ponto exige 10 gemas. Faltam " + (GemCostPerPoint - save.gems) + "."; return false; }
         save.gems -= GemCostPerPoint;
+        GameEventBus.Publish(new GemSpent(GemCostPerPoint, "research"));
         int efficiency = EfficiencyPercent(save, building);
         int awarded = 1;
         save.researchEfficiencyProgress += Math.Max(0, efficiency - 100);

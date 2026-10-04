@@ -106,6 +106,7 @@ public static class DungeonActivityRules
         int key=Rotation(s,weekly,clock);int seed=unchecked(s.worldSeed ^ key*982451653 ^ (weekly?0x61BEE:0x0DA11E5));
         s.activeMission=MissionSimulation.Create(ready,seed,Math.Max(1,s.highestTowerFloor),s,false);
         Configure(s.activeMission,s,weekly,key);s.missionInProgress=true;s.missionsStarted++;
+        ReturnRules.BeginMission(s,clock);
         message=s.activeMission.knownInformation;return true;
     }
     public static bool SafeGathering(MissionRun run)=>run?.dungeon!=null && run.dungeon.version==1 && run.isDailyDungeon;

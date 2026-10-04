@@ -16,6 +16,7 @@ public sealed class PartyPresetState
 public sealed class GameSaveData
 {
     public const int LatestVersion = 46;
+    public ReturnState returnLoop;
     public int saveVersion = LatestVersion;
     public int mortalityRulesVersion;
     public int featRulesVersion;
@@ -160,6 +161,7 @@ public sealed class GameSaveData
     public void Upgrade()
     {
         int loadedVersion = saveVersion;
+        ReturnRules.Normalize(this);
         DungeonActivityRules.Normalize(this);
         if (audioPreferences != null) audioPreferences.Sanitize();
         if (string.IsNullOrWhiteSpace(uiLanguage)) uiLanguage = "pt-BR";

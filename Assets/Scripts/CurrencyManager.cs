@@ -31,6 +31,7 @@ public class CurrencyManager : MonoBehaviour
     {
         if (amount < 0 || !CanAfford(amount)) return false;
         gems -= amount;
+        GameEventBus.Publish(new GemSpent(amount, "summon"));
         Commit();
         return true;
     }

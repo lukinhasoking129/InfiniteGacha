@@ -116,10 +116,12 @@ public static class FtueRules
         if (state == null || !state.metricsOptIn) return;
         if (state.metrics.Count >= 100) state.metrics.RemoveAt(0);
         state.metrics.Add(new FtueMetric { step = FtueContent.Lesson(state.step).id, outcome = outcome, seconds = state.activeSeconds });
+        GameEventBus.Publish(new FtueMetricRecorded(FtueContent.Lesson(state.step).id, outcome, state.activeSeconds));
     }
 
     public static void SetMetrics(GameSaveData save, bool value)
     {
+        if (ReturnRules.Enabled(save)) { save.returnLoop.telemetryOptIn = value; if (!value) save.returnLoop.telemetry.Clear(); }
         if (save.ftue == null) return;
         save.ftue.metricsOptIn = value;
         if (!value) { save.ftue.metrics.Clear(); save.ftue.activeSeconds = 0; save.ftue.firstCombatSeconds = save.ftue.firstSummonSeconds = -1; }

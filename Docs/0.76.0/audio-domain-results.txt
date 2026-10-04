@@ -1,0 +1,9 @@
+Checks: 352
+P02 hashes: identical
+Voice limit: 12
+Peak voices: 12
+Dropped: 15948
+Stolen: 10
+GC hot dispatch: 0 B / 10000 events
+GC active playback: 0 B / 1000 events
+Save format: 46

@@ -178,3 +178,15 @@ public readonly struct AchievementUnlocked
     public readonly string achievementId;
     public AchievementUnlocked(string achievementId) { this.achievementId = achievementId; }
 }
+public readonly struct GemSpent
+{
+    public readonly int amount;
+    public readonly string source;
+    public GemSpent(int amount, string source) { this.amount = amount; this.source = source; }
+}
+public readonly struct FtueMetricRecorded
+{
+    public readonly string step, outcome;
+    public readonly float seconds;
+    public FtueMetricRecorded(string step, string outcome, float seconds) { this.step = step; this.outcome = outcome; this.seconds = seconds; }
+}

@@ -52,7 +52,7 @@ public partial class GachaUI : MonoBehaviour
     public NexusStartupUI StartupUI { get; private set; }
     public PartyManager Party { get; private set; }
     public ExpeditionController Expedition { get; private set; }
-    public const string UiVersion = "0.75.1";
+    public const string UiVersion = "0.76.0";
 
     void OnApplicationPause(bool paused)
     {
@@ -119,6 +119,8 @@ public partial class GachaUI : MonoBehaviour
         gameObject.AddComponent<DungeonActivityRunner>();
         gameObject.AddComponent<FtueController>().Initialize(this, rootCanvas);
         if (rootCanvas != null) gameObject.AddComponent<NexusCompanionUI>().Initialize(this, rootCanvas);
+        if (rootCanvas != null) gameObject.AddComponent<ReturnHubUI>().Initialize(this, rootCanvas);
+        gameObject.AddComponent<ReturnTelemetryListener>().Initialize(this);
         gameObject.AddComponent<WorldDialogueController>().Initialize(this, rootCanvas);
     }
 

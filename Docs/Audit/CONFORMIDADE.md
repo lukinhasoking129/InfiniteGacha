@@ -182,3 +182,15 @@ Limites novos de gemas não resolvem a fonte ilimitada da Torre repetível;
 esse conflito está registrado em Decisions. EN tem revisão humana pendente.
 Android/iOS [não validado em dispositivo]. Consulte CHECKLIST para o estado
 final das execuções, sem inferir validação a partir desta descrição.
+
+## Adendo v0.76.0 — Motivos de retorno offline
+
+Agenda integra os contratos existentes com metas diárias/semanais por data
+UTC, sequência de visita recolhida e Códice sobre o journal existente. Evento
+original do primeiro arco em JSON e métricas locais opt-in com exportação CSV.
+Não confundir metas com dungeons: coleta diária e masmorra semanal continuam
+suas atividades/regras. Formato save 46; módulo novo aditivo/versionado.
+Calibração é consumo de relatórios P21, não nova simulação ou estimativa de
+retorno real. Estado detalhado e limites: ../0.76.0/CHECKLIST.md e
+../Economy/RETENCAO-v0.76.0.md. Não muda a classificação histórica de outros
+requisitos desta auditoria, nem certifica aparelho ou produção de arte.

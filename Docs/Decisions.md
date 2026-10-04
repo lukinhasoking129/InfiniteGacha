@@ -1250,3 +1250,37 @@ Estas entradas são **proposta — aguardando aprovação do dono**; não consti
   O build sem GPU das versões anteriores teve dois avisos de probes por
   GfxDevice nulo. Não suprimir avisos, não mudar shaders ou declarar que
   executar o compilador equivale a testar o executável/hardware-alvo.
+
+## 04/10/2026 — v0.76.0 Agenda offline
+
+- **Decisão:** integrar contrato, dungeon, journal e métricas FTUE existentes.
+  Agenda oferece duas metas diárias e duas semanais de atividades existentes,
+  não novos mapas nem outra simulação econômica. Alternativa descartada:
+  duplicar o sistema de missões/coleta e gastar RNG da campanha no calendário.
+- **Decisão:** data UTC com semana na segunda e IDungeonClock injetável.
+  Contrato de contas migradas renova por UTC; Descansar já não cria outro
+  contrato no mesmo dia. Mudança deliberada de oportunidade econômica, não
+  da simulação de combate. Contrato do dia mantém o andar sorteado; missão
+  iniciada antes da migração preserva snapshot e não ganha crédito retroativo.
+  Saves/fixtures legados sem returnLoop continuam suas regras para replays.
+- **Decisão:** sequência exige visita/recolhimento explícito; recompensas
+  pequenas e estoque verificado antes de consumir o direito. High-water
+  previne rollback de hora, não avanço arbitrário/restauração de backup.
+  Sem servidor não prometemos anti-cheat absoluto. Alternativa descartada:
+  travar indefinidamente uma conta por suspeita de hora editada.
+- **Decisão:** save externo 46 mantido; novo returnLoop versionado em 1 e
+  dados JSON no Resources/v1. Recompensas do Códice/eventos únicas por ID.
+  Não regravar goldens, alterar raridades, inventar histórico ou resetar moeda.
+- **Decisão:** consumir relatórios P21 publicados para orçamento: +100 gemas
+  recorrentes/28 visitas no máximo, incremento abaixo de 10%, 7–8 dias para
+  primeira avançada no modelo de 40 minutos. Não é tempo humano medido.
+  Evento +5 e cinco marcos +10 são únicos, excluídos da renda recorrente.
+- **Decisão:** telemetria local desligada por padrão, consentimento unido ao
+  FTUE; 2.000 linhas, sem nomes/IDs e sem rede. Exportar é explícito e cria
+  arquivo novo. Revogar apaga o ledger, não as exportações do dono. Não
+  backfill nem inferir consentimento de métricas que existiam no save antigo.
+- **Decisão:** capturas solicitadas autorizam exceção limitada à Agenda/
+  Códice/metas, com watchdog sequencial, sem reabrir suíte gráfica geral ou
+  testes térmicos. Proporções mobile em Windows não certificam aparelhos.
+  Build Windows com renderer será tentado sem suprimir avisos. Nenhum pacote
+  novo, nenhuma alteração de arte sob propriedade do agente de gráficos.

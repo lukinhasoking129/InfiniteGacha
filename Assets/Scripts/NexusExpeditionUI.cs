@@ -393,7 +393,7 @@ public sealed partial class NexusNavigationUI
     void AddDailyMissionRow(GameSaveData save)
     {
         RectTransform row = Row(routeRows, "DailyMission");
-        bool available = save.dailyMissionCompletedDay < save.campaignDay;
+        bool available = !DailyMissionRules.CompletedToday(save);
         Label(row, "Name", "MISSÃO DIÁRIA • CONTRATO ÚNICO", 0.025f, 0.52f, 0.67f, 0.95f, 14);
         Label(row, "Detail", available ? "Combate curto com objetivo do dia. Recompensa: gemas, ouro e materiais." :
             "Contrato de hoje concluído. A dungeon diária de coleta continua disponível.",

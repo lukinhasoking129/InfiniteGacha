@@ -102,11 +102,12 @@ public static class GameSaveService
         if (loaded.randomState == 0)
             loaded.randomState = CreateSeed();
 
-        bool newerSave = loaded.saveVersion > CurrentSaveVersion || loaded.settlement != null && loaded.settlement.rulesVersion > 1 || loaded.progressionRulesVersion > 1 || loaded.dungeons != null && loaded.dungeons.rulesVersion > 1;
+        bool newerSave = loaded.saveVersion > CurrentSaveVersion || loaded.settlement != null && loaded.settlement.rulesVersion > 1 || loaded.progressionRulesVersion > 1 || loaded.dungeons != null && loaded.dungeons.rulesVersion > 1 || loaded.returnLoop != null && loaded.returnLoop.rulesVersion > 1;
         loaded.Upgrade();
         if (!newerSave && ProductionInitialization) SettlementRules.Install(loaded);
         if (!newerSave && ProductionInitialization) HeroProgressionRules.Install(loaded);
         if (!newerSave && ProductionInitialization) DungeonActivityRules.Install(loaded);
+        if (!newerSave && ProductionInitialization) ReturnRules.Install(loaded, DungeonActivityRules.Clock);
 
         if (newerSave)
             Debug.LogWarning($"GameSaveService: save v{loaded.saveVersion} e mais novo que o jogo v{CurrentSaveVersion}.");
@@ -176,6 +177,7 @@ public static class GameSaveService
         if (ProductionInitialization) WorldIdentityRules.ResolveProcedural(save, TutorialRules.Hero(save));
         if (ProductionInitialization) FtueRules.InitializeNew(save);
         if (ProductionInitialization) TutorialRules.Hero(save).appearance = HeroIdentityRules.AppearanceFor(TutorialRules.Hero(save));
+        if (ProductionInitialization) ReturnRules.Install(save, DungeonActivityRules.Clock);
         return save;
     }
 

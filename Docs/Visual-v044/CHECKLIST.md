@@ -425,3 +425,16 @@ tela azul. Goldens/replays/save são tratados pelas regras versionadas.
   preservados; build Windows com renderer aprovado, 0 erros / 0 avisos.
 - [pendente] Não retoma testes gráficos gerais ou certificação mobile;
   captura delimitada à pesquisa em 1536×864 com watchdog.
+
+## Adendo v0.76.0 — Agenda offline (04/10/2026)
+
+- [validado] Metas do Nexus, Agenda diária/semanal, Códice, evento e opt-in
+  CSV, sem alterar módulos de arte. PlayMode gráfico PASS 1.796, 40 capturas
+  em 1280×720, 1920×1080, 2520×1080, 2556×1179 e 2360×1640; PT/EN/pseudo.
+- [validado] Checks de texto/targets/sobreposição das telas novas e cliques
+  EventSystem; galeria ../0.76.0/REVIEW.html. Scroll/paginação, safe area
+  existente; não retoma a suíte gráfica geral ou promete novo acabamento 3D.
+- [parcial] Proporções mobile são renderizadas em Windows: Android/iOS
+  [não validado em dispositivo]. Arte/profiler/soak fora deste escopo.
+- [validado] 51 métodos de teste distintos, P21/goldens/save preservados;
+  build Windows 0 erros/0 avisos. Detalhes em ../0.76.0/CHECKLIST.md.

@@ -358,16 +358,20 @@ public static class CampaignRules
         save.missionsStarted++;
         message = CampaignEventText.Source("missionEntry", save, null, GameText.Arg("mode", replay ? "Rejogando" : "Entrando no"),
             GameText.Arg("floor", floor), GameText.Arg("world", save.worldName), GameText.Arg("notice", string.IsNullOrWhiteSpace(deploymentNotice) ? "" : " " + deploymentNotice));
+        ReturnRules.BeginMission(save, DungeonActivityRules.Clock);
         return true;
     }
 
     public static bool StartDailyMission(GameSaveData save, out string message)
+        => StartDailyMission(save, DungeonActivityRules.Clock, out message);
+
+    public static bool StartDailyMission(GameSaveData save, IDungeonClock clock, out string message)
     {
         if (DungeonActivityRules.TeamReserved(save, save == null ? 0 : save.activePartyIndex)) { message = DungeonText.Source("reserved"); return false; }
         if (save == null || save.activeMission != null) { message = "Conclua a missão atual primeiro."; return false; }
         if (!DailyMissionRules.Available(save))
         { message = "Missões diárias são liberadas após concluir o andar 5."; return false; }
-        if (DailyMissionRules.CompletedToday(save))
+        if (DailyMissionRules.CompletedToday(save, clock))
         { message = "O contrato diário de hoje já foi concluído. A dungeon diária continua repetível."; return false; }
         var party = new List<HeroInstance>();
         var seen = new HashSet<string>();
@@ -378,8 +382,10 @@ public static class CampaignRules
             party.Add(hero);
         }
         if (party.Count == 0) { message = "Monte uma equipe antes do contrato diário."; return false; }
-        int floor = Math.Max(1, Math.Min(save.highestTowerFloor, 5 + save.campaignDay % Math.Max(1, save.highestTowerFloor - 4)));
-        int seed = unchecked(save.worldSeed ^ save.campaignDay * 982451653 ^ 0x0D4117);
+        int date = DailyMissionRules.DateKey(save, clock);
+        ReturnRules.Refresh(save, clock);
+        int floor = ReturnRules.Unlocked(save) ? save.returnLoop.contractFloor : Math.Max(1, Math.Min(save.highestTowerFloor, 5 + date % Math.Max(1, save.highestTowerFloor - 4)));
+        int seed = unchecked(save.worldSeed ^ date * 982451653 ^ 0x0D4117);
         save.activeMission = MissionSimulation.Create(party, seed, floor, save, false);
         DailyMissionRules.Configure(save.activeMission, save);
         save.activeMission.replayingFloor = false;
@@ -387,6 +393,7 @@ public static class CampaignRules
         save.missionsStarted++;
         message = "Contrato diário aberto: " + MissionObjectiveRules.Name(save.activeMission.objectiveType) +
             ". Ele pode ser concluído uma vez hoje e não é uma dungeon de coleta.";
+        ReturnRules.BeginMission(save, clock);
         return true;
     }
 
@@ -775,6 +782,7 @@ public static class CampaignRules
             }
         }
         TowerChallengeRules.OnSettled(save, run, won, firstClear);
+        ReturnRules.SettleMission(save, run, won, DungeonActivityRules.Clock);
         run.settled = true;
         save.activeMission = null;
         save.missionInProgress = false;

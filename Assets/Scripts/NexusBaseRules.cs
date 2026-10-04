@@ -390,6 +390,7 @@ public static partial class NexusBaseRules
         save.nexusBuildings.Add(placed);
         save.nexusMaterials -= definition.buildCost;
         save.gems -= definition.buildGemCost;
+        GameEventBus.Publish(new GemSpent(definition.buildGemCost, "building"));
         SyncFacilityLevel(save, placed);
         message = definition.name + " construída por " + definition.buildCost + " materiais e " +
             definition.buildGemCost + " gemas.";
@@ -479,6 +480,7 @@ public static partial class NexusBaseRules
         }
         save.nexusMaterials -= cost;
         save.gems -= gemCost;
+        GameEventBus.Publish(new GemSpent(gemCost, "building_upgrade"));
         building.level++;
         SyncFacilityLevel(save, building);
         SettlementRules.RecordUpgrade(save, building);

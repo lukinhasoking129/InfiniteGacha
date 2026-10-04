@@ -4,7 +4,11 @@ using System;
 public static class DailyMissionRules
 {
     public static bool Available(GameSaveData save) => save != null && save.tutorialCompleted && save.highestTowerFloor >= 5;
-    public static bool CompletedToday(GameSaveData save) => save != null && save.dailyMissionCompletedDay >= save.campaignDay;
+    public static bool CompletedToday(GameSaveData save) => CompletedToday(save, DungeonActivityRules.Clock);
+    public static bool CompletedToday(GameSaveData save, IDungeonClock clock) => ReturnRules.Enabled(save) ?
+        save.returnLoop.lastContractDay >= DungeonActivityRules.Day(ReturnRules.Now(save, clock)) : save != null && save.dailyMissionCompletedDay >= save.campaignDay;
+    public static int DateKey(GameSaveData save, IDungeonClock clock) => ReturnRules.Enabled(save) ?
+        DungeonActivityRules.Day(ReturnRules.Now(save, clock)) : save.campaignDay;
 
     public static void Configure(MissionRun run, GameSaveData save)
     {

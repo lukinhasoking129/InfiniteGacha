@@ -29,6 +29,11 @@ public sealed partial class NexusNavigationUI : MonoBehaviour
     readonly List<HeroInstance> filtered = new List<HeroInstance>();
     int page, roleFilter = -1, sortMode;
     public NexusPage CurrentPage { get; private set; }
+    public bool ReturnDockOccluded => constructionCatalogPanel != null && constructionCatalogPanel.activeSelf ||
+        baseEditPanel != null && baseEditPanel.activeSelf || synthesisChamberPanel != null && synthesisChamberPanel.activeSelf ||
+        baseHeroCardPanel != null && baseHeroCardPanel.activeSelf || baseContextPanel != null && baseContextPanel.activeSelf ||
+        researchPanel != null && researchPanel.activeSelf || staffingPanel != null && staffingPanel.activeSelf ||
+        trainingSelectionPanel != null && trainingSelectionPanel.activeSelf;
 
     public void Initialize(GachaUI owner, PartyManager team, Canvas canvas)
     {

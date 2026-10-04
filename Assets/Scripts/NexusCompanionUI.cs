@@ -14,7 +14,7 @@ public sealed class NexusCompanionUI : MonoBehaviour
     public bool HelpVisible => panel != null && panel.activeSelf;
     public int PendingNotices => inbox.Count;
     public static NexusCompanionUI Instance { get; private set; }
-    public static bool BlocksWorldInput => Instance != null && (Instance.HelpVisible || Instance.owner?.StartupUI?.InGameSettingsVisible == true);
+    public static bool BlocksWorldInput => ReturnHubUI.Instance?.Visible == true || Instance != null && (Instance.HelpVisible || Instance.owner?.StartupUI?.InGameSettingsVisible == true);
     public void Initialize(GachaUI ui, Canvas target)
     {
         owner = ui; canvas = target; Instance = this;

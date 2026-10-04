@@ -1,4 +1,14 @@
-# Pick Me Up Infinite Gacha — v0.75.1
+# Pick Me Up Infinite Gacha — v0.76.0
+
+v0.76.0 adiciona a Agenda offline: metas no Nexus, missões diárias/semanais
+por data UTC após o andar 5, sequência de visitas, Códice com marcos,
+evento de arco em JSON e exportação opcional de métricas locais.
+Save 46 preservado; nenhuma simulação de combate, arte ou pacote novo.
+Guia/checklist: `Docs/0.76.0/CHECKLIST.md`; galeria: `Docs/0.76.0/REVIEW.html`.
+Runner: `Tools/ValidateReturnLoop.ps1 -FullSuite -CaptureUI -BuildWindows`.
+Projeção que consome os relatórios P21: `Tools/ProjectReturnBudget.ps1`.
+Limites offline, consentimento e premissas em `Docs/Economy/RETENCAO-v0.76.0.md`.
+Capturas mobile são proporções renderizadas em Windows, não aparelhos.
 
 v0.75.1 corrige a Pesquisa/Estudo Mágico que fechava após cada ponto.
 Agora atualiza valores/moedas sem reconstruir a base nem reemitir seleção.

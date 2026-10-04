@@ -97,6 +97,7 @@ public static class CombatShopRules
         if (save.gems < book.gemCost)
         { message = "Gemas insuficientes: são necessárias " + book.gemCost + "."; return false; }
         save.gems -= book.gemCost;
+        GameEventBus.Publish(new GemSpent(book.gemCost, "shop"));
         HeroSkillRules.AddDevelopedAbility(hero, book.skillName, book.category, "Livro da Loja de Combate", book.description);
         HeroSkillInstance learned = hero.abilities.Find(skill => skill != null &&
             string.Equals(skill.displayName, book.skillName, StringComparison.CurrentCultureIgnoreCase));

@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="pt-BR"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>v0.76.0 — Agenda offline</title>
+<style>
+body{margin:0;background:#091321;color:#e9f1fb;font:16px system-ui,sans-serif}main{max-width:1500px;margin:auto;padding:28px}h1{font-size:28px}p{line-height:1.6;color:#bacbdc}nav{display:flex;gap:16px;flex-wrap:wrap;align-items:center;margin:24px 0}select,a{padding:12px;background:#1b3044;color:#e9f1fb;border:1px solid #7aa7cc;border-radius:5px}figure{margin:0}img{display:block;width:100%;border:1px solid #497295}figcaption{padding:12px 0;color:#bfd6eb}small{display:block;line-height:1.5;color:#afc0d3}
+</style>
+<main><h1>v0.76.0 — Seu próximo passo</h1>
+<p>Capturas reais do PlayMode Unity. Agenda diária/semanal, sequência de visitas,
+Códice, evento de arco e exportação local opcional. Save pessoal preservado.</p>
+<nav><label>Tela <select id="screen"><option value="Nexus-Goals">Metas no Nexus</option><option value="Daily">Missões diárias</option><option value="Weekly">Missões semanais</option><option value="Codex">Códice</option><option value="Arc-Event">Evento de arco</option><option value="Telemetry">Dados locais</option><option value="Daily-en">Agenda EN</option><option value="Daily-qps-ploc">Pseudo-loc</option></select></label>
+<label>Resolução <select id="size"><option>1920x1080</option><option>1280x720</option><option>2520x1080</option><option>2556x1179</option><option>2360x1640</option></select></label>
+<a href="CHECKLIST.md">Checklist e cinco passos</a><a href="RETORNO_OFFLINE.md">Arquitetura/limites</a></nav>
+<figure><img id="capture" alt="Tela capturada da Agenda"><figcaption id="caption"></figcaption></figure>
+<small>Android/iOS [não validado em dispositivo]. Proporções mobile renderizadas
+no Windows não substituem safe area real, densidade dp/pt ou validação em aparelho.
+Sem benchmark de FPS/temperatura/soak novo. Lista é rolável; entradas abaixo do
+viewport são recortadas pelo ScrollRect, não texto truncado.</small></main>
+<script>
+const screen=document.getElementById('screen'),size=document.getElementById('size');
+function show(){const name=screen.value+'-'+size.value;document.getElementById('capture').src='Captures/'+name+'.png';document.getElementById('caption').textContent=screen.options[screen.selectedIndex].text+' · '+size.value+' · captura Unity/Windows';}
+screen.addEventListener('change',show);size.addEventListener('change',show);show();
+</script></html>
