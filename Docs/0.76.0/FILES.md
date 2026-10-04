@@ -263,4 +263,3 @@ Library/Temp, unity.log ou alterações anteriores do dono.
 - RELEASE_NOTES-v0.76.0.md
 - Tools/ProjectReturnBudget.ps1
 - Tools/ValidateReturnLoop.ps1
-

@@ -4,6 +4,8 @@
 
 - [validado] Branch feat/offline-return-loop, checkpoint-pre-v076-offline-return
   no commit a47a08e; arquivos/ZIPs/checkpoints anteriores não substituídos.
+- [validado] Entrega recuperável em checkpoint-v076-offline-return (8cc363e),
+  com código, dados, fontes, testes, capturas e relatórios da versão.
 - [validado] Agenda diária/semanal após andar 5 e tutorial; duas metas de cada
   período sorteadas por seed do mundo/data UTC. Contrato existente passa a
   renovar por UTC para contas com o novo módulo, não por apertar Descansar.
