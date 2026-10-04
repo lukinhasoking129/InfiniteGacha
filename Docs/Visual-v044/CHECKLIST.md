@@ -413,3 +413,15 @@ tela azul. Goldens/replays/save são tratados pelas regras versionadas.
 - [pendente] Capturas dos pacotes na carta/ficha, comprimento dos nomes e
   aceite visual: testes gráficos continuam suspensos pelo dono.
 - [pendente] Android/iOS [não validado em dispositivo].
+
+## Adendo v0.75.1 — Pesquisa/Estudo Mágico
+
+- [validado] Reproduzido fechamento após o primeiro ponto. A notificação de
+  roster reconstruía a base e reemitia seleção, que fechava a pesquisa.
+- [validado] Atualização in-place de números/moedas, sem alterar arte nem
+  regras. PlayMode sem GPU PASS 429 e gráfico PASS 511; três capturas reais.
+  Resultados finais em `../0.75.1/CHECKLIST.md` e REVIEW.html.
+- [validado] 49 métodos de regressão distintos aprovados, goldens/save
+  preservados; build Windows com renderer aprovado, 0 erros / 0 avisos.
+- [pendente] Não retoma testes gráficos gerais ou certificação mobile;
+  captura delimitada à pesquisa em 1536×864 com watchdog.

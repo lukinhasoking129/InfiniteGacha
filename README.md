@@ -1,4 +1,14 @@
-# Pick Me Up Infinite Gacha — v0.75.0
+# Pick Me Up Infinite Gacha — v0.75.1
+
+v0.75.1 corrige a Pesquisa/Estudo Mágico que fechava após cada ponto.
+Agora atualiza valores/moedas sem reconstruir a base nem reemitir seleção.
+Reprodução e resultados: `Docs/0.75.1/CHECKLIST.md`,
+`RELEASE_NOTES-v0.75.1.md`. Runner com watchdog:
+`Tools/ValidateResearchPanel.ps1 -FullSuite -CaptureUI -BuildWindows -GraphicsBuild`.
+Captura restrita à tela solicitada; não reativa a suíte gráfica completa.
+Save schema 46 e regras de pesquisa preservados.
+PlayMode/revisão de três capturas e regressão aprovados; build Windows
+gerado com 0 erros/avisos. Isso não certifica FPS nem aparelho mobile.
 
 v0.75.0 fecha classe, atributos, habilidades e equipamento das novas
 invocações num pacote coerente. Regras em JSON usam a taxonomia existente;

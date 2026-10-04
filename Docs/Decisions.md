@@ -1229,3 +1229,24 @@ Estas entradas são **proposta — aguardando aprovação do dono**; não consti
   inclusive nos pulls posteriores e independentemente da cerimônia.
 - **Decisão:** manter suspensão dos testes gráficos, watchdog sequencial,
   nenhum arquivo de arte protegido alterado; mobile não validado em aparelho.
+
+## 04/10/2026 — v0.75.1 Pesquisa aberta após alocação
+
+- **Decisão:** manter a instância da pesquisa/botões e atualizar somente
+  moedas, estado das abas, recursos e textos após compra/estudo. Uma pesquisa
+  não adiciona/remove heróis: não publicar RosterChanged por esta ação.
+  Alternativa descartada: esconder/reabrir o overlay após reconstruir o Nexus.
+  Callbacks de fechamento explícito/seleção/navegação permanecem intactos.
+- **Decisão:** preservar regras/custos/eficiência/RNG/save 46. Reproduzir
+  antes de corrigir, verificar OnDisable e identidade do painel por clique,
+  não somente activeSelf no fim. Testes usam o save isolado do runner.
+- **Decisão:** o pedido atual de captura de três alocações autoriza uma
+  exceção delimitada à pesquisa, com preflight/watchdog e execução sequencial.
+  Não retoma a suíte gráfica geral, benchmarks ou cargas longas suspensas.
+  Se não houver margem de memória, registrar a captura como pendente;
+  nunca encerrar programas do dono ou relaxar os limites de proteção.
+- **Decisão:** tentar uma compilação Windows com renderer habilitado e
+  watchdog, etapa normal de entrega; -GraphicsBuild é explícito no runner.
+  O build sem GPU das versões anteriores teve dois avisos de probes por
+  GfxDevice nulo. Não suprimir avisos, não mudar shaders ou declarar que
+  executar o compilador equivale a testar o executável/hardware-alvo.

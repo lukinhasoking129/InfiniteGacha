@@ -111,7 +111,7 @@ public sealed partial class NexusNavigationUI
         NexusBuildingState building = NexusBaseRules.Find(GameSaveService.Current, researchBuildingId);
         bool changed = NexusResearchRules.TryBuyAndAllocatePoint(GameSaveService.Current, building, selectedResearchTrack, out string message);
         researchMessage.text = message;
-        if (changed) { GameSaveService.Save(); ui.inventory.NotifyProgressChanged(); }
+        if (changed) SaveResearchProgress();
         RefreshResearch();
     }
 
@@ -123,8 +123,19 @@ public sealed partial class NexusNavigationUI
         { researchMessage.text = "Estudo individual requer a Biblioteca ou o Salão Mágico."; return; }
         bool changed = MagicResearchRules.TryLibraryStudy(GameSaveService.Current, building, hero, out string message);
         researchMessage.text = message;
-        if (changed) { GameSaveService.Save(); ui.inventory.NotifyProgressChanged(); }
+        if (changed) SaveResearchProgress();
         RefreshResearch();
+    }
+
+    void SaveResearchProgress()
+    {
+        GameSaveService.Save();
+        // Research changes resources/progress, not the roster. A roster notification
+        // rebuilds the Nexus and reselects the building, which dismisses this overlay.
+        // Other pages refresh on entry; keep these existing controls alive in place.
+        ui.currency?.RefreshFromSave();
+        UpdateTabs();
+        RefreshNexusResourceLine();
     }
 
     void OpenAlchemyFromResearch()
