@@ -89,8 +89,7 @@ public sealed partial class MemorialHallView : MonoBehaviour
             GameText.Arg("class",GameText.LocalizeLiteral(selected.heroClass)),GameText.Arg("floor",selected.floor),GameText.Arg("day",selected.campaignDay>0?selected.campaignDay.ToString():"—"),
             GameText.Arg("team",selected.teamName),GameText.Arg("date",date))+"\n\n"+
             (selected.legacyRecord?selected.causeText:GameText.Get(MortalityRules.CauseKey(selected.cause)))+"\n\n"+
-            GameText.Get("memorial.relic."+selected.relicId+".name")+"\n"+
-            GameText.Get("memorial.relic."+selected.relicId+".description",GameText.Arg("name",selected.name));
+            ComposedKeepsakeRules.Name(selected)+"\n"+ComposedKeepsakeRules.Description(selected);
         int itemCount=(selected.equipment?.Count??0)+(selected.cargo?.Count??0);
         if(selected.consumables!=null)foreach(var dose in selected.consumables)if(dose!=null)itemCount+=dose.quantity;
         if(itemCount>0)
@@ -125,8 +124,7 @@ public sealed partial class MemorialHallView : MonoBehaviour
         if(selected==null || !MemorialRules.HasHall(save))return;
         MemorialRules.Tribute(save,selected.id);
         tributeText.text=GameText.Get("memorial.tributeText",GameText.Arg("name",selected.name),
-            GameText.Arg("relic",GameText.Get("memorial.relic."+selected.relicId+".name")))+"\n\n"+
-            GameText.Get("memorial.relic."+selected.relicId+".description",GameText.Arg("name",selected.name));
+            GameText.Arg("relic",ComposedKeepsakeRules.Name(selected)))+"\n\n"+ComposedKeepsakeRules.Description(selected);
         tributePanel.SetActive(true);tributePanel.transform.SetAsLastSibling();GameSaveService.Save();
         GameEventBus.Publish(new MemorialTributeStarted(selected.heroId,selected.relicId));
     }

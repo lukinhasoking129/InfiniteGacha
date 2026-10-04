@@ -148,6 +148,9 @@ public sealed class CombatUnit
     public string refusedTargetId;
     public float nextKillingRefusalNotice;
     public int composureLevel, painResistanceLevel;
+    public ComposedSkillEffect composedAbility;
+    public int composedAbilityLevel;
+    // Keep feat last: its frozen v056 checksum projection derives the trailing fragment.
     public CombatFeatSnapshot feat;
 }
 
@@ -308,7 +311,8 @@ public static partial class MissionSimulation
             HeroSkillInstance activeSkill = HeroSkillRules.UsableActiveSkill(hero);
             HeroSkillInstance berserkSkill = hero.abilities == null ? null : hero.abilities.Find(skill => skill != null &&
                 (string.Equals(skill.displayName, "Berserk", StringComparison.CurrentCultureIgnoreCase) ||
-                 string.Equals(skill.displayName, "Fúria de Sobrevivência", StringComparison.CurrentCultureIgnoreCase)));
+                 string.Equals(skill.displayName, "Fúria de Sobrevivência", StringComparison.CurrentCultureIgnoreCase) ||
+                 hero.compositionVersion > 0 && skill.durationSeconds > 0 && skill.assimilatedAbilityNames != null && skill.assimilatedAbilityNames.Exists(n=>n=="Berserk"||n=="Fúria de Sobrevivência")));
             EquipmentInstance mainEquipment = save == null ? null : EquipmentGachaRules.Find(save, hero.equippedMainHandId);
             EquipmentInstance armorEquipment = save == null ? null : EquipmentGachaRules.Find(save, hero.equippedArmorId);
             EquipmentInstance storedSecondary = save == null ? null : EquipmentGachaRules.Find(save, hero.storedSecondaryWeaponId);
@@ -351,6 +355,9 @@ public static partial class MissionSimulation
                 abilityResource = activeSkill == null ? SkillResourceType.Passive : activeSkill.resourceType,
                 abilityManaCost = activeSkill == null ? 0 : Math.Max(0, activeSkill.manaCost),
                 abilityCooldownSeconds = activeSkill == null ? 8f : Math.Max(2f, activeSkill.cooldownSeconds),
+                composedAbility = activeSkill != null && activeSkill.composition != null && activeSkill.composition.version > 0 ?
+                    UnityEngine.JsonUtility.FromJson<ComposedSkillEffect>(UnityEngine.JsonUtility.ToJson(activeSkill.composition)) : null,
+                composedAbilityLevel = activeSkill != null && activeSkill.composition != null && activeSkill.composition.version > 0 ? activeSkill.level : 0,
                 armor = hero.armor, gender = hero.gender, race = hero.race, level = Math.Max(1, hero.level),
                 starGrade = hero.starGrade, visualSeed = hero.visualSeed, awakeningLevel = hero.awakeningLevel,
                 mentalState = hero.mentalState, mentalPenaltyPercent = hero.mentalPenaltyPercent,

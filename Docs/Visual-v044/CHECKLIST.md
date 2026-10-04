@@ -389,3 +389,14 @@ tela azul. Goldens/replays/save são tratados pelas regras versionadas.
   exercitada sem GPU; não altera malhas, shaders ou arte protegidos.
 - [pendente] Capturas do layout/raycast e aceite visual: gráficos continuam
   suspensos pelo dono. Estado final em `../0.73.0/CHECKLIST.md`.
+
+## Adendo v0.74.0 — variedade por composição (04/10/2026)
+
+- [validado] Perfil modular já componível medido por parâmetros, sem tocar
+  em malhas/shaders/cores/rig dos caminhos protegidos. Isso não é arte nova.
+- [parcial] Perfis/textos usam a descrição modular; tons raciais finais
+  aguardam API do responsável. Pedido em Requests/compositional-profile-v074.
+- [pendente] Capturas e teste de comprimento de nomes/textos compostos em
+  cards/fichas/HUD; gráficos continuam suspensos pelo dono.
+- [pendente] Avaliação perceptual de silhuetas e P03/mobile. Relatório
+  numérico em `../0.74.0/REPETICAO.md` não substitui essas validações.

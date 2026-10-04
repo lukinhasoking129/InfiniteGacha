@@ -297,6 +297,7 @@ public static class HeroSkillRules
     public static bool HasAbility(HeroInstance hero, string name)
     {
         Ensure(hero);
+        if (hero != null && hero.compositionVersion > 0) return HasLearned(hero,name);
         return Has(hero, name);
     }
 
@@ -372,6 +373,13 @@ public static class HeroSkillRules
             description = selfDevelopment ? DescriptionFor(developedName, receiver.role, false) : source.description,
             activeCombat = !selfDevelopment && source.activeCombat
         };
+        if (!selfDevelopment && source.composition != null && source.composition.version > 0)
+        {
+            inherited.composition = UnityEngine.JsonUtility.FromJson<ComposedSkillEffect>(UnityEngine.JsonUtility.ToJson(source.composition));
+            inherited.fusionDepth = source.fusionDepth; inherited.fusionSignature = source.fusionSignature;
+            inherited.assimilatedAbilityNames = new List<string>(source.assimilatedAbilityNames);
+            inherited.resourceType = source.resourceType; inherited.manaCost = source.manaCost; inherited.cooldownSeconds = source.cooldownSeconds;
+        }
         receiver.abilities.Add(inherited);
         if (!receiver.skills.Contains(inherited.displayName)) receiver.skills.Add(inherited.displayName);
         if (!string.IsNullOrWhiteSpace(tendency) && !receiver.synthesisTendencies.Contains(tendency))
@@ -455,11 +463,11 @@ public static class HeroSkillRules
         {
             if (text.Length > 0) text.AppendLine();
             int level = effective ? MentalStateRules.Apply(hero, skill.level) : skill.level;
-            text.Append("• ").Append(skill.displayName).Append(" (Nvl. ").Append(Math.Max(1, level)).Append(')');
+            text.Append("• ").Append(skill.composition != null && skill.composition.version > 0 ? ComposedSkillRules.Name(skill.composition,false) : skill.displayName).Append(" (Nvl. ").Append(Math.Max(1, level)).Append(')');
             if (!string.IsNullOrWhiteSpace(skill.developmentTendency))
                 text.AppendLine().Append("  ").Append(skill.developmentTendency);
             if (!string.IsNullOrWhiteSpace(skill.description))
-                text.AppendLine().Append("  ").Append(ResourceTag(skill)).Append(' ').Append(skill.description);
+                text.AppendLine().Append("  ").Append(ResourceTag(skill)).Append(' ').Append(skill.composition != null && skill.composition.version > 0 ? ComposedSkillRules.Describe(skill,false) : skill.description);
         }
         return text.Length == 0 ? "Nenhuma" : text.ToString();
     }
@@ -495,6 +503,7 @@ public static class HeroSkillRules
     static void ConfigureResource(HeroInstance hero, HeroSkillInstance skill)
     {
         if (skill == null) return;
+        if (skill.composition != null && skill.composition.version > 0) return;
         if (!skill.activeCombat)
         {
             skill.resourceType = SkillResourceType.Passive;
@@ -513,6 +522,7 @@ public static class HeroSkillRules
     static void ConfigureTimedEffect(HeroSkillInstance skill)
     {
         if (skill == null) return;
+        if (skill.composition != null && skill.composition.version > 0) return;
         string value = (skill.displayName ?? "").ToLowerInvariant();
         if (value.Contains("berserk") || value.Contains("fúria de sobrevivência"))
         {
@@ -764,6 +774,11 @@ public static class HeroSkillRules
         {
             if (skill == null || skill.activeCombat || string.IsNullOrWhiteSpace(skill.displayName)) continue;
             int level = Math.Max(1, skill.level);
+            if (skill.composition != null && skill.composition.version > 0)
+            {
+                if (ComposedSkillRules.Requirements(skill.composition,hero.weapon,hero.offHandWeapon)) ComposedSkillRules.Apply(skill.composition,level,ref stats);
+                continue;
+            }
             string value = skill.displayName.ToLowerInvariant();
             bool weaponMatch =
                 equipped == WeaponFamily.Sword && (value.Contains("esgrima") || value.Contains("espada")) ||

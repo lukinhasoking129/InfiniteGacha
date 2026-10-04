@@ -250,6 +250,7 @@ public sealed partial class NexusNavigationUI
         if (craftingRequest.mode == CraftingMode.Automatic)
         {
             EquipmentCraftingRules.TryAutomatic(GameSaveService.Current, craftingRequest, out EquipmentCraftingResult result);
+            ComposedKeepsakeRules.InstallCraftResult(result,GameSaveService.Current);
             GameSaveService.Save();
             craftingMessage.text = result == null ? "A tentativa não pôde ser resolvida." : result.message;
             RefreshCraftingAfterResult();
@@ -402,6 +403,7 @@ public sealed partial class NexusNavigationUI
         float performance = craftingSession.timeLimit <= 0 ? 0f : Mathf.Clamp01((craftingDeadline - Time.unscaledTime) / craftingSession.timeLimit);
         EquipmentCraftingResult result = EquipmentCraftingRules.CompleteManual(GameSaveService.Current, craftingSession,
             craftingProgress, completed, perfect, performance);
+        ComposedKeepsakeRules.InstallCraftResult(result,GameSaveService.Current);
         GameSaveService.Save();
         craftingMinigamePanel.SetActive(false);
         craftingMessage.text = result.message;

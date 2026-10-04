@@ -113,3 +113,25 @@ Reproduções, hipóteses e CSVs: `Docs/Economy/SIMULACAO.md`.
   estáticas não equivalem a aprovação de animação prolongada.
 - **P2 — hardware:** medir build no hardware-alvo P03 e em Android/iOS reais;
   cobertura modular/triângulos locais não certificam FPS nem termal.
+
+## v0.74.0 — limites de composição e dívida identificada
+
+- **P1 — checksums históricos:** todos os 20 replays pessoais comparados
+  já divergiam dos checksums gravados antes da v074, embora reproduzam o
+  mesmo hash antes/depois. Auditar versões originais, projeção de checksum
+  e migração de snapshots numa tarefa própria, sem apagar histórico.
+- **P1 — aceite visual:** capturas/PT-EN/pseudo-loc e limites de nome em
+  cards/HUD; testar 20–50 heróis de raças/coortes variadas após liberação
+  dos gráficos. Não houve captura, aprovação de silhueta ou FPS aqui.
+- **P2 — cor racial:** exposição do perfil realmente usado pelo factory
+  para descrição/QA; pedido ao responsável em Requests. Nenhuma edição
+  de caminho protegido foi feita para contornar essa propriedade.
+- **P2 — equivalência de habilidades:** 256 nomes por mesmo par não são
+  256 ações inéditas. Playtest do payload limitado e diversidade mecânica
+  futura por efeitos já aprovados. Não aumentar o poder para ocultar repetição.
+- **P2 — conteúdo autoral:** cenas/arcos, atividades de residentes e objetos
+  3D de relíquias continuam finitos. Expandir com arte/licença e efeitos
+  reais em tarefa separada, não por sinônimos ou modelos imaginários.
+- **P2 — tradução:** revisão humana das 175 chaves de composição e leitura
+  de nomes/personas/técnicas geradas; QA linguístico fonético não realizado
+  por linguista. CSV específico em Localization.

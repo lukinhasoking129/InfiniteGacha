@@ -38,6 +38,7 @@ public static class SkillCombinationRules
     {
         message = "";
         if (hero == null || hero.abilities == null || hero.abilities.Count < 2) return false;
+        if (hero.compositionVersion > 0) return ComposedSkillRules.TryCombine(hero,out message);
         foreach (SkillCombinationRecipe recipe in recipes)
         {
             HeroSkillInstance first = FindTagged(hero, recipe.firstTag);
@@ -109,7 +110,7 @@ public static class SkillCombinationRules
             !Opposed(Tags(first), Tags(second));
     }
 
-    static bool Compatible(HashSet<string> first, HashSet<string> second)
+    internal static bool Compatible(HashSet<string> first, HashSet<string> second)
     {
         if (Opposed(first, second)) return false;
         foreach (string tag in first) if (second.Contains(tag)) return true;
@@ -118,7 +119,7 @@ public static class SkillCombinationRules
         return false;
     }
 
-    static bool Opposed(HashSet<string> first, HashSet<string> second)
+    internal static bool Opposed(HashSet<string> first, HashSet<string> second)
     {
         foreach (string[] pair in Oppositions)
             if (first.Contains(pair[0]) && second.Contains(pair[1]) || first.Contains(pair[1]) && second.Contains(pair[0])) return true;
@@ -163,10 +164,11 @@ public static class SkillCombinationRules
         return null;
     }
 
-    static HashSet<string> Tags(HeroSkillInstance skill)
+    public static HashSet<string> Tags(HeroSkillInstance skill)
     {
         var tags = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
         if (skill == null) return tags;
+        if (skill.composition != null && skill.composition.version > 0) { tags.UnionWith(skill.composition.tags); return tags; }
         string value = ((skill.displayName ?? "") + " " + (skill.category ?? "") + " " +
             (skill.lineage ?? "") + " " + (skill.description ?? "")).ToLowerInvariant();
         foreach (SkillTagTerms entry in tagTerms)

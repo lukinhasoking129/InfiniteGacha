@@ -125,7 +125,7 @@ public sealed class ProceduralHeroGenerator
         this.random = random ?? throw new ArgumentNullException(nameof(random));
     }
 
-    public HeroInstance Generate(CharacterData definition, int sequence, SummonTier summonTier = SummonTier.Standard)
+    public HeroInstance Generate(CharacterData definition, int sequence, SummonTier summonTier = SummonTier.Standard, bool compose = false)
     {
         if (definition == null)
             throw new ArgumentNullException(nameof(definition));
@@ -191,6 +191,7 @@ public sealed class ProceduralHeroGenerator
         hero.currentHealth = hero.maxHealth;
         hero.BindDefinition(definition);
         WorldIdentityRules.ResolveProcedural(GameSaveService.Current, hero);
+        if (compose) ComposedIdentityRules.Install(hero,GameSaveService.Current);
         return hero;
     }
 
@@ -222,6 +223,7 @@ public sealed class ProceduralHeroGenerator
     public void AvoidRepeatedName(HeroInstance hero, IList<HeroInstance> roster, int sequence)
     {
         if (hero == null || roster == null) return;
+        if (hero.compositionVersion > 0) { ComposedIdentityRules.AvoidRepeatedName(hero,roster,GameSaveService.Current.worldSeed); return; }
         if (!string.IsNullOrEmpty(hero.worldCultureId)) { WorldIdentityRules.AvoidRepeatedName(hero,roster); return; }
         string[] pool = hero.gender == HeroGender.Feminino ? FemaleNames :
             hero.gender == HeroGender.Masculino ? MaleNames : NeutralNames;

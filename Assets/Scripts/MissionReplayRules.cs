@@ -268,6 +268,7 @@ public static class MissionReplayRules
     {
         if (run == null) return 0;
         string json = JsonUtility.ToJson(run);
+        json = MissionSimulation.LegacyCompositionJson(json);
         if (run.dungeon == null || run.dungeon.version <= 0)
             json = json.Replace(",\"dungeon\":null", "")
                 .Replace(",\"dungeon\":{\"version\":0,\"rotationKey\":0,\"weekly\":false}", "");

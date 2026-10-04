@@ -25,6 +25,7 @@ public sealed class EquipmentInstance
     public int resistanceBonus;
     public int agilityBonus;
     public int appearanceSeed;
+    public int compositionVersion;
     public string origin;
     public string material;
     public string condition;
@@ -62,7 +63,7 @@ public static class EquipmentGachaRules
     public static int EpicPity => HighRankPity;
     public static EquipmentRank MaxGachaRank => (EquipmentRank)BalanceCatalog.Economy.equipmentMaxGachaRank;
 
-    public static bool Pull(GameSaveData save, int count, out List<EquipmentInstance> results, out string message)
+    public static bool Pull(GameSaveData save, int count, out List<EquipmentInstance> results, out string message, bool compose = false)
     {
         results = new List<EquipmentInstance>();
         if (save == null || count <= 0) { message = "Invocação de equipamento inválida."; return false; }
@@ -79,6 +80,7 @@ public static class EquipmentGachaRules
             EquipmentRank rank = RollRank(random, minimumRank);
             EquipmentRankModifier modifier = RollModifier(random);
             EquipmentInstance item = CreateItem(random, save.totalEquipmentPulls + i + 1, rank, modifier);
+            if (compose) ComposedKeepsakeRules.InstallEquipment(item,save);
             results.Add(item);
             save.equipmentInventory.Add(item);
             rolledEOrBetter |= rank >= EquipmentRank.E;
@@ -509,7 +511,7 @@ public static class EquipmentGachaRules
     public static EquipmentInstance CreateCraftedItem(GameSaveData save, EquipmentKind kind, HeroWeapon weapon,
         HeroArmor armor, EquipmentRank rank, EquipmentRankModifier modifier, int seed, string artisan, string quality,
         RankedMaterialKind primaryMaterial = RankedMaterialKind.IronOre,
-        RankedMaterialKind secondaryMaterial = RankedMaterialKind.Leather)
+        RankedMaterialKind secondaryMaterial = RankedMaterialKind.Leather, bool compose = false)
     {
         if (save == null) return null;
         EnsureCollections(save);
@@ -546,6 +548,7 @@ public static class EquipmentGachaRules
             (string.IsNullOrWhiteSpace(item.specialEffectDescription) ? "" : " Efeito especial: " + item.specialEffectDescription);
         save.equipmentInventory.Add(item);
         save.recentEquipmentIds.Clear();
+        if (compose) ComposedKeepsakeRules.InstallEquipment(item,save);
         save.recentEquipmentIds.Add(item.instanceId);
         return item;
     }
@@ -599,6 +602,7 @@ public static class EquipmentGachaRules
             origin = "Trazido através do Portal junto de " + hero.displayName
         };
         EnsureBaseBonuses(item); EnsurePresentation(item); EnsureCondition(item); EnsureSpecialEffect(item, false);
+        if (hero.compositionVersion > 0) ComposedKeepsakeRules.InstallEquipment(item,save);
         save.equipmentInventory.Add(item);
         return item;
     }

@@ -16,6 +16,7 @@ public static class MemorialRelicRules
         record.relicSeed = seed; record.relicId = id;
         record.relicName = GameText.GetSource("memorial.relic." + id + ".name");
         record.relicDescription = GameText.GetSource("memorial.relic." + id + ".description", GameText.Arg("name", hero.displayName));
+        ComposedKeepsakeRules.Install(record,hero);
     }
     static bool Has(HeroInstance hero, HeroAptitudeType type) => hero.aptitudes != null && hero.aptitudes.Exists(a => a != null && a.type == type);
 }

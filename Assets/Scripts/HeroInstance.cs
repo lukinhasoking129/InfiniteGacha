@@ -203,6 +203,7 @@ public sealed class HeroSkillInstance
     // change when an old save is migrated or its list is reordered, whereas
     // the learned discipline must never be generated a second time.
     public List<string> assimilatedAbilityNames = new List<string>();
+    public ComposedSkillEffect composition;
 }
 
 /// <summary>
@@ -215,6 +216,9 @@ public sealed class HeroInstance
     public string instanceId;
     public string sourceCharacterId;
     public string worldCultureId, namedRoleId;
+    // Zero is the immutable legacy cohort. Installed only when a new person is generated.
+    public int compositionVersion;
+    public ComposedPersonality composedPersonality;
 
     public string displayName;
     public string origin;

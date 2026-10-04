@@ -34,15 +34,15 @@ public static class TowerChallengeRules
     {
         Upgrade(save);
         if (save.towerChallenges.floor20Boss == null)
-            save.towerChallenges.floor20Boss = GenerateBoss(save.worldSeed);
+            save.towerChallenges.floor20Boss = GenerateBoss(save.worldSeed,save.worldIdentity?.generatorVersion>=2);
         return save.towerChallenges.floor20Boss;
     }
-    public static UniqueBossDefinition GenerateBoss(int worldSeed)
+    public static UniqueBossDefinition GenerateBoss(int worldSeed,bool compose=false)
     {
         var data = TowerChallengeContent.Data;
         int seed = unchecked(worldSeed ^ 0x2058B055);
         var random = new DeterministicRandom(seed);
-        return new UniqueBossDefinition
+        var boss=new UniqueBossDefinition
         {
             seed = seed,
             name = data.bossPrefixes[random.Range(0, data.bossPrefixes.Length)] + ", " + data.bossEpithets[random.Range(0, data.bossEpithets.Length)],
@@ -53,6 +53,8 @@ public static class TowerChallengeRules
             attack = random.Range(data.bossAttackMin, data.bossAttackMax + 1), defense = data.bossDefense,
             visualSeed = random.Range(1, int.MaxValue), level = 25
         };
+        if(compose)boss.name=ComposedIdentityRules.BossName(seed,boss.name.Substring(boss.name.IndexOf(", ",StringComparison.Ordinal)+2));
+        return boss;
     }
     public static string AccountGrade(int floor) => GameText.Get(floor < 20 ? "tower58.grade.beginner" : "tower58.grade.intermediate");
     public static bool CanDeploy(MissionRun run, int teamIndex)

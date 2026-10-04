@@ -45,7 +45,7 @@ public static class CampaignEventText
         int floor = run == null ? save == null ? 0 : save.highestTowerFloor : run.floor;
         if (persisted == previousInput && save == previousSave && run == previousRun && GameText.Locale == previousLocale &&
             previousWorld == save?.worldIdentity && previousWorldName == save?.worldName && previousFloor == floor) return previousOutput;
-        previousOutput = Resolve(save, run, persisted, 0);
+        previousOutput = ComposedEventText.Present(save,run,persisted,Resolve(save, run, persisted, 0));
         previousInput = persisted; previousSave = save; previousRun = run; previousLocale = GameText.Locale;
         previousWorld = save?.worldIdentity; previousWorldName = save?.worldName; previousFloor = floor;
         return previousOutput;

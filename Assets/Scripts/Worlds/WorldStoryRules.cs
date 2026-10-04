@@ -11,26 +11,28 @@ public readonly struct StoryLinePresented
 /// Dialogue choices are explicit domain commands, never event-listener side effects.
 public static class WorldStoryRules
 {
-    static readonly System.Collections.Generic.Dictionary<int,WorldIdentity> MissionWorlds = new System.Collections.Generic.Dictionary<int,WorldIdentity>();
+    static readonly System.Collections.Generic.Dictionary<string,WorldIdentity> MissionWorlds = new System.Collections.Generic.Dictionary<string,WorldIdentity>();
+    static string WorldKey(WorldIdentity world) => (world.generatorVersion >= 2 ? "world-v2/" : "world-v1/")+world.seed.ToString(System.Globalization.CultureInfo.InvariantCulture);
     public static void BindMission(GameSaveData save,MissionRun run)
     {
         if (!WorldIdentityRules.IsGenerated(save)) return;
-        MissionWorlds[save.worldSeed]=save.worldIdentity;
+        MissionWorlds[WorldKey(save.worldIdentity)]=save.worldIdentity;
         // Existing serialized field carries version/seed; no replay schema change.
-        run.specialMissionId="world-v1/"+save.worldSeed.ToString(System.Globalization.CultureInfo.InvariantCulture)+"/"+run.specialMissionId;
+        run.specialMissionId=WorldKey(save.worldIdentity)+"/"+run.specialMissionId;
     }
     public static WorldIdentity MissionIdentity(string id)
     {
-        if (id==null || !id.StartsWith("world-v1/",StringComparison.Ordinal)) return null;
+        if (id==null || !(id.StartsWith("world-v1/",StringComparison.Ordinal)||id.StartsWith("world-v2/",StringComparison.Ordinal))) return null;
         int end=id.IndexOf('/',9);
         if (end<0 || !int.TryParse(id.Substring(9,end-9),System.Globalization.NumberStyles.Integer,System.Globalization.CultureInfo.InvariantCulture,out int seed)) return null;
-        if (!MissionWorlds.TryGetValue(seed,out var world)) { world=WorldIdentityRules.Generate(seed); MissionWorlds.Add(seed,world); }
+        string key=id.Substring(0,end);
+        if (!MissionWorlds.TryGetValue(key,out var world)) { world=WorldIdentityRules.Generate(seed,id.StartsWith("world-v2/",StringComparison.Ordinal)); MissionWorlds.Add(key,world); }
         return world;
     }
     public static void Upgrade(GameSaveData save)
     {
         if (!WorldIdentityRules.IsGenerated(save) || save.story == null || save.story.schemaVersion != 1) return;
-        MissionWorlds[save.worldSeed]=save.worldIdentity;
+        MissionWorlds[WorldKey(save.worldIdentity)]=save.worldIdentity;
         var state = save.story;
         if (state.completed == null) state.completed = new System.Collections.Generic.List<string>();
         if (state.log == null) state.log = new System.Collections.Generic.List<StoryLogEntry>();

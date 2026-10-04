@@ -161,7 +161,7 @@ public static class GameSaveService
         };
         RankedMaterialRules.InitializeNewGame(save);
         WorldGenerationRules.UpgradeSave(save);
-        if (ProductionInitialization) WorldIdentityRules.InitializeNew(save);
+        if (ProductionInitialization) WorldIdentityRules.InitializeNew(save, true);
         NexusBaseRules.InitializeNewLayout(save);
         if (ProductionInitialization)
         {

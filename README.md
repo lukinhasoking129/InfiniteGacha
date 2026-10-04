@@ -1,4 +1,16 @@
-# Pick Me Up Infinite Gacha — v0.73.0
+# Pick Me Up Infinite Gacha — v0.74.0
+
+v0.74.0 amplia nomes, personalidades, mundos, fusões, relíquias e textos
+por composição determinística/versionada. Não renomeia conteúdo persistido,
+não modifica gacha/custos/RNG e mantém save schema 46. Aparência modular
+existente é reaproveitada, sem arte nova ou edição de caminhos protegidos.
+Inventário/tetos e colisões medidas: `Docs/0.74.0/LEVANTAMENTO.md`,
+`Docs/0.74.0/REPETICAO.md` e CSVs. Limites e cinco passos no CHECKLIST;
+regressão/build em TESTES. `RELEASE_NOTES-v0.74.0.md`.
+Runner: `Tools/ValidateComposition.ps1 -FullSuite -BuildWindows`.
+Gráficos continuam suspensos; Android/iOS não validados em dispositivo.
+
+## Histórico recente
 
 v0.73.0 formaliza ligação principal–anexo/anexo–anexo por borda e reserva
 o conjunto completo de anexos + footprint fundido na auto-colocação.
@@ -8,8 +20,6 @@ Regras, testes e limitações em `Docs/0.73.0/REGRAS-FUSAO.md`,
 `Docs/0.73.0/CHECKLIST.md` e `RELEASE_NOTES-v0.73.0.md`.
 Runner guardado: `Tools/ValidateFusionPlacement.ps1 -FullSuite -BuildWindows`.
 Capturas continuam pendentes enquanto os testes gráficos estão suspensos.
-
-## Histórico recente
 
 v0.72.0 implementa jardins/relevo externo, piso com a técnica P22 das arenas
 e muralha própria em cada seção. Rotinas ganham bancos, fila da Cafeteria e

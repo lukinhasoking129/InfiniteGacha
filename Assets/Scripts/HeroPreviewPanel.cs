@@ -490,11 +490,11 @@ public partial class HeroPreviewPanel : MonoBehaviour
         sb.AppendLine("<color=#8D9BB3><b>PERFIL</b></color>");
         sb.AppendLine(ModularCharacterFactory.Supports(data.race,data.weapon,data.offHandWeapon) && ModularCharacterFactory.Definition != null
             ? CharacterVisualProfile.Create(data.visualSeed,data.gender,data.role,data.starGrade).Describe(data.armor) : data.appearance);
-        sb.AppendLine($"{data.background}.");
-        sb.AppendLine($"Objetivo: {data.personalGoal}.");
-        sb.AppendLine($"Hábito: {data.quirk}.");
-        sb.AppendLine($"Medo: {data.fear}.");
-        sb.AppendLine($"Motivação: {data.motivation}.");
+        sb.AppendLine($"{ComposedIdentityRules.Prose(data,"background")}.");
+        sb.AppendLine($"Objetivo: {ComposedIdentityRules.Prose(data,"goal")}.");
+        sb.AppendLine($"Hábito: {ComposedIdentityRules.Prose(data,"habit")}.");
+        sb.AppendLine($"Medo: {ComposedIdentityRules.Prose(data,"fear")}.");
+        sb.AppendLine($"Motivação: {ComposedIdentityRules.Prose(data,"motivation")}.");
         sb.AppendLine($"Confiança no líder: {data.leaderTrust}/100   •   Percepção do Mestre: {data.masterApproval}/100");
         sb.AppendLine($"Última decisão do Mestre: {data.lastMasterDecision}");
         sb.AppendLine($"Aptidões civis: {HeroIdentityRules.AptitudesText(data)}");
@@ -570,7 +570,7 @@ public partial class HeroPreviewPanel : MonoBehaviour
     string BuildDescriptionText(HeroInstance data)
     {
         if (data == null) return "";
-        return $"{data.displayName} {data.background}. Foi invocado de {data.origin}.";
+        return $"{data.displayName} {ComposedIdentityRules.Prose(data,"background")}. Foi invocado de {data.origin}.";
     }
 
     string BuildDebugLog(HeroInstance d)

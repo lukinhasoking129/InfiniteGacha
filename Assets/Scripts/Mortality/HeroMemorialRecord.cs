@@ -17,6 +17,8 @@ public sealed class HeroMemorialRecord
     public HeroInstance appearanceSnapshot;
     public string relicId, relicName, relicDescription;
     public int relicSeed;
+    public int relicCompositionVersion;
+    public string relicWord,relicMark,relicMemory,relicPromise;
     public string survivingCarrierId;
     public MemorialEquipmentState equipmentState;
     public List<EquipmentInstance> equipment = new List<EquipmentInstance>();

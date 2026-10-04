@@ -153,7 +153,7 @@ public static partial class MissionSimulation
         attacker.attackCooldown = attacker.attackInterval;
     }
 
-    static void UseSkill(MissionRun run, CombatUnit caster, CombatUnit target)
+    static void ExecuteSkill(MissionRun run, CombatUnit caster, CombatUnit target)
     {
         float manaCost = caster.abilityResource == SkillResourceType.Mana ? Math.Max(1, caster.abilityManaCost) : 0f;
         if (caster.skillCooldown > 0 || !caster.hasAbility || caster.mana < manaCost || !caster.enemy && caster.energy < 10f) return;
@@ -161,7 +161,7 @@ public static partial class MissionSimulation
         {
             CombatUnit patient = null;
             foreach (CombatUnit hero in run.heroes)
-                if (hero.hp > 0 && hero.hp < hero.maxHp && Distance(caster, hero) <= 6 &&
+                if (hero.hp > 0 && hero.hp < hero.maxHp && Distance(caster, hero) <= 6 + (caster.composedAbility?.version>0?caster.composedAbility.range:0) &&
                     (patient == null || (float)hero.hp / hero.maxHp < (float)patient.hp / patient.maxHp)) patient = hero;
             if (patient == null) return;
             int healing = 15 + caster.focus;
@@ -174,13 +174,16 @@ public static partial class MissionSimulation
         }
         else if (caster.role == HeroRole.Guardian)
         {
-            if (target == null || Distance(caster, target) > 4) return;
-            foreach (CombatUnit hero in run.heroes) if (hero.hp > 0 && Distance(caster, hero) <= 4) hero.guardTime = 4;
+            float guardRange=4+(caster.composedAbility?.version>0?caster.composedAbility.range:0);
+            if (target == null || Distance(caster, target) > guardRange) return;
+            foreach (CombatUnit hero in run.heroes) if (hero.hp > 0 && Distance(caster, hero) <= guardRange) hero.guardTime = 4+
+                (caster.composedAbility != null && caster.composedAbility.version > 0 ? Math.Min(2,caster.composedAbility.defense*.25f) : 0);
             run.lastEvent = CampaignEventText.Source("guardSkill", null, null, GameText.Arg("hero", caster.name));
         }
         else
         {
             float range = caster.role == HeroRole.Ranger || caster.role == HeroRole.Arcanist ? 7 : 2.8f;
+            if (caster.composedAbility != null && caster.composedAbility.version > 0) range += caster.composedAbility.range;
             if (target == null || target.hp <= 0 || Distance(caster, target) > range) return;
             int damage = caster.attack * 2 + caster.focus / 2;
             if (caster.role == HeroRole.Arcanist || caster.role == HeroRole.Vanguard)

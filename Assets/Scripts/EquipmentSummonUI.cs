@@ -99,7 +99,7 @@ public sealed class EquipmentSummonUI : MonoBehaviour
         if(Ceremony!=null&&Ceremony.Busy||confirmation!=null&&confirmation.Busy)return;
         List<EquipmentInstance> results;
         string message;
-        if (!EquipmentGachaRules.Pull(GameSaveService.Current, count, out results, out message))
+        if (!EquipmentGachaRules.Pull(GameSaveService.Current, count, out results, out message, true))
         {
             status.text = message;
             RefreshButtons();

@@ -173,6 +173,8 @@ public static class HeroIdentityRules
     public static string AppearanceFor(HeroInstance hero)
     {
         if (hero == null) return "Aparência não registrada";
+        if (hero.compositionVersion > 0 && ModularCharacterFactory.Supports(hero.race,hero.weapon,hero.offHandWeapon))
+            return WorldGenerationRules.RaceName(hero.race)+". "+CharacterVisualProfile.Create(hero.visualSeed,hero.gender,hero.role,hero.starGrade).Describe(hero.armor);
         var random = new DeterministicRandom(hero.visualSeed == 0 ? 0x13579BDF : hero.visualSeed);
         int skin = random.Range(0, 6);
         int hair = random.Range(0, 8);

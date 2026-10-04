@@ -1165,3 +1165,41 @@ Estas entradas são **proposta — aguardando aprovação do dono**; não consti
 - **Decisão:** manter suspensão de gráficos determinada pelo dono; capturas
   solicitadas ficam pendentes, com runner opt-in. PlayMode sem GPU testa
   entrypoints e confirmação real, não raycast da textura nem aceite visual.
+
+## 04/10/2026 — v0.74.0 Composição de conteúdo
+
+- **Decisão:** dados originais JSON versionados + composição por fonética,
+  grupos/tags e camadas, sem pacote novo. Trilha B de IP continua vigente.
+  Alternativa descartada: ampliar listas de milhares de nomes/pares à mão
+  ou serviço online/LLM em runtime num jogo offline/IL2CPP.
+- **Decisão:** schema do save continua 46; mundo novo usa generatorVersion 2
+  e cada payload tem versão explícita. Não regravar nomes, habilidades,
+  objetos, relíquias, cartas ou snapshots já persistidos. Heróis históricos
+  conservam sua coorte de fusão; novos pulls recebem composição. Defaults
+  antigos dos geradores ficam disponíveis, produção opta pela versão nova.
+  Simuladores testam coortes v1/v2 separadamente e identificam esse fato.
+- **Decisão:** canais DeterministicRandom locais não consomem o RNG da
+  campanha/gacha. As rolagens originais continuam sendo realizadas na mesma
+  ordem. Novas habilidades têm payload limitado com efeito real; nomes
+  diferentes podem compartilhar efeito equivalente, medido separadamente.
+- **Decisão:** fontes de fusão consumidas, oposições sempre bloqueiam,
+  famílias de arma incompatíveis não se unem; profundidade 3 mantida.
+  Alternativa descartada: nome recursivo infinito e bônus sem teto.
+- **Decisão:** taxonomias/receitas/categorias mecânicas e histórias autorais
+  continuam reconhecíveis. Não multiplicar biomas, materiais, classes ou
+  efeitos apenas trocando o rótulo. Papéis nomeados preservam história e
+  identidade canônica de banner; duplicates desses papéis são intencionais.
+- **Decisão:** publicar teto cartesiano e resultado medido, sem confundir
+  os dois. 5.000 saídas por sistema e pares em grupos de 10, budget local
+  de 0,5%; stress de um mesmo par e assinatura mecânica também publicados.
+  Não chamar a amostra de estudo perceptual nem usar IDs como variedade.
+- **Decisão:** manter suspensão de gráficos, watchdog e execução sequencial
+  sem GPU; nenhuma arte protegida editada. Pedido de API de perfil racial
+  em `Docs/Requests/compositional-profile-v074.md`. Sem certificado de FPS,
+  capturas, validação de truncamento ou validação mobile nesta versão.
+- **Decisão:** 20 replays pessoais têm checksum gravado divergente já no
+  checkpoint v073. Comparar simulações antes/depois e registrar defeito
+  preexistente; não apagar/regravar replays para produzir um falso PASS.
+  O comparador compila regras do checkpoint numa DLL fora de Assets, só
+  para diagnóstico Editor read-only; um adaptador JSON registra os DTOs
+  no Unity. Não adiciona reflexão nem DLL externa ao player/IL2CPP.

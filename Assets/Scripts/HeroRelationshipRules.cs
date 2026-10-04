@@ -27,6 +27,8 @@ public static class HeroRelationshipRules
             save.relationshipSequence++;
             string id = "circle_" + save.relationshipSequence.ToString("D4");
             string name = CircleName(random);
+            if(connected.Exists(hero=>hero.compositionVersion>0))name=ComposedIdentityRules.CircleName(name,
+                unchecked(save.worldSeed ^ save.relationshipSequence*104729),connected[0].race);
             int expected = Math.Min(5, connected.Count + random.Range(0, 3));
             foreach (HeroInstance hero in connected)
             {

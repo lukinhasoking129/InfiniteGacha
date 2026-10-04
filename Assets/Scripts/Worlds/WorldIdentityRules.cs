@@ -9,7 +9,7 @@ public static class WorldIdentityRules
     public static int Hash(string text)
     { unchecked { int hash = 17; if (text != null) foreach (char c in text) hash = hash * 31 + c; return hash; } }
 
-    public static WorldIdentity Generate(int seed)
+    public static WorldIdentity Generate(int seed, bool compose = false)
     {
         WorldGenerationDocument data = WorldContent.Generation;
         var rng = new DeterministicRandom(unchecked(seed ^ 0x5717A11));
@@ -33,6 +33,7 @@ public static class WorldIdentityRules
             name = Unique(data.factionPrefixes, data.factionSuffixes, rng, used) };
         world.cityArchetype = rng.Pick(data.cityArchetypes);
         world.kingdomArchetype = rng.Pick(data.kingdomArchetypes);
+        if (compose) ComposedIdentityRules.ComposeWorld(world);
         return world;
     }
     static T Weighted<T>(T[] values, Func<T, int> weight, DeterministicRandom rng)
@@ -52,9 +53,9 @@ public static class WorldIdentityRules
         }
         throw new InvalidOperationException("Insufficient unique world names");
     }
-    public static void InitializeNew(GameSaveData save)
+    public static void InitializeNew(GameSaveData save, bool compose = false)
     {
-        save.worldIdentityVersion = 1; save.worldIdentity = Generate(save.worldSeed);
+        save.worldIdentityVersion = 1; save.worldIdentity = Generate(save.worldSeed, compose);
         save.worldName = save.worldIdentity.worldName; save.worldDifficulty = save.worldIdentity.difficulty;
         save.worldThreat = save.worldIdentity.factions[0].name;
         save.waitingRoomName = save.worldIdentity.worldName;
@@ -90,6 +91,7 @@ public static class WorldIdentityRules
         hero.origin = save.worldIdentity.kingdom + " • " + save.worldIdentity.worldName;
         hero.background = SourceText(save, "world.person.background", hero);
         hero.appearance = HeroIdentityRules.AppearanceFor(hero);
+        if (save.worldIdentity.generatorVersion >= 2) ComposedIdentityRules.Install(hero,save);
     }
     public static string RaceLabel(HeroInstance hero)
     {

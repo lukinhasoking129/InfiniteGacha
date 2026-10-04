@@ -1,0 +1,701 @@
+{
+  "schemaVersion": 1,
+  "locale": "pt-BR",
+  "entries": [
+    {"key":"compose74.pantheon","text":"{base} de {place}"},
+    {"key":"compose74.circle","text":"{base} de {place} — {promise}"},
+    {
+      "key": "compose74.habit",
+      "text": "{habit}; costuma fazer isso {context}, buscando {method}."
+    },
+    {
+      "key": "compose74.fear",
+      "text": "Teme {fear}, sobretudo {context}; tenta lidar com isso por {method}."
+    },
+    {
+      "key": "compose74.goal",
+      "text": "Deseja {goal} por {method}, sem abandonar {reason}."
+    },
+    {
+      "key": "compose74.context.departure",
+      "text": "antes de uma partida"
+    },
+    {
+      "key": "compose74.context.evening",
+      "text": "ao fim do dia"
+    },
+    {
+      "key": "compose74.context.rest",
+      "text": "durante o descanso"
+    },
+    {
+      "key": "compose74.context.meal",
+      "text": "perto das refeições"
+    },
+    {
+      "key": "compose74.context.company",
+      "text": "na presença dos companheiros"
+    },
+    {
+      "key": "compose74.context.uncertainty",
+      "text": "quando os planos são incertos"
+    },
+    {
+      "key": "compose74.context.study",
+      "text": "ao aprender algo novo"
+    },
+    {
+      "key": "compose74.context.return",
+      "text": "depois de uma missão"
+    }
+    ,
+    {
+      "key": "compose74.motivation",
+      "text": "Quer {goal}; procura isso por {method}, movido por {reason}."
+    },
+    {
+      "key": "compose74.background",
+      "text": "Antes da invocação, trabalhava como {profession} em {origin}. {motivation}"
+    },
+    {
+      "key": "compose74.world",
+      "text": "{title} de {place} • {quality}"
+    },
+    {
+      "key": "compose74.faction",
+      "text": "{order} de {place}"
+    },
+    {
+      "key": "compose74.skill.name",
+      "text": "{form} de {concept} • {cadence} {intensity}"
+    },
+    {
+      "key": "compose74.skill.description",
+      "text": "Integra {parents}. Com {equipment}, no nível {level}: ataque +{attack}, defesa +{defense}, foco +{focus}, alcance +{range} m, velocidade +{speed} m/s; intervalo de ataque ×{interval}. As origens foram assimiladas. {resource}"
+    },
+    {
+      "key": "compose74.skill.active",
+      "text": "Ativa: mantém a ação de combate da função; custa {mana} MP e recarrega em {cooldown}s. Ataque reforça ações ofensivas; foco reforça dano ou cura; defesa amplia a duração da proteção do Defensor (até +2s); alcance amplia a área da ação. Cada função usa os modificadores de sua ação. Não concede defesa contínua."
+    },
+    {
+      "key": "compose74.skill.passive",
+      "text": "Passiva permanente enquanto os requisitos de equipamento forem atendidos."
+    },
+    {
+      "key": "compose74.skill.equipment",
+      "text": "as armas das disciplinas nomeadas equipadas (escudo na mão livre quando necessário)"
+    },
+    {
+      "key": "compose74.skill.none",
+      "text": "qualquer arma adequada à função"
+    },
+    {
+      "key": "compose74.skill.combined",
+      "text": "Combinação composicional"
+    },
+    {
+      "key": "compose74.skill.fused",
+      "text": "{first} e {second} foram assimiladas em {result}."
+    },
+    {
+      "key": "compose74.relic.name",
+      "text": "{base} «{word}» • marca de {mark}"
+    },
+    {
+      "key": "compose74.relic.description",
+      "text": "{base} A marca de {mark} recebeu o nome «{word}». Recorda {memory}; preserva a promessa de {promise}."
+    },
+    {
+      "key": "compose74.item.name",
+      "text": "{base} «{word}»"
+    },
+    {
+      "key": "compose74.item.memory",
+      "text": "Registro de {place}: a peça recebeu o nome «{word}» para recordar {memory}. {effect}"
+    },
+    {
+      "key": "compose74.event",
+      "text": "{subject} {verb}, {manner}: {core}"
+    },
+    {
+      "key": "compose74.event.victory",
+      "text": "O grupo cumpriu seu propósito."
+    },
+    {
+      "key": "compose74.event.defeat",
+      "text": "A derrota fica registrada; as perdas são definitivas."
+    },
+    {
+      "key": "compose74.event.discovery",
+      "text": "O achado amplia o que o Mestre sabe."
+    },
+    {
+      "key": "compose74.event.social",
+      "text": "A reação foi registrada; cabe ao Mestre escolher o próximo passo."
+    },
+    {
+      "key": "compose74.event.work",
+      "text": "O resultado do trabalho foi registrado."
+    },
+    {
+      "key": "compose74.event.progress",
+      "text": "O novo progresso pode orientar a preparação."
+    },
+    {
+      "key": "compose74.goal.home",
+      "text": "um lar seguro"
+    },
+    {
+      "key": "compose74.goal.trade",
+      "text": "aperfeiçoar seu ofício"
+    },
+    {
+      "key": "compose74.goal.kin",
+      "text": "reencontrar a família"
+    },
+    {
+      "key": "compose74.goal.promise",
+      "text": "cumprir um compromisso"
+    },
+    {
+      "key": "compose74.goal.knowledge",
+      "text": "compreender este mundo"
+    },
+    {
+      "key": "compose74.goal.freedom",
+      "text": "conquistar autonomia"
+    },
+    {
+      "key": "compose74.goal.safety",
+      "text": "proteger seus companheiros"
+    },
+    {
+      "key": "compose74.goal.legacy",
+      "text": "deixar um legado útil"
+    },
+    {
+      "key": "compose74.method.patience",
+      "text": "paciência"
+    },
+    {
+      "key": "compose74.method.study",
+      "text": "estudo"
+    },
+    {
+      "key": "compose74.method.practice",
+      "text": "prática"
+    },
+    {
+      "key": "compose74.method.cooperation",
+      "text": "cooperação"
+    },
+    {
+      "key": "compose74.method.caution",
+      "text": "cautela"
+    },
+    {
+      "key": "compose74.method.courage",
+      "text": "coragem"
+    },
+    {
+      "key": "compose74.method.discipline",
+      "text": "disciplina"
+    },
+    {
+      "key": "compose74.method.observation",
+      "text": "observação"
+    },
+    {
+      "key": "compose74.reason.loss",
+      "text": "uma perda antiga"
+    },
+    {
+      "key": "compose74.reason.debt",
+      "text": "uma dívida pessoal"
+    },
+    {
+      "key": "compose74.reason.hope",
+      "text": "esperança"
+    },
+    {
+      "key": "compose74.reason.duty",
+      "text": "dever"
+    },
+    {
+      "key": "compose74.reason.curiosity",
+      "text": "curiosidade"
+    },
+    {
+      "key": "compose74.reason.loyalty",
+      "text": "lealdade"
+    },
+    {
+      "key": "compose74.reason.dignity",
+      "text": "dignidade"
+    },
+    {
+      "key": "compose74.reason.change",
+      "text": "vontade de mudar"
+    },
+    {
+      "key": "compose74.title.realm",
+      "text": "Reino"
+    },
+    {
+      "key": "compose74.title.haven",
+      "text": "Refúgio"
+    },
+    {
+      "key": "compose74.title.domain",
+      "text": "Domínio"
+    },
+    {
+      "key": "compose74.title.horizon",
+      "text": "Horizonte"
+    },
+    {
+      "key": "compose74.title.crown",
+      "text": "Coroa"
+    },
+    {
+      "key": "compose74.title.reach",
+      "text": "Confins"
+    },
+    {
+      "key": "compose74.title.havenland",
+      "text": "Terra"
+    },
+    {
+      "key": "compose74.title.march",
+      "text": "Marca"
+    },
+    {
+      "key": "compose74.quality.dawn",
+      "text": "Aurora"
+    },
+    {
+      "key": "compose74.quality.mist",
+      "text": "Brumas"
+    },
+    {
+      "key": "compose74.quality.embers",
+      "text": "Brasas"
+    },
+    {
+      "key": "compose74.quality.tides",
+      "text": "Marés"
+    },
+    {
+      "key": "compose74.quality.stars",
+      "text": "Estrelas"
+    },
+    {
+      "key": "compose74.quality.valleys",
+      "text": "Vales"
+    },
+    {
+      "key": "compose74.quality.beacons",
+      "text": "Faróis"
+    },
+    {
+      "key": "compose74.quality.gardens",
+      "text": "Jardins"
+    },
+    {
+      "key": "compose74.order.watch",
+      "text": "Vigília"
+    },
+    {
+      "key": "compose74.order.league",
+      "text": "Liga"
+    },
+    {
+      "key": "compose74.order.circle",
+      "text": "Círculo"
+    },
+    {
+      "key": "compose74.order.wardens",
+      "text": "Guardiões"
+    },
+    {
+      "key": "compose74.order.envoys",
+      "text": "Emissários"
+    },
+    {
+      "key": "compose74.order.oath",
+      "text": "Juramento"
+    },
+    {
+      "key": "compose74.order.guild",
+      "text": "Guilda"
+    },
+    {
+      "key": "compose74.order.pilgrims",
+      "text": "Peregrinos"
+    },
+    {
+      "key": "compose74.mark.leaf",
+      "text": "folha"
+    },
+    {
+      "key": "compose74.mark.wave",
+      "text": "onda"
+    },
+    {
+      "key": "compose74.mark.sun",
+      "text": "sol"
+    },
+    {
+      "key": "compose74.mark.road",
+      "text": "estrada"
+    },
+    {
+      "key": "compose74.mark.knot",
+      "text": "nó"
+    },
+    {
+      "key": "compose74.mark.bird",
+      "text": "pássaro"
+    },
+    {
+      "key": "compose74.mark.mountain",
+      "text": "montanha"
+    },
+    {
+      "key": "compose74.mark.star",
+      "text": "estrela"
+    },
+    {
+      "key": "compose74.memory.work",
+      "text": "um dia de trabalho"
+    },
+    {
+      "key": "compose74.memory.journey",
+      "text": "a primeira viagem"
+    },
+    {
+      "key": "compose74.memory.friendship",
+      "text": "uma amizade preservada"
+    },
+    {
+      "key": "compose74.memory.promise",
+      "text": "um compromisso antigo"
+    },
+    {
+      "key": "compose74.memory.shelter",
+      "text": "um abrigo compartilhado"
+    },
+    {
+      "key": "compose74.memory.lesson",
+      "text": "uma lição difícil"
+    },
+    {
+      "key": "compose74.memory.return",
+      "text": "a esperança de voltar"
+    },
+    {
+      "key": "compose74.memory.courage",
+      "text": "a coragem de seguir"
+    },
+    {
+      "key": "compose74.promise.remember",
+      "text": "lembrar os ausentes"
+    },
+    {
+      "key": "compose74.promise.share",
+      "text": "compartilhar o aprendido"
+    },
+    {
+      "key": "compose74.promise.protect",
+      "text": "proteger quem ficou"
+    },
+    {
+      "key": "compose74.promise.finish",
+      "text": "terminar o trabalho"
+    },
+    {
+      "key": "compose74.promise.return",
+      "text": "voltar ao lar"
+    },
+    {
+      "key": "compose74.promise.listen",
+      "text": "escutar os companheiros"
+    },
+    {
+      "key": "compose74.promise.teach",
+      "text": "ensinar os novatos"
+    },
+    {
+      "key": "compose74.promise.continue",
+      "text": "continuar a jornada"
+    },
+    {
+      "key": "compose74.subject.report",
+      "text": "O relatório"
+    },
+    {
+      "key": "compose74.subject.record",
+      "text": "O registro"
+    },
+    {
+      "key": "compose74.subject.messenger",
+      "text": "A mensagem"
+    },
+    {
+      "key": "compose74.subject.watch",
+      "text": "A observação"
+    },
+    {
+      "key": "compose74.subject.journal",
+      "text": "O diário"
+    },
+    {
+      "key": "compose74.subject.signal",
+      "text": "O comunicado"
+    },
+    {
+      "key": "compose74.subject.dispatch",
+      "text": "O despacho"
+    },
+    {
+      "key": "compose74.subject.notice",
+      "text": "O aviso"
+    },
+    {
+      "key": "compose74.verb.notes",
+      "text": "anota"
+    },
+    {
+      "key": "compose74.verb.confirms",
+      "text": "confirma"
+    },
+    {
+      "key": "compose74.verb.records",
+      "text": "registra"
+    },
+    {
+      "key": "compose74.verb.details",
+      "text": "detalha"
+    },
+    {
+      "key": "compose74.verb.reports",
+      "text": "relata"
+    },
+    {
+      "key": "compose74.verb.announces",
+      "text": "anuncia"
+    },
+    {
+      "key": "compose74.verb.registers",
+      "text": "documenta"
+    },
+    {
+      "key": "compose74.verb.summarizes",
+      "text": "resume"
+    },
+    {
+      "key": "compose74.manner.clear",
+      "text": "com clareza"
+    },
+    {
+      "key": "compose74.manner.brief",
+      "text": "em poucas palavras"
+    },
+    {
+      "key": "compose74.manner.careful",
+      "text": "com cuidado"
+    },
+    {
+      "key": "compose74.manner.direct",
+      "text": "sem rodeios"
+    },
+    {
+      "key": "compose74.manner.precise",
+      "text": "com precisão"
+    },
+    {
+      "key": "compose74.manner.calm",
+      "text": "com serenidade"
+    },
+    {
+      "key": "compose74.manner.timely",
+      "text": "sem demora"
+    },
+    {
+      "key": "compose74.manner.measured",
+      "text": "com ponderação"
+    },
+    {
+      "key": "compose74.form.art",
+      "text": "Arte"
+    },
+    {
+      "key": "compose74.form.stance",
+      "text": "Postura"
+    },
+    {
+      "key": "compose74.form.discipline",
+      "text": "Disciplina"
+    },
+    {
+      "key": "compose74.form.method",
+      "text": "Método"
+    },
+    {
+      "key": "compose74.form.rhythm",
+      "text": "Ritmo"
+    },
+    {
+      "key": "compose74.form.instinct",
+      "text": "Instinto"
+    },
+    {
+      "key": "compose74.form.pattern",
+      "text": "Padrão"
+    },
+    {
+      "key": "compose74.form.technique",
+      "text": "Técnica"
+    },
+    {
+      "key": "compose74.cadence.measured",
+      "text": "ritmo medido"
+    },
+    {
+      "key": "compose74.cadence.quick",
+      "text": "ritmo rápido"
+    },
+    {
+      "key": "compose74.cadence.steady",
+      "text": "ritmo constante"
+    },
+    {
+      "key": "compose74.cadence.flowing",
+      "text": "ritmo fluido"
+    },
+    {
+      "key": "compose74.cadence.deliberate",
+      "text": "ritmo deliberado"
+    },
+    {
+      "key": "compose74.cadence.light",
+      "text": "ritmo leve"
+    },
+    {
+      "key": "compose74.cadence.anchored",
+      "text": "ritmo ancorado"
+    },
+    {
+      "key": "compose74.cadence.balanced",
+      "text": "ritmo equilibrado"
+    },
+    {
+      "key": "compose74.tag.sword",
+      "text": "espada"
+    },
+    {
+      "key": "compose74.tag.shield",
+      "text": "escudo"
+    },
+    {
+      "key": "compose74.tag.spear",
+      "text": "lança"
+    },
+    {
+      "key": "compose74.tag.ranged",
+      "text": "tiro"
+    },
+    {
+      "key": "compose74.tag.staff",
+      "text": "cajado"
+    },
+    {
+      "key": "compose74.tag.impact",
+      "text": "impacto"
+    },
+    {
+      "key": "compose74.tag.axe",
+      "text": "machado"
+    },
+    {
+      "key": "compose74.tag.dagger",
+      "text": "adaga"
+    },
+    {
+      "key": "compose74.tag.precision",
+      "text": "precisão"
+    },
+    {
+      "key": "compose74.tag.scouting",
+      "text": "reconhecimento"
+    },
+    {
+      "key": "compose74.tag.mobility",
+      "text": "mobilidade"
+    },
+    {
+      "key": "compose74.tag.duel",
+      "text": "duelo"
+    },
+    {
+      "key": "compose74.tag.arcane",
+      "text": "arcano"
+    },
+    {
+      "key": "compose74.tag.healing",
+      "text": "socorro"
+    },
+    {
+      "key": "compose74.tag.defense",
+      "text": "defesa"
+    },
+    {
+      "key": "compose74.tag.leadership",
+      "text": "liderança"
+    },
+    {
+      "key": "compose74.tag.tactics",
+      "text": "tática"
+    },
+    {
+      "key": "compose74.tag.vanguard",
+      "text": "avanço"
+    },
+    {
+      "key": "compose74.tag.sanity",
+      "text": "compostura"
+    },
+    {
+      "key": "compose74.tag.pain",
+      "text": "dor"
+    },
+    {
+      "key": "compose74.tag.fury",
+      "text": "fúria"
+    },
+    {
+      "key": "compose74.tag.will",
+      "text": "determinação"
+    },
+    {
+      "key": "compose74.tag.hunting",
+      "text": "caça"
+    },
+    {
+      "key": "compose74.tag.gathering",
+      "text": "coleta"
+    },
+    {
+      "key": "compose74.tag.fire",
+      "text": "fogo"
+    },
+    {
+      "key": "compose74.tag.water",
+      "text": "água"
+    },
+    {
+      "key": "compose74.tag.stealth",
+      "text": "furtividade"
+    }
+  ]
+}

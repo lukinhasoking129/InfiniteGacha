@@ -1,0 +1,2 @@
+PASS 1704
+No GPU used. Collision survey is seeded, not a human perception study.
