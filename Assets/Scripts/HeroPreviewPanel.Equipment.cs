@@ -44,5 +44,8 @@ public partial class HeroPreviewPanel
             enabled ? "items70.compareHint" : "items70.teamRequired");
     }
     public void RefreshEquipmentDetails(string heroId)
-    { if (Visible && currentData != null && currentData.instanceId == heroId) Show(currentData); }
+    {
+        if (Visible && currentData != null && currentData.instanceId == heroId)
+        { bool fromSummon = summonDetails; Show(currentData); summonDetails = fromSummon; }
+    }
 }

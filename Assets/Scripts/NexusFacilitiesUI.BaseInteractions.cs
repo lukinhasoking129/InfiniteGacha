@@ -339,8 +339,7 @@ public sealed partial class NexusNavigationUI
         NexusBuildingDefinition definition = NexusBuildingCatalog.Get(building);
         if (building == null) { OnBaseFeedback("Selecione uma construção para demolir."); return; }
         if (definition != null && definition.mandatory) { OnBaseFeedback(definition.name + " é essencial e não pode ser demolida."); return; }
-        demolitionConfirmPanel.SetActive(true);
-        demolitionConfirmPanel.transform.SetAsLastSibling();
+        UiPopupLayer.Show(demolitionConfirmPanel);
     }
 
     void ConfirmDemolition()

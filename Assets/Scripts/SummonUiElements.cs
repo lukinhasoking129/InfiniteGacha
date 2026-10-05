@@ -44,10 +44,7 @@ public static class SummonUiElements
     public static GameObject Modal(string name, Canvas canvas)
     {
         Image root = Plate(name, canvas.transform, Vector2.zero, Vector2.one, new Color(.006f,.012f,.028f,1));
-        Canvas modal = root.gameObject.AddComponent<Canvas>();
-        modal.overrideSorting = true; modal.sortingOrder = 250;
-        root.gameObject.AddComponent<GraphicRaycaster>();
-        root.transform.SetAsLastSibling();
+        UiPopupLayer.Install(root.gameObject);
         return root.gameObject;
     }
 }

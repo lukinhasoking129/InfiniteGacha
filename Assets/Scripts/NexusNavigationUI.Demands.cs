@@ -33,8 +33,7 @@ public sealed partial class NexusNavigationUI
         HideDemandDetails();
         var modal = Rect("HeroDemandModal", ui.gemsText.GetComponentInParent<Canvas>().transform, .13f, .16f, .87f, .80f);
         demandModal = modal.gameObject;
-        var layer = demandModal.AddComponent<Canvas>(); layer.overrideSorting = true; layer.sortingOrder = 350;
-        demandModal.AddComponent<GraphicRaycaster>();
+        UiPopupLayer.Install(demandModal);
         var backdrop = Rect("Backdrop", modal, 0, 0, 1, 1);
         backdrop.gameObject.AddComponent<Image>().color = new Color(.025f, .035f, .065f, 1);
         AnimeUiPolish.AddVisibleFrame(backdrop, new Color(.95f, .65f, .30f));
@@ -54,8 +53,7 @@ public sealed partial class NexusNavigationUI
         HideDemandDetails();
         var modal = Rect("HeroDemandModal", ui.gemsText.GetComponentInParent<Canvas>().transform, .13f, .12f, .87f, .82f);
         demandModal = modal.gameObject;
-        var layer = demandModal.AddComponent<Canvas>(); layer.overrideSorting = true; layer.sortingOrder = 350;
-        demandModal.AddComponent<GraphicRaycaster>();
+        UiPopupLayer.Install(demandModal);
         Rect("Backdrop", modal, 0, 0, 1, 1).gameObject.AddComponent<Image>().color = new Color(.025f, .035f, .065f, 1);
         Label(modal, "Title", GameText.Get("demand66.teamHelp"), .05f, .84f, .95f, .96f, 22);
         var scroll = RowsScroll(modal, "DemandScroll", .05f, .20f, .95f, .82f, out var content);
@@ -90,7 +88,7 @@ public sealed partial class NexusNavigationUI
                 var building = NexusBaseRules.FindFirst(GameSaveService.Current, NexusBuildingType.TrainingGround);
                 if (building == null) { OnBaseFeedback(GameText.Get("demand66.buildTraining")); break; }
                 trainingBuildingId = building.instanceId; CloseBasePopups();
-                trainingSelectionPanel.SetActive(true); trainingSelectionPanel.transform.SetAsLastSibling(); RefreshTrainingSelection(); break;
+                UiPopupLayer.Show(trainingSelectionPanel); RefreshTrainingSelection(); break;
             case "Rest":
                 int team = party.TeamForHero(hero.instanceId);
                 if (team < 0) { Show(NexusPage.Heroes); break; }

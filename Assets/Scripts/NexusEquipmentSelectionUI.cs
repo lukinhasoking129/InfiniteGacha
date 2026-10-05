@@ -55,8 +55,7 @@ public sealed partial class NexusNavigationUI
             ? GameText.Get("equipment79.storageHint")
             : "Selecione uma peça. Itens usados por outros heróis não aparecem nesta lista.";
         RefreshEquipmentSelection();
-        equipmentSelectionPanel.transform.SetAsLastSibling();
-        equipmentSelectionPanel.SetActive(true);
+        UiPopupLayer.Show(equipmentSelectionPanel);
     }
 
     void HideEquipmentSelection()

@@ -51,7 +51,6 @@ public sealed partial class FtueController
     {
         CloseModal();
         modal = SummonUiElements.Modal(id, canvas);
-        modal.GetComponent<Canvas>().sortingOrder = 400;
         RectTransform safe = SummonUiElements.Rect("Safe", modal.transform, Vector2.zero, Vector2.one);
         safe.gameObject.AddComponent<SafeAreaInset>();
         return safe;

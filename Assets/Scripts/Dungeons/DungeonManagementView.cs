@@ -16,7 +16,7 @@ public sealed partial class DungeonManagementView : MonoBehaviour
     }
     public void Show(GameSaveData s,Action callback,Action<bool> start)
     {save=s;refresh=callback;enter=start;team=s.activePartyIndex;milestone=Math.Max(10,s.highestTowerFloor/10*10);tab=0;
-        gameObject.SetActive(true);transform.SetAsLastSibling();ActiveView=this;GameText.Changed-=Refresh;GameText.Changed+=Refresh;Refresh();}
+        UiPopupLayer.Show(gameObject);ActiveView=this;GameText.Changed-=Refresh;GameText.Changed+=Refresh;Refresh();}
     public void Hide(){GameText.Changed-=Refresh;gameObject.SetActive(false);if(ActiveView==this)ActiveView=null;}
     void OnDestroy(){GameText.Changed-=Refresh;if(ActiveView==this)ActiveView=null;}
     void Commit(bool success,string message){if(success){GameSaveService.Save();refresh?.Invoke();}Refresh();feedback.text=message;}

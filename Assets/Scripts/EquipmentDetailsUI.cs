@@ -14,22 +14,14 @@ public sealed class EquipmentDetailsUI : MonoBehaviour
     EquipmentInstance shownItem;
     Action changed;
     Font font;
-    int? returnSortingOrder;
     public bool Visible=>root!=null&&root.activeInHierarchy;
-    public void ShowFromSummon(EquipmentInstance item)
-    {
-        Canvas modal=root.GetComponent<Canvas>();
-        if(modal==null){modal=root.AddComponent<Canvas>();root.AddComponent<GraphicRaycaster>();}
-        if(!returnSortingOrder.HasValue)returnSortingOrder=modal.sortingOrder;
-        modal.overrideSorting=true;modal.sortingOrder=350;
-        Show(item);
-    }
+    public void ShowFromSummon(EquipmentInstance item) => Show(item);
 
     public void Initialize(Canvas canvas, Font sourceFont, string rootName = "EquipmentDetails", Action onChanged = null)
     {
         font = sourceFont;
         changed = onChanged;
-        RectTransform overlay = Rect(rootName, canvas.transform, 0.015f, 0.02f, 0.985f, 0.985f);
+        RectTransform overlay = Rect(rootName, canvas.transform, 0, 0, 1, 1);
         root = overlay.gameObject;
         Image shade = overlay.gameObject.AddComponent<Image>();
         shade.color = new Color(0.006f, 0.013f, 0.025f, 0.985f);
@@ -64,6 +56,7 @@ public sealed class EquipmentDetailsUI : MonoBehaviour
         maintenanceButton = Button(panel, "MaintainEquipment", "MANUTENÇÃO", 0.60f, 0.045f, 0.78f, 0.12f, MaintainShown);
         rankUpButton = Button(panel, "RankUpEquipment", "SUBIR RANK", 0.80f, 0.045f, 0.965f, 0.12f, RankUpShown);
         root.SetActive(false);
+        UiPopupLayer.Install(root);
     }
 
     public void Show(EquipmentInstance item)
@@ -97,8 +90,7 @@ public sealed class EquipmentDetailsUI : MonoBehaviour
         FeatureAvailabilityUI.Apply(improveButton,"MELHORAR +1",access,usable);
         FeatureAvailabilityUI.Apply(maintenanceButton,"MANUTENÇÃO",access,usable);
         FeatureAvailabilityUI.Apply(rankUpButton,"SUBIR RANK",access,usable);
-        root.transform.SetAsLastSibling();
-        root.SetActive(true);
+        UiPopupLayer.Show(root);
     }
 
     void ImproveShown()
@@ -147,7 +139,6 @@ public sealed class EquipmentDetailsUI : MonoBehaviour
 
     public void Hide()
     {
-        if(returnSortingOrder.HasValue&&root!=null){root.GetComponent<Canvas>().sortingOrder=returnSortingOrder.Value;returnSortingOrder=null;}
         if (root != null) root.SetActive(false);
     }
 

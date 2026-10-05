@@ -673,8 +673,7 @@ public sealed partial class NexusNavigationUI
         RefreshMemorialAccess();
         if (!MemorialRules.HasHall(save))
             deathNoticeText.text += "\n\n" + GameText.Get("lifecycle82.retained");
-        deathNoticePanel.SetActive(true);
-        deathNoticePanel.transform.SetAsLastSibling();
+        UiPopupLayer.Show(deathNoticePanel);
     }
 }
 

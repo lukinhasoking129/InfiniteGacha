@@ -48,8 +48,8 @@ public sealed class NexusCompanionUI : MonoBehaviour
     {
         if (owner.StartupUI.Visible) return;
         CloseHelp(); owner.GetComponent<FtueController>()?.OccludeGuide(true);
-        panel = SummonUiElements.Modal("PersistentGuideHelp", canvas); panel.GetComponent<Canvas>().sortingOrder = 410;
-        panel.GetComponent<Image>().color = new Color(.006f,.012f,.028f,.48f);
+        panel = SummonUiElements.Modal("PersistentGuideHelp", canvas);
+        panel.GetComponent<UiPopupLayer>().Backdrop.color = new Color(.006f,.012f,.028f,.48f);
         var safe = SummonUiElements.Rect("Safe", panel.transform, Vector2.zero, Vector2.one); safe.gameObject.AddComponent<SafeAreaInset>();
         bool touch=GameInput.TouchMode;
         var card = SummonUiElements.Plate("GuideCard", safe, touch?new Vector2(.07f,.045f):new Vector2(.19f,.18f), touch?new Vector2(.93f,.955f):new Vector2(.81f,.85f), new Color(.014f,.038f,.068f,.99f));

@@ -51,7 +51,7 @@ public sealed partial class NexusNavigationUI
             GameText.Arg("item", item == null ? GameText.Get("items70.remove") : item.displayName + " " + item.RankLabel));
         equipmentComparison.text = preview.ComparisonText();
         equipmentChangeWarning.text = GameText.Get(preview.offhandReleased ? "items70.offhandReleased" : "items70.noChangeUntilConfirm");
-        equipmentConfirmation.transform.SetAsLastSibling(); equipmentConfirmation.SetActive(true);
+        UiPopupLayer.Show(equipmentConfirmation);
     }
     void ConfirmEquipmentChange()
     {

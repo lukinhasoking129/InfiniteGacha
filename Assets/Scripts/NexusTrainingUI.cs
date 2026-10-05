@@ -57,8 +57,7 @@ public sealed partial class NexusNavigationUI
         { OnBaseFeedback("Selecione o Campo de Treino."); return; }
         trainingBuildingId = building.instanceId;
         CloseBasePopups();
-        trainingSelectionPanel.SetActive(true);
-        trainingSelectionPanel.transform.SetAsLastSibling();
+        UiPopupLayer.Show(trainingSelectionPanel);
         RefreshTrainingSelection();
     }
 

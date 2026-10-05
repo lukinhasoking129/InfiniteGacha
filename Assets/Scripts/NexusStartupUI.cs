@@ -129,7 +129,8 @@ public sealed partial class NexusStartupUI : MonoBehaviour
         if (inGameSettings) { CloseInGameSettings(); return; }
         root.transform.SetAsLastSibling();
         bool opening = !settingsPanel.activeSelf;
-        Image backdrop = root.GetComponent<Image>();
+        var popupLayer = root.GetComponent<UiPopupLayer>();
+        Image backdrop = popupLayer == null ? root.GetComponent<Image>() : popupLayer.Backdrop;
         if (backdrop != null) backdrop.color = opening ? new Color(0.005f, 0.009f, 0.025f, 1f) :
             new Color(0.005f, 0.009f, 0.025f, 0.34f);
         Transform art = root.transform.Find("__ManhwaScreenArt");
@@ -137,7 +138,7 @@ public sealed partial class NexusStartupUI : MonoBehaviour
         // Settings is a real modal screen. Keeping the title/menu active below
         // it made every caption and button frame show through the panel.
         foreach (Transform child in root.transform)
-            if (child != settingsPanel.transform) child.gameObject.SetActive(!opening);
+            if (child != settingsPanel.transform && child != backdrop?.transform) child.gameObject.SetActive(!opening);
         settingsPanel.SetActive(opening);
         if (opening) settingsPanel.transform.SetAsLastSibling();
     }

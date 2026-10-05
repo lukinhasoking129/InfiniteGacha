@@ -28,7 +28,7 @@ public sealed partial class MemorialHallView : MonoBehaviour
     public void Show(GameSaveData data)
     {
         if (!MemorialRules.HasHall(data)) { if (Visible) Hide(); return; }
-        save = data; gameObject.SetActive(true); OpenView = this; transform.SetAsLastSibling();
+        save = data; UiPopupLayer.Show(gameObject); OpenView = this;
         GameText.Changed -= Localized; GameText.Changed += Localized; Localized();
         GameEventBus.Publish(new MusicStateRequested(GameMusicState.Mourning));
     }

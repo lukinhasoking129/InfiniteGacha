@@ -52,7 +52,7 @@ public sealed partial class NexusNavigationUI
     {
         HidePreparationSuggestion();
         var root = SummonUiElements.Modal("PreparationSuggestionModal", ui.gemsText.GetComponentInParent<Canvas>());
-        preparationSuggestionModal = root; root.GetComponent<Canvas>().sortingOrder = 350;
+        preparationSuggestionModal = root;
         var safe = SummonUiElements.Rect("SafeContent", root.transform, Vector2.zero, Vector2.one);
         safe.gameObject.AddComponent<SafeAreaInset>();
         var panel = SummonUiElements.Plate("SuggestionPanel", safe, new Vector2(.16f, .20f), new Vector2(.84f, .80f), new Color(.027f, .045f, .075f));

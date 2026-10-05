@@ -63,7 +63,7 @@ public sealed partial class ReturnHubUI : MonoBehaviour
     void Render()
     {
         Close(); screenWidth = Screen.width; screenHeight = Screen.height;
-        modal = SummonUiElements.Modal("ReturnHub", canvas); modal.GetComponent<Canvas>().sortingOrder = 420;
+        modal = SummonUiElements.Modal("ReturnHub", canvas);
         var safe = SummonUiElements.Rect("Safe", modal.transform, Vector2.zero, Vector2.one); safe.gameObject.AddComponent<SafeAreaInset>();
         var card = SummonUiElements.Plate("ReturnCard", safe, new Vector2(.055f,.04f), new Vector2(.945f,.96f), new Color(.014f,.038f,.068f,.99f));
         AnimeUiPolish.AddVisibleFrame(card.rectTransform, new Color(.58f,.73f,.9f));

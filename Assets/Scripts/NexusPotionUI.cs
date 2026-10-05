@@ -60,8 +60,7 @@ public sealed partial class NexusNavigationUI
         if (MagicFacilityRules.AlchemyFacility(GameSaveService.Current) == null)
         { OnBaseFeedback("Construa o Laboratório de Alquimia ou o Salão Mágico."); return; }
         HideNexusBase();
-        potionPanel.SetActive(true);
-        potionPanel.transform.SetAsLastSibling();
+        UiPopupLayer.Show(potionPanel);
         RefreshPotionPreview();
     }
 
@@ -97,7 +96,7 @@ public sealed partial class NexusNavigationUI
         { potionMessage.text = message; return; }
         potionConfirmText.text = preview.Summary() + "\n\n" + (potionRequest.mode == CraftingMode.Automatic ?
             "A chance será resolvida como uma roleta." : "Um dos quatro minijogos será iniciado. Falha pode destruir os reagentes.");
-        potionConfirmPanel.SetActive(true); potionConfirmPanel.transform.SetAsLastSibling();
+        UiPopupLayer.Show(potionConfirmPanel);
     }
 
     void ConfirmPotionCrafting()
@@ -133,7 +132,7 @@ public sealed partial class NexusNavigationUI
         craftingMinigamePanel.SetActive(false);
         craftingPanel.SetActive(false);
         potionPanel.SetActive(true);
-        potionPanel.transform.SetAsLastSibling();
+        UiPopupLayer.Show(potionPanel);
         potionMessage.text = message;
         RefreshPotionPreview();
     }

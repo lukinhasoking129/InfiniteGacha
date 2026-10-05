@@ -39,8 +39,7 @@ public sealed partial class NexusNavigationUI
         { OnBaseFeedback("Funda Arsenal + Forja + Carpintaria + Reforço para desbloquear equipes de trabalho."); return; }
         staffingBuildingId = building.instanceId;
         staffingDepartment = building.type == NexusBuildingType.EquipmentWorkshop ? WorkshopDepartment.Blacksmithing : WorkshopDepartment.General;
-        staffingPanel.SetActive(true);
-        staffingPanel.transform.SetAsLastSibling();
+        UiPopupLayer.Show(staffingPanel);
         RefreshStaffing();
     }
 

@@ -1,4 +1,12 @@
-# Pick Me Up Infinite Gacha — v0.84.0
+# Pick Me Up Infinite Gacha — v0.85.0
+
+v0.85.0 corrige a prioridade dos popups de equipamento/herói e famílias
+auditadas. Canvas/raycaster/fundo próprios, ordenação acima da UI ativa,
+sem scanner por quadro ou alteração de gameplay/save 46. Estado parcial em
+`Docs/0.85.0/CHECKLIST.md`: testes leves passaram, captura/Unity/build pendentes
+por memória. `Tools/ValidatePopupLayers.ps1 -FullSuite -CaptureUI -BuildWindows`
+é o runner seguro; `Tools/CheckPopupLayers.ps1` não abre Unity. Não há novo
+player certificado; não confundir compilação/teste numérico com aceite visual.
 
 v0.84.0 corrige a perda de créditos do farm por saldo de UI desatualizado,
 recolhe o tempo offline no início/retorno ao foco e concede 1 EXP por herói

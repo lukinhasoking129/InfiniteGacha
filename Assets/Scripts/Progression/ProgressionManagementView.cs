@@ -22,7 +22,7 @@ public sealed partial class ProgressionManagementView : MonoBehaviour
     {
         save=data;mode=viewMode;changed=callback;page=0;trainingTab=0;confirmationId=firstDuelId=null;
         var heroes=Living();heroIndex=target==null?0:Math.Max(0,heroes.IndexOf(target));
-        gameObject.SetActive(true);transform.SetAsLastSibling();ActiveView=this;
+        UiPopupLayer.Show(gameObject);ActiveView=this;
         GameText.Changed-=Refresh;GameText.Changed+=Refresh;Refresh();
     }
     public void Hide(){GameText.Changed-=Refresh;gameObject.SetActive(false);if(ActiveView==this)ActiveView=null;}

@@ -1,5 +1,17 @@
 # Checklist — v0.45.1 / acabamento visual em revisão
 
+## Adendo v0.85.0 — camadas de popup
+
+- [validado] 30.088 checks leves da ordem + 15 de fonte; conflitos 200/350
+  versus 900+ identificados. Nenhuma arte protegida alterada.
+- [parcial] Fundo/Canvas/raycaster e abertura comuns para fichas e modais
+  auditados. Runtime compilou; fonte do teste Editor corrigida após diagnóstico.
+- [pendente] Compilação final Editor, PlayMode/raycast, captura de arma e
+  três outros popups, suíte/golden/build. Guarda bloqueou nova compilação;
+  host a 85% comprometido. Ver ../0.85.0/CHECKLIST.md e TESTES.md.
+- [pendente] Aceite gráfico e aparelhos; não apresenta teste numérico como
+  imagem real nem certifica FPS. Android/iOS [não validado em dispositivo].
+
 ## Adendo v0.67.0 — tutorial padrão
 
 - [parcial] Navegação gradual por FTUE, com botões bloqueados visíveis,

@@ -48,8 +48,7 @@ public sealed partial class NexusNavigationUI
         selectedResearchTrack = (NexusResearchTrack)Mathf.Clamp(GameSaveService.Current.selectedResearchTrack, 0, 2);
         if (!NexusResearchRules.IsUnlocked(GameSaveService.Current, selectedResearchTrack)) selectedResearchTrack = NexusResearchTrack.HeroReaction;
         CloseBasePopups();
-        researchPanel.SetActive(true);
-        researchPanel.transform.SetAsLastSibling();
+        UiPopupLayer.Show(researchPanel);
         RefreshResearch();
     }
 

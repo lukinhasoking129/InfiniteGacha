@@ -29,7 +29,6 @@ public sealed class TowerEncounterHud : MonoBehaviour
         third = Button(root.transform, "DeployThirdTeam", .35f, .03f, .66f, .27f, () => owner.DeployTeam(2));
         blessing = Button(root.transform, "DivinePattern", .67f, .03f, .98f, .27f, () => ritual.SetActive(true));
         ritual = Panel("DivinePatternModal", safe.transform, .21f, .22f, .70f, .76f);
-        ritual.GetComponent<Canvas>().sortingOrder = 700;
         patternText = Label(ritual.transform, "PatternInstructions", .05f, .81f, .95f, .98f, 20);
         var gridObject = new GameObject("BlessingGestureGrid", typeof(RectTransform), typeof(Image), typeof(BlessingGestureGrid));
         gridObject.layer = root.layer; gridObject.transform.SetParent(ritual.transform, false);

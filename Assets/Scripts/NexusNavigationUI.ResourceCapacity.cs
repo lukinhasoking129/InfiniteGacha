@@ -24,7 +24,7 @@ public sealed partial class NexusNavigationUI
         int capacity = NexusEconomyRules.MaterialsCapacity(save);
         resourceCapacityText.text = GameText.Get("items70.capacityExplanation", GameText.Arg("materials", save.nexusMaterials), GameText.Arg("capacity", capacity)) +
             "\n\n" + GameText.Get(save.nexusMaterials >= capacity ? "items70.capacityFull" : "items70.capacityAvailable");
-        resourceCapacityModal.transform.SetAsLastSibling(); resourceCapacityModal.SetActive(true);
+        UiPopupLayer.Show(resourceCapacityModal);
     }
     void HideResourceCapacity() { if (resourceCapacityModal != null) resourceCapacityModal.SetActive(false); }
     void OpenStorageCapacity()

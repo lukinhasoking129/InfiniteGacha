@@ -1576,3 +1576,25 @@ Estas entradas são **proposta — aguardando aprovação do dono**; não consti
   memória (75–79% comprometida). Executados teste leve/compilação gerenciada;
   Unity, 73 métodos headless, migração real/golden/P21, player, capturas e UI
   visual pendentes. Sem inventar métricas. Android/iOS [não validado em dispositivo].
+
+## 05/10/2026 — v0.85.0 / camada compartilhada de popups
+
+- **Decisão:** UiPopupLayer resolve a prioridade na abertura sobre os Canvas
+  ativos do mesmo rootCanvas da UI, respeitando sorting layer. Detalhes comuns
+  e de invocação usam o mesmo caminho. Não escrever sortingOrder fixo após
+  criar um modal; fechados não deixam high-water. Limite 32767 não é truncado
+  silenciosamente: configuração que já ocupa o máximo precisa reservar espaço.
+- **Motivo:** SetAsLastSibling não vence overrideSorting; fichas 200/350 e
+  Configurações 500 competiam com gestores 900–940. Equipamento normal nem
+  tinha Canvas próprio. Não era um problema de shader/magenta.
+- **Fundo/input:** Image bloqueador como filho do Canvas dedicado, mantendo
+  cor/material/sprite/contorno. Desativar Graphic antigo, sem apagar a referência
+  da cena. Preservar parent/âncoras evita descolar confirmações/safe area.
+- **Alternativa descartada:** colocar tudo em 32767, repetir patches de último
+  irmão, ou varrer hierarquia todo frame. Não reordenar Canvas de mundo/VFX.
+- **Escopo:** apresentação somente. Sem preços, mecânicas, tradução nova,
+  formato de save, dependência, arte protegida ou alteração do RNG.
+- **Validação:** teste leve passou; compilação runtime passou. Erro de enum
+  no teste Editor corrigido, mas nova tentativa bloqueada antes de iniciar por
+  memória; host depois a 85% comprometido. Manter orientação anterior de
+  validação parcial. Capturas/Unity/build não executados, não declarar concluídos.

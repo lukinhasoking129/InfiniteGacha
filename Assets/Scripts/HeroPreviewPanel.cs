@@ -32,14 +32,13 @@ public partial class HeroPreviewPanel : MonoBehaviour
     Outline previewOutline;
     ScrollRect statsScroll;
     Button featsButton;
-    int? returnSortingOrder;
+    bool summonDetails;
     public bool Visible => panelRoot != null && panelRoot.activeInHierarchy;
-    public void HideSummonDetails(){if(returnSortingOrder.HasValue)Hide();}
+    public void HideSummonDetails(){if(summonDetails)Hide();}
     public void ShowFromSummon(HeroInstance hero)
     {
         Show(hero);
-        Canvas modal=panelRoot==null?null:panelRoot.GetComponent<Canvas>();
-        if(modal!=null){if(!returnSortingOrder.HasValue)returnSortingOrder=modal.sortingOrder;modal.sortingOrder=350;}
+        summonDetails = hero != null && Visible;
     }
 
     void Awake()
@@ -150,6 +149,7 @@ public partial class HeroPreviewPanel : MonoBehaviour
         }
 
         currentData = data;
+        summonDetails = false;
         RefreshEquipmentActions();
 
         if (panelRoot == null)
@@ -159,8 +159,7 @@ public partial class HeroPreviewPanel : MonoBehaviour
         }
 
         Debug.Log($"HeroPreviewPanel.Show: abrindo painel para '{data.displayName}' (id='{data.instanceId}')");
-        panelRoot.SetActive(true);
-        panelRoot.transform.SetAsLastSibling();
+        UiPopupLayer.Show(panelRoot);
         HeroFeatsPanel.Hide(panelRoot.transform);
 
         Color accent = RarityToColor(data.starGrade);
@@ -232,8 +231,7 @@ public partial class HeroPreviewPanel : MonoBehaviour
     public void Hide()
     {
         FindObjectOfType<GachaUI>()?.NavigationUI?.CancelHeroEquipmentDetails(currentData?.instanceId);
-        if(returnSortingOrder.HasValue&&panelRoot!=null)
-        {panelRoot.GetComponent<Canvas>().sortingOrder=returnSortingOrder.Value;returnSortingOrder=null;}
+        summonDetails = false;
         if (panelRoot != null) HeroFeatsPanel.Hide(panelRoot.transform);
         if (panelRoot != null) panelRoot.SetActive(false);
 
@@ -262,14 +260,7 @@ public partial class HeroPreviewPanel : MonoBehaviour
         panelBackground.color = new Color(0.012f, 0.020f, 0.035f, 1f);
         panelBackground.raycastTarget = true;
 
-        Canvas modalCanvas = panelRoot.GetComponent<Canvas>();
-        if (modalCanvas == null)
-            modalCanvas = panelRoot.AddComponent<Canvas>();
-        modalCanvas.overrideSorting = true;
-        modalCanvas.sortingOrder = 200;
-
-        if (panelRoot.GetComponent<GraphicRaycaster>() == null)
-            panelRoot.AddComponent<GraphicRaycaster>();
+        panelBackground = UiPopupLayer.Install(panelRoot).Backdrop;
 
         if (nameText != null)
         {

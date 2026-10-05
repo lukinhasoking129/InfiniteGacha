@@ -122,8 +122,7 @@ public sealed partial class NexusNavigationUI
                 equipmentInventoryCount.text = "FABRICAÇÃO BLOQUEADA • construa a Forja. Projetos com madeira também exigem Carpintaria.";
             return;
         }
-        craftingPanel.SetActive(true);
-        craftingPanel.transform.SetAsLastSibling();
+        UiPopupLayer.Show(craftingPanel);
         RefreshCraftingPreview();
     }
 
@@ -239,8 +238,7 @@ public sealed partial class NexusNavigationUI
             "\nA chance acima não será sorteada: as penalidades serão convertidas em menos tempo/vidas e uma meta maior." :
             "\n\nMODO AUTOMÁTICO • o resultado usará exatamente a chance exibida.";
         craftingConfirmText.text = preview.Summary() + manual + "\n\nOs materiais e o ouro serão consumidos ao confirmar.";
-        craftingConfirmPanel.SetActive(true);
-        craftingConfirmPanel.transform.SetAsLastSibling();
+        UiPopupLayer.Show(craftingConfirmPanel);
     }
 
     void ConfirmCrafting()
@@ -292,8 +290,7 @@ public sealed partial class NexusNavigationUI
                 new Color(0.18f, 0.12f + i * 0.035f, 0.42f) : craftingSession.minigame == CraftingMinigameType.RhythmTrial ?
                 new Color(0.42f, 0.10f + i * 0.035f, 0.30f) : new Color(0.08f, 0.30f, 0.42f);
         }
-        craftingMinigamePanel.SetActive(true);
-        craftingMinigamePanel.transform.SetAsLastSibling();
+        UiPopupLayer.Show(craftingMinigamePanel);
         RefreshCraftingGameState();
     }
 

@@ -6,7 +6,6 @@ public sealed partial class WorldDialogueController
     RectTransform MakeModal(string name)
     {
         Close(); modal = SummonUiElements.Modal(name,canvas);
-        modal.GetComponent<Canvas>().sortingOrder = 460;
         var safe = SummonUiElements.Rect("Safe",modal.transform,Vector2.zero,Vector2.one);
         safe.gameObject.AddComponent<SafeAreaInset>();
         return safe;

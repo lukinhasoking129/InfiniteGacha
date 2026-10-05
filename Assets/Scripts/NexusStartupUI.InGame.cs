@@ -12,12 +12,10 @@ public sealed partial class NexusStartupUI
         resumeAfterSettings = owner.Expedition != null && owner.Expedition.ArenaOpen && !owner.Expedition.SimulationPaused &&
             settingsMission != null && settingsMission.phase == MissionPhase.Active;
         if (resumeAfterSettings) owner.Expedition.PauseForBriefing();
-        GameInput.Touch.Reset(); root.SetActive(true); root.transform.SetAsLastSibling();
-        var overlay = root.GetComponent<Canvas>(); if (overlay == null) overlay = root.AddComponent<Canvas>();
-        overlay.overrideSorting = true; overlay.sortingOrder = 500;
-        if (root.GetComponent<GraphicRaycaster>() == null) root.AddComponent<GraphicRaycaster>();
-        root.GetComponent<Image>().color = new Color(.006f,.012f,.028f,.98f);
-        foreach (Transform child in root.transform) child.gameObject.SetActive(child == settingsPanel.transform);
+        GameInput.Touch.Reset(); UiPopupLayer.Show(root);
+        var backdrop = UiPopupLayer.Install(root).Backdrop;
+        backdrop.color = new Color(.006f,.012f,.028f,.98f);
+        foreach (Transform child in root.transform) child.gameObject.SetActive(child == settingsPanel.transform || child == backdrop.transform);
         settingsPanel.SetActive(true); RefreshLanguage();
     }
     public void CloseInGameSettings()
@@ -26,7 +24,7 @@ public sealed partial class NexusStartupUI
         CloseImpactSettings(); CloseAudioSettings(); GameInput.Touch.Reset();
         settingsPanel.SetActive(false);
         foreach (Transform child in root.transform) if (child != settingsPanel.transform) child.gameObject.SetActive(true);
-        root.SetActive(false); var overlay = root.GetComponent<Canvas>(); if (overlay != null) overlay.overrideSorting = false;
+        root.SetActive(false);
         inGameSettings = false;
         if (resumeAfterSettings && owner.Expedition.Run == settingsMission && settingsMission.phase == MissionPhase.Active && owner.Expedition.SimulationPaused)
             owner.Expedition.TogglePause();

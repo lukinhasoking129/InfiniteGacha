@@ -27,7 +27,7 @@ public sealed partial class SettlementManagementView : MonoBehaviour
         dormitoryId = DormitoryRules.IsDormitory(building) ? building.instanceId : NexusBaseRules.FindFirst(save, NexusBuildingType.Inn)?.instanceId;
         focusSection = camera; watchReplays = replays; changed = updated; floorIndex = page = 0; choosingCook = false;
         tab = DormitoryRules.IsDormitory(building) ? 1 : building?.type == NexusBuildingType.Lounge ? 5 : 0;
-        gameObject.SetActive(true); transform.SetAsLastSibling(); OpenView = this;
+        UiPopupLayer.Show(gameObject); OpenView = this;
         GameText.Changed -= Refresh; GameText.Changed += Refresh; Refresh();
     }
     public void Hide() { GameText.Changed -= Refresh; gameObject.SetActive(false); if (OpenView == this) OpenView = null; }

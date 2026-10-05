@@ -20,7 +20,6 @@ public sealed class SummonSpendConfirmation : MonoBehaviour
     {
         if (Busy) return;
         root = SummonUiElements.Modal("SummonSpendConfirmation", canvas);
-        root.GetComponent<Canvas>().sortingOrder = 400;
         var safe = SummonUiElements.Rect("SafeContent", root.transform, Vector2.zero, Vector2.one); safe.gameObject.AddComponent<SafeAreaInset>();
         var panel = SummonUiElements.Plate("ConfirmationPanel", safe, new Vector2(.16f, .25f), new Vector2(.84f, .75f), new Color(.027f, .045f, .075f));
         SummonUiElements.Label("Heading", panel.transform, new Vector2(.05f, .75f), new Vector2(.95f, .94f), GameText.Get("summon.ceremony.again"), 30);

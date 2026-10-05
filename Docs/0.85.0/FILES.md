@@ -1,0 +1,72 @@
+# Arquivos — v0.85.0
+
+Lista explícita da tarefa; não inclui InputManager, logs/capturas antigos,
+arte protegida ou save pessoal. Logs são evidência histórica da tentativa,
+inclusive erro Editor corrigido, não declaração de sucesso final.
+
+- Assets/Scripts/UiPopupOrder.cs
+- Assets/Scripts/UiPopupOrder.cs.meta
+- Assets/Scripts/UiPopupLayer.cs
+- Assets/Scripts/UiPopupLayer.cs.meta
+- Assets/Editor/V085OrderChecks.cs
+- Assets/Editor/V085OrderChecks.cs.meta
+- Assets/Editor/V085DomainChecks.cs
+- Assets/Editor/V085DomainChecks.cs.meta
+- Assets/Editor/V085PlayModeChecks.cs
+- Assets/Editor/V085PlayModeChecks.cs.meta
+- Assets/Editor/V085PlayModeChecks.Scenarios.cs
+- Assets/Editor/V085PlayModeChecks.Scenarios.cs.meta
+- Assets/Editor/V085PlayModeChecks.Captures.cs
+- Assets/Editor/V085PlayModeChecks.Captures.cs.meta
+- Assets/Scripts/Dungeons/DungeonManagementView.cs
+- Assets/Scripts/EquipmentDetailsUI.cs
+- Assets/Scripts/GachaUI.cs
+- Assets/Scripts/HeroPreviewPanel.Equipment.cs
+- Assets/Scripts/HeroPreviewPanel.cs
+- Assets/Scripts/Mortality/MemorialHallView.cs
+- Assets/Scripts/NexusCompanionUI.cs
+- Assets/Scripts/NexusCraftingUI.cs
+- Assets/Scripts/NexusEquipmentSelectionUI.cs
+- Assets/Scripts/NexusFacilitiesUI.BaseInteractions.cs
+- Assets/Scripts/NexusFacilitiesUI.cs
+- Assets/Scripts/NexusNavigationUI.Demands.cs
+- Assets/Scripts/NexusNavigationUI.EquipmentConfirm.cs
+- Assets/Scripts/NexusNavigationUI.PreparationLeadership.cs
+- Assets/Scripts/NexusNavigationUI.ResourceCapacity.cs
+- Assets/Scripts/NexusPotionUI.cs
+- Assets/Scripts/NexusReplayUI.cs
+- Assets/Scripts/NexusResearchUI.cs
+- Assets/Scripts/NexusStaffingUI.cs
+- Assets/Scripts/NexusStartupUI.InGame.cs
+- Assets/Scripts/NexusStartupUI.cs
+- Assets/Scripts/NexusTrainingUI.cs
+- Assets/Scripts/Onboarding/FtueController.UI.cs
+- Assets/Scripts/Progression/ProgressionManagementView.cs
+- Assets/Scripts/Retention/ReturnHubUI.cs
+- Assets/Scripts/Settlement/SettlementManagementView.cs
+- Assets/Scripts/SummonSpendConfirmation.cs
+- Assets/Scripts/SummonUiElements.cs
+- Assets/Scripts/TowerChallenges/TowerEncounterHud.cs
+- Assets/Scripts/Worlds/WorldDialogueController.UI.cs
+- ProjectSettings/ProjectSettings.asset
+- README.md
+- RELEASE_NOTES-v0.85.0.md
+- Docs/Decisions.md
+- Docs/Visual-v044/CHECKLIST.md
+- Tools/CheckPopupLayers.ps1
+- Tools/ValidatePopupLayers.ps1
+- Docs/0.85.0/CHECKLIST.md
+- Docs/0.85.0/DIAGNOSTICO.md
+- Docs/0.85.0/TESTES.md
+- Docs/0.85.0/Captures/README.md
+- Docs/0.85.0/PRESERVACAO.md
+- Docs/0.85.0/FILES.md
+- Docs/0.85.0/lightweight-result.json
+- Docs/0.85.0/LightChecks/20261005-141907/result.json
+- Docs/0.85.0/ManagedCompile/20261005-142417/result.json
+- Docs/0.85.0/ManagedCompile/20261005-142417/Assembly-CSharp.log
+- Docs/0.85.0/ManagedCompile/20261005-142417/Assembly-CSharp.stderr.log
+- Docs/0.85.0/ManagedCompile/20261005-142417/Assembly-CSharp-host.csv
+- Docs/0.85.0/ManagedCompile/20261005-142417/Assembly-CSharp-Editor.log
+- Docs/0.85.0/ManagedCompile/20261005-142417/Assembly-CSharp-Editor.stderr.log
+- Docs/0.85.0/ManagedCompile/20261005-142417/Assembly-CSharp-Editor-host.csv
