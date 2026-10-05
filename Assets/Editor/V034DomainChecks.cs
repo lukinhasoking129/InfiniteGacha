@@ -31,7 +31,8 @@ public static class V034DomainChecks
             HeroArmor.None, EquipmentRank.D, EquipmentRankModifier.Standard, 102, "Teste", "Sucesso",
             RankedMaterialKind.IronOre, RankedMaterialKind.Wood);
         Check(!EquipmentGachaRules.Equip(save, hero.instanceId, longSpear.instanceId, EquipmentSlot.StoredSecondary, out string message) &&
-            message.Contains("grande demais") && EquipmentGachaRules.Equip(save, hero.instanceId, shortSpear.instanceId,
+            message == GameText.Get("equipment79.notStorable", GameText.Arg("weapon", CampaignRules.WeaponName(longSpear.weapon))) &&
+            EquipmentGachaRules.Equip(save, hero.instanceId, shortSpear.instanceId,
                 EquipmentSlot.StoredSecondary, out message),
             "A arma guardada aceitou arma longa ou rejeitou a lança curta.", ref checks);
 

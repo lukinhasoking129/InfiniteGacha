@@ -1,0 +1,2 @@
+PASS 392
+57 entries / 56 weapons; real equip, filtering, ownership, migration and deterministic RNG.

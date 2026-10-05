@@ -429,7 +429,7 @@
             "family": 11,
             "handedness": 0,
             "visualRepresentative": 10,
-            "canStore": false
+            "canStore": true
         },
         {
             "id": "Wand",
@@ -449,7 +449,7 @@
             "family": 8,
             "handedness": 1,
             "visualRepresentative": 4,
-            "canStore": false
+            "canStore": true
         },
         {
             "id": "Seax",

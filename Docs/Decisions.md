@@ -1355,3 +1355,39 @@ Estas entradas são **proposta — aguardando aprovação do dono**; não consti
   existentes Firearm/Thrown com tags compostas, rótulos e requisitos mecânicos;
   sem isso, a fusão de um treino válido produziria rótulo órfão/efeito fora da
   família. Não altera tags/effects dos snapshots antigos nem cria armas/skills.
+
+## 04/10/2026 — v0.79.0: porte das armas guardadas
+
+- **Segurança:** branch `feat/stored-weapon-portability`, checkpoint
+  `checkpoint-pre-v079-stored-weapons` no commit v0.78.0 `d71b006`.
+  Alterações preexistentes (incluindo InputManager e capturas antigas) não
+  entram no commit. Save pessoal/backup não são utilizados como fixture.
+- **Chakram: false → true.** Disco de arremesso compacto; a restrição antiga
+  contradizia o slot de reserva e o requisito P241 do documento. A família
+  Thrown representa arremessos compactos neste catálogo; futuras entradas
+  devem ter canStore=true, com validação antes do build. Azagaia continua na
+  família Polearm e respeita seu próprio porte. Não há override de família no
+  runtime: o JSON é a fonte da decisão.
+- **Grimório: false → true.** Livro transportável na cintura/bolsa. Duas mãos
+  para conjurar não tornam o objeto fisicamente grande. Alternativa descartada:
+  equiparar canStore a handedness, o que também rejeitaria este livro sem motivo.
+- **Demais 55 entradas: sem alteração.** Incluem a sentinela None (não é arma).
+  Inventário completo e motivo por entrada em `0.79.0/PORTABILIDADE.csv`.
+  Mantidas as versões curtas/compactas existentes de azagaia e zarabatana;
+  nomes genéricos não autorizam variantes maiores no mesmo ID. Espadas normais,
+  maças/clavas e armas de corrente não foram declaradas variantes compactas;
+  guardar toda arma de uma mão ampliaria indevidamente o slot. Não criar novos
+  tamanhos, IDs, armas ou restrições de classes neste pedido.
+- **Mensagem:** chave PT/EN para erro e orientação, citando exemplos válidos.
+  A recusa não consome RNG ou modifica inventário; None continua bloqueado.
+  Mensagem é feedback localizado não usado no resultado lógico de uma missão.
+- **Teste legado:** v034 exigia o fragmento `grande demais`. Ajustado para o
+  template exato de recusa solicitado, sem remover rejeição de lança longa ou
+  aceitação de curta. A primeira falha do agregador V0452 fica preservada.
+- **Save:** formato 46 mantido. Apenas permissões ampliadas; nenhum item
+  rebaixado/apagado. A limpeza existente tira arma grande do slot sem tirá-la
+  do inventário. Chakram/Grimório válidos sobrevivem ao reload; equipes,
+  replays e contas legadas não são recalculados.
+- **Capturas:** autorização limitada ao Chakram equipado no fluxo Preparar,
+  com teste isolado, watchdog e dois workers. Sem retomar benchmark gráfico
+  global/soak após a tela azul. Android/iOS [não validado em dispositivo].

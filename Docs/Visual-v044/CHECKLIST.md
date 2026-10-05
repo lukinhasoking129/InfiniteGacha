@@ -468,3 +468,16 @@ tela azul. Goldens/replays/save são tratados pelas regras versionadas.
 - [pendente] Sem capturas/suíte gráfica geral, suspensas pelo dono. Nenhuma
   tela ou arte nova; este adendo não aprova acabamento gráfico/FPS.
 - [pendente] Android/iOS [não validado em dispositivo]. EN aguarda revisão humana.
+
+## Adendo v0.79.0 — porte das armas guardadas
+
+- [validado] Catálogo de 57 entradas auditado; Chakram e Grimório compactos
+  liberados, demais portes preservados. Save 46, sem arte nova/protegida.
+- [validado] Domínio PASS 392, todas as entradas pelo Equip real; PlayMode
+  sem GPU PASS 17 percorre seleção/confirmar, filtragem e atualização do slot.
+- [validado] Captura delimitada PASS 23, duas imagens reais 1536×864;
+  62 métodos headless, P02/P21 preservados e Windows 0 erros / 0 avisos.
+  Resultado final em `../0.79.0/CHECKLIST.md`, galeria REVIEW.html.
+- [parcial] Ícone legado genérico do Chakram registrado no Backlog; sem
+  redesenhar arte/propriedade protegida ou retomar suíte gráfica geral/P03.
+- [pendente] Android/iOS [não validado em dispositivo]; revisão EN humana.

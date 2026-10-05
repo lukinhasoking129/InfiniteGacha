@@ -148,3 +148,10 @@ Reproduções, hipóteses e CSVs: `Docs/Economy/SIMULACAO.md`.
   combate original continuam usando a apresentação existente; este pedido
   integra a entrada, não aprova o cenário como arte final. Melhorar apenas
   após alinhamento com o responsável pelos caminhos protegidos.
+
+## v0.79.0 — apresentação de equipamento fora do escopo
+
+- **P2 — ícone de Chakram:** captura `0.79.0/Captures/Chakram-arsenal-atual.png`
+  mostra nome/slot corretos, mas o ícone legado é genérico, não um disco.
+  Revisar a representação visual com o responsável de gráficos em tarefa
+  própria; a auditoria canStore não redesenha ícones/modelos ou sockets.

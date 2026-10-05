@@ -52,7 +52,7 @@ public sealed partial class NexusNavigationUI
         equipmentSelectionHeroId = hero.instanceId;
         equipmentSelectionSlot = slot;
         equipmentSelectionMessage.text = slot == EquipmentSlot.StoredSecondary
-            ? "A arma guardada deve ser compacta: adaga, espada curta ou lança curta."
+            ? GameText.Get("equipment79.storageHint")
             : "Selecione uma peça. Itens usados por outros heróis não aparecem nesta lista.";
         RefreshEquipmentSelection();
         equipmentSelectionPanel.transform.SetAsLastSibling();

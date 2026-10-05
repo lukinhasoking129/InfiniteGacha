@@ -1,0 +1,58 @@
+id,nome,familia,canStoreAntes,canStoreDepois,resultadoEquipar,motivo
+None,Sem arma,None,False,False,bloqueado,Sentinela sem item: não é arma
+Sword,Espada,Sword,False,False,bloqueado,Lâmina de porte padrão ou grande: não é versão curta
+Spear,Lança,Polearm,False,False,bloqueado,Haste longa incompatível com reserva compacta
+Bow,Arco,Bow,False,False,bloqueado,Arco ou besta de porte padrão
+Staff,Cajado,Staff,False,False,bloqueado,Cajado longo: não é varinha ou livro
+Mace,Maça,Impact,False,False,bloqueado,Modelo de impacto padrão: não é variante curta
+ShortSword,Espada curta,Sword,True,True,permitido,Modelo pequeno transportável na cintura ou em estojo
+LongSword,Espada longa,Sword,False,False,bloqueado,Lâmina de porte padrão ou grande: não é versão curta
+Axe,Machado,Axe,False,False,bloqueado,Machado longo ou pesado: não é tomahawk
+Shield,Escudo,Shield,False,False,bloqueado,Escudo de porte padrão: slot secundário de defesa
+Dagger,Adaga,Dagger,True,True,permitido,Modelo pequeno transportável na cintura ou em estojo
+Crossbow,Besta,Crossbow,False,False,bloqueado,Arco ou besta de porte padrão
+Warhammer,Martelo de guerra,Impact,False,False,bloqueado,Arma de impacto longa ou pesada: não é variante compacta
+ShortSpear,Lança curta,Polearm,True,True,permitido,Versão curta de reserva já adotada no catálogo
+Katana,Katana,Sword,False,False,bloqueado,Lâmina de porte padrão ou grande: não é versão curta
+Wakizashi,Wakizashi,Sword,True,True,permitido,Modelo pequeno transportável na cintura ou em estojo
+Jian,Jian,Sword,False,False,bloqueado,Lâmina de porte padrão ou grande: não é versão curta
+Dao,Dao,Sword,False,False,bloqueado,Lâmina de porte padrão ou grande: não é versão curta
+Nodachi,Nodachi,Sword,False,False,bloqueado,Lâmina de porte padrão ou grande: não é versão curta
+Rapier,Rapieira,Sword,False,False,bloqueado,Lâmina de porte padrão ou grande: não é versão curta
+Scimitar,Cimitarra,Sword,False,False,bloqueado,Lâmina de porte padrão ou grande: não é versão curta
+Falchion,Falcata,Sword,False,False,bloqueado,Lâmina de porte padrão ou grande: não é versão curta
+Kukri,Kukri,Dagger,True,True,permitido,Modelo pequeno transportável na cintura ou em estojo
+Naginata,Naginata,Polearm,False,False,bloqueado,Haste longa incompatível com reserva compacta
+Glaive,Glaive,Polearm,False,False,bloqueado,Haste longa incompatível com reserva compacta
+Halberd,Alabarda,Polearm,False,False,bloqueado,Haste longa incompatível com reserva compacta
+Pike,Pique,Polearm,False,False,bloqueado,Haste longa incompatível com reserva compacta
+Guandao,Guandao,Polearm,False,False,bloqueado,Haste longa incompatível com reserva compacta
+Trident,Tridente,Polearm,False,False,bloqueado,Haste longa incompatível com reserva compacta
+Javelin,Azagaia,Polearm,True,True,permitido,Versão curta de reserva já adotada no catálogo
+RecurveBow,Arco recurvo,Bow,False,False,bloqueado,Arco ou besta de porte padrão
+Longbow,Arco longo,Bow,False,False,bloqueado,Arco ou besta de porte padrão
+CompositeBow,Arco composto,Bow,False,False,bloqueado,Arco ou besta de porte padrão
+RepeatingCrossbow,Besta de repetição,Crossbow,False,False,bloqueado,Arco ou besta de porte padrão
+Flail,Mangual,Impact,False,False,bloqueado,Corrente ou corda com contrapeso: modelo não declarado compacto
+Club,Clava,Impact,False,False,bloqueado,Modelo de impacto padrão: não é variante curta
+Kanabo,Kanabō,Impact,False,False,bloqueado,Arma de impacto longa ou pesada: não é variante compacta
+GreatAxe,Machado grande,Axe,False,False,bloqueado,Machado longo ou pesado: não é tomahawk
+Tomahawk,Tomahawk,Axe,True,True,permitido,Modelo pequeno transportável na cintura ou em estojo
+Musket,Mosquete,Firearm,False,False,bloqueado,Arma longa: não é pistola
+Pistol,Pistola,Firearm,True,True,permitido,Modelo pequeno transportável na cintura ou em estojo
+Rifle,Rifle,Firearm,False,False,bloqueado,Arma longa: não é pistola
+Chakram,Chakram,Thrown,False,True,permitido,Disco de arremesso compacto
+Wand,Varinha,Staff,True,True,permitido,Modelo pequeno transportável na cintura ou em estojo
+Grimoire,Grimório,Staff,False,True,permitido,Livro portátil: usar duas mãos não altera o porte físico
+Seax,Seax,Dagger,True,True,permitido,Modelo pequeno transportável na cintura ou em estojo
+DaneAxe,Machado dinamarquês,Axe,False,False,bloqueado,Machado longo ou pesado: não é tomahawk
+HookSword,Espada-gancho,Sword,False,False,bloqueado,Lâmina de porte padrão ou grande: não é versão curta
+MeteorHammer,Martelo meteoro,Impact,False,False,bloqueado,Corrente ou corda com contrapeso: modelo não declarado compacto
+MorningStar,Maça-estrela,Impact,False,False,bloqueado,Modelo de impacto padrão: não é variante curta
+Zweihander,Zweihänder,Sword,False,False,bloqueado,Lâmina de porte padrão ou grande: não é versão curta
+Sabre,Sabre,Sword,False,False,bloqueado,Lâmina de porte padrão ou grande: não é versão curta
+Khopesh,Khopesh,Sword,False,False,bloqueado,Lâmina de porte padrão ou grande: não é versão curta
+Kopis,Kopis,Sword,False,False,bloqueado,Lâmina de porte padrão ou grande: não é versão curta
+WarScythe,Foice de guerra,Polearm,False,False,bloqueado,Haste longa incompatível com reserva compacta
+Sling,Funda,Bow,True,True,permitido,Modelo pequeno transportável na cintura ou em estojo
+Blowgun,Zarabatana,Bow,True,True,permitido,Modelo compacto de zarabatana já adotado no catálogo

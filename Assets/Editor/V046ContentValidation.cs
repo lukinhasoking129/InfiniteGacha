@@ -165,6 +165,10 @@ public static class V046ContentValidation
                 item.handedness < 0 || item.handedness >= Enum.GetValues(typeof(WeaponHandedness)).Length ||
                 item.visualRepresentative < 0 || item.visualRepresentative >= document.weapons.Length)
                 errors.Add("Arma " + i + ": ID, família, mãos ou referência visual inválida.");
+            // Thrown is the compact throwing-weapon family (not long polearms
+            // such as javelins). Keep new entries usable as backup weapons.
+            if (item != null && item.family == (int)WeaponFamily.Thrown && !item.canStore)
+                errors.Add("Arma " + i + ": arremesso compacto deve permitir canStore; revise o porte antes de cadastrar.");
         }
         for (int i = 0; i < document.armors.Length; i++)
         {

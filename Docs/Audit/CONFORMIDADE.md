@@ -194,3 +194,12 @@ Calibração é consumo de relatórios P21, não nova simulação ou estimativa 
 retorno real. Estado detalhado e limites: ../0.76.0/CHECKLIST.md e
 ../Economy/RETENCAO-v0.76.0.md. Não muda a classificação histórica de outros
 requisitos desta auditoria, nem certifica aparelho ou produção de arte.
+
+## Adendo v0.79.0 — R-156 / arma compacta de arremesso
+
+Chakram e Grimório agora aceitam o slot de reserva pelo catálogo de porte.
+As 57 entradas (56 armas + sentinela) são exercitadas pelo Equip real,
+filtro e recusa sem mutação em V079DomainChecks. Futuras entradas Thrown
+compactas são verificadas no validador de build. Não trata de recuperar um
+projétil lançado nem modifica as regras de ataque; o CSV histórico não é
+reclassificado integralmente. Evidências e limites em `../0.79.0/`.

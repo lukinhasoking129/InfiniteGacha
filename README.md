@@ -1,4 +1,12 @@
-# Pick Me Up Infinite Gacha — v0.78.0
+# Pick Me Up Infinite Gacha — v0.79.0
+
+v0.79.0 revisa o porte das 57 entradas de armas (56 armas + Sem arma).
+Chakram e Grimório passam a aceitar ARMA GUARDADA; o slot continua limitado
+a peças compactas, independentemente de usar uma ou duas mãos no ataque.
+Aviso e orientação PT/EN incluem chakram. Save 46 e inventário preservados.
+Auditoria por entrada, testes e captura delimitada: `Docs/0.79.0/`.
+Runner: `Tools/ValidateStoredWeapons.ps1 -FullSuite -CaptureUI -BuildWindows`.
+Não reabre a suíte gráfica geral nem certifica dispositivos móveis.
 
 v0.78.0 corrige o currículo do Campo: Mobilidade não desenvolve/evolui arma,
 Guarda pratica só escudo e Armas respeita as famílias realmente equipadas.

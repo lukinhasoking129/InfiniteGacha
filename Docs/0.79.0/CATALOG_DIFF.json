@@ -1,0 +1,21 @@
+{
+  "BaselineCommit": "d71b006",
+  "Version": "0.79.0",
+  "Records": 57,
+  "Changes": [
+    {
+      "Id": "Chakram",
+      "Field": "canStore",
+      "Before": false,
+      "After": true
+    },
+    {
+      "Id": "Grimoire",
+      "Field": "canStore",
+      "Before": false,
+      "After": true
+    }
+  ],
+  "ArmorUnchanged": true,
+  "SchemaUnchanged": true
+}

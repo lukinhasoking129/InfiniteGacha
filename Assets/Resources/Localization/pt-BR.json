@@ -360,6 +360,8 @@
     {"key":"world.statue.1","text":"Proteja o memorial de {pantheon}. "},
     {"key":"world.statue.2","text":"Destrua o foco hostil ligado ao memorial de {pantheon}. "},
     {"key":"training78.equipFirst","text":"Equipe uma arma ou escudo antes de treinar seu uso. A espada emprestada só aparece nas missões."},
-    {"key":"training78.noCompatible","text":"Nenhuma habilidade compatível para refinar neste foco; as tendências de atributos foram preparadas."}
+    {"key":"training78.noCompatible","text":"Nenhuma habilidade compatível para refinar neste foco; as tendências de atributos foram preparadas."},
+    {"key":"equipment79.notStorable","text":"{weapon} não cabe no slot de arma guardada. Use armas compactas, como adaga, espada curta, lança curta ou chakram."},
+    {"key":"equipment79.storageHint","text":"Guarde uma peça compacta: adaga, espada curta, lança curta, chakram ou grimório. O porte importa, não o número de mãos usado para atacar."}
   ]
 }

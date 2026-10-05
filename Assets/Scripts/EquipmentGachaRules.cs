@@ -133,8 +133,7 @@ public static class EquipmentGachaRules
             if (slot == EquipmentSlot.Armor) { message = "Escolha um slot de arma."; return false; }
             if (slot == EquipmentSlot.StoredSecondary && !CanStoreAsSecondary(item.weapon))
             {
-                message = CampaignRules.WeaponName(item.weapon) +
-                    " é grande demais para a arma guardada. Use adaga, espada curta ou lança curta.";
+                message = GameText.Get("equipment79.notStorable", GameText.Arg("weapon", CampaignRules.WeaponName(item.weapon)));
                 return false;
             }
             if (item.weapon == HeroWeapon.Shield && slot != EquipmentSlot.OffHand)

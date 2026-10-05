@@ -360,6 +360,8 @@
     {"key":"world.statue.1","text":"Protect the memorial to {pantheon}. "},
     {"key":"world.statue.2","text":"Destroy the hostile focus linked to the memorial to {pantheon}. "},
     {"key":"training78.equipFirst","text":"Equip a weapon or shield before practicing its use. The borrowed sword only appears during missions."},
-    {"key":"training78.noCompatible","text":"No compatible skill to refine with this focus; attribute growth tendencies have been prepared."}
+    {"key":"training78.noCompatible","text":"No compatible skill to refine with this focus; attribute growth tendencies have been prepared."},
+    {"key":"equipment79.notStorable","text":"{weapon} does not fit the stored weapon slot. Use compact weapons, such as a dagger, short sword, short spear or chakram."},
+    {"key":"equipment79.storageHint","text":"Store a compact piece: dagger, short sword, short spear, chakram or grimoire. Portability matters, not how many hands you use to attack."}
   ]
 }
