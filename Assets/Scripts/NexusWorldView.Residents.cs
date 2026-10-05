@@ -98,6 +98,15 @@ public sealed partial class NexusWorldView
             return;
         }
         if (resident.path.Count == 0 && start == goal) resident.path.Enqueue(new Vector3(goal.x * 2.05f, .12f, goal.y * 2.05f));
+        if (leavingInterior && (ResidentWouldOverlap(resident, resident.root.transform.localPosition) ||
+            !TryAcquireResidentDoor(resident, previousBuilding.instanceId)))
+        {
+            // Several workers may share the hidden interior. Reveal only when
+            // the doorway origin is vacant; otherwise retry without teleporting.
+            resident.path.Clear(); resident.wait = .35f;
+            return;
+        }
+        resident.exitBuildingId = leavingInterior ? previousBuilding.instanceId : null;
         resident.enteringBuilding = !queuedVisit && resident.path.Count > 0 && IsEnclosedBuilding(building.type);
         if (resident.enteringBuilding)
         {
@@ -169,7 +178,7 @@ public sealed partial class NexusWorldView
             {
                 Vector3 other = accepted[j].root.transform.localPosition;
                 float dx = position.x - other.x, dz = position.z - other.z;
-                invalid = dx * dx + dz * dz < 0.62f * 0.62f;
+                invalid = dx * dx + dz * dz < ResidentLocalAvoidance.Clearance * ResidentLocalAvoidance.Clearance;
             }
             if (invalid)
             {
@@ -180,6 +189,7 @@ public sealed partial class NexusWorldView
                 resident.destination = position;
                 resident.path.Clear();
                 resident.insideBuilding = resident.enteringBuilding = false;
+                resident.exitBuildingId = resident.doorLeaseBuildingId = null;
                 resident.wait = 0.2f + i * 0.08f;
                 SetResidentVisible(resident, true);
             }
@@ -293,7 +303,7 @@ public sealed partial class NexusWorldView
 
     bool ResidentWouldOverlap(Resident movingResident, Vector3 next)
     {
-        const float minimumDistance = 0.62f;
+        const float minimumDistance = ResidentLocalAvoidance.Clearance;
         foreach (Resident other in residents)
         {
             if (other == null || other == movingResident || other.root == null || other.insideBuilding) continue;

@@ -1504,3 +1504,37 @@ Estas entradas são **proposta — aguardando aprovação do dono**; não consti
   passados e os 49 pendentes (um interrompido, 48 não executados). P21/P29
   nesta versão não executado. API de entrega por sobrevivente aparece apenas
   nos testes antigos; nenhuma UI de runtime a utiliza fora do Salão.
+
+## 05/10/2026 — v0.83.0: evitação local do Nexus
+
+- **Escopo:** manter BFS em grade/rotinas e a regra de portas; adicionar somente
+  coordenação dos passos. Não substituir pathfinding, usar física global ou ORCA,
+  nem levar esse controlador às milhares de unidades de combate.
+- **Diagnóstico:** havia bloqueio de próximo passo a 0,62 e teleporte após 1,8 s,
+  sem antecipação/precedência. Recorte matemático reproduz o bloqueio/salto;
+  não confundir com reprodução/captura da cena antiga inteira.
+- **Trânsito:** clearance 0,72, faixa pela direita conservada durante passagem,
+  prioridade pela ordem da lista, cortesia limitada e ocupação varrida obrigatória.
+  Sem espaço seguro, esperar. Não saltar para outra célula para resolver encontros.
+  Alternativa descartada: reservar todo waypoint 2,05, que reduziria excessivamente
+  a circulação e impediria passagem lado a lado em ruas abertas.
+- **Portas:** reserva exclusiva por edifício; morador oculto espera antes de
+  reaparecer se houver alguém saindo/entrando. Exceção de footprint só no corredor
+  reto já definido. Liberação ao completar entrada/saída, sem consumir RNG.
+- **Custo/alcance:** buffers reutilizados, O(N²) limitado à população pequena.
+  Manter os limites visuais 12/48 da otimização existente. Flag exclusiva de teste
+  `-residentTrafficStress`, somente com save isolado, permite a captura de 48.
+  Não mudar silenciosamente a densidade renderizada nem certificar performance
+  pela simples contagem de comparações. Microbenchmark detalhado em Perf.
+- **Caminho quente:** cache de terreno por revisão da apresentação para evitar
+  enumeradores de OccupiesCell e closures de Find a cada passo. Não substituir
+  as regras de walkability; teste preparado compara todas as células amostradas
+  em quatro rotações e três níveis de seções. Alocações do jogo inteiro pendentes.
+- **Preservação:** branch feat/resident-local-avoidance; tag
+  checkpoint-pre-v083-resident-avoidance em 1ae9717. Save 46 e todos os sistemas
+  de regras/goldens preservados, sem editar arte protegida ou adicionar pacotes.
+- **Validação parcial:** dono confirmou “Continuar com validação parcial”.
+  Memória comprometida em 75–77%; não lançar Unity/render/build nem elevar
+  limites do guarda. Executar somente teste/compilador gerenciados leves; cenas,
+  71 métodos de regressão, P03, capturas e build ficam explicitamente pendentes.
+  Android/iOS [não validado em dispositivo].

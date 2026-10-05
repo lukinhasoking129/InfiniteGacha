@@ -521,3 +521,13 @@ tela azul. Goldens/replays/save são tratados pelas regras versionadas.
   dono escolheu validação parcial. P21, build e capturas pendentes. Detalhes
   em `../0.82.0/TESTES.md` e `../0.82.0/CHECKLIST.md`.
 - [parcial] EN aguarda revisão humana; Android/iOS [não validado em dispositivo].
+
+## Adendo v0.83.0 — circulação dos residentes
+
+- [validado] Teste leve da fonte real: 50 residentes, 1.200 passos, 50 chegadas,
+  distância mínima respeitada e 0 bytes no laço aquecido; compilação gerenciada.
+- [parcial] Evitação/precedência/portas integradas, sem editar arte protegida ou
+  simulação. Mantém BFS e densidade visual existentes. Ver ../0.83.0/DIAGNOSTICO.md.
+- [pendente] PlayMode, sequência real com 20+, P03/FPS e build: dono confirmou
+  validação parcial diante da pressão de memória. Microbenchmark NÃO é aceite
+  visual ou ausência de regressão global. Provas em ../0.83.0/CHECKLIST.md.

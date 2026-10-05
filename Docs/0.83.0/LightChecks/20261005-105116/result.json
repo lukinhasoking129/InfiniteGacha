@@ -1,0 +1,35 @@
+{
+  "Status": "PASS",
+  "Utc": "2026-10-05T13:51:14.7504521Z",
+  "Scope": "Exact solver source + real UnityEngine vector math in .NET/PowerShell. NOT Unity PlayMode, renderer or Windows player.",
+  "Cpu": "Intel(R) Core(TM) i5-10310U CPU @ 1.70GHz",
+  "Sources": [
+    {
+      "Path": "Assets/Scripts/ResidentLocalAvoidance.cs",
+      "Sha256": "4CB6BEB67751F85FCCB78AD0E30C147FDDD3C3620080A33A63F5EE9243B194E2"
+    },
+    {
+      "Path": "Assets/Editor/V083TrafficChecks.cs",
+      "Sha256": "1F8CDF96110C932587D646E8E1A8B782DB215573611D70B25B763E892EA5D817"
+    }
+  ],
+  "Host": {
+    "AvailableMB": 6238,
+    "CommitPercent": 77
+  },
+  "Result": {
+    "checks": 1533441,
+    "residents": 50,
+    "frames": 1200,
+    "arrived": 50,
+    "waits": 220,
+    "detours": 6865,
+    "maxPairChecks": 3582,
+    "minimumDistance": 0.7200791,
+    "warmAllocatedBytes": 0,
+    "baselineMedianMs": 0.0722,
+    "medianMs": 0.45694999999999997,
+    "p95Ms": 0.59402,
+    "scope": "Local controller only; not whole-game FPS/GPU/render certification"
+  }
+}

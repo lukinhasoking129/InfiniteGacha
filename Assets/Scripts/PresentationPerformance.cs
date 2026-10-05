@@ -6,7 +6,9 @@ public static class PresentationPerformance
 {
     public static readonly bool StressBenchmark = GameSaveService.IsValidationSession &&
         Array.IndexOf(Environment.GetCommandLineArgs(), "-performanceP21") >= 0;
-    public static int ResidentDisplayLimit => StressBenchmark ? 48 : 12;
+    static readonly bool residentTrafficTest = GameSaveService.IsValidationSession &&
+        Array.IndexOf(Environment.GetCommandLineArgs(), "-residentTrafficStress") >= 0;
+    public static int ResidentDisplayLimit => StressBenchmark || residentTrafficTest ? 48 : 12;
     static readonly bool reference = GameSaveService.IsValidationSession &&
         Array.IndexOf(Environment.GetCommandLineArgs(), "-performanceReference") >= 0;
     public static bool Enabled => !reference;

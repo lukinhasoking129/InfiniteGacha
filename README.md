@@ -1,4 +1,14 @@
-# Pick Me Up Infinite Gacha — v0.82.0
+# Pick Me Up Infinite Gacha — v0.83.0
+
+v0.83.0 acrescenta coordenação local dos residentes: distância contínua,
+prioridade/espera em cruzamentos, desvio seguro e uso exclusivo das portas.
+Remove o teleporte usado para resolver bloqueios, sem trocar o BFS em grade,
+consumir RNG da campanha ou alterar o formato do save (46).
+Fonte/testes/limites em `Docs/0.83.0/`; teste leve:
+`pwsh -File Tools/CheckResidentTraffic.ps1`.
+Validação Unity opt-in: `Tools/ValidateResidentTraffic.ps1 -FullSuite -CaptureNexus -BuildWindows`.
+O dono escolheu validação parcial por memória: capturas, P03, suíte Unity e
+build desta versão ainda pendentes. O teste leve não certifica FPS.
 
 v0.82.0 libera as quatro peças equipadas ao remover um herói vivo da equipe,
 oculta mortos da lista normal e exige o Salão de Memórias construído para

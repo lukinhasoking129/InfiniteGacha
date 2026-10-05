@@ -31,6 +31,8 @@ public sealed partial class NexusWorldView : MonoBehaviour, IPointerClickHandler
         public float speed;
         public NexusResidentActivityState state;
         public string targetBuildingId;
+        public string exitBuildingId;
+        public string doorLeaseBuildingId;
         public string activity;
         public bool homeless;
         public bool insideBuilding;
@@ -600,8 +602,10 @@ public sealed partial class NexusWorldView : MonoBehaviour, IPointerClickHandler
         if (cameraDirty && Time.unscaledTime >= cameraSaveAt) PersistCamera();
         float delta = Mathf.Min(0.05f, Time.unscaledDeltaTime);
         UpdateResidentReactions(delta);
-        foreach (Resident resident in residents)
+        SnapshotResidentTraffic();
+        for (int residentIndex = 0; residentIndex < residents.Count; residentIndex++)
         {
+            Resident resident = residents[residentIndex];
             if (resident.root == null) continue;
             if (resident.motion != null) resident.motion.SetBaseActivity(resident.wait > 0 && resident.state == NexusResidentActivityState.Assigned);
             if (resident.wait > 0f)
@@ -610,41 +614,46 @@ public sealed partial class NexusWorldView : MonoBehaviour, IPointerClickHandler
                 resident.motionState.x = resident.root.transform.localPosition.x;
                 resident.motionState.z = resident.root.transform.localPosition.z;
                 if (resident.motion != null) resident.motion.Apply(resident.motionState, Time.unscaledTime);
-                if (resident.wait <= 0f) ChooseNextDestination(resident);
+                if (resident.wait <= 0f)
+                {
+                    ChooseNextDestination(resident);
+                    residentTraffic.Set(residentIndex, resident.root.transform.localPosition,
+                        resident.destination, !resident.insideBuilding, false);
+                }
                 continue;
             }
 
             Vector3 before = resident.root.transform.localPosition;
-            Vector3 next = Vector3.MoveTowards(before, resident.destination, resident.speed * delta);
-            if (ResidentWouldOverlap(resident, next))
+            bool doorway = IsResidentDoorStep(resident);
+            trafficMovingResident = resident;
+            Vector3 next;
+            bool doorAvailable = !doorway || TryAcquireResidentDoor(resident, resident.exitBuildingId ?? resident.targetBuildingId);
+            if (!doorAvailable || !residentTraffic.TryStep(residentIndex, resident.speed * delta, !doorway,
+                doorway ? null : residentTraverse, out next))
             {
                 resident.blockedTime += delta;
                 resident.motionState.x = before.x;
                 resident.motionState.z = before.z;
                 if (resident.motion != null) resident.motion.Apply(resident.motionState, Time.unscaledTime);
-                if (resident.blockedTime > 1.8f)
+                if (resident.blockedTime > 6f && !doorway)
                 {
-                    // Two residents can occasionally choose opposite sides of the
-                    // same narrow door and deadlock. Move only the blocked resident
-                    // to the closest free cell; normal UI refreshes never reset valid
-                    // positions or interrupt an existing routine.
-                    Vector3 recovery;
-                    if (TryNearestFreeResidentPosition(resident, before, out recovery))
-                    {
-                        resident.root.transform.localPosition = recovery;
-                        resident.destination = recovery;
-                        resident.path.Clear();
-                        resident.insideBuilding = resident.enteringBuilding = false;
-                        SetResidentVisible(resident, true);
-                        resident.wait = 0.25f;
-                    }
-                    else ChooseNextDestination(resident);
+                    // A crowded idle destination can be retried with the existing
+                    // route planner, but normal traffic never relocates an agent.
+                    resident.path.Clear(); resident.doorLeaseBuildingId = null;
+                    resident.wait = .35f;
                     resident.blockedTime = 0f;
                 }
                 continue;
             }
             resident.blockedTime = 0f;
             resident.root.transform.localPosition = next;
+            if (resident.exitBuildingId != null)
+            {
+                var exit = FindResidentTrafficBuilding(resident.exitBuildingId);
+                if (exit == null || (next - new Vector3(InteractionCell(exit, 0).x * 2.05f,
+                    .12f, InteractionCell(exit, 0).y * 2.05f)).sqrMagnitude < .0025f)
+                { resident.exitBuildingId = null; resident.doorLeaseBuildingId = null; }
+            }
             Vector3 movement = resident.root.transform.localPosition - before;
             if (movement.sqrMagnitude > 0.000001f)
                 resident.root.transform.localRotation = ProceduralAvatarFactory.RotationForMovement(movement);
@@ -667,6 +676,7 @@ public sealed partial class NexusWorldView : MonoBehaviour, IPointerClickHandler
                 {
                     resident.insideBuilding = true;
                     resident.enteringBuilding = false;
+                    resident.doorLeaseBuildingId = null;
                     SetResidentVisible(resident, false);
                 }
                 if (resident.label != null) resident.label.text = resident.hero.displayName + "\n" + resident.activity;

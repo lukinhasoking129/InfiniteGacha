@@ -5,6 +5,7 @@ param(
     [string]$Version='0.63.0',
     [switch]$NoGraphics,
     [switch]$PreflightOnly,
+    [switch]$ResidentTrafficStress,
     [int]$MinimumFreeMemoryMB=4096,
     [int]$MaximumCommitPercent=80,
     [int]$MaximumUnityPrivateMB=5120,
@@ -44,6 +45,10 @@ New-Item -ItemType Directory -Path $output -Force | Out-Null
 $log=Join-Path $output 'unity.log'
 $arguments="-batchmode -projectPath `"$projectRoot`" -infiniteGachaValidation -job-worker-count 2 -executeMethod $Method -logFile `"$log`""
 if($NoGraphics){$arguments+=' -nographics'}
+if($ResidentTrafficStress){
+    if($Method -notmatch '^V083PlayModeChecks\.Run(Headless)?Batch$'){throw 'Resident stress flag is restricted to the isolated v083 scene check.'}
+    $arguments+=' -residentTrafficStress'
+}
 $process=$null
 $exitCode=125
 $stopReason=$null
