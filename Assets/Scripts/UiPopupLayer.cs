@@ -17,7 +17,8 @@ public sealed class UiPopupLayer : MonoBehaviour
     public static UiPopupLayer Install(GameObject root)
     {
         if (root == null) return null;
-        var layer = root.GetComponent<UiPopupLayer>() ?? root.AddComponent<UiPopupLayer>();
+        var layer = root.GetComponent<UiPopupLayer>();
+        if (layer == null) layer = root.AddComponent<UiPopupLayer>();
         layer.Configure();
         return layer;
     }
@@ -33,7 +34,10 @@ public sealed class UiPopupLayer : MonoBehaviour
     void Configure()
     {
         if (overlay != null) return;
-        overlay = GetComponent<Canvas>() ?? gameObject.AddComponent<Canvas>();
+        // Unity's missing native components can be managed "fake null" objects.
+        // ?? bypasses UnityEngine.Object's null check and skips AddComponent.
+        overlay = GetComponent<Canvas>();
+        if (overlay == null) overlay = gameObject.AddComponent<Canvas>();
         overlay.overrideSorting = true;
         overlay.sortingOrder = UiPopupOrder.FirstPopup;
         if (GetComponent<GraphicRaycaster>() == null) gameObject.AddComponent<GraphicRaycaster>();

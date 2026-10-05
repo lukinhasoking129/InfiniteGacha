@@ -1,4 +1,12 @@
-# Pick Me Up Infinite Gacha — v0.86.0
+# Pick Me Up Infinite Gacha — v0.86.1
+
+v0.86.1 corrige MissingComponentException em EquipmentDetails/UiPopupLayer:
+a instalação usa a igualdade de UnityEngine.Object para detectar componentes
+ausentes (inclusive fake null), em vez de `??`. Nenhuma regra/save/arte muda.
+Reprodução nativa anterior e teste de 200 reaberturas em `Docs/0.86.1/`.
+Estado final de suíte/build/capturas: `Docs/0.86.1/CHECKLIST.md`.
+Runner protegido: `Tools/ValidatePopupCanvas.ps1 -FullSuite`;
+capturas só com opt-in explícito, não reativa a suíte gráfica suspensa.
 
 v0.86.0 unifica a ameaça de contas novas na WorldIdentity: facção + família
 de criaturas, com encontros coerentes na Torre e dungeons. Andares conhecidos,

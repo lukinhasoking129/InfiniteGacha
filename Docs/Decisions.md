@@ -1639,3 +1639,36 @@ Estas entradas são **proposta — aguardando aprovação do dono**; não consti
   no teste Editor corrigido, mas nova tentativa bloqueada antes de iniciar por
   memória; host depois a 85% comprometido. Manter orientação anterior de
   validação parcial. Capturas/Unity/build não executados, não declarar concluídos.
+
+## 05/10/2026 — v0.86.1 / Canvas ausente no popup
+
+- **Causa raiz reproduzida:** V085DomainChecks.RunBatch na fonte anterior
+  interrompeu em UiPopupLayer.Configure:37 com MissingComponentException.
+  GetComponent<Canvas> retornou um wrapper nativo ausente (fake null); `??`
+  verifica null gerenciado, não a igualdade de UnityEngine.Object, e portanto
+  não executou AddComponent. Não era ordem dos Canvas nem shader.
+- **Decisão:** usar `component == null` explicitamente tanto na obtenção do
+  Canvas quanto do UiPopupLayer. Manter a instalação compartilhada/idempotente,
+  Canvas/raycaster/fundo próprios e toda a regra de prioridade da v0.85.0.
+  Alternativa descartada: adicionar Canvas manualmente apenas a EquipmentDetails,
+  que deixaria os demais consumidores da instalação sujeitos ao mesmo erro.
+- **Escopo:** hotfix de apresentação, sem alterar regra, save 46, RNG, replays,
+  localização, input ou assets protegidos. Branch feat/popup-canvas-null;
+  checkpoint-pre-v0861-popup-canvas preserva 7f60e55. InputManager e arquivos
+  históricos preexistentes não pertencem a esta correção.
+- **Verificação:** testar componentes nativos Unity, ativos/inativos, Canvas
+  preexistente, 200 reaberturas e o caminho real de inventário/herói/confirmação/
+  invocação. Não substituir prova nativa por mock sem fake null.
+- **Fixture de teste:** após remover a exceção, V085DomainChecks revelou
+  uma premissa inválida de EditMode: SetActive(false) não chama OnDisable de
+  um MonoBehaviour comum nesse modo. Teste EditMode chama o handler explicitamente;
+  teste PlayMode novo faz 500 ciclos verificando callback automático e ausência
+  de duplicatas. Não mudar a produção para acomodar uma premissa do teste.
+- **Metadado:** .meta de V083PlayModeChecks possuía GUID inválido com 33
+  caracteres, avisado pelo importador. Removido apenas o dígito excedente;
+  busca do GUID antigo em Assets/ProjectSettings não encontrou referências.
+  É metadado do teste Editor, não da apresentação protegida.
+- **Segurança:** a margem do host voltou (61% comprometida na linha inicial),
+  permitindo testes sem GPU com o guarda habitual. Capturas/suíte gráfica
+  continuam suspensas conforme a orientação anterior; não certificar visual
+  ou dispositivos. Resultado definitivo/limitações em Docs/0.86.1/CHECKLIST.md.

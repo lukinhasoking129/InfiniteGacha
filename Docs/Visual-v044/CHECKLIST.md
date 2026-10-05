@@ -1,5 +1,16 @@
 # Checklist — v0.45.1 / acabamento visual em revisão
 
+## Adendo v0.86.1 — Canvas ausente nos detalhes
+
+- [validado] MissingComponentException reproduzida no Unity antes do hotfix;
+  causa fake null + `??`, corrigida na instalação compartilhada.
+- [validado] 818 checks nativos, dois casos fake null/duas exceções antigas
+  reproduzidas, 200 reaberturas sem duplicar Canvas/raycaster/fundo.
+- [parcial] Suíte/build atuais em verificação; consultar ../0.86.1/CHECKLIST.md
+  para o resultado definitivo. Save 46 e arte protegida não foram modificados.
+- [pendente] Capturas/aceite gráfico permanecem suspensos; Android/iOS
+  [não validado em dispositivo]. Não confundir testes sem GPU com imagem real.
+
 ## Adendo v0.86.0 — ameaça e encontros
 
 - [validado] Uma atribuição de `save.worldThreat` em Scripts; JSON, referências

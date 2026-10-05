@@ -10,6 +10,7 @@ public static partial class V085PlayModeChecks
 {
     static IEnumerator Run(GachaUI ui)
     {
+        V0861PlayModeChecks.CheckReopenings(Check);
         var save = GameSaveService.Current; var fixture = V070DomainChecks.Fixture(); var heroes = save.heroes;
         foreach (var field in typeof(GameSaveData).GetFields(BindingFlags.Public | BindingFlags.Instance)) field.SetValue(save, field.GetValue(fixture));
         heroes.Clear(); heroes.AddRange(fixture.heroes); save.heroes = heroes;

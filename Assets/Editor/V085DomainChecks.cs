@@ -47,8 +47,15 @@ public static class V085DomainChecks
             Check(childLayer.Overlay.sortingOrder > bLayer.Overlay.sortingOrder, "Confirmation under selector");
             UiPopupLayer.Show(b); Check(bLayer.Overlay.sortingOrder < childLayer.Overlay.sortingOrder, "Parent obscures its own child");
             child.SetActive(false); b.SetActive(false); a.SetActive(false);
+            // This is EditMode: ordinary MonoBehaviours do not receive the
+            // play-mode OnDisable callback. Exercise it explicitly here;
+            // V0861PlayModeChecks verifies the automatic lifecycle separately.
+            a.SendMessage("OnDisable", SendMessageOptions.RequireReceiver);
             for (int i = 0; i < 500; i++)
-            { UiPopupLayer.Show(a); Check(layer.Overlay.sortingOrder == 1000, "Native reopen ratchets"); a.SetActive(false); }
+            {
+                UiPopupLayer.Show(a); Check(layer.Overlay.sortingOrder == 1000, "Native reopen ratchets");
+                a.SetActive(false); a.SendMessage("OnDisable", SendMessageOptions.RequireReceiver);
+            }
             Check(a.transform.childCount == 1, "Backdrop duplicated on reopen");
             Check(sourceCanvas.sortingOrder == 940 && hiddenCanvas.sortingOrder == 32000, "Source layer was mutated");
             Check(UiPopupLayer.Install(a) == layer, "Duplicate component installed");
