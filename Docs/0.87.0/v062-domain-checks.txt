@@ -1,0 +1,2 @@
+PASS 299
+30 feats: count/unlock/passive/effect; mission handoff; 15 awakenings: trigger/effect; books; migration; deterministic title replay/RNG.

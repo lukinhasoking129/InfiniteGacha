@@ -581,3 +581,17 @@ tela azul. Goldens/replays/save são tratados pelas regras versionadas.
 - [pendente] Três telas antes/depois reais, suíte Unity, migração em disco,
   P02/P21/P03 e build. Teste leve não é prova visual/player. Memória e orientação
   de validação parcial preservadas. Ver ../0.84.0/CHECKLIST.md.
+
+## Adendo v0.87.0 — resumo de retorno
+
+- [validado] Modal de recompensas reais e desenvolvimento por participante;
+  somente heróis alterados, estado neutro e Continuar antes do controle do Nexus.
+- [validado] PlayMode gráfico: 491 checks, 20 capturas de nível/habilidade/sem
+  novidades/diária/exploração em quatro proporções. Diálogo espera o recibo.
+- [validado] Save/backup pessoais e golden histórico inalterados; envelope 46.
+- [validado] 82 métodos distintos com último resultado aprovado; P02 idêntico;
+  build Windows 0 erros/avisos no BuildReport. Provas em ../0.87.0/TESTES.md.
+- [parcial] Apenas as capturas novas: não retomada a regressão gráfica global
+  nem sessão manual longa do player. Não altera arte protegida.
+- [pendente] Aparelhos Android/iOS, FPS/GC/GPU da tela e revisão humana EN.
+  Não retomada a suíte gráfica global suspensa pelo dono.

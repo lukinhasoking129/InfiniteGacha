@@ -1,4 +1,11 @@
-# Pick Me Up Infinite Gacha — v0.86.1
+# Pick Me Up Infinite Gacha — v0.87.0
+
+v0.87.0 mostra um resumo antes de devolver o controle à base: recompensas
+realmente recebidas, níveis antes/depois e habilidades novas/evoluídas, sem
+listar heróis inalterados. Torre, diária/semanal e exploração ativa/delegada.
+Recibos pendentes persistem no save 46; continuar não concede nada de novo.
+Testes/capturas/limitações em `Docs/0.87.0/CHECKLIST.md`.
+Runner protegido: `Tools/ValidateMissionSummary.ps1 -FullSuite -CaptureUI -BuildWindows`.
 
 v0.86.1 corrige MissingComponentException em EquipmentDetails/UiPopupLayer:
 a instalação usa a igualdade de UnityEngine.Object para detectar componentes

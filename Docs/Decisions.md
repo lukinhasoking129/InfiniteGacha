@@ -1677,3 +1677,66 @@ Estas entradas são **proposta — aguardando aprovação do dono**; não consti
   fixture EditMode corrigida/novo lifecycle de 500 ciclos aguardam reteste,
   V054 interrompido e build bloqueado no preflight. Save/backup/golden intactos.
   Não relaxar limites por haver um marcador PASS em processo interrompido.
+
+## 05/10/2026 — v0.87.0 / Resumo de retorno
+
+- **Decisão:** recibo passivo por diferença entre o estado imediatamente antes
+  e depois do assentamento. Usa os níveis e descriptions das habilidades
+  persistidas por HeroDevelopmentRules/P38; não executa desenvolvimento novamente.
+  Alternativa descartada: extrair números da mensagem longa ou calcular uma
+  segunda tabela de recompensas, o que diverge dos créditos reais.
+- **Escopo:** Torre/prólogo/contrato, coleta diária/semanal, exploração ativa e
+  retorno delegado/offline. Farm periódico não abre modal. Assistir replay não
+  é uma missão liquidada nem concede recompensas, portanto não cria recibo.
+- **Persistência:** fila opcional `missionReturnSummaries` no envelope 46.
+  Ausência do campo equivale a nenhuma pendência; contas antigas não inventam
+  retrospectivamente evolução. Migração aditiva, sem recalcular recursos.
+  Carteiras devolvidas da exploração não contam como ouro ganho.
+- **UX:** somente heróis com nível/skill/morte. Mortes são informação relevante,
+  nunca “sem novidades”. Continuar confirma o recibo e volta ao Nexus; não paga.
+  Sem repetir diretamente: missões únicas e chefes exigem o fluxo e gates atuais.
+- **Segurança:** capturas solicitadas neste prompt autorizam somente as novas
+  telas do resumo, não retomam a suíte gráfica global suspensa. Limites do host
+  continuam 4 GiB/80%/5 GiB/dois workers. Nenhum aplicativo do dono será encerrado.
+- **Teste:** fixture começou no nível 1 e a EXP real causou múltiplas subidas;
+  corrigida para nível 8 (caso de subida simples e caso sem novidades distintos).
+  GUIDs dos metadados novos estavam com 34 dígitos e foram reparados para 32
+  antes de validar o importador. Falhas preliminares constam nos logs, não PASS.
+- **Prioridade de tela:** a inspeção encontrou que WorldDialogueController
+  abre cenas automaticamente depois do combate. Enquanto houver recibo pendente,
+  adiar essa abertura e os atalhos de diálogo, sem apagar a cena/alterar escolhas;
+  ela continua após Continuar. Teste novo mantém cena pendente durante o modal.
+  Bots FTUE existentes passam a clicar Continuar explicitamente (inclusive prólogo),
+  sem atalhos que ignorem o fluxo real.
+- **Versionamento/build:** teste de repositório identificou bundleVersion ainda
+  em 0.86.1; alinhado para 0.87.0. Primeiro build parou pelo gate existente de
+  economia ausente; runner gera a evidência antes de construir, sem desabilitar gate.
+- **Teste legado V074:** a checagem do save pessoal assumia que todos os seus
+  heróis eram do gerador 0 e o mundo do gerador 1. Isso deixa de ser verdade
+  conforme o dono joga/invoca versões novas. Comparar as versões individuais
+  antes/depois de Upgrade, preservando coortes antigas e novas, em vez de impor
+  uma origem histórica fixa ao save atual. Teste ainda exige nomes/equipamentos/
+  replays preservados; nenhuma alteração no save original.
+  A mesma premissa obsoleta apareceu em V075 (summonCoherenceVersion == 0 para
+  todos); comparar as versões salvas antes/depois, mantendo verificações de
+  classes, atributos, habilidades, itens, recursos, Torre e replays.
+- **Portabilidade:** V087 inclui envelope 46 de teste sem o campo novo; leitura
+  opcional adicional do save pessoal só se ele existir. CI não exige dados privados.
+- **Fixture de camada V085:** SendMessage não entrega OnDisable a um objeto
+  inativo em EditMode. Invocar o callback por reflexão apenas nesse teste;
+  a rotina automática de PlayMode continua coberta por 500 reaberturas em V0861.
+  Não modificar UiPopupLayer para acomodar um ciclo de vida inexistente no Editor.
+- **Fixture de mundos V086:** V055 já congela os andares iniciais no FTUE com
+  a identidade antiga. Substituir a identidade depois, como fazia o teste,
+  preserva corretamente os snapshots antigos — não representa uma conta nova.
+  Criar a identidade coerente antes de inicializar o FTUE, na ordem da produção;
+  manter o caso separado de migração com snapshots antigos sem reescrita.
+  Mensagens de falha passam a registrar seed, andar e versão para diagnóstico.
+  A fixture de migração também atribuía activeMission sem missionInProgress;
+  Upgrade descartava corretamente essa execução inativa. Gravar ambos os campos,
+  como o controlador real, antes de exigir que o snapshot permaneça no carregamento.
+  Usar Upgrade antes do snapshot da fixture, como GameSaveService.Save faz antes
+  de escrever: o teste de recarga não deve comparar contra um estado nunca salvo
+  nem normalizado. Continuar exigindo checksum e definição idênticos após recarga.
+- **Bot do Salão V082:** após liquidar a morte de teste, confirmar o novo resumo
+  pelo botão real antes de abrir Heróis/Salão, evitando ações por trás do modal.

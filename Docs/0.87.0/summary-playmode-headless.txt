@@ -1,0 +1,2 @@
+PASS 35
+Real controller returns, level/skill/no-news, mouse+touch continue, reload, exploration and pending queue.

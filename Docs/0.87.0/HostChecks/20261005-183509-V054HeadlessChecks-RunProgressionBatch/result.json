@@ -1,0 +1,12 @@
+{
+  "Method": "V054HeadlessChecks.RunProgressionBatch",
+  "ExitCode": 0,
+  "StopReason": null,
+  "ElapsedSeconds": 21.45,
+  "NoGraphics": true,
+  "Workers": 2,
+  "MinimumFreeMemoryMB": 4096,
+  "MaximumCommitPercent": 80,
+  "MaximumUnityPrivateMB": 5120,
+  "Log": "C:\\Users\\Usuario\\Documents\\Projetos\\Unity\\Infinite Gacha\\InfiniteGacha\\Docs\\0.87.0\\HostChecks\\20261005-183509-V054HeadlessChecks-RunProgressionBatch\\unity.log"
+}
