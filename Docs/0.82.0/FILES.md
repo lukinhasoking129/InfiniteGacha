@@ -21,8 +21,9 @@
 
 - README.md e RELEASE_NOTES-v0.82.0.md.
 - Docs/Decisions.md, Docs/Localization/REVIEW.csv, Docs/Visual-v044/CHECKLIST.md.
-- Docs/0.82.0/: checklist, manifesto, relatório, resultados e HostChecks.
-- Docs/Economy/v0.82.0/: saída gerada pelo P21, sem taxas novas.
+- Docs/0.82.0/: checklist, manifesto, TESTES.md, relatório parcial, baseline
+  dos hashes pessoais, resultados e HostChecks.
+- Docs/Economy/v0.82.0/: **pendente**, não produzido; P21 não chegou a executar.
 
 Arquivos históricos de resultados podem ser regenerados pelos runners antigos;
 não são novos requisitos nem devem ser confundidos com arte editada. Não foram

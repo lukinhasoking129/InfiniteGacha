@@ -1497,3 +1497,10 @@ Estas entradas são **proposta — aguardando aprovação do dono**; não consti
   Testes gráficos continuam suspensos conforme a escolha anterior do dono;
   não elevar o limite de memória para obter capturas/build. Android/iOS
   [não validado em dispositivo]; EN [revisão humana pendente].
+- **Fecho da validação:** 50 domínio + 20 PlayMode, 505 principais e P02
+  passaram. Guarda interrompeu V048 durante inicialização do Editor a 81% de
+  commit (limite 80%). Dono respondeu “Continue com validação parcial”. Não
+  repetir Unity/build/capturas em pressão de memória; registrar 20/69 métodos
+  passados e os 49 pendentes (um interrompido, 48 não executados). P21/P29
+  nesta versão não executado. API de entrega por sobrevivente aparece apenas
+  nos testes antigos; nenhuma UI de runtime a utiliza fora do Salão.

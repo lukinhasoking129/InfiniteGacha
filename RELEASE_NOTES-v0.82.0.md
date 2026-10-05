@@ -20,10 +20,15 @@ V082DomainChecks/V082PlayModeChecks, runner e versão atualizados.
 
 ## Testes e limitações
 
-Estado rastreado em Docs/0.82.0/CHECKLIST.md. Validação em andamento; não declarar
-build/capturas aprovados sem evidência. Testes gráficos continuam suspensos
-por escolha do dono e segurança do host. Arte protegida não editada, nenhum
-pacote novo. Save 46; EN aguarda revisão humana. Mobile [não validado em dispositivo].
+Domínio 50 e PlayMode sem GPU 20 passaram; 505 verificações principais e P02
+golden master também. Suíte completa ficou em 20/69 métodos: V048 foi parado
+pelo guarda a 81% de memória comprometida, 48 métodos não foram executados.
+Dono escolheu continuar com validação parcial. P21/P29, capturas e build
+Windows pendentes; não há release Windows certificada desta versão.
+Evidência/checklist em Docs/0.82.0/. Save e backup pessoais preservados,
+envelope 46. Sem pacote novo ou edição de arte protegida. Arma Pessoal de vivo
+mantém seu vínculo; aniquilação mantém perda definitiva. EN aguarda revisão
+humana. Mobile [não validado em dispositivo].
 
 ## Como testar em cinco passos
 

@@ -1,6 +1,13 @@
 param([switch]$FullSuite,[switch]$CaptureUI,[switch]$BuildWindows)
 $ErrorActionPreference='Stop'
 $lifecycleRoot=[IO.Path]::GetFullPath((Join-Path $PSScriptRoot '..'))
+$lifecyclePersonal=Join-Path $env:USERPROFILE 'AppData/LocalLow/DefaultCompany/InfiniteGacha'
+$lifecycleSaveBefore=@(foreach($lifecycleFile in @('infinite_gacha_save.json','infinite_gacha_save.backup.json')){
+    $lifecyclePath=Join-Path $lifecyclePersonal $lifecycleFile
+    [pscustomobject]@{file=$lifecycleFile;sha256=$(if(Test-Path -LiteralPath $lifecyclePath){(Get-FileHash -LiteralPath $lifecyclePath).Hash}else{$null})}
+})
+New-Item -ItemType Directory -Path (Join-Path $lifecycleRoot 'Docs/0.82.0') -Force | Out-Null
+$lifecycleSaveBefore | ConvertTo-Json | Set-Content -LiteralPath (Join-Path $lifecycleRoot 'Docs/0.82.0/personal-save-baseline.json') -Encoding utf8
 $lifecycleMethods=@('V082DomainChecks.RunBatch','V082PlayModeChecks.RunHeadlessBatch')
 if($FullSuite){
     $lifecycleBaseline=Get-Content -LiteralPath (Join-Path $lifecycleRoot 'Docs/0.81.0/regression-final.json') -Raw | ConvertFrom-Json

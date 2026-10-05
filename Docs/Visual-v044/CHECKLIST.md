@@ -509,3 +509,15 @@ tela azul. Goldens/replays/save são tratados pelas regras versionadas.
 - [parcial] int32 preservado com recusa sem perda em overflow. Tradução EN
   aguarda revisão humana; Android/iOS [não validado em dispositivo].
 - [pendente] P03/soak e aceite artístico geral não retomados nesta revisão.
+
+## Adendo v0.82.0 — equipamentos e memória
+
+- [validado] Quatro slots liberados ao REMOVER; mortos só no arquivo;
+  Salão exige construção e recolhimento manual, sem duplicação/ressurreição.
+  Legado migrado em disco isolado, envelope 46 e save/backup pessoais intactos.
+- [validado] 50 domínio + 20 PlayMode, 505 principais e P02 passaram;
+  checkpoint de código 4a5bb98. Nenhuma alteração de arte/visual protegido.
+- [parcial] 20/69 métodos da suíte passaram. Guarda parou V048 a 81% de commit;
+  dono escolheu validação parcial. P21, build e capturas pendentes. Detalhes
+  em `../0.82.0/TESTES.md` e `../0.82.0/CHECKLIST.md`.
+- [parcial] EN aguarda revisão humana; Android/iOS [não validado em dispositivo].

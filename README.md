@@ -5,8 +5,9 @@ oculta mortos da lista normal e exige o Salão de Memórias construído para
 abrir seu arquivo e recolher espólio recuperável. Mortos/itens legados ficam
 retidos sem sumir; aniquilação permanece perda total. Save 46 preservado.
 Estado em `Docs/0.82.0/`; runner `Tools/ValidateHeroLifecycle.ps1 -FullSuite`.
-Capturas/build não certificados nesta etapa: gráficos continuam suspensos
-por escolha do dono e segurança de memória. Flags opt-in `-CaptureUI` e
+70 verificações novas, 505 principais e P02 passaram. Suíte ficou em 20/69
+métodos por limite de memória; dono escolheu validação parcial. P21, capturas
+e build pendentes. Flags opt-in `-CaptureUI` e
 `-BuildWindows` existem para posterior validação segura. Sem arte nova.
 
 v0.81.0 remove o teto de ouro da coleta, depósitos de produção e recompensas

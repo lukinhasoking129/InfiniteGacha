@@ -1,0 +1,442 @@
+{
+  "version": "0.82.0",
+  "methods": [
+    {
+      "method": "GachaDomainChecks.RunBatch",
+      "exitCode": 0,
+      "noGraphics": true,
+      "stopReason": null,
+      "seconds": 41.11,
+      "folder": "Docs/0.82.0/HostChecks/20261005-095233-GachaDomainChecks-RunBatch"
+    },
+    {
+      "method": "V032DomainChecks.RunBatch",
+      "exitCode": 0,
+      "noGraphics": true,
+      "stopReason": null,
+      "seconds": 60.11,
+      "folder": "Docs/0.82.0/HostChecks/20261005-095315-V032DomainChecks-RunBatch"
+    },
+    {
+      "method": "V033DomainChecks.RunBatch",
+      "exitCode": 0,
+      "noGraphics": true,
+      "stopReason": null,
+      "seconds": 44.3,
+      "folder": "Docs/0.82.0/HostChecks/20261005-095416-V033DomainChecks-RunBatch"
+    },
+    {
+      "method": "V034DomainChecks.RunBatch",
+      "exitCode": 0,
+      "noGraphics": true,
+      "stopReason": null,
+      "seconds": 33.9,
+      "folder": "Docs/0.82.0/HostChecks/20261005-095501-V034DomainChecks-RunBatch"
+    },
+    {
+      "method": "V035DomainChecks.RunBatch",
+      "exitCode": 0,
+      "noGraphics": true,
+      "stopReason": null,
+      "seconds": 32.92,
+      "folder": "Docs/0.82.0/HostChecks/20261005-095535-V035DomainChecks-RunBatch"
+    },
+    {
+      "method": "V036DomainChecks.RunBatch",
+      "exitCode": 0,
+      "noGraphics": true,
+      "stopReason": null,
+      "seconds": 33.92,
+      "folder": "Docs/0.82.0/HostChecks/20261005-095609-V036DomainChecks-RunBatch"
+    },
+    {
+      "method": "V037DomainChecks.RunBatch",
+      "exitCode": 0,
+      "noGraphics": true,
+      "stopReason": null,
+      "seconds": 24.13,
+      "folder": "Docs/0.82.0/HostChecks/20261005-095643-V037DomainChecks-RunBatch"
+    },
+    {
+      "method": "V038DomainChecks.RunBatch",
+      "exitCode": 0,
+      "noGraphics": true,
+      "stopReason": null,
+      "seconds": 28.4,
+      "folder": "Docs/0.82.0/HostChecks/20261005-095708-V038DomainChecks-RunBatch"
+    },
+    {
+      "method": "V039DomainChecks.RunBatch",
+      "exitCode": 0,
+      "noGraphics": true,
+      "stopReason": null,
+      "seconds": 39.17,
+      "folder": "Docs/0.82.0/HostChecks/20261005-095737-V039DomainChecks-RunBatch"
+    },
+    {
+      "method": "V0452DomainChecks.RunBatch",
+      "exitCode": 0,
+      "noGraphics": true,
+      "stopReason": null,
+      "seconds": 40.9,
+      "folder": "Docs/0.82.0/HostChecks/20261005-095817-V0452DomainChecks-RunBatch"
+    },
+    {
+      "method": "V0453RepositoryChecks.RunBatch",
+      "exitCode": 0,
+      "noGraphics": true,
+      "stopReason": null,
+      "seconds": 39.76,
+      "folder": "Docs/0.82.0/HostChecks/20261005-095858-V0453RepositoryChecks-RunBatch"
+    },
+    {
+      "method": "V0454EventBusChecks.RunBatch",
+      "exitCode": 0,
+      "noGraphics": true,
+      "stopReason": null,
+      "seconds": 34.25,
+      "folder": "Docs/0.82.0/HostChecks/20261005-095939-V0454EventBusChecks-RunBatch"
+    },
+    {
+      "method": "V0454GoldenMasterChecks.RunBatch",
+      "exitCode": 0,
+      "noGraphics": true,
+      "stopReason": null,
+      "seconds": 43.76,
+      "folder": "Docs/0.82.0/HostChecks/20261005-100013-V0454GoldenMasterChecks-RunBatch"
+    },
+    {
+      "method": "V0460DomainChecks.RunBatch",
+      "exitCode": 0,
+      "noGraphics": true,
+      "stopReason": null,
+      "seconds": 32.9,
+      "folder": "Docs/0.82.0/HostChecks/20261005-100058-V0460DomainChecks-RunBatch"
+    },
+    {
+      "method": "V0461DomainChecks.RunBatch",
+      "exitCode": 0,
+      "noGraphics": true,
+      "stopReason": null,
+      "seconds": 30.43,
+      "folder": "Docs/0.82.0/HostChecks/20261005-100131-V0461DomainChecks-RunBatch"
+    },
+    {
+      "method": "V0462DomainChecks.RunBatch",
+      "exitCode": 0,
+      "noGraphics": true,
+      "stopReason": null,
+      "seconds": 34.25,
+      "folder": "Docs/0.82.0/HostChecks/20261005-100202-V0462DomainChecks-RunBatch"
+    },
+    {
+      "method": "V0463DomainChecks.RunBatch",
+      "exitCode": 0,
+      "noGraphics": true,
+      "stopReason": null,
+      "seconds": 22.57,
+      "folder": "Docs/0.82.0/HostChecks/20261005-100237-V0463DomainChecks-RunBatch"
+    },
+    {
+      "method": "V047LocalizationChecks.RunBatch",
+      "exitCode": 0,
+      "noGraphics": true,
+      "stopReason": null,
+      "seconds": 44.26,
+      "folder": "Docs/0.82.0/HostChecks/20261005-100300-V047LocalizationChecks-RunBatch"
+    },
+    {
+      "method": "V048MobileChecks.RunBatch",
+      "exitCode": 125,
+      "noGraphics": true,
+      "stopReason": "Host committed-memory limit exceeded.",
+      "seconds": 37.49,
+      "folder": "Docs/0.82.0/HostChecks/20261005-100345-V048MobileChecks-RunBatch"
+    },
+    {
+      "method": "V082DomainChecks.RunBatch",
+      "exitCode": 0,
+      "noGraphics": true,
+      "stopReason": null,
+      "seconds": 53.1,
+      "folder": "Docs/0.82.0/HostChecks/20261005-095051-V082DomainChecks-RunBatch"
+    },
+    {
+      "method": "V082PlayModeChecks.RunHeadlessBatch",
+      "exitCode": 0,
+      "noGraphics": true,
+      "stopReason": null,
+      "seconds": 48.25,
+      "folder": "Docs/0.82.0/HostChecks/20261005-095144-V082PlayModeChecks-RunHeadlessBatch"
+    }
+  ],
+  "headlessMethods": 21,
+  "passedHeadlessMethods": 20,
+  "expectedHeadlessMethods": 69,
+  "validationComplete": false,
+  "outstanding": [
+    {
+      "method": "V048MobileChecks.RunBatch",
+      "status": "Host committed-memory limit exceeded.",
+      "exitCode": 125
+    },
+    {
+      "method": "V049DomainChecks.RunBatch",
+      "status": "Not run"
+    },
+    {
+      "method": "V051DomainChecks.RunBatch",
+      "status": "Not run"
+    },
+    {
+      "method": "V052DomainChecks.RunBatch",
+      "status": "Not run"
+    },
+    {
+      "method": "V053DomainChecks.RunBatch",
+      "status": "Not run"
+    },
+    {
+      "method": "V054DomainChecks.RunBatch",
+      "status": "Not run"
+    },
+    {
+      "method": "V054HeadlessChecks.RunBatch",
+      "status": "Not run"
+    },
+    {
+      "method": "V054HeadlessChecks.RunFreshBatch",
+      "status": "Not run"
+    },
+    {
+      "method": "V054HeadlessChecks.RunProgressionBatch",
+      "status": "Not run"
+    },
+    {
+      "method": "V054HeadlessChecks.RunSettlementBatch",
+      "status": "Not run"
+    },
+    {
+      "method": "V055DomainChecks.RunBatch",
+      "status": "Not run"
+    },
+    {
+      "method": "V056DomainChecks.RunBatch",
+      "status": "Not run"
+    },
+    {
+      "method": "V057DomainChecks.RunBatch",
+      "status": "Not run"
+    },
+    {
+      "method": "V058DomainChecks.RunBatch",
+      "status": "Not run"
+    },
+    {
+      "method": "V059DomainChecks.RunBatch",
+      "status": "Not run"
+    },
+    {
+      "method": "V060DomainChecks.RunBatch",
+      "status": "Not run"
+    },
+    {
+      "method": "V061DomainChecks.RunBatch",
+      "status": "Not run"
+    },
+    {
+      "method": "V062DomainChecks.RunBatch",
+      "status": "Not run"
+    },
+    {
+      "method": "V064DomainChecks.RunBatch",
+      "status": "Not run"
+    },
+    {
+      "method": "V065DomainChecks.RunBatch",
+      "status": "Not run"
+    },
+    {
+      "method": "V066DomainChecks.RunBatch",
+      "status": "Not run"
+    },
+    {
+      "method": "V067DomainChecks.RunBatch",
+      "status": "Not run"
+    },
+    {
+      "method": "V068DomainChecks.RunBatch",
+      "status": "Not run"
+    },
+    {
+      "method": "V069DomainChecks.RunBatch",
+      "status": "Not run"
+    },
+    {
+      "method": "V070DomainChecks.RunBatch",
+      "status": "Not run"
+    },
+    {
+      "method": "V071DomainChecks.RunBatch",
+      "status": "Not run"
+    },
+    {
+      "method": "V072DomainChecks.RunBatch",
+      "status": "Not run"
+    },
+    {
+      "method": "V072PlayModeChecks.RunHeadlessBatch",
+      "status": "Not run"
+    },
+    {
+      "method": "V073DomainChecks.RunBatch",
+      "status": "Not run"
+    },
+    {
+      "method": "V073PlayModeChecks.RunHeadlessBatch",
+      "status": "Not run"
+    },
+    {
+      "method": "V074DomainChecks.RunBatch",
+      "status": "Not run"
+    },
+    {
+      "method": "V074PlayModeChecks.RunHeadlessBatch",
+      "status": "Not run"
+    },
+    {
+      "method": "V0751PlayModeChecks.RunHeadlessBatch",
+      "status": "Not run"
+    },
+    {
+      "method": "V075DomainChecks.RunBatch",
+      "status": "Not run"
+    },
+    {
+      "method": "V075PlayModeChecks.RunHeadlessBatch",
+      "status": "Not run"
+    },
+    {
+      "method": "V076DomainChecks.RunBatch",
+      "status": "Not run"
+    },
+    {
+      "method": "V076PlayModeChecks.RunHeadlessBatch",
+      "status": "Not run"
+    },
+    {
+      "method": "V077DomainChecks.RunBatch",
+      "status": "Not run"
+    },
+    {
+      "method": "V077PlayModeChecks.RunHeadlessBatch",
+      "status": "Not run"
+    },
+    {
+      "method": "V077PlayModeChecks.RunTouchBatch",
+      "status": "Not run"
+    },
+    {
+      "method": "V078DomainChecks.RunBatch",
+      "status": "Not run"
+    },
+    {
+      "method": "V078TrainingAudit.RunAfterBatch",
+      "status": "Not run"
+    },
+    {
+      "method": "V079DomainChecks.RunBatch",
+      "status": "Not run"
+    },
+    {
+      "method": "V079PlayModeChecks.RunHeadlessBatch",
+      "status": "Not run"
+    },
+    {
+      "method": "V080DomainChecks.RunBatch",
+      "status": "Not run"
+    },
+    {
+      "method": "V080PlayModeChecks.RunHeadlessBatch",
+      "status": "Not run"
+    },
+    {
+      "method": "V081DomainChecks.RunBatch",
+      "status": "Not run"
+    },
+    {
+      "method": "V081EconomyChecks.RunBatch",
+      "status": "Not run"
+    },
+    {
+      "method": "V081PlayModeChecks.RunHeadlessBatch",
+      "status": "Not run"
+    }
+  ],
+  "previousFailedAttempts": [
+    {
+      "method": "V082DomainChecks.RunBatch",
+      "exitCode": 1,
+      "noGraphics": true,
+      "stopReason": null,
+      "seconds": 88.85,
+      "folder": "Docs/0.82.0/HostChecks/20261005-093957-V082DomainChecks-RunBatch"
+    },
+    {
+      "method": "V082DomainChecks.RunBatch",
+      "exitCode": 1,
+      "noGraphics": true,
+      "stopReason": null,
+      "seconds": 66.69,
+      "folder": "Docs/0.82.0/HostChecks/20261005-094409-V082DomainChecks-RunBatch"
+    },
+    {
+      "method": "V082DomainChecks.RunBatch",
+      "exitCode": 1,
+      "noGraphics": true,
+      "stopReason": null,
+      "seconds": 42.69,
+      "folder": "Docs/0.82.0/HostChecks/20261005-094620-V082DomainChecks-RunBatch"
+    },
+    {
+      "method": "V082DomainChecks.RunBatch",
+      "exitCode": 1,
+      "noGraphics": true,
+      "stopReason": null,
+      "seconds": 43.95,
+      "folder": "Docs/0.82.0/HostChecks/20261005-094923-V082DomainChecks-RunBatch"
+    },
+    {
+      "method": "V048MobileChecks.RunBatch",
+      "exitCode": 125,
+      "noGraphics": true,
+      "stopReason": "Host committed-memory limit exceeded.",
+      "seconds": 37.49,
+      "folder": "Docs/0.82.0/HostChecks/20261005-100345-V048MobileChecks-RunBatch"
+    }
+  ],
+  "hostSampleIntervalSeconds": 5,
+  "minimumAvailableMB": 4848.0,
+  "maximumCommitPercent": 81.0,
+  "maximumUnityPrivateMB": 1704.0,
+  "p02BaselineSha256": "27BF797A31A987089DB2EF2975A75E809BCE7C6D2978CB12963DB337C2CECF11",
+  "p21": null,
+  "p21Status": "Not run in v082; suite stopped before P21",
+  "economyComparisons": [],
+  "personalSaves": [
+    {
+      "file": "infinite_gacha_save.json",
+      "sha256": "7443D31D2573807AD41D728D2609CF9B3F68581936EB83BD6C0A6427F83EF647",
+      "unchanged": true
+    },
+    {
+      "file": "infinite_gacha_save.backup.json",
+      "sha256": "7443D31D2573807AD41D728D2609CF9B3F68581936EB83BD6C0A6427F83EF647",
+      "unchanged": true
+    }
+  ],
+  "graphics": "Not run: user requested suspension; opt-in runner available",
+  "windowsBuild": "Not certified in this validation; prior v081 build stopped by host memory guard",
+  "mobile": "Android/iOS not validated on device",
+  "limits": "No P03 or soak. Five-second host samples are not instantaneous peaks."
+}
