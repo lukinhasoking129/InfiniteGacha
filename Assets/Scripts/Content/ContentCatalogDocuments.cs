@@ -25,8 +25,8 @@ public sealed class BuildingCatalogRecord
     public int buildCost, upgradeBaseCost, maxLevel, requiredCoreLevel, maxCount;
     public int footprintWidth, footprintDepth;
     public bool mandatory, retired, catalogHidden;
-    public int goldPerHour, materialsPerHour, localGoldCapacity, localMaterialsCapacity;
-    public int globalGoldCapacityPerLevel, globalMaterialsCapacityPerLevel, heroCapacityPerLevel;
+    public int goldPerHour, materialsPerHour, localMaterialsCapacity;
+    public int globalMaterialsCapacityPerLevel, heroCapacityPerLevel;
     public int buildGemCost, upgradeGemBaseCost;
 }
 
@@ -180,7 +180,7 @@ public sealed class RarityRollBand { public int upperExclusive, value; }
 public sealed class EconomyBalanceRecord
 {
     public int startingGold, startingGems;
-    public int baseGoldCapacity, baseMaterialsCapacity, baseHeroCapacity, maximumOfflineHours;
+    public int baseMaterialsCapacity, baseHeroCapacity, maximumOfflineHours;
     public int standardSummonGoldCost, advancedSummonGemCost, premiumSummonGemCost;
     public int equipmentSummonGoldCost, equipmentHighRankPity, equipmentMaxGachaRank, equipmentWeaponPercent;
     public int gemStandardBase, gemStandardFloorDivisor, gemFifthBase, gemFifthFloorDivisor;

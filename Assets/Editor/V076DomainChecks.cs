@@ -47,7 +47,7 @@ public static class V076DomainChecks
         Check(s.returnLoop.day == day && !ReturnRules.ClaimLogin(s,c),"Rollback grants a login");
         Check(s.randomState == rng,"Rotation consumed campaign RNG");
         s.highestTowerFloor = 4; Check(!ReturnRules.ClaimLogin(s,c),"Login below floor5");
-        s.highestTowerFloor = 8; s.gold = NexusEconomyRules.GoldCapacity(s); c.time = c.time.AddDays(30);
+        s.highestTowerFloor = 8; s.nexusMaterials = NexusEconomyRules.MaterialsCapacity(s); c.time = c.time.AddDays(30);
         Check(!ReturnRules.ClaimLogin(s,c) && !s.returnLoop.loginClaimed,"Full storage loses reward");
     }
     static void Finish(GameSaveData s,Clock c,string type,bool won = true)

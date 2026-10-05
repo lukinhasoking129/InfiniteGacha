@@ -62,8 +62,8 @@ public static class V047LocalizationChecks
         string previous = GameText.Locale;
         GameText.SetLocale("en", false);
         Check(GameText.Get("startup.continue") == "CONTINUE", "Hot-switch EN falhou.", ref checks);
-        Check(GameText.Get("currency.summary", GameText.Arg("gems", 2), GameText.Arg("gold", 7),
-            GameText.Arg("capacity", 10)).Contains("7/10"), "Argumentos nomeados falharam.", ref checks);
+        Check(GameText.Get("currency.summary", GameText.Arg("gems", 2), GameText.Arg("gold", 7)).Contains("GOLD  7"),
+            "Argumentos nomeados falharam.", ref checks);
         Check(GameText.Plural("ui.housing", 1).Contains("hero housed") &&
             GameText.Plural("ui.housing", 2).Contains("heroes housed"), "Plural inglês falhou.", ref checks);
         GameText.SetLocale(GameText.PseudoLocale, false);

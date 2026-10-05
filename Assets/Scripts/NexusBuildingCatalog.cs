@@ -25,9 +25,7 @@ public sealed class NexusBuildingDefinition
     public readonly bool mandatory;
     public readonly int goldPerHour;
     public readonly int materialsPerHour;
-    public readonly int localGoldCapacity;
     public readonly int localMaterialsCapacity;
-    public readonly int globalGoldCapacityPerLevel;
     public readonly int globalMaterialsCapacityPerLevel;
     public readonly int heroCapacityPerLevel;
     public readonly int buildGemCost;
@@ -36,8 +34,7 @@ public sealed class NexusBuildingDefinition
     public NexusBuildingDefinition(NexusBuildingType type, string name, string shortName, string description,
         string function, int buildCost, int upgradeBaseCost, int maxLevel, int requiredCoreLevel, int maxCount,
         int footprintWidth = 1, int footprintDepth = 1, bool mandatory = false,
-        int goldPerHour = 0, int materialsPerHour = 0, int localGoldCapacity = 0,
-        int localMaterialsCapacity = 0, int globalGoldCapacityPerLevel = 0,
+        int goldPerHour = 0, int materialsPerHour = 0, int localMaterialsCapacity = 0,
         int globalMaterialsCapacityPerLevel = 0, int heroCapacityPerLevel = 0,
         int buildGemCost = 0, int upgradeGemBaseCost = 1)
     {
@@ -61,9 +58,7 @@ public sealed class NexusBuildingDefinition
         this.mandatory = mandatory;
         this.goldPerHour = goldPerHour;
         this.materialsPerHour = materialsPerHour;
-        this.localGoldCapacity = localGoldCapacity;
         this.localMaterialsCapacity = localMaterialsCapacity;
-        this.globalGoldCapacityPerLevel = globalGoldCapacityPerLevel;
         this.globalMaterialsCapacityPerLevel = globalMaterialsCapacityPerLevel;
         this.heroCapacityPerLevel = heroCapacityPerLevel;
         this.buildGemCost = Math.Max(0, buildGemCost);
@@ -74,8 +69,7 @@ public sealed class NexusBuildingDefinition
         (NexusBuildingType)record.legacyType, record.name, record.shortName, record.description,
         record.function, record.buildCost, record.upgradeBaseCost, record.maxLevel,
         record.requiredCoreLevel, record.maxCount, record.footprintWidth, record.footprintDepth,
-        record.mandatory, record.goldPerHour, record.materialsPerHour, record.localGoldCapacity,
-        record.localMaterialsCapacity, record.globalGoldCapacityPerLevel,
+        record.mandatory, record.goldPerHour, record.materialsPerHour, record.localMaterialsCapacity,
         record.globalMaterialsCapacityPerLevel, record.heroCapacityPerLevel,
         record.buildGemCost, record.upgradeGemBaseCost)
     {
@@ -118,10 +112,10 @@ public sealed class NexusBuildingDefinition
             case NexusBuildingType.TowerGate:
                 return "Acesso à preparação e à Torre";
             case NexusBuildingType.Storage:
-                return "+" + (globalGoldCapacityPerLevel * level) + " ouro • +" + (globalMaterialsCapacityPerLevel * level) + " materiais";
+                return "+" + (globalMaterialsCapacityPerLevel * level) + " de capacidade de materiais";
             case NexusBuildingType.Forge:
                 return GameText.Get("items70.arsenalBenefit", GameText.Arg("level", level),
-                    GameText.Arg("gold", globalGoldCapacityPerLevel * level), GameText.Arg("materials", globalMaterialsCapacityPerLevel * level));
+                    GameText.Arg("materials", globalMaterialsCapacityPerLevel * level));
             case NexusBuildingType.Smithy:
                 return "Ferraria Nível " + level + " • reduz penalidade em armas e armaduras metálicas";
             case NexusBuildingType.Carpentry:
@@ -130,7 +124,7 @@ public sealed class NexusBuildingDefinition
                 return "Reforço Nível " + level + " • sustenta equipamentos de rank elevado";
             case NexusBuildingType.EquipmentWorkshop:
                 return GameText.Get("items70.workshopBenefit", GameText.Arg("level", level),
-                    GameText.Arg("gold", globalGoldCapacityPerLevel * level), GameText.Arg("materials", globalMaterialsCapacityPerLevel * level));
+                    GameText.Arg("materials", globalMaterialsCapacityPerLevel * level));
             case NexusBuildingType.MagicResearchLaboratory:
                 return "Pesquisa mágica Nível " + level + " • novas linhas de estudo e aprendizado";
             case NexusBuildingType.AlchemyLaboratory:

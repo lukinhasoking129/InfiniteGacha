@@ -65,16 +65,16 @@
     {"key":"items70.recipe.essence","text":"Hero evolution and awakening, subject to each ritual's requirements."},
     {"key":"items70.recipe.seven","text":"Seven-star ritual; see the requirements in the Synthesis Chamber."},
     {"key":"items70.recipe.replay","text":"Replay or rewatch special boss missions. Normal floors do not require this stone."},
-    {"key":"items70.currency","text":"GEMS {gems} · GOLD {gold}/{capacity}\nCOLLECTION CAPACITY · VIEW"},
-    {"key":"items70.currencyFull","text":"GEMS {gems} · GOLD {gold}/{capacity}\nCAPACITY REACHED · VIEW"},
-    {"key":"items70.capacityTitle","text":"GOLD · STORAGE CAPACITY"},
-    {"key":"items70.capacityExplanation","text":"Gold {gold}/{capacity} — capacity for collecting production.\nMission gold may exceed this limit and remains available. Excess balance is not discarded."},
-    {"key":"items70.capacityFull","text":"Limit reached: collecting produced gold is blocked. Building stock waits for room; production stops when its local depot fills. Spend gold or upgrade the Arsenal/Workshop."},
-    {"key":"items70.capacityAvailable","text":"Arsenal and Workshop increase capacity by 1,500 gold per level. Open the building to inspect and upgrade it."},
+    {"key":"items70.currency","text":"GEMS {gems} · GOLD {gold}"},
+    {"key":"items70.currencyFull","text":"GEMS {gems} · GOLD {gold}"},
+    {"key":"items70.capacityTitle","text":"MATERIALS · STORAGE"},
+    {"key":"items70.capacityExplanation","text":"Materials {materials}/{capacity} — space to collect construction materials.\nThe facility keeps any produced materials that do not fit yet."},
+    {"key":"items70.capacityFull","text":"Material storage is full: spend materials or upgrade the Arsenal/Workshop. Gold collection remains unrestricted."},
+    {"key":"items70.capacityAvailable","text":"The Arsenal and Workshop increase material space per level. Open the building to inspect and upgrade."},
     {"key":"items70.storageLink","text":"GO TO ARSENAL / WORKSHOP"},
-    {"key":"items70.buildArsenal","text":"Build an Arsenal to expand gold and material storage."},
+    {"key":"items70.buildArsenal","text":"Build an Arsenal to expand material storage."},
     {"key":"items70.back","text":"BACK"},
-    {"key":"items70.arsenalBenefit","text":"Arsenal Level {level} · Capacity: +{gold} gold and +{materials} materials · Annexes from Level 2"},
-    {"key":"items70.workshopBenefit","text":"Workshop Level {level} · Capacity: +{gold} gold and +{materials} materials · Integrated annexes"}
+    {"key":"items70.arsenalBenefit","text":"Arsenal Level {level} · Capacity: +{materials} materials · Annexes from Level 2"},
+    {"key":"items70.workshopBenefit","text":"Workshop Level {level} · Capacity: +{materials} materials · Integrated annexes"}
   ]
 }

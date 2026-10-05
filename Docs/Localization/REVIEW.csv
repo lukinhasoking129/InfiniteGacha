@@ -1059,3 +1059,16 @@ prepare80.suggestionHeading,en,revisão humana pendente,,v0.80.0 Preparação
 prepare80.leaderMark,en,revisão humana pendente,,v0.80.0 Preparação
 summon80.appearance.firearm,en,revisão humana pendente,,v0.80.0 término da descrição de arma
 summon80.appearance.thrown,en,revisão humana pendente,,v0.80.0 término da descrição de arma
+currency.summary,en,revisão humana pendente,,v0.81.0 saldo sem teto
+items70.currency,en,revisão humana pendente,,v0.81.0 saldo sem teto
+items70.currencyFull,en,revisão humana pendente,,v0.81.0 chave legada sem limite
+items70.capacityTitle,en,revisão humana pendente,,v0.81.0 armazenamento somente materiais
+items70.capacityExplanation,en,revisão humana pendente,,v0.81.0 armazenamento somente materiais
+items70.capacityFull,en,revisão humana pendente,,v0.81.0 armazenamento somente materiais
+items70.capacityAvailable,en,revisão humana pendente,,v0.81.0 armazenamento somente materiais
+items70.buildArsenal,en,revisão humana pendente,,v0.81.0 benefício somente materiais
+items70.arsenalBenefit,en,revisão humana pendente,,v0.81.0 benefício somente materiais
+items70.workshopBenefit,en,revisão humana pendente,,v0.81.0 benefício somente materiais
+economy81.goldRepresentationLimit,en,revisão humana pendente,,v0.81.0 recusa sem perda em overflow
+economy81.materialStorageFull,en,revisão humana pendente,,v0.81.0 aviso só de materiais
+economy81.materialWaiting,en,revisão humana pendente,,v0.81.0 aviso só de materiais

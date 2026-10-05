@@ -1,4 +1,14 @@
-# Pick Me Up Infinite Gacha — v0.80.0
+# Pick Me Up Infinite Gacha — v0.81.0
+
+v0.81.0 remove o teto de ouro da coleta, depósitos de produção e recompensas
+de login/Agenda/Códice. A interface mostra somente o saldo de ouro; Arsenal e
+Oficina continuam ampliando materiais, não ouro. Save 46 e IDs preservados.
+Estado/testes em `Docs/0.81.0/`; comparação em `Docs/Economy/OURO-v0.81.0.md`.
+Runner: `Tools/ValidateUncappedGold.ps1 -FullSuite -CaptureUI -BuildWindows`.
+Não reabre benchmarks gráficos globais nem certifica dispositivos móveis.
+Fonte/suíte headless validadas; build Windows e capturas completas pendentes:
+o guarda interrompeu ambos ao atingir 81% de memória comprometida. Não há
+release Windows certificada da v0.81.0; ver Docs/0.81.0/TESTES.md.
 
 v0.80.0 repete invocações de ouro diretamente e confirma só gastos em gemas.
 Preparar restaura Alterar Função, Definir Líder e Sugestão do Líder para a

@@ -109,13 +109,13 @@ public static class ReturnRules
     { foreach (var p in list) { var t = Array.Find(bank, x => x.id == p.id); if (t != null && t.trigger == trigger) p.count = Math.Min(t.target, p.count + 1); } }
     public static void Grant(GameSaveData s, ReturnReward reward)
     {
-        if (reward == null) return;
+        if (reward == null || !NexusEconomyRules.CanReceiveGold(s, reward.gold)) return;
         s.gems += reward.gems;
-        s.gold += Math.Min(reward.gold, Math.Max(0, NexusEconomyRules.GoldCapacity(s) - s.gold));
+        s.gold += reward.gold;
         s.nexusMaterials += Math.Min(reward.materials, Math.Max(0, NexusEconomyRules.MaterialsCapacity(s) - s.nexusMaterials));
     }
     public static bool CanGrant(GameSaveData s, ReturnReward reward) => reward != null &&
-        NexusEconomyRules.GoldCapacity(s) - s.gold >= reward.gold && NexusEconomyRules.MaterialsCapacity(s) - s.nexusMaterials >= reward.materials;
+        NexusEconomyRules.CanReceiveGold(s, reward.gold) && NexusEconomyRules.MaterialsCapacity(s) - s.nexusMaterials >= reward.materials;
     public static void Normalize(GameSaveData s)
     {
         if (!Enabled(s)) return;

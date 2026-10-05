@@ -1,0 +1,9 @@
+INCOMPLETE — host safety stop, not a successful build
+Method: InfiniteGachaBuild.BuildWindowsBatch
+ExitCode: 125
+StopReason: Host committed-memory limit exceeded.
+ElapsedSeconds: 121.24
+Observed commit: 81%; configured maximum: 80%
+Final errors/warnings: not measured; no completed BuildReport
+Do not distribute the partial Builds/InfiniteGacha-v0.81.0-Windows output.
+Evidence: HostChecks/20261005-090952-InfiniteGachaBuild-BuildWindowsBatch/

@@ -1427,3 +1427,42 @@ Estas entradas são **proposta — aguardando aprovação do dono**; não consti
   só a cerimônia de heróis. O estado compartilhado inclui itens/confirmação;
   novos testes clicam no botão real com raycast. Falta de ouro aparece no
   subtítulo do resultado conservado, sem criar confirmação/fechar a cerimônia.
+
+## 05/10/2026 — v0.81.0: ouro sem capacidade de armazenamento/coleta
+
+- **Escolha:** remover capacidade de ouro das regras, dados ativos, benefícios
+  de edifícios e interface, não mantê-la como progressão fictícia sem efeito.
+  Arsenal/Oficina continuam com capacidade real de materiais. O antigo painel
+  de capacidade passa a tratar somente de materiais; o saldo de moeda não é
+  mais um botão para esse painel. Alternativa descartada: exibir `/500` ou
+  prometer aumento de um limite que já não existe.
+- **Caminhos cobertos:** coleta recolhe todo o ouro inteiro do depósito e
+  conserva a fração; produção de ouro não usa depósito local limitado.
+  ReturnRules deixa de limitar ouro e de bloquear login/Agenda/evento/Códice
+  por espaço de ouro. Espaço de materiais e idempotência continuam iguais.
+  A lógica anterior de coleta retinha a parte não recolhida no depósito;
+  a revisão elimina esse bloqueio em vez de apagar ou converter o estoque.
+- **Compatibilidade:** envelope 46, IDs e saldos existentes preservados.
+  Os campos de capacidade do catálogo/balanceamento são removidos, sem alterar
+  preços, probabilidades, fontes de ouro ou mecânicas de armazém de materiais.
+  JSONs antigos com campos extras continuam legíveis; não rebaixar recompensas
+  ou recalcular saldos antigos. Retratos, combate e arte protegida não mudam.
+- **Limite técnico, não econômico:** o save continua representando moedas
+  com int32. Coleta/recompensa que excederia 2.147.483.647 é recusada sem
+  consumir depósito/direito, para evitar overflow e saldo negativo. Isso não
+  aparece como capacidade de construção. Migrar todas as moedas para int64
+  seria outra tarefa; não elevar schema sem necessidade neste pedido.
+- **Economia:** baseline P21 v080 preservada; extensão pareada usa os JSONs
+  daquele commit (3a646d1), com hipóteses explícitas. Novos direitos pagos
+  liberam também as gemas já previstas na Agenda; não são novas taxas/fontes.
+  P02/P21 históricos não serão reregravados para ocultar alterações.
+- **Segurança do host:** primeira tentativa Unity bloqueada por 8,32 GiB
+  livres. Dono autorizou apagar builds 0.27.1–0.43.0, mas a ferramenta recusou
+  a exclusão; nenhum build foi apagado pelo agente. Dono liberou espaço e
+  retomou com 18,21 GiB. Saves/ZIPs/checkpoints preservados. Capturas limitadas
+  a saldo e materiais, sem reativar P03/soak. Mobile [não validado em dispositivo].
+- **Aceite parcial:** captura e build desta retomada foram interrompidos a
+  81% de memória comprometida pelo guarda (máximo 80%). Entregar fontes,
+  testes leves e provas disponíveis; não aumentar limites nem distribuir
+  saída parcial do build. O relatório mantém os dois exit 125 explícitos;
+  validação Windows/capturas restantes aguardam folga de memória no host.

@@ -494,3 +494,18 @@ tela azul. Goldens/replays/save são tratados pelas regras versionadas.
   Windows 0 erros / 0 avisos. Detalhes ../0.80.0/TESTES.md e REVIEW.html.
 - [parcial] Somente o recorte pedido foi capturado, não a UI/arte toda nem P03.
   EN aguarda revisão humana; Android/iOS [não validado em dispositivo].
+
+## Adendo v0.81.0 — ouro sem teto
+
+- [validado] Saldo simples sem limite/link, benefícios e painel exclusivamente
+  de materiais. Domínio 204, dados 206, PlayMode sem GPU 17 e modelo econômico
+  pareado 5.934. Nenhum caminho de arte/visual protegido editado.
+- [validado] 67 métodos headless, P02 preservado, P21/P29 57.552 sem novos
+  alertas no modelo existente. Build interrompido pelo guarda de memória;
+  zero erros/avisos Windows não certificado. Estado final em
+  `../0.81.0/CHECKLIST.md`.
+- [parcial] Três capturas do saldo revisadas; guarda interrompeu o teste ao
+  atingir 81% de commit (limite 80%). Sem PASS gráfico; modal/coleta pendentes.
+- [parcial] int32 preservado com recusa sem perda em overflow. Tradução EN
+  aguarda revisão humana; Android/iOS [não validado em dispositivo].
+- [pendente] P03/soak e aceite artístico geral não retomados nesta revisão.

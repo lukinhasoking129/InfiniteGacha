@@ -73,12 +73,10 @@ public static class V046ContentValidation
                 errors.Add(item.id + ": nível, quantidade ou pegada fora da faixa.");
             if (item.buildCost < 0 || item.buildGemCost < 0 || item.upgradeBaseCost < 0 ||
                 item.upgradeGemBaseCost < 0 || item.goldPerHour < 0 || item.materialsPerHour < 0 ||
-                item.localGoldCapacity < 0 || item.localMaterialsCapacity < 0 ||
-                item.globalGoldCapacityPerLevel < 0 || item.globalMaterialsCapacityPerLevel < 0 ||
+                item.localMaterialsCapacity < 0 || item.globalMaterialsCapacityPerLevel < 0 ||
                 item.heroCapacityPerLevel < 0)
                 errors.Add(item.id + ": valor econômico negativo.");
-            if (item.goldPerHour > 0 && item.localGoldCapacity == 0 ||
-                item.materialsPerHour > 0 && item.localMaterialsCapacity == 0)
+            if (item.materialsPerHour > 0 && item.localMaterialsCapacity == 0)
                 errors.Add(item.id + ": produção sem capacidade local.");
             if (string.IsNullOrWhiteSpace(item.nameKey) || string.IsNullOrWhiteSpace(item.descriptionKey) ||
                 string.IsNullOrWhiteSpace(item.name) || string.IsNullOrWhiteSpace(item.description))
@@ -285,7 +283,7 @@ public static class V046ContentValidation
             (int)EquipmentRank.S, "rank de equipamento", errors);
         ValidateBands(document.equipmentModifierBands, 100, -1, 2, "modificador de equipamento", errors);
         EconomyBalanceRecord e = document.economy;
-        if (e.startingGold < 0 || e.startingGems < 0 || e.baseGoldCapacity < 1 ||
+        if (e.startingGold < 0 || e.startingGems < 0 ||
             e.baseMaterialsCapacity < 1 || e.baseHeroCapacity < 0 || e.maximumOfflineHours < 1 ||
             e.standardSummonGoldCost < 1 || e.advancedSummonGemCost < 1 || e.premiumSummonGemCost < 1 ||
             e.equipmentSummonGoldCost < 1 || e.equipmentHighRankPity < 1 ||

@@ -3,7 +3,6 @@ using System;
 /// <summary>Deterministic offline production and storage rules for the Nexus.</summary>
 public static class NexusEconomyRules
 {
-    public static int BaseGoldCapacity => BalanceCatalog.Economy.baseGoldCapacity;
     // Enough room to save the first expedition rewards even before the Arsenal
     // is expanded. Structured storage now lives in the Arsenal/Workshop instead
     // of the retired generic warehouse.
@@ -11,17 +10,10 @@ public static class NexusEconomyRules
     public static int BaseHeroCapacity => BalanceCatalog.Economy.baseHeroCapacity;
     public static int MaximumOfflineHours => BalanceCatalog.Economy.maximumOfflineHours;
 
-    public static int GoldCapacity(GameSaveData save)
-    {
-        int capacity = BaseGoldCapacity;
-        if (save == null || save.nexusBuildings == null) return capacity;
-        foreach (NexusBuildingState building in save.nexusBuildings)
-        {
-            NexusBuildingDefinition definition = building == null ? null : NexusBuildingCatalog.Get(building);
-            if (definition != null) capacity += definition.globalGoldCapacityPerLevel * Math.Max(1, building.level);
-        }
-        return capacity;
-    }
+    // No gameplay storage cap. Only reject transactions outside the save's int32
+    // representation, without consuming the deposit or claiming the reward.
+    public static bool CanReceiveGold(GameSaveData save, int amount) =>
+        save != null && amount >= 0 && (long)save.gold + amount <= int.MaxValue;
 
     public static int MaterialsCapacity(GameSaveData save)
     {
@@ -85,9 +77,8 @@ public static class NexusEconomyRules
             int research = NexusResearchRules.FacilityPerformancePercent(save);
             if (definition != null && definition.goldPerHour > 0)
             {
-                float capacity = definition.localGoldCapacity * level;
                 float before = building.storedGold;
-                building.storedGold = Math.Min(capacity, before + (float)(definition.goldPerHour * level * hours * (100 + goldLabor + research) / 100d));
+                building.storedGold = before + (float)(definition.goldPerHour * level * hours * (100 + goldLabor + research) / 100d);
                 changed |= building.storedGold > before;
             }
             if (definition != null && definition.materialsPerHour > 0)
@@ -106,18 +97,21 @@ public static class NexusEconomyRules
     {
         NexusBuildingState building = NexusBaseRules.Find(save, buildingId);
         if (building == null) { message = "Selecione uma construção produtora."; return false; }
-        int availableGold = Math.Max(0, (int)Math.Floor(building.storedGold));
+        double wholeGold = Math.Max(0, Math.Floor(building.storedGold));
+        if (wholeGold > int.MaxValue || !CanReceiveGold(save, (int)wholeGold))
+        { message = GameText.Get("economy81.goldRepresentationLimit"); return false; }
+        int availableGold = (int)wholeGold;
         int availableMaterials = Math.Max(0, (int)Math.Floor(building.storedMaterials));
         if (availableGold == 0 && availableMaterials == 0)
         {
             message = "Ainda não há recursos prontos para coletar.";
             return false;
         }
-        int gold = Math.Min(availableGold, Math.Max(0, GoldCapacity(save) - save.gold));
+        int gold = availableGold;
         int materials = Math.Min(availableMaterials, Math.Max(0, MaterialsCapacity(save) - save.nexusMaterials));
         if (gold == 0 && materials == 0)
         {
-            message = "Armazenamento cheio. Melhore o Arsenal ou a Oficina de Equipamentos.";
+            message = GameText.Get("economy81.materialStorageFull");
             return false;
         }
         save.gold += gold;
@@ -125,8 +119,8 @@ public static class NexusEconomyRules
         building.storedGold -= gold;
         building.storedMaterials -= materials;
         message = "Coletado: " + gold + " ouro e " + materials + " materiais.";
-        if (gold < availableGold || materials < availableMaterials)
-            message += " Parte da produção ficou aguardando espaço.";
+        if (materials < availableMaterials)
+            message += " " + GameText.Get("economy81.materialWaiting");
         return true;
     }
 

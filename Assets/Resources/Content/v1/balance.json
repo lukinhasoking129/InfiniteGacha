@@ -36,7 +36,7 @@
   ],
   "economy": {
     "startingGold":1000,"startingGems":0,
-    "baseGoldCapacity":500,"baseMaterialsCapacity":40,"baseHeroCapacity":0,"maximumOfflineHours":8,
+    "baseMaterialsCapacity":40,"baseHeroCapacity":0,"maximumOfflineHours":8,
     "standardSummonGoldCost":250,"advancedSummonGemCost":500,"premiumSummonGemCost":1000,
     "equipmentSummonGoldCost":100,"equipmentHighRankPity":250,"equipmentMaxGachaRank":6,"equipmentWeaponPercent":55,
     "gemStandardBase":10,"gemStandardFloorDivisor":15,

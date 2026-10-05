@@ -65,16 +65,16 @@
     {"key":"items70.recipe.essence","text":"Evolução e despertar de heróis, conforme os requisitos do ritual."},
     {"key":"items70.recipe.seven","text":"Ritual de sete estrelas; veja os requisitos na Câmara de Síntese."},
     {"key":"items70.recipe.replay","text":"Rejogar ou reassistir missões especiais de chefe. Andares comuns não exigem esta pedra."},
-    {"key":"items70.currency","text":"GEMAS {gems} · OURO {gold}/{capacity}\nCAPACIDADE DE COLETA · VER"},
-    {"key":"items70.currencyFull","text":"GEMAS {gems} · OURO {gold}/{capacity}\nCAPACIDADE ATINGIDA · VER"},
-    {"key":"items70.capacityTitle","text":"OURO · CAPACIDADE DE ARMAZENAMENTO"},
-    {"key":"items70.capacityExplanation","text":"Ouro {gold}/{capacity} — capacidade para coletar produção.\nOuro de missões pode ultrapassar esse limite e continua disponível. Não há descarte do saldo excedente."},
-    {"key":"items70.capacityFull","text":"Limite atingido: a coleta de ouro produzido está bloqueada. O estoque da construção fica aguardando espaço; a produção para quando seu depósito local enche. Gaste ouro ou melhore o Arsenal/Oficina."},
-    {"key":"items70.capacityAvailable","text":"Arsenal e Oficina ampliam a capacidade em 1.500 ouro por nível. Abra a construção para consultar e melhorar."},
+    {"key":"items70.currency","text":"GEMAS {gems} · OURO {gold}"},
+    {"key":"items70.currencyFull","text":"GEMAS {gems} · OURO {gold}"},
+    {"key":"items70.capacityTitle","text":"MATERIAIS · ARMAZENAMENTO"},
+    {"key":"items70.capacityExplanation","text":"Materiais {materials}/{capacity} — espaço para recolher materiais de construção.\nO depósito da instalação conserva a produção de materiais que ainda não couber."},
+    {"key":"items70.capacityFull","text":"Depósito de materiais cheio: gaste materiais ou melhore o Arsenal/Oficina. A coleta de ouro continua livre."},
+    {"key":"items70.capacityAvailable","text":"Arsenal e Oficina ampliam o espaço para materiais por nível. Abra a construção para consultar e melhorar."},
     {"key":"items70.storageLink","text":"IR AO ARSENAL / OFICINA"},
-    {"key":"items70.buildArsenal","text":"Construa um Arsenal para ampliar o armazenamento de ouro e materiais."},
+    {"key":"items70.buildArsenal","text":"Construa um Arsenal para ampliar o armazenamento de materiais."},
     {"key":"items70.back","text":"VOLTAR"},
-    {"key":"items70.arsenalBenefit","text":"Arsenal Nível {level} · Capacidade: +{gold} ouro e +{materials} materiais · Anexos a partir do Nível 2"},
-    {"key":"items70.workshopBenefit","text":"Oficina Nível {level} · Capacidade: +{gold} ouro e +{materials} materiais · Anexos integrados"}
+    {"key":"items70.arsenalBenefit","text":"Arsenal Nível {level} · Capacidade: +{materials} materiais · Anexos a partir do Nível 2"},
+    {"key":"items70.workshopBenefit","text":"Oficina Nível {level} · Capacidade: +{materials} materiais · Anexos integrados"}
   ]
 }

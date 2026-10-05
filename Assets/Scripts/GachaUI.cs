@@ -52,7 +52,7 @@ public partial class GachaUI : MonoBehaviour
     public NexusStartupUI StartupUI { get; private set; }
     public PartyManager Party { get; private set; }
     public ExpeditionController Expedition { get; private set; }
-    public const string UiVersion = "0.80.0";
+    public const string UiVersion = "0.81.0";
 
     void OnApplicationPause(bool paused)
     {
@@ -420,8 +420,7 @@ public partial class GachaUI : MonoBehaviour
     {
         GameSaveData save = GameSaveService.Current;
         if (gemsText != null && currency != null)
-            gemsText.text = GameText.Get(save.gold >= NexusEconomyRules.GoldCapacity(save) ? "items70.currencyFull" : "items70.currency", GameText.Arg("gems", currency.gems),
-                GameText.Arg("gold", currency.gold), GameText.Arg("capacity", NexusEconomyRules.GoldCapacity(save)));
+            gemsText.text = GameText.Get("currency.summary", GameText.Arg("gems", currency.gems), GameText.Arg("gold", currency.gold));
         RefreshCurrencyCapacityLink(save);
         foreach (Button button in pullButtons)
         {

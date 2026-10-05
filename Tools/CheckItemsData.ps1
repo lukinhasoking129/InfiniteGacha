@@ -26,12 +26,12 @@ try{
     $buildings=Get-Content -LiteralPath (Join-Path $projectRoot 'Assets/Resources/Content/v1/buildings.json') -Raw|ConvertFrom-Json
     $arsenal=$buildings.entries|Where-Object {$_.id -eq 'Forge'}
     $workshop=$buildings.entries|Where-Object {$_.id -eq 'EquipmentWorkshop'}
-    Check ($arsenal.globalGoldCapacityPerLevel -eq 1500 -and -not $arsenal.retired) 'Active Arsenal capacity'
-    Check ($workshop.globalGoldCapacityPerLevel -eq $arsenal.globalGoldCapacityPerLevel) 'Workshop retains Arsenal gold capacity'
+    Check (-not $arsenal.retired -and $arsenal.PSObject.Properties.Name -notcontains 'globalGoldCapacityPerLevel') 'Arsenal has no obsolete gold capacity'
+    Check ($workshop.PSObject.Properties.Name -notcontains 'globalGoldCapacityPerLevel') 'Workshop has no obsolete gold capacity'
     Check ($arsenal.globalMaterialsCapacityPerLevel -eq 100 -and $workshop.globalMaterialsCapacityPerLevel -eq 200) 'Material capacity unchanged'
     $balance=Get-Content -LiteralPath (Join-Path $projectRoot 'Assets/Resources/Content/v1/balance.json') -Raw|ConvertFrom-Json
     # Balance document contains economy as an object, not duplicated rule values.
-    Check ($balance.economy.baseGoldCapacity -eq 500) 'Initial denominator still 500'
+    Check ($balance.economy.PSObject.Properties.Name -notcontains 'baseGoldCapacity') 'Gold has no storage denominator'
     $materials=Get-Content -LiteralPath (Join-Path $projectRoot 'Assets/Resources/Content/v1/materials.json') -Raw|ConvertFrom-Json
     Check (@($materials.entries.id|Sort-Object -Unique).Count -eq $materials.entries.Count) 'Fixed material identities unique'
     foreach($material in $materials.entries){Check ($material.rank -ge 0 -and $material.rank -le 7) ("Material rank range: "+$material.id)}

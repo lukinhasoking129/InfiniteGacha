@@ -21,9 +21,9 @@ public sealed partial class NexusNavigationUI
     public void ShowResourceCapacity()
     {
         var save = GameSaveService.Current; if (resourceCapacityModal == null) return;
-        int capacity = NexusEconomyRules.GoldCapacity(save);
-        resourceCapacityText.text = GameText.Get("items70.capacityExplanation", GameText.Arg("gold", save.gold), GameText.Arg("capacity", capacity)) +
-            "\n\n" + GameText.Get(save.gold >= capacity ? "items70.capacityFull" : "items70.capacityAvailable");
+        int capacity = NexusEconomyRules.MaterialsCapacity(save);
+        resourceCapacityText.text = GameText.Get("items70.capacityExplanation", GameText.Arg("materials", save.nexusMaterials), GameText.Arg("capacity", capacity)) +
+            "\n\n" + GameText.Get(save.nexusMaterials >= capacity ? "items70.capacityFull" : "items70.capacityAvailable");
         resourceCapacityModal.transform.SetAsLastSibling(); resourceCapacityModal.SetActive(true);
     }
     void HideResourceCapacity() { if (resourceCapacityModal != null) resourceCapacityModal.SetActive(false); }

@@ -48,7 +48,7 @@ public static class V0463DomainChecks
             EquipmentGachaRules.CostPerPull == 100 && EquipmentGachaRules.HighRankPity == 250,
             "Custos ou pity da invocação mudaram.", ref checks);
         Check(new GameSaveData().gold == 1000 && BalanceCatalog.Economy.startingGems == 0 &&
-            NexusEconomyRules.BaseGoldCapacity == 500 && NexusEconomyRules.BaseMaterialsCapacity == 40,
+            NexusEconomyRules.BaseMaterialsCapacity == 40,
             "Economia inicial ou capacidade-base mudou.", ref checks);
         Check(HeroBalanceRules.ExperienceRequired(15, 2) == 120 &&
             HeroBalanceRules.ExperienceRequired(15, 7) == 600,

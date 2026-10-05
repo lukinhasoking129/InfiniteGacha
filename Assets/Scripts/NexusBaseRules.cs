@@ -629,7 +629,7 @@ public static partial class NexusBaseRules
         string benefit = definition == null ? "" : definition.BenefitAt(building.level);
         string production = NexusEconomyRules.ProductionStatus(save, building);
         string storage = building.type == NexusBuildingType.Storage ?
-            "\nCapacidade global: " + save.gold + "/" + NexusEconomyRules.GoldCapacity(save) + " ouro • " +
+            "\nCapacidade de materiais: " +
             save.nexusMaterials + "/" + NexusEconomyRules.MaterialsCapacity(save) + " materiais" : "";
         string annex = IsAnnex(building.type) ? "\nAnexo: " + AnnexRequirement(building.type) +
             (HasTouchingAnnexNetwork(save, building.type, building.gridX, building.gridZ, building.rotationQuarterTurns, building.instanceId)

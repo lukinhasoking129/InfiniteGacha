@@ -105,13 +105,13 @@ public static class V070DomainChecks
     static void Capacity()
     {
         var save = Fixture(); save.nexusBuildings.Clear(); save.gold = 1210;
-        Check(NexusEconomyRules.GoldCapacity(save) == 500 && save.gold == 1210, "Capacity silently clamped balance");
+        Check(save.gold == 1210 && NexusEconomyRules.CanReceiveGold(save, 5000), "Uncapped gold rejected");
         var arsenal = new NexusBuildingState { instanceId = "storage", type = NexusBuildingType.Forge, level = 1, storedGold = 50 };
-        save.nexusBuildings.Add(arsenal); Check(NexusEconomyRules.GoldCapacity(save) == 2000, "Arsenal doesn't expand capacity");
-        arsenal.level = 2; Check(NexusEconomyRules.GoldCapacity(save) == 3500, "Upgrade doesn't expand capacity");
-        arsenal.type = NexusBuildingType.EquipmentWorkshop; Check(NexusEconomyRules.GoldCapacity(save) == 3500, "Fusion lost gold storage");
-        save.gold = 4000; Check(!NexusEconomyRules.TryCollect(save, "storage", out _) && save.gold == 4000 && arsenal.storedGold == 50, "Full collection lost gold");
-        save.gold = 3490; Check(NexusEconomyRules.TryCollect(save, "storage", out _) && save.gold == 3500 && arsenal.storedGold == 40, "Partial collection discarded overflow");
+        save.nexusBuildings.Add(arsenal); Check(NexusEconomyRules.MaterialsCapacity(save) == 140, "Arsenal material capacity changed");
+        arsenal.level = 2; Check(NexusEconomyRules.MaterialsCapacity(save) == 240, "Upgrade material capacity changed");
+        arsenal.type = NexusBuildingType.EquipmentWorkshop; Check(NexusEconomyRules.MaterialsCapacity(save) == 440, "Fusion material capacity changed");
+        save.gold = 4000; Check(NexusEconomyRules.TryCollect(save, "storage", out _) && save.gold == 4050 && arsenal.storedGold == 0, "Gold collection discarded overflow");
+        save.gold = 3490; arsenal.storedGold = 50; Check(NexusEconomyRules.TryCollect(save, "storage", out _) && save.gold == 3540 && arsenal.storedGold == 0, "Collection still capped at 3500");
     }
     static void Migration()
     {

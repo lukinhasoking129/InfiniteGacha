@@ -1,0 +1,2 @@
+PASS 5934
+48 paired 28-day models; 1344 day rows; no new passive income or changed prices. Assumptions in CSV, not measured player speed.

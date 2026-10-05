@@ -104,7 +104,8 @@ public static class V070PlayModeChecks
         Click(ButtonNamed("ResetMaterialFilters")); Click(ButtonNamed("MaterialUseFilter"), 0); yield return null;
         Check(StockCount() > 0 && StockCount() < expected, "Use filter ineffective"); Capture(ui, "Material-filter");
         ui.NavigationUI.ShowResourceCapacity(); yield return null;
-        Check(GameObject.Find("CapacityExplanation").GetComponent<Text>().text.Contains("Não há descarte"), "Capacity/overflow misleading");
+        Check(GameObject.Find("CapacityExplanation").GetComponent<Text>().text.Contains("Materiais") &&
+            !GameObject.Find("CapacityExplanation").GetComponent<Text>().text.Contains("Ouro"), "Material storage panel still implies gold cap");
         Capture(ui, "Gold-capacity-explained"); Click(ButtonNamed("CloseCapacity"), 0);
     }
     static int StockCount() => GameObject.Find("MaterialStockRows").GetComponent<ScrollRect>().content.Cast<Transform>()
