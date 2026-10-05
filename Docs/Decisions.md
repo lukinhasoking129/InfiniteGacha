@@ -1538,3 +1538,41 @@ Estas entradas são **proposta — aguardando aprovação do dono**; não consti
   limites do guarda. Executar somente teste/compilador gerenciados leves; cenas,
   71 métodos de regressão, P03, capturas e build ficam explicitamente pendentes.
   Android/iOS [não validado em dispositivo].
+
+## 2026-10-05 — v0.84.0: farm/livro-caixa e desbloqueios
+
+- **Escopo:** corrigir acúmulo/retorno do farm e mensagens de funções ainda não
+  liberadas. Nenhuma mecânica nova, construção, tabela de raridade ou mudança
+  de combate. Branch feat/farm-lifecycle-unlocks; checkpoint anterior b60f2f1
+  em checkpoint-pre-v084-farm-unlocks. Save 46 e arte protegida preservados.
+- **Diagnóstico:** o Update global já existia e não dependia de Dungeons.
+  Reproduzido em recorte da fonte: farm escreve no save, CurrencyManager depois
+  escreve o cache antigo por cima. Escolha: save é o livro-caixa; sincronizar
+  antes de gastar/receber e refrescar UI após liquidar. Alternativa descartada:
+  ticar apenas na aba Dungeons ou usar o saldo do rótulo como autoridade.
+- **Lifecycle:** reconciliação imediata no startup e nas duas direções de
+  pausa/foco. App fechado/suspenso não executa Update; nextTicks persistido
+  permite liquidar na volta. Não criar um save novo apenas por abrir o menu.
+  Janela/intervalo/high-water/gemas existentes preservados; não rebalancear
+  endpoints inclusivos. Nada de recuperar saldo antigo sem um registro confiável.
+- **EXP:** 1 EXP por herói/ciclo, no fluxo CampaignRules.AddExperience; valor
+  em dungeons.json, além da coleta. Requisito explícito do pedido, não um novo
+  tipo de treino. Sem EXP retroativa; validar equipe inteira antes da entrega.
+- **Padrão único:** controles auditados mostram “BLOQUEADO — condição exata”,
+  visível sem hover, aplicado na criação/refresh. Alternativa descartada:
+  controles cinza sem explicação ou sumir com o caminho de progressão. Tutorial
+  conserva ação de continuar (bloqueio suave), não executa a função bloqueada.
+  Memórias conserva a ocultação pré-construção exigida na v082; contextos que
+  não se aplicam e ações já concluídas não são novos desbloqueios.
+- **Fontes de verdade:** consultar as regras existentes; não reinterpretar
+  níveis. Carpintaria sozinha já permite projetos de madeira, logo pode abrir
+  fabricação; cada receita ainda consulta CanBegin. Pesquisadores conservam
+  exceção à Oficina; avanço/conversão requerem anexo conectado. Nenhum requisito
+  de saldo, espaço, proteção de favorito ou missão foi relaxado.
+- **Apresentação:** atualizar recursos do Nexus sem notificação de roster/
+  rebuild; não reiniciar residentes nem fechar overlays. Marker de bloqueio
+  não tem Update/scanner. Fonte PT-BR; novas traduções EN por IA aguardam revisão.
+- **Validação parcial:** manter orientação anterior do dono e proteção de
+  memória (75–79% comprometida). Executados teste leve/compilação gerenciada;
+  Unity, 73 métodos headless, migração real/golden/P21, player, capturas e UI
+  visual pendentes. Sem inventar métricas. Android/iOS [não validado em dispositivo].

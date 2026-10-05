@@ -34,18 +34,21 @@ public sealed partial class NexusNavigationUI
         {
             if (tabs[i] == null) continue;
             bool locked = !TutorialNavigationRules.Allows(save, (NexusPage)i);
-            tabs[i].GetComponentInChildren<Text>().text = GameText.Get(keys[i]) +
-                (locked ? "\n" + GameText.Get("tutorial67.locked") : i == 3 ? "  " + party.Count + "/5" : "");
+            FeatureAvailabilityUI.Apply(tabs[i],GameText.Get(keys[i])+(i==3 && !locked?"  "+party.Count+"/5":""),
+                new FeatureAvailability(!locked,TutorialUnlockCondition(save)),allowContinuation:locked);
             if (locked) tabs[i].GetComponent<Image>().color = new Color(.12f,.14f,.19f,1);
         }
         foreach (var shortcut in tutorialShortcuts)
         {
             bool locked = shortcut.page.HasValue ? !TutorialNavigationRules.Allows(save, shortcut.page.Value) :
                 !TutorialNavigationRules.AllowsAction(save, shortcut.action);
-            shortcut.button.GetComponentInChildren<Text>().text = GameText.LocalizeLiteral(shortcut.caption) +
-                (locked ? "\n" + GameText.Get("tutorial67.locked") : "");
+            var access=locked?new FeatureAvailability(false,TutorialUnlockCondition(save)):
+                shortcut.action=="Synthesis"?FeatureAvailabilityRules.For(save,GatedFeature.Synthesis):new FeatureAvailability(true);
+            FeatureAvailabilityUI.Apply(shortcut.button,GameText.LocalizeLiteral(shortcut.caption),access,allowContinuation:locked);
         }
     }
+    static string TutorialUnlockCondition(GameSaveData save) => GameText.Get("access84.tutorialStep",GameText.Arg("step",
+        FtueRules.Active(save)?GameText.Get(FtueContent.Lesson(save.ftue.step).titleKey):GameText.Get("access84.legacy."+TutorialRules.Stage(save))));
     bool RequireTutorialBuilding(NexusBuildingState building)
     {
         if (building == null) return true;

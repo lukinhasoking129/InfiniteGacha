@@ -4,7 +4,20 @@ using System.Collections.Generic;
 /// Account rotation and transactions; never used to rewrite old mission snapshots.
 public static class DungeonActivityRules
 {
-    public static readonly IDungeonClock Clock = new SystemDungeonClock();
+    static IDungeonClock clock = new SystemDungeonClock();
+    public static IDungeonClock Clock => clock;
+    public static IDisposable UseValidationClock(IDungeonClock replacement)
+    {
+        if(!GameSaveService.IsValidationSession || replacement==null)
+            throw new InvalidOperationException("An isolated validation clock is required.");
+        return new ClockScope(replacement);
+    }
+    sealed class ClockScope : IDisposable
+    {
+        readonly IDungeonClock previous;
+        public ClockScope(IDungeonClock replacement){previous=clock;clock=replacement;}
+        public void Dispose(){clock=previous;}
+    }
     public static bool Enabled(GameSaveData s) => s?.dungeons != null && s.dungeons.rulesVersion == 1;
     public static void Install(GameSaveData s)
     {

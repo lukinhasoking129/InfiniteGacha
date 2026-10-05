@@ -58,6 +58,7 @@ public enum ExplorationFocus { Materials, Information, Rest, Experience, InnerDu
 {
     public int schemaVersion, dailyGemCap, weeklyGemCap, dailyClearGems, weeklyClearGems;
     public int farmMinutes, catchupHours, farmCargoPerHero, explorationMinMinutes, explorationBaseMaxMinutes, minutesPerKnownFact;
+    public int farmExperiencePerHero;
     public int emptyPercent, rarePercent, innerDungeonPercent, innerFocusBonus, innerGemMin, innerGemMax, maxBudgetPerHero;
     public int[] dailyMaterials;
     public int[] rareMaterials;
@@ -69,7 +70,7 @@ public static class DungeonContent
     {
         if (d == null || d.schemaVersion != 1 || d.dailyGemCap < 1 || d.weeklyGemCap <= d.dailyGemCap ||
             d.dailyClearGems < 0 || d.dailyClearGems > d.dailyGemCap || d.weeklyClearGems < 0 || d.weeklyClearGems > d.weeklyGemCap ||
-            d.farmMinutes < 1 || d.catchupHours < 1 || d.catchupHours > 24 || d.farmCargoPerHero < 1 ||
+            d.farmMinutes < 1 || d.catchupHours < 1 || d.catchupHours > 24 || d.farmCargoPerHero < 1 || d.farmExperiencePerHero < 1 || d.farmExperiencePerHero > 5 ||
             d.explorationMinMinutes < 1 || d.explorationBaseMaxMinutes < d.explorationMinMinutes || d.explorationBaseMaxMinutes>120 || d.minutesPerKnownFact < 0 ||
             d.emptyPercent < 0 || d.rarePercent < 0 || d.emptyPercent + d.rarePercent >= 100 ||
             d.innerDungeonPercent < 0 || d.innerFocusBonus < 0 || d.innerDungeonPercent + d.innerFocusBonus > 100 ||

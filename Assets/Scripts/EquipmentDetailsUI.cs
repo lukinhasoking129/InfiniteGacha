@@ -92,6 +92,11 @@ public sealed class EquipmentDetailsUI : MonoBehaviour
         bonusText.text = "ATRIBUTOS\n" + EquipmentGachaRules.BonusText(item);
         appearanceText.text = "APARÊNCIA\n" + item.appearance;
         descriptionText.text = "DESCRIÇÃO\n" + item.description;
+        var access=FeatureAvailabilityRules.For(GameSaveService.Current,GatedFeature.Reinforcement);
+        bool usable=GameSaveService.Current.activeMission==null;
+        FeatureAvailabilityUI.Apply(improveButton,"MELHORAR +1",access,usable);
+        FeatureAvailabilityUI.Apply(maintenanceButton,"MANUTENÇÃO",access,usable);
+        FeatureAvailabilityUI.Apply(rankUpButton,"SUBIR RANK",access,usable);
         root.transform.SetAsLastSibling();
         root.SetActive(true);
     }

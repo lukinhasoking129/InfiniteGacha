@@ -1,0 +1,12 @@
+{
+  "Status": "PASS",
+  "Checks": 2651,
+  "Seeds": 80,
+  "LegacyLostGold": 210,
+  "LegacyLostGems": 8,
+  "FarmMinutes": 15,
+  "CatchupHours": 8,
+  "XpPerCycle": 1,
+  "LocalizedKeys": 79,
+  "Scope": "Real farm/runner/clock/accrue/pay-gems/currency/RNG source; engine, DTO, in-memory persistence, material identity and hero-development doubles. NOT Unity PlayMode, real disk migration, screenshots or player build."
+}

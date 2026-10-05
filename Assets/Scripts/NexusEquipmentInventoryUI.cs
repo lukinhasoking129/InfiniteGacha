@@ -91,19 +91,13 @@ public sealed partial class NexusNavigationUI
         int total = save.equipmentInventory == null ? 0 : save.equipmentInventory.Count;
         int cargoCount = save.cargoItems == null ? 0 : save.cargoItems.Count;
         equipmentInventoryCount.text = GameText.Get("items70.equipmentCount", GameText.Arg("total", total), GameText.Arg("cargo", cargoCount), GameText.Arg("count", items.Count));
-        bool hasWorkshop = NexusBaseRules.FindFirst(save, NexusBuildingType.EquipmentWorkshop) != null ||
-            NexusBaseRules.FindFirst(save, NexusBuildingType.Smithy) != null;
         if (equipmentCraftingButton != null)
         {
-            equipmentCraftingButton.interactable = hasWorkshop && save.activeMission == null;
-            equipmentCraftingButton.GetComponentInChildren<Text>().text = hasWorkshop ? "⚒ FABRICAR" : "REQUER FORJA";
+            FeatureAvailabilityUI.Apply(equipmentCraftingButton,"⚒ FABRICAR",FeatureAvailabilityRules.For(save,GatedFeature.Crafting),save.activeMission==null);
         }
-        bool hasCarpentry = NexusBaseRules.FindFirst(save, NexusBuildingType.Carpentry) != null ||
-            NexusBaseRules.FindFirst(save, NexusBuildingType.EquipmentWorkshop) != null;
         if (cargoCraftingButton != null)
         {
-            cargoCraftingButton.interactable = hasCarpentry && save.activeMission == null;
-            cargoCraftingButton.GetComponentInChildren<Text>().text = hasCarpentry ? "COSTURAR BOLSA" : "REQUER CARPINTARIA";
+            FeatureAvailabilityUI.Apply(cargoCraftingButton,"COSTURAR BOLSA",FeatureAvailabilityRules.For(save,GatedFeature.Cargo),save.activeMission==null);
         }
 
         ClearRows(equipmentInventoryRows);

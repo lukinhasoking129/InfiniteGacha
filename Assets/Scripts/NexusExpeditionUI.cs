@@ -277,7 +277,7 @@ public sealed partial class NexusNavigationUI
                 (tutorialStage == TutorialStage.FirstTowerFloor ? "Um combate contra três " + WorldGenerationRules.EnemyFamilyName(save.worldEnemyArchetype) + " básicos. O melhor desempenho será o MVP." : TutorialRules.Guidance(save)) :
                 TowerRules.PreEntryIntel(save, selectedFloor));
             if (!tutorial) AddTutorialReplayRow();
-            if (!tutorial && save.highestTowerFloor >= 5)
+            if (!tutorial)
             {
                 AddDailyMissionRow(save);
                 if (DungeonActivityRules.Enabled(save)) AddDungeonActivityRow();
@@ -302,6 +302,12 @@ public sealed partial class NexusNavigationUI
             startMissionButton.interactable = tutorial ? (tutorialStage == TutorialStage.BurningVillage || tutorialStage == TutorialStage.VillageCombat ? TutorialRules.Hero(save) != null :
                 tutorialStage == TutorialStage.FirstTowerFloor && party.Count >= 2) : party.Count > 0 &&
                 specialReady && NexusBaseRules.CoreLevel(save) >= TowerRules.RequiredCoreLevel(selectedFloor);
+            if(!tutorial)
+            {
+                int required=TowerRules.RequiredCoreLevel(selectedFloor);
+                var access=new FeatureAvailability(NexusBaseRules.CoreLevel(save)>=required,GameText.Get("access84.plaza",GameText.Arg("level",required)));
+                FeatureAvailabilityUI.Apply(startMissionButton,replaySelection?"REJOGAR ANDAR "+selectedFloor:"GERAR E ENTRAR NO ANDAR",access,startMissionButton.interactable);
+            }
             secondaryCaption.text = tutorial ? (tutorialStage == TutorialStage.PartyFormation ? "ABRIR EQUIPE" : tutorialStage == TutorialStage.AdvancedSummon ? "ABRIR INVOCAR" : tutorialStage == TutorialStage.Synthesis ? "ABRIR NEXUS" : "VER SOBREVIVENTE") : "REVER EQUIPE";
         }
         else
@@ -401,7 +407,7 @@ public sealed partial class NexusNavigationUI
             0.025f, 0.05f, 0.67f, 0.52f, 11);
         Button dailyMission = Button(row, "StartDailyMission", available ? "ACEITAR" : "CONCLUÍDA", 0.72f, 0.18f, 0.975f, 0.82f,
             () => { ui.Expedition.StartDailyMission(); RefreshMission(); });
-        dailyMission.interactable = available;
+        FeatureAvailabilityUI.Apply(dailyMission,available?"ACEITAR":"CONCLUÍDA",FeatureAvailabilityRules.For(save,GatedFeature.Daily),available);
     }
 
     void AddDailyDungeonRow(GameSaveData save)
@@ -417,7 +423,7 @@ public sealed partial class NexusNavigationUI
             0.025f, 0.05f, 0.67f, 0.52f, 11);
         Button daily = Button(row, "StartDailyDungeon", firstClear ? "ENTRAR" : "REPETIR", 0.72f, 0.18f, 0.975f, 0.82f,
             () => { ui.Expedition.StartDailyDungeon(); RefreshMission(); });
-        daily.interactable = true;
+        FeatureAvailabilityUI.Apply(daily,firstClear?"ENTRAR":"REPETIR",FeatureAvailabilityRules.For(save,GatedFeature.Daily));
     }
 
     void AddExplorationDungeonRow(GameSaveData save, int milestone)

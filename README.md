@@ -1,4 +1,15 @@
-# Pick Me Up Infinite Gacha — v0.83.0
+# Pick Me Up Infinite Gacha — v0.84.0
+
+v0.84.0 corrige a perda de créditos do farm por saldo de UI desatualizado,
+recolhe o tempo offline no início/retorno ao foco e concede 1 EXP por herói
+em cada ciclo de 15 minutos, além da prática de coleta. O limite offline de
+8 h e os tetos diários de gemas existentes foram preservados. Funções auditadas
+mostram “BLOQUEADO — condição exata”; o tutorial mantém o atalho de continuação.
+Save 46, IDs e arte protegida preservados. `Docs/0.84.0/CHECKLIST.md` registra
+validação parcial: testes leves e compilação gerenciada não são PlayMode/build.
+Teste sem Unity: `pwsh -File Tools/CheckFarmLifecycle.ps1`.
+Runner opt-in: `Tools/ValidateFarmUnlocks.ps1 -FullSuite -CaptureUI -BuildWindows`.
+Capturas reais e execução da suíte Unity continuam pendentes por memória.
 
 v0.83.0 acrescenta coordenação local dos residentes: distância contínua,
 prioridade/espera em cruzamentos, desvio seguro e uso exclusivo das portas.

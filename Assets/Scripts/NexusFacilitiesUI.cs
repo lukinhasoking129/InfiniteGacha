@@ -605,16 +605,13 @@ public sealed partial class NexusNavigationUI
                 "  •  DESPERTAR " + hero.awakeningLevel + "/3" +
                 (hero.injuryDays > 0 ? "  •  " + NexusRules.InjuryName(hero.injuryType).ToUpperInvariant() + " (" + hero.injuryDays + " DIA(S))" : "  •  SAUDÁVEL") +
                 "\nNECESSIDADE • " + NexusRules.HeroNeed(save, hero);
-            bool hasEquipmentFacility = NexusBaseRules.FindFirst(save, NexusBuildingType.EquipmentWorkshop) != null ||
-                NexusBaseRules.FindFirst(save, NexusBuildingType.Forge) != null;
-            enhanceWeaponButton.interactable = available && hasEquipmentFacility;
-            enhanceArmorButton.interactable = available && hasEquipmentFacility;
-            enhanceWeaponButton.GetComponentInChildren<Text>().text = hasEquipmentFacility ? "ARMA +" : "REQUER ARSENAL";
-            enhanceArmorButton.GetComponentInChildren<Text>().text = hasEquipmentFacility ? "ARMADURA +" : "REQUER ARSENAL";
+            FeatureAvailabilityUI.Apply(enhanceWeaponButton,"ARMA +",FeatureAvailabilityRules.For(save,GatedFeature.Reinforcement),available);
+            FeatureAvailabilityUI.Apply(enhanceArmorButton,"ARMADURA +",FeatureAvailabilityRules.For(save,GatedFeature.Reinforcement),available);
             treatButton.interactable = available && hero.injuryDays > 0 && save.trainingSupplies > 0;
             Text promoteCaption = promoteButton.GetComponentInChildren<Text>();
             promoteCaption.text = hero.starGrade < 6 ? "EVOLUIR" : hero.starGrade == 6 ? "ASCENSÃO ★7" : "LIMITE ★7";
             promoteButton.interactable = available && hero.starGrade < HeroIdentityRules.MaxHeroStars;
+            FeatureAvailabilityUI.Apply(promoteButton,promoteCaption.text,FeatureAvailabilityRules.For(save,GatedFeature.Advancement),promoteButton.interactable);
             awakenButton.interactable = available && hero.awakeningLevel < 3;
             HeroInstance donor = ui.inventory.FindByInstanceId(synthesisDonorId);
             donorCaption.text = donor == null ? "MATERIAL: ESCOLHER RESERVA" : "MATERIAL: " + donor.displayName + " " + donor.Stars;

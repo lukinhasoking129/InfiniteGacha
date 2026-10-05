@@ -81,12 +81,9 @@ public sealed partial class NexusNavigationUI
         for (int i = 0; i < researchTrackButtons.Length; i++)
         {
             NexusResearchTrack track = (NexusResearchTrack)i;
-            bool unlocked = NexusResearchRules.IsUnlocked(save, track);
             int level = NexusResearchRules.Level(save, track);
-            researchTrackButtons[i].interactable = unlocked;
-            researchTrackButtons[i].GetComponentInChildren<Text>().text = unlocked ?
-                NexusResearchRules.TrackName(track).ToUpperInvariant() + "\nNÍVEL " + level :
-                NexusResearchRules.TrackName(track).ToUpperInvariant() + "\nREQUER INSTALAÇÃO NÍVEL " + (i + 1);
+            FeatureAvailabilityUI.Apply(researchTrackButtons[i],NexusResearchRules.TrackName(track).ToUpperInvariant()+"\nNÍVEL "+level,
+                FeatureAvailabilityRules.For(save,(GatedFeature)((int)GatedFeature.ResearchReaction+i)));
         }
         int current = NexusResearchRules.Level(save, selectedResearchTrack);
         int required = NexusResearchRules.PointsRequired(current);
@@ -104,6 +101,8 @@ public sealed partial class NexusNavigationUI
         researchWorkers.text = "PESQUISADORES " + workers.Count + "/" + (1 + NexusStaffingRules.AssistantCapacity(building)) +
             "\nEFICIÊNCIA " + NexusResearchRules.EfficiencyPercent(save, building) + "%\n\n" +
             (names.Count == 0 ? "Nenhum pesquisador elegível. Use EQUIPE DE TRABALHO e escolha magos, estudiosos ou ofícios intelectuais." : string.Join("\n", names.ToArray()));
+        FeatureAvailabilityUI.Apply(researchPanel.transform.Find("StudyMagic").GetComponent<Button>(),"ESTUDO ARCANO INDIVIDUAL",FeatureAvailabilityRules.For(save,GatedFeature.Study,building));
+        FeatureAvailabilityUI.Apply(researchPanel.transform.Find("Alchemy").GetComponent<Button>(),"ABRIR ALQUIMIA",FeatureAvailabilityRules.For(save,GatedFeature.Alchemy));
     }
 
     void BuyResearchPoint()

@@ -166,7 +166,7 @@ public sealed partial class SettlementManagementView : MonoBehaviour
         TextRow(SettlementText.Get("settlement.loungeHint"));
         var row = ListRow("Replays"); Description(row, SettlementText.Format("settlement.replayCount", "count", save.missionReplays?.Count ?? 0));
         var button = ActionButton(row, "OpenLoungeReplays", SettlementText.Get("settlement.watch"), () => { Hide(); watchReplays?.Invoke(); });
-        button.interactable = NexusBaseRules.FindFirst(save, NexusBuildingType.Lounge) != null;
+        FeatureAvailabilityUI.Apply(button,SettlementText.Get("settlement.watch"),FeatureAvailabilityRules.For(save,GatedFeature.Lounge));
     }
     void CycleDormitory()
     {

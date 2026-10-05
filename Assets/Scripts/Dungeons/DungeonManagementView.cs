@@ -26,7 +26,13 @@ public sealed partial class DungeonManagementView : MonoBehaviour
         foreach(Transform child in rows){child.gameObject.SetActive(false);Destroy(child.gameObject);}
         title.text=DungeonText.Get("title");feedback.text="";
         var tabs=Row("DungeonTabs",84);
-        for(int i=0;i<4;i++){int t=i;Button(tabs,"DungeonTab-"+i,new[]{"gatherTab","exploreTab","farmTab","reportTab"}[i],()=>{tab=t;Refresh();});}
+        for(int i=0;i<4;i++)
+        {
+            int t=i;string key=new[]{"gatherTab","exploreTab","farmTab","reportTab"}[i];
+            var button=Button(tabs,"DungeonTab-"+i,key,()=>{tab=t;Refresh();});
+            FeatureAvailabilityUI.Apply(button,DungeonText.Get(key),FeatureAvailabilityRules.For(save,
+                i==1 || i==3?GatedFeature.Exploration:i==2?GatedFeature.Farm:GatedFeature.Daily));
+        }
         if(tab==0)Gather();else if(tab==1)Explore();else if(tab==2)Farm();else Report();
         Canvas.ForceUpdateCanvases();LayoutRebuilder.ForceRebuildLayoutImmediate(rows);
     }
@@ -50,7 +56,9 @@ public sealed partial class DungeonManagementView : MonoBehaviour
             var row=Row(weekly?"WeeklyEntry":"DailyEntry",84);
             var bucket=save.dungeons.gemBuckets.Find(b=>b.weekly==weekly&&b.key==key);
             Description(row,DungeonText.Format("gemBudget",GameText.Arg("cap",(weekly?DungeonContent.Data.weeklyGemCap:DungeonContent.Data.dailyGemCap)-(bucket?.paid??0))));
-            Button(row,weekly?"EnterWeekly":"EnterDaily","enter",()=>{Hide();enter?.Invoke(weekly);}).interactable=save.activeMission==null && save.highestTowerFloor>=(weekly?20:5) && !DungeonActivityRules.TeamReserved(save,save.activePartyIndex);
+            var button=Button(row,weekly?"EnterWeekly":"EnterDaily","enter",()=>{Hide();enter?.Invoke(weekly);});
+            FeatureAvailabilityUI.Apply(button,DungeonText.Get("enter"),FeatureAvailabilityRules.For(save,weekly?GatedFeature.Weekly:GatedFeature.Daily),
+                save.activeMission==null && !DungeonActivityRules.TeamReserved(save,save.activePartyIndex));
         }
     }
     void Explore()
@@ -76,19 +84,43 @@ public sealed partial class DungeonManagementView : MonoBehaviour
             Button(row,"LessBudget-"+id,"minus",()=>{wallets[id]=Math.Max(0,wallets[id]-100);Refresh();});
             Button(row,"MoreBudget-"+id,"plus",()=>{wallets[id]=Math.Min(DungeonContent.Data.maxBudgetPerHero,wallets[id]+100);Refresh();});
         }
-        Button(Row("SendTravel",84),"StartDelegatedExploration","send",()=>{
+        var send=Button(Row("SendTravel",84),"StartDelegatedExploration","send",()=>{
             var budgets=new List<HeroTravelBudget>();foreach(string id in save.partyPresets[team].heroIds)budgets.Add(new HeroTravelBudget {heroId=id,gold=wallets[id]});
             Commit(ExplorationDelegationRules.Start(save,milestone,team,minutes,(ExplorationFocus)focus,(RankedMaterialKind)kinds[material],budgets,DungeonActivityRules.Clock,out string m),m);
-        }).interactable=ExplorationDungeonRules.IsUnlocked(save,milestone)&&!ExplorationDungeonRules.IsCompleted(save,milestone)&&!DungeonActivityRules.TeamReserved(save,team)&&!save.dungeons.assignments.Exists(j=>j.milestone==milestone);
+        });
+        FeatureAvailabilityUI.Apply(send,DungeonText.Get("send"),FeatureAvailabilityRules.For(save,GatedFeature.Exploration),
+            ExplorationDungeonRules.IsUnlocked(save,milestone)&&!ExplorationDungeonRules.IsCompleted(save,milestone)&&!DungeonActivityRules.TeamReserved(save,team)&&!save.dungeons.assignments.Exists(j=>j.milestone==milestone));
         foreach(var job in save.dungeons.assignments)TextRow(DungeonText.Format("travelling",GameText.Arg("team",job.teamName),GameText.Arg("minutes",Math.Max(0,(job.endsTicks-DungeonActivityRules.Now(save,DungeonActivityRules.Clock))/TimeSpan.TicksPerMinute))),70);
     }
     void Farm()
     {
         TextRow(DungeonText.Get("farmHint"),100);Teams();var farm=save.dungeons.farm;
-        if(farm!=null)TextRow(DungeonText.Format("farmSummary",GameText.Arg("cycles",farm.cycles),GameText.Arg("materials",farm.materialsDelivered),GameText.Arg("gems",farm.gemsEarned)),80);
+        farmProgress=Label("FarmProgress",rows,120);RefreshFarmProgress();
         var row=Row("FarmCommands",84);
-        Button(row,"StartDailyFarm","startFarm",()=>Commit(DailyFarmRules.Start(save,team,DungeonActivityRules.Clock,out string m),m)).interactable=farm?.active!=true;
+        var start=Button(row,"StartDailyFarm","startFarm",()=>Commit(DailyFarmRules.Start(save,team,DungeonActivityRules.Clock,out string m),m));
+        FeatureAvailabilityUI.Apply(start,DungeonText.Get("startFarm"),FeatureAvailabilityRules.For(save,GatedFeature.Farm),farm?.active!=true && save.partyPresets[team].heroIds.Count>0 && !DungeonActivityRules.TeamReserved(save,team));
         Button(row,"StopDailyFarm","stopFarm",()=>Commit(DailyFarmRules.Stop(save,DungeonActivityRules.Clock,out string m),m)).interactable=farm?.active==true;
+    }
+    Text farmProgress;
+    float nextFarmDisplay;
+    void Update()
+    {
+        if(UnityEngine.Time.unscaledTime<nextFarmDisplay)return;
+        nextFarmDisplay=UnityEngine.Time.unscaledTime+1;RefreshFarmProgress();
+    }
+    public void RefreshFarmProgress()
+    {
+        if(tab!=2 || farmProgress==null || save==null || !gameObject.activeInHierarchy)return;
+        var farm=save.dungeons.farm;
+        if(farm==null){farmProgress.text=DungeonText.Get("farmHint");return;}
+        long remaining=Math.Max(0,farm.nextTicks-DungeonActivityRules.Now(save,DungeonActivityRules.Clock));
+        farmProgress.text=DungeonText.Format("farmSummary",GameText.Arg("cycles",farm.cycles),GameText.Arg("materials",farm.materialsDelivered),GameText.Arg("gems",farm.gemsEarned))+"\n"+
+            GameText.Get(farm.active?"access84.farmProgress":"access84.farmStoppedProgress",GameText.Arg("state",GameText.Get(farm.active?"access84.active":"access84.stopped")),
+                GameText.Arg("minutes",(remaining+TimeSpan.TicksPerMinute-1)/TimeSpan.TicksPerMinute),GameText.Arg("xp",DungeonContent.Data.farmExperiencePerHero));
+        var start=rows.Find("FarmCommands/StartDailyFarm")?.GetComponent<UnityEngine.UI.Button>();
+        FeatureAvailabilityUI.Apply(start,DungeonText.Get("startFarm"),FeatureAvailabilityRules.For(save,GatedFeature.Farm),!farm.active && save.partyPresets[team].heroIds.Count>0 && !DungeonActivityRules.TeamReserved(save,team));
+        var stop=rows.Find("FarmCommands/StopDailyFarm")?.GetComponent<UnityEngine.UI.Button>();
+        if(stop!=null)stop.interactable=farm.active;
     }
     void Report()
     {

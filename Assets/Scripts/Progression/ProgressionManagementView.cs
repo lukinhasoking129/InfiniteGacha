@@ -67,11 +67,15 @@ public sealed partial class ProgressionManagementView : MonoBehaviour
         else
         {
             Hint("classNone",78);TextRow(ConversionRules.Requirement(save,h.starGrade),58);
-            Button(Row("PromoteHero",84),"PromoteHero","advance",()=>Commit(NexusRules.Promote(save,h.instanceId,out string m),m));
+            var advance=Button(Row("PromoteHero",84),"PromoteHero","advance",()=>Commit(NexusRules.Promote(save,h.instanceId,out string m),m));
+            FeatureAvailabilityUI.Apply(advance,ProgressionText.Get("advance"),FeatureAvailabilityRules.For(save,GatedFeature.Advancement),save.activeMission==null);
         }
         var recipes=Row("CatalystRecipes",84);
-        Button(recipes,"LowStoneRecipe","lowRecipe",()=>Commit(AdvancementRules.TrySynthesizeLowStone(save,out string m),m));
-        Button(recipes,"IntermediateRecipe","intermediateButton",()=>Commit(ConversionRules.SynthesizeIntermediate(save,out string m),m));
+        var low=Button(recipes,"LowStoneRecipe","lowRecipe",()=>Commit(AdvancementRules.TrySynthesizeLowStone(save,out string m),m));
+        var intermediate=Button(recipes,"IntermediateRecipe","intermediateButton",()=>Commit(ConversionRules.SynthesizeIntermediate(save,out string m),m));
+        var access=FeatureAvailabilityRules.For(save,GatedFeature.Advancement);
+        FeatureAvailabilityUI.Apply(low,ProgressionText.Get("lowRecipe"),access,save.activeMission==null);
+        FeatureAvailabilityUI.Apply(intermediate,ProgressionText.Get("intermediateButton"),access,save.activeMission==null);
     }
     void Conversion()
     {
@@ -89,7 +93,8 @@ public sealed partial class ProgressionManagementView : MonoBehaviour
         {
             var person=h;var row=Row("ConversionHero-"+h.instanceId,160);Description(row,Summary(h));
             bool ready=ConversionRules.CanConvert(save,h,out string reason);
-            var button=Button(row,"ConvertHero-"+h.instanceId,"convert",()=>{confirmationId=person.instanceId;Refresh();});button.interactable=ready;
+            var button=Button(row,"ConvertHero-"+h.instanceId,"convert",()=>{confirmationId=person.instanceId;Refresh();});
+            FeatureAvailabilityUI.Apply(button,ProgressionText.Get("convert"),FeatureAvailabilityRules.For(save,GatedFeature.Conversion),ready);
             if(!ready)Description(row,reason);
         }
         Pagination(heroes.Count);

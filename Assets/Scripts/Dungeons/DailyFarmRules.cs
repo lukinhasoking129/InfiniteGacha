@@ -40,16 +40,23 @@ public static class DailyFarmRules
         bool changed=false;
         while(farm.active && farm.nextTicks<=now)
         {
+            // Validate the WHOLE roster before awarding any hero progress.
+            foreach(string id in farm.heroIds)
+            {
+                var hero=s.heroes.Find(x=>x!=null&&x.instanceId==id);
+                if(hero==null||!hero.isAlive||InMission(s,id)||hero.deploymentRefusalActive||hero.masterApproval<=10)
+                {farm.active=false;changed=true;break;}
+            }
+            if(!farm.active)break;
             int key=DungeonActivityRules.Day(farm.nextTicks),cargo=0;
             var random=new DeterministicRandom(unchecked(s.worldSeed ^ farm.sequence*7919 ^ farm.cycles*104729 ^ key));
             foreach(string id in farm.heroIds)
             {
                 var h=s.heroes.Find(x=>x!=null&&x.instanceId==id);
-                if(h==null||!h.isAlive||InMission(s,id)||h.deploymentRefusalActive||h.masterApproval<=10)
-                {farm.active=false;break;}
                 int collected=DungeonContent.Data.farmCargoPerHero+random.Range(0,2);
                 cargo+=collected;
                 HeroDevelopmentRules.RecordFieldExperience(h,0,collected,unchecked(s.worldSeed ^ h.visualSeed ^ farm.cycles*3571));
+                CampaignRules.AddExperience(h,DungeonContent.Data.farmExperiencePerHero);
             }
             if(farm.active)
             {

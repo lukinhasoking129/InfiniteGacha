@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "dailyGemCap": 24, "weeklyGemCap": 84, "dailyClearGems": 24, "weeklyClearGems": 84,
-  "farmMinutes": 15, "catchupHours": 8, "farmCargoPerHero": 2,
+  "farmMinutes": 15, "catchupHours": 8, "farmCargoPerHero": 2, "farmExperiencePerHero": 1,
   "explorationMinMinutes": 5, "explorationBaseMaxMinutes": 30, "minutesPerKnownFact": 3,
   "emptyPercent": 18, "rarePercent": 5, "innerDungeonPercent": 12, "innerFocusBonus": 30,
   "innerGemMin": 3, "innerGemMax": 12, "maxBudgetPerHero": 10000,

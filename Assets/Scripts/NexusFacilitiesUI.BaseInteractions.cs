@@ -120,6 +120,7 @@ public sealed partial class NexusNavigationUI
             string caption = available ? definition.buildCost + " MAT. • " + definition.buildGemCost + " GEMAS\nCONSTRUIR" : reason.ToUpperInvariant();
             Button choose = Button(row, "Choose", caption, 0.66f, 0.13f, 0.965f, 0.87f, () => BeginCatalogPlacement(captured.id));
             choose.interactable = available;
+            if(!available)FeatureAvailabilityUI.Apply(choose,"CONSTRUIR",new FeatureAvailability(false,GameText.LocalizeLiteral(reason)));
             AttachTooltip(choose, definition.function + " • " + (available ? "Posicionamento disponível." : reason));
         }
         RebuildRows(constructionCatalogRows, constructionCatalogScroll);
@@ -226,9 +227,9 @@ public sealed partial class NexusNavigationUI
         bool producer = definition != null && (definition.goldPerHour > 0 || definition.materialsPerHour > 0);
         baseContextCollect.gameObject.SetActive(producer || trainingGround || fusionPart || magicFusionPart || cafeteria || advancementHall);
         bool hasProduction = building.storedGold >= 1f || building.storedMaterials >= 1f;
-        string fusionReason;
+        string fusionReason="";
         bool canFuse = fusionPart && NexusBaseRules.CanFuseEquipmentWorkshop(save, building.instanceId, out fusionReason);
-        string magicFusionReason;
+        string magicFusionReason="";
         bool canFuseMagic = magicFusionPart && NexusBaseRules.CanFuseMagicHall(save, building.instanceId, out magicFusionReason);
         baseContextCollect.interactable = trainingGround || hasProduction || canFuse || canFuseMagic || cafeteria || advancementHall;
         baseContextCollect.GetComponentInChildren<Text>().text = advancementHall ? "SINTETIZAR PEDRA MENOR" :
@@ -259,6 +260,7 @@ public sealed partial class NexusNavigationUI
         baseContextDemolish.interactable = canEdit && !mandatory;
         baseContextDemolish.GetComponentInChildren<Text>().text = mandatory ? "ESSENCIAL" : "DEMOLIR";
         if (SettlementRules.Enabled(save)) RefreshSettlementContext(building);
+        RefreshFeatureLocks(building,canEdit,fusionPart,magicFusionPart,canFuse,canFuseMagic,fusionReason,magicFusionReason);
     }
 
     void OnBaseHeroSelected(HeroInstance hero)

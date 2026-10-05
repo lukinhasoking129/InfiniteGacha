@@ -531,3 +531,15 @@ tela azul. Goldens/replays/save são tratados pelas regras versionadas.
 - [pendente] PlayMode, sequência real com 20+, P03/FPS e build: dono confirmou
   validação parcial diante da pressão de memória. Microbenchmark NÃO é aceite
   visual ou ausência de regressão global. Provas em ../0.83.0/CHECKLIST.md.
+
+## Adendo v0.84.0 — farm e desbloqueios
+
+- [validado] Recorte da fonte real: 2.651 checks/80 seeds, moedas preservadas,
+  callbacks de retorno, persistência simulada, XP/coleta e limite offline.
+- [validado] Compilação gerenciada runtime/Editor 0 erros/avisos; save/backup
+  pessoais e golden histórico inalterados. Nenhuma arte protegida editada.
+- [parcial] Integração real/UX de desbloqueios e tests EditMode/PlayMode preparados.
+  Catálogo de requisitos auditados em ../0.84.0/DIAGNOSTICO.md.
+- [pendente] Três telas antes/depois reais, suíte Unity, migração em disco,
+  P02/P21/P03 e build. Teste leve não é prova visual/player. Memória e orientação
+  de validação parcial preservadas. Ver ../0.84.0/CHECKLIST.md.

@@ -9,7 +9,11 @@ public sealed partial class ProgressionManagementView
         TextRow(ProgressionText.Format("trainingSummary",GameText.Arg("level",ground?.level??0),GameText.Arg("count",TrainingFacilityRules.OccupiedSeats(save)),
             GameText.Arg("capacity",NexusTrainingRules.Capacity(save)),GameText.Arg("supplies",save.trainingSupplies)),64);
         var tabs=Row("TrainingModes",84);string[] names={"weapons","guard","mobility","physical","instructor","duel"};
-        for(int i=0;i<names.Length;i++){int index=i;Button(tabs,"TrainingMode-"+i,names[i],()=>{trainingTab=index;page=0;firstDuelId=null;Refresh();});}
+        for(int i=0;i<names.Length;i++)
+        {
+            int index=i;var choice=Button(tabs,"TrainingMode-"+i,names[i],()=>{trainingTab=index;page=0;firstDuelId=null;Refresh();});
+            if(i>=4)FeatureAvailabilityUI.Apply(choice,ProgressionText.Get(names[i]),FeatureAvailabilityRules.For(save,i==4?GatedFeature.Instructor:GatedFeature.Duel));
+        }
         if(trainingTab==4)
         {
             var instructor=save.heroes.Find(h=>h!=null && h.instanceId==save.progression.instructorId);

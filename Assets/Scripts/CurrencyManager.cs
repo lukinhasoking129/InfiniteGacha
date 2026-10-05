@@ -24,11 +24,12 @@ public class CurrencyManager : MonoBehaviour
 
     public bool CanAfford(int amount)
     {
-        return amount >= 0 && gems >= amount;
+        return amount >= 0 && GameSaveService.Current.gems >= amount;
     }
 
     public bool Spend(int amount)
     {
+        SynchronizeBalances();
         if (amount < 0 || !CanAfford(amount)) return false;
         gems -= amount;
         GameEventBus.Publish(new GemSpent(amount, "summon"));
@@ -39,17 +40,19 @@ public class CurrencyManager : MonoBehaviour
     public void Add(int amount)
     {
         if (amount <= 0) return;
+        SynchronizeBalances();
         gems = Mathf.Max(0, gems + amount);
         Commit();
     }
 
     public bool CanAffordGold(int amount)
     {
-        return amount >= 0 && gold >= amount;
+        return amount >= 0 && GameSaveService.Current.gold >= amount;
     }
 
     public bool SpendGold(int amount)
     {
+        SynchronizeBalances();
         if (amount < 0 || !CanAffordGold(amount)) return false;
         gold -= amount;
         Commit();
@@ -59,8 +62,17 @@ public class CurrencyManager : MonoBehaviour
     public void AddGold(int amount)
     {
         if (amount <= 0) return;
+        SynchronizeBalances();
         gold = Mathf.Max(0, gold + amount);
         Commit();
+    }
+
+    // Cached UI fields are not the ledger. Background jobs and rule transactions
+    // can credit the save while another screen is open; never overwrite that credit.
+    void SynchronizeBalances()
+    {
+        gems = Mathf.Max(0, GameSaveService.Current.gems);
+        gold = Mathf.Max(0, GameSaveService.Current.gold);
     }
 
     private void Commit()
