@@ -30,7 +30,7 @@ PRESERVACAO.md, FILES.md e REPRODUCAO.txt desta pasta.
 - audio-domain-results.txt e repository-checks.txt: saídas dos runners antigos
   que usam a versão corrente como pasta de evidência.
 
-Logs integrais do Unity permanecem localmente em HostChecks, ignorados pelo
-Git para evitar duplicação; o trecho da reprodução é preservado nesta entrega.
+Logs integrais do Unity permanecem localmente em HostChecks, não incluídos
+no commit para evitar duplicação; o trecho da reprodução é preservado nesta entrega.
 Sem arquivos de arte alterados, capturas novas ou build Windows certificado.
 InputManager e relatórios históricos preexistentes não pertencem a este commit.
