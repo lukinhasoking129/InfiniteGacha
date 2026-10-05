@@ -89,6 +89,12 @@ public static partial class V088PlayModeChecks
             }
             Click(Named("TypeFilter"), 0); yield return null; yield return null;
             CheckRows(save, category, 0);
+            if (category == 1)
+            {
+                // Category change must clear a non-zero family selection too.
+                Click(Named("TypeFilter"), 0); yield return null; yield return null;
+                CheckRows(save, 1, (int)WeaponFamily.Sword);
+            }
         }
         Click(Named("CategoryFilter"), -1); yield return null; yield return null;
         CheckRows(save, 0, 0); Check(!Named("TypeFilter").interactable, "All category failed to disable subtype");

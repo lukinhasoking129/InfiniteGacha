@@ -1,0 +1,7 @@
+Unity 2022.3.62f3 — Windows x64 — v0.88.0
+BuildReport: Succeeded • 0 erro(s) • 0 aviso(s) • 307174639 bytes
+Output: Builds/InfiniteGacha-v0.88.0-Windows/InfiniteGacha.exe
+Editor method: InfiniteGachaBuild.BuildWindowsBatch
+Evidence: HostChecks/20261005-203954-InfiniteGachaBuild-BuildWindowsBatch/result.json
+Guarded duration: 92.08 s; 2 workers; host limits unchanged.
+This proves compilation/packaging, not manual player QA or mobile/FPS certification.
