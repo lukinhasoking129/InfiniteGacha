@@ -13,7 +13,7 @@ public sealed partial class WorldDialogueController
     public void ShowScene()
     {
         var save = GameSaveService.Current;
-        if (save.story == null || WorldContent.Scene(save.story.activeScene) == null || save.activeMission != null) return;
+        if (save.story == null || WorldContent.Scene(save.story.activeScene) == null || save.activeMission != null || MissionReturnSummaryRules.Pending(save) != null) return;
         var hero = WorldStoryRules.Hero(save,save.story.activeHero);
         var scene = WorldContent.Scene(save.story.activeScene);
         var safe = MakeModal("WorldDialogue");

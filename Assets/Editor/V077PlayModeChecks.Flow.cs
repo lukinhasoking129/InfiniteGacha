@@ -50,6 +50,8 @@ public static partial class V077PlayModeChecks
         ui.GetComponent<ExpeditionArenaView>().RenderState(run,false);yield return null;Click("Return");ui.Expedition.enabled=true;yield return new WaitForSecondsRealtime(.35f);
         Check(s.activeMission==null&&s.ftue.prologueState==FtuePrologueState.Completed&&!ui.Expedition.ArenaOpen,"Prologue return did not resolve");
         Check(s.ftue.step==FtueStep.Summon&&s.randomState==rng&&s.gems==gems,"Prologue reactivated legacy tutorial/gem reward");
+        Check(ui.Expedition.ReturnSummaryView.Visible,"Prologue return did not present mission summary");
+        Click("ContinueMissionReturn");yield return null;
         Check(ui.NavigationUI.CurrentPage==NexusPage.Nexus,"Return does not lead naturally to first summon");Capture(ui,"05-Aftermath");
         guide.ContinueTutorial();yield return null;Check(ui.Ceremony.Busy&&s.heroes.Count==3,"First ceremony unavailable after battle");
         Click("SkipAll","SummonCeremony");yield return null;Click("NextReveal","SummonCeremony");yield return new WaitForSecondsRealtime(.35f);

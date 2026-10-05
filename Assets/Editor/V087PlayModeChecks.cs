@@ -113,6 +113,18 @@ public static partial class V087PlayModeChecks
         Check(ui.Expedition.ReturnSummaryView.Visible && ui.Expedition.ReturnSummaryView.Receipt.floor==20,"Second exploration receipt skipped");
         Click(ui.Expedition.ReturnSummaryView.GetComponentsInChildren<Button>().Single(),0);yield return null;
         Check(!MissionReturnSummaryView.AnyVisible,"Queue didn't release controls");
+        var narrated=V055DomainChecks.Fixture(55001);var narrative=narrated.story;
+        Install(ui,narrated);var current=GameSaveService.Current;current.story=narrative;
+        narrative.pendingScene=WorldContent.Story.scenes[0].id;narrative.pendingHero=current.heroes[0].instanceId;
+        var narrativeSnapshot=MissionReturnSummaryRules.Capture(current,new List<string>());
+        MissionReturnSummaryRules.Complete(current,narrativeSnapshot,"tower",1,true);
+        yield return new WaitForSecondsRealtime(.4f);
+        var dialogue=ui.GetComponent<WorldDialogueController>();
+        Check(ui.Expedition.ReturnSummaryView.Visible&&!dialogue.Visible&&narrative.pendingScene!=null,"Narrative occluded the receipt");
+        Check(!dialogue.OpenPending(),"Dialogue shortcut bypassed the mission receipt");
+        Click(ui.Expedition.ReturnSummaryView.GetComponentsInChildren<Button>().Single(),0);
+        yield return new WaitForSecondsRealtime(.4f);
+        Check(dialogue.Visible&&narrative.pendingScene==null,"Narrative didn't resume after Continue");dialogue.Close();
     }
     static void Click(Button button,int pointerId)
     {

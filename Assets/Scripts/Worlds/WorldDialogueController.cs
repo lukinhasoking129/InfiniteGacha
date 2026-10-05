@@ -28,6 +28,7 @@ public sealed partial class WorldDialogueController : MonoBehaviour
         if (owner == null || owner.StartupUI == null) return;
         if(MemorialHallView.OpenView!=null && MemorialHallView.OpenView.Visible)return;
         var save = GameSaveService.Current;
+        if (MissionReturnSummaryRules.Pending(save) != null) { book.SetActive(false); return; }
         bool playing = !owner.StartupUI.Visible && WorldIdentityRules.IsGenerated(save) && !TutorialNavigationRules.Pending(save);
         book.SetActive(playing && owner.NavigationUI.CurrentPage==NexusPage.Nexus && !owner.Expedition.ArenaOpen && modal == null && !owner.Ceremony.Busy);
         if (!playing || owner.Expedition.IsReplayPlayback) return;
@@ -61,7 +62,7 @@ public sealed partial class WorldDialogueController : MonoBehaviour
     }
     public bool OpenPending()
     {
-        if (TutorialNavigationRules.Pending(GameSaveService.Current)) return false;
+        if (TutorialNavigationRules.Pending(GameSaveService.Current) || MissionReturnSummaryRules.Pending(GameSaveService.Current) != null) return false;
         if (!WorldStoryRules.BeginPending(GameSaveService.Current)) return false;
         ShowScene(); return true;
     }
