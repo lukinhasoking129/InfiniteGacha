@@ -1391,3 +1391,39 @@ Estas entradas são **proposta — aguardando aprovação do dono**; não consti
 - **Capturas:** autorização limitada ao Chakram equipado no fluxo Preparar,
   com teste isolado, watchdog e dois workers. Sem retomar benchmark gráfico
   global/soak após a tela azul. Android/iOS [não validado em dispositivo].
+
+## 04/10/2026 — v0.80.0: repetir por moeda e recuperar organização em Preparar
+
+- **Segurança:** checkpoint da v0.79.0 (0bf8ed0), branch própria;
+  InputManager e relatórios/capturas antigos preexistentes não entram no commit.
+  Save schema 46 mantido. Nenhum pacote/caminho artístico protegido alterado.
+- **Política de gasto:** substitui a confirmação universal da v0.65.0 por
+  confirmação apenas para GEMAS. Ouro repete direto após checar disponibilidade.
+  Dois métodos públicos e callbacks das cerimônias compartilham Request;
+  equipamentos continuam somente em ouro. Alternativa descartada: criar outro
+  altar/moeda para completar um caso hipotético fora do escopo.
+- **Causa raiz da regressão de Preparar:** commit 8f4efe5, v0.69.0, mudou
+  PartySubtab de Party para Heroes. TabParty já oculto; CycleDuty, MakeLeader e
+  ShowLeaderSuggestion ficaram em Party sem acesso no caminho usual. Sugestão
+  escrevia em partyMessage, fora da tela de Preparar. Não foi causada pela
+  confirmação de repetição, que é outro fluxo; provas em 0.80.0/DIAGNOSTICO.md.
+- **Correção:** três controles na Preparação restrita à equipe, reaproveitando
+  CycleDuty (sete funções), MakeLeader e LeaderSuggestion. Conselho em modal
+  rolável; seleção por ID sobrevive à reordenação. Não restaura preparação de
+  heróis livres nem libera alteração durante missão/Fora de Controle.
+  Alternativa descartada: reintroduzir a antiga lista misturada de inventário.
+- **Capturas:** autorização limitada a repetir/heróis/itens e aos controles
+  novos. Runner isolado, watchdog, dois workers; não retoma P03/global/soak.
+  Proporções mobile são renderizadas em Windows, [não validado em dispositivo].
+- **Falha revelada pelos novos testes:** WeaponAppearance recursava para seu
+  próprio representante nas famílias Pistol/Chakram. Um sorteio desses itens
+  causava StackOverflowException; a primeira execução V080 preserva a falha no
+  HostChecks. Descrições PT/EN com término explícito e guarda para representante
+  desconhecido corrigem esse caminho, necessário para repetir invocação.
+  Não alteram RNG/rank/status/IDs nem reescrevem saves/replays antigos.
+  Alternativa descartada: excluir essas armas ou usar só seeds sem o erro.
+- **Correções de visibilidade nos mesmos fluxos:** as capturas mostraram
+  Isel/Ajustes sobre “Pular tudo” nos itens, porque NexusCompanionUI verificava
+  só a cerimônia de heróis. O estado compartilhado inclui itens/confirmação;
+  novos testes clicam no botão real com raycast. Falta de ouro aparece no
+  subtítulo do resultado conservado, sem criar confirmação/fechar a cerimônia.

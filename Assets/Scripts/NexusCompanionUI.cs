@@ -103,7 +103,7 @@ public sealed class NexusCompanionUI : MonoBehaviour
     void Update()
     {
         if (owner == null || owner.StartupUI == null) return;
-        bool playing = !owner.StartupUI.Visible && !(owner.Ceremony?.Busy ?? false) && owner.GetComponent<FtueController>()?.ModalVisible != true;
+        bool playing = !owner.StartupUI.Visible && !owner.SummonPresentationBusy && owner.GetComponent<FtueController>()?.ModalVisible != true;
         bool arena = owner.Expedition.ArenaOpen;
         if (arenaLayout != arena || layoutSize.x != Screen.width || layoutSize.y != Screen.height || layoutSafe != Screen.safeArea || layoutTouch != GameInput.TouchMode || layoutPercent != PlayerAccessibility.TouchButtonPercent)
         {

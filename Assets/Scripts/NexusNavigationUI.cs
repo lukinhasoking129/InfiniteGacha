@@ -90,6 +90,7 @@ public sealed partial class NexusNavigationUI : MonoBehaviour
         if (!RequireTutorialPage(destination)) return;
         HideResourceCapacity();
         HideDemandDetails();
+        HidePreparationSuggestion();
         if (dungeonManagement != null) dungeonManagement.Hide();
         if (memorialHall != null && memorialHall.Visible) memorialHall.Hide();
         HideReplayLibrary();
@@ -380,7 +381,9 @@ public sealed partial class NexusNavigationUI : MonoBehaviour
 
     void ShowLeaderSuggestion()
     {
-        partyMessage.text = HeroRelationshipRules.LeaderSuggestion(GameSaveService.Current, party.ActiveTeamIndex);
+        string suggestion = HeroRelationshipRules.LeaderSuggestion(GameSaveService.Current, party.ActiveTeamIndex);
+        if (CurrentPage == NexusPage.Preparation) ShowPreparationSuggestion(suggestion);
+        else partyMessage.text = suggestion;
     }
 
     void SelectDuelist(string heroId)

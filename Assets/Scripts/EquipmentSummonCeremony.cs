@@ -85,6 +85,7 @@ public sealed class EquipmentSummonCeremony : MonoBehaviour
         }
         frame.FocusButton(scroll,best);Canvas.ForceUpdateCanvases();scroll.horizontalNormalizedPosition=0;
     }
+    public void ReportRepeatUnavailable(string message) { if (Busy) frame.Subtitle.text = message; }
     void ShowDetails(EquipmentInstance item)=>details?.ShowFromSummon(item);
     public void Close()
     {details?.Hide();frame?.Close();frame=null;items=null;card=null;repeat=null;}

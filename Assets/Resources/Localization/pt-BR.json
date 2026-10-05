@@ -362,6 +362,14 @@
     {"key":"training78.equipFirst","text":"Equipe uma arma ou escudo antes de treinar seu uso. A espada emprestada só aparece nas missões."},
     {"key":"training78.noCompatible","text":"Nenhuma habilidade compatível para refinar neste foco; as tendências de atributos foram preparadas."},
     {"key":"equipment79.notStorable","text":"{weapon} não cabe no slot de arma guardada. Use armas compactas, como adaga, espada curta, lança curta ou chakram."},
-    {"key":"equipment79.storageHint","text":"Guarde uma peça compacta: adaga, espada curta, lança curta, chakram ou grimório. O porte importa, não o número de mãos usado para atacar."}
+    {"key":"equipment79.storageHint","text":"Guarde uma peça compacta: adaga, espada curta, lança curta, chakram ou grimório. O porte importa, não o número de mãos usado para atacar."},
+    {"key":"prepare80.changeDuty","text":"ALTERAR\nFUNÇÃO"},
+    {"key":"prepare80.makeLeader","text":"DEFINIR\nLÍDER"},
+    {"key":"prepare80.isLeader","text":"LÍDER\nATUAL"},
+    {"key":"prepare80.suggestion","text":"SUGESTÃO\nDO LÍDER"},
+    {"key":"prepare80.suggestionHeading","text":"Conselho do líder • Equipe {team}"},
+    {"key":"prepare80.leaderMark","text":" • LÍDER"},
+    {"key":"summon80.appearance.firearm","text":"O cano reforçado e a empunhadura firme mantêm o mecanismo de disparo alinhado."},
+    {"key":"summon80.appearance.thrown","text":"O disco equilibrado tem borda de corte e abertura central própria para o arremesso."}
   ]
 }

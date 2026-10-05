@@ -8,6 +8,8 @@ public partial class GachaUI
     SummonSpendConfirmation heroSpendConfirmation;
     public SummonTier LastHeroSummonTier { get; private set; }
     public int LastHeroSummonCount { get; private set; }
+    public bool SummonPresentationBusy => (Ceremony?.Busy ?? false) ||
+        (equipmentSummonUI?.Ceremony?.Busy ?? false) || (heroSpendConfirmation?.Busy ?? false);
     void InitializeSummonExperience(Canvas canvas)
     {
         if(canvas==null)return;
@@ -30,8 +32,8 @@ public partial class GachaUI
         int count=LastHeroSummonCount;SummonTier tier=LastHeroSummonTier;
         int cost=tier==SummonTier.Standard?costPerPull*count:tier==SummonTier.Premium?PremiumCost:AdvancedCost;
         string request=GameText.Get("summon.repeat.heroes",GameText.Arg("count",count),GameText.Arg("altar",GameText.Get("summon.repeat.altar."+(int)tier)));
-        heroSpendConfirmation.Show(summonCanvas,request,cost,tier!=SummonTier.Standard,()=>RepeatHeroUnavailable(count,tier,cost),()=>
-        {Ceremony.Close();currency.RefreshFromSave();TryPullTier(count,tier);});
+        heroSpendConfirmation.Request(summonCanvas,request,cost,tier!=SummonTier.Standard,()=>RepeatHeroUnavailable(count,tier,cost),()=>
+        {Ceremony.Close();currency.RefreshFromSave();TryPullTier(count,tier);},message=>Ceremony.ReportRepeatUnavailable(message));
     }
     string RepeatHeroUnavailable(int count,SummonTier tier,int cost)
     {

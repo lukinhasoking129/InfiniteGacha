@@ -32,25 +32,23 @@ public static partial class V065PlayModeChecks
         Check(save.gems==premiumBefore-1000&&ui.LastHeroSummonTier==SummonTier.Premium,"Premium repeat changed altar/cost");ui.Ceremony.Close();
         ui.OnPullTen();Check(ui.Ceremony.Busy&&ui.LastHeroSummonCount==10&&ui.LastHeroSummonTier==SummonTier.Standard,"Common x10 missing");
         ui.Ceremony.SkipAll();yield return null;yield return Capture("Hero-x10");
-        int countBefore=save.totalPulls,goldBefore=save.gold;Click("SummonAgain");yield return null;Click("ConfirmSummon");
+        int countBefore=save.totalPulls,goldBefore=save.gold;Click("SummonAgain");yield return null;
+        Check(GameObject.Find("ConfirmSummon")==null,"Gold hero repeat opened confirmation");
         Check(save.totalPulls==countBefore+10&&save.gold==goldBefore-ui.costPerPull*10,"Common x10 repeat changed cost/quantity");ui.Ceremony.Close();
         ui.SetAltarMode(true);yield return null;yield return Capture("Equipment-Altar");
         Click("PullEquipmentTen",0);Check(equipment.Ceremony.Busy,"Paid equipment did not start ceremony");equipment.Ceremony.SkipAll();yield return null;
         for(int i=0;i<3;i++)
         {
-            string before=Digest(save);int gold=save.gold,total=save.totalEquipmentPulls;
-            Click("SummonAgain",i%2==0?0:-1);yield return null;Check(before==Digest(save),"Item confirm opening changed save");
-            if(i==0){yield return Capture("Item-Repeat-Confirm");Click("CancelSummon");Check(before==Digest(save),"Item cancel spent resources");Click("SummonAgain");yield return null;}
-            Button confirmItem=null;foreach(var b in UnityEngine.Object.FindObjectsOfType<Button>())if(b.name=="ConfirmSummon")confirmItem=b;
-            Click("ConfirmSummon",0);confirmItem.onClick.Invoke();yield return null;
+            int gold=save.gold,total=save.totalEquipmentPulls;
+            Click("SummonAgain",i%2==0?0:-1);yield return null;
+            Check(GameObject.Find("ConfirmSummon")==null,"Gold item repeat opened confirmation");
             Check(save.gold==gold-EquipmentGachaRules.CostPerPull*10&&save.totalEquipmentPulls==total+10&&equipment.LastPullCount==10,"Equipment x10 repeat wrong");
             equipment.Ceremony.SkipAll();yield return null;
         }
         yield return Capture("Item-Repeat-3");int balance=save.gold;save.gold=0;int totalBefore=save.totalEquipmentPulls;
         Click("SummonAgain");yield return null;
-        Button disabled=null;foreach(var b in UnityEngine.Object.FindObjectsOfType<Button>())if(b.name=="ConfirmSummon")disabled=b;
-        Check(disabled!=null&&!disabled.interactable&&save.totalEquipmentPulls==totalBefore,"Insufficient item balance not disabled");
-        Click("CancelSummon");save.gold=balance;equipment.Ceremony.Close();
+        Check(GameObject.Find("ConfirmSummon")==null&&save.totalEquipmentPulls==totalBefore&&equipment.Ceremony.Busy,"Insufficient gold changed item result");
+        save.gold=balance;equipment.Ceremony.Close();
         // Paid results are compared to a direct roll from an identical RNG snapshot.
         var clone=JsonUtility.FromJson<GameSaveData>(JsonUtility.ToJson(save));
         Check(EquipmentGachaRules.Pull(clone,1,out var expected,out _),"Comparison roll failed");

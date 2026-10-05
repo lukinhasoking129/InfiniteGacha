@@ -28,15 +28,15 @@ public sealed partial class NexusNavigationUI
             var size = button.gameObject.AddComponent<LayoutElement>(); size.minHeight = 48; size.flexibleWidth = 1;
             preparationTeams[i] = button;
         }
-        preparationTeamHeading = Label(panel, "PreparationTeamHeading", "", .53f, .68f, .97f, .75f, 15);
+        preparationTeamHeading = Label(panel, "PreparationTeamHeading", "", .53f, .725f, .97f, .75f, 15);
         preparationTeamHeading.resizeTextForBestFit = true;
         preparationTeamHeading.resizeTextMinSize = 12; preparationTeamHeading.resizeTextMaxSize = 15;
-        preparationTeamScroll = RowsScroll(panel, "PreparationTeamRows", .53f, .395f, .97f, .675f, out preparationTeamRows);
+        preparationTeamScroll = RowsScroll(panel, "PreparationTeamRows", .53f, .465f, .97f, .725f, out preparationTeamRows);
         for (int i = 0; i < preparationMemberButtons.Length; i++)
         {
             int slot = i;
             var row = Row(preparationTeamRows, "PreparationMember" + (i + 1));
-            var size = row.GetComponent<LayoutElement>(); size.minHeight = size.preferredHeight = 82;
+            var size = row.GetComponent<LayoutElement>(); size.minHeight = size.preferredHeight = 72;
             var button = Button(row, "SelectPreparationMember" + (i + 1), "", 0, 0, 1, 1, () => SelectPreparationMember(slot));
             preparationMemberButtons[i] = button;
             button.GetComponentInChildren<Text>().gameObject.SetActive(false);
@@ -45,10 +45,11 @@ public sealed partial class NexusNavigationUI
             preparationMemberNames[i].resizeTextMinSize = 12; preparationMemberNames[i].resizeTextMaxSize = 16;
             preparationMemberDuties[i] = Label(button.transform, "Duty", "", .04f, .06f, .96f, .47f, 14);
         }
-        var empty = Rect("PreparationEmptyTeam", panel, .53f, .395f, .97f, .675f);
+        var empty = Rect("PreparationEmptyTeam", panel, .53f, .465f, .97f, .725f);
         preparationEmpty = empty.gameObject;
         empty.gameObject.AddComponent<Image>().color = new Color(.12f, .09f, .055f, 1);
         preparationEmptyText = Label(empty, "EmptyTeamWarning", "", .04f, .08f, .96f, .92f, 17, TextAnchor.MiddleCenter);
+        BuildPreparationLeadership(panel);
     }
 
     void SwitchPreparationTeam(int index)
@@ -96,12 +97,14 @@ public sealed partial class NexusNavigationUI
             row.SetActive(i < preparationMembers.Count);
             if (i >= preparationMembers.Count) continue;
             var hero = preparationMembers[i]; row.name = "PreparationHero_" + hero.instanceId;
-            preparationMemberNames[i].text = GameText.Get("prepare69.hero", GameText.Arg("hero", hero.displayName), GameText.Arg("level", hero.level));
+            preparationMemberNames[i].text = GameText.Get("prepare69.hero", GameText.Arg("hero", hero.displayName), GameText.Arg("level", hero.level)) +
+                (i == 0 ? GameText.Get("prepare80.leaderMark") : "");
             preparationMemberDuties[i].text = GameText.Get("prepare69.duty", GameText.Arg("duty", GameText.Get("roster68.duty." + hero.squadDuty)));
             button.GetComponent<Image>().color = hero.instanceId == preparedHeroId ? new Color(.11f, .38f, .49f, 1) : new Color(.055f, .15f, .23f, 1);
         }
         if (equipmentSelectionPanel.activeSelf && !CanPrepareHero(equipmentSelectionHeroId)) HideEquipmentSelection();
         LayoutRebuilder.ForceRebuildLayoutImmediate(preparationTeamRows);
+        RefreshPreparationLeadership();
     }
 
     void RestPreparationTeam()

@@ -892,7 +892,10 @@ public static class EquipmentGachaRules
             case HeroWeapon.Crossbow: return "O mecanismo de disparo mantém o virote alinhado sob grande tensão.";
             case HeroWeapon.Warhammer: return "A cabeça maciça transfere toda a força para o ponto de impacto.";
             case HeroWeapon.ShortSpear: return "A haste curta cabe junto ao corpo e ainda preserva distância sobre lâminas pequenas.";
-            default: return WeaponAppearance(visual);
+            // New family representatives must terminate here, not recurse into themselves.
+            case HeroWeapon.Pistol: return GameText.GetSource("summon80.appearance.firearm");
+            case HeroWeapon.Chakram: return GameText.GetSource("summon80.appearance.thrown");
+            default: return visual == weapon ? EquipmentTaxonomyRules.WeaponName(weapon) : WeaponAppearance(visual);
         }
     }
 

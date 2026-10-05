@@ -1,0 +1,7 @@
+Succeeded
+Errors: 0
+Warnings: 0
+Bytes: 307123343
+GuardedProcessSeconds: 86.85
+Executable: Builds/InfiniteGacha-v0.80.0-Windows/InfiniteGacha.exe
+Evidence: HostChecks/20261004-230759-InfiniteGachaBuild-BuildWindowsBatch/unity.log

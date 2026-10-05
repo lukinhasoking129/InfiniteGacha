@@ -481,3 +481,16 @@ tela azul. Goldens/replays/save são tratados pelas regras versionadas.
 - [parcial] Ícone legado genérico do Chakram registrado no Backlog; sem
   redesenhar arte/propriedade protegida ou retomar suíte gráfica geral/P03.
 - [pendente] Android/iOS [não validado em dispositivo]; revisão EN humana.
+
+## Adendo v0.80.0 — repetir por moeda e organizar equipe
+
+- [validado] Repetir heróis/itens com ouro sem modal; gemas mostram custo exato
+  antes de cobrar. Cancelar, clique duplo e saldo insuficiente cobertos.
+- [validado] Preparar recupera função manual, líder manual e conselho existente,
+  só da equipe atual. Causa de navegação da v0.69.0 rastreada em Decisions.
+- [validado] Domínio 198, PlayMode headless 214, gráfico 658; 52 capturas reais
+  em quatro tamanhos. Dois integrantes completos e novos controles sem corte.
+- [validado] 64 métodos headless, P02/P21 preservados, save 46 intacto;
+  Windows 0 erros / 0 avisos. Detalhes ../0.80.0/TESTES.md e REVIEW.html.
+- [parcial] Somente o recorte pedido foi capturado, não a UI/arte toda nem P03.
+  EN aguarda revisão humana; Android/iOS [não validado em dispositivo].

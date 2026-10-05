@@ -116,9 +116,9 @@ public sealed class EquipmentSummonUI : MonoBehaviour
     {
         if(LastPullCount<=0)return;
         int count=LastPullCount,cost=count*EquipmentGachaRules.CostPerPull;
-        confirmation.Show(canvas,GameText.Get("summon.repeat.items",GameText.Arg("count",count)),cost,false,
+        confirmation.Request(canvas,GameText.Get("summon.repeat.items",GameText.Arg("count",count)),cost,false,
             ()=>GameSaveService.Current.gold<cost?GameText.Get("summon.repeat.insufficient"):null,
-            ()=>{Ceremony.Close();Pull(count);});
+            ()=>{Ceremony.Close();Pull(count);},message=>{status.text=message;Ceremony.ReportRepeatUnavailable(message);});
     }
 
     void ShowRecent()

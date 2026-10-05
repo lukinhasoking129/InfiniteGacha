@@ -1,4 +1,11 @@
-# Pick Me Up Infinite Gacha — v0.79.0
+# Pick Me Up Infinite Gacha — v0.80.0
+
+v0.80.0 repete invocações de ouro diretamente e confirma só gastos em gemas.
+Preparar restaura Alterar Função, Definir Líder e Sugestão do Líder para a
+equipe selecionada. Save 46; sem mudar sorteios, combate ou arte protegida.
+Estado/testes/capturas em `Docs/0.80.0/`; causa raiz em Docs/Decisions.md.
+Runner: `Tools/ValidateRepeatPreparation.ps1 -FullSuite -CaptureUI -BuildWindows`.
+Não reabre testes gráficos gerais nem certifica dispositivos móveis.
 
 v0.79.0 revisa o porte das 57 entradas de armas (56 armas + Sem arma).
 Chakram e Grimório passam a aceitar ARMA GUARDADA; o slot continua limitado

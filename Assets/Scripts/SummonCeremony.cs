@@ -133,6 +133,7 @@ public sealed partial class SummonCeremony : MonoBehaviour
         heroes=null;cardObject=null;repeat=null;
         Action callback=closed;closed=null;callback?.Invoke();
     }
+    public void ReportRepeatUnavailable(string message) { if (Busy && subtitle != null) subtitle.text = message; }
     void ShowDetails(HeroInstance hero)=>HeroPreviewPanel.Instance?.ShowFromSummon(hero);
     void ReleasePreview()
     { if(preview!=null)PreviewRenderer.Instance?.ReleasePreview(preview);preview=null; }

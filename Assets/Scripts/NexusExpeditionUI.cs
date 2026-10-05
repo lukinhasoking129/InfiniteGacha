@@ -60,9 +60,9 @@ public sealed partial class NexusNavigationUI
         { HeroInstance hero = PreparationHero(); if (hero != null && CanPrepareHero(hero.instanceId)) ui.Expedition.ToggleGrip(hero.instanceId); RefreshPreparation(); });
         gripCaption = gripButton.GetComponentInChildren<Text>();
         Label(panel, "EquipmentHint", "ARMA GUARDADA: somente armas pequenas. Sem bolsa: 1 consumível pequeno. Bolsa de cintura: 3 pequenos ou 1 médio; frascos ainda podem quebrar no manuseio.", 0.03f, 0.005f, 0.48f, 0.085f, 9);
-        trainingStatus = Label(panel, "PreparationStatus", "", 0.53f, 0.075f, 0.97f, 0.165f, 12);
-        preparationFormTeam = Button(panel, "PartySubtab", "", 0.53f, 0.285f, 0.97f, 0.385f, () => Show(NexusPage.Heroes));
-        restButton = Button(panel, "Rest", GameText.Get("prepare69.rest"), 0.53f, 0.175f, 0.97f, 0.275f, RestPreparationTeam);
+        trainingStatus = Label(panel, "PreparationStatus", "", 0.53f, 0.075f, 0.97f, 0.125f, 12);
+        preparationFormTeam = Button(panel, "PartySubtab", "", 0.53f, 0.245f, 0.97f, 0.345f, () => Show(NexusPage.Heroes));
+        restButton = Button(panel, "Rest", GameText.Get("prepare69.rest"), 0.53f, 0.135f, 0.97f, 0.235f, RestPreparationTeam);
         preparationMessage = Label(panel, "PreparationMessage", "", 0.53f, 0.005f, 0.97f, 0.07f, 11, TextAnchor.MiddleCenter);
         BuildEquipmentSelection(canvas);
     }
