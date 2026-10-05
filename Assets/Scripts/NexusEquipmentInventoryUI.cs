@@ -48,10 +48,7 @@ public sealed partial class NexusNavigationUI
 
     void CycleEquipmentSubtype()
     {
-        int count = equipmentCategoryFilter == 1 ? Enum.GetValues(typeof(HeroWeapon)).Length - 1 :
-            equipmentCategoryFilter == 2 ? Enum.GetValues(typeof(HeroArmor)).Length - 1 : 0;
-        if (count <= 0) return;
-        equipmentSubtypeFilter = (equipmentSubtypeFilter + 1) % (count + 1);
+        equipmentSubtypeFilter = EquipmentInventoryFilter.NextSubtype(equipmentCategoryFilter, equipmentSubtypeFilter);
         RefreshEquipmentInventory();
     }
 
@@ -144,20 +141,12 @@ public sealed partial class NexusNavigationUI
 
     bool MatchesEquipmentFilter(EquipmentInstance item)
     {
-        if (item == null) return false;
-        if (equipmentCategoryFilter == 1 && item.kind != EquipmentKind.Weapon) return false;
-        if (equipmentCategoryFilter == 2 && item.kind != EquipmentKind.Armor) return false;
-        if (equipmentSubtypeFilter == 0) return true;
-        return equipmentCategoryFilter == 1 ? (int)item.weapon == equipmentSubtypeFilter :
-            equipmentCategoryFilter == 2 && (int)item.armor == equipmentSubtypeFilter;
+        return EquipmentInventoryFilter.Matches(item, equipmentCategoryFilter, equipmentSubtypeFilter);
     }
 
     string EquipmentSubtypeCaption()
     {
-        if (equipmentSubtypeFilter == 0 || equipmentCategoryFilter == 0) return "TODOS";
-        return equipmentCategoryFilter == 1
-            ? CampaignRules.WeaponName((HeroWeapon)equipmentSubtypeFilter).ToUpperInvariant()
-            : CampaignRules.ArmorName((HeroArmor)equipmentSubtypeFilter).ToUpperInvariant();
+        return EquipmentInventoryFilter.Caption(equipmentCategoryFilter, equipmentSubtypeFilter);
     }
 
     void AddEquipmentInventoryRow(EquipmentInstance item)

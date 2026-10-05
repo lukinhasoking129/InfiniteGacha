@@ -92,7 +92,7 @@ public static class V070PlayModeChecks
         Click(ButtonNamed("TypeFilter"), 0); yield return null;
         var filtered = GameObject.Find("EquipmentRows").GetComponent<ScrollRect>().content;
         Check(filtered.Cast<Transform>().Where(t => t.gameObject.activeSelf).All(t => !t.name.StartsWith("InventoryEquipment_") ||
-            save.equipmentInventory.Find(i => t.name == "InventoryEquipment_" + i.instanceId).weapon == HeroWeapon.Sword), "Existing subtype filter regressed");
+            EquipmentTaxonomyRules.Family(save.equipmentInventory.Find(i => t.name == "InventoryEquipment_" + i.instanceId).weapon) == WeaponFamily.Sword), "Existing subtype filter regressed");
         Capture(ui, "Visible-subtype");
         Click(ButtonNamed("ItemsMaterialsTab"), 0); yield return null;
         int expected = MaterialInventoryProjection.All(save).Count;

@@ -1740,3 +1740,18 @@ Estas entradas são **proposta — aguardando aprovação do dono**; não consti
   nem normalizado. Continuar exigindo checksum e definição idênticos após recarga.
 - **Bot do Salão V082:** após liquidar a morte de teste, confirmar o novo resumo
   pelo botão real antes de abrir Heróis/Salão, evitando ações por trás do modal.
+
+## 05/10/2026 — v0.88.0 / filtro de família
+
+- **Decisão:** filtro de arma usa WeaponFamily da taxonomia existente (11 + Todos),
+  não HeroWeapon (56 + Todos). Seleção é somente estado de UI, não persistido.
+  IDs/enums de itens, sorteios e regras de arma guardada não são alterados.
+- **Armaduras:** existem 22 variantes, portanto o mesmo problema está presente.
+  Usar as 11 ArmorFamily já cadastradas, sem inventar categorias leve/média/pesada
+  que confundiriam material/construção com peso. Detalhes mantêm o modelo específico.
+  Alternativa descartada: conservar 22 opções individuais ou alterar a taxonomia.
+- **Apresentação:** mantém botão de ciclo e ordem da taxonomia; rótulos em tabelas
+  PT-BR/EN existentes. Não criar um segundo catálogo nem mudar a UX de categorias.
+- **Segurança:** executar apenas capturas novas de Itens, com o watchdog do host.
+  Não retomar a suíte gráfica global suspensa. Regressão existente headless,
+  P02/P21 e build usam o guarda sem relaxar os limites de memória.

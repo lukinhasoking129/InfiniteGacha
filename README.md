@@ -1,4 +1,9 @@
-# Pick Me Up Infinite Gacha — v0.87.0
+# Pick Me Up Infinite Gacha — v0.88.0
+
+v0.88.0 agrupa o subtipo de Itens por família: 11 famílias de armas e 11 de
+armaduras, mantendo cada variante nos detalhes. Não modifica regras, IDs ou save.
+Provas e limites em `Docs/0.88.0/CHECKLIST.md`.
+Runner protegido: `Tools/ValidateEquipmentFamilies.ps1 -FullSuite -CaptureUI -BuildWindows`.
 
 v0.87.0 mostra um resumo antes de devolver o controle à base: recompensas
 realmente recebidas, níveis antes/depois e habilidades novas/evoluídas, sem
