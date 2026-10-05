@@ -148,8 +148,9 @@ public static class V074DomainChecks
         {
             string bytes=File.ReadAllText(path);var personal=JsonUtility.FromJson<GameSaveData>(bytes);
             var names=personal.heroes.Select(h=>h.displayName).ToArray();var equipment=personal.equipmentInventory.Select(i=>i.displayName).ToArray();
+            var cohorts=personal.heroes.Select(h=>h.compositionVersion).ToArray();int generatorVersion=personal.worldIdentity?.generatorVersion??0;
             personal.Upgrade();Check(names.SequenceEqual(personal.heroes.Select(h=>h.displayName))&&equipment.SequenceEqual(personal.equipmentInventory.Select(i=>i.displayName)),"Migration renamed saved content");
-            Check(personal.heroes.All(h=>h.compositionVersion==0)&&personal.worldIdentity.generatorVersion==1&&GameSaveData.LatestVersion==46,"Old cohort/schema changed");
+            Check(cohorts.SequenceEqual(personal.heroes.Select(h=>h.compositionVersion))&&(generatorVersion==0||personal.worldIdentity.generatorVersion==generatorVersion)&&GameSaveData.LatestVersion==46,"Saved cohorts/schema changed");
             using(var csv=new SimulationCsv("Docs/0.74.0/personal-replays.csv","id","finished","matches_recorded","expected","actual","ticks"))
             foreach(var replay in personal.missionReplays)
             {

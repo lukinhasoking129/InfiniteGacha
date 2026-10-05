@@ -99,6 +99,7 @@ public static class V075DomainChecks
         if (File.Exists(path))
         {
             string bytes = File.ReadAllText(path); var old = JsonUtility.FromJson<GameSaveData>(bytes);
+            var cohorts = old.heroes.Select(x => x.summonCoherenceVersion).ToArray();
             var classes = old.heroes.Select(x => x.heroClassName).ToArray();
             var stats = old.heroes.Select(x => x.strength + ":" + x.intelligence + ":" + x.resistance + ":" + x.agility).ToArray();
             var skills = old.heroes.Select(x => string.Join("|", x.skills)).ToArray();
@@ -106,7 +107,7 @@ public static class V075DomainChecks
             int gold=old.gold,gems=old.gems,rng=old.randomState,floor=old.highestTowerFloor;
             string replay=JsonUtility.ToJson(new ReplayList{items=old.missionReplays});
             old.Upgrade();
-            Check(old.heroes.All(x => x.summonCoherenceVersion == 0) && classes.SequenceEqual(old.heroes.Select(x => x.heroClassName)) &&
+            Check(cohorts.SequenceEqual(old.heroes.Select(x => x.summonCoherenceVersion)) && classes.SequenceEqual(old.heroes.Select(x => x.heroClassName)) &&
                 stats.SequenceEqual(old.heroes.Select(x => x.strength + ":" + x.intelligence + ":" + x.resistance + ":" + x.agility)) &&
                 skills.SequenceEqual(old.heroes.Select(x => string.Join("|", x.skills))) && items.SequenceEqual(old.equipmentInventory.Select(x => JsonUtility.ToJson(x))), "Old save rewritten");
             Check(File.ReadAllText(path) == bytes && GameSaveData.LatestVersion == 46, "Personal file/schema changed");

@@ -80,7 +80,7 @@ public static partial class V086PlayModeChecks
             if (!ui.Expedition.SimulationPaused) ui.Expedition.TogglePause();
             yield return null; yield return null;
             Check(ui.Expedition.ArenaOpen && ui.Expedition.Run.enemies.All(e => e.enemyArchetype == kind), "View shows wrong enemies");
-            Check(ui.Expedition.Run.enemyFactionName == WorldEncounterRules.MissionThreat(ui.Expedition.Run), "View briefing mismatch");
+            Check(ui.Expedition.Run.enemyFactionName == WorldEncounterRules.MissionThreat(ui.Expedition.Run), "View briefing mismatch: seed=" + seed + ", version=" + ui.Expedition.Run.worldEncounterVersion + ", actual=" + ui.Expedition.Run.enemyFactionName + ", expected=" + WorldEncounterRules.MissionThreat(ui.Expedition.Run));
             Capture(ui, kind + "-combate");
             ui.GetComponent<ExpeditionArenaView>().Close(); save.activeMission = null; save.activeMissionReplay = null;
         }

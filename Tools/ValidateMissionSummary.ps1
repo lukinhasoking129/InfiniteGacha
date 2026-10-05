@@ -37,9 +37,11 @@ if($BuildWindows){
     Invoke-SummaryCheck 'V056DomainChecks.RunBatch' $true
     Invoke-SummaryCheck 'InfiniteGachaBuild.BuildWindowsBatch' ([bool]$NoGraphicsBuild)
 }
+$summaryIndex=0
 foreach($summaryMethod in $summaryPlan){
+    $summaryIndex++
     if($summaryResults.Exists([Predicate[object]]{param($entry) $entry.Method -eq $summaryMethod -and $entry.Status -eq 'PASS'})){continue}
-    Write-Output ("[{0}/{1}] {2}" -f ($summaryResults.Count+1),$summaryPlan.Count,$summaryMethod)
+    Write-Output ("[{0}/{1}] {2}" -f $summaryIndex,$summaryPlan.Count,$summaryMethod)
     Invoke-SummaryCheck $summaryMethod $true
 }
 if(@($summaryResults | Where-Object Status -ne 'PASS').Count){throw "Validation has failures; see $summaryReport"}

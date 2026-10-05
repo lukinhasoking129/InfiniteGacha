@@ -11,9 +11,17 @@ public static class V086DomainChecks
     static void Check(bool ok, string why) { checks++; if (!ok) throw new InvalidOperationException(why); }
     public static GameSaveData Fixture(int seed)
     {
-        var save = V055DomainChecks.Fixture(seed);
-        save.saveVersion = GameSaveData.LatestVersion;
+        // Match production order: identity before FTUE freezes starter floors.
+        // V055's legacy fixture has already snapshotted floors in the old world;
+        // overwriting its identity tests migration, not a newly created account.
+        var save = new GameSaveData { worldSeed = seed, randomState = seed, gold = 1000, gems = 0,
+            saveVersion = GameSaveData.LatestVersion };
+        WorldGenerationRules.UpgradeSave(save);
         WorldIdentityRules.InitializeNew(save, true, true);
+        NexusBaseRules.InitializeNewLayout(save); TutorialRules.InitializeNewSave(save);
+        WorldIdentityRules.ResolveProcedural(save, TutorialRules.Hero(save));
+        FtueRules.InitializeNew(save); save.ftue.skipped = true;
+        TutorialRules.Hero(save).appearance = HeroIdentityRules.AppearanceFor(TutorialRules.Hero(save));
         return save;
     }
     public static List<HeroInstance> Party(GameSaveData save) => new List<HeroInstance> { TutorialRules.Hero(save) };
@@ -58,9 +66,9 @@ public static class V086DomainChecks
                 var record = TowerRules.Record(save, floor, true);
                 string frozen = JsonUtility.ToJson(record);
                 var run = MissionSimulation.Create(Party(save), record.seed, floor, save);
-                Check(run.enemies.Count > 0 && run.worldEncounterVersion == 1, "Unbound/empty actual encounter");
+                Check(run.enemies.Count > 0 && run.worldEncounterVersion == 1, "Unbound/empty actual encounter: seed=" + seed + ", floor=" + floor + ", enemies=" + run.enemies.Count + ", runVersion=" + run.worldEncounterVersion + ", floorVersion=" + record.worldEncounterVersion);
                 Check(run.enemies.All(e => e.enemyArchetype == record.enemyArchetype), "Actual enemies differ from floor");
-                Check(run.enemyFactionName == WorldEncounterRules.MissionThreat(run), "Briefing does not match encounter");
+                Check(run.enemyFactionName == WorldEncounterRules.MissionThreat(run), "Briefing does not match encounter: seed=" + seed + ", floor=" + floor + ", actual=" + run.enemyFactionName + ", expected=" + WorldEncounterRules.MissionThreat(run));
                 total += run.enemies.Count; int n = run.enemies.Count(e => e.enemyArchetype == primary); matching += n;
                 TowerRules.EnsureDefinition(save, record);
                 Check(JsonUtility.ToJson(record) == frozen, "Known floor rewritten");

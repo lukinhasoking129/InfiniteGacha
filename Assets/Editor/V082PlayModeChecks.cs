@@ -77,6 +77,9 @@ public static class V082PlayModeChecks
         var dead = s.heroes[1]; var deadIds = V082DomainChecks.Gear(dead);
         var run = V057DomainChecks.Run(s); MortalityRules.MarkDead(run, run.heroes.Find(u => u.id == dead.instanceId), HeroDeathCause.Hemorrhage);
         run.phase = MissionPhase.Victory; Check(CampaignRules.SettleMission(s, out _), "Test death did not settle");
+        ui.Expedition.ShowMissionReturn();
+        Check(ui.Expedition.ReturnSummaryView.Visible && MissionReturnSummaryRules.Pending(s).heroes.Any(h => h.died), "Death receipt absent");
+        Click(ui.Expedition.ReturnSummaryView.GetComponentsInChildren<Button>().Single(b => b.name == "ContinueMissionReturn"));
         ui.inventory.NotifyProgressChanged(); ui.NavigationUI.Show(NexusPage.Heroes); yield return null; yield return null;
         Check(GameObject.Find("Hero_" + dead.instanceId) == null && s.heroes.Contains(dead), "Dead hero exposed/deleted");
         var record = MemorialRules.Find(s, dead.instanceId);

@@ -1,5 +1,6 @@
 using System;
 using System.IO;
+using System.Reflection;
 using UnityEditor;
 using UnityEngine;
 using UnityEngine.UI;
@@ -50,11 +51,13 @@ public static class V085DomainChecks
             // This is EditMode: ordinary MonoBehaviours do not receive the
             // play-mode OnDisable callback. Exercise it explicitly here;
             // V0861PlayModeChecks verifies the automatic lifecycle separately.
-            a.SendMessage("OnDisable", SendMessageOptions.RequireReceiver);
+            var disable = typeof(UiPopupLayer).GetMethod("OnDisable", BindingFlags.Instance | BindingFlags.NonPublic);
+            Check(disable != null, "Missing popup lifecycle callback");
+            disable.Invoke(layer, null);
             for (int i = 0; i < 500; i++)
             {
                 UiPopupLayer.Show(a); Check(layer.Overlay.sortingOrder == 1000, "Native reopen ratchets");
-                a.SetActive(false); a.SendMessage("OnDisable", SendMessageOptions.RequireReceiver);
+                a.SetActive(false); disable.Invoke(layer, null);
             }
             Check(a.transform.childCount == 1, "Backdrop duplicated on reopen");
             Check(sourceCanvas.sortingOrder == 940 && hiddenCanvas.sortingOrder == 32000, "Source layer was mutated");

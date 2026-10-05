@@ -62,7 +62,7 @@ public static class V087DomainChecks
                 int paid = save.gold;
                 Check(MissionReturnSummaryRules.Acknowledge(save, receipt) && !MissionReturnSummaryRules.Acknowledge(save, receipt) && save.gold == paid, "Continue pays twice");
             }
-            Diff(); Dungeons(); Legacy();
+            Diff(); Dungeons(); Defeat(); Legacy();
             Directory.CreateDirectory("Docs/0.87.0"); File.WriteAllText("Docs/0.87.0/summary-domain.txt", "PASS " + checks + "\nTower/daily/weekly/active+delegated exploration, skill/level/no-news, reload, receipt idempotency and RNG.\n");
             Debug.Log("V087_DOMAIN_PASS " + checks); EditorApplication.Exit(0);
         }
@@ -107,12 +107,29 @@ public static class V087DomainChecks
     }
     static void Legacy()
     {
+        // Self-contained previous envelope: no dependency on a personal campaign in CI.
+        var fixture = Fixture("empty"); fixture.activeMission = null;
+        string previous = JsonUtility.ToJson(fixture).Replace("\"missionReturnSummaries\":[],", "")
+            .Replace("\"missionReturnSummaries\":null,", "");
+        Check(!previous.Contains("missionReturnSummaries"), "Previous envelope still contains the new field");
+        VerifyLegacy(previous);
         string path = Path.Combine(Application.persistentDataPath, "infinite_gacha_save.json");
-        if (!File.Exists(path)) throw new InvalidOperationException("Previous save migration fixture unavailable");
-        var old = JsonUtility.FromJson<GameSaveData>(File.ReadAllText(path));
+        if (File.Exists(path)) VerifyLegacy(File.ReadAllText(path)); // Read-only extra check on this host.
+    }
+    static void VerifyLegacy(string json)
+    {
+        var old = JsonUtility.FromJson<GameSaveData>(json);
         int gold = old.gold, gems = old.gems, heroes = old.heroes.Count, gear = old.equipmentInventory.Count, replays = old.missionReplays.Count;
         old.Upgrade(); Check(old.gold == gold && old.gems == gems && old.heroes.Count == heroes && old.equipmentInventory.Count == gear && old.missionReplays.Count == replays,
             "Previous v46 campaign progress changed");
         Check(MissionReturnSummaryRules.Pending(old) == null && old.saveVersion == 46, "Legacy invented a return or bumped format");
+    }
+    static void Defeat()
+    {
+        var save = Fixture("empty"); var run = save.activeMission;
+        run.phase = MissionPhase.Defeat; run.heroes[0].dead = true; run.heroes[0].hp = 0;
+        Check(CampaignRules.SettleMission(save, out _), "Defeat did not settle");
+        var receipt = MissionReturnSummaryRules.Pending(save);
+        Check(!receipt.victory && receipt.heroes.Any(h => h.died), "Defeat/permanent death missing from summary");
     }
 }
