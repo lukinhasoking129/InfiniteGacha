@@ -1672,3 +1672,8 @@ Estas entradas são **proposta — aguardando aprovação do dono**; não consti
   permitindo testes sem GPU com o guarda habitual. Capturas/suíte gráfica
   continuam suspensas conforme a orientação anterior; não certificar visual
   ou dispositivos. Resultado definitivo/limitações em Docs/0.86.1/CHECKLIST.md.
+- **Fecho parcial:** hotfix nativo PASS 818, detalhes reais PlayMode PASS 61,
+  505 principais e golden P02 aprovados. Suíte 25/78 aprovada antes do guarda;
+  fixture EditMode corrigida/novo lifecycle de 500 ciclos aguardam reteste,
+  V054 interrompido e build bloqueado no preflight. Save/backup/golden intactos.
+  Não relaxar limites por haver um marcador PASS em processo interrompido.

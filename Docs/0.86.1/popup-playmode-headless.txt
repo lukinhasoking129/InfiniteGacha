@@ -1,0 +1,3 @@
+PASS 61
+Weapon/armor/hero, P24 ceremonies, nested equipment confirmation, capacity and settings; actual raycasts.
+Captures: not requested

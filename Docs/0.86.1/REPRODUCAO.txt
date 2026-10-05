@@ -1,0 +1,15 @@
+EXCERTO DO LOG ANTERIOR AO HOTFIX (não é captura de tela)
+Fonte: HostChecks/20261005-162638-V085DomainChecks-RunBatch/unity.log
+Resultado do processo: exit 1.
+
+MissingComponentException: There is no 'Canvas' attached to the "WeaponDetails" game object, but a script is trying to access it.
+You probably need to add a Canvas to the game object "WeaponDetails". Or your script needs to check if the component is attached before using it.
+  at (wrapper managed-to-native) UnityEngine.Canvas.set_overrideSorting(UnityEngine.Canvas,bool)
+  at UiPopupLayer.Configure () in Assets/Scripts/UiPopupLayer.cs:37
+  at UiPopupLayer.Install (UnityEngine.GameObject root) in Assets/Scripts/UiPopupLayer.cs:21
+  at V085DomainChecks.RunBatch () in Assets/Editor/V085DomainChecks.cs:28
+
+O teste usa WeaponDetails; a mesma instalação é chamada em EquipmentDetails.
+O erro foi reproduzido antes de substituir ?? por == null.
+Depois: V0861_DOMAIN_PASS 818 e V085_PLAY_PASS (61 verificações).
+Resultados/limites completos em TESTES.md; não declara suíte integral/build/captura aprovados.

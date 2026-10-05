@@ -6,18 +6,34 @@
 - [validado] Canvas criado/reutilizado com checagem de UnityEngine.Object;
   ativos/inativos, 200 reaberturas e instalação repetida: PASS 818.
 - [validado] Compilação gerenciada inicial runtime/Editor, sem erros/avisos.
-- [parcial] Suíte headless completa solicitada; execução em andamento.
-- [pendente] Build Windows e gate zero erros/avisos desta versão.
+- [validado] PlayMode real v085 PASS 61: arma, armadura, herói, confirmação
+  aninhada, Configurações, capacidade e detalhes nas duas cerimônias; raycasts
+  de mouse/toque simulado. Executado após corrigir a fonte de produção.
+- [validado] 505 verificações principais; P02 com cinco andares/replays
+  e hashes finais/trilha tática idênticos. C# runtime/Editor compilados no
+  Unity durante os runners, nenhuma ocorrência de error CS/warning CS.
+- [parcial] Suíte completa: 25 métodos aprovados de 78 planejados.
+  V085DomainChecks revelou premissa inválida de lifecycle em EditMode;
+  fixture corrigida, mas reteste e novo ciclo automático de 500 reaberturas
+  bloqueados no preflight por memória. Não declarar esse teste aprovado.
+- [pendente] V054 interrompido pelo guarda (exit 125); mais 51 métodos
+  não iniciados. Não contar seu marcador PASS no log como aprovação do runner.
+- [pendente] Build Windows/zero erros e avisos: preflight bloqueou a execução.
 - [pendente] Capturas e aceite visual (orientação anterior de suspensão
   gráfica mantida). Android/iOS [não validado em dispositivo].
 - [validado] Save schema 46, RNG, regras, arte e dependências não modificados.
-  Hashes finais do save/backup serão conferidos no fecho; PRESERVACAO.md.
+  Hashes finais de save/backup/golden idênticos; PRESERVACAO.md.
+
+Código salvo no commit 42e4543. Resultados finais em TESTES.md;
+Regression-20261005-162957/result.json preserva inclusive falha/stop.
 
 ## Riscos
 
 Um teste sem GPU prova comportamento nativo e caminhos de UI/input, não
 aparência final, taxa de quadros ou dispositivo. Alterações preexistentes
 de InputManager/capturas históricas permanecem fora do commit deste hotfix.
+O conjunto completo e o novo teste de lifecycle ainda precisam de execução;
+não há player novo certificado. Última leitura do host: 87% comprometido.
 
 ## Como testar em cinco passos
 

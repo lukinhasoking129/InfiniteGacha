@@ -32,7 +32,12 @@
 Reprodução anterior: V085DomainChecks exit 1, Canvas ausente em Configure:37.
 Compilação gerenciada inicial runtime/Editor aprovada. Hotfix: teste nativo
 PASS 818, dois casos fake null reproduzidos e 200 reaberturas.
-Suíte completa em andamento; resultados finais em Docs/0.86.1/TESTES.md.
+PlayMode real v085 PASS 61 e 505 checks principais/P02 aprovados. Suíte
+parcial: 25/78 métodos aprovados; uma premissa do teste EditMode corrigida
+aguarda reteste, V054 foi interrompido pelo guarda e 51 métodos não iniciados.
+Novo teste automático de 500 ciclos preparado, ainda não executado.
+Preflight de build bloqueado por memória; nenhum player novo certificado.
+Resultados finais/limites em Docs/0.86.1/TESTES.md. Save/backup/golden intactos.
 Não há captura nova enquanto a orientação de suspensão gráfica permanece.
 Build/aceite visual/dispositivos não são presumidos pelo teste sem GPU.
 Nenhum asset/pacote novo. Android/iOS [não validado em dispositivo].

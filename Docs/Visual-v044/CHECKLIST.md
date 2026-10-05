@@ -6,8 +6,11 @@
   causa fake null + `??`, corrigida na instalação compartilhada.
 - [validado] 818 checks nativos, dois casos fake null/duas exceções antigas
   reproduzidas, 200 reaberturas sem duplicar Canvas/raycaster/fundo.
-- [parcial] Suíte/build atuais em verificação; consultar ../0.86.1/CHECKLIST.md
-  para o resultado definitivo. Save 46 e arte protegida não foram modificados.
+- [validado] PlayMode real PASS 61, 505 checks principais e P02 preservados;
+  save/backup/golden intactos. Nenhuma arte protegida alterada.
+- [parcial] 25/78 métodos aprovados; reteste da fixture EditMode corrigida
+  e novo teste de 500 ciclos ainda pendentes. Guarda interrompeu V054;
+  build bloqueado no preflight. Resultado definitivo: ../0.86.1/CHECKLIST.md.
 - [pendente] Capturas/aceite gráfico permanecem suspensos; Android/iOS
   [não validado em dispositivo]. Não confundir testes sem GPU com imagem real.
 
