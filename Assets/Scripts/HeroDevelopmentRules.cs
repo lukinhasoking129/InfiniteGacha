@@ -26,6 +26,9 @@ public static class HeroDevelopmentRules
     public static string ApplyTraining(HeroInstance hero, TrainingFocus focus, int intensity, int seed)
     {
         if (hero == null) return "Treino indisponível.";
+        if (!Enum.IsDefined(typeof(TrainingFocus), focus)) return "Treino indisponível.";
+        if (focus == TrainingFocus.WeaponUse && !TrainingEffectRules.HasEquipment(hero))
+            return GameText.GetSource("training78.equipFirst");
         Ensure(hero);
         intensity = Math.Max(1, Math.Min(10, intensity));
         bool repeated = hero.trainingSessions > 0 && hero.lastTrainingFocus == focus;
@@ -73,16 +76,21 @@ public static class HeroDevelopmentRules
             }
         }
 
-        HeroWeapon practiced = focus == TrainingFocus.Defense && hero.offHandWeapon == HeroWeapon.Shield
-            ? HeroWeapon.Shield : hero.weapon == HeroWeapon.None ? HeroWeapon.Sword : hero.weapon;
-        string development;
-        RecordPractice(hero, practiced, 2 + intensity, true, seed, out development);
-        if (hero.offHandWeapon == HeroWeapon.Shield && practiced != HeroWeapon.Shield)
+        string development = "";
+        if (focus == TrainingFocus.WeaponUse)
         {
-            string shieldDevelopment;
-            RecordPractice(hero, HeroWeapon.Shield, 1 + intensity / 2, true, unchecked(seed ^ 0x51E1D), out shieldDevelopment);
-            if (!string.IsNullOrEmpty(shieldDevelopment)) development = Join(development, shieldDevelopment);
+            RecordPractice(hero, hero.weapon, 2 + intensity, true, seed, out development);
+            if (hero.offHandWeapon != HeroWeapon.None && hero.offHandWeapon != hero.weapon)
+            {
+                string offHandDevelopment;
+                RecordPractice(hero, hero.offHandWeapon, 1 + intensity / 2, true,
+                    unchecked(seed ^ 0x51E1D), out offHandDevelopment);
+                development = Join(development, offHandDevelopment);
+            }
         }
+        else if (focus == TrainingFocus.Defense &&
+            (hero.weapon == HeroWeapon.Shield || hero.offHandWeapon == HeroWeapon.Shield))
+            RecordPractice(hero, HeroWeapon.Shield, 2 + intensity, true, seed, out development, focus);
         return "Tendência de crescimento preparada: " + FocusBiasText(focus) + "." + drawback +
             (string.IsNullOrEmpty(development) ? "" : " " + development);
     }
@@ -295,7 +303,8 @@ public static class HeroDevelopmentRules
         return state == null ? 0 : state.practice;
     }
 
-    static void RecordPractice(HeroInstance hero, HeroWeapon weapon, int amount, bool training, int seed, out string message)
+    static void RecordPractice(HeroInstance hero, HeroWeapon weapon, int amount, bool training, int seed, out string message,
+        TrainingFocus focus = TrainingFocus.WeaponUse)
     {
         message = "";
         if (hero == null || weapon == HeroWeapon.None || amount <= 0) return;
@@ -318,7 +327,7 @@ public static class HeroDevelopmentRules
         if (string.IsNullOrEmpty(ability) || HeroSkillRules.HasLearnedAbility(hero, ability))
         {
             string combined;
-            if (HeroSkillRules.TryCombineCompatibleSkills(hero, out combined)) message = combined;
+            if (TryCombinePractice(hero, training, focus, out combined)) message = combined;
             return;
         }
         if (state.practice < ProficiencyThreshold) return;
@@ -329,8 +338,12 @@ public static class HeroDevelopmentRules
             "Desenvolvida pelo uso contínuo de " + CampaignRules.WeaponName(weapon).ToLowerInvariant() + ".");
         message = hero.displayName + " desenvolveu " + ability + ".";
         string merge;
-        if (HeroSkillRules.TryCombineCompatibleSkills(hero, out merge)) message = Join(message, merge);
+        if (TryCombinePractice(hero, training, focus, out merge)) message = Join(message, merge);
     }
+
+    static bool TryCombinePractice(HeroInstance hero, bool training, TrainingFocus focus, out string message) =>
+        training ? TrainingEffectRules.TryCombine(hero, focus, out message) :
+            HeroSkillRules.TryCombineCompatibleSkills(hero, out message);
 
     static string ProficiencyName(HeroWeapon weapon)
     {
@@ -385,8 +398,9 @@ public static class HeroDevelopmentRules
 
     static void ApplyWeaponGrowthBias(HeroInstance hero, int bias, int intensity)
     {
-        HeroWeapon weapon = hero.weapon == HeroWeapon.None ? HeroWeapon.Sword : hero.weapon;
+        HeroWeapon weapon = hero.weapon == HeroWeapon.None ? hero.offHandWeapon : hero.weapon;
         WeaponFamily family = EquipmentTaxonomyRules.Family(weapon);
+        if (family == WeaponFamily.None) return;
         if (family == WeaponFamily.Staff)
         {
             hero.growthBiasIntelligence = ClampBias(hero.growthBiasIntelligence + bias);

@@ -6,19 +6,21 @@ using System.Globalization;
 /// Effects + equipment + cadence, not recursive display-name concatenation.
 public static class ComposedSkillRules
 {
-    public static bool TryCombine(HeroInstance hero, out string message)
+    public static bool TryCombine(HeroInstance hero, out string message, Predicate<HeroSkillInstance> eligible = null,
+        Func<HeroSkillInstance, HashSet<string>> trainingTags = null)
     {
         message="";
-        var skills=hero.abilities.Where(s=>s!=null).OrderBy(s=>s.skillId,StringComparer.Ordinal).ToArray();
+        var skills=hero.abilities.Where(s=>s!=null&&(eligible==null||eligible(s))).OrderBy(s=>s.skillId,StringComparer.Ordinal).ToArray();
         for(int i=0;i<skills.Length;i++)for(int j=i+1;j<skills.Length;j++)
         {
-            var a=skills[i];var b=skills[j];var ta=SkillCombinationRules.Tags(a);var tb=SkillCombinationRules.Tags(b);
+            var a=skills[i];var b=skills[j];var ta=trainingTags==null?SkillCombinationRules.Tags(a):trainingTags(a);var tb=trainingTags==null?SkillCombinationRules.Tags(b):trainingTags(b);
             if(a.fusionDepth>=3||b.fusionDepth>=3||!Compatible(ta,tb))continue;
             var left=Leaves(a);var right=Leaves(b);if(left.Overlaps(right))continue;
             left.UnionWith(right);string signature=string.Join("|",left);
             if(hero.abilities.Exists(s=>s!=null&&s.fusionSignature==signature))continue;
             var effect=Generate(hero.visualSeed,signature,ta.Concat(tb).Distinct().OrderBy(t=>t,StringComparer.Ordinal).ToArray(),a.activeCombat||b.activeCombat);
             if(effect==null)continue;string name=Name(effect);
+            if(eligible!=null&&!eligible(new HeroSkillInstance{displayName=name,composition=effect}))continue;
             if(hero.abilities.Exists(s=>s!=null&&string.Equals(s.displayName,name,StringComparison.OrdinalIgnoreCase)))continue;
             var result=HeroSkillRules.FuseAbilities(hero,a,b,name,CompositionContent.Text("skill.combined"),
                 a.displayName+" + "+b.displayName,"","",Math.Max(a.fusionDepth,b.fusionDepth)+1,signature);
@@ -70,6 +72,7 @@ public static class ComposedSkillRules
             if(t=="shield"&&f!=WeaponFamily.Shield&&offhand!=HeroWeapon.Shield)return false;
             if(t=="sword"&&f!=WeaponFamily.Sword||t=="spear"&&f!=WeaponFamily.Polearm||t=="dagger"&&f!=WeaponFamily.Dagger||t=="axe"&&f!=WeaponFamily.Axe||t=="impact"&&f!=WeaponFamily.Impact||t=="staff"&&f!=WeaponFamily.Staff)return false;
             if(t=="ranged"&&f!=WeaponFamily.Bow&&f!=WeaponFamily.Crossbow&&f!=WeaponFamily.Firearm&&f!=WeaponFamily.Thrown)return false;
+            if(t=="firearm"&&f!=WeaponFamily.Firearm||t=="thrown"&&f!=WeaponFamily.Thrown)return false;
         }
         return true;
     }

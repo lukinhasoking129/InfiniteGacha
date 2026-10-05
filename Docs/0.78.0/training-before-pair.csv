@@ -1,0 +1,9 @@
+stage,focus,cohort,sessions,heroes,weaponPracticeHeroes,weaponSkillsAdvanced,mentalSkillsAdvanced,mobilitySkillsAdvanced,guardSkillsAdvanced,fusions
+before,Attack,legacy,256,512,512,71,26,267,0,512
+before,Attack,current,256,512,0,0,0,0,0,0
+before,Defense,legacy,256,512,512,312,28,37,2,0
+before,Defense,current,256,512,512,312,28,37,2,0
+before,Agility,legacy,256,512,512,71,26,267,0,512
+before,Agility,current,256,512,512,71,26,267,0,512
+before,WeaponUse,legacy,256,512,512,71,26,267,0,512
+before,WeaponUse,current,256,512,512,71,26,267,0,512

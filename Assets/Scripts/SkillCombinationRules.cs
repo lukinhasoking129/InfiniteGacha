@@ -34,22 +34,25 @@ public static class SkillCombinationRules
 
     public static IReadOnlyList<SkillCombinationRecipe> All => recipes;
 
-    public static bool TryCombineAll(HeroInstance hero, out string message)
+    public static bool TryCombineAll(HeroInstance hero, out string message, Predicate<HeroSkillInstance> eligible = null,
+        Func<HeroSkillInstance, HashSet<string>> trainingTags = null)
     {
         message = "";
         if (hero == null || hero.abilities == null || hero.abilities.Count < 2) return false;
-        if (hero.compositionVersion > 0) return ComposedSkillRules.TryCombine(hero,out message);
+        if (hero.compositionVersion > 0) return ComposedSkillRules.TryCombine(hero,out message,eligible,trainingTags);
         foreach (SkillCombinationRecipe recipe in recipes)
         {
-            HeroSkillInstance first = FindTagged(hero, recipe.firstTag);
-            HeroSkillInstance second = FindTagged(hero, recipe.secondTag, first);
-            if (first == null || second == null || !CanFuse(first, second)) continue;
+            HeroSkillInstance first = FindTagged(hero, recipe.firstTag, eligible: eligible, trainingTags: trainingTags);
+            HeroSkillInstance second = FindTagged(hero, recipe.secondTag, first, eligible, trainingTags);
+            if (first == null || second == null || !CanFuse(first, second, trainingTags)) continue;
             // A recipe whose output is already one of its sources is a no-op,
             // not an assimilation. Removing and recreating it hid unrelated
             // skills behind the same visible name.
             if (SameName(recipe.resultName, first.displayName) || SameName(recipe.resultName, second.displayName)) continue;
             string signature = CombinedSignature(first, second);
             if (HasSignature(hero, signature)) continue;
+            if (eligible != null && !eligible(new HeroSkillInstance { displayName = recipe.resultName,
+                assimilatedAbilityNames = new List<string> { first.displayName, second.displayName } })) continue;
             HeroSkillInstance result = HeroSkillRules.FuseAbilities(hero, first, second, recipe.resultName,
                 recipe.category, first.displayName + " + " + second.displayName,
                 "Desenvolvida ao integrar duas disciplinas compatíveis; as habilidades de origem foram assimiladas.",
@@ -59,23 +62,27 @@ public static class SkillCombinationRules
             GameEventBus.Publish(new SkillCombined(hero.instanceId,result.skillId));
             return true;
         }
-        return TryProceduralFusion(hero, out message);
+        return TryProceduralFusion(hero, out message, eligible, trainingTags);
     }
 
-    static bool TryProceduralFusion(HeroInstance hero, out string message)
+    static bool TryProceduralFusion(HeroInstance hero, out string message, Predicate<HeroSkillInstance> eligible,
+        Func<HeroSkillInstance, HashSet<string>> trainingTags)
     {
         message = "";
-        var candidates = new List<HeroSkillInstance>(hero.abilities);
+        var candidates = eligible == null ? new List<HeroSkillInstance>(hero.abilities) : hero.abilities.FindAll(eligible);
         candidates.Sort((a, b) => string.Compare(a == null ? "" : a.skillId, b == null ? "" : b.skillId, StringComparison.Ordinal));
         for (int i = 0; i < candidates.Count; i++) for (int j = i + 1; j < candidates.Count; j++)
         {
             HeroSkillInstance first = candidates[i], second = candidates[j];
-            if (!CanFuse(first, second) || IsCoveredByNamedRecipe(first, second) || !Compatible(Tags(first), Tags(second))) continue;
+            if (!CanFuse(first, second, trainingTags) || IsCoveredByNamedRecipe(first, second, trainingTags) ||
+                !Compatible(SelectedTags(first, trainingTags), SelectedTags(second, trainingTags))) continue;
             string signature = CombinedSignature(first, second);
             if (HasSignature(hero, signature)) continue;
             int hash = StableHash(signature);
             string[] forms = { "Convergência", "Arte", "Postura", "Ressonância", "Disciplina", "Instinto", "Técnica" };
             string name = forms[Positive(hash) % forms.Length] + " de " + CompactConcept(first.displayName) + " e " + CompactConcept(second.displayName);
+            if (eligible != null && !eligible(new HeroSkillInstance { displayName = name,
+                assimilatedAbilityNames = new List<string> { first.displayName, second.displayName } })) continue;
             string description = BuildDescription(first, second);
             HeroSkillInstance result = HeroSkillRules.FuseAbilities(hero, first, second, name, "Combinação procedimental",
                 first.displayName + " + " + second.displayName,
@@ -90,9 +97,10 @@ public static class SkillCombinationRules
         return false;
     }
 
-    static bool IsCoveredByNamedRecipe(HeroSkillInstance first, HeroSkillInstance second)
+    static bool IsCoveredByNamedRecipe(HeroSkillInstance first, HeroSkillInstance second,
+        Func<HeroSkillInstance, HashSet<string>> trainingTags = null)
     {
-        HashSet<string> firstTags = Tags(first), secondTags = Tags(second);
+        HashSet<string> firstTags = SelectedTags(first, trainingTags), secondTags = SelectedTags(second, trainingTags);
         foreach (SkillCombinationRecipe recipe in recipes)
         {
             bool firstIsResult = SameName(first.displayName, recipe.resultName);
@@ -103,11 +111,12 @@ public static class SkillCombinationRules
         return false;
     }
 
-    static bool CanFuse(HeroSkillInstance first, HeroSkillInstance second)
+    static bool CanFuse(HeroSkillInstance first, HeroSkillInstance second,
+        Func<HeroSkillInstance, HashSet<string>> trainingTags = null)
     {
         return first != null && second != null && first != second &&
             first.fusionDepth < MaximumFusionDepth && second.fusionDepth < MaximumFusionDepth &&
-            !Opposed(Tags(first), Tags(second));
+            !Opposed(SelectedTags(first, trainingTags), SelectedTags(second, trainingTags));
     }
 
     internal static bool Compatible(HashSet<string> first, HashSet<string> second)
@@ -157,10 +166,11 @@ public static class SkillCombinationRules
         return "Nenhuma combinação sinérgica disponível; habilidades opostas não podem ser fundidas.";
     }
 
-    static HeroSkillInstance FindTagged(HeroInstance hero, string tag, HeroSkillInstance except = null)
+    static HeroSkillInstance FindTagged(HeroInstance hero, string tag, HeroSkillInstance except = null,
+        Predicate<HeroSkillInstance> eligible = null, Func<HeroSkillInstance, HashSet<string>> trainingTags = null)
     {
         foreach (HeroSkillInstance skill in hero.abilities)
-            if (skill != null && skill != except && Tags(skill).Contains(tag)) return skill;
+            if (skill != null && skill != except && (eligible == null || eligible(skill)) && SelectedTags(skill, trainingTags).Contains(tag)) return skill;
         return null;
     }
 
@@ -175,6 +185,9 @@ public static class SkillCombinationRules
             AddIf(tags, value, entry.tag, entry.terms);
         return tags;
     }
+
+    static HashSet<string> SelectedTags(HeroSkillInstance skill, Func<HeroSkillInstance, HashSet<string>> selector) =>
+        selector == null ? Tags(skill) : selector(skill);
 
     static void AddIf(HashSet<string> tags, string value, string tag, params string[] terms)
     { foreach (string term in terms) if (value.IndexOf(term, StringComparison.OrdinalIgnoreCase) >= 0) { tags.Add(tag); return; } }

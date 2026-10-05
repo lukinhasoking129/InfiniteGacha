@@ -1,0 +1,27 @@
+[
+  {
+    "Method": "V078DomainChecks.RunBatch",
+    "Passed": true,
+    "NoGraphics": true
+  },
+  {
+    "Method": "V078TrainingAudit.RunAfterBatch",
+    "Passed": true,
+    "NoGraphics": true
+  },
+  {
+    "Method": "GachaDomainChecks.RunBatch",
+    "Passed": true,
+    "NoGraphics": true
+  },
+  {
+    "Method": "V060DomainChecks.RunBatch",
+    "Passed": true,
+    "NoGraphics": true
+  },
+  {
+    "Method": "V0454GoldenMasterChecks.RunBatch",
+    "Passed": true,
+    "NoGraphics": true
+  }
+]

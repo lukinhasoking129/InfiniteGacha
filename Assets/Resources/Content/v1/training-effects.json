@@ -1,0 +1,32 @@
+{
+  "schemaVersion": 1,
+  "focuses": [
+    {"id":"physical","focus":0,"primaryTags":[],"allowedTags":[]},
+    {"id":"guard","focus":1,"primaryTags":["defense","shield"],"allowedTags":["defense","shield"]},
+    {"id":"mobility","focus":2,"primaryTags":["mobility","stealth"],"allowedTags":["mobility","stealth"]},
+    {"id":"equipped-weapons","focus":3,"primaryTags":["sword","shield","spear","ranged","staff","impact","axe","dagger","firearm","thrown","precision","duel"],"allowedTags":["sword","shield","spear","ranged","staff","impact","axe","dagger","firearm","thrown","precision","duel","mobility","stealth","defense","vanguard"]}
+  ],
+  "extraNameTags": [
+    {"tag":"mobility","terms":["esquiva","acrobacia","reflexos","deslocamento"]},
+    {"tag":"defense","terms":["defensiv","bloqueio","aparar"]},
+    {"tag":"firearm","terms":["armas de fogo"]},
+    {"tag":"thrown","terms":["arremesso"]},
+    {"tag":"precision","terms":["pontaria"]}
+  ],
+  "standaloneTags": [
+    {"tag":"precision","families":[5,6,9,11]},
+    {"tag":"duel","families":[1,2,3,4,7]}
+  ],
+  "weaponTags": [
+    {"tag":"sword","families":[1]},
+    {"tag":"dagger","families":[2]},
+    {"tag":"axe","families":[3]},
+    {"tag":"spear","families":[4]},
+    {"tag":"ranged","families":[5,6]},
+    {"tag":"impact","families":[7]},
+    {"tag":"staff","families":[8]},
+    {"tag":"firearm","families":[9]},
+    {"tag":"shield","families":[10]},
+    {"tag":"thrown","families":[11]}
+  ]
+}

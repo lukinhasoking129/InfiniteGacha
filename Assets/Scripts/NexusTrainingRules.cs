@@ -76,6 +76,8 @@ public static class NexusTrainingRules
         if (hero.fatigue >= 90) { reason = "Fadiga muito alta"; return false; }
         if (!DormitoryRules.CanAccess(save, hero, NexusBaseRules.FindFirst(save, NexusBuildingType.TrainingGround))) { reason = SettlementText.Get("settlement.accessDenied"); return false; }
         if (hero.trauma >= 70) { reason = "Trauma muito alto"; return false; }
+        if (save.nexusTrainingFocus == TrainingFocus.WeaponUse && !TrainingEffectRules.HasEquipment(hero))
+        { reason = GameText.GetSource("training78.equipFirst"); return false; }
         int cost = Math.Max(1, AssignedHeroes(save).Count);
         if (save.trainingSupplies < cost) { reason = "Exige " + cost + " suprimentos"; return false; }
         reason = "Treinar grupo • " + cost + " suprimento(s)";
@@ -122,6 +124,9 @@ public static class NexusTrainingRules
         foreach (HeroInstance hero in group)
             if (hero.injuryDays > 0 || hero.fatigue >= 90 || hero.trauma >= 70)
             { message = hero.displayName + " precisa se recuperar antes de treinar."; return false; }
+        foreach (HeroInstance hero in group)
+            if (save.nexusTrainingFocus == TrainingFocus.WeaponUse && !TrainingEffectRules.HasEquipment(hero))
+            { message = hero.displayName + " — " + GameText.GetSource("training78.equipFirst"); return false; }
         int cost = group.Count;
         if (save.trainingSupplies < cost) { message = "A sessão de " + group.Count + " heróis exige " + cost + " suprimentos."; return false; }
 
@@ -137,7 +142,7 @@ public static class NexusTrainingRules
             int researchIntensity = NexusResearchRules.FacilityPerformancePercent(save) / 10;
             string development = HeroDevelopmentRules.ApplyTraining(hero, save.nexusTrainingFocus,
                 Math.Max(1, ground.level + researchIntensity + TrainingFacilityRules.InstructorBonus(save,hero)), seed);
-            string cooperation = ResolveCooperativeGrowth(hero, group, seed, HeroProgressionRules.Enabled(save));
+            string cooperation = ResolveCooperativeGrowth(hero, group, seed, HeroProgressionRules.Enabled(save), save.nexusTrainingFocus);
             outcomes.Add(hero.displayName + " — " + development + (string.IsNullOrWhiteSpace(cooperation) ? "" : " " + cooperation));
         }
         HeroDeploymentRules.ResolveAllTeamControl(save);
@@ -146,7 +151,7 @@ public static class NexusTrainingRules
         return true;
     }
 
-    static string ResolveCooperativeGrowth(HeroInstance hero, List<HeroInstance> group, int seed, bool strict)
+    static string ResolveCooperativeGrowth(HeroInstance hero, List<HeroInstance> group, int seed, bool strict, TrainingFocus focus)
     {
         if (hero == null) return "";
         HeroSkillRules.Ensure(hero);
@@ -168,8 +173,10 @@ public static class NexusTrainingRules
         }
         if (hero.abilities == null || hero.abilities.Count == 0) return relation + "; nenhuma habilidade consolidada para refinar.";
         if (strict && group.Count > 1 && quality == 0) return ProgressionText.Get("inferiorNoGrowth");
+        List<HeroSkillInstance> candidates = hero.abilities.FindAll(skill => TrainingEffectRules.CanRefine(hero, focus, skill));
+        if (candidates.Count == 0) return GameText.GetSource("training78.noCompatible");
         var random = new DeterministicRandom(unchecked(seed ^ hero.trainingSessions * 104729));
-        HeroSkillInstance skill = hero.abilities[random.Range(0, hero.abilities.Count)];
+        HeroSkillInstance skill = candidates[random.Range(0, candidates.Count)];
         if (skill == null) return relation + ".";
         if (skill.level >= 4 && quality < 2)
             return relation + "; " + skill.displayName + " Nvl. " + skill.level + " exige parceiro compatível/superior ou experiência real de combate.";

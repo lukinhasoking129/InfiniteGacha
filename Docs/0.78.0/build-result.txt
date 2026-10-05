@@ -1,0 +1,9 @@
+Succeeded
+Errors: 0
+Warnings: 0
+Bytes (Unity BuildSummary): 307118279
+Process elapsed seconds (guard, includes Editor startup/import): 239.33
+Executable: Builds/InfiniteGacha-v0.78.0-Windows/InfiniteGacha.exe
+Source: Docs/0.78.0/HostChecks/20261004-205245-InfiniteGachaBuild-BuildWindowsBatch/unity.log:6855
+Exit code: 0
+StopReason: null

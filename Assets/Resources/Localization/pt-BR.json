@@ -358,6 +358,8 @@
     {"key":"world.banner.eligibility","text":"Destaque: chance dentro da mesma raridade. Um papel mágico exige um resultado já mágico; o destaque não cria magos no altar comum."},
     {"key":"world.statue.0","text":"Use o memorial de {pantheon} como referência da operação. "},
     {"key":"world.statue.1","text":"Proteja o memorial de {pantheon}. "},
-    {"key":"world.statue.2","text":"Destrua o foco hostil ligado ao memorial de {pantheon}. "}
+    {"key":"world.statue.2","text":"Destrua o foco hostil ligado ao memorial de {pantheon}. "},
+    {"key":"training78.equipFirst","text":"Equipe uma arma ou escudo antes de treinar seu uso. A espada emprestada só aparece nas missões."},
+    {"key":"training78.noCompatible","text":"Nenhuma habilidade compatível para refinar neste foco; as tendências de atributos foram preparadas."}
   ]
 }

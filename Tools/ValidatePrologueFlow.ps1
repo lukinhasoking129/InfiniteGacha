@@ -1,7 +1,7 @@
-param([switch]$FullSuite,[switch]$CaptureUI,[switch]$BuildWindows)
+param([switch]$FullSuite,[switch]$CaptureUI,[switch]$BuildWindows,[string]$Version='0.77.0')
 $ErrorActionPreference='Stop'
 $prologueRoot=[IO.Path]::GetFullPath((Join-Path $PSScriptRoot '..'))
-$version='0.77.0'
+$version=$Version
 $methods=@('V077DomainChecks.RunBatch','V077PlayModeChecks.RunHeadlessBatch','V077PlayModeChecks.RunTouchBatch','V054HeadlessChecks.RunFreshBatch','GachaDomainChecks.RunBatch','V0454GoldenMasterChecks.RunBatch')
 $report=Join-Path $prologueRoot ("Docs/$version/prologue-suite-"+(Get-Date -Format 'yyyyMMdd-HHmmss')+'.json')
 $results=[Collections.Generic.List[object]]::new()

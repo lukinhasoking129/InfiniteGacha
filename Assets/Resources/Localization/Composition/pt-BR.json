@@ -696,6 +696,14 @@
     {
       "key": "compose74.tag.stealth",
       "text": "furtividade"
+    },
+    {
+      "key": "compose74.tag.firearm",
+      "text": "armas de fogo"
+    },
+    {
+      "key": "compose74.tag.thrown",
+      "text": "arremesso"
     }
   ]
 }

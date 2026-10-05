@@ -56,6 +56,8 @@
     {"id":"gathering","nameKey":"gathering","group":"field","focus":1},
     {"id":"fire","nameKey":"fire","group":"element","focus":1},
     {"id":"water","nameKey":"water","group":"element","focus":1},
-    {"id":"stealth","nameKey":"stealth","group":"technique","speed":0.05}
+    {"id":"stealth","nameKey":"stealth","group":"technique","speed":0.05},
+    {"id":"firearm","nameKey":"firearm","group":"weapon","focus":1,"range":0.1},
+    {"id":"thrown","nameKey":"thrown","group":"weapon","attack":1,"range":0.1}
   ]
 }

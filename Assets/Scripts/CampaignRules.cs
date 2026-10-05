@@ -184,6 +184,8 @@ public static class CampaignRules
         if (!Enum.IsDefined(typeof(TrainingFocus), focus)) { message = "Treino inválido."; return false; }
         if (HeroProgressionRules.Enabled(save) && focus == TrainingFocus.Attack)
             return TrainingFacilityRules.StartPhysical(save,hero,DateTime.UtcNow.Ticks,out message);
+        if (focus == TrainingFocus.WeaponUse && !TrainingEffectRules.HasEquipment(hero))
+        { message = GameText.GetSource("training78.equipFirst"); return false; }
         if (save.trainingSupplies <= 0) { message = "Sem suprimentos de treino. Conclua missões para obter mais."; return false; }
         if (hero.fatigue > 68 || hero.injuryDays > 0 || hero.trauma >= 70) { message = "Este herói precisa se recuperar antes de treinar."; return false; }
         save.trainingSupplies--;

@@ -696,6 +696,14 @@
     {
       "key": "compose74.tag.stealth",
       "text": "stealth"
+    },
+    {
+      "key": "compose74.tag.firearm",
+      "text": "firearms"
+    },
+    {
+      "key": "compose74.tag.thrown",
+      "text": "throwing weapons"
     }
   ]
 }

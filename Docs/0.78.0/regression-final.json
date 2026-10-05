@@ -1,0 +1,428 @@
+{
+  "Version": "0.78.0",
+  "Methods": 60,
+  "Failed": 0,
+  "Scope": "Latest completed run per method; baseline generation/build excluded; failed exploratory attempts preserved in HostChecks",
+  "Results": [
+    {
+      "Method": "GachaDomainChecks.RunBatch",
+      "ExitCode": 0,
+      "Seconds": 21.93,
+      "NoGraphics": true,
+      "Log": "Docs/0.78.0/HostChecks/20261004-192150-GachaDomainChecks-RunBatch/unity.log"
+    },
+    {
+      "Method": "V032DomainChecks.RunBatch",
+      "ExitCode": 0,
+      "Seconds": 20.43,
+      "NoGraphics": true,
+      "Log": "Docs/0.78.0/HostChecks/20261004-192212-V032DomainChecks-RunBatch/unity.log"
+    },
+    {
+      "Method": "V033DomainChecks.RunBatch",
+      "ExitCode": 0,
+      "Seconds": 21.91,
+      "NoGraphics": true,
+      "Log": "Docs/0.78.0/HostChecks/20261004-192233-V033DomainChecks-RunBatch/unity.log"
+    },
+    {
+      "Method": "V034DomainChecks.RunBatch",
+      "ExitCode": 0,
+      "Seconds": 21.3,
+      "NoGraphics": true,
+      "Log": "Docs/0.78.0/HostChecks/20261004-192256-V034DomainChecks-RunBatch/unity.log"
+    },
+    {
+      "Method": "V035DomainChecks.RunBatch",
+      "ExitCode": 0,
+      "Seconds": 21.6,
+      "NoGraphics": true,
+      "Log": "Docs/0.78.0/HostChecks/20261004-192317-V035DomainChecks-RunBatch/unity.log"
+    },
+    {
+      "Method": "V036DomainChecks.RunBatch",
+      "ExitCode": 0,
+      "Seconds": 20.79,
+      "NoGraphics": true,
+      "Log": "Docs/0.78.0/HostChecks/20261004-192340-V036DomainChecks-RunBatch/unity.log"
+    },
+    {
+      "Method": "V037DomainChecks.RunBatch",
+      "ExitCode": 0,
+      "Seconds": 21.44,
+      "NoGraphics": true,
+      "Log": "Docs/0.78.0/HostChecks/20261004-192401-V037DomainChecks-RunBatch/unity.log"
+    },
+    {
+      "Method": "V038DomainChecks.RunBatch",
+      "ExitCode": 0,
+      "Seconds": 20.83,
+      "NoGraphics": true,
+      "Log": "Docs/0.78.0/HostChecks/20261004-192423-V038DomainChecks-RunBatch/unity.log"
+    },
+    {
+      "Method": "V039DomainChecks.RunBatch",
+      "ExitCode": 0,
+      "Seconds": 20.37,
+      "NoGraphics": true,
+      "Log": "Docs/0.78.0/HostChecks/20261004-192444-V039DomainChecks-RunBatch/unity.log"
+    },
+    {
+      "Method": "V0452DomainChecks.RunBatch",
+      "ExitCode": 0,
+      "Seconds": 22.85,
+      "NoGraphics": true,
+      "Log": "Docs/0.78.0/HostChecks/20261004-191443-V0452DomainChecks-RunBatch/unity.log"
+    },
+    {
+      "Method": "V0453RepositoryChecks.RunBatch",
+      "ExitCode": 0,
+      "Seconds": 21.19,
+      "NoGraphics": true,
+      "Log": "Docs/0.78.0/HostChecks/20261004-191506-V0453RepositoryChecks-RunBatch/unity.log"
+    },
+    {
+      "Method": "V0454EventBusChecks.RunBatch",
+      "ExitCode": 0,
+      "Seconds": 22.54,
+      "NoGraphics": true,
+      "Log": "Docs/0.78.0/HostChecks/20261004-192505-V0454EventBusChecks-RunBatch/unity.log"
+    },
+    {
+      "Method": "V0454GoldenMasterChecks.RunBatch",
+      "ExitCode": 0,
+      "Seconds": 22.64,
+      "NoGraphics": true,
+      "Log": "Docs/0.78.0/HostChecks/20261004-192126-V0454GoldenMasterChecks-RunBatch/unity.log"
+    },
+    {
+      "Method": "V0460DomainChecks.RunBatch",
+      "ExitCode": 0,
+      "Seconds": 21.21,
+      "NoGraphics": true,
+      "Log": "Docs/0.78.0/HostChecks/20261004-192529-V0460DomainChecks-RunBatch/unity.log"
+    },
+    {
+      "Method": "V0461DomainChecks.RunBatch",
+      "ExitCode": 0,
+      "Seconds": 21.39,
+      "NoGraphics": true,
+      "Log": "Docs/0.78.0/HostChecks/20261004-192550-V0461DomainChecks-RunBatch/unity.log"
+    },
+    {
+      "Method": "V0462DomainChecks.RunBatch",
+      "ExitCode": 0,
+      "Seconds": 28.2,
+      "NoGraphics": true,
+      "Log": "Docs/0.78.0/HostChecks/20261004-192612-V0462DomainChecks-RunBatch/unity.log"
+    },
+    {
+      "Method": "V0463DomainChecks.RunBatch",
+      "ExitCode": 0,
+      "Seconds": 20.57,
+      "NoGraphics": true,
+      "Log": "Docs/0.78.0/HostChecks/20261004-192641-V0463DomainChecks-RunBatch/unity.log"
+    },
+    {
+      "Method": "V047LocalizationChecks.RunBatch",
+      "ExitCode": 0,
+      "Seconds": 22.26,
+      "NoGraphics": true,
+      "Log": "Docs/0.78.0/HostChecks/20261004-192702-V047LocalizationChecks-RunBatch/unity.log"
+    },
+    {
+      "Method": "V048MobileChecks.RunBatch",
+      "ExitCode": 0,
+      "Seconds": 21.29,
+      "NoGraphics": true,
+      "Log": "Docs/0.78.0/HostChecks/20261004-192725-V048MobileChecks-RunBatch/unity.log"
+    },
+    {
+      "Method": "V049DomainChecks.RunBatch",
+      "ExitCode": 0,
+      "Seconds": 21.2,
+      "NoGraphics": true,
+      "Log": "Docs/0.78.0/HostChecks/20261004-192747-V049DomainChecks-RunBatch/unity.log"
+    },
+    {
+      "Method": "V051DomainChecks.RunBatch",
+      "ExitCode": 0,
+      "Seconds": 22.79,
+      "NoGraphics": true,
+      "Log": "Docs/0.78.0/HostChecks/20261004-192809-V051DomainChecks-RunBatch/unity.log"
+    },
+    {
+      "Method": "V052DomainChecks.RunBatch",
+      "ExitCode": 0,
+      "Seconds": 30.65,
+      "NoGraphics": true,
+      "Log": "Docs/0.78.0/HostChecks/20261004-192832-V052DomainChecks-RunBatch/unity.log"
+    },
+    {
+      "Method": "V053DomainChecks.RunBatch",
+      "ExitCode": 0,
+      "Seconds": 30.35,
+      "NoGraphics": true,
+      "Log": "Docs/0.78.0/HostChecks/20261004-192903-V053DomainChecks-RunBatch/unity.log"
+    },
+    {
+      "Method": "V054DomainChecks.RunBatch",
+      "ExitCode": 0,
+      "Seconds": 21.95,
+      "NoGraphics": true,
+      "Log": "Docs/0.78.0/HostChecks/20261004-192934-V054DomainChecks-RunBatch/unity.log"
+    },
+    {
+      "Method": "V054HeadlessChecks.RunBatch",
+      "ExitCode": 0,
+      "Seconds": 22.69,
+      "NoGraphics": true,
+      "Log": "Docs/0.78.0/HostChecks/20261004-192957-V054HeadlessChecks-RunBatch/unity.log"
+    },
+    {
+      "Method": "V054HeadlessChecks.RunFreshBatch",
+      "ExitCode": 0,
+      "Seconds": 22.9,
+      "NoGraphics": true,
+      "Log": "Docs/0.78.0/HostChecks/20261004-193318-V054HeadlessChecks-RunFreshBatch/unity.log"
+    },
+    {
+      "Method": "V054HeadlessChecks.RunProgressionBatch",
+      "ExitCode": 0,
+      "Seconds": 21.45,
+      "NoGraphics": true,
+      "Log": "Docs/0.78.0/HostChecks/20261004-193256-V054HeadlessChecks-RunProgressionBatch/unity.log"
+    },
+    {
+      "Method": "V054HeadlessChecks.RunSettlementBatch",
+      "ExitCode": 0,
+      "Seconds": 22.82,
+      "NoGraphics": true,
+      "Log": "Docs/0.78.0/HostChecks/20261004-193233-V054HeadlessChecks-RunSettlementBatch/unity.log"
+    },
+    {
+      "Method": "V055DomainChecks.RunBatch",
+      "ExitCode": 0,
+      "Seconds": 21.44,
+      "NoGraphics": true,
+      "Log": "Docs/0.78.0/HostChecks/20261004-193020-V055DomainChecks-RunBatch/unity.log"
+    },
+    {
+      "Method": "V056DomainChecks.RunBatch",
+      "ExitCode": 0,
+      "Seconds": 134.63,
+      "NoGraphics": true,
+      "Log": "Docs/0.78.0/HostChecks/20261004-193342-V056DomainChecks-RunBatch/unity.log"
+    },
+    {
+      "Method": "V057DomainChecks.RunBatch",
+      "ExitCode": 0,
+      "Seconds": 21.67,
+      "NoGraphics": true,
+      "Log": "Docs/0.78.0/HostChecks/20261004-193042-V057DomainChecks-RunBatch/unity.log"
+    },
+    {
+      "Method": "V058DomainChecks.RunBatch",
+      "ExitCode": 0,
+      "Seconds": 22.82,
+      "NoGraphics": true,
+      "Log": "Docs/0.78.0/HostChecks/20261004-193104-V058DomainChecks-RunBatch/unity.log"
+    },
+    {
+      "Method": "V059DomainChecks.RunBatch",
+      "ExitCode": 0,
+      "Seconds": 21.78,
+      "NoGraphics": true,
+      "Log": "Docs/0.78.0/HostChecks/20261004-193128-V059DomainChecks-RunBatch/unity.log"
+    },
+    {
+      "Method": "V060DomainChecks.RunBatch",
+      "ExitCode": 0,
+      "Seconds": 20.29,
+      "NoGraphics": true,
+      "Log": "Docs/0.78.0/HostChecks/20261004-193150-V060DomainChecks-RunBatch/unity.log"
+    },
+    {
+      "Method": "V061DomainChecks.RunBatch",
+      "ExitCode": 0,
+      "Seconds": 21.39,
+      "NoGraphics": true,
+      "Log": "Docs/0.78.0/HostChecks/20261004-193211-V061DomainChecks-RunBatch/unity.log"
+    },
+    {
+      "Method": "V062DomainChecks.RunBatch",
+      "ExitCode": 0,
+      "Seconds": 22.2,
+      "NoGraphics": true,
+      "Log": "Docs/0.78.0/HostChecks/20261004-192104-V062DomainChecks-RunBatch/unity.log"
+    },
+    {
+      "Method": "V064DomainChecks.RunBatch",
+      "ExitCode": 0,
+      "Seconds": 25.18,
+      "NoGraphics": true,
+      "Log": "Docs/0.78.0/HostChecks/20261004-192038-V064DomainChecks-RunBatch/unity.log"
+    },
+    {
+      "Method": "V065DomainChecks.RunBatch",
+      "ExitCode": 0,
+      "Seconds": 26.1,
+      "NoGraphics": true,
+      "Log": "Docs/0.78.0/HostChecks/20261004-191635-V065DomainChecks-RunBatch/unity.log"
+    },
+    {
+      "Method": "V066DomainChecks.RunBatch",
+      "ExitCode": 0,
+      "Seconds": 24.11,
+      "NoGraphics": true,
+      "Log": "Docs/0.78.0/HostChecks/20261004-191610-V066DomainChecks-RunBatch/unity.log"
+    },
+    {
+      "Method": "V067DomainChecks.RunBatch",
+      "ExitCode": 0,
+      "Seconds": 20.19,
+      "NoGraphics": true,
+      "Log": "Docs/0.78.0/HostChecks/20261004-191549-V067DomainChecks-RunBatch/unity.log"
+    },
+    {
+      "Method": "V068DomainChecks.RunBatch",
+      "ExitCode": 0,
+      "Seconds": 20.81,
+      "NoGraphics": true,
+      "Log": "Docs/0.78.0/HostChecks/20261004-191528-V068DomainChecks-RunBatch/unity.log"
+    },
+    {
+      "Method": "V069DomainChecks.RunBatch",
+      "ExitCode": 0,
+      "Seconds": 20.38,
+      "NoGraphics": true,
+      "Log": "Docs/0.78.0/HostChecks/20261004-191422-V069DomainChecks-RunBatch/unity.log"
+    },
+    {
+      "Method": "V070DomainChecks.RunBatch",
+      "ExitCode": 0,
+      "Seconds": 22.06,
+      "NoGraphics": true,
+      "Log": "Docs/0.78.0/HostChecks/20261004-191359-V070DomainChecks-RunBatch/unity.log"
+    },
+    {
+      "Method": "V071DomainChecks.RunBatch",
+      "ExitCode": 0,
+      "Seconds": 20.33,
+      "NoGraphics": true,
+      "Log": "Docs/0.78.0/HostChecks/20261004-191338-V071DomainChecks-RunBatch/unity.log"
+    },
+    {
+      "Method": "V072DomainChecks.RunBatch",
+      "ExitCode": 0,
+      "Seconds": 21.26,
+      "NoGraphics": true,
+      "Log": "Docs/0.78.0/HostChecks/20261004-191236-V072DomainChecks-RunBatch/unity.log"
+    },
+    {
+      "Method": "V072PlayModeChecks.RunHeadlessBatch",
+      "ExitCode": 0,
+      "Seconds": 39.72,
+      "NoGraphics": true,
+      "Log": "Docs/0.78.0/HostChecks/20261004-191258-V072PlayModeChecks-RunHeadlessBatch/unity.log"
+    },
+    {
+      "Method": "V073DomainChecks.RunBatch",
+      "ExitCode": 0,
+      "Seconds": 19.55,
+      "NoGraphics": true,
+      "Log": "Docs/0.78.0/HostChecks/20261004-191150-V073DomainChecks-RunBatch/unity.log"
+    },
+    {
+      "Method": "V073PlayModeChecks.RunHeadlessBatch",
+      "ExitCode": 0,
+      "Seconds": 25.69,
+      "NoGraphics": true,
+      "Log": "Docs/0.78.0/HostChecks/20261004-191210-V073PlayModeChecks-RunHeadlessBatch/unity.log"
+    },
+    {
+      "Method": "V074DomainChecks.RunBatch",
+      "ExitCode": 0,
+      "Seconds": 25.73,
+      "NoGraphics": true,
+      "Log": "Docs/0.78.0/HostChecks/20261004-191944-V074DomainChecks-RunBatch/unity.log"
+    },
+    {
+      "Method": "V074PlayModeChecks.RunHeadlessBatch",
+      "ExitCode": 0,
+      "Seconds": 26.51,
+      "NoGraphics": true,
+      "Log": "Docs/0.78.0/HostChecks/20261004-192011-V074PlayModeChecks-RunHeadlessBatch/unity.log"
+    },
+    {
+      "Method": "V0751PlayModeChecks.RunHeadlessBatch",
+      "ExitCode": 0,
+      "Seconds": 29.48,
+      "NoGraphics": true,
+      "Log": "Docs/0.78.0/HostChecks/20261004-190920-V0751PlayModeChecks-RunHeadlessBatch/unity.log"
+    },
+    {
+      "Method": "V075DomainChecks.RunBatch",
+      "ExitCode": 0,
+      "Seconds": 34.6,
+      "NoGraphics": true,
+      "Log": "Docs/0.78.0/HostChecks/20261004-190950-V075DomainChecks-RunBatch/unity.log"
+    },
+    {
+      "Method": "V075PlayModeChecks.RunHeadlessBatch",
+      "ExitCode": 0,
+      "Seconds": 34.83,
+      "NoGraphics": true,
+      "Log": "Docs/0.78.0/HostChecks/20261004-191025-V075PlayModeChecks-RunHeadlessBatch/unity.log"
+    },
+    {
+      "Method": "V076DomainChecks.RunBatch",
+      "ExitCode": 0,
+      "Seconds": 22.35,
+      "NoGraphics": true,
+      "Log": "Docs/0.78.0/HostChecks/20261004-190826-V076DomainChecks-RunBatch/unity.log"
+    },
+    {
+      "Method": "V076PlayModeChecks.RunHeadlessBatch",
+      "ExitCode": 0,
+      "Seconds": 30.16,
+      "NoGraphics": true,
+      "Log": "Docs/0.78.0/HostChecks/20261004-190849-V076PlayModeChecks-RunHeadlessBatch/unity.log"
+    },
+    {
+      "Method": "V077DomainChecks.RunBatch",
+      "ExitCode": 0,
+      "Seconds": 22.22,
+      "NoGraphics": true,
+      "Log": "Docs/0.78.0/HostChecks/20261004-190553-V077DomainChecks-RunBatch/unity.log"
+    },
+    {
+      "Method": "V077PlayModeChecks.RunHeadlessBatch",
+      "ExitCode": 0,
+      "Seconds": 29.76,
+      "NoGraphics": true,
+      "Log": "Docs/0.78.0/HostChecks/20261004-190616-V077PlayModeChecks-RunHeadlessBatch/unity.log"
+    },
+    {
+      "Method": "V077PlayModeChecks.RunTouchBatch",
+      "ExitCode": 0,
+      "Seconds": 30.69,
+      "NoGraphics": true,
+      "Log": "Docs/0.78.0/HostChecks/20261004-190647-V077PlayModeChecks-RunTouchBatch/unity.log"
+    },
+    {
+      "Method": "V078DomainChecks.RunBatch",
+      "ExitCode": 0,
+      "Seconds": 45.64,
+      "NoGraphics": true,
+      "Log": "Docs/0.78.0/HostChecks/20261004-191826-V078DomainChecks-RunBatch/unity.log"
+    },
+    {
+      "Method": "V078TrainingAudit.RunAfterBatch",
+      "ExitCode": 0,
+      "Seconds": 31.45,
+      "NoGraphics": true,
+      "Log": "Docs/0.78.0/HostChecks/20261004-191912-V078TrainingAudit-RunAfterBatch/unity.log"
+    }
+  ]
+}

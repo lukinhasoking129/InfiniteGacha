@@ -1325,3 +1325,33 @@ Estas entradas são **proposta — aguardando aprovação do dono**; não consti
   da representação canônica de checksum dos snapshots anteriores. O valor
   true identifica o fluxo novo. Não atualizar baseline histórico para acomodar
   campo de apresentação/entrada; manter hashes P02 exatamente iguais.
+
+## 04/10/2026 — v0.78.0: currículo coerente do Campo
+
+- **Decisão:** quatro focos reais (Físico, Guarda, Mobilidade, Armas), sem criar
+  um foco mental novo. Grupo/solo/instrutor são modalidades e modificadores;
+  Pesquisa/Biblioteca continuam atividades especializadas. Alternativa
+  descartada: ampliar mecânicas para preencher tipos apenas citados como exemplos.
+- **Decisão:** manter vieses de atributos, custo, EXP zero, temporizador físico,
+  pesos, chances e restrições por parceiro/nível. Corrigir prática de armas,
+  seleção de skill e fusão, inclusive nas coortes antigas; não apagar ganhos
+  passados. Save 46 e IDs preservados. Físico solo só prepara atributos, como
+  o caminho atual já fazia; impacto de arma precisa de treino da arma.
+- **Decisão:** currículo versionado em JSON/Resources, validado antes do build;
+  famílias vêm de EquipmentTaxonomyRules. Tag mecânica de skill composta ou
+  nome/origens de skill legada, nunca descrição/profissão que menciona uma
+  disciplina incidentalmente. Combinação híbrida exige compatibilidade completa.
+- **Decisão:** arma emprestada existe só em missão; Campo sem equipamento
+  oferece aviso antes de cobrar Armas. Arma na esquerda participa; guardada
+  não. Prática/fusão fora de treino conservam regras e goldens anteriores.
+- **Validação:** amostra antes da mudança preservada, repetida com as mesmas
+  seeds depois; ensaio inicial nv.3 arquivado como preliminar, substituído
+  na comparação por nv.10 para comportar dois participantes em ambas as coortes.
+- **Segurança:** regressão headless sequencial com watchdog; gráficos gerais
+  continuam suspensos. Não há tela nova neste pedido. Build com renderer é
+  compilação limitada já usada, não reabertura de benchmarks/soak/capturas.
+  Android/iOS [não validado em dispositivo]. Sem dependências ou arte nova.
+- **Metadados:** fogo de arma não é elemento mágico. Cobrir as famílias já
+  existentes Firearm/Thrown com tags compostas, rótulos e requisitos mecânicos;
+  sem isso, a fusão de um treino válido produziria rótulo órfão/efeito fora da
+  família. Não altera tags/effects dos snapshots antigos nem cria armas/skills.

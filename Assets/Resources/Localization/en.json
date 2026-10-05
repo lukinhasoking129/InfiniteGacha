@@ -358,6 +358,8 @@
     {"key":"world.banner.eligibility","text":"Featured chance applies within the same rarity. A magical role requires an already magical result; it cannot create mages at the common altar."},
     {"key":"world.statue.0","text":"Use the memorial to {pantheon} as the operation's landmark. "},
     {"key":"world.statue.1","text":"Protect the memorial to {pantheon}. "},
-    {"key":"world.statue.2","text":"Destroy the hostile focus linked to the memorial to {pantheon}. "}
+    {"key":"world.statue.2","text":"Destroy the hostile focus linked to the memorial to {pantheon}. "},
+    {"key":"training78.equipFirst","text":"Equip a weapon or shield before practicing its use. The borrowed sword only appears during missions."},
+    {"key":"training78.noCompatible","text":"No compatible skill to refine with this focus; attribute growth tendencies have been prepared."}
   ]
 }

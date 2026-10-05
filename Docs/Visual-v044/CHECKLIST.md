@@ -453,3 +453,18 @@ tela azul. Goldens/replays/save são tratados pelas regras versionadas.
 - [validado] 53 métodos headless distintos mais o gráfico específico;
   P21 PASS 57.552, hashes preservados. Build Windows 0 erros / 0 avisos;
   resultado final em ../0.77.0/TESTES.md e CHECKLIST.md.
+
+## Adendo v0.78.0 — currículo do Campo (04/10/2026)
+
+- [validado] Quatro focos auditados em ../Balance/TREINO.md. Mobilidade não
+  pratica arma; Guarda só pratica escudo; Armas usa equipamento real.
+  Refino/fusão filtram fundamentos; atributos/custos/EXP/curvas preservados.
+- [validado] Novo domínio PASS 40.935; lote de 1.536 sessões sem violações,
+  56 armas/11 famílias. Antes/depois preservado na pasta ../0.78.0.
+- [validado] 60 métodos headless, P02/replays idênticos, P21 PASS 57.552,
+  formato 46 e save/backup pessoal intactos. Detalhes: ../0.78.0/TESTES.md.
+- [validado] Build Windows Succeeded, 0 erros / 0 avisos; evidência em
+  ../0.78.0/build-result.txt e HostChecks.
+- [pendente] Sem capturas/suíte gráfica geral, suspensas pelo dono. Nenhuma
+  tela ou arte nova; este adendo não aprova acabamento gráfico/FPS.
+- [pendente] Android/iOS [não validado em dispositivo]. EN aguarda revisão humana.

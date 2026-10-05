@@ -1,4 +1,13 @@
-# Pick Me Up Infinite Gacha — v0.77.0
+# Pick Me Up Infinite Gacha — v0.78.0
+
+v0.78.0 corrige o currículo do Campo: Mobilidade não desenvolve/evolui arma,
+Guarda pratica só escudo e Armas respeita as famílias realmente equipadas.
+Refinamento coletivo e fusões filtram toda a disciplina da skill, não seu
+texto de flavor. Físico continua preparando FOR/VIT, sem EXP ou arma fictícia.
+Save 46, progresso anterior e regras de combate preservados.
+Tabela antes/depois: `Docs/Balance/TREINO.md`; provas/limites: `Docs/0.78.0/`.
+Runner: `Tools/ValidateTrainingMapping.ps1 -FullSuite -BuildWindows`.
+Não retoma testes gráficos gerais nem certifica aparelhos.
 
 v0.77.0 integra a batalha do prólogo ao Novo Jogo: abertura → vila em
 chamas → invocação → construção/equipe → Torre. Não é preciso procurar
