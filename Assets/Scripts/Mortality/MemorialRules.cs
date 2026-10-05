@@ -28,6 +28,17 @@ public static class MemorialRules
                     record.campaignDay = 0;
                     save.heroMemorials.Add(record);
                 }
+                HeroMemorialRecord retained = Find(save, hero.instanceId);
+                // Legacy inventory stays untouched during an active historical run.
+                // Once home, release dead slot locks into recoverable, persistent escrow.
+                // Never reopen collected/lost records or invent a survivor/date of death.
+                if (save.activeMission == null && retained.equipmentState == MemorialEquipmentState.LegacyRetained)
+                {
+                    TransferEquipment(save, hero, retained);
+                    EquipmentGachaRules.RefreshHeroBonuses(save, hero);
+                    hero.weaponSlotVersion = 2;
+                    retained.equipmentState = MemorialEquipmentState.AwaitingCollection;
+                }
             }
         }
         // Existing active runs/replays keep version 0; only the next expedition uses new rules.

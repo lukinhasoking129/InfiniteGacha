@@ -1466,3 +1466,34 @@ Estas entradas são **proposta — aguardando aprovação do dono**; não consti
   testes leves e provas disponíveis; não aumentar limites nem distribuir
   saída parcial do build. O relatório mantém os dois exit 125 explícitos;
   validação Windows/capturas restantes aguardam folga de memória no host.
+
+## 05/10/2026 — v0.82.0: equipamentos e arquivo dos heróis mortos
+
+- **Remoção voluntária:** o botão REMOVER libera mão principal (incluindo o
+  alias antigo), mão secundária, arma guardada e armadura. As instâncias já
+  estavam no inventário; limpar slots e bônus não cria cópias nem muda rank,
+  desgaste ou IDs. Bolsa/consumíveis e vínculo de Arma Pessoal de um vivo são
+  preservados. Alternativa descartada: criar novas instâncias ou desequipar
+  quando apenas se troca a equipe ativa/normaliza um save.
+- **Morte:** manter o P06: sobreviventes trazem espólio para custódia; ele só
+  volta à lista de equipamentos disponíveis ao recolher. Aniquilação continua
+  causando perda definitiva. O painel do Salão usa exclusivamente a coleta
+  pelo Salão; a API histórica de entrega por sobrevivente continua válida,
+  mas não é mais usada como atalho para abrir um Salão inexistente.
+- **Construção e retenção:** verificar HasHall tanto na navegação quanto na
+  API Show do painel. Ocultar o atalho do aviso de morte enquanto não houver
+  a construção; informar que os registros estão preservados. Não apagar mortos
+  do save, só da projeção da lista Heróis e de seu contador.
+- **Legado:** registros LegacyRetained fora de missão transferem os itens
+  ainda presos aos slots do morto para o arquivo recuperável. Não reabrir
+  registros Lost/Collected, não inventar datas/sobreviventes, não tomar itens
+  compartilhados por um vivo. Durante uma missão antiga em curso, a migração
+  anterior permanece intacta; a transferência ocorre na próxima atualização
+  do save já na base. Envelope 46 permanece; não há campo novo.
+- **Segurança:** branch feat/hero-lifecycle-equipment e checkpoint
+  checkpoint-pre-v082-hero-lifecycle preservam b2e5b30/v081. Saves e backup
+  pessoais somente leitura nas verificações; testes em armazenamento isolado.
+  Não editar caminhos do agente de gráficos nem adicionar dependências.
+  Testes gráficos continuam suspensos conforme a escolha anterior do dono;
+  não elevar o limite de memória para obter capturas/build. Android/iOS
+  [não validado em dispositivo]; EN [revisão humana pendente].

@@ -40,8 +40,15 @@ public sealed class PartyManager : MonoBehaviour
         int otherTeam = TeamForHero(id);
         if (!selection.Contains(id) && otherTeam >= 0 && otherTeam != ActiveTeamIndex)
         { message = "Este herói já pertence à Equipe " + (otherTeam + 1) + ". Remova-o dela antes de realocar."; return false; }
-        bool changed = selection.Contains(id)
+        bool removing = selection.Contains(id);
+        bool changed = removing
             ? selection.TryRemove(id, out message) : selection.TryAdd(id, out message);
+        if (changed && removing)
+        {
+            HeroInstance hero = selection.Find(id);
+            HeroEquipmentLifecycleRules.UnequipAfterTeamRemoval(GameSaveService.Current, hero);
+            message = GameText.Get("lifecycle82.removed", GameText.Arg("name", hero.displayName));
+        }
         if (changed || normalized) Commit();
         return changed;
     }

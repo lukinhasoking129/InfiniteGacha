@@ -120,6 +120,14 @@ public static class GameText
             if (extra.entries != null) entries.AddRange(extra.entries);
             document.entries = entries.ToArray();
         }
+        TextAsset lifecycle = Resources.Load<TextAsset>("Localization/HeroLifecycle/" + requestedLocale);
+        if (document != null && lifecycle != null)
+        {
+            var extra = JsonUtility.FromJson<StringTableDocument>(lifecycle.text);
+            var entries = new List<StringTableEntry>(document.entries);
+            if (extra.entries != null) entries.AddRange(extra.entries);
+            document.entries = entries.ToArray();
+        }
         TextAsset tower = Resources.Load<TextAsset>("Localization/TowerChallenges/" + requestedLocale);
         if (document != null && tower != null)
         {

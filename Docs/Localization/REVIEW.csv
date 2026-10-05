@@ -1072,3 +1072,8 @@ items70.workshopBenefit,en,revisão humana pendente,,v0.81.0 benefício somente 
 economy81.goldRepresentationLimit,en,revisão humana pendente,,v0.81.0 recusa sem perda em overflow
 economy81.materialStorageFull,en,revisão humana pendente,,v0.81.0 aviso só de materiais
 economy81.materialWaiting,en,revisão humana pendente,,v0.81.0 aviso só de materiais
+lifecycle82.removed,en,revisão humana pendente,,v0.82.0 remoção de equipe e equipamentos
+lifecycle82.hallRequired,en,revisão humana pendente,,v0.82.0 acesso condicionado à construção
+lifecycle82.retained,en,revisão humana pendente,,v0.82.0 mortos retidos no arquivo
+memorial.state.pending,en,revisão humana pendente,,v0.82.0 inclui legado sem inventar sobrevivente
+memorial.hallPending,en,revisão humana pendente,,v0.82.0 construção necessária para o painel

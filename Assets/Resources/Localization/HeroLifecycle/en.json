@@ -1,0 +1,9 @@
+{
+  "schemaVersion": 1,
+  "locale": "en",
+  "entries": [
+    {"key":"lifecycle82.removed","text":"{name} left the team. Weapons and armor were unequipped and remain in the inventory."},
+    {"key":"lifecycle82.hallRequired","text":"Build the Hall of Memories to open the fallen heroes' archive and collect their recoverable items."},
+    {"key":"lifecycle82.retained","text":"Their memories are preserved. Build the Hall of Memories to visit them; recoverable belongings await there."}
+  ]
+}

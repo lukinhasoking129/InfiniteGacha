@@ -27,6 +27,7 @@ public sealed partial class MemorialHallView : MonoBehaviour
     }
     public void Show(GameSaveData data)
     {
+        if (!MemorialRules.HasHall(data)) { if (Visible) Hide(); return; }
         save = data; gameObject.SetActive(true); OpenView = this; transform.SetAsLastSibling();
         GameText.Changed -= Localized; GameText.Changed += Localized; Localized();
         GameEventBus.Publish(new MusicStateRequested(GameMusicState.Mourning));
@@ -80,7 +81,7 @@ public sealed partial class MemorialHallView : MonoBehaviour
     void RefreshSelection()
     {
         ReleasePreview();
-        collect.interactable=selected!=null && selected.equipmentState==MemorialEquipmentState.AwaitingCollection;
+        collect.interactable=MemorialRules.HasHall(save) && selected!=null && selected.equipmentState==MemorialEquipmentState.AwaitingCollection;
         tribute.interactable=selected!=null && MemorialRules.HasHall(save);
         flip.interactable=selected!=null;
         if(selected==null){details.text=GameText.Get("memorial.empty");status.text="";portrait.texture=null;return;}
@@ -104,7 +105,7 @@ public sealed partial class MemorialHallView : MonoBehaviour
             selected.equipmentState==MemorialEquipmentState.LegacyRetained?"legacy":"pending";
         status.text=GameText.Get("memorial.state."+state);
         if(!MemorialRules.HasHall(save) && state=="pending")status.text=GameText.Get("memorial.hallPending");
-        collect.GetComponentInChildren<Text>().text=GameText.Get(MemorialRules.HasHall(save)?"memorial.collect":"memorial.collect.carrier");
+        collect.GetComponentInChildren<Text>().text=GameText.Get("memorial.collect");
         flip.GetComponentInChildren<Text>().text=GameText.Get(model?"memorial.portrait":"memorial.model");
         Texture2D image=model?null:HeroCardPortraitService.LoadCurrent(selected.appearanceSnapshot);
         if(!model && image==null)image=HeroCardPortraitService.GetOrCapture(selected.appearanceSnapshot,portrait,512,1f);
@@ -115,8 +116,8 @@ public sealed partial class MemorialHallView : MonoBehaviour
     public void Flip() { model=!model; RefreshSelection(); }
     public void Collect()
     {
-        if(selected==null)return;
-        bool changed=MemorialRules.Collect(save,selected.id,!MemorialRules.HasHall(save),out string message);
+        if(selected==null || !MemorialRules.HasHall(save))return;
+        bool changed=MemorialRules.Collect(save,selected.id,false,out string message);
         if(changed)GameSaveService.Save();RefreshSelection();status.text=message;
     }
     public void Tribute()

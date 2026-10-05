@@ -107,7 +107,8 @@ public sealed partial class NexusNavigationUI
         deathNoticeText.resizeTextForBestFit = true; deathNoticeText.resizeTextMinSize = 11; deathNoticeText.resizeTextMaxSize = 16;
         Button(deathPanel, "Close", "PRESERVAR MEMÓRIA E FECHAR", 0.27f, 0.055f, 0.73f, 0.16f, () => deathNoticePanel.SetActive(false));
         deathNoticePanel.SetActive(false);
-        Button(deathPanel, "OpenMemorial", GameText.Get("memorial.open"), 0.12f, 0.17f, 0.88f, 0.27f, OpenMemorialHall);
+        memorialEntryButton = Button(deathPanel, "OpenMemorial", GameText.Get("memorial.open"), 0.12f, 0.17f, 0.88f, 0.27f, OpenMemorialHall);
+        RefreshMemorialAccess();
         BuildNexusBase(panel);
         BuildSynthesisChamber(canvas);
         nexusLegacyAdminRoot.SetActive(false);
@@ -547,6 +548,7 @@ public sealed partial class NexusNavigationUI
 
     void RefreshNexus()
     {
+        RefreshMemorialAccess();
         if (nexusResources == null) return;
         EnsureIselPreview();
         GameSaveData save = GameSaveService.Current;
@@ -671,6 +673,9 @@ public sealed partial class NexusNavigationUI
             text.Append(CampaignRules.GroupEliminationMessage(save.lastFloorsClimbed));
         }
         deathNoticeText.text = text.Length == 0 ? fallback : text.ToString();
+        RefreshMemorialAccess();
+        if (!MemorialRules.HasHall(save))
+            deathNoticeText.text += "\n\n" + GameText.Get("lifecycle82.retained");
         deathNoticePanel.SetActive(true);
         deathNoticePanel.transform.SetAsLastSibling();
     }

@@ -1,0 +1,9 @@
+{
+  "schemaVersion": 1,
+  "locale": "pt-BR",
+  "entries": [
+    {"key":"lifecycle82.removed","text":"{name} saiu da equipe. Armas e armadura foram desequipadas e permanecem no inventário."},
+    {"key":"lifecycle82.hallRequired","text":"Construa o Salão de Memórias para abrir o arquivo dos heróis mortos e recolher seus itens recuperáveis."},
+    {"key":"lifecycle82.retained","text":"As memórias estão preservadas. Construa o Salão de Memórias para visitá-las; espólios recuperáveis aguardam lá."}
+  ]
+}

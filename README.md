@@ -1,4 +1,13 @@
-# Pick Me Up Infinite Gacha — v0.81.0
+# Pick Me Up Infinite Gacha — v0.82.0
+
+v0.82.0 libera as quatro peças equipadas ao remover um herói vivo da equipe,
+oculta mortos da lista normal e exige o Salão de Memórias construído para
+abrir seu arquivo e recolher espólio recuperável. Mortos/itens legados ficam
+retidos sem sumir; aniquilação permanece perda total. Save 46 preservado.
+Estado em `Docs/0.82.0/`; runner `Tools/ValidateHeroLifecycle.ps1 -FullSuite`.
+Capturas/build não certificados nesta etapa: gráficos continuam suspensos
+por escolha do dono e segurança de memória. Flags opt-in `-CaptureUI` e
+`-BuildWindows` existem para posterior validação segura. Sem arte nova.
 
 v0.81.0 remove o teto de ouro da coleta, depósitos de produção e recompensas
 de login/Agenda/Códice. A interface mostra somente o saldo de ouro; Arsenal e

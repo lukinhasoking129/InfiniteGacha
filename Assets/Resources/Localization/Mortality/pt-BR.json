@@ -214,7 +214,7 @@
     },
     {
       "key": "memorial.state.pending",
-      "text": "Trazido por sobrevivente • aguardando recolhimento"
+      "text": "Itens recuperáveis • aguardando recolhimento"
     },
     {
       "key": "memorial.state.collected",
@@ -230,7 +230,7 @@
     },
     {
       "key": "memorial.hallPending",
-      "text": "Construa o Salão para prestar homenagem. Espólio trazido por sobreviventes pode ser recebido aqui."
+      "text": "Memórias preservadas. Construa o Salão para visitá-las e recolher os itens recuperáveis."
     },
     {
       "key": "memorial.relic.hammer.name",

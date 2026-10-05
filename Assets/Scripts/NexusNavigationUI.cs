@@ -223,6 +223,7 @@ public sealed partial class NexusNavigationUI : MonoBehaviour
         RefreshRosterFilterLabels();
         ((Text)search.placeholder).text = GameText.Get("roster68.search");
         IReadOnlyList<HeroInstance> heroes = ui.inventory.Heroes;
+        int livingCount = HeroRosterProjection.LivingCount(heroes);
         HeroRosterProjection.Fill(filtered, heroes, GameSaveService.Current, roleFilter, raceFilter, sortMode, search.text);
 
         int pages = Mathf.Max(1, (filtered.Count + PageSize - 1) / PageSize);
@@ -240,10 +241,10 @@ public sealed partial class NexusNavigationUI : MonoBehaviour
         if (filtered.Count == 0)
         {
             RectTransform row = Row(rosterRows, "Empty");
-            Label(row, "Text", GameText.Get(heroes.Count == 0 ? "roster68.empty" : "roster68.noMatch"), 0.04f, 0.1f, 0.96f, 0.9f, 15, TextAnchor.MiddleCenter);
+            Label(row, "Text", GameText.Get(livingCount == 0 ? "roster68.empty" : "roster68.noMatch"), 0.04f, 0.1f, 0.96f, 0.9f, 15, TextAnchor.MiddleCenter);
         }
         int free = HeroRosterProjection.SectionCount(filtered, GameSaveService.Current, -1);
-        rosterCount.text = GameText.Get("roster68.count", GameText.Arg("total", heroes.Count), GameText.Arg("found", filtered.Count),
+        rosterCount.text = GameText.Get("roster68.count", GameText.Arg("total", livingCount), GameText.Arg("found", filtered.Count),
             GameText.Arg("assigned", filtered.Count - free), GameText.Arg("free", free));
         pagination.text = $"{page + 1} / {pages}";
         previous.interactable = page > 0;

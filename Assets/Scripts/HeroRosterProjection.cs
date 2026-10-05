@@ -10,6 +10,14 @@ public static class HeroRosterProjection
 
     public static int NextFilter(int current, int count) => current + 1 >= count ? -1 : current + 1;
 
+    public static int LivingCount(IReadOnlyList<HeroInstance> heroes)
+    {
+        int count = 0;
+        if (heroes != null) for (int i = 0; i < heroes.Count; i++)
+            if (heroes[i] != null && heroes[i].isAlive) count++;
+        return count;
+    }
+
     public static int TeamIndex(GameSaveData save, string id)
     {
         if (save?.partyPresets == null || string.IsNullOrEmpty(id)) return -1;
@@ -29,7 +37,7 @@ public static class HeroRosterProjection
         for (int i = heroes.Count - 1; i >= 0; i--)
         {
             HeroInstance hero = heroes[i];
-            if (hero == null || recent.ContainsKey(hero)) continue;
+            if (hero == null || !hero.isAlive || recent.ContainsKey(hero)) continue;
             if (dutyFilter >= 0 && (dutyFilter >= Duties.Length || hero.squadDuty != Duties[dutyFilter])) continue;
             if (raceFilter >= 0 && (raceFilter >= Races.Length || hero.race != Races[raceFilter])) continue;
             if (term.Length > 0 && !Matches(hero.displayName, term) && !Matches(hero.origin, term) && !Matches(hero.heroClassName, term)) continue;

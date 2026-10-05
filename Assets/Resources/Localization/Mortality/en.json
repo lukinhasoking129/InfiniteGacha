@@ -214,7 +214,7 @@
     },
     {
       "key": "memorial.state.pending",
-      "text": "Brought back by a survivor • awaiting collection"
+      "text": "Recoverable items • awaiting collection"
     },
     {
       "key": "memorial.state.collected",
@@ -230,7 +230,7 @@
     },
     {
       "key": "memorial.hallPending",
-      "text": "Build the Hall to pay tribute. Equipment brought by survivors can be received here."
+      "text": "Memories preserved. Build the Hall to visit them and collect their recoverable items."
     },
     {
       "key": "memorial.relic.hammer.name",
