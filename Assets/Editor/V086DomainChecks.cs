@@ -100,13 +100,15 @@ public static class V086DomainChecks
         save.saveVersion = GameSaveData.LatestVersion;
         save.gold = 54321; save.gems = 1234; var record = TowerRules.Record(save, 6, true);
         var run = MissionSimulation.Create(Party(save), record.seed, 6, save);
-        save.activeMission = run; // The old fixture's faction-only threat is intentionally inconsistent.
+        save.activeMission = run; save.missionInProgress = true; // Same persisted lifecycle flag as production.
+        save.Upgrade(); // GameSaveService.Save normalizes before writing a historical snapshot.
         string identity = JsonUtility.ToJson(save.worldIdentity), floor = JsonUtility.ToJson(record);
         int checksum = MissionReplayRules.Checksum(run), rng = save.randomState;
         var copy = JsonUtility.FromJson<GameSaveData>(JsonUtility.ToJson(save)); copy.Upgrade();
         Check(copy.worldIdentity.encounterVersion == 0 && !WorldEncounterRules.Enabled(copy), "Migration installed new encounter rules");
         Check(copy.worldThreat == save.worldThreat && JsonUtility.ToJson(copy.worldIdentity) == identity, "Migration rewrote legacy identity");
-        Check(JsonUtility.ToJson(TowerRules.Record(copy, 6, true)) == floor && MissionReplayRules.Checksum(copy.activeMission) == checksum, "Migration changed historical floor/run");
+        Check(JsonUtility.ToJson(TowerRules.Record(copy, 6, true)) == floor, "Migration changed historical floor");
+        Check(MissionReplayRules.Checksum(copy.activeMission) == checksum, "Migration changed historical run: " + checksum + " -> " + MissionReplayRules.Checksum(copy.activeMission));
         Check(copy.gold == save.gold && copy.gems == save.gems && copy.randomState == rng && copy.heroes.Count == save.heroes.Count, "Migration lost progress");
         var coherent = Fixture(86002); var existing = TowerRules.Record(coherent, 3, true);
         existing.worldEncounterVersion = 0; existing.encounterFactionName = null;
