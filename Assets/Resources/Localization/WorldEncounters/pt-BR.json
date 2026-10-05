@@ -1,0 +1,24 @@
+{
+  "schemaVersion":1,"locale":"pt-BR","entries":[
+    {"key":"world86.threat","text":"{faction} — {creature}"},
+    {"key":"world86.profile","text":"AMEAÇA: {threat}"},
+    {"key":"world86.legacy","text":"MUNDO LEGADO • encontros históricos por arco; ameaça antiga não determina as espécies"},
+    {"key":"world86.encounter","text":"PRESENÇA LOCAL • {threat}"},
+    {"key":"world86.visitors","text":"Visitantes do bioma"},
+    {"key":"world86.arcTitle","text":"{faction} • capítulo {chapter}"},
+    {"key":"world86.arcSummary","text":"Em {world}, a presença de {creature} ligados a {faction} ameaça as rotas. Consulte o objetivo da operação antes de enviar a equipe."},
+    {"key":"world86.arcClue","text":"O reconhecimento confirmou a presença de {creature}. As condições locais e a próxima operação ainda precisam ser investigadas."},
+    {"key":"world86.goblins","text":"goblins"},
+    {"key":"world86.bandits","text":"bandidos"},
+    {"key":"world86.wolves","text":"lobos"},
+    {"key":"world86.slimes","text":"slimes"},
+    {"key":"world86.undead","text":"mortos-vivos"},
+    {"key":"world86.kobolds","text":"kobolds"},
+    {"key":"world86.orcs","text":"orcs"},
+    {"key":"world86.insects","text":"insetos gigantes"},
+    {"key":"world86.cultists","text":"cultistas"},
+    {"key":"world86.automatons","text":"autômatos"},
+    {"key":"world86.fungi","text":"criaturas fúngicas"},
+    {"key":"world86.harpies","text":"hárpias"}
+  ]
+}

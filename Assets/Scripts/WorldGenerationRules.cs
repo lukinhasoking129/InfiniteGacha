@@ -19,7 +19,6 @@ public static class WorldGenerationRules
 
     static readonly string[] Prefixes = { "Aster", "Neral", "Vhal", "Lumen", "Caldris", "Meral", "Ordan", "Erynd" };
     static readonly string[] Suffixes = { "a Fraturada", "das Cinzas", "dos Dois Sóis", "do Véu", "das Coroas", "Abissal", "da Aurora", "Sem Lua" };
-    static readonly string[] Threats = { "os Sem-Rosto", "a Hoste Cinzenta", "os Peregrinos do Vazio", "a Coroa Oca", "os Devoradores de Ecos", "a Legião sem Estandarte" };
 
     public static void UpgradeSave(GameSaveData save)
     {
@@ -41,7 +40,7 @@ public static class WorldGenerationRules
                 difficultyRoll < 91 ? WorldDifficulty.Hostile : WorldDifficulty.Calamity;
             save.worldMagicLaw = (WorldMagicLaw)random.Range(0, 4);
             save.worldSociety = (WorldSociety)random.Range(0, 4);
-            save.worldThreat = Threats[random.Range(0, Threats.Length)];
+            random.Range(0, 6); // Preserve the historical RNG position, not a competing identity.
             save.worldHumanPercent = 42 + random.Range(0, 27);
         }
         if (save.worldProfileVersion < CurrentProfileVersion)
@@ -51,7 +50,6 @@ public static class WorldGenerationRules
         }
         save.worldProfileVersion = CurrentProfileVersion;
         if (string.IsNullOrWhiteSpace(save.worldName)) save.worldName = Prefixes[prefix] + ", " + Suffixes[suffix];
-        if (string.IsNullOrWhiteSpace(save.worldThreat)) save.worldThreat = Threats[random.Range(0, Threats.Length)];
         save.worldHumanPercent = Math.Max(30, Math.Min(75, save.worldHumanPercent));
         if (save.isometricCameraQuarterTurns < 0 || save.isometricCameraQuarterTurns > 3) save.isometricCameraQuarterTurns = 0;
         if (save.heroes != null)
@@ -112,7 +110,7 @@ public static class WorldGenerationRules
     {
         if (save == null) return "Mundo indisponível";
         return "MUNDO " + save.worldName + "  •  SEED " + SeedLabel(save.worldSeed) + "  •  " + DifficultyName(save.worldDifficulty) +
-            "  •  AMEAÇA BASE: " + EnemyFamilyName(save.worldEnemyArchetype).ToUpperInvariant();
+            "  •  " + WorldEncounterRules.Profile(save);
     }
 
     public static string Introduction(GameSaveData save)

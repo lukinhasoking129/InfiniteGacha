@@ -1,0 +1,26 @@
+{
+  "schemaVersion": 1,
+  "creatures": [
+    {"id":"goblins","labelKey":"world86.goblins","archetype":0,"weight":25,"worldThemes":["amber-gardens","iron-aurora"]},
+    {"id":"bandits","labelKey":"world86.bandits","archetype":1,"weight":15,"worldThemes":["iron-aurora"]},
+    {"id":"wolves","labelKey":"world86.wolves","archetype":2,"weight":15,"worldThemes":["amber-gardens"]},
+    {"id":"slimes","labelKey":"world86.slimes","archetype":3,"weight":15,"worldThemes":["tidal-veil"]},
+    {"id":"undead","labelKey":"world86.undead","archetype":4,"weight":25,"worldThemes":["tidal-veil"]},
+    {"id":"kobolds","labelKey":"world86.kobolds","archetype":5,"weight":15,"worldThemes":["iron-aurora"]},
+    {"id":"orcs","labelKey":"world86.orcs","archetype":6,"weight":15,"worldThemes":["iron-aurora"]},
+    {"id":"giant-insects","labelKey":"world86.insects","archetype":7,"weight":30,"worldThemes":["amber-gardens","tidal-veil"]},
+    {"id":"cultists","labelKey":"world86.cultists","archetype":8,"weight":20,"worldThemes":["tidal-veil"]},
+    {"id":"automatons","labelKey":"world86.automatons","archetype":9,"weight":30,"worldThemes":["iron-aurora"]},
+    {"id":"fungal-creatures","labelKey":"world86.fungi","archetype":10,"weight":15,"worldThemes":["amber-gardens"]},
+    {"id":"harpies","labelKey":"world86.harpies","archetype":11,"weight":15,"worldThemes":["amber-gardens","tidal-veil"]}
+  ],
+  "biomes": [
+    {"biome":0,"visitors":[2,6,11]},
+    {"biome":1,"visitors":[2,7,10]},
+    {"biome":2,"visitors":[1,4,9]},
+    {"biome":3,"visitors":[1,6,8]},
+    {"biome":4,"visitors":[5,7,9]},
+    {"biome":5,"visitors":[3,7,10]},
+    {"biome":6,"visitors":[2,4,9]}
+  ]
+}

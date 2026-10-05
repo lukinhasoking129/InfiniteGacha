@@ -1,0 +1,24 @@
+{
+  "schemaVersion":1,"locale":"en","entries":[
+    {"key":"world86.threat","text":"{faction} — {creature}"},
+    {"key":"world86.profile","text":"THREAT: {threat}"},
+    {"key":"world86.legacy","text":"LEGACY WORLD • historical arc encounters; the old threat does not determine species"},
+    {"key":"world86.encounter","text":"LOCAL PRESENCE • {threat}"},
+    {"key":"world86.visitors","text":"Biome visitors"},
+    {"key":"world86.arcTitle","text":"{faction} • chapter {chapter}"},
+    {"key":"world86.arcSummary","text":"In {world}, {creature} linked to {faction} threaten the routes. Check the operation's objective before sending the team."},
+    {"key":"world86.arcClue","text":"Reconnaissance confirmed the presence of {creature}. Local conditions and the next operation still need investigation."},
+    {"key":"world86.goblins","text":"goblins"},
+    {"key":"world86.bandits","text":"bandits"},
+    {"key":"world86.wolves","text":"wolves"},
+    {"key":"world86.slimes","text":"slimes"},
+    {"key":"world86.undead","text":"undead"},
+    {"key":"world86.kobolds","text":"kobolds"},
+    {"key":"world86.orcs","text":"orcs"},
+    {"key":"world86.insects","text":"giant insects"},
+    {"key":"world86.cultists","text":"cultists"},
+    {"key":"world86.automatons","text":"automatons"},
+    {"key":"world86.fungi","text":"fungal creatures"},
+    {"key":"world86.harpies","text":"harpies"}
+  ]
+}

@@ -1,5 +1,17 @@
 # Checklist — v0.45.1 / acabamento visual em revisão
 
+## Adendo v0.86.0 — ameaça e encontros
+
+- [validado] Uma atribuição de `save.worldThreat` em Scripts; JSON, referências
+  e modelo de dados com 300 mundos/3.000 andares, doze famílias cobertas.
+- [parcial] Identidade/encontros ligados no código; modelos de insetos/lobos
+  e demais criaturas existentes reaproveitados. Nenhuma arte protegida editada.
+- [pendente] Execução C#/Unity, captura de três mundos e comparação visual,
+  goldens/replays/build/P03. Pré-flight de memória bloqueou os runners.
+  Não declarar o modelo de dados como prova de combate renderizado.
+- [pendente] Android/iOS [não validado em dispositivo]. Provas e limites em
+  `../0.86.0/CHECKLIST.md` e TESTES.md; save pessoal não alterado.
+
 ## Adendo v0.85.0 — camadas de popup
 
 - [validado] 30.088 checks leves da ordem + 15 de fonte; conflitos 200/350

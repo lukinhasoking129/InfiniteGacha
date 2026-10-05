@@ -168,6 +168,8 @@ public sealed class MissionRun
     public float elapsed, intermission;
     public bool settled;
     public bool isTutorial, isTutorialReplay, isTutorialFirstFloor;
+    public int worldEncounterVersion;
+    public string encounterFactionName;
     public bool isFtuePrologue;
     public BattlefieldType battlefield;
     public WorldEnemyArchetype enemyArchetype;
@@ -295,6 +297,7 @@ public static partial class MissionSimulation
             run.specialMissionContext = linkedRecord.narrativeSummary;
         }
         WorldStoryRules.BindMission(save,run);
+        WorldEncounterRules.Bind(run, linkedRecord, save, towerMission);
         run.mortalityRulesVersion = save == null ? 0 : save.mortalityRulesVersion;
         run.featRulesVersion = save == null ? 0 : save.featRulesVersion;
         if (linkedRecord != null && linkedRecord.hasLinkedObjective)

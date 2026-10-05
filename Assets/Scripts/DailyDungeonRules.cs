@@ -86,6 +86,7 @@ public static class DailyDungeonRules
             fauna.x = guarded.x + 1.5f;
             fauna.z = guarded.z + 1.2f;
         }
+        WorldEncounterRules.ApplyDungeon(save, run);
         for (int i = 0; i < run.heroes.Count; i++)
         {
             run.heroes[i].x = run.extractionX + (i % 3) * 1.4f;

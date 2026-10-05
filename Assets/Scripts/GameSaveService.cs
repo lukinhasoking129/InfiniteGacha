@@ -102,7 +102,7 @@ public static class GameSaveService
         if (loaded.randomState == 0)
             loaded.randomState = CreateSeed();
 
-        bool newerSave = loaded.saveVersion > CurrentSaveVersion || loaded.settlement != null && loaded.settlement.rulesVersion > 1 || loaded.progressionRulesVersion > 1 || loaded.dungeons != null && loaded.dungeons.rulesVersion > 1 || loaded.returnLoop != null && loaded.returnLoop.rulesVersion > 1;
+        bool newerSave = loaded.saveVersion > CurrentSaveVersion || loaded.worldIdentity != null && loaded.worldIdentity.encounterVersion > 1 || loaded.settlement != null && loaded.settlement.rulesVersion > 1 || loaded.progressionRulesVersion > 1 || loaded.dungeons != null && loaded.dungeons.rulesVersion > 1 || loaded.returnLoop != null && loaded.returnLoop.rulesVersion > 1;
         loaded.Upgrade();
         if (!newerSave && ProductionInitialization) SettlementRules.Install(loaded);
         if (!newerSave && ProductionInitialization) HeroProgressionRules.Install(loaded);
@@ -162,7 +162,7 @@ public static class GameSaveService
         };
         RankedMaterialRules.InitializeNewGame(save);
         WorldGenerationRules.UpgradeSave(save);
-        if (ProductionInitialization) WorldIdentityRules.InitializeNew(save, true);
+        if (ProductionInitialization) WorldIdentityRules.InitializeNew(save, true, true);
         NexusBaseRules.InitializeNewLayout(save);
         if (ProductionInitialization)
         {

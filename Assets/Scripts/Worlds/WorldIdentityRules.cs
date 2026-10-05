@@ -9,7 +9,7 @@ public static class WorldIdentityRules
     public static int Hash(string text)
     { unchecked { int hash = 17; if (text != null) foreach (char c in text) hash = hash * 31 + c; return hash; } }
 
-    public static WorldIdentity Generate(int seed, bool compose = false)
+    public static WorldIdentity Generate(int seed, bool compose = false, bool coherentEncounters = false)
     {
         WorldGenerationDocument data = WorldContent.Generation;
         var rng = new DeterministicRandom(unchecked(seed ^ 0x5717A11));
@@ -34,6 +34,7 @@ public static class WorldIdentityRules
         world.cityArchetype = rng.Pick(data.cityArchetypes);
         world.kingdomArchetype = rng.Pick(data.kingdomArchetypes);
         if (compose) ComposedIdentityRules.ComposeWorld(world);
+        if (coherentEncounters) WorldEncounterRules.Initialize(world);
         return world;
     }
     static T Weighted<T>(T[] values, Func<T, int> weight, DeterministicRandom rng)
@@ -53,11 +54,12 @@ public static class WorldIdentityRules
         }
         throw new InvalidOperationException("Insufficient unique world names");
     }
-    public static void InitializeNew(GameSaveData save, bool compose = false)
+    public static void InitializeNew(GameSaveData save, bool compose = false, bool coherentEncounters = false)
     {
-        save.worldIdentityVersion = 1; save.worldIdentity = Generate(save.worldSeed, compose);
+        save.worldIdentityVersion = 1; save.worldIdentity = Generate(save.worldSeed, compose, coherentEncounters);
         save.worldName = save.worldIdentity.worldName; save.worldDifficulty = save.worldIdentity.difficulty;
-        save.worldThreat = save.worldIdentity.factions[0].name;
+        save.worldThreat = WorldEncounterRules.Threat(save.worldIdentity);
+        if (coherentEncounters) save.worldEnemyArchetype = WorldEncounterRules.Primary(save.worldIdentity);
         save.waitingRoomName = save.worldIdentity.worldName;
         save.story = new StoryProgress { schemaVersion = 1 };
     }

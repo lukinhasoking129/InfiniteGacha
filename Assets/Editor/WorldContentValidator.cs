@@ -24,6 +24,7 @@ public sealed class WorldContentValidator : IPreprocessBuildWithReport
         WorldContent.Reload();
         for(int i=0;i<3;i++) Key("world.statue."+i);
         var data=WorldContent.Generation;
+        WorldEncounterContentValidator.Validate();
         Require(data.schemaVersion==1 && data.generatorVersion==1 && data.activeTrack=="B","unsupported schema / IP track (license required for A)");
         Bank(data.worldPrefixes,"world prefixes"); Bank(data.worldSuffixes,"world suffixes");
         Bank(data.placePrefixes,"places"); Bank(data.placeSuffixes,"place suffixes");

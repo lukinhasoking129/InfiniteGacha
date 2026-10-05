@@ -1,4 +1,13 @@
-# Pick Me Up Infinite Gacha — v0.85.0
+# Pick Me Up Infinite Gacha — v0.86.0
+
+v0.86.0 unifica a ameaça de contas novas na WorldIdentity: facção + família
+de criaturas, com encontros coerentes na Torre e dungeons. Andares conhecidos,
+missões em andamento e replays de contas antigas permanecem históricos;
+essas contas mostram o aviso de mundo legado. Envelope do save continua 46.
+JSON e modelo de dados passaram; execução C#/Unity, captura e build ainda
+não certificados por pressão de memória. Estado em `Docs/0.86.0/CHECKLIST.md`.
+Runner protegido: `Tools/ValidateWorldEncounters.ps1 -FullSuite -CaptureUI -BuildWindows`.
+`Tools/CheckWorldEncounterData.ps1` valida dados/modelo, NÃO o gameplay.
 
 v0.85.0 corrige a prioridade dos popups de equipamento/herói e famílias
 auditadas. Canvas/raycaster/fundo próprios, ordenação acima da UI ativa,

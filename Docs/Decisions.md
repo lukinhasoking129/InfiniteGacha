@@ -1,5 +1,46 @@
 # Registro de decisões
 
+## 05/10/2026 — v0.86.0: identidade única da ameaça/encontros
+
+- Decisão: P17 (`WorldIdentityRules`) é a autoridade da identidade em contas
+  novas. A facção tem nome próprio e `creatureThemeId`; o campo legado
+  `worldThreat` deriva de ambos, em uma única atribuição dentro de
+  `InitializeNew`. O gerador antigo permanece adaptador de seeds/campos e
+  regras históricas, sem escrever ameaça. Alternativa descartada: usar o
+  nome da facção como se fosse uma espécie ou sortear uma segunda ameaça.
+- Decisão: catálogo original `Resources/Worlds/world-encounters-v1.json`,
+  esquema 1, doze famílias e sete biomas, validado pelo gate P17 do build.
+  Canal `DeterministicRandom` exclusivo da seed; não consome RNG da campanha.
+  As famílias são ponderadas conforme os três temas visuais do mundo.
+- Decisão: a ameaça principal predomina por todo o mundo. Capítulos 4 e 8
+  de cada década podem ter visitantes do bioma; os outros oito andares
+  mantêm a família principal. Não usar facções aleatórias de arcos seguintes
+  para diluir a ameaça declarada. Chefes únicos/objetivos especiais já
+  existentes (incluindo o 20) conservam suas exceções próprias.
+- Decisão: diária/semanal mantêm fauna opcional, comportamento territorial,
+  quantidades, recompensas e rotação. Quatro de cada cinco guardiões recebem
+  a família do mundo; o quinto pode usar a do bioma. A configuração final
+  recebe o save real: `RotationSave` não contém a identidade P17.
+- Decisão de migração: **coerência total somente em saves novos**. Campo
+  aditivo `WorldIdentity.encounterVersion=1` instalado explicitamente na
+  criação normal; ausência/zero conserva as tabelas históricas. Não alterar
+  o save pessoal, não reinterpretar uma palavra antiga como espécie e não
+  reescrever os dez snapshots/vinte replays encontrados nele. A UI identifica
+  mundo legado e explica que ameaça antiga não controla as espécies.
+  Alternativa descartada: atualizar a coorte em load e transformar andares
+  já conhecidos em encontros diferentes. Envelope permanece 46.
+- Decisão: snapshots de andar e missão guardam versão/facção. Checksum de
+  replay remove os campos aditivos só na coorte zero; golden P02 não é
+  regravado. Prefixos de contexto `world-v3` (composição) / `world-v4`
+  (bancos antigos + encontros novos) não colidem com os contextos v1/v2.
+- Decisão: campos de narrativa dos andares novos acima do 10 usam templates
+  da ameaça real, sem substituir objetivos, fases, IDs de arco ou recompensas.
+  Primeiro arco continua com o contexto P17 já resolvido. Não produzir arte
+  nem trocar rigs: espécies usam os modelos existentes; aceite visual pendente.
+- Segurança: compilador e suíte bloquearam no preflight de memória (>80%);
+  não aumentar o limite nem abrir Unity/Blender. Verificação de JSON/modelo
+  não certifica runtime, migração, replays, captura, FPS ou build Windows.
+
 ## 01/10/2026 — v0.67.0: tutorial no fluxo normal
 
 - **Decisão:** FTUE P14/P15 é a fonte da navegação para contas novas; o

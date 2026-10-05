@@ -21,6 +21,10 @@
     <type fullname="NamedHeroDocument" preserve="all" />
     <type fullname="StoryDocument" preserve="all" />
     <type fullname="WorldIdentity" preserve="all" />
+    <type fullname="WorldFaction" preserve="all" />
+    <type fullname="WorldEncounterDocument" preserve="all" />
+    <type fullname="WorldCreatureTheme" preserve="all" />
+    <type fullname="WorldBiomeEncounter" preserve="all" />
     <type fullname="StoryProgress" preserve="all" />
   </assembly>
 </linker>

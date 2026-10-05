@@ -12,7 +12,7 @@ public readonly struct StoryLinePresented
 public static class WorldStoryRules
 {
     static readonly System.Collections.Generic.Dictionary<string,WorldIdentity> MissionWorlds = new System.Collections.Generic.Dictionary<string,WorldIdentity>();
-    static string WorldKey(WorldIdentity world) => (world.generatorVersion >= 2 ? "world-v2/" : "world-v1/")+world.seed.ToString(System.Globalization.CultureInfo.InvariantCulture);
+    static string WorldKey(WorldIdentity world) => (world.encounterVersion == 1 ? world.generatorVersion >= 2 ? "world-v3/" : "world-v4/" : world.generatorVersion >= 2 ? "world-v2/" : "world-v1/")+world.seed.ToString(System.Globalization.CultureInfo.InvariantCulture);
     public static void BindMission(GameSaveData save,MissionRun run)
     {
         if (!WorldIdentityRules.IsGenerated(save)) return;
@@ -22,11 +22,11 @@ public static class WorldStoryRules
     }
     public static WorldIdentity MissionIdentity(string id)
     {
-        if (id==null || !(id.StartsWith("world-v1/",StringComparison.Ordinal)||id.StartsWith("world-v2/",StringComparison.Ordinal))) return null;
+        if (id==null || !(id.StartsWith("world-v1/",StringComparison.Ordinal)||id.StartsWith("world-v2/",StringComparison.Ordinal)||id.StartsWith("world-v3/",StringComparison.Ordinal)||id.StartsWith("world-v4/",StringComparison.Ordinal))) return null;
         int end=id.IndexOf('/',9);
         if (end<0 || !int.TryParse(id.Substring(9,end-9),System.Globalization.NumberStyles.Integer,System.Globalization.CultureInfo.InvariantCulture,out int seed)) return null;
         string key=id.Substring(0,end);
-        if (!MissionWorlds.TryGetValue(key,out var world)) { world=WorldIdentityRules.Generate(seed,id.StartsWith("world-v2/",StringComparison.Ordinal)); MissionWorlds.Add(key,world); }
+        if (!MissionWorlds.TryGetValue(key,out var world)) { bool coherent=id.StartsWith("world-v3/",StringComparison.Ordinal)||id.StartsWith("world-v4/",StringComparison.Ordinal); world=WorldIdentityRules.Generate(seed,id.StartsWith("world-v3/",StringComparison.Ordinal)||id.StartsWith("world-v2/",StringComparison.Ordinal),coherent); MissionWorlds.Add(key,world); }
         return world;
     }
     public static void Upgrade(GameSaveData save)

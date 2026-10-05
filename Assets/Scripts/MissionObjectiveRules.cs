@@ -127,6 +127,7 @@ public static class MissionObjectiveRules
             (run.objectiveStage + 1) + "/" + Math.Max(1, run.objectiveStageCount) : BattlefieldRules.Name(run.battlefield);
         var world = WorldStoryRules.MissionIdentity(run.specialMissionId);
         run.enemyFactionName = world == null ? WorldGenerationRules.EnemyFamilyName(run.enemyArchetype) : world.factions[0].name;
+        if (run.worldEncounterVersion == 1) run.enemyFactionName = WorldEncounterRules.MissionThreat(run);
         run.primaryObjectiveText = BriefingFor(run.objectiveType);
         if (run.isSpecialMission)
         {

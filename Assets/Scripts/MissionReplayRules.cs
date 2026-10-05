@@ -272,6 +272,8 @@ public static class MissionReplayRules
     {
         if (run == null) return 0;
         string json = JsonUtility.ToJson(run);
+        if (run.worldEncounterVersion <= 0) json = json.Replace(",\"worldEncounterVersion\":0", "")
+            .Replace(",\"encounterFactionName\":\"\"", "").Replace(",\"encounterFactionName\":null", "");
         if (!run.isFtuePrologue) json = json.Replace(",\"isFtuePrologue\":false", ""); // Preserve checksums of pre-v077 snapshots.
         json = MissionSimulation.LegacyCompositionJson(json);
         if (run.dungeon == null || run.dungeon.version <= 0)

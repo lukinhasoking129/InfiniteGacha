@@ -102,6 +102,7 @@ public static class DungeonActivityRules
         run.failureConditionText=DungeonText.Source("safeReturn");
         run.rewardPreviewText=DungeonText.Source("gemBudget",GameText.Arg("cap",weekly?DungeonContent.Data.weeklyGemCap:DungeonContent.Data.dailyGemCap));
         run.knownInformation=run.missionMapName+"\n"+run.primaryObjectiveText+"\n"+run.failureConditionText;
+        WorldEncounterRules.ApplyDungeon(s,run);
     }
     public static bool Start(GameSaveData s,bool weekly,IDungeonClock clock,out string message)
     {

@@ -38,6 +38,8 @@ public sealed class TowerFloorRecord
     public MissionWeather weather;
     public MissionTimeOfDay timeOfDay;
     public WorldEnemyArchetype enemyArchetype;
+    public int worldEncounterVersion;
+    public string encounterFactionName;
     public int enemyHealthPercent;
     public int enemyAttackPercent;
     public int enemyCountBonus;
@@ -140,6 +142,7 @@ public static class TowerRules
         }
         ApplyNarrativeDefinition(record);
         if (WorldIdentityRules.IsGenerated(save)) WorldStoryRules.ApplyFloor(save, record);
+        if (freshDefinition) WorldEncounterRules.ApplyFloor(save, record);
         record.definitionVersion = CurrentDefinitionVersion;
     }
 

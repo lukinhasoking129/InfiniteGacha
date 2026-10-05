@@ -8,11 +8,13 @@ using System.Collections.Generic;
     public string worldName, city, bridge, kingdom, plaza, pantheon, nobleTitle, themeId, accentHex, cityArchetype, kingdomArchetype;
     public WorldDifficulty difficulty;
     public int specialCadence, healthPercent, attackPercent, countBonus, deathModifier;
+    // Absent in existing saves: those keep historical encounter tables.
+    public int encounterVersion;
     public HeroRace[] races;
     public string[] biomeKeys;
     public WorldFaction[] factions;
 }
-[Serializable] public sealed class WorldFaction { public string id, name, themeId; }
+[Serializable] public sealed class WorldFaction { public string id, name, themeId, creatureThemeId; }
 [Serializable] public sealed class WorldGenerationDocument
 {
     public int schemaVersion, generatorVersion;
