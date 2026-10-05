@@ -48,6 +48,7 @@ public sealed partial class ExpeditionController : MonoBehaviour
         arena.Initialize(this, canvas, ui.gemsText.font);
         gameObject.AddComponent<MortalityHud>().Initialize(this,canvas,ui.gemsText.font);
         gameObject.AddComponent<TowerEncounterHud>().Initialize(this,canvas,ui.gemsText.font);
+        InitializeMissionReturn(canvas);
     }
 
     public void Equip(string id, HeroWeapon weapon, HeroArmor armor)
@@ -415,7 +416,7 @@ public sealed partial class ExpeditionController : MonoBehaviour
         LastMessage = message;
         Commit();
         arena.Close();
-        owner.NavigationUI.ShowNexusMessage(message);
+        ShowMissionReturn();
     }
 
     void Commit()

@@ -240,6 +240,14 @@ public static class GameText
             if (extra.entries != null) entries.AddRange(extra.entries);
             document.entries = entries.ToArray();
         }
+        TextAsset missionReturns = Resources.Load<TextAsset>("Localization/MissionReturn/" + requestedLocale);
+        if (document != null && missionReturns != null)
+        {
+            var extra = JsonUtility.FromJson<StringTableDocument>(missionReturns.text);
+            var entries = new List<StringTableEntry>(document.entries);
+            if (extra.entries != null) entries.AddRange(extra.entries);
+            document.entries = entries.ToArray();
+        }
         return document;
     }
 

@@ -17,6 +17,8 @@ public sealed class GameSaveData
 {
     public const int LatestVersion = 46;
     public ReturnState returnLoop;
+    // Additive presentation receipts. Never part of mission/replay simulation.
+    public List<MissionReturnSummary> missionReturnSummaries;
     public int saveVersion = LatestVersion;
     public int mortalityRulesVersion;
     public int featRulesVersion;

@@ -1,0 +1,30 @@
+{
+  "schemaVersion": 1, "locale": "en", "entries": [
+    {"key":"missionReturn.victory","text":"MISSION COMPLETE"},
+    {"key":"missionReturn.returned","text":"PARTY RETURN"},
+    {"key":"missionReturn.tower","text":"Tower · Floor {floor}"},
+    {"key":"missionReturn.daily","text":"Daily dungeon · Return to base"},
+    {"key":"missionReturn.weekly","text":"Weekly dungeon · Return to base"},
+    {"key":"missionReturn.exploration","text":"Exploration · Floor {floor} region"},
+    {"key":"missionReturn.contract","text":"Daily mission · Floor {floor}"},
+    {"key":"missionReturn.prologue","text":"Prologue · The party returned"},
+    {"key":"missionReturn.continue","text":"CONTINUE TO BASE"},
+    {"key":"missionReturn.base","text":"Party returned. Visit the Tower or prepare the next mission."},
+    {"key":"missionReturn.rewards","text":"REWARDS RECEIVED"},
+    {"key":"missionReturn.noRewards","text":"No rewards obtained on this return."},
+    {"key":"missionReturn.development","text":"HERO PROGRESSION"},
+    {"key":"missionReturn.noNews","text":"No news — no hero gained a level or developed a skill."},
+    {"key":"missionReturn.gold","text":"Gold"},
+    {"key":"missionReturn.gems","text":"Gems"},
+    {"key":"missionReturn.materials","text":"Construction materials"},
+    {"key":"missionReturn.refund","text":"Returned wallets (not a reward)"},
+    {"key":"missionReturn.supplies","text":"Training supplies"},
+    {"key":"missionReturn.essence","text":"Essence"},
+    {"key":"missionReturn.seals","text":"Seals"},
+    {"key":"missionReturn.cores","text":"Cores"},
+    {"key":"missionReturn.died","text":"Permanent death · Visit the Hall of Memories"},
+    {"key":"missionReturn.level","text":"Level {before} → {after}"},
+    {"key":"missionReturn.learned","text":"New skill: {skill} · Lv. {after}"},
+    {"key":"missionReturn.evolved","text":"{skill} · Lv. {before} → {after}"}
+  ]
+}

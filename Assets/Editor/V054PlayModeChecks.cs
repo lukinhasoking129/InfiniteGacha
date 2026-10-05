@@ -295,6 +295,8 @@ public static partial class V054PlayModeChecks
         ui.GetComponent<ExpeditionArenaView>().RenderState(run,false); yield return null;
         Click("Return"); ui.Expedition.enabled = true; yield return null;
         Check(GameSaveService.Current.activeMission == null && !ui.Expedition.ArenaOpen, "Return button did not settle the floor: " + ui.Expedition.LastMessage);
+        Check(ui.Expedition.ReturnSummaryView.Visible, "Mission return summary missing before tutorial resumes");
+        Click("ContinueMissionReturn"); yield return null;
     }
     static void Click(string id, string parent = null)
     {

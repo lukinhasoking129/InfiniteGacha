@@ -515,6 +515,7 @@ public static class CampaignRules
         MissionRun run = save.activeMission;
         if (run == null || run.settled || run.phase == MissionPhase.Active)
         { message = "Não há uma missão concluída para receber."; return false; }
+        var returnSnapshot = MissionReturnSummaryRules.Capture(save, run);
         bool won = run.phase == MissionPhase.Victory;
         bool safeGathering = DungeonActivityRules.SafeGathering(run);
         // Daily/weekly safety is explicit in P06; never applies to Tower, contracts or old replay snapshots.
@@ -816,6 +817,8 @@ public static class CampaignRules
             GameText.Arg("elimination", eliminationText), GameText.Arg("count", run.dailyMaterialDelivered),
             GameText.Arg("loot", run.isExplorationDungeon ? explorationText : dailyRankedText),
             GameText.Arg("meat", meatReward == null ? "." : $", mais Carne Fresca(F) x{run.meatCollected}."));
+        MissionReturnSummaryRules.Complete(save, returnSnapshot, MissionReturnSummaryRules.Activity(run),
+            run.isExplorationDungeon ? run.explorationMilestoneFloor : run.floor, won);
         return true;
     }
 

@@ -39,6 +39,8 @@ public sealed partial class FtueController : MonoBehaviour
         if (FtueRules.Active(save)) FtueRules.Tick(save, Time.unscaledDeltaTime);
         poll += Time.unscaledDeltaTime;
         if (poll >= .25f) { poll = 0; Refresh(); }
+        // Mission receipt takes precedence over the next lesson/demo ending.
+        if (MissionReturnSummaryRules.Pending(save) != null) return;
         if (!introShown && FtueRules.Active(save) && CurrentStep == FtueStep.Opening && modal == null)
         { introShown = true; ShowOpening(); }
         if (!prologueIntroShown && PrologueFlowRules.Entry(save) && save.activeMission == null && modal == null)

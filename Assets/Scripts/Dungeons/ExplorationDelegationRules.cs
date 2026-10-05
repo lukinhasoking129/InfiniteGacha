@@ -47,6 +47,9 @@ public static class ExplorationDelegationRules
     public static void Complete(GameSaveData s,ExplorationAssignment job)
     {
         if(s.dungeons.reports.Exists(r=>r.sequence==job.sequence))return;
+        var returnIds = new List<string>();
+        foreach (var budget in job.budgets) returnIds.Add(budget.heroId);
+        var returnSnapshot = MissionReturnSummaryRules.Capture(s, returnIds);
         var report=new ExplorationReturnReport {sequence=job.sequence,milestone=job.milestone,region=job.region,
             minutes=job.minutes,returnedTicks=job.endsTicks,teamName=job.teamName,focus=job.focus};
         var random=new DeterministicRandom(job.seed);
@@ -97,6 +100,9 @@ public static class ExplorationDelegationRules
             report.heroes.Add(r);
         }
         s.completedExplorationDungeons.Add(job.milestone);s.dungeons.reports.Add(report);
+        var receipt = MissionReturnSummaryRules.Complete(s, returnSnapshot, "exploration", job.milestone, true);
+        foreach (var heroReport in report.heroes) receipt.refundedGold += heroReport.refunded;
+        receipt.gold = Math.Max(0, receipt.gold - receipt.refundedGold);
         // Milestones are finite (ten), so reports can remain intact for the life of the account.
     }
     static RankedMaterialKind Rare(int milestone,DeterministicRandom random)

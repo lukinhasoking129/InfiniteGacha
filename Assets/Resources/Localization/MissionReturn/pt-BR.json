@@ -1,0 +1,30 @@
+{
+  "schemaVersion": 1, "locale": "pt-BR", "entries": [
+    {"key":"missionReturn.victory","text":"MISSÃO CONCLUÍDA"},
+    {"key":"missionReturn.returned","text":"RETORNO DA EQUIPE"},
+    {"key":"missionReturn.tower","text":"Torre · Andar {floor}"},
+    {"key":"missionReturn.daily","text":"Dungeon diária · Retorno à base"},
+    {"key":"missionReturn.weekly","text":"Masmorra semanal · Retorno à base"},
+    {"key":"missionReturn.exploration","text":"Exploração · Região do andar {floor}"},
+    {"key":"missionReturn.contract","text":"Missão diária · Andar {floor}"},
+    {"key":"missionReturn.prologue","text":"Prólogo · A equipe retornou"},
+    {"key":"missionReturn.continue","text":"CONTINUAR PARA A BASE"},
+    {"key":"missionReturn.base","text":"Equipe de volta. Consulte a Torre ou prepare a próxima missão."},
+    {"key":"missionReturn.rewards","text":"RECOMPENSAS RECEBIDAS"},
+    {"key":"missionReturn.noRewards","text":"Nenhuma recompensa obtida neste retorno."},
+    {"key":"missionReturn.development","text":"EVOLUÇÃO DOS HERÓIS"},
+    {"key":"missionReturn.noNews","text":"Sem novidades — ninguém subiu de nível ou desenvolveu habilidades."},
+    {"key":"missionReturn.gold","text":"Ouro"},
+    {"key":"missionReturn.gems","text":"Gemas"},
+    {"key":"missionReturn.materials","text":"Materiais de construção"},
+    {"key":"missionReturn.refund","text":"Carteiras devolvidas (não é recompensa)"},
+    {"key":"missionReturn.supplies","text":"Suprimentos de treino"},
+    {"key":"missionReturn.essence","text":"Essência"},
+    {"key":"missionReturn.seals","text":"Selos"},
+    {"key":"missionReturn.cores","text":"Núcleos"},
+    {"key":"missionReturn.died","text":"Morte permanente · Consulte o Salão de Memórias"},
+    {"key":"missionReturn.level","text":"Nível {before} → {after}"},
+    {"key":"missionReturn.learned","text":"Nova habilidade: {skill} · Nv. {after}"},
+    {"key":"missionReturn.evolved","text":"{skill} · Nv. {before} → {after}"}
+  ]
+}
