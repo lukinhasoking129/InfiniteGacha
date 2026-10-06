@@ -1,4 +1,10 @@
-# Pick Me Up Infinite Gacha — v0.88.0
+# Pick Me Up Infinite Gacha — v0.89.0
+
+v0.89.0 reserva destinos/waypoints dos moradores e corrige o desvio circular
+em pontos ocupados. Rotação suavizada, portas/grade/save 46 preservados.
+Diagnóstico e capturas reais antes/depois com 48: `Docs/0.89.0/REVIEW.html`.
+Testes, desempenho local e limites: `Docs/0.89.0/CHECKLIST.md`.
+Runner protegido: `Tools/ValidateResidentDestinations.ps1 -FullSuite -CaptureNexus -BuildWindows`.
 
 v0.88.0 agrupa o subtipo de Itens por família: 11 famílias de armas e 11 de
 armaduras, mantendo cada variante nos detalhes. Não modifica regras, IDs ou save.

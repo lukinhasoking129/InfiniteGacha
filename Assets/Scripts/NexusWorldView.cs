@@ -24,6 +24,8 @@ public sealed partial class NexusWorldView : MonoBehaviour, IPointerClickHandler
         public CombatUnit motionState;
         public TextMesh label;
         public Vector3 destination;
+        public Vector2Int activityGoal;
+        public bool hasActivityGoal;
         public int destinationIndex;
         public int routineStep;
         public float wait;
@@ -623,11 +625,20 @@ public sealed partial class NexusWorldView : MonoBehaviour, IPointerClickHandler
                 continue;
             }
 
+            if (resident.path.Count == 0)
+            {
+                ChooseNextDestination(resident);
+                residentTraffic.Set(residentIndex, resident.root.transform.localPosition,
+                    resident.destination, !resident.insideBuilding, false);
+                continue;
+            }
+
             Vector3 before = resident.root.transform.localPosition;
             bool doorway = IsResidentDoorStep(resident);
             trafficMovingResident = resident;
             Vector3 next;
-            bool doorAvailable = !doorway || TryAcquireResidentDoor(resident, resident.exitBuildingId ?? resident.targetBuildingId);
+            bool ownsWaypoint = residentWaypoints.Owns(residentIndex, resident.destination);
+            bool doorAvailable = ownsWaypoint && (!doorway || TryAcquireResidentDoor(resident, resident.exitBuildingId ?? resident.targetBuildingId));
             if (!doorAvailable || !residentTraffic.TryStep(residentIndex, resident.speed * delta, !doorway,
                 doorway ? null : residentTraverse, out next))
             {
@@ -640,6 +651,7 @@ public sealed partial class NexusWorldView : MonoBehaviour, IPointerClickHandler
                     // A crowded idle destination can be retried with the existing
                     // route planner, but normal traffic never relocates an agent.
                     resident.path.Clear(); resident.doorLeaseBuildingId = null;
+                    ReleaseResidentDestination(resident);
                     resident.wait = .35f;
                     resident.blockedTime = 0f;
                 }
@@ -655,8 +667,7 @@ public sealed partial class NexusWorldView : MonoBehaviour, IPointerClickHandler
                 { resident.exitBuildingId = null; resident.doorLeaseBuildingId = null; }
             }
             Vector3 movement = resident.root.transform.localPosition - before;
-            if (movement.sqrMagnitude > 0.000001f)
-                resident.root.transform.localRotation = ProceduralAvatarFactory.RotationForMovement(movement);
+            TurnResidentTowardsMovement(resident, movement, delta);
             resident.motionState.x = resident.root.transform.localPosition.x;
             resident.motionState.z = resident.root.transform.localPosition.z;
             if (resident.motion != null) resident.motion.Apply(resident.motionState, Time.unscaledTime);
@@ -677,6 +688,7 @@ public sealed partial class NexusWorldView : MonoBehaviour, IPointerClickHandler
                     resident.insideBuilding = true;
                     resident.enteringBuilding = false;
                     resident.doorLeaseBuildingId = null;
+                    ReleaseResidentDestination(resident);
                     SetResidentVisible(resident, false);
                 }
                 if (resident.label != null) resident.label.text = resident.hero.displayName + "\n" + resident.activity;

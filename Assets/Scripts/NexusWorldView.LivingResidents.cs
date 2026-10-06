@@ -47,9 +47,10 @@ public sealed partial class NexusWorldView
         Vector3 seat = LivingBenchPosition(seed % 4);
         var goal = new Vector2Int(Mathf.RoundToInt(seat.x / 2.05f), Mathf.RoundToInt(seat.z / 2.05f));
         if (!WalkableCell(goal, NexusBaseRules.BuildRadius(currentSave)) || !CanResidentEnterSection(r, goal)) return false;
+        if (!TryReserveResidentGoal(r, goal, false, out goal)) return false;
         var p = r.root.transform.localPosition;
         BuildResidentPath(r, new Vector2Int(Mathf.RoundToInt(p.x / 2.05f),Mathf.RoundToInt(p.z / 2.05f)), goal);
-        if (r.path.Count == 0) return false;
+        if (r.path.Count == 0) { ReleaseResidentDestination(r); return false; }
         r.destination = r.path.Peek(); r.state = NexusResidentActivityState.Walking;
         r.enteringBuilding = false; r.targetBuildingId = null; r.activity = GameText.Get("living.resident.bench");
         if (r.label != null) r.label.text = r.hero.displayName + "\n" + r.activity;

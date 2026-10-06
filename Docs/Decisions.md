@@ -1755,3 +1755,23 @@ Estas entradas são **proposta — aguardando aprovação do dono**; não consti
 - **Segurança:** executar apenas capturas novas de Itens, com o watchdog do host.
   Não retomar a suíte gráfica global suspensa. Regressão existente headless,
   P02/P21 e build usam o guarda sem relaxar os limites de memória.
+
+## 06/10/2026 — v0.89.0 / destinos de residentes
+
+- **Diagnóstico:** reserva só da ocupação contínua não evitava disputa de
+  endpoints; o desvio lateral aceito zerava blockedTime e perpetuava órbitas.
+  Confirmado antes de mudar em controlador real e Nexus com 48 moradores.
+  Não se confirmou sobreposição de centros: mínimo 0,72; registrar a limitação.
+- **Decisão:** destinos de atividade exclusivos e leases persistentes do próximo
+  waypoint. Atualizar/liberar todos os pedidos antigos antes de adquirir os novos;
+  manter proprietário existente para evitar inversões de prioridade por quadro.
+  Espera ou célula externa livre próxima; porta nunca vira fachada alternativa.
+  Alternativa descartada: replanejar tudo por NavMesh/ORCA ou mover por teleporte.
+- **Rotação:** 240°/s, zona morta 2°, só ao mover; não confundir isso com conserto
+  do orbitamento. Não adicionar cooldown de BFS sem causa: código não recalcula
+  caminhos a cada frame. Somente rotina/timeout existente planejavam novamente.
+- **Determinismo:** apresentação transitória, nenhuma reserva serializada, save
+  46 e RNG/replays intactos. Limite visual 12 normal/48 stress não aumenta.
+- **Segurança/aceite:** captura delimitada nova autorizada pelo prompt, não toda
+  a suíte gráfica. Guardas intactos. P03 coletado no Editor não certifica player
+  nem GTX1060/mobiles. GC global e GPU ausente reportados honestamente.

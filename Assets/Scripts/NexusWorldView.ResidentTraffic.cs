@@ -24,13 +24,22 @@ public sealed partial class NexusWorldView
         if (residentTraverse == null) residentTraverse = CanTraverseResidentStep;
         CacheResidentTerrain();
         residentTraffic.Begin(residents.Count);
+        residentWaypoints.Begin(residents.Count);
+        // Two phases: release stale requests first, then acquire. An existing
+        // lease survives list-order priority and is never stolen next frame.
+        for (int i = 0; i < residents.Count; i++)
+        {
+            var r = residents[i];
+            bool moving = r != null && r.root != null && !r.insideBuilding && r.wait <= 0 && r.path.Count > 0;
+            residentWaypoints.Request(i, r != null ? r.destination : Vector3.zero, moving);
+        }
         for (int i = 0; i < residents.Count; i++)
         {
             var r = residents[i];
             bool exists = r != null && r.root != null;
             residentTraffic.Set(i, exists ? r.root.transform.localPosition : Vector3.zero,
                 exists ? r.destination : Vector3.zero, exists && !r.insideBuilding,
-                exists && r.wait <= 0 && r.path.Count > 0);
+                exists && r.wait <= 0 && r.path.Count > 0 && residentWaypoints.TryAcquire(i));
         }
     }
 

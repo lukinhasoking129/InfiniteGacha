@@ -49,6 +49,20 @@ public sealed class ResidentLocalAvoidance
         Vector3 direction = goals[index] - start; direction.y = 0;
         if (direction.sqrMagnitude < .000001f) return true;
         if (!walking[index]) return false;
+        // A blocked endpoint is not an obstacle to circle around indefinitely.
+        // Wait outside clearance. The world layer reserves goal CELLS; this
+        // narrow guard also makes direct callers safe for an occupied point.
+        if (direction.sqrMagnitude < Anticipation * Anticipation * 4)
+        for (int j = 0; j < count; j++)
+        {
+            if (j == index || !active[j]) continue;
+            PairChecks++;
+            if (walking[j] && j < index && (goals[j] - goals[index]).sqrMagnitude < .000001f)
+            { Waits++; return false; }
+            if (!walking[j] && (positions[j] - goals[index]).sqrMagnitude < Clearance * Clearance &&
+                (start - goals[index]).sqrMagnitude < Anticipation * Anticipation * 4)
+            { Waits++; return false; }
+        }
         direction.Normalize();
         bool headOn, stationary;
         bool anticipate = Encounter(index, direction, out headOn, out stationary);

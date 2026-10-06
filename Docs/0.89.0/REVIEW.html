@@ -1,0 +1,18 @@
+<!doctype html>
+<html lang="pt-BR"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>v0.89.0 — Circulação dos residentes</title>
+<style>
+body{margin:0;background:#101827;color:#e0eaf6;font:16px system-ui,sans-serif}main{max-width:1500px;padding:24px;margin:auto}h1{font-size:28px}p{max-width:1000px;line-height:1.6}.pair{display:grid;grid-template-columns:1fr 1fr;gap:16px}figure{margin:0}img{width:100%;display:block;border-radius:8px}figcaption{padding:12px;background:#202b3d}button,input{min-height:48px;padding:8px 16px;margin:8px}button{background:#274665;color:white;border:1px solid #527598;border-radius:8px}a{color:#8fd6ff}small{display:block;margin-top:20px;color:#bac9db}@media(max-width:800px){.pair{grid-template-columns:1fr}}
+</style><main>
+<h1>v0.89.0 — Destinos exclusivos no Nexus</h1>
+<p>Capturas reais do Nexus com 48 residentes, não conceitos. Mesma fixture, dois NPCs tentam alcançar um ponto ocupado. Antes: desvio circular e troca repetida de direção. Depois: espera estável e destinos reservados, sem substituir o BFS.</p>
+<div><button id="play">Reproduzir sequência</button><label>Quadro <input id="frame" type="range" min="1" max="8" value="3"><span id="number">3 / 8</span></label></div>
+<div class="pair"><figure><img id="before" src="Baseline/Captures/Nexus-03.png" alt="Nexus antes da correção"><figcaption>Antes — 598° / 2.419° de giros absolutos acumulados nos dois envolvidos; distância mínima entre centros 0,7200.</figcaption></figure><figure><img id="after" src="After/Captures/Nexus-03.png" alt="Nexus com destinos exclusivos"><figcaption>Depois — os dois envolvidos esperam sem orbitamento (0°); distância mínima 0,7205. Outros residentes continuam suas rotinas.</figcaption></figure></div>
+<p>As imagens mostram toda a base; os envolvidos estão próximos à construção inferior, no ponto local (-2,05; -6,15). Consulte as trajetórias CSV para verificar posição e rotação por quadro. Sequência amostrada aproximadamente a cada 1,4 s; não é vídeo de 60 FPS.</p>
+<p><a href="DIAGNOSTICO.md">Causa e reprodução</a> · <a href="CHECKLIST.md">Checklist</a> · <a href="TESTES.md">Testes/P03</a> · <a href="Baseline/nexus-trajectory.csv">Trajetória anterior</a> · <a href="After/nexus-trajectory.csv">Trajetória corrigida</a></p>
+<small>RT real 1024×640 no Editor Windows. Captura delimitada não certifica arte final, PC mínimo, Android/iOS ou ausência de interseção de toda arma/pose.</small>
+</main><script>
+const slider=document.querySelector('#frame');let timer=null;
+function show(){const n=String(slider.value).padStart(2,'0');document.querySelector('#before').src=`Baseline/Captures/Nexus-${n}.png`;document.querySelector('#after').src=`After/Captures/Nexus-${n}.png`;document.querySelector('#number').textContent=slider.value+' / 8'}
+slider.addEventListener('input',show);document.querySelector('#play').addEventListener('click',function(){if(timer){clearInterval(timer);timer=null;this.textContent='Reproduzir sequência';return}this.textContent='Pausar';timer=setInterval(()=>{slider.value=Number(slider.value)%8+1;show()},1400)});
+</script></html>

@@ -46,7 +46,7 @@ $log=Join-Path $output 'unity.log'
 $arguments="-batchmode -projectPath `"$projectRoot`" -infiniteGachaValidation -job-worker-count 2 -executeMethod $Method -logFile `"$log`""
 if($NoGraphics){$arguments+=' -nographics'}
 if($ResidentTrafficStress){
-    if($Method -notmatch '^V083PlayModeChecks\.Run(Headless)?Batch$'){throw 'Resident stress flag is restricted to the isolated v083 scene check.'}
+    if($Method -notmatch '^V0(83|89)PlayModeChecks\.Run(Headless|Baseline)?Batch$'){throw 'Resident stress flag is restricted to the isolated resident scene checks.'}
     $arguments+=' -residentTrafficStress'
 }
 $process=$null

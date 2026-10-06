@@ -8,6 +8,7 @@ public sealed partial class NexusWorldView
 {
     void ChooseNextDestination(Resident resident)
     {
+        ReleaseResidentDestination(resident);
         resident.routineStep++;
         int seed = Positive(StableHash(resident.hero.instanceId) + resident.routineStep * 7);
         if (TryBenchRoutine(resident, seed)) return;
@@ -63,6 +64,11 @@ public sealed partial class NexusWorldView
         bool queuedVisit = building.type == NexusBuildingType.Refectory && !resident.insideBuilding && !resident.waitingAtCafe &&
             !assigned && NexusStaffingRules.AssignedBuilding(currentSave, resident.hero.instanceId) == null;
         if (queuedVisit) goal = CafeQueueCell(building, seed);
+        if (!TryReserveResidentGoal(resident, goal, IsEnclosedBuilding(building.type) && !queuedVisit, out goal))
+        {
+            resident.path.Clear(); resident.wait = .4f;
+            return;
+        }
         resident.cafeQueue = queuedVisit; resident.waitingAtCafe = false;
         Vector2Int start = new Vector2Int(Mathf.RoundToInt(resident.root.transform.localPosition.x / 2.05f),
             Mathf.RoundToInt(resident.root.transform.localPosition.z / 2.05f));
@@ -80,6 +86,12 @@ public sealed partial class NexusWorldView
             }
         }
         BuildResidentPath(resident, start, goal);
+        if (resident.path.Count == 0 && start != goal)
+        {
+            ReleaseResidentDestination(resident);
+            resident.wait = 1.2f;
+            return;
+        }
         if (exitExterior.HasValue)
         {
             Vector3[] remaining = resident.path.ToArray();
@@ -104,6 +116,7 @@ public sealed partial class NexusWorldView
             // Several workers may share the hidden interior. Reveal only when
             // the doorway origin is vacant; otherwise retry without teleporting.
             resident.path.Clear(); resident.wait = .35f;
+            ReleaseResidentDestination(resident);
             return;
         }
         resident.exitBuildingId = leavingInterior ? previousBuilding.instanceId : null;
@@ -188,6 +201,7 @@ public sealed partial class NexusWorldView
                 resident.root.transform.localPosition = position;
                 resident.destination = position;
                 resident.path.Clear();
+                ReleaseResidentDestination(resident);
                 resident.insideBuilding = resident.enteringBuilding = false;
                 resident.exitBuildingId = resident.doorLeaseBuildingId = null;
                 resident.wait = 0.2f + i * 0.08f;
