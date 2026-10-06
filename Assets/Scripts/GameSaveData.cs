@@ -39,6 +39,7 @@ public sealed class GameSaveData
     public StoryProgress story;
     // Presentation preferences are additive: old v41 saves retain every campaign field.
     public string uiLanguage = "pt-BR";
+    public HeroRosterPreferences heroRosterPreferences; // Additive presentation schema; save envelope remains 46.
     public int accessibilityFontPercent = 100;
     public int accessibilityPalette;
     public bool accessibilityInitialized;

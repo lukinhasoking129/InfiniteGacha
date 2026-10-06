@@ -55,10 +55,12 @@ public static class ModularGameplayChecks
         var nexusViews=UnityEngine.Object.FindObjectsOfType<ModularCharacterView>();Require(nexusViews.Length>=2,"FBX avatars are active in Nexus");
         world.CaptureFrame(Path.GetFullPath(folder+"Nexus-gameplay.png"));
         ui.NavigationUI.Show(NexusPage.Heroes);yield return null;yield return null;
-        var cards=UnityEngine.Object.FindObjectsOfType<HeroRosterCardFlip>();Require(cards.Length>=2,"Roster cards");
-        Require(cards.All(c=>c.FixedPortrait!=null),"Cards captured from actual models");
+        var cards=UnityEngine.Object.FindObjectsOfType<HeroRosterCardView>();Require(cards.Length>=2,"Roster cards");
+        for(int wait=0;wait<cards.Length+2;wait++)yield return null;
+        Require(cards.All(c=>c.Portrait.texture!=null),"Cards captured from actual models");
         GachaUiSmokeChecks.CaptureFullCanvas(canvas,Path.GetFullPath(folder+"Cards-gameplay.png"));
-        cards[0].Toggle();yield return null;Require(cards[0].LivePreview!=null&&cards[0].LivePreview.instance.GetComponentInChildren<ModularCharacterView>()!=null,"Card flip uses FBX model");cards[0].Toggle();
+        var roster=ui.NavigationUI.HeroCollection;roster.Select(cards[0].Hero);roster.ToggleSelectedModel();yield return null;
+        Require(roster.SelectedModel!=null&&roster.SelectedModel.instance.GetComponentInChildren<ModularCharacterView>()!=null,"Card flip uses FBX model");roster.ToggleSelectedModel();
         Texture old=HeroCardPortraitService.LoadCurrent(male);male.weapon=HeroWeapon.Bow;
         Require(HeroCardPortraitService.LoadCurrent(male)==old,"Card remains immutable after gear change");
         ui.NavigationUI.Show(NexusPage.Nexus);yield return null;

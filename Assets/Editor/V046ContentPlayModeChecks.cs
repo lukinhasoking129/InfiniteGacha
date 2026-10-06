@@ -138,6 +138,7 @@ public static class V046ContentPlayModeChecks
         ui.NavigationUI.Show(NexusPage.Heroes);
         yield return null;
         yield return null;
+        ui.NavigationUI.HeroCollection?.RevealHero(hero.instanceId);
         if (GameObject.Find("Hero_" + hero.instanceId) == null)
             throw new InvalidOperationException("Herói com habilidade JSON não apareceu no inventário.");
         if (HeroPreviewPanel.Instance != null) HeroPreviewPanel.Instance.Show(hero);

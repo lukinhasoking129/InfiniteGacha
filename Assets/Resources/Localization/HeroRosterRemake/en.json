@@ -1,0 +1,395 @@
+{
+  "schemaVersion": 1,
+  "locale": "en",
+  "entries": [
+    { "key": "roster91.searchTag", "text": "Search: {text}" },
+    {
+      "key": "roster91.search",
+      "text": "Search hero by name…"
+    },
+    {
+      "key": "roster91.filters",
+      "text": "Filters"
+    },
+    {
+      "key": "roster91.sort",
+      "text": "Sort"
+    },
+    {
+      "key": "roster91.view",
+      "text": "View options"
+    },
+    {
+      "key": "roster91.count",
+      "text": "HEROES  {living}/{capacity}  •  {found} shown"
+    },
+    {
+      "key": "roster91.scope.All",
+      "text": "All"
+    },
+    {
+      "key": "roster91.scope.Assigned",
+      "text": "In teams"
+    },
+    {
+      "key": "roster91.scope.Free",
+      "text": "Unassigned"
+    },
+    {
+      "key": "roster91.scope.Favorites",
+      "text": "Favorites"
+    },
+    {
+      "key": "roster91.team",
+      "text": "Team {number} — {name}"
+    },
+    {
+      "key": "roster91.free",
+      "text": "Unassigned"
+    },
+    {
+      "key": "roster91.previous",
+      "text": "↑ Previous"
+    },
+    {
+      "key": "roster91.next",
+      "text": "↓ Next"
+    },
+    {
+      "key": "roster91.rank",
+      "text": "{stars}  •  Lv. {level}"
+    },
+    {
+      "key": "roster91.selectHint",
+      "text": "Select a card to inspect a hero."
+    },
+    {
+      "key": "roster91.empty",
+      "text": "You do not own any living heroes yet. Summon at the Altar."
+    },
+    {
+      "key": "roster91.noMatch",
+      "text": "No heroes match these filters. Use Clear filters."
+    },
+    {
+      "key": "roster91.clear",
+      "text": "Clear filters"
+    },
+    {
+      "key": "roster91.teamFilter",
+      "text": "Team"
+    },
+    {
+      "key": "roster91.stars",
+      "text": "Stars"
+    },
+    {
+      "key": "roster91.duty",
+      "text": "Team duty"
+    },
+    {
+      "key": "roster91.race",
+      "text": "Race"
+    },
+    {
+      "key": "roster91.class",
+      "text": "Class"
+    },
+    {
+      "key": "roster91.weapon",
+      "text": "Weapon family"
+    },
+    {
+      "key": "roster91.condition",
+      "text": "Condition"
+    },
+    {
+      "key": "roster91.all",
+      "text": "All"
+    },
+    {
+      "key": "roster91.condition.0",
+      "text": "Injured"
+    },
+    {
+      "key": "roster91.condition.1",
+      "text": "Fatigued (60+)"
+    },
+    {
+      "key": "roster91.condition.2",
+      "text": "Active refusal"
+    },
+    {
+      "key": "roster91.conditionHint",
+      "text": "Injured: recovering from injury or below maximum HP. Fatigued: fatigue ≥ 60. Duty only filters assigned heroes."
+    },
+    {
+      "key": "roster91.ascending",
+      "text": "Ascending ↑"
+    },
+    {
+      "key": "roster91.descending",
+      "text": "Descending ↓"
+    },
+    {
+      "key": "roster91.attributeSortHint",
+      "text": "Attribute sorting: base + equipment, before racial and mental modifiers. This is not a power score."
+    },
+    {
+      "key": "roster91.invocationOrderHint",
+      "text": "Summon order unavailable: history stores only the last 100; there is no reliable full-collection record."
+    },
+    {
+      "key": "roster91.order.Name",
+      "text": "Name"
+    },
+    {
+      "key": "roster91.order.Level",
+      "text": "Level"
+    },
+    {
+      "key": "roster91.order.Stars",
+      "text": "Stars"
+    },
+    {
+      "key": "roster91.order.Strength",
+      "text": "Strength"
+    },
+    {
+      "key": "roster91.order.Intelligence",
+      "text": "Intelligence"
+    },
+    {
+      "key": "roster91.order.Resistance",
+      "text": "Resistance"
+    },
+    {
+      "key": "roster91.order.Agility",
+      "text": "Agility"
+    },
+    {
+      "key": "roster91.cards",
+      "text": "Cards"
+    },
+    {
+      "key": "roster91.list",
+      "text": "Compact list"
+    },
+    {
+      "key": "roster91.cardSize",
+      "text": "Card size"
+    },
+    {
+      "key": "roster91.size.0",
+      "text": "Small"
+    },
+    {
+      "key": "roster91.size.1",
+      "text": "Medium"
+    },
+    {
+      "key": "roster91.size.2",
+      "text": "Large"
+    },
+    {
+      "key": "roster91.grouping",
+      "text": "Grouping"
+    },
+    {
+      "key": "roster91.group.Team",
+      "text": "By team"
+    },
+    {
+      "key": "roster91.group.Stars",
+      "text": "By stars"
+    },
+    {
+      "key": "roster91.group.None",
+      "text": "No grouping"
+    },
+    {
+      "key": "roster91.showClass",
+      "text": "Show class"
+    },
+    {
+      "key": "roster91.showDuty",
+      "text": "Show duty"
+    },
+    {
+      "key": "roster91.showTeam",
+      "text": "Show team"
+    },
+    {
+      "key": "roster91.on",
+      "text": "On"
+    },
+    {
+      "key": "roster91.off",
+      "text": "Off"
+    },
+    {
+      "key": "roster91.viewName",
+      "text": "View name"
+    },
+    {
+      "key": "roster91.saveView",
+      "text": "Save view"
+    },
+    {
+      "key": "roster91.viewSaved",
+      "text": "View saved."
+    },
+    {
+      "key": "roster91.viewSaveFailed",
+      "text": "Enter a name. Limit: 20 views; an existing name replaces that view."
+    },
+    {
+      "key": "roster91.deleteView",
+      "text": "Delete"
+    },
+    {
+      "key": "roster91.restore",
+      "text": "Restore defaults"
+    },
+    {
+      "key": "roster91.selected",
+      "text": "Selected hero"
+    },
+    {
+      "key": "roster91.close",
+      "text": "Close"
+    },
+    {
+      "key": "roster91.view3D",
+      "text": "Flip card / view 3D"
+    },
+    {
+      "key": "roster91.modelUnavailable",
+      "text": "3D model unavailable in this session."
+    },
+    {
+      "key": "roster91.identity",
+      "text": "{race} • {class}\n★{stars} • Level {level}"
+    },
+    {
+      "key": "roster91.attributes",
+      "text": "STR {strength}   INT {intelligence}\nRES {resistance}   AGI {agility}"
+    },
+    {
+      "key": "roster91.equipment",
+      "text": "Weapon: {weapon}\nArmor: {armor}"
+    },
+    {
+      "key": "roster91.conditionSummary",
+      "text": "HP {hp}/{max} • Fatigue {fatigue}\nStress {stress} • {state}"
+    },
+    {
+      "key": "roster91.details",
+      "text": "Open full details"
+    },
+    {
+      "key": "roster91.detailsHint",
+      "text": "Equipment, skills, feats and relationships are in full details."
+    },
+    {
+      "key": "roster91.favorite",
+      "text": "♥ Favorite"
+    },
+    {
+      "key": "roster91.unfavorite",
+      "text": "♥ Unfavorite"
+    },
+    {
+      "key": "roster91.selectTeam",
+      "text": "Manage team {number}"
+    },
+    {
+      "key": "roster91.addTeam",
+      "text": "Add to team {number}"
+    },
+    {
+      "key": "roster91.removeTeam",
+      "text": "Remove from team"
+    },
+    {
+      "key": "roster91.changeDuty",
+      "text": "Change duty"
+    },
+    {
+      "key": "roster91.makeLeader",
+      "text": "Set leader"
+    },
+    {
+      "key": "roster91.isLeader",
+      "text": "Current leader"
+    },
+    {
+      "key": "roster91.suggestion",
+      "text": "Leader's advice"
+    },
+    {
+      "key": "roster91.activeTeamHint",
+      "text": "Active team: {number}. Removing a hero does not delete them and returns gear under existing rules."
+    },
+    {
+      "key": "roster91.none",
+      "text": "None"
+    },
+    {
+      "key": "roster91.novice",
+      "text": "Novice"
+    },
+    {
+      "key": "roster91.apprentice",
+      "text": "Apprentice"
+    },
+    {
+      "key": "roster91.family.None",
+      "text": "Unarmed"
+    },
+    {
+      "key": "roster91.family.Sword",
+      "text": "Sword"
+    },
+    {
+      "key": "roster91.family.Dagger",
+      "text": "Dagger"
+    },
+    {
+      "key": "roster91.family.Axe",
+      "text": "Axe"
+    },
+    {
+      "key": "roster91.family.Polearm",
+      "text": "Polearm"
+    },
+    {
+      "key": "roster91.family.Bow",
+      "text": "Bow"
+    },
+    {
+      "key": "roster91.family.Crossbow",
+      "text": "Crossbow"
+    },
+    {
+      "key": "roster91.family.Impact",
+      "text": "Impact"
+    },
+    {
+      "key": "roster91.family.Staff",
+      "text": "Staff"
+    },
+    {
+      "key": "roster91.family.Firearm",
+      "text": "Firearm"
+    },
+    {
+      "key": "roster91.family.Shield",
+      "text": "Shield"
+    },
+    {
+      "key": "roster91.family.Thrown",
+      "text": "Thrown"
+    }
+  ]
+}

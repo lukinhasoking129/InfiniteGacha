@@ -92,6 +92,7 @@ public sealed class AnimeUiPolish : MonoBehaviour
         foreach (Text text in canvas.GetComponentsInChildren<Text>(true)) Polish(text);
         foreach (RectTransform rect in canvas.GetComponentsInChildren<RectTransform>(true))
         {
+            if (rect.GetComponentInParent<HeroRosterView>(true) != null) continue;
             AnimeUiHierarchyObserver observer = rect.GetComponent<AnimeUiHierarchyObserver>();
             if (observer == null) observer = rect.gameObject.AddComponent<AnimeUiHierarchyObserver>();
             observer.owner = this;
@@ -101,6 +102,7 @@ public sealed class AnimeUiPolish : MonoBehaviour
 
     void Polish(Button button)
     {
+        if (button != null && button.GetComponentInParent<HeroRosterView>(true) != null) return;
         if(button!=null && (button.GetComponentInParent<MissionReturnSummaryView>(true)!=null || button.GetComponentInParent<MemorialHallView>(true)!=null || button.GetComponentInParent<ProgressionManagementView>(true)!=null || button.GetComponentInParent<DungeonManagementView>(true)!=null))return;
         if (button == null || !polishedButtons.Add(button.GetInstanceID())) return;
         if (button.GetComponent<GameAudioUiEmitter>() == null) button.gameObject.AddComponent<GameAudioUiEmitter>();
@@ -170,6 +172,7 @@ public sealed class AnimeUiPolish : MonoBehaviour
 
     void PolishPanel(Image image)
     {
+        if (image != null && image.GetComponentInParent<HeroRosterView>(true) != null) return;
         if(image!=null && (image.GetComponentInParent<MissionReturnSummaryView>(true)!=null || image.GetComponentInParent<MemorialHallView>(true)!=null || image.GetComponentInParent<ProgressionManagementView>(true)!=null || image.GetComponentInParent<DungeonManagementView>(true)!=null))return;
         if (image == null || !polishedPanels.Add(image.GetInstanceID())) return;
         image.sprite = null;
@@ -191,6 +194,7 @@ public sealed class AnimeUiPolish : MonoBehaviour
 
     void Polish(Text text)
     {
+        if (text != null && text.GetComponentInParent<HeroRosterView>(true) != null) return;
         if(text!=null && (text.GetComponentInParent<MissionReturnSummaryView>(true)!=null || text.GetComponentInParent<MemorialHallView>(true)!=null || text.GetComponentInParent<ProgressionManagementView>(true)!=null || text.GetComponentInParent<DungeonManagementView>(true)!=null))return;
         if (text == null || !polishedTexts.Add(text.GetInstanceID())) return;
         string objectName = text.gameObject.name;

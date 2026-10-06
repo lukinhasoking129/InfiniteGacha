@@ -1,0 +1,87 @@
+﻿{
+    "Version":  "0.91.0",
+    "Passed":  true,
+    "Checks":  629,
+    "EnglishKeys":  98,
+    "Sources":  [
+                    {
+                        "Name":  "HeroRosterCardFlip.cs",
+                        "Sha256":  "F4CA12070608D7905C5EC76A40895D2867C109235CF2B72BA0BC6483DFBFCA45"
+                    },
+                    {
+                        "Name":  "HeroRosterCardView.cs",
+                        "Sha256":  "378EA28634E61B313AA58B07C535C9DF267DDCDF2328A2A47612DF4456CD414D"
+                    },
+                    {
+                        "Name":  "HeroRosterPreferences.cs",
+                        "Sha256":  "F108D1DFD9597AE9A97B27DE878FF9B73BF0EEE8722368A7FC7BF57F6A3CDECA"
+                    },
+                    {
+                        "Name":  "HeroRosterProjection.cs",
+                        "Sha256":  "A44ED8099D0C149897F48E3674594F0BF2C76387EDD27965EBAAD9D559E7F348"
+                    },
+                    {
+                        "Name":  "HeroRosterQuery.cs",
+                        "Sha256":  "763FFA4B554F868402C9DA9524FD7BC015C1A1C095614AB6F3382C8B013DEA6A"
+                    },
+                    {
+                        "Name":  "HeroRosterView.Collection.cs",
+                        "Sha256":  "B7C7AA582F80CD50F5A4B05B1F15691E3E73E7CF6737E15BAC27A2B8EC8D88EB"
+                    },
+                    {
+                        "Name":  "HeroRosterView.cs",
+                        "Sha256":  "A46262D45A15488AF209752630A4B244BB65F921A46742FD5AD582DB4625479B"
+                    },
+                    {
+                        "Name":  "HeroRosterView.Details.cs",
+                        "Sha256":  "A3C4B3136903DC817DFBD884246EED728AFD736150765B7C65980AF934117C83"
+                    },
+                    {
+                        "Name":  "HeroRosterView.Options.cs",
+                        "Sha256":  "2DA376EC5C64F571A51EFABF606FA3136AD8B6D80ED8652FE86B3FAA3D777BB1"
+                    },
+                    {
+                        "Name":  "RosterUiElements.cs",
+                        "Sha256":  "14F93AF8112244CE4B3707BBC6542DD2D7CF5C2231A9997166EB738811BFB81A"
+                    },
+                    {
+                        "Name":  "NexusNavigationUI.HeroCollection.cs",
+                        "Sha256":  "AD9205777196EC44C5AC4679344B62820F8AFF1168B6C80D1AD11AB73CDDD1B6"
+                    },
+                    {
+                        "Name":  "V091DomainChecks.cs",
+                        "Sha256":  "A2188FB62AF7FDA2194BDE4A63F9C19CC2E71EEB3D9745BC64DF4218B2099317"
+                    },
+                    {
+                        "Name":  "V091PlayModeChecks.Captures.cs",
+                        "Sha256":  "02148DC44F2B339E36944D963EA5C4DDD5626C735B7C779075A73B9935416FE1"
+                    },
+                    {
+                        "Name":  "V091PlayModeChecks.cs",
+                        "Sha256":  "24F6471B62F7BC9A2FC1FF96A04338420DE369B859EF582A15D06884C9CAFCDA"
+                    },
+                    {
+                        "Name":  "HeroRosterTestAccess.cs",
+                        "Sha256":  "14830DB665348415F55FC773829CDC26CBEAE1B04D02F48A111C8459AD8EE851"
+                    }
+                ],
+    "PreservedHashes":  [
+                            {
+                                "File":  "infinite_gacha_save.backup.json",
+                                "Sha256":  "B24D3913E1DB71CC2A04029F232CF5181EEDEA93D7FDE157776143C05E378EA7",
+                                "MatchesObservation":  true
+                            },
+                            {
+                                "File":  "infinite_gacha_save.json",
+                                "Sha256":  "82408556C78958F2501175F199C77B868FA1E5B1F5289AD43CD7F7A5B0E42E7A",
+                                "MatchesObservation":  true
+                            },
+                            {
+                                "File":  "golden-baseline.json",
+                                "Sha256":  "27BF797A31A987089DB2EF2975A75E809BCE7C6D2978CB12963DB337C2CECF11",
+                                "MatchesObservation":  true
+                            }
+                        ],
+    "PreservationScope":  "Current observed saves at 2026-10-06 13:47 local; older release hashes differ. See PRESERVACAO.md. Never overwrite current progress.",
+    "Scope":  "Structural/data checks ONLY. Not C# compilation, Unity execution, visual acceptance or FPS."
+}

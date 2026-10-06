@@ -158,6 +158,17 @@ public sealed partial class NexusNavigationUI : MonoBehaviour
 
     void BuildHeroes(Transform canvas)
     {
+        if (GameSaveService.IsValidationSession && Array.Exists(Environment.GetCommandLineArgs(), arg => arg == "-roster91Baseline"))
+        { BuildHeroesLegacy(canvas); return; }
+        var root = RosterUiElements.Rect("HeroesInventory", canvas);
+        RosterUiElements.Stretch(root);
+        heroesPanel = root.gameObject;
+        heroCollection = root.gameObject.AddComponent<HeroRosterView>();
+        heroCollection.Initialize(ui.inventory, party, font, canvas.GetComponent<Canvas>(), ToggleFavorite, ToggleMember, OpenDetails, ShowLeaderSuggestion, ShowDemandDetails);
+    }
+
+    void BuildHeroesLegacy(Transform canvas)
+    {
         RectTransform panel = Panel("HeroesInventory", canvas);
         heroesPanel = panel.gameObject;
         RectTransform searchRoot = Rect("Search", panel, 0.03f, 0.88f, 0.97f, 0.98f);
@@ -218,6 +229,7 @@ public sealed partial class NexusNavigationUI : MonoBehaviour
 
     void RefreshHeroes()
     {
+        if (heroCollection != null) { heroCollection.RefreshData(); return; }
         if (rosterRows == null) return;
         if (ui.gacha != null) ui.inventory.BindDefinitions(ui.gacha.pool);
         RefreshRosterFilterLabels();
@@ -383,7 +395,7 @@ public sealed partial class NexusNavigationUI : MonoBehaviour
     void ShowLeaderSuggestion()
     {
         string suggestion = HeroRelationshipRules.LeaderSuggestion(GameSaveService.Current, party.ActiveTeamIndex);
-        if (CurrentPage == NexusPage.Preparation) ShowPreparationSuggestion(suggestion);
+        if (CurrentPage == NexusPage.Preparation || CurrentPage == NexusPage.Heroes) ShowPreparationSuggestion(suggestion);
         else partyMessage.text = suggestion;
     }
 
@@ -416,7 +428,8 @@ public sealed partial class NexusNavigationUI : MonoBehaviour
     {
         string message;
         party.Toggle(instanceId, out message);
-        rosterMessage.text = message;
+        if (rosterMessage != null) rosterMessage.text = message;
+        heroCollection?.SetMessage(message);
         partyMessage.text = message;
     }
 
@@ -428,7 +441,8 @@ public sealed partial class NexusNavigationUI : MonoBehaviour
         GameEventBus.Publish(new HeroFavoriteChanged(hero.instanceId, hero.isFavorite));
         string message = hero.isFavorite ? hero.displayName + " foi protegido como favorito e não pode ser material de Síntese." :
             hero.displayName + " foi removido dos favoritos.";
-        rosterMessage.text = message;
+        if (rosterMessage != null) rosterMessage.text = message;
+        heroCollection?.SetMessage(message);
         GameSaveService.Save();
         ui.inventory.NotifyProgressChanged();
     }

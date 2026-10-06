@@ -642,3 +642,18 @@ tela azul. Goldens/replays/save são tratados pelas regras versionadas.
   draws/SetPass/objetos iguais, última janela CPU/P95/GC pior; GPU indisponível.
 - [pendente] Player/hardware-alvo, soak/aceite manual e Android/iOS
   [não validado em dispositivo]. Suíte gráfica global não retomada.
+
+## Adendo v0.91.0 — REMAKE 01 da coleção de Heróis
+
+- [validado] Query/prefs read-only, busca sem acentos, filtros/grupos/ordenação:
+  872 checks na revisão intermediária; envelope 46 mantido. JSON/metas conferidos.
+- [parcial] Coleção em cartas/lista recicladas, consulta lateral/móvel, ações
+  atuais de equipe, filtros diretos, visualizações nomeadas e 3D sob demanda.
+  Sem nova arte ou regras; código integrado, melhoria visual ainda não aprovada.
+- [parcial] Compilação intermediária sem erros/avisos; última tentativa final
+  interrompida por guard. Somente query benchmark, sem medição de UI/player.
+- [pendente] Últimos ajustes compilados, PlayMode/mouse/toque, suíte completa,
+  P02/P21, build Windows e capturas reais antes/depois em todas as proporções.
+- [pendente] Revisão humana EN, FPS/GC/memória de 500 retratos e aparelhos
+  Android/iOS [não validado em dispositivo]. Dono autorizou validação parcial.
+  Estado detalhado: ../0.91.0/CHECKLIST.md; não declarar remake concluído.

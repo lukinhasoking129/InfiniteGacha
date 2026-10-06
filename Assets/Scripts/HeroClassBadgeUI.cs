@@ -42,7 +42,7 @@ public static class HeroClassBadgeUI
 
     public static string Code(HeroInstance hero)
     {
-        string value = HeroClassRules.DisplayClass(hero) ?? "Novato";
+        string value = hero == null ? "Novato" : HeroRosterQuery.Class(hero);
         string lower = value.ToLowerInvariant();
         if (lower.Contains("novat")) return "N";
         if (lower.Contains("aprendiz")) return "A";

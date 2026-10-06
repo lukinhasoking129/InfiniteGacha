@@ -21,9 +21,9 @@ public static class V068PlayModeChecks
     static V068PlayModeChecks() { if (SessionState.GetBool(Flag, false)) Subscribe(); }
     public static void RunBatch()
     {
-        if (!GameSaveService.IsValidationSession) throw new InvalidOperationException("Save isolation required");
-        SessionState.SetBool(Flag, true);
-        EditorSceneManager.OpenScene("Assets/Scenes/GachaDemo.unity"); Subscribe(); EditorApplication.EnterPlaymode();
+        // v091 replaces cycle/per-card-model assertions with direct selection,
+        // all races/duties, fixed portraits and one on-demand selected model.
+        V091PlayModeChecks.RunBatch();
     }
     static void Subscribe()
     {

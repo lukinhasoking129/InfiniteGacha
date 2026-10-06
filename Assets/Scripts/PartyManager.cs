@@ -71,7 +71,23 @@ public sealed class PartyManager : MonoBehaviour
         if (HeroDeploymentRules.IsTeamLocked(GameSaveService.Current, ActiveTeamIndex, out message)) return false;
         HeroInstance hero = selection == null ? null : selection.Find(id);
         if (hero == null || !selection.Contains(id)) { message = "Este herói não está na equipe."; return false; }
-        hero.squadDuty = (HeroSquadDuty)(((int)hero.squadDuty + 1) % Enum.GetValues(typeof(HeroSquadDuty)).Length);
+        return CommitDuty(hero, (HeroSquadDuty)(((int)hero.squadDuty + 1) % Enum.GetValues(typeof(HeroSquadDuty)).Length), out message);
+    }
+
+    public bool SetDuty(string id, HeroSquadDuty duty, out string message)
+    {
+        if (GameSaveService.Current.activeMission != null)
+        { message = "Conclua ou abandone a missão antes de alterar funções."; return false; }
+        if (HeroDeploymentRules.IsTeamLocked(GameSaveService.Current, ActiveTeamIndex, out message)) return false;
+        HeroInstance hero = selection == null ? null : selection.Find(id);
+        if (hero == null || !selection.Contains(id) || !Enum.IsDefined(typeof(HeroSquadDuty), duty))
+        { message = "Este herói não está na equipe."; return false; }
+        return CommitDuty(hero, duty, out message);
+    }
+
+    bool CommitDuty(HeroInstance hero, HeroSquadDuty duty, out string message)
+    {
+        hero.squadDuty = duty;
         message = hero.displayName + " assumiu a função " + HeroIdentityRules.SquadDutyName(hero.squadDuty) + ".";
         Commit();
         return true;

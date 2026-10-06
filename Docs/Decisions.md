@@ -1841,3 +1841,42 @@ Estas entradas são **proposta — aguardando aprovação do dono**; não consti
 - **Resultado:** teste nativo interrompido durante a importação, antes do
   método, a 81% de commit (exit 125); não repetir carga nem elevar limite.
   Correção validada por compilação gerenciada, não pela suíte/playtest/build.
+
+## 06/10/2026 — REMAKE 01 / coleção de heróis v0.91.0
+
+- **Escopo:** reorganizar apresentação e gestão, não regras. Reusar PartyManager,
+  HeroPreviewPanel, HeroDemandText, tema/moldura e pipeline de retrato/modular.
+  Branch `feat/hero-roster-remake-v091`; checkpoint anterior em `dccb173`.
+- **Consulta:** projeção read-only com desempate por ID e nomes sem acento;
+  não chamar DisplayClass/TotalAttribute sobre o herói original quando esses
+  helpers migrariam dados. Atributos de consulta usam cópia isolada. Descartado
+  índice inventado de poder ou RNG de campanha para gerar UI.
+- **Filtros:** opções diretas, combináveis. Função significa função atribuída
+  NA EQUIPE; livre não é classificado como tendo uma atribuição ativa. Feridos
+  = recuperação/HP incompleto, fatigados = 60+, recusa = flag existente.
+- **Histórico:** não oferecer ordem de invocação completa: só últimas 100 são
+  registradas. Descartado usar posição no inventário como história confiável.
+- **Preferências:** DTO de apresentação schema 1, aditivo no save 46; até 20
+  visualizações nomeadas, sem mexer em equipes/proteções/limites reais. Defaults
+  explícitos para shells de JsonUtility; restauro não apaga visualizações salvas.
+- **Performance:** virtualizar cards/headers, não manter RT/modelo por carta;
+  uma prévia selecionada e captura ausente uma por quadro pelo serviço existente.
+  Reflow por mudança e tema na criação. Não substituir o cache de retratos
+  compartilhado sem medir; ausência de eviction fica como risco explícito.
+- **Ações:** ficha/coleção mantêm favorito/remover/função/líder. Sugestão do líder
+  no inventário deve abrir o mesmo modal existente: escrever na partyMessage
+  oculta não era ação visível. Seletor de equipe passa pelo SwitchTeam atual.
+- **UI/idioma:** LayoutGroups dentro das âncoras da página, consulta em drawer
+  no toque/tela estreita; strings por 98 chaves PT/EN e pseudo do P18. Emblema
+  reutiliza código de classe e frames originais; nenhuma arte externa copiada.
+  Pesquisa de princípios em Docs/0.91.0/REFERENCIAS.md.
+- **Testes:** adaptar assertions antigas a controles reais da consulta, não
+  criar botões invisíveis para fazer suites passarem. V068 gráfico delega ao
+  novo runner; domínio antigo preservado. Capturas móveis do Windows nunca
+  certificam Android/iOS em dispositivo.
+- **Honestidade:** domínio/compilação intermediários passaram; última compilação
+  foi interrompida por memória. Últimos ajustes, PlayMode, suite/build/capturas
+  pendentes. Dono autorizou parcial, não elevar 80% nem matar seus programas.
+- **Save atual:** hashes diferem dos herdados, datas de gravação anteriores ao
+  teste isolado. Causa não atribuída. Preservar progresso atual, registrar
+  observação separada em PRESERVACAO.md; descartar restauração silenciosa.

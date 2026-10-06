@@ -2,6 +2,7 @@ using System;
 using System.Collections;
 using System.Collections.Generic;
 using System.IO;
+using System.Linq;
 using UnityEditor;
 using UnityEditor.SceneManagement;
 using UnityEngine;
@@ -63,8 +64,9 @@ public static partial class V066PlayModeChecks
         ui.currency.RefreshFromSave();ui.StartupUI.DismissForAutomatedTest();canvas=ui.gemsText.GetComponentInParent<Canvas>();
         ui.NavigationUI.Show(NexusPage.Heroes);yield return null;yield return null;
         Check(trust.deploymentRefusalCount==0&&save.missionsStarted==0,"UI generated a refusal/mission instead of displaying known demands");
-        var warning=GameObject.Find("Hero_trust").transform.Find("DeploymentDemandWarning");
-        Check(warning!=null&&warning.GetComponentInChildren<Text>().text.Contains("31/53"),"No pre-team card warning");
+        var collection=HeroRosterTestAccess.Select(trust.instanceId);
+        var warning=collection.GetComponentsInChildren<Text>().FirstOrDefault(t=>t.name=="DeploymentDemandWarning");
+        Check(warning!=null&&warning.text.Contains("31/53")&&GameObject.Find("Hero_trust").GetComponentsInChildren<Text>().Any(t=>t.name=="Notice"&&t.text=="!"),"No pre-team card/summary warning");
         foreach(string locale in new[]{"pt-BR","en",GameText.PseudoLocale})
         {
             GameText.SetLocale(locale,false);ui.NavigationUI.Show(NexusPage.Heroes);yield return null;
@@ -93,6 +95,7 @@ public static partial class V066PlayModeChecks
             // Scroll is an explicit touch/PC interaction; no hover or key-only access.
             var scroll=GameObject.Find("HeroRows").GetComponent<ScrollRect>();
             Canvas.ForceUpdateCanvases();
+            ui.NavigationUI.HeroCollection.RevealHero(id);
             var row=(RectTransform)GameObject.Find("Hero_"+id).transform;
             float distance=scroll.viewport.rect.center.y-scroll.viewport.InverseTransformPoint(row.TransformPoint(row.rect.center)).y;
             float range=Mathf.Max(0,scroll.content.rect.height-scroll.viewport.rect.height);
@@ -115,6 +118,8 @@ public static partial class V066PlayModeChecks
     }
     static void Click(string name,int pointer=-1,string ancestor=null)
     {
+        if(name=="DemandHelp" && ancestor!=null && ancestor.StartsWith("Hero_"))
+        {HeroRosterTestAccess.Action(ancestor.Substring(5),name);ancestor=null;}
         Button found=null;foreach(var b in UnityEngine.Object.FindObjectsOfType<Button>())
             if(b.name==name&&b.gameObject.activeInHierarchy&&(ancestor==null||b.transform.IsChildOf(GameObject.Find(ancestor).transform)))found=b;
         Check(found!=null&&found.interactable,"Missing active button "+name+" / "+ancestor);

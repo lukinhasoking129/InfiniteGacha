@@ -1,0 +1,395 @@
+{
+  "schemaVersion": 1,
+  "locale": "pt-BR",
+  "entries": [
+    { "key": "roster91.searchTag", "text": "Busca: {text}" },
+    {
+      "key": "roster91.search",
+      "text": "Buscar herói pelo nome…"
+    },
+    {
+      "key": "roster91.filters",
+      "text": "Filtros"
+    },
+    {
+      "key": "roster91.sort",
+      "text": "Ordenação"
+    },
+    {
+      "key": "roster91.view",
+      "text": "Visualização"
+    },
+    {
+      "key": "roster91.count",
+      "text": "HERÓIS  {living}/{capacity}  •  {found} exibidos"
+    },
+    {
+      "key": "roster91.scope.All",
+      "text": "Todos"
+    },
+    {
+      "key": "roster91.scope.Assigned",
+      "text": "Em equipe"
+    },
+    {
+      "key": "roster91.scope.Free",
+      "text": "Sem equipe"
+    },
+    {
+      "key": "roster91.scope.Favorites",
+      "text": "Favoritos"
+    },
+    {
+      "key": "roster91.team",
+      "text": "Equipe {number} — {name}"
+    },
+    {
+      "key": "roster91.free",
+      "text": "Sem equipe"
+    },
+    {
+      "key": "roster91.previous",
+      "text": "↑ Anterior"
+    },
+    {
+      "key": "roster91.next",
+      "text": "↓ Próxima"
+    },
+    {
+      "key": "roster91.rank",
+      "text": "{stars}  •  Nv. {level}"
+    },
+    {
+      "key": "roster91.selectHint",
+      "text": "Selecione uma carta para consultar o herói."
+    },
+    {
+      "key": "roster91.empty",
+      "text": "Você ainda não possui heróis vivos. Invoque no Altar."
+    },
+    {
+      "key": "roster91.noMatch",
+      "text": "Nenhum herói corresponde aos filtros. Use Limpar filtros."
+    },
+    {
+      "key": "roster91.clear",
+      "text": "Limpar filtros"
+    },
+    {
+      "key": "roster91.teamFilter",
+      "text": "Equipe"
+    },
+    {
+      "key": "roster91.stars",
+      "text": "Estrelas"
+    },
+    {
+      "key": "roster91.duty",
+      "text": "Função na equipe"
+    },
+    {
+      "key": "roster91.race",
+      "text": "Raça"
+    },
+    {
+      "key": "roster91.class",
+      "text": "Classe"
+    },
+    {
+      "key": "roster91.weapon",
+      "text": "Família de arma"
+    },
+    {
+      "key": "roster91.condition",
+      "text": "Condição"
+    },
+    {
+      "key": "roster91.all",
+      "text": "Todas"
+    },
+    {
+      "key": "roster91.condition.0",
+      "text": "Feridos"
+    },
+    {
+      "key": "roster91.condition.1",
+      "text": "Fatigados (60+)"
+    },
+    {
+      "key": "roster91.condition.2",
+      "text": "Recusa ativa"
+    },
+    {
+      "key": "roster91.conditionHint",
+      "text": "Feridos: lesão em recuperação ou vida abaixo do máximo. Fatigados: fadiga ≥ 60. Função filtra apenas heróis em equipe."
+    },
+    {
+      "key": "roster91.ascending",
+      "text": "Crescente ↑"
+    },
+    {
+      "key": "roster91.descending",
+      "text": "Decrescente ↓"
+    },
+    {
+      "key": "roster91.attributeSortHint",
+      "text": "Atributos na ordenação: valor base + equipamento, antes de bônus raciais e efeitos mentais. Não é uma medida de poder."
+    },
+    {
+      "key": "roster91.invocationOrderHint",
+      "text": "Ordem de invocação indisponível: o histórico guarda só as 100 últimas; não há registro completo confiável para toda a coleção."
+    },
+    {
+      "key": "roster91.order.Name",
+      "text": "Nome"
+    },
+    {
+      "key": "roster91.order.Level",
+      "text": "Nível"
+    },
+    {
+      "key": "roster91.order.Stars",
+      "text": "Estrelas"
+    },
+    {
+      "key": "roster91.order.Strength",
+      "text": "Força"
+    },
+    {
+      "key": "roster91.order.Intelligence",
+      "text": "Inteligência"
+    },
+    {
+      "key": "roster91.order.Resistance",
+      "text": "Resistência"
+    },
+    {
+      "key": "roster91.order.Agility",
+      "text": "Agilidade"
+    },
+    {
+      "key": "roster91.cards",
+      "text": "Cartas"
+    },
+    {
+      "key": "roster91.list",
+      "text": "Lista compacta"
+    },
+    {
+      "key": "roster91.cardSize",
+      "text": "Tamanho das cartas"
+    },
+    {
+      "key": "roster91.size.0",
+      "text": "Pequeno"
+    },
+    {
+      "key": "roster91.size.1",
+      "text": "Médio"
+    },
+    {
+      "key": "roster91.size.2",
+      "text": "Grande"
+    },
+    {
+      "key": "roster91.grouping",
+      "text": "Agrupamento"
+    },
+    {
+      "key": "roster91.group.Team",
+      "text": "Por equipe"
+    },
+    {
+      "key": "roster91.group.Stars",
+      "text": "Por estrelas"
+    },
+    {
+      "key": "roster91.group.None",
+      "text": "Sem agrupamento"
+    },
+    {
+      "key": "roster91.showClass",
+      "text": "Exibir classe"
+    },
+    {
+      "key": "roster91.showDuty",
+      "text": "Exibir função"
+    },
+    {
+      "key": "roster91.showTeam",
+      "text": "Exibir equipe"
+    },
+    {
+      "key": "roster91.on",
+      "text": "Sim"
+    },
+    {
+      "key": "roster91.off",
+      "text": "Não"
+    },
+    {
+      "key": "roster91.viewName",
+      "text": "Nome da visualização"
+    },
+    {
+      "key": "roster91.saveView",
+      "text": "Salvar visualização"
+    },
+    {
+      "key": "roster91.viewSaved",
+      "text": "Visualização salva."
+    },
+    {
+      "key": "roster91.viewSaveFailed",
+      "text": "Informe um nome. Limite: 20 visualizações; um mesmo nome atualiza a anterior."
+    },
+    {
+      "key": "roster91.deleteView",
+      "text": "Excluir"
+    },
+    {
+      "key": "roster91.restore",
+      "text": "Restaurar padrão"
+    },
+    {
+      "key": "roster91.selected",
+      "text": "Herói selecionado"
+    },
+    {
+      "key": "roster91.close",
+      "text": "Fechar"
+    },
+    {
+      "key": "roster91.view3D",
+      "text": "Virar carta / ver 3D"
+    },
+    {
+      "key": "roster91.modelUnavailable",
+      "text": "Modelo 3D indisponível nesta sessão."
+    },
+    {
+      "key": "roster91.identity",
+      "text": "{race} • {class}\n★{stars} • Nível {level}"
+    },
+    {
+      "key": "roster91.attributes",
+      "text": "FOR {strength}   INT {intelligence}\nRES {resistance}   AGI {agility}"
+    },
+    {
+      "key": "roster91.equipment",
+      "text": "Arma: {weapon}\nArmadura: {armor}"
+    },
+    {
+      "key": "roster91.conditionSummary",
+      "text": "Vida {hp}/{max} • Fadiga {fatigue}\nEstresse {stress} • {state}"
+    },
+    {
+      "key": "roster91.details",
+      "text": "Abrir ficha completa"
+    },
+    {
+      "key": "roster91.detailsHint",
+      "text": "Equipamentos, habilidades, feitos e relações estão na ficha completa."
+    },
+    {
+      "key": "roster91.favorite",
+      "text": "♥ Favoritar"
+    },
+    {
+      "key": "roster91.unfavorite",
+      "text": "♥ Remover favorito"
+    },
+    {
+      "key": "roster91.selectTeam",
+      "text": "Gerenciar equipe {number}"
+    },
+    {
+      "key": "roster91.addTeam",
+      "text": "Adicionar à equipe {number}"
+    },
+    {
+      "key": "roster91.removeTeam",
+      "text": "Remover da equipe"
+    },
+    {
+      "key": "roster91.changeDuty",
+      "text": "Alterar função"
+    },
+    {
+      "key": "roster91.makeLeader",
+      "text": "Definir líder"
+    },
+    {
+      "key": "roster91.isLeader",
+      "text": "Líder atual"
+    },
+    {
+      "key": "roster91.suggestion",
+      "text": "Sugestão do líder"
+    },
+    {
+      "key": "roster91.activeTeamHint",
+      "text": "Equipe ativa: {number}. Remover da equipe não apaga o herói e devolve os equipamentos conforme as regras atuais."
+    },
+    {
+      "key": "roster91.none",
+      "text": "Nenhum"
+    },
+    {
+      "key": "roster91.novice",
+      "text": "Novato"
+    },
+    {
+      "key": "roster91.apprentice",
+      "text": "Aprendiz"
+    },
+    {
+      "key": "roster91.family.None",
+      "text": "Sem arma"
+    },
+    {
+      "key": "roster91.family.Sword",
+      "text": "Espada"
+    },
+    {
+      "key": "roster91.family.Dagger",
+      "text": "Adaga"
+    },
+    {
+      "key": "roster91.family.Axe",
+      "text": "Machado"
+    },
+    {
+      "key": "roster91.family.Polearm",
+      "text": "Lança"
+    },
+    {
+      "key": "roster91.family.Bow",
+      "text": "Arco"
+    },
+    {
+      "key": "roster91.family.Crossbow",
+      "text": "Besta"
+    },
+    {
+      "key": "roster91.family.Impact",
+      "text": "Impacto"
+    },
+    {
+      "key": "roster91.family.Staff",
+      "text": "Cajado"
+    },
+    {
+      "key": "roster91.family.Firearm",
+      "text": "Arma de fogo"
+    },
+    {
+      "key": "roster91.family.Shield",
+      "text": "Escudo"
+    },
+    {
+      "key": "roster91.family.Thrown",
+      "text": "Arremesso"
+    }
+  ]
+}

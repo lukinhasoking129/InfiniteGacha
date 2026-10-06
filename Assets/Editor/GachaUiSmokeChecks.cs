@@ -289,17 +289,19 @@ public static class GachaUiSmokeChecks
 
                 if (destination == NexusPage.Heroes && !rosterFlipVerified && ui.inventory.GetLivingHeroes().Count > 0)
                 {
-                    HeroRosterCardFlip rosterCard = canvas.Find("HeroesInventory").GetComponentInChildren<HeroRosterCardFlip>(true);
-                    if (rosterCard == null || rosterCard.FixedPortrait == null)
+                    var collection=ui.NavigationUI.HeroCollection;
+                    HeroRosterCardView rosterCard = canvas.Find("HeroesInventory").GetComponentInChildren<HeroRosterCardView>();
+                    for(int wait=0;wait<12 && rosterCard!=null && rosterCard.Portrait.texture==null;wait++)yield return null;
+                    if (rosterCard == null || rosterCard.Portrait.texture == null)
                         issues.Add("A lista de heróis não usa a imagem fixa persistente da carta.");
                     else
                     {
-                        rosterCard.Toggle();
-                        if (!rosterCard.ShowingModel || rosterCard.LivePreview == null ||
-                            !PreviewRenderer.Instance.IsFullyFramed(rosterCard.LivePreview))
+                        collection.Select(rosterCard.Hero);collection.ToggleSelectedModel();
+                        if (collection.SelectedModel == null ||
+                            !PreviewRenderer.Instance.IsFullyFramed(collection.SelectedModel))
                             issues.Add("Clicar na carta da lista não a virou para o modelo 3D.");
-                        rosterCard.Toggle();
-                        if (rosterCard.ShowingModel || rosterCard.LivePreview != null)
+                        collection.ToggleSelectedModel();
+                        if (collection.SelectedModel != null)
                             issues.Add("A carta da lista não voltou ao retrato fixo.");
                     }
                     rosterFlipVerified = true;
@@ -649,10 +651,8 @@ public static class GachaUiSmokeChecks
                 if (destination == NexusPage.Heroes && heroes > 0)
                 {
                     // Exercise the real Details handler and close back to the inventory.
-                    Transform rows = canvas.Find("HeroesInventory/HeroRows/Viewport/Content");
-                    Button details = null;
-                    foreach (Button candidate in rows.GetComponentsInChildren<Button>())
-                        if (candidate.name == "Details") { details = candidate; break; }
+                    var collection=ui.NavigationUI.HeroCollection;
+                    Button details = collection.Results.Count==0 ? null : HeroRosterTestAccess.Action(collection.Results[0].instanceId,"OpenFullHeroDetails");
                     if (details != null && HeroPreviewPanel.Instance != null)
                     {
                         details.onClick.Invoke();

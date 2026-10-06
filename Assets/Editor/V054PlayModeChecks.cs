@@ -300,6 +300,8 @@ public static partial class V054PlayModeChecks
     }
     static void Click(string id, string parent = null)
     {
+        if(id=="ToggleParty" && parent!=null && parent.StartsWith("Hero_"))
+        {HeroRosterTestAccess.Action(parent.Substring(5),id);parent=null;}
         foreach (Button button in UnityEngine.Object.FindObjectsOfType<Button>())
         {
             if (button.name != id || !button.interactable || parent != null && !HasParent(button.transform, parent)) continue;

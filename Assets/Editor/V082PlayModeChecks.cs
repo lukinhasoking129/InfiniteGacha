@@ -68,9 +68,10 @@ public static class V082PlayModeChecks
         ui.NavigationUI.Show(NexusPage.Heroes); yield return null; yield return null;
         var removed = s.heroes[0]; var ids = V082DomainChecks.Gear(removed); int count = s.equipmentInventory.Count;
         var row = GameObject.Find("Hero_" + removed.instanceId);
-        Check(row != null, "Living hero card missing"); Click(row.GetComponentsInChildren<Button>().Single(b => b.name == "ToggleParty")); yield return null;
+        Check(row != null, "Living hero card missing"); Click(HeroRosterTestAccess.Action(removed.instanceId,"ToggleParty")); yield return null;
         Check(!ui.Party.Contains(removed.instanceId) && V082DomainChecks.Gear(removed).All(string.IsNullOrEmpty), "REMOVER leaves equipped locks");
         Check(s.equipmentInventory.Count == count && ids.All(id => EquipmentGachaRules.Find(s, id) != null), "REMOVER lost/duplicated inventory");
+        ui.NavigationUI.HeroCollection.RevealHero(removed.instanceId);
         Check(GameObject.Find("Hero_" + removed.instanceId) != null, "Living removed hero disappeared"); Capture(ui, "Herois-apos-remover");
         ui.NavigationUI.OpenMemorialHall();
         Check(ui.NavigationUI.MemorialHall == null && MemorialHallView.OpenView == null, "Unbuilt Hall created/opened a panel");
