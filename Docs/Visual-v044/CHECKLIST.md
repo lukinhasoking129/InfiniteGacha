@@ -1,5 +1,14 @@
 # Checklist — v0.45.1 / acabamento visual em revisão
 
+## Adendo v0.90.0 — estabilidade, não acabamento artístico
+
+- [parcial] Navegação/replay/portas/exploit e otimizações de moradores implementados;
+  1.630 checks leves do solver passaram. Nenhuma arte protegida alterada.
+- [pendente] Fontes finais ainda sem compile/suíte/build/P21/player devido ao guard
+  de RAM; dono autorizou validação parcial. Não declarar 60 FPS nem restauração de
+  todos os históricos. Capturas não realizadas; arte/playtest humano excluídos.
+- Estado detalhado e roteiro: `Docs/0.90.0/CHECKLIST.md`.
+
 ## Adendo v0.86.1 — Canvas ausente nos detalhes
 
 - [validado] MissingComponentException reproduzida no Unity antes do hotfix;

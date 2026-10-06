@@ -1,4 +1,13 @@
-# Pick Me Up Infinite Gacha — v0.89.0
+# Pick Me Up Infinite Gacha — v0.90.0 (validação parcial)
+
+v0.90.0 trabalha, nesta ordem, navegação determinística, integridade de replay,
+acesso às portas, exploit/softlocks e custo de moradores. Não inclui acabamento
+artístico nem playtest humano. Save 46 preservado; novos campos são aditivos.
+**Candidato de código, não build certificado:** a memória do PC interrompeu
+a validação nativa; o dono autorizou conclusão parcial. Replays históricos
+divergentes não foram regravados nem apresentados como restaurados.
+Estado exato e próximos testes: `Docs/0.90.0/CHECKLIST.md`.
+Runner: `Tools/ValidateProductionStability.ps1 -Native -FullSuite -BuildWindows`.
 
 v0.89.0 reserva destinos/waypoints dos moradores e corrige o desvio circular
 em pontos ocupados. Rotação suavizada, portas/grade/save 46 preservados.

@@ -155,3 +155,34 @@ Reproduções, hipóteses e CSVs: `Docs/Economy/SIMULACAO.md`.
   mostra nome/slot corretos, mas o ícone legado é genérico, não um disco.
   Revisar a representação visual com o responsável de gráficos em tarefa
   própria; a auditoria canStore não redesenha ícones/modelos ou sockets.
+
+## v0.90.0 — situação após a implementação de estabilidade
+
+Esta seção atualiza os itens técnicos acima, sem apagar seu diagnóstico histórico.
+Acabamento artístico/playtest humano excluídos pelo dono. Validação parcial
+autorizada por memória comprometida do host >80%; não há build certificado.
+
+- **Navegação:** implementada autoridade geométrica sem cena/relógio, política
+  persistida em MissionRun. 1.630 checks leves passaram. [parcial] Nativo ativo,
+  recarga mid-run, IL2CPP e novos replays ainda aguardam os V090DomainChecks.
+- **Checksums históricos:** avisos corretos/snapshot final novo implementados;
+  checksums antigos preservados. [pendente] restaurar a reprodução realmente
+  idêntica das gravações divergentes; falta auditoria/versionamento original.
+  Não marcar este item como resolvido apenas porque o aviso ficou mais honesto.
+- **BASE_DOOR_REACHABILITY:** preview/validação global de colocação, complexos e
+  fusão implementados. [parcial] testes nativos, auto-colocação extensiva e capturas.
+- **DUNGEON_EMPTY_EXIT_GOLD:** código corrigido para diária/exploração, incluindo
+  XP/prática vazios. [parcial] executar regressão de depósito/vitória e P21.
+- **Rival/Confiança:** separação em equipes agora satisfaz a exigência; confiança
+  impossível limitada a 100. [parcial] executar v066 ajustado e novos checks.
+- **NO_LIVING_HERO_NO_PULL:** orientação, sem resgate/recursos grátis, implementada.
+  Após Retorno, sequência de login pode financiar novos pulls. [parcial] fluxo de
+  campanha sem continuação é comunicado; não provada recuperação de todo estado.
+- **TEN_HERO_GATE / ALL_TEAMS_REFUSE / LEVEL_CAP_CATALYST:** [pendente] simulação
+  adaptativa com farm/recrutamento antecipado e uma saída demonstrada em cada estado.
+  Não relaxar dez/quinze participantes, vontade do herói ou catalisadores por isso.
+- **Desempenho:** broad phase e scratch/rotina/visibilidade/ocupação otimizados.
+  [parcial] BFS equivalente ainda não executado; jogo completo/player, sessão longa,
+  GPU/draw/SetPass e hardware P03 não certificados. 60 FPS continua pendente.
+
+Roteiro protegido e estado de cada aceite em `Docs/0.90.0/CHECKLIST.md`.

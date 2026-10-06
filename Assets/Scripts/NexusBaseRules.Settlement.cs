@@ -89,6 +89,7 @@ public static partial class NexusBaseRules
         foreach (var annex in graph.nexusBuildings)
             if (IsAnnex(annex.type) && (ids.Contains(annex.instanceId) || AnnexConnected(save, annex)) && !AnnexConnected(graph, annex))
             { message = SettlementText.Get("settlement.complexDisconnected"); return false; }
+        if (!NexusDoorAccessRules.Validate(save, graph.nexusBuildings, ids, out message)) return false;
         message = SettlementText.Get("settlement.validPosition"); return true;
     }
     static bool MoveComplex(GameSaveData save, NexusBuildingState root, int x, int z, int rotation, out string message)

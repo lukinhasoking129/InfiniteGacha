@@ -13,12 +13,12 @@ public static class HeroDemandText
                 GameText.Arg("pressure", hero.stress + hero.trauma / 2), GameText.Arg("target", hero.deploymentDemandTarget));
             case "Training": return Text(save, "training", hero, source, GameText.Arg("current", hero.trainingSessions),
                 GameText.Arg("target", hero.deploymentDemandTarget), GameText.Arg("remaining", Math.Max(0, hero.deploymentDemandTarget - hero.trainingSessions)));
-            case "Trust": return Text(save, "trust", hero, source, GameText.Arg("current", hero.masterApproval), GameText.Arg("target", hero.deploymentDemandTarget));
+            case "Trust": return Text(save, "trust", hero, source, GameText.Arg("current", hero.masterApproval), GameText.Arg("target", Math.Min(100, hero.deploymentDemandTarget)));
             case "Rival":
                 HeroInstance rival = Rival(save, hero);
                 return Text(save, "rival", hero, source, GameText.Arg("rival", rival == null ?
                     Text(save, "rivalMissing", hero, source) : rival.displayName),
-                    GameText.Arg("current", rival != null && rival.isAlive ? 1 : 0));
+                    GameText.Arg("current", HeroDeploymentRules.RivalInTeam(save, hero) ? 1 : 0));
             default: return string.IsNullOrWhiteSpace(hero.deploymentDemandText) ? Text(save, "unknown", hero, source) : hero.deploymentDemandText;
         }
     }

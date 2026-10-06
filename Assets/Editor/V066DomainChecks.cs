@@ -50,8 +50,11 @@ public static class V066DomainChecks
             train.trainingSessions=4;HeroDeploymentRules.ResolveAllTeamControl(save);Check(train.deploymentRefusalActive,"Training cleared too soon");
             train.trainingSessions=5;HeroDeploymentRules.ResolveAllTeamControl(save);Check(!train.deploymentRefusalActive,"Training target no longer resolves");
             var rival=Hero("rival","Ivo","Rival");rival.deploymentDemandHeroId=trust.instanceId;save.heroes.Add(rival);
-            Check(HeroDemandText.Full(save,rival).Contains("Ivo")&&HeroDemandText.Full(save,rival).Contains("Lia")&&HeroDemandText.Full(save,rival).Contains("não encerra"),"Rival guidance falsely promises separation");
+            save.partyHeroIds.Add(rival.instanceId);save.partyHeroIds.Add(trust.instanceId);
+            Check(HeroDemandText.Full(save,rival).Contains("Ivo")&&HeroDemandText.Full(save,rival).Contains("Lia")&&HeroDemandText.Full(save,rival).Contains("equipes diferentes"),"Rival separation guidance missing");
             HeroDeploymentRules.ResolveAllTeamControl(save);Check(rival.deploymentRefusalActive,"Rival predicate changed");
+            save.partyHeroIds.Remove(rival.instanceId);HeroDeploymentRules.ResolveAllTeamControl(save);Check(!rival.deploymentRefusalActive,"Separated rival still refuses");
+            rival.deploymentRefusalActive=true;rival.deploymentDemandType="Rival";rival.deploymentDemandHeroId=trust.instanceId;
             trust.isAlive=false;HeroDeploymentRules.ResolveAllTeamControl(save);Check(!rival.deploymentRefusalActive,"Missing/dead rival no longer resolves");
             var pt=GameText.ReadDocument("pt-BR");var en=GameText.ReadDocument("en");
             foreach(var entry in pt.entries.Where(e=>e.key.StartsWith("campaign66.")||e.key.StartsWith("demand66.")))

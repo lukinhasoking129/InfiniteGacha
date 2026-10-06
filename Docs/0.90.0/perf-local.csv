@@ -1,0 +1,3 @@
+"Utc","QueriesPerSample","Obstacles","Checks","MedianMs","P95Ms","WarmBytes","Cpu","Scope","SolverSha256"
+"06/10/2026 13:30:07","40","48","1630","35.258","52.7143","0","Intel(R) Core(TM) i5-10310U CPU @ 1.70GHz","Exact geometry solver + actual Unity vector math under .NET; NOT Unity/IL2CPP/scene or complete-game FPS","943F62F3E24C220B9414F4AD37516DDB41B2D3EDB628BADCBA828269072D6658"
+"06/10/2026 13:39:01","40","48","1630","21.2101","31.424","0","Intel(R) Core(TM) i5-10310U CPU @ 1.70GHz","Exact geometry solver + actual Unity vector math under .NET; NOT Unity/IL2CPP/scene or complete-game FPS","8238C5D812F9070A9680AD01D60395E799916DC342AA904C2FD459B7D66CA5B9"

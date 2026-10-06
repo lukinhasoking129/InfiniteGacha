@@ -615,7 +615,7 @@ public sealed partial class NexusWorldView : MonoBehaviour, IPointerClickHandler
                 resident.wait -= delta;
                 resident.motionState.x = resident.root.transform.localPosition.x;
                 resident.motionState.z = resident.root.transform.localPosition.z;
-                if (resident.motion != null) resident.motion.Apply(resident.motionState, Time.unscaledTime);
+                if (resident.motion != null && !resident.insideBuilding) resident.motion.Apply(resident.motionState, Time.unscaledTime);
                 if (resident.wait <= 0f)
                 {
                     ChooseNextDestination(resident);

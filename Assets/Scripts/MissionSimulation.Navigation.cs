@@ -7,7 +7,8 @@ public static partial class MissionSimulation
     {
         if (unit == null || unit.dead || unit.nearDeath || !unit.enemy && unit.energy <= 0.5f) return;
         float steeringX, steeringZ;
-        if (!run.isFtuePrologue && !TowerChallengeRules.IsFloor20(run) && TacticalNavMeshRuntime.TrySteer(unit.id, unit.x, unit.z, x, z, out steeringX, out steeringZ))
+        if (!DeterministicNavigation.Steer(run, unit.x, unit.z, x, z, out steeringX, out steeringZ)) return;
+        if (DeterministicNavigation.Enabled(run))
         {
             x = steeringX;
             z = steeringZ;
@@ -22,8 +23,10 @@ public static partial class MissionSimulation
         float energySpeed = unit.enemy || unit.maxEnergy <= 0 ? 1f : unit.energy < 20f ? 0.58f : unit.energy < 45f ? 0.82f : 1f;
         float mountSpeed = !unit.mounted ? 1f : unit.trainedRider || unit.enemy ? 1.42f : 0.82f;
         float step = Math.Min(distance, FeatRules.MovementSpeed(unit) * injurySpeed * fatigueSpeed * energySpeed * mountSpeed * MissionMentalRules.WorseningFactor(run, unit) * BattlefieldRules.SpeedMultiplier(run.battlefield) * dt);
-        unit.x = Clamp(unit.x + dx / distance * step, -MapHalfWidth(run), MapHalfWidth(run));
-        unit.z = Clamp(unit.z + dz / distance * step, -MapHalfDepth(run), MapHalfDepth(run));
+        float nextX = Clamp(unit.x + dx / distance * step, -MapHalfWidth(run), MapHalfWidth(run));
+        float nextZ = Clamp(unit.z + dz / distance * step, -MapHalfDepth(run), MapHalfDepth(run));
+        if (!DeterministicNavigation.CanStep(run, unit.x, unit.z, nextX, nextZ)) return;
+        unit.x = nextX; unit.z = nextZ;
         UpdateElevation(run, unit);
         if (!unit.enemy) unit.energy = Math.Max(0, unit.energy - dt * (unit.mounted && !unit.trainedRider ? 3.4f : 2.4f));
     }

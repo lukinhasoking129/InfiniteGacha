@@ -1,0 +1,22 @@
+{
+  "Utc": "2026-10-06T13:55:59.2043723Z",
+  "Status": "PASS",
+  "Scope": "Read-only hashes; no personal save deserialized/upgraded/written by these checks",
+  "Files": [
+    {
+      "File": "infinite_gacha_save.json",
+      "Actual": "CCDC2511A7B70AD64F1C848B9727206A4D542E3747B0DA9387987F5342FA0D63",
+      "Expected": "CCDC2511A7B70AD64F1C848B9727206A4D542E3747B0DA9387987F5342FA0D63"
+    },
+    {
+      "File": "infinite_gacha_save.backup.json",
+      "Actual": "290917393058F7C961D7C299E4998AD4BC982A931BB360817A214A51437BFA6E",
+      "Expected": "290917393058F7C961D7C299E4998AD4BC982A931BB360817A214A51437BFA6E"
+    },
+    {
+      "File": "golden-baseline.json",
+      "Actual": "27BF797A31A987089DB2EF2975A75E809BCE7C6D2978CB12963DB337C2CECF11",
+      "Expected": "27BF797A31A987089DB2EF2975A75E809BCE7C6D2978CB12963DB337C2CECF11"
+    }
+  ]
+}

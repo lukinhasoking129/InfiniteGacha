@@ -548,13 +548,12 @@ public static class CampaignRules
             run.isDailyDungeon ? (won ? (firstDailyDungeonClear ? 4 : 1) : 0) :
             run.isDailyMission ? (won ? GemIncomeRules.Contract(run.floor) : 0) : run.isTutorialReplay ? 0 :
             run.gemsCollected + (won && !tutorialBattle ? GemReward(save) : 0);
-        int gold = run.isExplorationDungeon ? Math.Max(80, run.dailyMaterialDelivered * 35 + (won ? 400 + run.explorationMilestoneFloor * 40 : 0)) :
-            run.isDailyDungeon ? Math.Max(30, run.dailyMaterialDelivered * 20 + (won ? 90 : 0)) :
+        int gold = gatheringDungeon ? DungeonSettlementRewards.Gold(run, won) :
             run.isDailyMission ? run.goldCollected + (won ? 220 + run.floor * 35 : 0) : run.isTutorialReplay ? 0 :
             run.goldCollected + (won && !tutorialBattle ? GoldReward(save) : tutorialBattle ? 0 : run.roomsCleared * 40);
         int supplies = run.suppliesCollected + (won && !tutorialBattle && !gatheringDungeon ? SupplyReward(save) : 0);
         int experience = run.isTutorialReplay ? 0 : run.isTutorial ? 10 : guided ? 15 : run.isExplorationDungeon && won ?
-            35 + run.explorationMilestoneFloor * 3 : run.isDailyDungeon ? (won ? 18 + run.floor * 2 : 6) : won ? 20 + run.roomsCleared * 10 + run.floor * 5 :
+            35 + run.explorationMilestoneFloor * 3 : run.isDailyDungeon ? (won ? 18 + run.floor * 2 : DungeonSettlementRewards.HasActivity(run) ? 6 : 0) : won ? 20 + run.roomsCleared * 10 + run.floor * 5 :
             run.phase == MissionPhase.Defeat ? 10 + run.roomsCleared * 3 : run.roomsCleared * 2;
         int fatigue = Math.Min(45, 12 + run.roomsCleared * 6);
         var participants = new List<HeroInstance>();
@@ -644,7 +643,7 @@ public static class CampaignRules
                 unit.weaponPracticeActions, unchecked(run.seed ^ hero.visualSeed ^ run.floor * 104729));
             if (!string.IsNullOrEmpty(weaponDevelopment)) consequences.Add(weaponDevelopment);
             string dutyDevelopment = HeroDevelopmentRules.RecordDutyExperience(hero, unit.squadDuty,
-                Math.Max(1, unit.weaponPracticeActions + unit.kills * 2 + unit.healingDone / 12),
+                gatheringDungeon && !won && !DungeonSettlementRewards.HasActivity(run) ? 0 : Math.Max(1, unit.weaponPracticeActions + unit.kills * 2 + unit.healingDone / 12),
                 unchecked(run.seed ^ hero.visualSeed ^ run.floor * 48611));
             if (!string.IsNullOrEmpty(dutyDevelopment)) consequences.Add(dutyDevelopment);
             string fieldDevelopment = HeroDevelopmentRules.RecordFieldExperience(hero, unit.huntingActions,

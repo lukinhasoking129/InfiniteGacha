@@ -206,6 +206,8 @@ public sealed partial class NexusNavigationUI
         replayLibraryButton.GetComponentInChildren<Text>().text = "REPLAYS • " + replayCount;
         replayLibraryButton.interactable = run == null && replayCount > 0;
         ClearRows(routeRows);
+        string recovery = CampaignRecoveryRules.Hint(save);
+        if (!string.IsNullOrEmpty(recovery)) AddRouteInformation(GameText.Get("recovery90.title"), recovery);
         bool tutorial = !save.tutorialCompleted || (run != null && (run.isTutorial || run.isTutorialFirstFloor));
         TutorialStage tutorialStage = TutorialRules.Stage(save);
         int selectedFloor = TowerRules.SelectedFloor(save);

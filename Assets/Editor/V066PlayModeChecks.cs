@@ -58,8 +58,8 @@ public static partial class V066PlayModeChecks
         var rival=V066DomainChecks.Hero("rival","Ivo","Rival");
         var trust=V066DomainChecks.Hero("trust","Lia","Trust");trust.deploymentDemandText="exige que a opinião sobre o Mestre alcance 53";
         rival.deploymentDemandHeroId=trust.instanceId;
-        save.heroes.Clear();save.heroes.AddRange(new[]{rest,train,rival,trust});save.partyHeroIds.Clear();save.partyHeroIds.Add(trust.instanceId);
-        save.partyPresets[save.activePartyIndex].heroIds=new List<string>{trust.instanceId};
+        save.heroes.Clear();save.heroes.AddRange(new[]{rest,train,rival,trust});save.partyHeroIds.Clear();save.partyHeroIds.Add(trust.instanceId);save.partyHeroIds.Add(rival.instanceId);
+        save.partyPresets[save.activePartyIndex].heroIds=new List<string>{trust.instanceId,rival.instanceId};
         ui.currency.RefreshFromSave();ui.StartupUI.DismissForAutomatedTest();canvas=ui.gemsText.GetComponentInParent<Canvas>();
         ui.NavigationUI.Show(NexusPage.Heroes);yield return null;yield return null;
         Check(trust.deploymentRefusalCount==0&&save.missionsStarted==0,"UI generated a refusal/mission instead of displaying known demands");

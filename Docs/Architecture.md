@@ -1,5 +1,43 @@
 # Arquitetura de notificações — v0.45.4
 
+## Navegação e integridade — candidato v0.90.0
+
+```text
+Save.navigationRulesVersion → MissionRun (snapshot da política)
+                                   ↓
+         geometria serializada → DeterministicNavigation → Step / separação
+                                   ↓
+                           replay do mesmo MissionRun
+
+Cena → TacticalNavMeshRuntime → probes nativos (não alteram a simulação)
+Gravação → checksum original + finalStateJson → ReplayIntegrityRules → aviso UI
+```
+
+Produção instala v1 para missões futuras; v0 de ativo/replay permanece. Upgrade
+de domínio sozinho não opta fixtures históricas pela nova navegação. Grafo em
+ConditionalWeakTable é derivado/descartável, sem cursor nem expiração por tempo;
+ordem das consultas não deve alterar o resultado. Mudança de geometria exige
+Invalidate. Obstáculos kind4 (elevação transitável) não viram paredes. Sem rota
+o agente espera; não recuperar por teleporte. Solver não consome RNG.
+
+Checksum continua na projeção legada existente para v0; não atualizar expected
+para esconder divergência. Snapshot final novo permite inspecionar o gravado,
+não é autorização para reproduzir uma imagem em vez de simular comandos. Um
+histórico sem estado final/versionamento original pode ficar não certificado.
+Grafo/arrays não entram no save. Campos aditivos mantêm formato 46.
+
+NexusDoorAccessRules é autoridade geométrica de preview e de comando. Alcança a
+porta exterior desde a Praça, em grade nas seções/corredores existentes. Porta e
+morador compartilham Door(). Não substitui permissões sociais. Instalação migrada
+inacessível é avisada, não movida; nova edição não bloqueia acessos antes válidos.
+Fusão valida estado proposto sem gastar nem mutar o estado real.
+
+ResidentGridPathfinder reutiliza scratch por WorldView (execução sequencial);
+ordem BFS original mantida. Terreno derivado invalida pela revisão de construção.
+Visibilidade busca renderers em lista reutilizável, para incluir equipamento novo
+sem cache de referências obsoleto. Moradores ocultos não precisam de pose por frame.
+**Integração final/suíte/build ainda pendentes:** Docs/0.90.0/CHECKLIST.md.
+
 ## Texto contextual compartilhado — v0.66.0
 
 ```text

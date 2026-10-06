@@ -166,10 +166,13 @@ public static partial class MissionSimulation
             float dx = distance < 0.01f ? 1f : (hero.x - enemy.x) / distance;
             float dz = distance < 0.01f ? 0f : (hero.z - enemy.z) / distance;
             float push = (1.05f - distance) * 0.5f;
+            float hx = hero.x, hz = hero.z, ex = enemy.x, ez = enemy.z;
             hero.x = Clamp(hero.x + dx * push, -halfWidth, halfWidth);
             hero.z = Clamp(hero.z + dz * push, -halfDepth, halfDepth);
             enemy.x = Clamp(enemy.x - dx * push, -halfWidth, halfWidth);
             enemy.z = Clamp(enemy.z - dz * push, -halfDepth, halfDepth);
+            if (!DeterministicNavigation.CanStep(run, hx, hz, hero.x, hero.z)) { hero.x = hx; hero.z = hz; }
+            if (!DeterministicNavigation.CanStep(run, ex, ez, enemy.x, enemy.z)) { enemy.x = ex; enemy.z = ez; }
         }
     }
 
@@ -186,6 +189,7 @@ public static partial class MissionSimulation
             float dx = distance < 0.01f ? 1 : (a.x - b.x) / distance;
             float dz = distance < 0.01f ? 0 : (a.z - b.z) / distance;
             float push = (0.8f - distance) * 0.5f;
+            float ax = a.x, az = a.z, bx = b.x, bz = b.z;
             // The old arena used fixed 10x7 bounds. Keeping those clamps on
             // the 50x36 territory caused both units to jump back toward the
             // origin whenever separation happened outside the legacy arena.
@@ -194,11 +198,8 @@ public static partial class MissionSimulation
             a.z = Clamp(a.z + dz * push, -halfDepth, halfDepth);
             b.x = Clamp(b.x - dx * push, -halfWidth, halfWidth);
             b.z = Clamp(b.z - dz * push, -halfDepth, halfDepth);
-            float projectedX, projectedZ;
-            if (!run.isFtuePrologue && TacticalNavMeshRuntime.TryConstrain(a.x, a.z, out projectedX, out projectedZ))
-            { a.x = projectedX; a.z = projectedZ; }
-            if (!run.isFtuePrologue && TacticalNavMeshRuntime.TryConstrain(b.x, b.z, out projectedX, out projectedZ))
-            { b.x = projectedX; b.z = projectedZ; }
+            if (!DeterministicNavigation.CanStep(run, ax, az, a.x, a.z)) { a.x = ax; a.z = az; }
+            if (!DeterministicNavigation.CanStep(run, bx, bz, b.x, b.z)) { b.x = bx; b.z = bz; }
         }
     }
 

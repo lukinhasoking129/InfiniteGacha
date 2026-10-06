@@ -157,6 +157,7 @@ public sealed class CombatUnit
 [Serializable]
 public sealed class MissionRun
 {
+    public int navigationRulesVersion;
     public int featRulesVersion;
     public int mortalityRulesVersion;
     public bool mortalitySettled;
@@ -266,7 +267,8 @@ public static partial class MissionSimulation
 {
     public static MissionRun Create(IReadOnlyList<HeroInstance> party, int seed, int floor = 1, GameSaveData save = null, bool towerMission = true)
     {
-        var run = new MissionRun { seed = seed, floor = Math.Max(1, floor), controlledId = party[0].instanceId,
+        var run = new MissionRun { navigationRulesVersion = save == null ? 0 : save.navigationRulesVersion,
+            seed = seed, floor = Math.Max(1, floor), controlledId = party[0].instanceId,
             worldName = save == null ? "Mundo desconhecido" : save.worldName,
             worldDifficultyName = WorldGenerationRules.DifficultyName(save == null ? WorldDifficulty.Standard : save.worldDifficulty),
             enemyHealthPercent = WorldGenerationRules.EnemyHealthPercent(save),

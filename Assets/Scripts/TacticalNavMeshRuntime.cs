@@ -1,25 +1,15 @@
-using System.Collections.Generic;
 using Unity.AI.Navigation;
 using UnityEngine;
 using UnityEngine.AI;
 
 /// <summary>
 /// Runtime NavMesh for the procedural tower territory. Combat state remains in
-/// MissionRun; this service only supplies the next walkable corner, so saving
-/// and deterministic domain simulation do not depend on a scene object.
+/// MissionRun. The native surface is presentation/diagnostics only; rules use
+/// DeterministicNavigation and must never query a scene singleton.
 /// </summary>
 public sealed class TacticalNavMeshRuntime : MonoBehaviour
 {
-    sealed class CachedPath
-    {
-        public Vector2 target;
-        public float expiresAt;
-        public Vector3[] corners;
-        public int nextCorner;
-    }
-
     static TacticalNavMeshRuntime active;
-    readonly Dictionary<string, CachedPath> paths = new Dictionary<string, CachedPath>();
     NavMeshSurface surface;
     MissionRun run;
 
@@ -34,7 +24,6 @@ public sealed class TacticalNavMeshRuntime : MonoBehaviour
         Ready = false;
         LastProbeCornerCount = 0;
         AvoidanceProbeSucceeded = false;
-        paths.Clear();
 
         surface = gameObject.GetComponent<NavMeshSurface>();
         if (surface == null) surface = gameObject.AddComponent<NavMeshSurface>();
@@ -66,53 +55,9 @@ public sealed class TacticalNavMeshRuntime : MonoBehaviour
     {
         steeringX = targetX;
         steeringZ = targetZ;
-        return active != null && active.Ready && active.TrySteerInternal(unitId, fromX, fromZ, targetX, targetZ,
+        // Compatibility for presentation callers. No clock, native path cache or cursor.
+        return active != null && DeterministicNavigation.Steer(active.run, fromX, fromZ, targetX, targetZ,
             out steeringX, out steeringZ);
-    }
-
-    bool TrySteerInternal(string unitId, float fromX, float fromZ, float targetX, float targetZ,
-        out float steeringX, out float steeringZ)
-    {
-        steeringX = targetX;
-        steeringZ = targetZ;
-        if (string.IsNullOrEmpty(unitId)) return false;
-
-        CachedPath cached;
-        Vector2 requested = new Vector2(targetX, targetZ);
-        bool needsPath = !paths.TryGetValue(unitId, out cached) || cached == null || cached.corners == null ||
-            cached.expiresAt <= Time.unscaledTime || Vector2.SqrMagnitude(cached.target - requested) > 0.64f;
-        if (needsPath)
-        {
-            NavMeshHit startHit, endHit;
-            if (!NavMesh.SamplePosition(ToWorld(fromX, fromZ), out startHit, 2.5f, NavMesh.AllAreas) ||
-                !NavMesh.SamplePosition(ToWorld(targetX, targetZ), out endHit, 3.5f, NavMesh.AllAreas)) return false;
-            var path = new NavMeshPath();
-            if (!NavMesh.CalculatePath(startHit.position, endHit.position, NavMesh.AllAreas, path) ||
-                path.status != NavMeshPathStatus.PathComplete || path.corners.Length < 2) return false;
-            cached = new CachedPath
-            {
-                target = requested,
-                expiresAt = Time.unscaledTime + 0.30f,
-                corners = path.corners,
-                nextCorner = 1
-            };
-            paths[unitId] = cached;
-        }
-
-        Vector3 from = ToWorld(fromX, fromZ);
-        cached.nextCorner = Mathf.Clamp(cached.nextCorner, 1, cached.corners.Length - 1);
-        while (cached.nextCorner < cached.corners.Length - 1)
-        {
-            Vector3 candidate = cached.corners[cached.nextCorner];
-            Vector2 delta = new Vector2(candidate.x - from.x, candidate.z - from.z);
-            if (delta.sqrMagnitude > 0.36f) break;
-            cached.nextCorner++;
-        }
-        Vector3 corner = cached.corners[cached.nextCorner];
-        Vector3 local = transform.InverseTransformPoint(corner);
-        steeringX = Mathf.Clamp(local.x, -MissionSimulation.MapHalfWidth(run), MissionSimulation.MapHalfWidth(run));
-        steeringZ = Mathf.Clamp(local.z, -MissionSimulation.MapHalfDepth(run), MissionSimulation.MapHalfDepth(run));
-        return true;
     }
 
     /// Keeps small collision/separation corrections on the baked surface.

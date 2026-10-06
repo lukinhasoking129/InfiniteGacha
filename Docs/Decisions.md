@@ -1786,3 +1786,39 @@ Estas entradas são **proposta — aguardando aprovação do dono**; não consti
   e reexecutar V068 e métodos restantes. Nenhum limite foi elevado nem app do dono
   encerrado. Mudanças posteriores ao build são testes, documentação e whitespace
   de metadados novos, sem mudança de GUID ou código de jogo.
+
+## 06/10/2026 — estabilidade v0.90.0, em ordem e com validação parcial
+
+- **Escopo:** navegação → checksums → portas → exploit/softlocks → desempenho;
+  nenhuma arte nova nem playtest humano. Branch própria/checkpoint antes do código.
+- **Navegação:** escolher grafo geométrico determinístico derivado do snapshot,
+  em vez de ligar simulação ao bake/relógio/Time.unscaledTime da cena. Política v1
+  somente em missões futuras de produção. Ativos/replays v0 continuam v0; campos
+  aditivos, save 46. Default removido da projeção de checksum legada. Grafo fraco,
+  sem cursor persistido. Descartada expiração temporal/tamanho de frame como regra.
+- **Históricos:** manter hashes gravados. Classificar divergência explicitamente,
+  guardar finalStateJson/versão nos novos. Não há estado final original nos antigos
+  para provar/restaurar toda trajetória. Descartados apagar, rebaseline automático
+  ou mostrar snapshot final como se fosse simulação verificada.
+- **Portas:** geometria global com porta única compartilhada e BFS da Praça,
+  aplicada antes dos comandos/custos e em fusões. Preservar bloqueios legados
+  não relacionados; editar a instalação afetada deve devolver acesso. Avisar,
+  não reposicionar saves silenciosamente. Não criar novos interiores.
+- **Exploit:** remover mínimos de 30/80 ouro em saída vazia; manter depósitos e
+  bônus de vitória. Sem ação/depósito, diária não concede 6 XP nem prática +1.
+  Correção deliberada de regra econômica, não mudança retroativa de itens/saldos.
+- **Softlock social:** exigência de rival é não lutar NA MESMA EQUIPE. Separar
+  resolve consentimento sem matar o rival, mas não remove rivalidade. Textos e
+  fixtures v066 atualizados deliberadamente; confiança não pode ultrapassar 100.
+- **Campanha vazia:** sem reviver, pagar ou ignorar exigências. Orientar uso de
+  saldo/Retorno quando disponível, ou explicar ausência de continuação antes de
+  Retorno e novo jogo com confirmação. Histórico/memorial não são destruídos.
+  Não afirmar que orientar resolve toda recusa/catalisador ou a barreira do 10.
+- **Custo:** scratch BFS, arrays de rotina estáticos, listas de saída/renderers,
+  ocupação aritmética, pose dispensada em interiores ocultos. Broad phase conserva
+  o teste exato de retângulos rotacionados. Não editar arte protegida para atingir
+  budget; medições leves não certificam FPS nem ausência de regressão global.
+- **Aceite interrompido:** guard parou Unity acima de 80% de commit. Host depois
+  chegou a ~89% sem Unity. Dono escolheu concluir com validação parcial. Nenhum
+  limite elevado/programa encerrado. Suíte/build/P21/player ficam pendentes e os
+  fontes finais não devem ser considerados release compilado.

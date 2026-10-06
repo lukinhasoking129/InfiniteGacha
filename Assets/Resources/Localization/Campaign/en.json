@@ -29,11 +29,11 @@
     },
     {
       "key": "demand66.rival",
-      "text": "RIVAL • {hero} refuses to fight alongside {rival}. Living rival: {current}/0 required."
+      "text": "RIVAL • {hero} refuses to fight alongside {rival}. Together in the same team: {current}/0 required."
     },
     {
       "key": "demand66.rivalAction",
-      "text": "Separate them to avoid conflict. Under the current rule, this does not end this refusal: it ends only when the rival is no longer alive in the roster. Synthesis is irreversible."
+      "text": "Put them in different teams or remove one of them from the team. This satisfies the demand without killing or synthesizing anyone; their negative relationship remains."
     },
     {
       "key": "demand66.rivalMissing",

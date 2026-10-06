@@ -1,0 +1,23 @@
+{
+  "Status": "PASS",
+  "Scope": "Exact geometry solver + actual Unity vector math under .NET; NOT Unity/IL2CPP/scene or complete-game FPS",
+  "Utc": "2026-10-06T13:30:07.0095452Z",
+  "Cpu": "Intel(R) Core(TM) i5-10310U CPU @ 1.70GHz",
+  "Result": {
+    "checks": 1630,
+    "warmBytes": 0,
+    "medianMs": 35.258,
+    "p95Ms": 52.7143,
+    "obstacles": 48
+  },
+  "Sources": [
+    {
+      "Path": "Assets/Scripts/DeterministicNavigation.cs",
+      "Sha256": "943F62F3E24C220B9414F4AD37516DDB41B2D3EDB628BADCBA828269072D6658"
+    },
+    {
+      "Path": "Assets/Editor/V090NavigationProbe.cs",
+      "Sha256": "4E25CBA6765404AEA33855ECA2653E600B55BBB690D917FD0A5B172586889715"
+    }
+  ]
+}

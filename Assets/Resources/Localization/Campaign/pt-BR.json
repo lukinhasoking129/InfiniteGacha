@@ -29,11 +29,11 @@
     },
     {
       "key": "demand66.rival",
-      "text": "RIVAL • {hero} recusa lutar com {rival}. Rival vivo: {current}/0 exigido."
+      "text": "RIVAL • {hero} recusa lutar com {rival}. Juntos na mesma equipe: {current}/0 exigido."
     },
     {
       "key": "demand66.rivalAction",
-      "text": "Separe-os para evitar confrontos. Pela regra atual, isso não encerra esta recusa: ela só termina quando o rival deixa de estar vivo no inventário. Síntese é irreversível."
+      "text": "Separe os dois em equipes diferentes ou retire um deles da equipe. A exigência é atendida sem matar ou sintetizar ninguém; a relação negativa continua existindo."
     },
     {
       "key": "demand66.rivalMissing",

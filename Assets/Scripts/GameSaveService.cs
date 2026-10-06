@@ -102,8 +102,10 @@ public static class GameSaveService
         if (loaded.randomState == 0)
             loaded.randomState = CreateSeed();
 
-        bool newerSave = loaded.saveVersion > CurrentSaveVersion || loaded.worldIdentity != null && loaded.worldIdentity.encounterVersion > 1 || loaded.settlement != null && loaded.settlement.rulesVersion > 1 || loaded.progressionRulesVersion > 1 || loaded.dungeons != null && loaded.dungeons.rulesVersion > 1 || loaded.returnLoop != null && loaded.returnLoop.rulesVersion > 1;
+        bool newerSave = loaded.saveVersion > CurrentSaveVersion || loaded.navigationRulesVersion > 1 || loaded.worldIdentity != null && loaded.worldIdentity.encounterVersion > 1 || loaded.settlement != null && loaded.settlement.rulesVersion > 1 || loaded.progressionRulesVersion > 1 || loaded.dungeons != null && loaded.dungeons.rulesVersion > 1 || loaded.returnLoop != null && loaded.returnLoop.rulesVersion > 1;
         loaded.Upgrade();
+        // Install only for future missions. Active/replay MissionRun snapshots keep their original policy.
+        if (!newerSave && ProductionInitialization) loaded.navigationRulesVersion = 1;
         if (!newerSave && ProductionInitialization) SettlementRules.Install(loaded);
         if (!newerSave && ProductionInitialization) HeroProgressionRules.Install(loaded);
         if (!newerSave && ProductionInitialization) DungeonActivityRules.Install(loaded);
@@ -161,6 +163,7 @@ public static class GameSaveService
             rankedMaterials = new List<RankedMaterialInstance>()
         };
         RankedMaterialRules.InitializeNewGame(save);
+        if (ProductionInitialization) save.navigationRulesVersion = 1;
         WorldGenerationRules.UpgradeSave(save);
         if (ProductionInitialization) WorldIdentityRules.InitializeNew(save, true, true);
         NexusBaseRules.InitializeNewLayout(save);

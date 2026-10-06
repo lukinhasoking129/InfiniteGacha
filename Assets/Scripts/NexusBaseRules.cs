@@ -569,9 +569,8 @@ public static partial class NexusBaseRules
         if (definition == null) return building.gridX == x && building.gridZ == z;
         int width = NormalizeRotation(building.rotationQuarterTurns) % 2 == 0 ? definition.footprintWidth : definition.footprintDepth;
         int depth = NormalizeRotation(building.rotationQuarterTurns) % 2 == 0 ? definition.footprintDepth : definition.footprintWidth;
-        foreach (GridCell occupied in Cells(building.gridX, building.gridZ, width, depth))
-            if (occupied.x == x && occupied.z == z) return true;
-        return false;
+        int minX = building.gridX - (width - 1) / 2, minZ = building.gridZ - (depth - 1) / 2;
+        return x >= minX && x < minX + width && z >= minZ && z < minZ + depth;
     }
 
     public static int CoreLevel(GameSaveData save)
@@ -634,7 +633,8 @@ public static partial class NexusBaseRules
         string annex = IsAnnex(building.type) ? "\nAnexo: " + AnnexRequirement(building.type) +
             (HasTouchingAnnexNetwork(save, building.type, building.gridX, building.gridZ, building.rotationQuarterTurns, building.instanceId)
                 ? " • interligado" : " • ligação interrompida") : "";
-        return DisplayName(building) + " • Nível " + building.level + "\n" + benefit +
+        string access = save.navigationRulesVersion > 0 && !NexusDoorAccessRules.Accessible(save, building) ? "\n" + GameText.Get("door90.legacy") : "";
+        return DisplayName(building) + " • Nível " + building.level + "\n" + benefit + access +
             (string.IsNullOrEmpty(production) ? "" : "\n" + production) +
             storage + annex +
             "\nPosição [" + building.gridX + ", " + building.gridZ + "]";
@@ -692,6 +692,7 @@ public static partial class NexusBaseRules
             message = "O movimento romperia a ligação com uma instalação anexa.";
             return false;
         }
+        if (!NexusDoorAccessRules.ValidatePosition(save, moving, definition, gridX, gridZ, NormalizeRotation(rotationQuarterTurns), out message)) return false;
         message = "Posição válida.";
         return true;
     }
@@ -890,6 +891,8 @@ public static partial class NexusBaseRules
                 if (other != null && other != arsenal && other != smithy && other != carpentry && other != reinforcement && OccupiesCell(other, cell.x, cell.z))
                 { message = "Libere a área 3x3 ao redor do Arsenal antes da fusão."; return false; }
         }
+        if (!NexusDoorAccessRules.ValidateFusion(save, arsenal, NexusBuildingType.EquipmentWorkshop,
+            new[] { arsenal, smithy, carpentry, reinforcement }, out message)) return false;
         message = "Arsenal, Forja, Carpintaria e Reforço podem formar uma Oficina de Equipamentos 3x3.";
         return true;
     }
@@ -933,6 +936,8 @@ public static partial class NexusBaseRules
                 if (other != null && other != research && other != alchemy && other != library && OccupiesCell(other, cell.x, cell.z))
                 { message = "Libere a área 3x3 ao redor da Pesquisa antes da fusão."; return false; }
         }
+        if (!NexusDoorAccessRules.ValidateFusion(save, research, NexusBuildingType.MagicHall,
+            new[] { research, alchemy, library }, out message)) return false;
         message = "Pesquisa Mágica, Alquimia e Biblioteca podem formar um Salão Mágico 3x3.";
         return true;
     }

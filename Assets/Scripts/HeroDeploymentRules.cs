@@ -170,7 +170,7 @@ public static class HeroDeploymentRules
         else
         {
             hero.deploymentDemandType = TrustDemand;
-            hero.deploymentDemandTarget = Math.Max(40, hero.masterApproval + 8);
+            hero.deploymentDemandTarget = Math.Min(100, Math.Max(40, hero.masterApproval + 8));
         }
         hero.deploymentDemandText = HeroDemandText.Full(save, hero, true);
     }
@@ -182,12 +182,25 @@ public static class HeroDeploymentRules
         {
             case RestDemand: return hero.fatigue <= 25 && hero.stress + hero.trauma / 2 <= hero.deploymentDemandTarget;
             case TrainingDemand: return hero.trainingSessions >= hero.deploymentDemandTarget;
-            case TrustDemand: return hero.masterApproval >= hero.deploymentDemandTarget;
+            case TrustDemand: return hero.masterApproval >= Math.Min(100, hero.deploymentDemandTarget);
             case RivalDemand:
-                return save == null || save.heroes == null || !save.heroes.Exists(value => value != null && value.isAlive &&
-                    value.instanceId == hero.deploymentDemandHeroId);
+                return !RivalInTeam(save, hero);
             default: return false;
         }
+    }
+
+    public static bool RivalInTeam(GameSaveData save, HeroInstance hero)
+    {
+        var rival = HeroDemandText.Rival(save, hero);
+        return rival != null && rival.isAlive && ShareTeam(save, hero.instanceId, rival.instanceId);
+    }
+
+    static bool ShareTeam(GameSaveData save, string a, string b)
+    {
+        if (save.partyHeroIds != null && save.partyHeroIds.Contains(a) && save.partyHeroIds.Contains(b)) return true;
+        if (save.partyPresets != null) foreach (var team in save.partyPresets)
+            if (team?.heroIds != null && team.heroIds.Contains(a) && team.heroIds.Contains(b)) return true;
+        return false;
     }
 
     static void ClearRefusal(HeroInstance hero)

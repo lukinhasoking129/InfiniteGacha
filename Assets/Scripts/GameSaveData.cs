@@ -16,6 +16,7 @@ public sealed class PartyPresetState
 public sealed class GameSaveData
 {
     public const int LatestVersion = 46;
+    public int navigationRulesVersion;
     public ReturnState returnLoop;
     // Additive presentation receipts. Never part of mission/replay simulation.
     public List<MissionReturnSummary> missionReturnSummaries;
@@ -471,6 +472,7 @@ public sealed class GameSaveData
         TowerChallengeRules.Upgrade(this);
         HeroProgressionRules.Normalize(this);
         FeatRules.UpgradeSave(this, loadedVersion);
+        navigationRulesVersion = Math.Max(0, navigationRulesVersion);
         if (saveVersion < LatestVersion) saveVersion = LatestVersion;
     }
 }

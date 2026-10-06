@@ -19,16 +19,7 @@ public sealed partial class NexusWorldView
         else if (resident.homeless) type = NexusBuildingType.NexusCore;
         else
         {
-            NexusBuildingType[] routine =
-            {
-                NexusBuildingType.Inn, NexusBuildingType.Garden, NexusBuildingType.Storage,
-                NexusBuildingType.Altar, NexusBuildingType.Temple, NexusBuildingType.Forge,
-                NexusBuildingType.Refectory, NexusBuildingType.Smithy, NexusBuildingType.Carpentry,
-                NexusBuildingType.ReinforcementFacility, NexusBuildingType.EquipmentWorkshop,
-                NexusBuildingType.MagicResearchLaboratory, NexusBuildingType.AlchemyLaboratory,
-                NexusBuildingType.Library, NexusBuildingType.MagicHall, NexusBuildingType.TacticsRoom
-            };
-            type = routine[seed % routine.Length];
+            type = residentRoutine[seed % residentRoutine.Length];
         }
         if (resident.waitingAtCafe) type = NexusBuildingType.Refectory;
         NexusBuildingState building = resident.waitingAtCafe ? NexusBaseRules.Find(currentSave, resident.targetBuildingId) : FindBuildingForRoutine(type, seed);
@@ -94,11 +85,12 @@ public sealed partial class NexusWorldView
         }
         if (exitExterior.HasValue)
         {
-            Vector3[] remaining = resident.path.ToArray();
+            residentExitScratch.Clear();
+            foreach (Vector3 waypoint in resident.path) residentExitScratch.Add(waypoint);
             resident.path.Clear();
             resident.path.Enqueue(exitThreshold.Value);
             resident.path.Enqueue(exitExterior.Value);
-            foreach (Vector3 waypoint in remaining) resident.path.Enqueue(waypoint);
+            foreach (Vector3 waypoint in residentExitScratch) resident.path.Enqueue(waypoint);
         }
         if (resident.path.Count == 0 && leavingInterior)
         {
@@ -269,16 +261,7 @@ public sealed partial class NexusWorldView
 
     Vector2Int InteractionCell(NexusBuildingState building, int seed)
     {
-        NexusBuildingDefinition definition = NexusBuildingCatalog.Get(building);
-        int rotation = ((building.rotationQuarterTurns % 4) + 4) % 4;
-        int width = definition == null ? 1 : (rotation % 2 == 0 ? definition.footprintWidth : definition.footprintDepth);
-        int depth = definition == null ? 1 : (rotation % 2 == 0 ? definition.footprintDepth : definition.footprintWidth);
-        int minX = building.gridX - (width - 1) / 2, maxX = minX + width - 1;
-        int minZ = building.gridZ - (depth - 1) / 2, maxZ = minZ + depth - 1;
-        if (rotation == 1) return new Vector2Int(minX - 1, building.gridZ);
-        if (rotation == 2) return new Vector2Int(building.gridX, maxZ + 1);
-        if (rotation == 3) return new Vector2Int(maxX + 1, building.gridZ);
-        return new Vector2Int(building.gridX, minZ - 1);
+        return NexusDoorAccessRules.Door(building);
     }
 
     Vector3 DoorThresholdPosition(NexusBuildingState building)
@@ -308,11 +291,12 @@ public sealed partial class NexusWorldView
         return center + Vector3.back * 0.34f;
     }
 
-    static void SetResidentVisible(Resident resident, bool visible)
+    void SetResidentVisible(Resident resident, bool visible)
     {
         if (resident == null || resident.root == null) return;
-        Renderer[] renderers = resident.root.GetComponentsInChildren<Renderer>(true);
-        foreach (Renderer renderer in renderers) renderer.enabled = visible;
+        residentVisibilityScratch.Clear();
+        resident.root.GetComponentsInChildren<Renderer>(true, residentVisibilityScratch);
+        foreach (Renderer renderer in residentVisibilityScratch) renderer.enabled = visible;
     }
 
     bool ResidentWouldOverlap(Resident movingResident, Vector3 next)
@@ -330,44 +314,11 @@ public sealed partial class NexusWorldView
 
     void BuildResidentPath(Resident resident, Vector2Int start, Vector2Int goal)
     {
-        resident.path.Clear();
-        int radius = NexusBaseRules.BuildRadius(currentSave);
-        var frontier = new Queue<Vector2Int>();
-        var visited = new HashSet<Vector2Int>();
-        var previous = new Dictionary<Vector2Int, Vector2Int>();
-        frontier.Enqueue(start);
-        visited.Add(start);
-        Vector2Int[] directions = { Vector2Int.up, Vector2Int.right, Vector2Int.down, Vector2Int.left };
-        bool found = start == goal;
-        while (frontier.Count > 0 && !found)
-        {
-            Vector2Int current = frontier.Dequeue();
-            foreach (Vector2Int direction in directions)
-            {
-                Vector2Int next = current + direction;
-                // The exterior door cell must be genuinely free as well. The old
-                // exception for the goal let residents cut through an adjoining
-                // building whenever that building happened to cover the door.
-                if (visited.Contains(next) || !WalkableCell(next, radius) || !CanResidentEnterSection(resident, next)) continue;
-                visited.Add(next);
-                previous[next] = current;
-                if (next == goal) { found = true; break; }
-                frontier.Enqueue(next);
-            }
-        }
-        if (!found) return;
-        var reversed = new List<Vector2Int>();
-        Vector2Int step = goal;
-        while (step != start)
-        {
-            reversed.Add(step);
-            Vector2Int before;
-            if (!previous.TryGetValue(step, out before)) break;
-            step = before;
-        }
-        reversed.Reverse();
-        foreach (Vector2Int cell in reversed)
-            resident.path.Enqueue(new Vector3(cell.x * 2.05f, 0.12f, cell.y * 2.05f));
+        CacheResidentTerrain();
+        if (residentPathAllowed == null) residentPathAllowed = CanBuildResidentPathCell;
+        pathMovingResident = resident;
+        residentPaths.Build(start, goal, resident.path, residentPathAllowed);
+        pathMovingResident = null;
     }
 
     bool WalkableCell(Vector2Int cell, int radius)

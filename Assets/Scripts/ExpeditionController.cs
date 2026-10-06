@@ -400,9 +400,7 @@ public sealed partial class ExpeditionController : MonoBehaviour
         {
             string replayMessage = replayFinished && playbackRecord != null && !playbackRecord.completed ?
                 "Fim do trecho parcial gravado; a campanha permaneceu intacta." :
-                replayFinished && playbackCursor != null && playbackCursor.checksumMatches ?
-                "Replay concluído e verificado contra a gravação original." :
-                replayFinished ? "Replay concluído; o estado final divergiu da gravação, sem alterar a campanha." : "Replay encerrado.";
+                replayFinished ? ReplayIntegrityRules.Description(playbackCursor) : "Replay encerrado.";
             StopReplay();
             LastMessage = replayMessage;
             arena.Close();
@@ -488,9 +486,7 @@ public sealed partial class ExpeditionController : MonoBehaviour
                         replayFinished = true;
                         paused = true;
                         LastMessage = playbackRecord != null && !playbackRecord.completed ?
-                            "Fim do trecho parcial gravado." : playbackCursor != null && playbackCursor.checksumMatches ?
-                            "Replay concluído: estado final idêntico à gravação." :
-                            "Replay concluído: divergência detectada no estado final.";
+                            "Fim do trecho parcial gravado." : ReplayIntegrityRules.Description(playbackCursor);
                     }
                 }
             }

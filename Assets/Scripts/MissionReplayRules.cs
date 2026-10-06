@@ -40,6 +40,9 @@ public sealed class MissionReplayRecord
     public MissionPhase outcome;
     public bool completed;
     public int finalChecksum;
+    // Version zero retains the original checksum verbatim. Never silently rebaseline history.
+    public int integrityVersion;
+    public string finalStateJson;
 
     // Compression state is persisted so a mission can continue recording after
     // loading a checkpoint without inserting thousands of identical inputs.
@@ -57,6 +60,7 @@ public sealed class MissionReplayPlaybackCursor
     public bool automatic, attacking;
     public bool finished;
     public bool checksumMatches;
+    public ReplayIntegrity integrity;
 }
 
 /// <summary>
@@ -108,6 +112,7 @@ public static class MissionReplayRules
             floor = run.isFtuePrologue ? 0 : Math.Max(1, run.floor),
             seed = run.seed,
             recordedUtcTicks = DateTime.UtcNow.Ticks,
+            integrityVersion = 1,
             initialRunJson = JsonUtility.ToJson(run),
             outcome = MissionPhase.Active
         };
@@ -180,6 +185,7 @@ public static class MissionReplayRules
         record.outcome = run.phase;
         record.durationSeconds = record.totalTicks * FixedDelta;
         record.finalChecksum = Checksum(run);
+        if (record.integrityVersion == 1) record.finalStateJson = JsonUtility.ToJson(run);
         if (!save.missionReplays.Contains(record)) save.missionReplays.Add(record);
         save.activeMissionReplay = null;
         Trim(save);
@@ -250,7 +256,8 @@ public static class MissionReplayRules
                 Apply(run, cursor, command, ref skill);
             }
             cursor.finished = true;
-            cursor.checksumMatches = cursor.record.finalChecksum == 0 || Checksum(run) == cursor.record.finalChecksum;
+            cursor.integrity = ReplayIntegrityRules.Verify(run, cursor.record);
+            cursor.checksumMatches = cursor.integrity == ReplayIntegrity.Verified;
             return false;
         }
         return true;
@@ -272,6 +279,7 @@ public static class MissionReplayRules
     {
         if (run == null) return 0;
         string json = JsonUtility.ToJson(run);
+        if (run.navigationRulesVersion <= 0) json = json.Replace("\"navigationRulesVersion\":0,", "");
         if (run.worldEncounterVersion <= 0) json = json.Replace(",\"worldEncounterVersion\":0", "")
             .Replace(",\"encounterFactionName\":\"\"", "").Replace(",\"encounterFactionName\":null", "");
         if (!run.isFtuePrologue) json = json.Replace(",\"isFtuePrologue\":false", ""); // Preserve checksums of pre-v077 snapshots.
