@@ -1,4 +1,10 @@
-# Pick Me Up Infinite Gacha — v0.90.0 (validação parcial)
+# Pick Me Up Infinite Gacha — v0.90.1
+
+v0.90.1 remove a referência residual ao cache `paths` em
+`TacticalNavMeshRuntime.OnDestroy`, corrigindo CS0103. Não reintroduz o cache
+nem altera gameplay, navegação, save 46 ou arte. Estado de compilação/testes e
+limites da validação: `Docs/0.90.1/CHECKLIST.md`.
+As pendências funcionais da v0.90.0 abaixo não são encerradas por esse hotfix.
 
 v0.90.0 trabalha, nesta ordem, navegação determinística, integridade de replay,
 acesso às portas, exploit/softlocks e custo de moradores. Não inclui acabamento

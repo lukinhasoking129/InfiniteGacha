@@ -1,5 +1,14 @@
 # Checklist — v0.45.1 / acabamento visual em revisão
 
+## Adendo v0.90.1 — hotfix de compilação
+
+- [validado] Removida chamada residual `paths.Clear()` no teardown do NavMesh;
+  runtime e Editor compilados pelo Roslyn da Unity sem erros/avisos.
+- Sem alteração visual ou de arte protegida. Nenhuma captura nova necessária
+  para esse erro de compilação; não retoma testes gráficos ou aceite artístico.
+- Execução nativa e limites atuais em `../0.90.1/CHECKLIST.md`. Esse hotfix não
+  certifica a suíte completa, build, desempenho ou históricos da v0.90.0.
+
 ## Adendo v0.90.0 — estabilidade, não acabamento artístico
 
 - [parcial] Navegação/replay/portas/exploit e otimizações de moradores implementados;

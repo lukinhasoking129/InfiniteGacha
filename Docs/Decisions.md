@@ -1822,3 +1822,22 @@ Estas entradas são **proposta — aguardando aprovação do dono**; não consti
   chegou a ~89% sem Unity. Dono escolheu concluir com validação parcial. Nenhum
   limite elevado/programa encerrado. Suíte/build/P21/player ficam pendentes e os
   fontes finais não devem ser considerados release compilado.
+
+## 06/10/2026 — hotfix v0.90.1 / CS0103 no teardown do NavMesh
+
+- **Causa:** a v0.90.0 removeu o cache nativo `paths`, mas deixou uma chamada
+  `paths.Clear()` em `TacticalNavMeshRuntime.OnDestroy`. A compilação final
+  daquela entrega estava explicitamente pendente e não detectou o resíduo.
+- **Decisão:** remover somente a limpeza órfã, conservando a liberação de
+  `active` apenas quando o componente destruído é seu proprietário. Alternativa
+  descartada: reintroduzir o cache para ocultar o erro, revertendo a separação
+  entre NavMesh de apresentação e navegação determinística.
+- **Escopo:** hotfix na branch `feat/navmesh-cleanup-v0901`, a partir do commit
+  recuperável `d7154ed` / `checkpoint-v0900-partial`. Versão 0.90.1; save 46
+  inalterado. Nenhuma mecânica, asset protegido ou dependência alterada.
+- **Validação:** compilação completa gerenciada de runtime/Editor; teste nativo
+  isolado de teardown preparado, sem bake/render. Guarda de memória mantido;
+  resultado e pendências registrados em `Docs/0.90.1/CHECKLIST.md`.
+- **Resultado:** teste nativo interrompido durante a importação, antes do
+  método, a 81% de commit (exit 125); não repetir carga nem elevar limite.
+  Correção validada por compilação gerenciada, não pela suíte/playtest/build.

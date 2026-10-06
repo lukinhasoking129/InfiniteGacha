@@ -1,0 +1,18 @@
+﻿[
+    {
+        "Assembly":  "Assembly-CSharp",
+        "ExitCode":  0,
+        "StopReason":  null,
+        "Seconds":  3.93,
+        "Log":  "C:\\Users\\Usuario\\Documents\\Projetos\\Unity\\Infinite Gacha\\InfiniteGacha\\Docs\\0.90.1\\ManagedCompile\\20261006-111529\\Assembly-CSharp.log",
+        "Scope":  "Managed compilation only; not Unity tests/player build."
+    },
+    {
+        "Assembly":  "Assembly-CSharp-Editor",
+        "ExitCode":  0,
+        "StopReason":  null,
+        "Seconds":  3.18,
+        "Log":  "C:\\Users\\Usuario\\Documents\\Projetos\\Unity\\Infinite Gacha\\InfiniteGacha\\Docs\\0.90.1\\ManagedCompile\\20261006-111529\\Assembly-CSharp-Editor.log",
+        "Scope":  "Managed compilation only; not Unity tests/player build."
+    }
+]

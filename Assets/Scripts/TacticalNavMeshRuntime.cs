@@ -113,6 +113,5 @@ public sealed class TacticalNavMeshRuntime : MonoBehaviour
     void OnDestroy()
     {
         if (active == this) active = null;
-        paths.Clear();
     }
 }
