@@ -25,6 +25,8 @@ public static class V089PlayModeChecks
     public static void RunBaselineBatch() => Begin(true, true);
     static void Begin(bool graphics, bool baseline)
     {
+        if (baseline && GachaUI.UiVersion != "0.88.0")
+            throw new InvalidOperationException("Baseline reproduction belongs to pre-v089 source; never overwrite its evidence with fixed code");
         if (!GameSaveService.IsValidationSession || PresentationPerformance.ResidentDisplayLimit < 20)
             throw new InvalidOperationException("Isolated resident stress flag required");
         SessionState.SetBool(Flag, true); SessionState.SetBool(Graphics, graphics); SessionState.SetBool(Baseline, baseline);
@@ -119,22 +121,28 @@ public static class V089PlayModeChecks
         int rng = s.randomState;
         var csv = new StringBuilder("seconds,index,x,z,goalDistance,yaw,absoluteTurn\n");
         var turn = new float[residents.Count]; var earlyTurn = new float[residents.Count]; var yaw = new float[residents.Count]; var previous = new Vector3[residents.Count];
+        var didMove = new bool[residents.Count]; var claimedGoals = new HashSet<Vector2Int>();
         for (int i = 0; i < residents.Count; i++) { previous[i] = Root(residents[i]).localPosition; yaw[i] = Root(residents[i]).localEulerAngles.y; }
         int moved = 0, captures = 0; float min = float.MaxValue, elapsed = 0, start = Time.unscaledTime, captureAt = start;
         Directory.CreateDirectory(Folder + "/Captures");
         while (Time.unscaledTime - start < 12)
         {
             yield return null; elapsed = Time.unscaledTime - start;
+            claimedGoals.Clear();
             for (int i = 0; i < residents.Count; i++)
             {
                 var p = Root(residents[i]).localPosition; float angle = Root(residents[i]).localEulerAngles.y;
+                if (!SessionState.GetBool(Baseline, false))
+                    Check(Mathf.Abs(Mathf.DeltaAngle(yaw[i], angle)) <= 12.1f, "Instantaneous movement rotation " + i);
                 turn[i] += Mathf.Abs(Mathf.DeltaAngle(yaw[i], angle)); yaw[i] = angle;
                 if (elapsed <= 5) earlyTurn[i] = turn[i];
-                if ((p - previous[i]).sqrMagnitude > .000001f) moved++;
+                if ((p - previous[i]).sqrMagnitude > .000001f) { moved++; didMove[i] = true; }
                 Check((p - previous[i]).magnitude <= .061f, "Traffic teleport " + i); previous[i] = p;
                 if (i < 3) csv.AppendFormat(CultureInfo.InvariantCulture, "{0:F4},{1},{2:F4},{3:F4},{4:F4},{5:F2},{6:F2}\n",
                     elapsed, i, p.x, p.z, (p - centre).magnitude, angle, turn[i]);
                 if ((bool)Field(residents[i], "insideBuilding")) continue;
+                if (!SessionState.GetBool(Baseline, false) && (bool)Field(residents[i], "hasActivityGoal"))
+                    Check(claimedGoals.Add((Vector2Int)Field(residents[i], "activityGoal")), "Duplicate outdoor activity goal " + i);
                 for (int j = i + 1; j < residents.Count; j++)
                     if (!(bool)Field(residents[j], "insideBuilding"))
                     {
@@ -149,11 +157,14 @@ public static class V089PlayModeChecks
                 if (SessionState.GetBool(Graphics, false)) Check(world.CaptureFrame(Folder + "/Captures/Nexus-" + captures.ToString("D2") + ".png"), "Empty capture");
             }
         }
-        File.WriteAllText(Folder + "/nexus-trajectory.csv", csv.ToString());
-        File.WriteAllText(Folder + "/nexus-metrics.txt", "minimum distance=" + min.ToString("F4") + "; moved samples=" + moved +
+        int uniqueMoved = 0; foreach (bool movedOnce in didMove) if (movedOnce) uniqueMoved++;
+        string suffix = SessionState.GetBool(Graphics, false) ? "-graphics" : "-headless";
+        File.WriteAllText(Folder + "/nexus-trajectory" + suffix + ".csv", csv.ToString());
+        File.WriteAllText(Folder + "/nexus-metrics" + suffix + ".txt", "minimum distance=" + min.ToString("F4") + "; moved samples=" + moved +
             "; agent 1 turn=" + turn[1].ToString("F1") + "; agent 2 turn=" + turn[2].ToString("F1") +
-            "; first five seconds turn=" + earlyTurn[1].ToString("F1") + "/" + earlyTurn[2].ToString("F1"));
+            "; first five seconds turn=" + earlyTurn[1].ToString("F1") + "/" + earlyTurn[2].ToString("F1") + "; unique moving residents=" + uniqueMoved);
         Check(moved > 100 && captures >= 5, "No ordinary traffic observed");
+        Check(uniqueMoved >= 20, "Fewer than twenty actual moving residents");
         Check(s.randomState == rng, "Resident presentation consumed campaign RNG");
         if (!SessionState.GetBool(Baseline, false))
         {
@@ -165,7 +176,7 @@ public static class V089PlayModeChecks
         {
             float perfStart = Time.unscaledTime;
             while (Time.unscaledTime - perfStart < 8) { yield return null; metrics.Sample(); }
-            File.WriteAllText(Folder + "/p03-nexus-editor.json", JsonUtility.ToJson(metrics.Finish(0, 0), true));
+            File.WriteAllText(Folder + "/p03-nexus-editor" + suffix + ".json", JsonUtility.ToJson(metrics.Finish(0, 0), true));
         }
     }
     static void Finish(bool success, string reason)

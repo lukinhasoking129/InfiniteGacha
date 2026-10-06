@@ -1,4 +1,4 @@
-param([switch]$FullSuite,[switch]$CaptureNexus,[switch]$BuildWindows)
+param([switch]$FullSuite,[switch]$CaptureNexus,[switch]$BuildWindows,[string]$ResumeReport)
 $ErrorActionPreference='Stop'
 $residentRoot=[IO.Path]::GetFullPath((Join-Path $PSScriptRoot '..'))
 $residentGuard=Join-Path $PSScriptRoot 'InvokeGuardedUnityCheck.ps1'
@@ -9,6 +9,11 @@ if($FullSuite){
 }
 $residentPlan=@($residentMethods | Select-Object -Unique)
 $residentResults=[Collections.Generic.List[object]]::new()
+if($ResumeReport){
+    $residentPrevious=Get-Content -LiteralPath $ResumeReport -Raw | ConvertFrom-Json
+    if($residentPrevious.Version -ne '0.89.0'){throw 'Resume report version mismatch.'}
+    foreach($residentEntry in @($residentPrevious.Methods | Where-Object Status -eq 'PASS')){$residentResults.Add($residentEntry)}
+}
 $residentReport=Join-Path $residentRoot ('Docs/0.89.0/Regression-'+(Get-Date -Format 'yyyyMMdd-HHmmss'))
 New-Item -ItemType Directory -Path $residentReport -Force | Out-Null
 function Invoke-ResidentCheck([string]$Method,[bool]$NoGraphics){
@@ -22,7 +27,7 @@ function Invoke-ResidentCheck([string]$Method,[bool]$NoGraphics){
     $residentNative=if($residentEvidence){Get-Content -LiteralPath $residentEvidence.FullName -Raw | ConvertFrom-Json}else{$null}
     $residentResults.Add([pscustomobject]@{Method=$Method;NoGraphics=$NoGraphics;Status=$(if($residentError){'FAIL_OR_BLOCKED'}else{'PASS'});
         Error=$residentError;Evidence=$(if($residentEvidence){$residentEvidence.FullName}else{$null});Native=$residentNative})
-    [pscustomobject]@{Version='0.89.0';FullSuite=[bool]$FullSuite;PlannedMethods=$residentPlan;Methods=$residentResults.ToArray()} |
+    [pscustomobject]@{Version='0.89.0';FullSuite=[bool]$FullSuite;ResumedFrom=$ResumeReport;PlannedMethods=$residentPlan;Methods=$residentResults.ToArray()} |
         ConvertTo-Json -Depth 8 | Set-Content -LiteralPath (Join-Path $residentReport 'result.json') -Encoding utf8
     if($residentError -and (!$residentNative -or $residentNative.StopReason)){throw $residentError}
 }

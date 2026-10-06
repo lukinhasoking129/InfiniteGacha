@@ -13,12 +13,21 @@
   limite. Nenhuma evidência de BFS por quadro, sem pathfinder novo.
 - [validado] Domínio inicial: 7.854 checks novos e 1.533.443 do tráfego legado.
   Buffer de reservas aquecido: 50 moradores × 1.000 frames, zero bytes.
-- [validado] PlayMode gráfico da correção: 110.558 checks, oito capturas reais
-  com 48 residentes, giros dos dois envolvidos = 0; distância mínima 0,7205.
-- [parcial] P03 local: draw/SetPass e objetos/materiais iguais, CPU/P95 não
-  pioraram no intervalo pareado. GC global varia e GPU indisponível; não é
-  certificação de player/hardware mínimo. Resultado definitivo em TESTES.md.
-- [pendente] Fecho da suíte completa, P02/P21, build e rehash final em andamento.
+- [validado] PlayMode gráfico final: 99.001 checks, oito capturas reais com
+  48 residentes e 27 distintos em movimento; giros dos dois envolvidos = 0;
+  distância mínima 0,7208. Sem destinos ativos duplicados/teleporte/giro abrupto.
+- [validado] PlayMode final sem GPU: 863.051 checks, 39 distintos em movimento;
+  mínimo 0,7200 e 0°/0° na janela inicial ocupada de cinco segundos.
+- [validado] CPU do controlador: comparação pareada de 50 agentes, P95
+  0,458→0,476 ms, dentro do gate de ruído e abaixo de 1 ms; zero bytes aquecido.
+- [parcial] P03 global: draws/SetPass/objetos/materiais iguais; CPU/P95 e GC
+  pioraram na última janela gráfica. Não comprovada ausência de regressão global;
+  GPU indisponível e player/hardware mínimo não certificado. Ver TESTES.md.
+- [validado] 84 métodos sem GPU + captura delimitada + build = 86 métodos com
+  último resultado PASS. P02/replays e P21 idênticos; Windows 0 erros/avisos.
+- [validado] Rehash final de save/backup/golden histórico idêntico; formato 46.
+- [validado] Guarda interrompeu V068 ao detectar commit >80%; retomada segura
+  passou. Tentativa preservada; nenhum limite elevado/aplicativo do dono encerrado.
 - [validado] Sem pacote/asset externo, nem edição de arte protegida. Save 46.
 - [pendente] Android/iOS [não validado em dispositivo]; playtest manual longo
   e aceite perceptual do dono. Não se aplica a multidões de combate.

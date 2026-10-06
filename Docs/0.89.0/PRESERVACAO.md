@@ -16,3 +16,13 @@ Guardas de host: RAM livre ≥4.096 MB, commit ≤80%, Unity privado ≤5.120 MB
 dois workers BelowNormal. A nova permissão de flag de stress só aceita o
 runner isolado V089, além do V083 existente; não relaxa nenhum orçamento.
 Não encerra programas do dono; não adiciona dependências/downloads.
+
+Rehash no fecho: os três hashes acima permaneceram idênticos. P02 conserva
+cinco andares/replays, dez entradas e 188 golpes; P21 conserva o hash de
+simulação da v0.88.0. Não houve mudança de código de runtime depois do build
+Windows aprovado; somente testes, ferramentas, documentos e whitespace de
+metadados novos (mesmos GUIDs).
+
+A interrupção de V068 por commit de memória detectado em 82% ficou registrada.
+Após recuperação do orçamento, a retomada sem elevar limites passou. Valores
+máximos/mínimos amostrados, inclusive essa tentativa, em regression-final.json.

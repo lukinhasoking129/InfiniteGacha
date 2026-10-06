@@ -5,6 +5,9 @@ em pontos ocupados. Rotação suavizada, portas/grade/save 46 preservados.
 Diagnóstico e capturas reais antes/depois com 48: `Docs/0.89.0/REVIEW.html`.
 Testes, desempenho local e limites: `Docs/0.89.0/CHECKLIST.md`.
 Runner protegido: `Tools/ValidateResidentDestinations.ps1 -FullSuite -CaptureNexus -BuildWindows`.
+84 métodos sem GPU aprovados, Windows 0 erros/avisos, save preservado.
+P03 global continua parcial: draws iguais, última janela CPU/GC pior; controlador
+isolado abaixo de 1 ms/zero bytes não certifica os FPS do jogo completo.
 
 v0.88.0 agrupa o subtipo de Itens por família: 11 famílias de armas e 11 de
 armaduras, mantendo cada variante nos detalhes. Não modifica regras, IDs ou save.

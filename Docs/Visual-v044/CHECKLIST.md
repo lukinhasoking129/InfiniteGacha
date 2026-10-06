@@ -607,3 +607,20 @@ tela azul. Goldens/replays/save são tratados pelas regras versionadas.
 - [parcial] Somente este recorte foi renderizado, não a suíte gráfica global.
   EN aguarda revisão humana; Android/iOS [não validado em dispositivo].
 - [pendente] FPS/soak/player manual prolongado e aceite artístico geral.
+
+## Adendo v0.89.0 — tráfego estável de residentes
+
+- [validado] Cirandinha reproduzida antes da alteração, controlador e Nexus real.
+  Reserva persistente de atividade/waypoint, espera em endpoint ocupado e rotação
+  limitada. Grade, portas, acesso às seções e arte protegida preservados.
+- [validado] Oito capturas reais antes/depois com 48 residentes; gráfico final
+  99.001 checks/27 distintos em movimento, mínimo 0,7208 e giros do caso = 0°.
+  Sem GPU 863.051 checks/39 distintos. Ver ../0.89.0/REVIEW.html.
+- [validado] Domínio 7.854 + 1.533.443 legado; controlador de 50 <1 ms e zero
+  bytes aquecido. 84 métodos sem GPU passaram; P02/replays/P21 idênticos;
+  build Windows 0 erros/avisos; save/backup/golden histórico inalterados.
+- [parcial] Trombada física não reproduzida (mínimo ≥0,72); não certifica contato
+  de todas as armas/poses. P03 global não regressivo ainda não comprovado:
+  draws/SetPass/objetos iguais, última janela CPU/P95/GC pior; GPU indisponível.
+- [pendente] Player/hardware-alvo, soak/aceite manual e Android/iOS
+  [não validado em dispositivo]. Suíte gráfica global não retomada.

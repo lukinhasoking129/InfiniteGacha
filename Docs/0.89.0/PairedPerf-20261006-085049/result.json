@@ -1,0 +1,14 @@
+{
+  "Utc": "2026-10-06T11:50:48.1311319Z",
+  "Cpu": "Intel(R) Core(TM) i5-10310U CPU @ 1.70GHz",
+  "Scope": "Paired exact old/current solver sources in one .NET process using real UnityEngine vectors; alternating order, 50 agents, 100 warmups/300 samples/10 iterations. NOT Unity renderer/player FPS.",
+  "BaselineCommit": "0f56f3c7ef14f8a80db1aa99acd3dbe5e74a56b1",
+  "CandidateSha256": "A7426FCE9D8E4CD40CD4C020DBA50D162E035D313E439ABB8DB2865D5BD879A9",
+  "BeforeMedianMs": 0.52974,
+  "BeforeP95Ms": 0.72777,
+  "AfterMedianMs": 0.52115,
+  "AfterP95Ms": 0.76018,
+  "WarmAllocatedBytes": 0.0,
+  "Gate": "P95 <= old P95 * 1.15 + 0.02ms AND < 1ms; warm allocations = 0",
+  "Passed": true
+}

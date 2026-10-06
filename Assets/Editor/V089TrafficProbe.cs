@@ -11,6 +11,8 @@ public static class V089TrafficProbe
     {
         try
         {
+            if (GachaUI.UiVersion != "0.88.0")
+                throw new InvalidOperationException("Probe is a pre-v089 reproduction; preserved baseline must not be overwritten with candidate code");
             Directory.CreateDirectory("Docs/0.89.0/Baseline");
             var text = new StringBuilder("case,frame,index,x,z,goalDistance,yaw,turnDegrees\n");
             var report = new StringBuilder();

@@ -1775,3 +1775,14 @@ Estas entradas são **proposta — aguardando aprovação do dono**; não consti
 - **Segurança/aceite:** captura delimitada nova autorizada pelo prompt, não toda
   a suíte gráfica. Guardas intactos. P03 coletado no Editor não certifica player
   nem GTX1060/mobiles. GC global e GPU ausente reportados honestamente.
+- **Evidências:** separar arquivos gráficos/headless, pois o primeiro runner
+  compartilhava nomes e uma execução sem GPU podia substituir métricas gráficas.
+  Reexecutar a captura delimitada com nomes distintos, contagem de ≥20 moradores
+  realmente móveis e unicidade dos destinos. Não usar draws zero headless como
+  evidência de redução de custo gráfico.
+- **Retomada segura:** a suíte parou em V068 por commit de memória do host >80%,
+  não por assertion. Retomar somente depois da recuperação do orçamento e sem
+  alterar runtime, reutilizando PASS já obtidos; preservar a tentativa interrompida
+  e reexecutar V068 e métodos restantes. Nenhum limite foi elevado nem app do dono
+  encerrado. Mudanças posteriores ao build são testes, documentação e whitespace
+  de metadados novos, sem mudança de GUID ou código de jogo.

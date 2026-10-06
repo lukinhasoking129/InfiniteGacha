@@ -1,0 +1,1 @@
+minimum distance=0,7200; moved samples=2562; agent 1 turn=598,1; agent 2 turn=2418,9
