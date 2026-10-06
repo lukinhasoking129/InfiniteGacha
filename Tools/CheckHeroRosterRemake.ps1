@@ -26,7 +26,7 @@ foreach($key in $rosterDocs['pt-BR'].Keys){
     Assert-RosterData (($pt -join '|') -eq ($en -join '|')) "Placeholder mismatch: $key"
 }
 $rosterSources=@(Get-ChildItem -LiteralPath (Join-Path $rosterRoot 'Assets/Scripts') -Filter 'HeroRoster*.cs')
-$rosterSources+=Get-Item -LiteralPath (Join-Path $rosterRoot 'Assets/Scripts/RosterUiElements.cs')
+$rosterSources+=@(Get-ChildItem -LiteralPath (Join-Path $rosterRoot 'Assets/Scripts') -Filter 'Roster*.cs')
 $rosterSources+=Get-Item -LiteralPath (Join-Path $rosterRoot 'Assets/Scripts/NexusNavigationUI.HeroCollection.cs')
 $rosterSources+=@(Get-ChildItem -LiteralPath (Join-Path $rosterRoot 'Assets/Editor') -Filter 'V091*.cs')
 $rosterSources+=Get-Item -LiteralPath (Join-Path $rosterRoot 'Assets/Editor/HeroRosterTestAccess.cs')
@@ -48,6 +48,11 @@ $rosterExpected=@{
  'C:/Users/Usuario/AppData/LocalLow/DefaultCompany/InfiniteGacha/infinite_gacha_save.json'='82408556C78958F2501175F199C77B868FA1E5B1F5289AD43CD7F7A5B0E42E7A'
  'C:/Users/Usuario/AppData/LocalLow/DefaultCompany/InfiniteGacha/infinite_gacha_save.backup.json'='B24D3913E1DB71CC2A04029F232CF5181EEDEA93D7FDE157776143C05E378EA7'
 }
+if($Version -eq '0.91.1'){
+    # New observation before this revision. Never restore an older release's personal save.
+    $rosterExpected['C:/Users/Usuario/AppData/LocalLow/DefaultCompany/InfiniteGacha/infinite_gacha_save.json']='4CE63D8C72A7CB256CEFD61F9B68CF80064880F7AE07A830FDF3BAD7DA459E68'
+    $rosterExpected['C:/Users/Usuario/AppData/LocalLow/DefaultCompany/InfiniteGacha/infinite_gacha_save.backup.json']='4CE63D8C72A7CB256CEFD61F9B68CF80064880F7AE07A830FDF3BAD7DA459E68'
+}
 $rosterExpected[(Join-Path $rosterRoot 'Docs/0.45.4/golden-baseline.json')]='27BF797A31A987089DB2EF2975A75E809BCE7C6D2978CB12963DB337C2CECF11'
 $rosterPreserved=@()
 foreach($path in $rosterExpected.Keys){
@@ -62,6 +67,6 @@ foreach($path in $rosterExpected.Keys){
 }
 $rosterOutput=Join-Path $rosterRoot "Docs/$Version/StaticChecks/$(Get-Date -Format 'yyyyMMdd-HHmmss')"
 New-Item -ItemType Directory -Path $rosterOutput -Force | Out-Null
-[pscustomobject]@{Version=$Version;Passed=$true;Checks=$rosterChecks;EnglishKeys=$rosterDocs['en'].Count;Sources=@($rosterSources | ForEach-Object {[pscustomobject]@{Name=$_.Name;Sha256=(Get-FileHash -LiteralPath $_.FullName -Algorithm SHA256).Hash}});PreservedHashes=$rosterPreserved;PreservationScope='Current observed saves at 2026-10-06 13:47 local; older release hashes differ. See PRESERVACAO.md. Never overwrite current progress.';Scope='Structural/data checks ONLY. Not C# compilation, Unity execution, visual acceptance or FPS.'} |
+[pscustomobject]@{Version=$Version;Passed=$true;Checks=$rosterChecks;EnglishKeys=$rosterDocs['en'].Count;Sources=@($rosterSources | ForEach-Object {[pscustomobject]@{Name=$_.Name;Sha256=(Get-FileHash -LiteralPath $_.FullName -Algorithm SHA256).Hash}});PreservedHashes=$rosterPreserved;PreservationScope='Version-specific observation on 2026-10-06; older release hashes may differ after user play. Never restore/overwrite current progress. The optional verification flag checks this observation only.';Scope='Structural/data checks ONLY. Not C# compilation, Unity execution, visual acceptance or FPS.'} |
  ConvertTo-Json -Depth 6 | Set-Content -LiteralPath (Join-Path $rosterOutput 'result.json') -Encoding utf8
 Write-Output "PASS $rosterChecks structural checks; $rosterOutput. Unity/playtest/build remain separate."

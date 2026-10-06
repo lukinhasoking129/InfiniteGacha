@@ -1,4 +1,14 @@
-# Pick Me Up Infinite Gacha — v0.91.0
+# Pick Me Up Infinite Gacha — v0.91.1
+
+v0.91.1 revisa a hierarquia da coleção: espaço prioritário para as cartas,
+resumo lateral recolhível, controles compactos, medalhões originais sem letras
+sobre o rosto, metadados completos e gestão contextual. Fotografias persistentes
+e regras existentes preservadas. **Validação parcial:** compilação gerenciada
+runtime/Editor sem erros/avisos, checks leves executados; Unity interrompido
+pelo guard de memória de 80%. Capturas, aprovação visual, PlayMode, regressão
+completa e build Windows continuam pendentes. `Docs/0.91.1/CHECKLIST.md`.
+Runner protegido: `Tools/ValidateHeroRosterPolish.ps1 -FullSuite -CaptureUI -BuildWindows`.
+Check leve do código real: `Tools/TestHeroRosterLayout.ps1`.
 
 v0.91.0 integra o REMAKE 01 da coleção de Heróis: cartas/lista recicladas,
 consulta do selecionado, filtros diretos combináveis, agrupamento por equipe,

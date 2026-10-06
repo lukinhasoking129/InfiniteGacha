@@ -9,6 +9,8 @@ using UnityEngine;
 public static class V091DomainChecks
 {
     static int checks;
+    static string reportFolder="Docs/0.91.0";
+    public static void RunPolishBatch(){reportFolder="Docs/0.91.1/LegacyRoster";RunBatch();}
     static void Check(bool value,string why){checks++;if(!value)throw new InvalidOperationException(why);}
     public static GameSaveData Fixture(int count=50)
     {
@@ -65,7 +67,7 @@ public static class V091DomainChecks
             foreach(var hero in save.heroes.Where(h=>h.isAlive))
             {string portrait=HeroPortraitRevision.FileName(hero,true);hero.weapon=HeroWeapon.Crossbow;Check(HeroPortraitRevision.FileName(hero,true)==portrait,"Gear changed fixed portrait");}
             Benchmarks();
-            Directory.CreateDirectory("Docs/0.91.0");File.WriteAllText("Docs/0.91.0/domain-result.txt","PASS "+checks+"\nRead-only query/preferences; not visual acceptance or player performance.");
+            Directory.CreateDirectory(reportFolder);File.WriteAllText(reportFolder+"/domain-result.txt","PASS "+checks+"\nRead-only query/preferences; not visual acceptance or player performance.");
             UnityEngine.Debug.Log("V091_DOMAIN_PASS "+checks);EditorApplication.Exit(0);
         }
         catch(Exception e){UnityEngine.Debug.LogException(e);EditorApplication.Exit(1);}
@@ -89,6 +91,6 @@ public static class V091DomainChecks
             }
             Check(JsonUtility.ToJson(fixture)==before,"Benchmark fixture mutated");Check(rows.Count==q.Results.Count,"Lost heroes at "+n);
         }
-        Directory.CreateDirectory("Docs/0.91.0");File.WriteAllLines("Docs/0.91.0/query-benchmark.csv",csv.ToArray());
+        Directory.CreateDirectory(reportFolder);File.WriteAllLines(reportFolder+"/query-benchmark.csv",csv.ToArray());
     }
 }

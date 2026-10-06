@@ -657,3 +657,17 @@ tela azul. Goldens/replays/save são tratados pelas regras versionadas.
 - [pendente] Revisão humana EN, FPS/GC/memória de 500 retratos e aparelhos
   Android/iOS [não validado em dispositivo]. Dono autorizou validação parcial.
   Estado detalhado: ../0.91.0/CHECKLIST.md; não declarar remake concluído.
+
+## Adendo v0.91.1 — revisão de hierarquia da coleção
+
+- [validado] Compilação gerenciada runtime/Editor sem erros/avisos; geometria
+  e preferências reais em 3.845 checks leves, 727 verificações estruturais.
+  Não são execução nativa, migração via Unity ou testes de desempenho.
+- [parcial] Coleção prioritária, resumo recolhível, controles/tabs compactos,
+  metadados medidos, moldura leve/medalhão próprio, favorito separado e gestão
+  contextual. Fotografias antigas, saves e gameplay preservados.
+- [pendente] Capturas finais/aprovação visual, PlayMode/mouse/toque, P02, suite
+  completa e build: Unity interrompido ao atingir 81% de memória comprometida.
+  Sem novo retry ou aumento do guard; somente o processo de QA foi parado.
+- [pendente] Arte dos retratos por responsável protegido, benchmarks de UI/GC/
+  player e dispositivos. Estado completo: ../0.91.1/CHECKLIST.md.

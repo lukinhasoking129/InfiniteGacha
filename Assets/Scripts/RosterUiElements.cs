@@ -17,7 +17,7 @@ public sealed class RosterUiElements
         var save = GameSaveService.Current;
         FontSize = Mathf.RoundToInt(21 * Mathf.Clamp(save?.accessibilityFontPercent ?? 100, 80, 150) / 100f);
         float density = GameInput.TouchMode && Screen.dpi > 0 ? Mathf.Max(1, Screen.dpi / 160f) : 1;
-        Target = Mathf.Max(64, 48 * density / Mathf.Max(.1f, canvas.scaleFactor)) * Mathf.Clamp(save?.accessibilityTouchButtonPercent ?? 100, 100, 150) / 100f;
+        Target = Mathf.Max(50, 48 * density / Mathf.Max(.1f, canvas.scaleFactor)) * Mathf.Clamp(save?.accessibilityTouchButtonPercent ?? 100, 100, 150) / 100f;
     }
     public static RectTransform Rect(string name, Transform parent)
     {
@@ -39,6 +39,8 @@ public sealed class RosterUiElements
         group.childControlHeight = group.childControlWidth = true; group.childForceExpandWidth = true; group.childForceExpandHeight = false;
         return rect;
     }
+    public void RowSize(Transform row)
+    {var element=Size(row);element.minHeight=Target;element.preferredHeight=-1;}
     public Text Text(string name, Transform parent, string value, int size = 0, bool bold = false)
     {
         var rect = Rect(name, parent); var t = rect.gameObject.AddComponent<Text>();
@@ -57,13 +59,13 @@ public sealed class RosterUiElements
         var navigation = b.navigation; navigation.mode = Navigation.Mode.Automatic; b.navigation = navigation;
         rect.gameObject.AddComponent<GameAudioUiEmitter>();
         var caption = Text("Label", rect, value, 0, true); caption.alignment = TextAnchor.MiddleCenter; Stretch(caption.rectTransform, 8);
-        var outline = rect.gameObject.AddComponent<Outline>(); outline.effectDistance = new Vector2(1, -1); outline.effectColor = new Color(.25f,.46f,.61f,.7f);
+        rect.gameObject.AddComponent<RosterButtonLabelSizer>().Caption=caption;
         b.onClick.AddListener(action); b.onClick.AddListener(() => GameEventBus.Publish(new UiClick(name)));
         return b;
     }
     public InputField Input(string name, Transform parent, string placeholder, UnityAction<string> changed)
     {
-        var rect = Rect(name, parent); Size(rect, Target, -1, 1); var image = Plate(rect, new Color(.035f,.05f,.083f));
+        var rect = Rect(name, parent); Size(rect, Mathf.Max(Target,FontSize*1.5f+24), -1, 1); var image = Plate(rect, new Color(.035f,.05f,.083f));
         var input = rect.gameObject.AddComponent<InputField>(); input.targetGraphic = image;
         input.textComponent = Text("InputText", rect, ""); Stretch(input.textComponent.rectTransform, 12);
         var hint = Text("Placeholder", rect, placeholder); hint.color = new Color(.61f,.69f,.79f); Stretch(hint.rectTransform, 12);
@@ -74,14 +76,16 @@ public sealed class RosterUiElements
         var root = Rect(name, parent); var e = Size(root); e.flexibleHeight = 1; e.flexibleWidth = 1;
         Plate(root, new Color(.014f,.022f,.042f,.6f)); var s = root.gameObject.AddComponent<ScrollRect>();
         var viewport = Rect("Viewport", root); Stretch(viewport); viewport.gameObject.AddComponent<RectMask2D>();
-        viewport.offsetMax=new Vector2(-Target,0);
+        // A slim mouse gutter; touch keeps a full hit target without a thick luminous thumb.
+        float gutter=GameInput.TouchMode ? Target : 22;
+        viewport.offsetMax=new Vector2(-gutter,0);
         content = layout ? Stack("Content", viewport, false, 10) : Rect("Content", viewport);
         content.anchorMin = new Vector2(0,1); content.anchorMax = Vector2.one; content.pivot = new Vector2(.5f,1); content.offsetMin = content.offsetMax = Vector2.zero;
         if (layout) content.gameObject.AddComponent<ContentSizeFitter>().verticalFit = ContentSizeFitter.FitMode.PreferredSize;
         s.viewport = viewport; s.content = content; s.horizontal = false; s.movementType = ScrollRect.MovementType.Clamped; s.scrollSensitivity = 42;
-        var barRoot = Rect("Scrollbar", root); barRoot.anchorMin = new Vector2(1,0); barRoot.anchorMax = Vector2.one; barRoot.offsetMin=new Vector2(-Target,0);barRoot.offsetMax=Vector2.zero;
+        var barRoot = Rect("Scrollbar", root); barRoot.anchorMin = new Vector2(1,0); barRoot.anchorMax = Vector2.one; barRoot.offsetMin=new Vector2(-gutter,0);barRoot.offsetMax=Vector2.zero;
         Plate(barRoot, new Color(.08f,.12f,.18f,.15f)); var handle = Rect("Handle", barRoot); Stretch(handle);
-        var thumb=Rect("Thumb",handle);thumb.anchorMin=new Vector2(.4f,0);thumb.anchorMax=new Vector2(.6f,1);thumb.offsetMin=thumb.offsetMax=Vector2.zero;var hi = Plate(thumb, Accent);
+        var thumb=Rect("Thumb",handle);thumb.anchorMin=new Vector2(.5f,0);thumb.anchorMax=new Vector2(.5f,1);thumb.offsetMin=new Vector2(-2,0);thumb.offsetMax=new Vector2(2,0);var hi = Plate(thumb,Color.Lerp(Accent,new Color(.45f,.55f,.65f),.65f));
         var bar = barRoot.gameObject.AddComponent<Scrollbar>(); bar.handleRect = handle; bar.targetGraphic = hi; bar.direction = Scrollbar.Direction.BottomToTop;
         s.verticalScrollbar = bar; s.verticalScrollbarVisibility = ScrollRect.ScrollbarVisibility.AutoHide;
         return s;

@@ -1880,3 +1880,37 @@ Estas entradas são **proposta — aguardando aprovação do dono**; não consti
 - **Save atual:** hashes diferem dos herdados, datas de gravação anteriores ao
   teste isolado. Causa não atribuída. Preservar progresso atual, registrar
   observação separada em PRESERVACAO.md; descartar restauração silenciosa.
+
+## 06/10/2026 — REMAKE 01 / revisão de hierarquia v0.91.1
+
+- **Referência correta:** a página HSR `character-selection` da pesquisa anterior
+  era seleção de protagonista, não coleção. Usar `characters-list` para o estudo
+  de grades. Registro corrigido em Docs/0.91.1/REFERENCIAS.md; não copiar assets.
+- **Espaço:** resumo ~27% (máximo 420 unidades), coleção flexível, sem expansão
+  forçada dos dois filhos. Consulta em drawer em toque/viewport pequeno e opção
+  de recolher no PC. Novo booleano de apresentação, aditivo em schema 1/save 46,
+  incluído em visualizações nomeadas; não resetar preferências anteriores.
+- **Densidade:** tabs curtas, busca e menus text-aware, escopo não duplicado como
+  etiqueta. Setas de tags só em overflow; paginação explícita no cabeçalho, não
+  duas faixas enormes abaixo da coleção. Scrollbar mouse visual de 4 unidades;
+  toque mantém hit target e gestos. Alvos recalculados quando escala/input mudam.
+- **Cartas:** manter cor/estrelas por raridade, reduzir ornamento e dar contorno
+  claro ao selecionado. Medalhões vetoriais originais por família de classe;
+  descrição de classe continua em texto. Favorito separado do nome. Retrato PNG
+  não alterado: fit-width alinhado ao topo, máscara só na parte excedente inferior.
+  Classe/função/equipe são campos distintos. Cartas usam número compacto da equipe,
+  seções/resumo preservam o nome personalizado; padrão “Equipe 1” não se repete.
+- **Texto:** medir metadados com TextGenerator e reservar altura antes do grid;
+  primeira linha cabe quando há a altura mínima legível. Não reduzir a fonte para
+  fingir zero corte. Em viewport insuficiente, rolagem permanece necessária.
+  ButtonLabelSizer participa do layout, sem Update/timer/scan periódico.
+- **Gestão:** ficha/3D junto à identidade; ações de equipe num grupo identificado
+  “Gerenciar herói e equipe”. Test helpers abrem o grupo real, não controles
+  invisíveis. Troca de filtro não destrói/reinstancia a consulta/modelo selecionado.
+- **Arte:** não editar paths do responsável gráfico nem refazer fotos existentes
+  durante este remake. Pedido em Docs/Requests/hero-roster-portraits-v0911.md.
+  Acabamento de rosto, materiais, pose e traços raciais NÃO declarado resolvido.
+- **Segurança:** branch feat/hero-roster-polish-v0911; tag anterior aponta para
+  5aa9fcb. Unity foi abortado pelo guard (79%→81%), somente o processo lançado
+  pelo runner. Sem retry nativo ou elevação de limites. Checks leves do código
+  real não substituem PlayMode, captura, migração via JsonUtility ou build.

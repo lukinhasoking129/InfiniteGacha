@@ -12,7 +12,8 @@ public sealed partial class HeroRosterView
         var holder=RosterUiElements.Rect(name,transform);RosterUiElements.Stretch(holder);ui.Plate(holder,new Color(.008f,.013f,.024f,.94f));root=holder.gameObject;
         var safe=RosterUiElements.Rect("SafeArea",holder);RosterUiElements.Stretch(safe);safe.gameObject.AddComponent<SafeAreaInset>();
         var panel=ui.Stack("DialogPanel",safe,false,18);panel.anchorMin=new Vector2(.13f,.09f);panel.anchorMax=new Vector2(.87f,.80f);panel.offsetMin=panel.offsetMax=Vector2.zero;ui.Plate(panel);
-        var titleRow=ui.Stack("TitleRow",panel,true);RosterUiElements.Size(titleRow,ui.Target);
+        var titleRow=ui.Stack("TitleRow",panel,true);ui.RowSize(titleRow);
+        titleRow.GetComponent<HorizontalLayoutGroup>().childForceExpandWidth=false;
         var titleLabel=ui.Text("Heading",titleRow,heading,ui.FontSize+4,true);RosterUiElements.Size(titleLabel.transform,-1,-1,1);
         ui.Button("CloseRosterDialog",titleRow,T("close"),()=>{if(holder.gameObject==drawerRoot)CloseDrawer();else CloseOptions();},180);
         ui.Scroll("DialogScroll",panel,out var rows);UiPopupLayer.Show(root);return rows;
@@ -61,7 +62,7 @@ public sealed partial class HeroRosterView
     {
         CloseOptions();var rows=CreateModal("RosterOrderDialog",T("sort"),out optionsRoot);
         rebuildDialog=OpenOrder;
-        var directions=ui.Stack("Directions",rows,true);RosterUiElements.Size(directions,ui.Target);
+        var directions=ui.Stack("Directions",rows,true);ui.RowSize(directions);
         ui.Button("OrderAscending",directions,T("ascending"),()=>{preferences.descending=false;ChangeQuery();CloseOptions();});
         ui.Button("OrderDescending",directions,T("descending"),()=>{preferences.descending=true;ChangeQuery();CloseOptions();});
         foreach(RosterOrder order in Enum.GetValues(typeof(RosterOrder)))
@@ -75,7 +76,7 @@ public sealed partial class HeroRosterView
     {
         CloseOptions();var rows=CreateModal("RosterVisualizationDialog",T("view"),out optionsRoot);
         rebuildDialog=OpenVisualization;
-        var mode=ui.Stack("Mode",rows,true);RosterUiElements.Size(mode,ui.Target);
+        var mode=ui.Stack("Mode",rows,true);ui.RowSize(mode);
         ui.Button("ViewCards",mode,T("cards"),()=>{preferences.compact=false;ChangeQuery();OpenVisualization();});
         ui.Button("ViewList",mode,T("list"),()=>{preferences.compact=true;ChangeQuery();OpenVisualization();});
         var sizes=new List<Choice>();for(int i=0;i<3;i++)sizes.Add(new Choice(i,T("size."+i)));

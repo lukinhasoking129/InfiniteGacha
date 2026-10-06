@@ -6,6 +6,7 @@ public sealed partial class HeroRosterView
     PreviewRenderer.PreviewHandle liveModel;
     RawImage selectedPortrait;
     RectTransform drawerRows;
+    bool managementOpen;
     void ClearChildren(Transform root)
     { foreach(Transform child in root){child.gameObject.SetActive(false);Destroy(child.gameObject);} }
     void RefreshSummary()
@@ -36,23 +37,24 @@ public sealed partial class HeroRosterView
         if(selected==null){SummaryText(parent,"SelectHint",T("selectHint"));return;}
         var hero=selected;
         SummaryText(parent,"SelectedName",hero.displayName,true);
-        var portraitRoot=RosterUiElements.Rect("SelectedPortrait",parent);RosterUiElements.Size(portraitRoot,220);
+        var identityRow=ui.Stack("SelectedIdentityRow",parent,true);RosterUiElements.Size(identityRow,Mathf.Max(124,ui.FontSize*5.5f));
+        identityRow.GetComponent<HorizontalLayoutGroup>().childForceExpandWidth=false;
+        var portraitRoot=RosterUiElements.Rect("SelectedPortrait",identityRow);RosterUiElements.Size(portraitRoot,-1,110);
         selectedPortrait=RosterUiElements.Rect("PortraitImage",portraitRoot).gameObject.AddComponent<RawImage>();selectedPortrait.raycastTarget=false;
         RosterUiElements.Stretch(selectedPortrait.rectTransform);var aspect=selectedPortrait.gameObject.AddComponent<AspectRatioFitter>();aspect.aspectMode=AspectRatioFitter.AspectMode.FitInParent;aspect.aspectRatio=1;
         selectedPortrait.texture=HeroCardPortraitService.LoadCurrent(hero);
         selectedPortrait.color=selectedPortrait.texture==null ? new Color(.16f,.21f,.29f) : Color.white;
-        ui.Button("FlipSelectedHero",parent,T("view3D"),ToggleModel);
-        SummaryText(parent,"Identity",T("identity",GameText.Arg("race",GameText.Get("roster68.race."+hero.race)),GameText.Arg("class",GameText.LocalizeLiteral(HeroRosterQuery.Class(hero))),GameText.Arg("stars",hero.starGrade),GameText.Arg("level",hero.level)));
+        var identity=SummaryText(identityRow,"Identity",T("identity",GameText.Arg("race",GameText.Get("roster68.race."+hero.race)),GameText.Arg("class",GameText.LocalizeLiteral(HeroRosterQuery.Class(hero))),GameText.Arg("stars",hero.starGrade),GameText.Arg("level",hero.level)));
+        RosterUiElements.Size(identity.transform,-1,0,1);identity.alignment=TextAnchor.MiddleLeft;
+        var primary=ui.Stack("HeroPrimaryActions",parent,true);ui.RowSize(primary);
+        ui.Button("FlipSelectedHero",primary,T("view3DShort"),ToggleModel);
+        var sheet=ui.Button("OpenFullHeroDetails",primary,T("detailsShort"),()=>{ReleaseModel();CloseDrawer();details(hero);});
+        sheet.GetComponent<Image>().color=new Color(.12f,.26f,.34f);
         SummaryText(parent,"Membership",TeamLabel(query.Team(hero))+(query.Team(hero)>=0 ? "\n"+GameText.Get("roster68.duty."+hero.squadDuty) : ""));
-        ui.Button("SelectActiveRosterTeam",parent,T("selectTeam",GameText.Arg("number",party.ActiveTeamIndex+1)),()=>
-        {
-            var teams=new System.Collections.Generic.List<Choice>();
-            for(int i=0;i<PartyManager.TeamCount;i++)teams.Add(new Choice(i,TeamLabel(i)));
-            OpenChoice(T("teamFilter"),teams,value=>{party.SwitchTeam(value,out string result);SetMessage(result);RefreshData();},null);
-        });
         // Existing attribute helpers migrate legacy fields. Run only on an isolated copy.
         var projected=JsonUtility.FromJson<HeroInstance>(JsonUtility.ToJson(hero));
-        SummaryText(parent,"Attributes",T("attributes",GameText.Arg("strength",HeroIdentityRules.TotalStrength(projected)),GameText.Arg("intelligence",HeroIdentityRules.TotalIntelligence(projected)),GameText.Arg("resistance",HeroIdentityRules.TotalResistance(projected)),GameText.Arg("agility",HeroIdentityRules.TotalAgility(projected))));
+        RenderAttributeTiles(parent,projected);
+        SummaryText(parent,"EquipmentHeading",T("equipmentHeading"),true);
         SummaryText(parent,"Equipment",T("equipment",GameText.Arg("weapon",ItemName(string.IsNullOrEmpty(hero.equippedMainHandId) ? hero.equippedWeaponId : hero.equippedMainHandId)),GameText.Arg("armor",ItemName(hero.equippedArmorId))));
         SummaryText(parent,"Condition",T("conditionSummary",GameText.Arg("hp",hero.currentHealth),GameText.Arg("max",hero.maxHealth),GameText.Arg("fatigue",hero.fatigue),GameText.Arg("stress",hero.stress),GameText.Arg("state",GameText.LocalizeLiteral(MentalStateRules.StateName(hero.mentalState)))));
         if(hero.deploymentRefusalActive)
@@ -60,8 +62,19 @@ public sealed partial class HeroRosterView
             SummaryText(parent,"DeploymentDemandWarning",HeroDemandText.Full(GameSaveService.Current,hero));
             ui.Button("DemandHelp",parent,GameText.Get("demand66.help"),()=>{CloseDrawer();demand?.Invoke(hero);});
         }
-        ui.Button("OpenFullHeroDetails",parent,T("details"),()=>{ReleaseModel();CloseDrawer();details(hero);});
-        SummaryText(parent,"DetailsHint",T("detailsHint"));
+        ui.Button("ManageSelectedHero",parent,T(managementOpen ? "hideActions" : "manage"),()=>{managementOpen=!managementOpen;RefreshSummary();});
+        var actions=ui.Stack("HeroManagementActions",parent);actions.gameObject.SetActive(managementOpen);
+        RenderManagement(actions,hero);
+    }
+    public void EnsureManagementActions(){if(!managementOpen){managementOpen=true;RefreshSummary();}}
+    void RenderManagement(Transform parent,HeroInstance hero)
+    {
+        ui.Button("SelectActiveRosterTeam",parent,T("selectTeam",GameText.Arg("number",party.ActiveTeamIndex+1)),()=>
+        {
+            var teams=new System.Collections.Generic.List<Choice>();
+            for(int i=0;i<PartyManager.TeamCount;i++)teams.Add(new Choice(i,TeamLabel(i)));
+            OpenChoice(T("teamFilter"),teams,value=>{party.SwitchTeam(value,out string result);SetMessage(result);RefreshData();},null);
+        });
         ui.Button("Favorite",parent,T(hero.isFavorite ? "unfavorite" : "favorite"),()=>favorite(hero.instanceId));
         int team=query.Team(hero);
         if(team>=0 && team!=party.ActiveTeamIndex)
@@ -78,6 +91,20 @@ public sealed partial class HeroRosterView
             }
         }
         SummaryText(parent,"ActiveTeamHint",T("activeTeamHint",GameText.Arg("number",party.ActiveTeamIndex+1)));
+    }
+    void RenderAttributeTiles(Transform parent,HeroInstance hero)
+    {
+        var row=ui.Stack("AttributeTiles",parent,true);var rowSize=RosterUiElements.Size(row);rowSize.minHeight=Mathf.Max(68,ui.FontSize*3.3f);
+        var keys=new[]{"strength","intelligence","resistance","agility"};
+        var values=new[]{HeroIdentityRules.TotalStrength(hero),HeroIdentityRules.TotalIntelligence(hero),HeroIdentityRules.TotalResistance(hero),HeroIdentityRules.TotalAgility(hero)};
+        for(int i=0;i<keys.Length;i++)
+        {
+            var tile=ui.Stack("Attribute_"+keys[i],row,false,4);RosterUiElements.Size(tile,-1,0,1);tile.GetComponent<VerticalLayoutGroup>().spacing=0;
+            ui.Plate(tile,new Color(.065f,.08f,.11f));
+            var label=ui.Text("AttributeLabel",tile,T("attribute."+keys[i]),ui.FontSize-2);label.alignment=TextAnchor.MiddleCenter;
+            var labelSize=RosterUiElements.Size(label.transform);labelSize.minHeight=ui.FontSize*1.3f;
+            var number=ui.Text("AttributeValue",tile,values[i].ToString(),ui.FontSize+3,true);number.alignment=TextAnchor.MiddleCenter;RosterUiElements.Size(number.transform,ui.FontSize*1.6f);
+        }
     }
     string ItemName(string id)
     {

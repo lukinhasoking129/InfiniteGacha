@@ -186,3 +186,14 @@ autorizada por memória comprometida do host >80%; não há build certificado.
   GPU/draw/SetPass e hardware P03 não certificados. 60 FPS continua pendente.
 
 Roteiro protegido e estado de cada aceite em `Docs/0.90.0/CHECKLIST.md`.
+
+## v0.91.1 — acabamento da coleção após revisão do dono
+
+- [parcial] Organização/código revistos (coleção prioritária, resumo recolhível,
+  molduras/medalhões leves, controles e gestão contextual). Falta validar qualidade
+  em capturas reais; guard abortou o Unity. Ver `Docs/0.91.1/CHECKLIST.md`.
+- [pendente] Retratos anime/manhwa: pose, rosto legível, materiais e traços raciais.
+  Pedido formal `Docs/Requests/hero-roster-portraits-v0911.md`; não recapturar fotos
+  antigas fora da regra de avanço sem aprovação do dono.
+- [pendente] Benchmarks reais 10/50/200/500: abrir, scroll, filtrar, memória/GC,
+  cache de PNG e modelo selecionado. Não contar checks leves como performance.

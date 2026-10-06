@@ -29,11 +29,21 @@ public sealed partial class HeroRosterView
     }
     void Reflow()
     {
-        float width=Mathf.Max(180,scroll.viewport.rect.width-26),gap=16;
-        float desired=preferences.size==0 ? 205 : preferences.size==1 ? 250 : 320;
-        int columns=preferences.compact ? 1 : Mathf.Max(1,Mathf.FloorToInt((width+gap)/(desired+gap)));
+        float width=Mathf.Max(180,scroll.viewport.rect.width-16),gap=14;
+        int columns=HeroRosterLayout.Columns(width,preferences.size,ui.FontSize,preferences.compact);
         float itemWidth=(width-gap*(columns-1))/columns;
-        float height=preferences.compact ? Mathf.Max(112,ui.FontSize*5.5f) : Mathf.Max(itemWidth*1.46f,ui.FontSize*15f);
+        float headerHeight=Mathf.Max(38,ui.FontSize*2);
+        float maxMetadata=0;
+        if(!preferences.compact)foreach(var hero in query.Results)
+        {
+            float measured=20+HeroRosterCardView.MeasureLine(count,hero.displayName,itemWidth-32,ui.FontSize,true);
+            measured+=HeroRosterCardView.MeasureLine(count,T("rank",GameText.Arg("stars",new string('★',Mathf.Clamp(hero.starGrade,1,7))),GameText.Arg("level",hero.level)),itemWidth-32,ui.FontSize);
+            if(preferences.showClass)measured+=HeroRosterCardView.MeasureLine(count,GameText.LocalizeLiteral(HeroRosterQuery.Class(hero)),itemWidth-32,ui.FontSize);
+            if(preferences.showDuty && query.Team(hero)>=0)measured+=HeroRosterCardView.MeasureLine(count,GameText.Get("roster68.duty."+hero.squadDuty),itemWidth-32,ui.FontSize);
+            if(preferences.showTeam)measured+=HeroRosterCardView.MeasureLine(count,query.Team(hero)<0 ? T("free") : T("teamNumber",GameText.Arg("number",query.Team(hero)+1)),itemWidth-32,ui.FontSize);
+            maxMetadata=Mathf.Max(maxMetadata,measured);
+        }
+        float height=HeroRosterLayout.CardHeight(itemWidth,scroll.viewport.rect.height,preferences.grouping==RosterGrouping.None ? 0 : headerHeight+8,ui.FontSize,preferences,maxMetadata);
         float y=8; int col=0;
         for(int i=0;i<tokens.Count;i++)
         {
@@ -41,7 +51,7 @@ public sealed partial class HeroRosterView
             if(token.hero==null)
             {
                 if(col!=0){y+=height+gap;col=0;}
-                token.x=8;token.y=y;token.width=width;token.height=Mathf.Max(48,ui.FontSize*2.8f);y+=token.height+8;
+                token.x=8;token.y=y;token.width=width;token.height=headerHeight;y+=token.height+8;
             }
             else
             {
@@ -74,7 +84,7 @@ public sealed partial class HeroRosterView
             if(token.hero==null)
             {
                 if(headerIndex>=headers.Count) headers.Add(ui.Text("RosterSection",content,"",ui.FontSize+2,true));
-                var header=headers[headerIndex++];header.gameObject.SetActive(true);header.text=token.title;header.color=ui.Accent;Position(header.rectTransform,token);
+                var header=headers[headerIndex++];header.gameObject.SetActive(true);header.text=token.title;header.color=new Color(.77f,.84f,.92f);Position(header.rectTransform,token);
             }
             else
             {
@@ -106,7 +116,7 @@ public sealed partial class HeroRosterView
         foreach(Transform child in tokensRoot){child.gameObject.SetActive(false);Destroy(child.gameObject);}
         var f=preferences.filter;
         var tags=new List<string>(); var clears=new List<UnityEngine.Events.UnityAction>();
-        if(f.scope!=RosterScope.All){tags.Add(T("scope."+f.scope));clears.Add(()=>f.scope=RosterScope.All);}
+        // Scope is already explicit in the quick tab, not repeated as a third toolbar row.
         if(!string.IsNullOrEmpty(f.search)){tags.Add(T("searchTag",GameText.Arg("text",f.search)));clears.Add(()=>f.search="");}
         if(f.team>=0){tags.Add(TeamLabel(f.team));clears.Add(()=>f.team=-1);}
         if(f.stars>=0){tags.Add(f.stars+"★");clears.Add(()=>f.stars=-1);}
@@ -117,7 +127,6 @@ public sealed partial class HeroRosterView
         if(f.condition>=0){tags.Add(T("condition."+f.condition));clears.Add(()=>f.condition=-1);}
         // Horizontal scroll keeps every tag directly removable without wrapping into the collection.
         for(int i=0;i<tags.Count;i++){int index=i;ui.Button("RemoveFilter"+i,tokensRoot,tags[i]+" ×",()=>{clears[index]();ChangeQuery();},Mathf.Clamp(tags[i].Length*ui.FontSize*.6f+60,150,540));}
-        ui.Button("ClearRosterFilters",tokensRoot,T("clear"),()=>{f.Clear();ChangeQuery();},190);
-        tagsRow.gameObject.SetActive(tags.Count>0 || f.scope!=RosterScope.All || query.Results.Count==0);
+        tagsRow.gameObject.SetActive(tags.Count>0);
     }
 }

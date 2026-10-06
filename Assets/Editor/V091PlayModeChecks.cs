@@ -17,11 +17,13 @@ public static partial class V091PlayModeChecks
     static V091PlayModeChecks(){if(SessionState.GetBool(Flag,false))Subscribe();}
     public static void RunHeadlessBatch()=>Begin(false);
     public static void RunBatch()=>Begin(true);
+    public static void RunPolishHeadlessBatch(){SessionState.SetString("V091.Version","0.91.1");Begin(false);}
+    public static void RunPolishBatch(){SessionState.SetString("V091.Version","0.91.1");Begin(true);}
     static void Begin(bool graphics)
     {
         if(!GameSaveService.IsValidationSession)throw new InvalidOperationException("Isolated validation save required");
         SessionState.SetBool(Flag,true);SessionState.SetBool(Graphics,graphics);
-        SessionState.SetString("V091.Folder","Docs/0.91.0/"+(graphics ? "UI-" : "PlayMode-")+DateTime.UtcNow.ToString("yyyyMMdd-HHmmss"));
+        SessionState.SetString("V091.Folder","Docs/"+SessionState.GetString("V091.Version","0.91.0")+"/"+(graphics ? "UI-" : "PlayMode-")+DateTime.UtcNow.ToString("yyyyMMdd-HHmmss"));
         EditorSceneManager.OpenScene("Assets/Scenes/GachaDemo.unity");Subscribe();EditorApplication.EnterPlaymode();
     }
     static void Subscribe()
@@ -34,7 +36,7 @@ public static partial class V091PlayModeChecks
     static void Tick()
     {
         if(finished && !EditorApplication.isPlaying)
-        {SessionState.EraseBool(Flag);SessionState.EraseBool(Graphics);EditorApplication.update-=Tick;Application.logMessageReceived-=Observe;EditorApplication.Exit(code);return;}
+        {SessionState.EraseBool(Flag);SessionState.EraseBool(Graphics);SessionState.EraseString("V091.Version");EditorApplication.update-=Tick;Application.logMessageReceived-=Observe;EditorApplication.Exit(code);return;}
         if(failure!=null || EditorApplication.timeSinceStartup>deadline){Finish(false,failure??"Timeout");return;}
         if(started || !EditorApplication.isPlaying)return;
         var ui=UnityEngine.Object.FindObjectOfType<GachaUI>();if(ui?.NavigationUI==null || ui.StartupUI==null)return;
@@ -63,7 +65,7 @@ public static partial class V091PlayModeChecks
         InstallFixture(ui,50);GameText.SetLocale("pt-BR",false);ui.NavigationUI.Show(NexusPage.Heroes);yield return null;yield return null;yield return null;
         var view=ui.NavigationUI.HeroCollection;Check(view!=null,"New collection not integrated");view.Preferences.RestoreDefault();view.RefreshData();yield return null;
         int rng=GameSaveService.Current.randomState;Check(view.Results.Count==50,"Collection lost living heroes");Check(view.ActiveCardCount>0 && view.ActiveCardCount<50,"Collection not virtualized");
-        Check(view.TeamLabel(0).Contains("Aurora") && view.TeamLabel(1).Contains("Horizonte"),"Team names absent");Capture(ui,"Collection");
+        Check(view.TeamLabel(0).Contains("Aurora") && view.TeamLabel(1).Contains("Horizonte"),"Team names absent");checks+=V0911PlayModeChecks.ValidateLayout(view);Capture(ui,"Collection");
         foreach(HeroSquadDuty duty in Enum.GetValues(typeof(HeroSquadDuty)))
         {
             Click("RosterFilters",-1);yield return null;Click("FilterRole",0);yield return null;Click("Choice_"+(int)duty,0);yield return null;Click("CloseRosterDialog",-1);yield return null;
@@ -80,6 +82,14 @@ public static partial class V091PlayModeChecks
         var search=GameObject.Find("Search").GetComponent<InputField>();search.text="alvaro";yield return null;Check(view.Results.Count==1 && view.Results[0].displayName=="Álvaro","UI accented search");
         search.text="missing91";yield return null;Check(view.Results.Count==0 && GameObject.Find("EmptyCollection")!=null,"Missing empty search help");Click("ClearRosterFilters",0);yield return null;
         var hero=GameSaveService.Current.heroes[0];view.Select(hero);yield return null;Check(view.Selected==hero,"Selection missing");Capture(ui,"Selected");
+        var rosterLayout=view.GetComponentsInChildren<RectTransform>().First(r=>r.name=="HeroCollectionLayout");
+        if(!HeroRosterLayout.UseDrawer(rosterLayout.rect.width,21,GameInput.TouchMode))
+        {
+            Click("ToggleRosterSummary",0);yield return null;Check(view.Preferences.collapseSummary,"Summary does not collapse");
+            view.Select(hero);yield return null;Check(GameObject.Find("SelectedHeroDrawer")==null,"Collapsed PC summary opens intrusive modal");
+            Click("ToggleRosterSummary",0);yield return null;Check(!view.Preferences.collapseSummary,"Summary does not restore");
+        }
+        Click("ManageSelectedHero",0);yield return null;Check(GameObject.Find("HeroManagementActions")!=null,"Management is not reachable");
         Click("LeaderSuggestion",0);yield return null;Check(GameObject.Find("PreparationSuggestionModal")!=null,"Leader suggestion not visible from collection");Click("ClosePreparationSuggestion",-1);yield return null;
         bool wasFavorite=hero.isFavorite;Click("Favorite",-1);yield return null;Check(hero.isFavorite!=wasFavorite,"Favorite action lost");
         Click("SetHeroDuty",0);yield return null;Click("Choice_"+(int)HeroSquadDuty.Ranged,0);yield return null;Check(hero.squadDuty==HeroSquadDuty.Ranged,"Manual duty action");
@@ -109,6 +119,8 @@ public static partial class V091PlayModeChecks
     }
     static void Click(string name,int pointer)
     {
+        if(GameObject.Find(name)==null && (name=="Favorite" || name=="SetHeroDuty" || name=="MakeHeroLeader" || name=="LeaderSuggestion" || name=="ToggleParty"))
+        {UnityEngine.Object.FindObjectOfType<HeroRosterView>().EnsureManagementActions();Canvas.ForceUpdateCanvases();}
         var b=GameObject.Find(name)?.GetComponent<Button>();Check(b!=null && b.interactable,"Missing/disabled "+name);
         Canvas.ForceUpdateCanvases();var canvas=b.GetComponentInParent<Canvas>().rootCanvas;
         var scroll=b.GetComponentInParent<ScrollRect>();

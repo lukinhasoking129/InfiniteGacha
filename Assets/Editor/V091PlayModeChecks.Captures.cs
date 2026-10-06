@@ -26,6 +26,7 @@ public static partial class V091PlayModeChecks
             canvas.renderMode=RenderMode.ScreenSpaceCamera;canvas.worldCamera=camera;canvas.planeDistance=1;Canvas.ForceUpdateCanvases();ui.NavigationUI.HeroCollection.RebuildLayoutNow();
             if(state=="Selected")ui.NavigationUI.HeroCollection.Select(ui.NavigationUI.HeroCollection.Selected);
             Canvas.ForceUpdateCanvases();
+            checks+=V0911PlayModeChecks.ValidateLayout(ui.NavigationUI.HeroCollection);
             foreach(var button in ui.NavigationUI.HeroCollection.GetComponentsInChildren<Button>())
             {
                 if(button.GetComponentInParent<RectMask2D>()!=null)continue;

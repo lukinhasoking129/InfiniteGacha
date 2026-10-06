@@ -16,6 +16,7 @@ public static class HeroRosterTestAccess
     public static Button Action(string heroId,string action)
     {
         var view=Select(heroId);
+        if(action!="OpenFullHeroDetails" && action!="FlipSelectedHero")view.EnsureManagementActions();
         var button=view.GetComponentsInChildren<Button>().Single(b=>b.name==action);
         var scroll=button.GetComponentInParent<ScrollRect>();
         if(scroll!=null && button.transform.IsChildOf(scroll.content))

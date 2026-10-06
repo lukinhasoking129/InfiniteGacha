@@ -26,6 +26,7 @@ public sealed class HeroRosterSavedView
     public bool descending;
     public RosterGrouping grouping;
     public bool compact;
+    public bool collapseSummary;
     public int size;
     public bool showDuty = true, showTeam = true, showClass = true;
 }
@@ -36,7 +37,7 @@ public sealed class HeroRosterPreferences
     public int schemaVersion = 1;
     public HeroRosterFilter filter = new HeroRosterFilter();
     public RosterOrder order = RosterOrder.Name;
-    public bool descending, compact;
+    public bool descending, compact, collapseSummary;
     public RosterGrouping grouping = RosterGrouping.Team;
     public int size = 1;
     public bool showDuty = true, showTeam = true, showClass = true;
@@ -60,7 +61,7 @@ public sealed class HeroRosterPreferences
         if (name.Length > 40) name = name.Substring(0, 40);
         var view = new HeroRosterSavedView { name = name, filter = filter.Copy(), order = order,
             descending = descending, grouping = grouping, compact = compact, size = size,
-            showDuty = showDuty, showTeam = showTeam, showClass = showClass };
+            showDuty = showDuty, showTeam = showTeam, showClass = showClass, collapseSummary = collapseSummary };
         int index = savedViews.FindIndex(v => v != null && string.Equals(v.name, name, StringComparison.OrdinalIgnoreCase));
         if (index >= 0) savedViews[index] = view;
         else if (savedViews.Count < 20) savedViews.Add(view);
@@ -71,13 +72,13 @@ public sealed class HeroRosterPreferences
     {
         if (view?.filter == null) return;
         filter = view.filter.Copy(); order = view.order; descending = view.descending;
-        grouping = view.grouping; compact = view.compact; size = view.size;
+        grouping = view.grouping; compact = view.compact; size = view.size; collapseSummary = view.collapseSummary;
         showDuty = view.showDuty; showTeam = view.showTeam; showClass = view.showClass;
         Normalize();
     }
     public void RestoreDefault()
     {
-        filter = new HeroRosterFilter(); order = RosterOrder.Name; descending = compact = false;
+        filter = new HeroRosterFilter(); order = RosterOrder.Name; descending = compact = collapseSummary = false;
         grouping = RosterGrouping.Team; size = 1; showDuty = showTeam = showClass = true;
     }
 }
