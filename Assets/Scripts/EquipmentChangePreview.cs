@@ -14,6 +14,7 @@ public sealed class EquipmentChangePreview
             resistance = HeroIdentityRules.TotalResistance(hero), agility = HeroIdentityRules.TotalAgility(hero) };
     }
     public Attributes before, after;
+    public float beforeRange, afterRange; // Preparation range on detached heroes; terrain modifiers excluded.
     public string mainBefore, mainAfter, offBefore, offAfter, armorBefore, armorAfter, storedBefore, storedAfter;
     public bool offhandReleased => !string.IsNullOrEmpty(offBefore) && offAfter != offBefore;
 
@@ -42,19 +43,21 @@ public sealed class EquipmentChangePreview
         var result = new EquipmentChangePreview { before = Attributes.Read(hero),
             mainBefore = hero.equippedMainHandId, offBefore = hero.equippedOffHandId,
             armorBefore = hero.equippedArmorId, storedBefore = hero.storedSecondaryWeaponId };
+        result.beforeRange = CampaignRules.Stats(hero).range;
         bool valid = string.IsNullOrEmpty(itemId) ? EquipmentGachaRules.Unequip(copy, heroId, slot, out message) :
             EquipmentGachaRules.Equip(copy, heroId, itemId, slot, out message);
         if (!valid) return false;
         result.after = Attributes.Read(hero); result.mainAfter = hero.equippedMainHandId;
         result.offAfter = hero.equippedOffHandId; result.armorAfter = hero.equippedArmorId;
         result.storedAfter = hero.storedSecondaryWeaponId;
+        result.afterRange = CampaignRules.Stats(hero).range;
         preview = result; return true;
     }
 
     public bool SameOutcome(EquipmentChangePreview other) => other != null &&
         before.Equals(other.before) && after.Equals(other.after) && mainBefore == other.mainBefore && mainAfter == other.mainAfter &&
         offBefore == other.offBefore && offAfter == other.offAfter && armorBefore == other.armorBefore && armorAfter == other.armorAfter &&
-        storedBefore == other.storedBefore && storedAfter == other.storedAfter;
+        storedBefore == other.storedBefore && storedAfter == other.storedAfter && beforeRange == other.beforeRange && afterRange == other.afterRange;
 
     public string ComparisonText() => string.Join("\n", new[] {
         Line("strength", before.strength, after.strength), Line("intelligence", before.intelligence, after.intelligence),

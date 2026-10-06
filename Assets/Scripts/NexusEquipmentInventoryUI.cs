@@ -14,8 +14,25 @@ public sealed partial class NexusNavigationUI
     Button equipmentTypeButton, equipmentCraftingButton, cargoCraftingButton;
     EquipmentDetailsUI equipmentInventoryDetails;
     int equipmentCategoryFilter, equipmentSubtypeFilter, equipmentInventoryOrder;
+    ItemInventoryView itemCollection;
+    public ItemInventoryView ItemCollection => itemCollection;
 
     void BuildEquipmentInventory(Transform canvas)
+    {
+        if (GameSaveService.IsValidationSession && Array.Exists(Environment.GetCommandLineArgs(), arg => arg == "-items92Baseline"))
+        { BuildEquipmentInventoryLegacy(canvas); return; }
+        var panel=RosterUiElements.Rect("EquipmentInventory",canvas);RosterUiElements.Stretch(panel);
+        equipmentInventoryPanel=panel.gameObject;
+        equipmentInventoryDetails=gameObject.AddComponent<EquipmentDetailsUI>();
+        equipmentInventoryDetails.Initialize(canvas.GetComponent<Canvas>(),font,"EquipmentInventoryDetails",RefreshEquipmentInventory);
+        itemCollection=panel.gameObject.AddComponent<ItemInventoryView>();
+        itemCollection.Initialize(canvas.GetComponent<Canvas>(),font,item=>equipmentInventoryDetails.Show(item),OpenDetails,
+            (hero,item,slot)=>{ui.Expedition.EquipItem(hero,item,slot);itemCollection.SetMessage(ui.Expedition.LastMessage);},
+            (hero,slot)=>{ui.Expedition.UnequipItem(hero,slot);itemCollection.SetMessage(ui.Expedition.LastMessage);},RouteItemAction);
+        BuildResourceCapacity(canvas);BuildCraftingUI(canvas);BuildPotionUI(canvas);
+    }
+
+    void BuildEquipmentInventoryLegacy(Transform canvas)
     {
         RectTransform panel = Panel("EquipmentInventory", canvas);
         equipmentInventoryPanel = panel.gameObject;
@@ -60,6 +77,7 @@ public sealed partial class NexusNavigationUI
 
     void RefreshEquipmentInventory()
     {
+        if(itemCollection!=null){itemCollection.RefreshData();return;}
         if (equipmentInventoryRows == null) return;
         GameSaveData save = GameSaveService.Current;
         List<EquipmentInstance> items = save.equipmentInventory == null
@@ -116,7 +134,8 @@ public sealed partial class NexusNavigationUI
         bool changed = CargoItemRules.TryCraftLeatherWaistBag(GameSaveService.Current, out string message);
         if (changed) { GameSaveService.Save(); ui.inventory.NotifyProgressChanged(); }
         RefreshEquipmentInventory();
-        equipmentInventoryCount.text += "\n" + message;
+        if(itemCollection!=null)itemCollection.SetMessage(message);
+        else equipmentInventoryCount.text += "\n" + message;
     }
 
     void AddCargoInventoryRow(CargoItemInstance cargo)
@@ -170,6 +189,21 @@ public sealed partial class NexusNavigationUI
 
     void HideEquipmentInventoryDetails()
     {
+        itemCollection?.HidePopups();
         if (equipmentInventoryDetails != null) equipmentInventoryDetails.Hide();
+    }
+
+    void RouteItemAction(string action)
+    {
+        switch(action)
+        {
+            case "craft":OpenCrafting();break;
+            case "bag":case "bagRecipe":itemCollection.OpenBagConfirmation();break;
+            case "bagCommit":CraftLeatherWaistBag();break;
+            case "alchemy":OpenPotionCrafting();break;
+            case "prepare":Show(NexusPage.Preparation);break;
+            case "memorial":OpenMemorialHall();break;
+            default:Show(NexusPage.Nexus);ShowNexusMessage(GameText.Get("items92."+(action=="advancement"?"advancementHint":"baseHint")));break;
+        }
     }
 }

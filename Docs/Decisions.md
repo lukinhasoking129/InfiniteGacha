@@ -1934,3 +1934,40 @@ Estas entradas são **proposta — aguardando aprovação do dono**; não consti
   apps do dono. Suíte completa/build/captura continuam pendentes; save 46 intacto.
 - **Sessão antiga:** parar/reiniciar Play Mode para recriar gráficos; a nova
   dependência não é garantia de reparo de instâncias já criadas antes do hotfix.
+
+## 06/10/2026 — REMAKE 02 / inventário v0.92.0
+
+- **Estrutura:** abas Equipamentos/Materiais, coleção prioritária, resumo somente
+  após seleção e drawer em toque/viewport estreita. Menus diretos e chips em vez
+  de ciclos; estado independente por aba. Descartado duplicar os serviços de
+  equipamento, preparo, estoque e fabricação.
+- **Fonte da localização:** slots existentes + vínculos pessoais + escrow do
+  Salão. ItemInventoryProjection é consulta, não novo armazenamento. Poções
+  mantêm uma pilha com todos os portadores e doses realmente livres. Itens
+  perdidos/retidos nunca são disponibilizados silenciosamente.
+- **Comparação:** EquipmentChangePreview em cópias; alcance é o de preparação
+  das regras existentes, não promessa de dano/alcance no terreno. Antes de
+  confirmar, revalidar dono/slots, deltas e fingerprints de atual/candidato.
+  Descartado equipar temporariamente no save vivo para medir atributos.
+- **Continuidade:** detalhes e ações preservam consulta/scroll. Se o selecionado
+  deixa legitimamente o filtro, limpa-se seleção, sem saltar a outro item.
+  Ação não reordena por si só; o agrupamento/ordem explicitamente escolhido
+  continua aplicável quando os dados realmente mudam.
+- **Preferências:** novo campo aditivo no save 46, schema de apresentação 1.
+  Visualizações nomeadas copiam filtros; nenhuma lógica da campanha os lê.
+  Não introduzir favoritos/bloqueio de itens ou aquisição recente sem registro
+  existente confiável. Ouro permanece sem teto.
+- **Arte:** ícones uGUI originais por família/tipo, CanvasRenderer obrigatório.
+  Não tocar paths protegidos. Arte individual/previews 3D solicitados em
+  Docs/Requests/items-remake-art-v0920.md, explicitamente pendentes.
+- **Usos:** não apresentar projeto configurável como receita fixa. Mostrar
+  receitas exatas apenas onde a regra já as define; algumas rotas vão à Base
+  com orientação. Somente origens registradas, sem revelar locais futuros.
+- **Baseline:** implementação antiga preservada exclusivamente em sessão
+  isolada de QA com -items92Baseline; não é opção do jogador nem bypass.
+- **Segurança:** dono optou por validação parcial após guard de 80% bloquear
+  compilação antes de lançar. Não repetir cargas, matar programas ou elevar
+  limite. Checks estáticos não certificam C#, build, render ou desempenho.
+- **Dependências/plataformas:** nenhuma dependência adicionada; entrada acessível
+  por botões/mouse/teclado/toque pelo sistema existente. Android/iOS permanecem
+  [não validado em dispositivo]; proporções no Windows não são certificação.

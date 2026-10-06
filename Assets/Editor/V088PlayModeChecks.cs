@@ -65,6 +65,12 @@ public static partial class V088PlayModeChecks
         ui.Party.Initialize(ui.inventory); ui.StartupUI.DismissForAutomatedTest(); ui.inventory.NotifyProgressChanged();
         foreach (var world in UnityEngine.Object.FindObjectsOfType<NexusWorldView>()) world.enabled = false;
         GameText.SetLocale("pt-BR", false); ui.NavigationUI.Show(NexusPage.Equipment); yield return null; yield return null;
+        if(ui.NavigationUI.ItemCollection!=null)
+        {
+            var modern=V092InventoryRegression.Families(ui.NavigationUI.ItemCollection,save,Check);
+            while(modern.MoveNext())yield return modern.Current;
+            yield break;
+        }
         string before = JsonUtility.ToJson(save);
         Check(!Named("TypeFilter").interactable, "Subtype enabled without category");
         CheckRows(save, 0, 0);

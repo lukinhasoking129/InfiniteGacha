@@ -1,4 +1,13 @@
-# Pick Me Up Infinite Gacha — v0.91.2
+# Pick Me Up Infinite Gacha — v0.92.0
+
+v0.92.0 integra o REMAKE 02: coleção reciclada de equipamentos/materiais,
+filtros de seleção direta, localização real por herói/slot, comparação antes
+de equipar e visualizações independentes por aba. Bolsas, consumíveis e itens
+retidos no Salão de Memórias continuam consultáveis, sem recuperação indevida.
+**Candidato com validação parcial:** os checks estáticos passaram; o guarda
+de memória bloqueou a compilação antes de iniciar. Testes nativos, build,
+capturas/aceite visual e desempenho ainda NÃO foram certificados.
+Estado e cinco passos: `Docs/0.92.0/CHECKLIST.md` e `Docs/0.92.0/TESTAR.md`.
 
 v0.91.2 corrige a dependência CanvasRenderer ausente das novas molduras e
 medalhões, que causava MissingComponentException em PooledHero no recorte.

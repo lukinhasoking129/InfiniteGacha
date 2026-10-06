@@ -1,0 +1,639 @@
+{
+  "schemaVersion": 1,
+  "locale": "en",
+  "entries": [
+    {
+      "key": "items92.carrier",
+      "text": "{hero}: {count} dose(s) · {team}"
+    },
+    {
+      "key": "items92.noTeam",
+      "text": "No team"
+    },
+    { "key": "items92.rangeChange", "text": "Preparation range: {before} → {after} m (before terrain modifiers)" },
+    {
+      "key": "items92.equipment",
+      "text": "Equipment"
+    },
+    {
+      "key": "items92.materials",
+      "text": "Materials"
+    },
+    {
+      "key": "items92.summary",
+      "text": "Summary"
+    },
+    {
+      "key": "items92.search",
+      "text": "Search by name or hero…"
+    },
+    {
+      "key": "items92.filters",
+      "text": "Filters"
+    },
+    {
+      "key": "items92.sort",
+      "text": "Sort"
+    },
+    {
+      "key": "items92.view",
+      "text": "View"
+    },
+    {
+      "key": "items92.actions",
+      "text": "Actions"
+    },
+    {
+      "key": "items92.clear",
+      "text": "Clear filters"
+    },
+    {
+      "key": "items92.all",
+      "text": "All"
+    },
+    {
+      "key": "items92.close",
+      "text": "Close"
+    },
+    {
+      "key": "items92.category",
+      "text": "Category"
+    },
+    {
+      "key": "items92.rankLabel",
+      "text": "Rank"
+    },
+    {
+      "key": "items92.rank",
+      "text": "Rank {value}"
+    },
+    {
+      "key": "items92.unranked",
+      "text": "Unranked"
+    },
+    {
+      "key": "items92.type",
+      "text": "Type"
+    },
+    {
+      "key": "items92.use",
+      "text": "Use"
+    },
+    {
+      "key": "items92.weaponFamily",
+      "text": "Weapon family"
+    },
+    {
+      "key": "items92.armorFamily",
+      "text": "Armor family"
+    },
+    {
+      "key": "items92.availability",
+      "text": "Availability"
+    },
+    {
+      "key": "items92.ownerLabel",
+      "text": "Hero"
+    },
+    {
+      "key": "items92.teamLabel",
+      "text": "Team"
+    },
+    {
+      "key": "items92.team",
+      "text": "Team {number}"
+    },
+    {
+      "key": "items92.condition",
+      "text": "Condition"
+    },
+    {
+      "key": "items92.effects",
+      "text": "Effect"
+    },
+    {
+      "key": "items92.scope.All",
+      "text": "All"
+    },
+    {
+      "key": "items92.scope.Available",
+      "text": "Available"
+    },
+    {
+      "key": "items92.scope.Equipped",
+      "text": "Equipped"
+    },
+    {
+      "key": "items92.scope.Retained",
+      "text": "Retained"
+    },
+    {
+      "key": "items92.category.Weapon",
+      "text": "Weapons"
+    },
+    {
+      "key": "items92.category.Armor",
+      "text": "Armor"
+    },
+    {
+      "key": "items92.category.Cargo",
+      "text": "Bags and cargo"
+    },
+    {
+      "key": "items92.category.Consumable",
+      "text": "Consumables"
+    },
+    {
+      "key": "items92.category.Material",
+      "text": "Materials"
+    },
+    {
+      "key": "items92.group.Category",
+      "text": "Category"
+    },
+    {
+      "key": "items92.group.Rank",
+      "text": "Rank"
+    },
+    {
+      "key": "items92.group.Availability",
+      "text": "Availability"
+    },
+    {
+      "key": "items92.group.None",
+      "text": "Ungrouped"
+    },
+    {
+      "key": "items92.order.Name",
+      "text": "Name"
+    },
+    {
+      "key": "items92.order.Rank",
+      "text": "Rank"
+    },
+    {
+      "key": "items92.order.Enhancement",
+      "text": "Enhancement"
+    },
+    {
+      "key": "items92.order.Durability",
+      "text": "Durability"
+    },
+    {
+      "key": "items92.order.Quantity",
+      "text": "Quantity"
+    },
+    {
+      "key": "items92.order.Strength",
+      "text": "Strength"
+    },
+    {
+      "key": "items92.order.Intelligence",
+      "text": "Intelligence"
+    },
+    {
+      "key": "items92.order.Resistance",
+      "text": "Resistance"
+    },
+    {
+      "key": "items92.order.Agility",
+      "text": "Agility"
+    },
+    {
+      "key": "items92.ascending",
+      "text": "Ascending ↑"
+    },
+    {
+      "key": "items92.descending",
+      "text": "Descending ↓"
+    },
+    {
+      "key": "items92.equipmentCount",
+      "text": "{total} instances · {found} results"
+    },
+    {
+      "key": "items92.materialCount",
+      "text": "{total} owned types · {found} results"
+    },
+    {
+      "key": "items92.activeFilters",
+      "text": " +{count} active filters"
+    },
+    {
+      "key": "items92.empty",
+      "text": "Your stock is empty. Summons, missions and production add to this collection."
+    },
+    {
+      "key": "items92.noMatch",
+      "text": "No results match these filters. Clear filters to see your stock."
+    },
+    {
+      "key": "items92.select",
+      "text": "Select an item to see its summary."
+    },
+    {
+      "key": "items92.available",
+      "text": "Available"
+    },
+    {
+      "key": "items92.unavailable",
+      "text": "Unavailable"
+    },
+    {
+      "key": "items92.retained",
+      "text": "Held in the Memorial Hall · {hero}"
+    },
+    {
+      "key": "items92.owner",
+      "text": "{hero} · {slot}"
+    },
+    {
+      "key": "items92.bonded",
+      "text": "Bonded to {hero}"
+    },
+    {
+      "key": "items92.slot.MainHand",
+      "text": "Main hand"
+    },
+    {
+      "key": "items92.slot.OffHand",
+      "text": "Off hand"
+    },
+    {
+      "key": "items92.slot.StoredSecondary",
+      "text": "Stored weapon"
+    },
+    {
+      "key": "items92.slot.Armor",
+      "text": "Armor"
+    },
+    {
+      "key": "items92.slot.cargo",
+      "text": "Cargo"
+    },
+    {
+      "key": "items92.slot.consumable",
+      "text": "Consumable"
+    },
+    {
+      "key": "items92.slot.memorial",
+      "text": "Memorial Hall"
+    },
+    {
+      "key": "items92.state.0",
+      "text": "Broken"
+    },
+    {
+      "key": "items92.state.1",
+      "text": "Personal bond"
+    },
+    {
+      "key": "items92.state.2",
+      "text": "On mission"
+    },
+    {
+      "key": "items92.broken",
+      "text": "Broken"
+    },
+    {
+      "key": "items92.mission",
+      "text": "On mission"
+    },
+    {
+      "key": "items92.escrow",
+      "text": "Retained"
+    },
+    {
+      "key": "items92.personal",
+      "text": "Personal"
+    },
+    {
+      "key": "items92.blank",
+      "text": ""
+    },
+    {
+      "key": "items92.compact",
+      "text": "Compact list"
+    },
+    {
+      "key": "items92.size",
+      "text": "Icon size"
+    },
+    {
+      "key": "items92.size.0",
+      "text": "Small"
+    },
+    {
+      "key": "items92.size.1",
+      "text": "Medium"
+    },
+    {
+      "key": "items92.size.2",
+      "text": "Large"
+    },
+    {
+      "key": "items92.grouping",
+      "text": "Grouping"
+    },
+    {
+      "key": "items92.showLocation",
+      "text": "Show location"
+    },
+    {
+      "key": "items92.showState",
+      "text": "Show warnings"
+    },
+    {
+      "key": "items92.hideSummary",
+      "text": "Collapse side panel"
+    },
+    {
+      "key": "items92.on",
+      "text": "On"
+    },
+    {
+      "key": "items92.off",
+      "text": "Off"
+    },
+    {
+      "key": "items92.viewName",
+      "text": "Name this view"
+    },
+    {
+      "key": "items92.saveView",
+      "text": "Save view"
+    },
+    {
+      "key": "items92.viewSaved",
+      "text": "View saved for this tab."
+    },
+    {
+      "key": "items92.viewError",
+      "text": "Enter a name. Limit: 20 views per tab."
+    },
+    {
+      "key": "items92.delete",
+      "text": "Delete view"
+    },
+    {
+      "key": "items92.restore",
+      "text": "Restore default view"
+    },
+    {
+      "key": "items92.stock",
+      "text": "Stock: {count} units"
+    },
+    {
+      "key": "items92.potionStock",
+      "text": "Total: {total} doses · free: {free}"
+    },
+    {
+      "key": "items92.potion",
+      "text": "{effect} · potency {power} · duration {duration}s"
+    },
+    {
+      "key": "items92.cargo",
+      "text": "{small} small OR {medium} medium · {general} general items · protection {protection}%"
+    },
+    {
+      "key": "items92.bonuses",
+      "text": "STR {strength} · INT {intelligence}\nRES {resistance} · AGI {agility}"
+    },
+    {
+      "key": "items92.durability",
+      "text": "Durability {current}/{max} · rust {rust}% · edge {edge}%"
+    },
+    {
+      "key": "items92.details",
+      "text": "Full details"
+    },
+    {
+      "key": "items92.compare",
+      "text": "Compare / equip"
+    },
+    {
+      "key": "items92.hero",
+      "text": "View hero"
+    },
+    {
+      "key": "items92.unequip",
+      "text": "Unequip"
+    },
+    {
+      "key": "items92.maintain",
+      "text": "Maintenance"
+    },
+    {
+      "key": "items92.improve",
+      "text": "Enhancement"
+    },
+    {
+      "key": "items92.memorial",
+      "text": "Open Memorial Hall"
+    },
+    {
+      "key": "items92.prepare",
+      "text": "Prepare team · bags / consumables"
+    },
+    {
+      "key": "items92.craft",
+      "text": "Open crafting"
+    },
+    {
+      "key": "items92.craftBag",
+      "text": "Craft bag"
+    },
+    {
+      "key": "items92.alchemy",
+      "text": "Open alchemy"
+    },
+    {
+      "key": "items92.base",
+      "text": "View facilities"
+    },
+    {
+      "key": "items92.recipes",
+      "text": "Recipes / uses"
+    },
+    {
+      "key": "items92.future",
+      "text": "This material persists but has no consumption function yet. Keep it for future content."
+    },
+    {
+      "key": "items92.chooseHero",
+      "text": "Choose a team hero"
+    },
+    {
+      "key": "items92.chooseSlot",
+      "text": "Choose slot"
+    },
+    {
+      "key": "items92.comparison",
+      "text": "Compare before equipping"
+    },
+    {
+      "key": "items92.change",
+      "text": "Current: {old}\nCandidate: {next}"
+    },
+    {
+      "key": "items92.none",
+      "text": "None"
+    },
+    {
+      "key": "items92.conditional",
+      "text": "These deltas are actual attributes. Range, physical state and conditional effects below are not a power score."
+    },
+    {
+      "key": "items92.changed",
+      "text": "State changed. Review the comparison again before confirming."
+    },
+    {
+      "key": "items92.reach",
+      "text": "Base range: {value} m (before modifiers)"
+    },
+    {
+      "key": "items92.cancel",
+      "text": "Cancel"
+    },
+    {
+      "key": "items92.confirm",
+      "text": "Confirm"
+    },
+    {
+      "key": "items92.bagRecipe",
+      "text": "Waist bag · {gold} gold + the ingredients below."
+    },
+    {
+      "key": "items92.lowRecipe",
+      "text": "Low Advancement Stone: 1 Wind + 1 Fire + 1 Water."
+    },
+    {
+      "key": "items92.intermediateRecipe",
+      "text": "Intermediate Evolution Stone: 1 Low Advancement Stone + 1 Basic Spirit Stone."
+    },
+    {
+      "key": "items92.ingredient",
+      "text": "{name}: {have}/{need} · missing {missing}"
+    },
+    {
+      "key": "items92.advancement",
+      "text": "View Advancement Hall"
+    },
+    {
+      "key": "items92.advancementHint",
+      "text": "Select the Advancement Hall in the base for stone synthesis or advancement. No resources were consumed."
+    },
+    {
+      "key": "items92.baseHint",
+      "text": "Select a facility to inspect uses for this resource. No resources were consumed."
+    },
+    {
+      "key": "items92.configurableEquipment",
+      "text": "Crafting: primary or secondary material in configurable projects. Quantity and suitability depend on the project; check the preview before confirming."
+    },
+    {
+      "key": "items92.configurableAlchemy",
+      "text": "Alchemy: primary material (2) or catalyst (1). Formula and quality depend on your selection; check the laboratory preview."
+    },
+    {
+      "key": "items92.origins",
+      "text": "Origin recorded in stock: {value}"
+    },
+    {
+      "key": "items92.readOnlyRecipes",
+      "text": "This view does not craft, equip or consume resources."
+    },
+    {
+      "key": "items92.material.Leather",
+      "text": "Leather for cargo and equipment projects; identity and rank are fixed."
+    },
+    {
+      "key": "items92.material.IronOre",
+      "text": "Base metal for weapon and armor projects."
+    },
+    {
+      "key": "items92.material.ArcaneFiber",
+      "text": "Arcane fiber selectable for equipment and infusions."
+    },
+    {
+      "key": "items92.material.EtherCrystal",
+      "text": "Crystal for equipment composition and alchemy formulas."
+    },
+    {
+      "key": "items92.material.MonsterCore",
+      "text": "Core recorded in stock, usable in existing projects."
+    },
+    {
+      "key": "items92.material.Wood",
+      "text": "Common F-rank wood; a waist bag component."
+    },
+    {
+      "key": "items92.material.RawMeat",
+      "text": "Collected meat; may be cooked through existing food rules."
+    },
+    {
+      "key": "items92.material.LowWindAttributeStone",
+      "text": "D− Wind elemental stone; an ingredient in low-grade advancement."
+    },
+    {
+      "key": "items92.material.LowFireAttributeStone",
+      "text": "D− Fire elemental stone; an ingredient in low-grade advancement."
+    },
+    {
+      "key": "items92.material.LowWaterAttributeStone",
+      "text": "D− Water elemental stone; an ingredient in low-grade advancement."
+    },
+    {
+      "key": "items92.material.LowEarthAttributeStone",
+      "text": "Earth elemental stone; uses follow projects and advancement rules."
+    },
+    {
+      "key": "items92.material.TemperedSteel",
+      "text": "Distinct steel, not a different rank of iron ore."
+    },
+    {
+      "key": "items92.material.MoonSilver",
+      "text": "Special silver for projects; not an alternate rank of the same ore."
+    },
+    {
+      "key": "items92.material.LifeTreeWood",
+      "text": "Rare Life Tree Wood, distinct from common wood."
+    },
+    {
+      "key": "items92.material.DragonScale",
+      "text": "Rare scale with recorded origin; ingredient in existing projects."
+    },
+    {
+      "key": "items92.material.StarMetal",
+      "text": "Rare metal with a fixed identity and rank."
+    },
+    {
+      "key": "items92.material.AdvancementStoneLow",
+      "text": "Low-star advancement catalyst and ingredient in intermediate evolution."
+    },
+    {
+      "key": "items92.material.AdvancementStoneMid",
+      "text": "Intermediate advancement catalyst; consult the grade requested by the hero."
+    },
+    {
+      "key": "items92.material.AdvancementStoneHigh",
+      "text": "High advancement catalyst; consult the hero's requirements."
+    },
+    {
+      "key": "items92.material.SpiritStoneBasic",
+      "text": "Material produced by the Conversion Chamber; combines with the basic Advancement Stone."
+    },
+    {
+      "key": "items92.material.EvolutionStoneIntermediate",
+      "text": "Catalyst for ★2 → ★3 advancement in current progression rules."
+    },
+    {
+      "key": "items92.material.AdventStone",
+      "text": "No consumption use yet; persists in inventory for future content."
+    },
+    {
+      "key": "items92.material.UncutJewel",
+      "text": "Distinct uncut jewel, usable in projects accepting this material."
+    }
+  ]
+}

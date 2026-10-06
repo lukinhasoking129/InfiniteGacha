@@ -1,0 +1,6 @@
+{
+  "checks": 1423,
+  "scope": "JSON/metadata/source invariants only; not compilation, native UI or performance",
+  "status": "PASS",
+  "timestamp": "2026-10-06T21:34:04.0828549Z"
+}

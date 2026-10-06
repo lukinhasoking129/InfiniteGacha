@@ -86,6 +86,12 @@ public static class V070PlayModeChecks
         HeroPreviewPanel.Instance.Show(save.heroes[5]); yield return null;
         Check(!ButtonNamed("SheetWeapon").interactable, "Free hero can equip from sheet");
         HeroPreviewPanel.Instance.Hide(); ui.NavigationUI.Show(NexusPage.Equipment); yield return null;
+        if(ui.NavigationUI.ItemCollection!=null)
+        {
+            var modern=V092InventoryRegression.Families(ui.NavigationUI.ItemCollection,save,Check);
+            while(modern.MoveNext())yield return modern.Current;
+            yield break;
+        }
         Check(!ButtonNamed("TypeFilter").interactable, "Subtype enabled without category");
         Click(ButtonNamed("CategoryFilter"), 0); yield return null;
         Check(ButtonNamed("TypeFilter").interactable && ButtonNamed("TypeFilter").GetComponentInChildren<Text>().text.Contains("SUBTIPO"), "Subtype hidden/unclear");

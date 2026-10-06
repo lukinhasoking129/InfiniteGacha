@@ -1,0 +1,639 @@
+{
+  "schemaVersion": 1,
+  "locale": "pt-BR",
+  "entries": [
+    {
+      "key": "items92.carrier",
+      "text": "{hero}: {count} dose(s) · {team}"
+    },
+    {
+      "key": "items92.noTeam",
+      "text": "Sem equipe"
+    },
+    { "key": "items92.rangeChange", "text": "Alcance de preparação: {before} → {after} m (antes do terreno)" },
+    {
+      "key": "items92.equipment",
+      "text": "Equipamentos"
+    },
+    {
+      "key": "items92.materials",
+      "text": "Materiais"
+    },
+    {
+      "key": "items92.summary",
+      "text": "Resumo"
+    },
+    {
+      "key": "items92.search",
+      "text": "Buscar por nome ou herói…"
+    },
+    {
+      "key": "items92.filters",
+      "text": "Filtros"
+    },
+    {
+      "key": "items92.sort",
+      "text": "Ordenar"
+    },
+    {
+      "key": "items92.view",
+      "text": "Visualização"
+    },
+    {
+      "key": "items92.actions",
+      "text": "Ações"
+    },
+    {
+      "key": "items92.clear",
+      "text": "Limpar filtros"
+    },
+    {
+      "key": "items92.all",
+      "text": "Todos"
+    },
+    {
+      "key": "items92.close",
+      "text": "Fechar"
+    },
+    {
+      "key": "items92.category",
+      "text": "Categoria"
+    },
+    {
+      "key": "items92.rankLabel",
+      "text": "Rank"
+    },
+    {
+      "key": "items92.rank",
+      "text": "Rank {value}"
+    },
+    {
+      "key": "items92.unranked",
+      "text": "Sem rank"
+    },
+    {
+      "key": "items92.type",
+      "text": "Tipo"
+    },
+    {
+      "key": "items92.use",
+      "text": "Uso"
+    },
+    {
+      "key": "items92.weaponFamily",
+      "text": "Família de arma"
+    },
+    {
+      "key": "items92.armorFamily",
+      "text": "Família de armadura"
+    },
+    {
+      "key": "items92.availability",
+      "text": "Disponibilidade"
+    },
+    {
+      "key": "items92.ownerLabel",
+      "text": "Herói"
+    },
+    {
+      "key": "items92.teamLabel",
+      "text": "Equipe"
+    },
+    {
+      "key": "items92.team",
+      "text": "Equipe {number}"
+    },
+    {
+      "key": "items92.condition",
+      "text": "Condição"
+    },
+    {
+      "key": "items92.effects",
+      "text": "Efeito"
+    },
+    {
+      "key": "items92.scope.All",
+      "text": "Todos"
+    },
+    {
+      "key": "items92.scope.Available",
+      "text": "Disponíveis"
+    },
+    {
+      "key": "items92.scope.Equipped",
+      "text": "Equipados"
+    },
+    {
+      "key": "items92.scope.Retained",
+      "text": "Retidos"
+    },
+    {
+      "key": "items92.category.Weapon",
+      "text": "Armas"
+    },
+    {
+      "key": "items92.category.Armor",
+      "text": "Armaduras"
+    },
+    {
+      "key": "items92.category.Cargo",
+      "text": "Bolsas e carga"
+    },
+    {
+      "key": "items92.category.Consumable",
+      "text": "Consumíveis"
+    },
+    {
+      "key": "items92.category.Material",
+      "text": "Materiais"
+    },
+    {
+      "key": "items92.group.Category",
+      "text": "Categoria"
+    },
+    {
+      "key": "items92.group.Rank",
+      "text": "Rank"
+    },
+    {
+      "key": "items92.group.Availability",
+      "text": "Disponibilidade"
+    },
+    {
+      "key": "items92.group.None",
+      "text": "Sem agrupamento"
+    },
+    {
+      "key": "items92.order.Name",
+      "text": "Nome"
+    },
+    {
+      "key": "items92.order.Rank",
+      "text": "Rank"
+    },
+    {
+      "key": "items92.order.Enhancement",
+      "text": "Melhoria"
+    },
+    {
+      "key": "items92.order.Durability",
+      "text": "Durabilidade"
+    },
+    {
+      "key": "items92.order.Quantity",
+      "text": "Quantidade"
+    },
+    {
+      "key": "items92.order.Strength",
+      "text": "Força"
+    },
+    {
+      "key": "items92.order.Intelligence",
+      "text": "Inteligência"
+    },
+    {
+      "key": "items92.order.Resistance",
+      "text": "Resistência"
+    },
+    {
+      "key": "items92.order.Agility",
+      "text": "Agilidade"
+    },
+    {
+      "key": "items92.ascending",
+      "text": "Crescente ↑"
+    },
+    {
+      "key": "items92.descending",
+      "text": "Decrescente ↓"
+    },
+    {
+      "key": "items92.equipmentCount",
+      "text": "{total} instâncias · {found} resultados"
+    },
+    {
+      "key": "items92.materialCount",
+      "text": "{total} tipos possuídos · {found} resultados"
+    },
+    {
+      "key": "items92.activeFilters",
+      "text": "+{count} filtros ativos"
+    },
+    {
+      "key": "items92.empty",
+      "text": "Seu estoque está vazio. Invocações, missões e produção abastecem esta coleção."
+    },
+    {
+      "key": "items92.noMatch",
+      "text": "Nenhum resultado com estes filtros. Use Limpar filtros para rever o estoque."
+    },
+    {
+      "key": "items92.select",
+      "text": "Selecione um item para consultar seu resumo."
+    },
+    {
+      "key": "items92.available",
+      "text": "Disponível"
+    },
+    {
+      "key": "items92.unavailable",
+      "text": "Indisponível"
+    },
+    {
+      "key": "items92.retained",
+      "text": "Retido no Salão de Memórias · {hero}"
+    },
+    {
+      "key": "items92.owner",
+      "text": "{hero} · {slot}"
+    },
+    {
+      "key": "items92.bonded",
+      "text": "Pessoal de {hero}"
+    },
+    {
+      "key": "items92.slot.MainHand",
+      "text": "Principal"
+    },
+    {
+      "key": "items92.slot.OffHand",
+      "text": "Secundária"
+    },
+    {
+      "key": "items92.slot.StoredSecondary",
+      "text": "Arma guardada"
+    },
+    {
+      "key": "items92.slot.Armor",
+      "text": "Armadura"
+    },
+    {
+      "key": "items92.slot.cargo",
+      "text": "Carga"
+    },
+    {
+      "key": "items92.slot.consumable",
+      "text": "Consumível"
+    },
+    {
+      "key": "items92.slot.memorial",
+      "text": "Salão de Memórias"
+    },
+    {
+      "key": "items92.state.0",
+      "text": "Quebrado"
+    },
+    {
+      "key": "items92.state.1",
+      "text": "Vínculo pessoal"
+    },
+    {
+      "key": "items92.state.2",
+      "text": "Em missão"
+    },
+    {
+      "key": "items92.broken",
+      "text": "Quebrado"
+    },
+    {
+      "key": "items92.mission",
+      "text": "Em missão"
+    },
+    {
+      "key": "items92.escrow",
+      "text": "Retido"
+    },
+    {
+      "key": "items92.personal",
+      "text": "Pessoal"
+    },
+    {
+      "key": "items92.blank",
+      "text": ""
+    },
+    {
+      "key": "items92.compact",
+      "text": "Lista compacta"
+    },
+    {
+      "key": "items92.size",
+      "text": "Tamanho dos ícones"
+    },
+    {
+      "key": "items92.size.0",
+      "text": "Pequeno"
+    },
+    {
+      "key": "items92.size.1",
+      "text": "Médio"
+    },
+    {
+      "key": "items92.size.2",
+      "text": "Grande"
+    },
+    {
+      "key": "items92.grouping",
+      "text": "Agrupamento"
+    },
+    {
+      "key": "items92.showLocation",
+      "text": "Exibir localização"
+    },
+    {
+      "key": "items92.showState",
+      "text": "Exibir avisos"
+    },
+    {
+      "key": "items92.hideSummary",
+      "text": "Recolher painel lateral"
+    },
+    {
+      "key": "items92.on",
+      "text": "Sim"
+    },
+    {
+      "key": "items92.off",
+      "text": "Não"
+    },
+    {
+      "key": "items92.viewName",
+      "text": "Nome desta visualização"
+    },
+    {
+      "key": "items92.saveView",
+      "text": "Salvar visualização"
+    },
+    {
+      "key": "items92.viewSaved",
+      "text": "Visualização salva nesta aba."
+    },
+    {
+      "key": "items92.viewError",
+      "text": "Informe um nome. Limite: 20 visualizações por aba."
+    },
+    {
+      "key": "items92.delete",
+      "text": "Excluir visualização"
+    },
+    {
+      "key": "items92.restore",
+      "text": "Restaurar visualização padrão"
+    },
+    {
+      "key": "items92.stock",
+      "text": "Estoque: {count} unidades"
+    },
+    {
+      "key": "items92.potionStock",
+      "text": "Total: {total} doses · livres: {free}"
+    },
+    {
+      "key": "items92.potion",
+      "text": "{effect} · potência {power} · duração {duration}s"
+    },
+    {
+      "key": "items92.cargo",
+      "text": "{small} pequenos OU {medium} médio · {general} itens gerais · proteção {protection}%"
+    },
+    {
+      "key": "items92.bonuses",
+      "text": "FOR {strength} · INT {intelligence}\nRES {resistance} · AGI {agility}"
+    },
+    {
+      "key": "items92.durability",
+      "text": "Durabilidade {current}/{max} · ferrugem {rust}% · fio {edge}%"
+    },
+    {
+      "key": "items92.details",
+      "text": "Detalhes completos"
+    },
+    {
+      "key": "items92.compare",
+      "text": "Comparar / equipar"
+    },
+    {
+      "key": "items92.hero",
+      "text": "Ver herói"
+    },
+    {
+      "key": "items92.unequip",
+      "text": "Desequipar"
+    },
+    {
+      "key": "items92.maintain",
+      "text": "Manutenção"
+    },
+    {
+      "key": "items92.improve",
+      "text": "Melhoria"
+    },
+    {
+      "key": "items92.memorial",
+      "text": "Abrir Salão de Memórias"
+    },
+    {
+      "key": "items92.prepare",
+      "text": "Preparar equipe · bolsas / consumíveis"
+    },
+    {
+      "key": "items92.craft",
+      "text": "Abrir fabricação"
+    },
+    {
+      "key": "items92.craftBag",
+      "text": "Costurar bolsa"
+    },
+    {
+      "key": "items92.alchemy",
+      "text": "Abrir alquimia"
+    },
+    {
+      "key": "items92.base",
+      "text": "Ver instalações"
+    },
+    {
+      "key": "items92.recipes",
+      "text": "Receitas / usos"
+    },
+    {
+      "key": "items92.future",
+      "text": "Este material é persistente, mas ainda não tem função de consumo. Guarde-o para conteúdo futuro."
+    },
+    {
+      "key": "items92.chooseHero",
+      "text": "Escolher herói da equipe"
+    },
+    {
+      "key": "items92.chooseSlot",
+      "text": "Escolher slot"
+    },
+    {
+      "key": "items92.comparison",
+      "text": "Comparação antes de equipar"
+    },
+    {
+      "key": "items92.change",
+      "text": "Atual: {old}\nCandidato: {next}"
+    },
+    {
+      "key": "items92.none",
+      "text": "Nenhum"
+    },
+    {
+      "key": "items92.conditional",
+      "text": "Os deltas acima são atributos reais. Alcance, estado físico e efeitos condicionais abaixo não equivalem a um índice de poder."
+    },
+    {
+      "key": "items92.changed",
+      "text": "O estado mudou. Revise a comparação novamente antes de confirmar."
+    },
+    {
+      "key": "items92.reach",
+      "text": "Alcance base: {value} m (antes de modificadores)"
+    },
+    {
+      "key": "items92.cancel",
+      "text": "Cancelar"
+    },
+    {
+      "key": "items92.confirm",
+      "text": "Confirmar"
+    },
+    {
+      "key": "items92.bagRecipe",
+      "text": "Bolsa de cintura · {gold} ouro + os ingredientes abaixo."
+    },
+    {
+      "key": "items92.lowRecipe",
+      "text": "Pedra de Avanço de Grau Baixo: 1 Vento + 1 Fogo + 1 Água."
+    },
+    {
+      "key": "items92.intermediateRecipe",
+      "text": "Pedra de Evolução Intermediária: 1 Pedra de Avanço de Grau Baixo + 1 Pedra do Espírito básica."
+    },
+    {
+      "key": "items92.ingredient",
+      "text": "{name}: {have}/{need} · faltam {missing}"
+    },
+    {
+      "key": "items92.advancement",
+      "text": "Ver Salão do Avanço"
+    },
+    {
+      "key": "items92.advancementHint",
+      "text": "Selecione o Salão do Avanço na base para consultar síntese de pedras ou avanço. Nenhum recurso foi consumido."
+    },
+    {
+      "key": "items92.baseHint",
+      "text": "Selecione a instalação para consultar os usos deste recurso. Nenhum recurso foi consumido."
+    },
+    {
+      "key": "items92.configurableEquipment",
+      "text": "Fabricação: material principal ou secundário em projetos configuráveis. Quantidade e adequação dependem do projeto; confira a prévia antes de confirmar."
+    },
+    {
+      "key": "items92.configurableAlchemy",
+      "text": "Alquimia: material principal (2) ou catalisador (1). A fórmula e a qualidade dependem da escolha; confira a prévia no laboratório."
+    },
+    {
+      "key": "items92.origins",
+      "text": "Origem registrada no estoque: {value}"
+    },
+    {
+      "key": "items92.readOnlyRecipes",
+      "text": "Esta consulta não fabrica, não equipa e não consome recursos."
+    },
+    {
+      "key": "items92.material.Leather",
+      "text": "Couro para carga e projetos de equipamento; sua identidade e rank são fixos."
+    },
+    {
+      "key": "items92.material.IronOre",
+      "text": "Metal de base para projetos de arma e armadura."
+    },
+    {
+      "key": "items92.material.ArcaneFiber",
+      "text": "Fibra de uso arcano, selecionável em equipamento e infusão."
+    },
+    {
+      "key": "items92.material.EtherCrystal",
+      "text": "Cristal para composição de equipamentos e fórmulas de alquimia."
+    },
+    {
+      "key": "items92.material.MonsterCore",
+      "text": "Núcleo obtido e registrado no estoque, utilizável nos projetos existentes."
+    },
+    {
+      "key": "items92.material.Wood",
+      "text": "Madeira comum de rank F; componente da bolsa de cintura."
+    },
+    {
+      "key": "items92.material.RawMeat",
+      "text": "Carne coletada; pode ser cozinhada pelas regras atuais de alimentação."
+    },
+    {
+      "key": "items92.material.LowWindAttributeStone",
+      "text": "Pedra elemental de Vento D−; ingrediente do avanço de grau baixo."
+    },
+    {
+      "key": "items92.material.LowFireAttributeStone",
+      "text": "Pedra elemental de Fogo D−; ingrediente do avanço de grau baixo."
+    },
+    {
+      "key": "items92.material.LowWaterAttributeStone",
+      "text": "Pedra elemental de Água D−; ingrediente do avanço de grau baixo."
+    },
+    {
+      "key": "items92.material.LowEarthAttributeStone",
+      "text": "Pedra elemental de Terra; usos seguem o projeto e as regras de avanço."
+    },
+    {
+      "key": "items92.material.TemperedSteel",
+      "text": "Aço de identidade própria, diferente do minério de ferro."
+    },
+    {
+      "key": "items92.material.MoonSilver",
+      "text": "Prata especial para projetos; não é um rank alternativo do mesmo minério."
+    },
+    {
+      "key": "items92.material.LifeTreeWood",
+      "text": "Madeira rara da Árvore da Vida, distinta da madeira comum."
+    },
+    {
+      "key": "items92.material.DragonScale",
+      "text": "Escama rara de origem registrada; ingrediente de projetos existentes."
+    },
+    {
+      "key": "items92.material.StarMetal",
+      "text": "Metal raro com identidade e rank fixos."
+    },
+    {
+      "key": "items92.material.AdvancementStoneLow",
+      "text": "Catalisador de avanço de estrelas baixas e ingrediente da evolução intermediária."
+    },
+    {
+      "key": "items92.material.AdvancementStoneMid",
+      "text": "Catalisador de avanço intermediário; consulte o grau solicitado pelo herói."
+    },
+    {
+      "key": "items92.material.AdvancementStoneHigh",
+      "text": "Catalisador de avanço elevado; consulte os requisitos do herói."
+    },
+    {
+      "key": "items92.material.SpiritStoneBasic",
+      "text": "Material produzido pela Câmara de Conversão; combina com a Pedra de Avanço básica."
+    },
+    {
+      "key": "items92.material.EvolutionStoneIntermediate",
+      "text": "Catalisador do avanço ★2 → ★3 nas regras de progressão atuais."
+    },
+    {
+      "key": "items92.material.AdventStone",
+      "text": "Sem uso de consumo por enquanto; permanece no inventário para conteúdo futuro."
+    },
+    {
+      "key": "items92.material.UncutJewel",
+      "text": "Joia bruta distinta, consultável nos projetos que aceitam este material."
+    }
+  ]
+}

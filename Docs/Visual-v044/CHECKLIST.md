@@ -682,3 +682,16 @@ tela azul. Goldens/replays/save são tratados pelas regras versionadas.
 - [pendente] Teste nativo parou antes do método pelo guard 80% (78% → 81%);
   não repetir. Capturas/build/suíte inteira pendentes. Ver ../0.91.2/CHECKLIST.md.
 - [pendente] Android/iOS [não validado em dispositivo]; sem aceite artístico novo.
+
+## Adendo v0.92.0 — REMAKE 02 / Itens
+
+- [validado] Checkpoint/branch, 1.423 checks estáticos, metadados e chaves PT/EN;
+  save pessoal/backup/DOCX/golden preservados por SHA-256. Sem arte protegida editada.
+- [parcial] Coleção reciclada Equipamentos/Materiais, filtros diretos, localização
+  real, comparação em cópia, receitas/usos e preferências por aba integrados.
+- [parcial] Ícones originais por família/tipo; não são arte individual de todo
+  equipamento. Traduções EN aguardam revisão. Preparado recorte/CanvasRenderer.
+- [pendente] Compilação bloqueada antes de iniciar pelo guard de memória; dono
+  aceitou parcial. Suíte nativa/golden/build/capturas/performance não executados.
+- [pendente] Aceite visual e Android/iOS [não validado em dispositivo]. Estado
+  detalhado: ../0.92.0/CHECKLIST.md. Não declarar o remake finalizado.

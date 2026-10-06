@@ -31,6 +31,7 @@ public sealed partial class NexusNavigationUI
     }
     void ShowItemsSection(bool materials)
     {
+        if(itemCollection!=null){itemCollection.SetMaterials(materials);return;}
         showingMaterials = materials;
         materialInventoryBody.SetActive(materials);
         foreach (var control in new GameObject[] { equipmentCategoryButton.gameObject, equipmentTypeButton.gameObject,
@@ -44,6 +45,7 @@ public sealed partial class NexusNavigationUI
     }
     void RefreshMaterialInventory()
     {
+        if(itemCollection!=null){itemCollection.RefreshData();return;}
         var save = GameSaveService.Current;
         var all = MaterialInventoryProjection.All(save);
         var rows = all.FindAll(r => MaterialInventoryProjection.Matches(r, materialTypeFilter, materialRankFilter, materialUseFilter));

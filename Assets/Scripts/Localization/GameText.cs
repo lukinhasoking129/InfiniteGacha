@@ -256,6 +256,14 @@ public static class GameText
             if (extra.entries != null) entries.AddRange(extra.entries);
             document.entries = entries.ToArray();
         }
+        TextAsset itemRemake = Resources.Load<TextAsset>("Localization/ItemInventoryRemake/" + requestedLocale);
+        if (document != null && itemRemake != null)
+        {
+            var extra = JsonUtility.FromJson<StringTableDocument>(itemRemake.text);
+            var entries = new List<StringTableEntry>(document.entries);
+            if (extra.entries != null) entries.AddRange(extra.entries);
+            document.entries = entries.ToArray();
+        }
         return document;
     }
 
