@@ -3,11 +3,14 @@
 - [validado] Diagnóstico: o ciclo usava 56 armas específicas e 22 armaduras específicas.
 - [validado] Checkpoint `checkpoint-pre-v0880-equipment-family-filter` e branch `feat/equipment-family-filter`; alterações preexistentes preservadas.
 - [validado] Linha de base: GachaDomainChecks passou antes da alteração (ver HostChecks).
-- [parcial] Ciclo por 11 WeaponFamily e 11 ArmorFamily + TODOS. Tipos/IDs específicos preservados.
+- [validado] Ciclo por 11 WeaponFamily e 11 ArmorFamily + TODOS. Tipos/IDs específicos preservados; 2.076 checks de domínio e 148 de PlayMode sem GPU.
 - [parcial] Rótulos PT-BR/EN; tradução inglesa aguardando revisão humana.
-- [pendente] Testes novos de domínio/PlayMode e capturas reais do filtro.
-- [pendente] Suíte headless existente, golden/replays P02, P21 e build Windows.
+- [validado] Reteste gráfico PASS 323; 16 capturas reais, todas as famílias de armas, variações da mesma família, armadura e detalhes específicos.
+- [validado] Golden/replays P02 idênticos; P21 57.552 checks, hash determinístico inalterado; Windows 0 erros/avisos no BuildReport.
+- [validado] 82 métodos headless existentes/novos aprovados; nenhuma falha de regras. Histórico da tentativa gráfica inicial preservado em HostChecks.
+- [validado] Save, backup pessoais e baseline golden com SHA256 idêntico ao início; nenhum reset/migração de formato.
 - [pendente] Android/iOS [não validado em dispositivo]. Não reativada a suíte gráfica global; apenas capturas deste pedido.
+- [pendente] Playtest manual prolongado do executável e certificação de desempenho/dispositivos; sem contadores novos ou alegação de FPS.
 
 ## Testar em 5 passos
 

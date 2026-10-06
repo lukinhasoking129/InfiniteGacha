@@ -595,3 +595,15 @@ tela azul. Goldens/replays/save são tratados pelas regras versionadas.
   nem sessão manual longa do player. Não altera arte protegida.
 - [pendente] Aparelhos Android/iOS, FPS/GC/GPU da tela e revisão humana EN.
   Não retomada a suíte gráfica global suspensa pelo dono.
+
+## Adendo v0.88.0 — filtros de família em Itens
+
+- [validado] 56 armas agrupadas em 11 WeaponFamily; 22 armaduras em 11 ArmorFamily;
+  variantes específicas continuam na lista/detalhes. Taxonomia e arte preservadas.
+- [validado] Domínio 2.076, PlayMode sem GPU 148, gráfico 323; 16 capturas reais
+  dos filtros/detalhes, 1280×720, 1920×1080 e 2556×1179. Ver ../0.88.0/REVIEW.html.
+- [validado] 82 métodos headless, P02/replays e P21 idênticos; Windows 0 erros/
+  avisos no BuildReport; saves pessoais com hashes preservados.
+- [parcial] Somente este recorte foi renderizado, não a suíte gráfica global.
+  EN aguarda revisão humana; Android/iOS [não validado em dispositivo].
+- [pendente] FPS/soak/player manual prolongado e aceite artístico geral.

@@ -16,8 +16,14 @@
 
 ## Validação e limites
 
-Resultados atuais em `Docs/0.88.0/CHECKLIST.md` e HostChecks. Runner:
+Domínio PASS 2.076, PlayMode sem GPU PASS 148, gráfico PASS 323 / 16 capturas.
+82 métodos headless aprovados, incluindo 505 checks principais, P02/replays
+idênticos, P21 PASS 57.552 com hash determinístico igual à v0.87.0.
+Windows Succeeded, 0 erros / 0 avisos no BuildReport. Save/backup preservados.
+Evidências finais em `Docs/0.88.0/CHECKLIST.md`, `TESTES.md` e HostChecks. Runner:
 `Tools/ValidateEquipmentFamilies.ps1 -FullSuite -CaptureUI -BuildWindows`.
-Não tratar testes preparados como executados. Capturas delimitadas a Itens;
+Uma tentativa gráfica inicial falhou por scroll incorreto da fixture ao clicar
+Katana fora do viewport; reteste corrigido aprovado, histórico preservado.
+Capturas delimitadas a Itens;
 regressão gráfica global permanece suspensa. Android/iOS [não validado em dispositivo].
 EN requer revisão humana. Nenhum caminho de arte protegido editado.

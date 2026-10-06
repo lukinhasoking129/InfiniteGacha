@@ -84,6 +84,10 @@ public static partial class V088PlayModeChecks
                     foreach (var weapon in new[] { HeroWeapon.Katana, HeroWeapon.ShortSword, HeroWeapon.Wakizashi })
                         Check(GameObject.Find("InventoryEquipment_family88_" + weapon) != null, "Sword variant absent from real list");
                     Capture(ui, "Sword", 1280, 720); Capture(ui, "Sword", 2556, 1179);
+                    var swordScroll = GameObject.Find("EquipmentRows").GetComponent<ScrollRect>();
+                    Canvas.ForceUpdateCanvases(); swordScroll.verticalNormalizedPosition = .4f;
+                    Capture(ui, "SwordVariants", 1920, 1080);
+                    swordScroll.verticalNormalizedPosition = 1;
                 }
                 if (category == 2 && subtype == (int)ArmorFamily.Leather) Capture(ui, "ArmorLeather", 1920, 1080);
             }

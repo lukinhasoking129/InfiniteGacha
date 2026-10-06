@@ -12,4 +12,5 @@ SHA256 dos arquivos pessoais antes dos testes (05/10/2026):
 
 Fixtures e saves gravados pelos testes usam o store isolado de validação.
 Filtro não é persistido: nada precisa migrar e os enums dos itens não mudam.
-Conferência final dos hashes ainda pendente.
+Conferência final em 05/10/2026: os três hashes permanecem idênticos após a
+suíte headless e captura gráfica aprovada. Save e backup pessoais não gravados.
