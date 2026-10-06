@@ -21,6 +21,9 @@ public static class V0911PlayModeChecks
         float offset=view.CollectionScroll.content.anchoredPosition.y;
         foreach(var card in cards)
         {
+            check(card.GetComponent<CanvasRenderer>()!=null,"Pooled hero missing CanvasRenderer");
+            var classMark=card.GetComponentInChildren<RosterMedallionGraphic>();
+            check(classMark!=null && classMark.GetComponent<CanvasRenderer>()!=null,"Medallion missing CanvasRenderer");
             var rect=(RectTransform)card.transform;
             float top=-rect.anchoredPosition.y;
             if(Mathf.Abs(top-y)>1 || offset>1)continue;

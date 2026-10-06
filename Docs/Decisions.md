@@ -1914,3 +1914,23 @@ Estas entradas são **proposta — aguardando aprovação do dono**; não consti
   5aa9fcb. Unity foi abortado pelo guard (79%→81%), somente o processo lançado
   pelo runner. Sem retry nativo ou elevação de limites. Checks leves do código
   real não substituem PlayMode, captura, migração via JsonUtility ou build.
+
+## 06/10/2026 — renderer obrigatório / hotfix v0.91.2
+
+- **Causa:** moldura e medalhão novos omitiram RequireComponent(CanvasRenderer).
+  PooledHero era criado com RectTransform apenas. uGUI Graphic exige somente
+  RectTransform; recuperação preguiçosa usa ReferenceEquals, não detectando
+  Unity fake null. RectMask2D chama o renderer ausente. Erro de dependência da
+  v0.91.1, não de shader; registrar regressão sem mascarar como polimento visual.
+- **Correção:** declarar a dependência nas classes concretas; auditar todas as
+  sete subclasses de produção e corrigir também NexusIslandGraphic. Descartado
+  adicionar renderer a todos os nós de layout ou fazer reparo/varredura por quadro.
+  Não editar PackageCache nem paths artísticos protegidos.
+- **Teste:** reprodução Editor-only do componente sem dependência; auditoria
+  nativa de sete tipos; PlayMode em cena vazia com cartas reais e 400 reciclagens
+  sob máscara. Assertions de renderer também no runner existente da coleção.
+- **Limite:** compilação gerenciada/checagens leves aprovadas; native runner
+  interrompido antes dos testes a 81% de commit. Não repetir, elevar 80% ou matar
+  apps do dono. Suíte completa/build/captura continuam pendentes; save 46 intacto.
+- **Sessão antiga:** parar/reiniciar Play Mode para recriar gráficos; a nova
+  dependência não é garantia de reparo de instâncias já criadas antes do hotfix.

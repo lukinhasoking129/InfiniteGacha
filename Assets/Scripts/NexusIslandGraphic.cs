@@ -2,6 +2,7 @@ using UnityEngine;
 using UnityEngine.UI;
 
 /// <summary>Lightweight dodecagonal Nexus island with a visible construction grid.</summary>
+[RequireComponent(typeof(CanvasRenderer))]
 public sealed class NexusIslandGraphic : MaskableGraphic
 {
     protected override void OnPopulateMesh(VertexHelper vh)

@@ -2,6 +2,7 @@ using UnityEngine;
 using UnityEngine.UI;
 
 // Original code-native class marks. Shared UI material; no textures or imported symbols.
+[RequireComponent(typeof(CanvasRenderer))]
 public sealed class RosterMedallionGraphic : MaskableGraphic
 {
     string code="N";

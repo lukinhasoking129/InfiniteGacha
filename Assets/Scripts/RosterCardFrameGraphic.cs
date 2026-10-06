@@ -2,6 +2,7 @@ using UnityEngine;
 using UnityEngine.UI;
 
 // Original, restrained metallic frame. No change to ceremonial cards elsewhere.
+[RequireComponent(typeof(CanvasRenderer))]
 public sealed class RosterCardFrameGraphic : MaskableGraphic
 {
     bool selected;

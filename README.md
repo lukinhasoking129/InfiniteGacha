@@ -1,4 +1,12 @@
-# Pick Me Up Infinite Gacha — v0.91.1
+# Pick Me Up Infinite Gacha — v0.91.2
+
+v0.91.2 corrige a dependência CanvasRenderer ausente das novas molduras e
+medalhões, que causava MissingComponentException em PooledHero no recorte.
+Auditoria aplica a mesma correção ao gráfico legado da ilha. Save 46, retratos
+e gameplay preservados. **Validação parcial:** compilação gerenciada aprovada;
+teste nativo sem GPU interrompido antes de executar pelo guarda de memória.
+Pare/reinicie o Play Mode após recompilar. Estado: `Docs/0.91.2/CHECKLIST.md`;
+cinco passos: `Docs/0.91.2/TESTAR.md`. Não há build/captura novos certificados.
 
 v0.91.1 revisa a hierarquia da coleção: espaço prioritário para as cartas,
 resumo lateral recolhível, controles compactos, medalhões originais sem letras

@@ -671,3 +671,14 @@ tela azul. Goldens/replays/save são tratados pelas regras versionadas.
   Sem novo retry ou aumento do guard; somente o processo de QA foi parado.
 - [pendente] Arte dos retratos por responsável protegido, benchmarks de UI/GC/
   player e dispositivos. Estado completo: ../0.91.1/CHECKLIST.md.
+
+## Adendo v0.91.2 — CanvasRenderer das cartas
+
+- [validado] Dependência explícita nas molduras/medalhões e ilha legada;
+  diagnóstico do recorte confirmado na fonte uGUI. Sem arte protegida editada.
+- [validado] Compilação gerenciada runtime/Editor sem erros/avisos e 3.845
+  checks leves de layout/prefs; saves e golden pessoal preservados.
+- [parcial] Regressão nativa com sete gráficos e reciclagem de cartas preparada.
+- [pendente] Teste nativo parou antes do método pelo guard 80% (78% → 81%);
+  não repetir. Capturas/build/suíte inteira pendentes. Ver ../0.91.2/CHECKLIST.md.
+- [pendente] Android/iOS [não validado em dispositivo]; sem aceite artístico novo.
