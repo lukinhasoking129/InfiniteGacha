@@ -26,7 +26,7 @@ public sealed partial class SummonHubView
         bool guaranteed=prefs.equipment?save.equipmentPullsSinceEpic+1>=EquipmentGachaRules.HighRankPity:SummonTransparencyRules.NextIsGuaranteed(owner.gacha,Tier);
         Paragraph(rows,T("baseRates"),50,true);RatesRows(rows,false);
         if(guaranteed){Paragraph(rows,T("guaranteedNext"),65,true);RatesRows(rows,true);}
-        Paragraph(rows,pity.text,100);
+        Paragraph(rows,GuaranteeExplanation(),100);
         if(!prefs.equipment)
         {
             Paragraph(rows,GameText.Get("summon.archive.magic",GameText.Arg("chance",ProceduralHeroGenerator.MagicChancePerTenThousand(Tier)/100f)),65);
@@ -44,6 +44,21 @@ public sealed partial class SummonHubView
             string rank=prefs.equipment?((EquipmentRank)i).ToString():(i+1)+"★";
             Paragraph(content,rank+"    "+(counts[i]/(prefs.equipment?1000f:100f)).ToString("0.000",CultureInfo.InvariantCulture)+"%",50);
         }
+    }
+    string GuaranteeExplanation()
+    {
+        if(!prefs.equipment&&Tier==SummonTier.Standard)return T("commonGuarantee");
+        return T(prefs.equipment?"itemPity":"heroPity",GameText.Arg("current",prefs.equipment?GameSaveService.Current.equipmentPullsSinceEpic:owner.gacha.AdvancedPullsSinceLastLegendary),GameText.Arg("target",prefs.equipment?EquipmentGachaRules.HighRankPity:owner.gacha.advancedPityThreshold));
+    }
+    public void OpenAltarDetails()
+    {
+        var rows=Dialog("SummonAltarDetailsDialog",prefs.equipment?T("arsenal"):AltarName(Tier));
+        Paragraph(rows,T(prefs.equipment?"equipmentDescription":"description."+prefs.altar));
+        Paragraph(rows,range.text,55,true);Paragraph(rows,GuaranteeExplanation());
+        if(prefs.equipment)Paragraph(rows,T("equipmentGuarantee"));
+        else Paragraph(rows,T("capacity",GameText.Arg("count",NexusHousingRules.LivingCount(GameSaveService.Current)),GameText.Arg("capacity",NexusEconomyRules.HeroCapacity(GameSaveService.Current))));
+        Paragraph(rows,P(prefs.equipment?"equipmentArt":"heroArt"));
+        ui.Button("AltarDetailsProbabilities",rows,T("rates"),OpenRates);
     }
     public void OpenHistory(){ShowHistory(false);}
     void ShowHistory(bool all)

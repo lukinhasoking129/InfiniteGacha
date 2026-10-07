@@ -18,6 +18,9 @@ public static partial class V093PlayModeChecks
     static V093PlayModeChecks(){if(SessionState.GetBool(Flag,false))Subscribe();}
     public static void RunHeadlessBatch()=>Begin(false);
     public static void RunBatch()=>Begin(true);
+    static string Output=>SessionState.GetString("V093.Output","Docs/0.93.0");
+    public static void RunPolishHeadlessBatch(){SessionState.SetString("V093.Output","Docs/0.94.0");Begin(false);}
+    public static void RunPolishBatch(){SessionState.SetString("V093.Output","Docs/0.94.0");Begin(true);}
     static void Begin(bool graphics)
     {
         if(!GameSaveService.IsValidationSession)throw new InvalidOperationException("Isolated validation required");
@@ -46,6 +49,7 @@ public static partial class V093PlayModeChecks
         foreach(var world in UnityEngine.Object.FindObjectsOfType<NexusWorldView>())world.enabled=false;
         var view=ui.SummonHub;Check(view!=null,"Integrated selection missing");view.Preferences.Restore();ui.Ceremony.ManualClock=true;ui.EquipmentSummons.Ceremony.ManualClock=true;
         Measure("open_selection",()=>ui.NavigationUI.Show(NexusPage.Altar));yield return null;yield return null;
+        if(Output=="Docs/0.94.0")yield return V094PlayModeChecks.Selection(ui);
         string initial=Digest(save);Capture(ui,"Heroes");
         view.Select(false,SummonTier.Advanced);yield return null;Check(!GameObject.Find("SummonPullTen"),"Advanced offers unsupported x10");Capture(ui,"Advanced");
         view.Select(false,SummonTier.Premium);yield return null;Capture(ui,"Premium");view.OpenRates();yield return null;Capture(ui,"Probabilities");yield return null;Click("CloseSummonDialog");yield return null;
@@ -130,5 +134,5 @@ public static partial class V093PlayModeChecks
     static void Measure(string operation,Action action)
     {var timer=System.Diagnostics.Stopwatch.StartNew();action();timer.Stop();metrics.Add(operation+","+timer.Elapsed.TotalMilliseconds.ToString("F4",System.Globalization.CultureInfo.InvariantCulture)+","+GC.GetTotalMemory(false)+","+Resources.FindObjectsOfTypeAll<GameObject>().Length+","+UnityEngine.Object.FindObjectsOfType<Camera>().Length+","+Resources.FindObjectsOfTypeAll<RenderTexture>().Length+",Editor_call_not_player_frame_GC_unavailable");}
     static void Finish(bool ok,string why)
-    {if(finished)return;finished=true;code=ok?0:1;Directory.CreateDirectory("Docs/0.93.0");File.WriteAllText("Docs/0.93.0/"+(SessionState.GetBool(Graphics,false)?"ui":"playmode")+"-result.txt",(ok?"PASS ":"FAIL ")+checks+"\n"+why);File.WriteAllLines("Docs/0.93.0/ui-metrics.csv",metrics);Debug.Log("V093_PLAY_"+(ok?"PASS ":"FAIL ")+checks+" "+why);GameInput.ForceTouchForTests=false;if(EditorApplication.isPlaying)EditorApplication.ExitPlaymode();}
+    {if(finished)return;finished=true;code=ok?0:1;Directory.CreateDirectory(Output);File.WriteAllText(Output+"/"+(SessionState.GetBool(Graphics,false)?"ui":"playmode")+"-result.txt",(ok?"PASS ":"FAIL ")+checks+"\n"+why);File.WriteAllLines(Output+"/ui-metrics.csv",metrics);Debug.Log("V093_PLAY_"+(ok?"PASS ":"FAIL ")+checks+" "+why);GameInput.ForceTouchForTests=false;if(EditorApplication.isPlaying)EditorApplication.ExitPlaymode();}
 }

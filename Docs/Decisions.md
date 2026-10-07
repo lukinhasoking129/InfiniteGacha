@@ -2102,3 +2102,42 @@ Estas entradas são **proposta — aguardando aprovação do dono**; não consti
   bloqueou a operação exata. Nada removido nem contornado por outro mecanismo.
   Seu tamanho é aproximadamente 293 MiB, não os 3 GiB necessários antes.
   Guardas originais mantidos; a folga posterior veio do estado do próprio host.
+
+## 07/10/2026 — v0.94.0: direção da seleção de invocação
+
+- Refinar a composição existente, não criar outra cerimônia. Trocar a silhueta
+  genérica e círculos gigantes por ilustração original representativa dos três
+  altares de heróis. Arsenal usa quatro ilustrações de famílias já produzidas.
+  Mostrar que NÃO representam resultados garantidos/variantes exatas; não
+  substituir retratos persistentes ou previews 3D do kit modular.
+- Seletores de heróis em uma linha; Arsenal não mostra um seletor redundante
+  de um único altar. Informação essencial separada das regras completas em
+  "Sobre este altar". Garantia vem do contador oficial com barra normalizada;
+  Comum mostra a garantia do lote, não um contador fictício.
+- Bloqueio de dormitório fica junto de cada ação: x1 precisa de uma vaga,
+  x10 de dez. Botão bloqueado conserva forma, custo e moeda legíveis. O gate
+  continua sendo SummonSelectionProjection; nenhuma autorização nova na UI.
+- Arte de seleção em Resources/UI/Summon94, fora dos caminhos do agente de
+  gráficos. Produção original por imagegen, origem/prompts em ART.md; nenhuma
+  referência de jogos incorporada. Atlas compartilhado, sem cópia CPU/mips,
+  ASTC 6×6 em Android/iOS. Isso não certifica qualidade/performance em aparelho.
+- RosterButtonLabelSizer ganha margem horizontal configurável (padrão 16
+  intacto) para medir corretamente botões com símbolo de moeda à esquerda.
+- Novos runners reutilizam testes V093 com saída em Docs/0.94.0, preservando
+  capturas da versão anterior. Save continua formato 46; custos, taxas,
+  geração, combate, RNG e cerimônias lógicas não mudam.
+
+- Primeiro runner gráfico detectou AltarArtDisclosure com 13,88 unidades
+  disponíveis contra 18,33 necessárias em 21:9. Causa: altura ancorada a 13%
+  do banner, que encolhe conforme a demanda vertical. Mover o aviso para o
+  fluxo medido do rodapé; manter aviso/localização/teste de truncamento.
+  Alternativa descartada: esconder o aviso ou reduzir seu texto/fonte no teste.
+- Retentativa diagnóstica parou a 81% de memória comprometida (limite 80%),
+  antes dos novos frames. Usuário escolheu "Continuar com validação parcial".
+  Não repetir gráficos/build/cargas grandes nas mesmas condições. Compilar
+  a correção com guardas, registrar tentativas e entregar pendências reais.
+- Saves pessoais não foram escritos pelos testes: IsValidationSession usa
+  store isolado/in-memory. Datas de escrita do save/backup permanecem anteriores
+  ao início desta tarefa (10:47:49 / 10:47:08); SHA final registrado. Os hashes
+  da v0.93.0 não devem ser usados como baseline de hoje, pois houve sessão do
+  dono entre as versões. Não restaurar ou sobrescrever seu progresso atual.

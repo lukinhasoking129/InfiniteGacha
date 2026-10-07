@@ -7,6 +7,8 @@ using UnityEngine;
 public static class V093DomainChecks
 {
     static int checks;
+    static string output="Docs/0.93.0";
+    public static void RunPolishBatch(){output="Docs/0.94.0";RunBatch();}
     static void Check(bool value,string reason){checks++;if(!value)throw new InvalidOperationException(reason);}
     public static void RunBatch()
     {
@@ -46,7 +48,7 @@ public static class V093DomainChecks
             }
             foreach(string language in new[]{"pt-BR","en",GameText.PseudoLocale})
             {GameText.SetLocale(language,false);foreach(string key in new[]{"heroes","equipment","rates","history","presentation","ready","equipmentHistoryGap"})Check(!SummonHubView.T(key).StartsWith("summon93."),"Missing localization "+key);}
-            GameText.SetLocale("pt-BR",false);Directory.CreateDirectory("Docs/0.93.0");File.WriteAllText("Docs/0.93.0/domain-result.txt","PASS "+checks+"\nOfficial costs/rates, quantities, additive preferences, linked results, locales.\n");Debug.Log("V093_DOMAIN_PASS "+checks);EditorApplication.Exit(0);
+            GameText.SetLocale("pt-BR",false);Directory.CreateDirectory(output);File.WriteAllText(output+(output=="Docs/0.93.0"?"/domain-result.txt":"/v093-domain-result.txt"),"PASS "+checks+"\nOfficial costs/rates, quantities, additive preferences, linked results, locales.\n");Debug.Log("V093_DOMAIN_PASS "+checks);EditorApplication.Exit(0);
         }
         catch(Exception error){Debug.LogException(error);EditorApplication.Exit(1);}
     }

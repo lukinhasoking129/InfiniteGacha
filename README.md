@@ -1,4 +1,14 @@
-# Pick Me Up Infinite Gacha — v0.93.0
+# Pick Me Up Infinite Gacha — v0.94.0
+
+v0.94.0 refina a seleção de Invocação: arte original por altar, seletores
+compactos, Arsenal sem coluna vazia, garantia visual e ações com custo/moeda
+e bloqueio de vagas por quantidade. Regras completas ficam em detalhe.
+Save 46 e regras de geração/gasto intactos. Entrega com validação PARCIAL
+autorizada pelo dono: compilação gerenciada final aprovada, testes iniciais
+de domínio/fluxos aprovados; gráficos interrompidos por memória, suíte completa
+e build Windows pendentes. Não é aceite visual final. Revisão e evidências:
+`Docs/0.94.0/REVIEW.html`, `CHECKLIST.md`, `TESTAR.md` e `regression-partial.json`
+nessa pasta. Runner protegido: `Tools/ValidateSummonPolish.ps1`.
 
 v0.93.0 integra o REMAKE 03 de Invocação: seleção compartilhada de Heróis e
 Equipamentos, custos/chances/garantias reais, as duas cerimônias refinadas,

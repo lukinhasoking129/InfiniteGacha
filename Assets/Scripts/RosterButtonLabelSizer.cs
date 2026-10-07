@@ -6,6 +6,7 @@ public sealed class RosterButtonLabelSizer : MonoBehaviour,ILayoutElement
 {
     public Text Caption;
     public float VerticalInset=16;
+    public float HorizontalInset=16;
     float measured;
     public float minWidth=>-1;
     public float preferredWidth=>-1;
@@ -19,8 +20,8 @@ public sealed class RosterButtonLabelSizer : MonoBehaviour,ILayoutElement
     {
         var rect=(RectTransform)transform;
         float minimum=GetComponent<LayoutElement>()?.minHeight ?? 48;
-        if(Caption==null || rect.rect.width<=16){measured=minimum;return;}
-        var settings=Caption.GetGenerationSettings(new Vector2(rect.rect.width-16,10000));
+        if(Caption==null || rect.rect.width<=HorizontalInset){measured=minimum;return;}
+        var settings=Caption.GetGenerationSettings(new Vector2(rect.rect.width-HorizontalInset,10000));
         float needed=Caption.cachedTextGeneratorForLayout.GetPreferredHeight(Caption.text,settings)/Caption.pixelsPerUnit;
         measured=Mathf.Max(minimum,needed+VerticalInset);
     }

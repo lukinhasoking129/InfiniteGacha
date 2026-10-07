@@ -1,0 +1,2 @@
+operation,elapsed_ms,managed_memory_bytes,objects,cameras,render_textures,scope
+open_selection,14.0022,625057792,6452,3,2,Editor_call_not_player_frame_GC_unavailable

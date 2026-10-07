@@ -1,0 +1,49 @@
+fileFormatVersion: 2
+guid: 5f8a4b3d63a2c13d594d7e5e2e2c9f0b
+TextureImporter:
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    enableMipMap: 0
+    sRGBTexture: 1
+  isReadable: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  compressionQuality: 90
+  alphaUsage: 0
+  alphaIsTransparency: 0
+  textureType: 0
+  textureShape: 1
+  platformSettings:
+  - serializedVersion: 3
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 90
+    overridden: 0
+  - serializedVersion: 3
+    buildTarget: Android
+    maxTextureSize: 2048
+    textureFormat: 50
+    textureCompression: 1
+    compressionQuality: 90
+    overridden: 1
+  - serializedVersion: 3
+    buildTarget: iPhone
+    maxTextureSize: 2048
+    textureFormat: 50
+    textureCompression: 1
+    compressionQuality: 90
+    overridden: 1
+  userData: Original AI-generated representative altar painting v0.94.0; not guaranteed results
+  assetBundleName:
+  assetBundleVariant:

@@ -23,3 +23,11 @@ de imagens nesta tarefa, com prompts em `Docs/0.92.1/ART_PROMPT.md` e
 incorporada; referências são apenas princípios de apresentação. Não são
 assets baixados de terceiros. Esta origem não equivale a aprovação artística
 nem a parecer jurídico de exclusividade/licenciabilidade.
+
+## Invocação — v0.94.0 (07/10/2026)
+
+`Assets/Resources/UI/Summon94/HeroAltarIllustrations.png`: atlas original
+produzido com geração de imagens interna, três cenas representativas de
+adultos em fantasia anime/manhwa. Prompt e origem em `Docs/0.94.0/ART.md`.
+Não contém personagens, símbolos ou imagens das referências. Nenhum asset
+externo baixado. Não equivale a aprovação artística do dono ou parecer jurídico.

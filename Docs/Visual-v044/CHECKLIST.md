@@ -732,3 +732,22 @@ tela azul. Goldens/replays/save são tratados pelas regras versionadas.
 - [pendente] Aceite visual, revisão humana EN, certificação do hardware mínimo
   e Android/iOS [não validado em dispositivo]. Detalhes: ../0.93.0/CHECKLIST.md;
   revisão: ../0.93.0/REVIEW.html. Nenhuma alteração de arte protegida nesta tarefa.
+
+## v0.94.0 — seleção de Invocação, validação parcial (07/10/2026)
+
+- [validado] Checkpoint/branch próprios, leituras obrigatórias e compilação
+  inicial/final gerenciada sem diagnósticos. Golden inicial: 5 andares/replays,
+  10 entradas, 188 golpes; baseline histórico não modificado.
+- [validado] 918 checks de atlas/importação/localização/estado e 149 checks
+  headless dos fluxos de invocação na revisão anterior ao último ajuste de layout.
+- [parcial] Seleção integrada com pinturas originais, menos controles, garantia
+  visual, detalhes recolhíveis e motivos de bloqueio junto de x1/x10. Arte não
+  promete resultados. Custos/taxas/RNG/cerimônias existentes preservados no código.
+- [parcial] Duas capturas intermediárias PT-BR. Aviso cortado em 21:9 corrigido
+  para altura por texto; pós-correção compilado, sem validação gráfica nova.
+- [pendente] Gráficos finais, matriz completa, regressão completa, golden após
+  alteração e build Windows: interrompidos/adiados por memória, com consentimento
+  do dono para validação parcial. Não houve relaxamento de guardas/fechamento
+  de apps do usuário. Limite de 80% atingiu 81% e interrompeu a própria sessão.
+- [pendente] Aceite visual, revisão humana EN, FPS/GPU/GC do player, aparelhos
+  Android/iOS [não validado em dispositivo]. Evidências: ../0.94.0/CHECKLIST.md.
