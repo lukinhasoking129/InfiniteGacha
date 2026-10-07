@@ -23,14 +23,11 @@ public sealed partial class NexusNavigationUI
     Button baseContextOpen, baseContextCollect, baseContextUpgrade, baseContextMove, baseContextDemolish, baseEditConfirm;
     Button returnToBaseButton;
     Text deathNoticeText;
-    Text chamberReceiver, chamberDonor, chamberConsequences, chamberActionCaption;
-    Button chamberActionButton;
     readonly Button[] facilityButtons = new Button[4];
     Button enhanceWeaponButton, enhanceArmorButton, treatButton, promoteButton, awakenButton, synthesisButton;
     string nexusHeroId, synthesisDonorId, nexusMessage = "Escolha uma instalação ou desenvolva um herói.";
     HeroInstance selectedBaseHero;
     bool synthesisArmed;
-    string lastSynthesisResult;
     float nextProductionRefresh;
 
     public void ShowNexusMessage(string message)
@@ -114,57 +111,6 @@ public sealed partial class NexusNavigationUI
         nexusLegacyAdminRoot.SetActive(false);
     }
 
-    void BuildSynthesisChamber(Transform parent)
-    {
-        RectTransform chamber = Rect("SynthesisChamber", parent, 0.025f, 0.035f, 0.975f, 0.885f);
-        synthesisChamberPanel = chamber.gameObject;
-        Canvas chamberCanvas = chamber.gameObject.AddComponent<Canvas>();
-        chamberCanvas.overrideSorting = true;
-        chamberCanvas.sortingOrder = 120;
-        chamber.gameObject.AddComponent<GraphicRaycaster>();
-        // A Graphic placed on the same object as a nested Canvas can be batched
-        // by the parent canvas. Use a child backdrop so the opaque background,
-        // panels and controls are guaranteed to share the modal sorting layer.
-        RectTransform backdrop = Rect("OpaqueBackdrop", chamber, 0f, 0f, 1f, 1f);
-        Image darkness = backdrop.gameObject.AddComponent<Image>();
-        darkness.color = new Color(0.018f, 0.006f, 0.026f, 1f);
-        darkness.raycastTarget = true;
-        Outline border = backdrop.gameObject.AddComponent<Outline>();
-        border.effectColor = new Color(0.46f, 0.12f, 0.48f, 1f); border.effectDistance = new Vector2(4, -4);
-
-        Text title = Label(chamber, "Title", "CÂMARA DE SÍNTESE", 0.08f, 0.86f, 0.92f, 0.97f, 25, TextAnchor.MiddleCenter);
-        title.fontStyle = FontStyle.Bold; title.color = new Color(0.92f, 0.72f, 1f);
-        Text inscription = Label(chamber, "Inscription", "O Nexus não concede força sem cobrar uma existência.", 0.12f, 0.79f, 0.88f, 0.87f, 13, TextAnchor.MiddleCenter);
-        inscription.fontStyle = FontStyle.Italic; inscription.color = new Color(0.70f, 0.58f, 0.74f);
-
-        RectTransform receiverStone = Rect("ReceiverStone", chamber, 0.055f, 0.36f, 0.44f, 0.76f);
-        receiverStone.gameObject.AddComponent<Image>().color = new Color(0.045f, 0.025f, 0.075f, 1f);
-        Outline receiverOutline = receiverStone.gameObject.AddComponent<Outline>();
-        receiverOutline.effectColor = new Color(0.20f, 0.66f, 0.84f, 0.85f); receiverOutline.effectDistance = new Vector2(2f, -2f);
-        Label(receiverStone, "Heading", "RECIPIENTE • SOBREVIVE", 0.06f, 0.78f, 0.94f, 0.94f, 15, TextAnchor.MiddleCenter).color = new Color(0.58f, 0.90f, 1f);
-        chamberReceiver = Label(receiverStone, "Hero", "", 0.07f, 0.24f, 0.93f, 0.77f, 17, TextAnchor.MiddleCenter);
-        chamberReceiver.resizeTextForBestFit = true; chamberReceiver.resizeTextMinSize = 11; chamberReceiver.resizeTextMaxSize = 17;
-        Button(receiverStone, "Previous", "◀ ANTERIOR", 0.05f, 0.05f, 0.47f, 0.20f, () => ChangeNexusHero(-1));
-        Button(receiverStone, "Next", "PRÓXIMO ▶", 0.53f, 0.05f, 0.95f, 0.20f, () => ChangeNexusHero(1));
-
-        RectTransform donorStone = Rect("DonorStone", chamber, 0.56f, 0.36f, 0.945f, 0.76f);
-        donorStone.gameObject.AddComponent<Image>().color = new Color(0.075f, 0.018f, 0.038f, 1f);
-        Outline donorOutline = donorStone.gameObject.AddComponent<Outline>();
-        donorOutline.effectColor = new Color(0.86f, 0.20f, 0.35f, 0.85f); donorOutline.effectDistance = new Vector2(2f, -2f);
-        Label(donorStone, "Heading", "MATERIAL • DESAPARECE", 0.06f, 0.78f, 0.94f, 0.94f, 15, TextAnchor.MiddleCenter).color = new Color(1f, 0.46f, 0.52f);
-        chamberDonor = Label(donorStone, "Hero", "", 0.07f, 0.24f, 0.93f, 0.77f, 17, TextAnchor.MiddleCenter);
-        chamberDonor.resizeTextForBestFit = true; chamberDonor.resizeTextMinSize = 11; chamberDonor.resizeTextMaxSize = 17;
-        Button(donorStone, "Choose", "ESCOLHER OUTRO MATERIAL", 0.12f, 0.05f, 0.88f, 0.20f, ChangeSynthesisDonor);
-
-        Text sigil = Label(chamber, "Sigil", "◇  ╳  ◇", 0.43f, 0.48f, 0.57f, 0.67f, 30, TextAnchor.MiddleCenter);
-        sigil.color = new Color(0.78f, 0.25f, 0.86f); sigil.fontStyle = FontStyle.Bold;
-        chamberConsequences = Label(chamber, "Consequences", "", 0.07f, 0.19f, 0.93f, 0.35f, 13, TextAnchor.MiddleCenter);
-        chamberConsequences.resizeTextForBestFit = true; chamberConsequences.resizeTextMinSize = 9; chamberConsequences.resizeTextMaxSize = 13;
-        chamberActionButton = Button(chamber, "Commit", "INICIAR SÍNTESE", 0.25f, 0.075f, 0.75f, 0.18f, BeginOrConfirmSynthesis);
-        chamberActionCaption = chamberActionButton.GetComponentInChildren<Text>();
-        Button(chamber, "Close", "SAIR DA CÂMARA", 0.78f, 0.075f, 0.95f, 0.18f, CloseSynthesisChamber);
-        synthesisChamberPanel.SetActive(false);
-    }
 
     void BuildNexusBase(Transform parent)
     {
@@ -288,24 +234,22 @@ public sealed partial class NexusNavigationUI
 
     void OpenSynthesisTemple()
     {
-        if (!RequireTutorialAction("Synthesis")) return;
+        if (GameSaveService.Current.pendingSynthesisReceipt == null && !RequireTutorialAction("Synthesis")) return;
         HideNexusBase();
         synthesisArmed = false;
-        lastSynthesisResult = null;
-        nexusMessage = "A Câmara está ativa. Escolha quem permanece e quem será consumido.";
+        nexusMessage = SynthesisView.T("emptyHint");
         if (returnToBaseButton != null) returnToBaseButton.gameObject.SetActive(false);
         if (synthesisChamberPanel != null)
         {
-            synthesisChamberPanel.SetActive(true);
-            synthesisChamberPanel.transform.SetAsLastSibling();
-            RefreshSynthesisChamber();
+            synthesisDonorId = null;
+            synthesisView.Open(nexusHeroId);
         }
     }
 
     void CloseSynthesisChamber()
     {
         synthesisArmed = false;
-        if (synthesisChamberPanel != null) synthesisChamberPanel.SetActive(false);
+        if (synthesisView != null) synthesisView.Hide();
         ShowNexusBase();
     }
 
@@ -422,7 +366,6 @@ public sealed partial class NexusNavigationUI
         nexusHeroId = living[index].instanceId;
         synthesisDonorId = null;
         synthesisArmed = false;
-        lastSynthesisResult = null;
         RefreshNexus();
         RefreshSynthesisChamber();
     }
@@ -438,16 +381,8 @@ public sealed partial class NexusNavigationUI
 
     void ChangeSynthesisDonor()
     {
-        HeroInstance receiver = NexusHero();
-        List<HeroInstance> donors = EligibleDonors(receiver);
-        if (donors.Count == 0) { synthesisDonorId = null; nexusMessage = "Nenhum herói reserva disponível para síntese."; RefreshNexus(); RefreshSynthesisChamber(); return; }
-        int index = donors.FindIndex(hero => hero.instanceId == synthesisDonorId);
-        synthesisDonorId = donors[(index + 1) % donors.Count].instanceId;
-        synthesisArmed = false;
-        lastSynthesisResult = null;
-        nexusMessage = "Material escolhido. A síntese remove esse herói permanentemente. " + NexusRules.SynthesisPreview(receiver, donors[(index + 1) % donors.Count]);
-        RefreshNexus();
-        RefreshSynthesisChamber();
+        OpenSynthesisTemple();
+        synthesisView?.Choose(true);
     }
 
     void UpgradeNexusFacility(NexusFacility facility)
@@ -482,57 +417,11 @@ public sealed partial class NexusNavigationUI
         FinishNexusAction(changed, message);
     }
 
-    void BeginOrConfirmSynthesis()
-    {
-        HeroInstance receiver = NexusHero();
-        HeroInstance donor = ui.inventory.FindByInstanceId(synthesisDonorId);
-        if (receiver == null || donor == null)
-        {
-            nexusMessage = "Escolha um herói reserva no botão MATERIAL.";
-            synthesisArmed = false;
-            RefreshNexus();
-            RefreshSynthesisChamber();
-            return;
-        }
-        if (!synthesisArmed)
-        {
-            synthesisArmed = true;
-            nexusMessage = "ATENÇÃO: " + donor.displayName + " desaparecerá. " + NexusRules.SynthesisPreview(receiver, donor) + " Clique CONFIRMAR SÍNTESE.";
-            RefreshNexus();
-            RefreshSynthesisChamber();
-            return;
-        }
-        string message;
-        GameEventBus.Publish(new UiConfirm("synthesize_hero"));
-        bool changed = NexusRules.Synthesize(GameSaveService.Current, receiver.instanceId, donor.instanceId, out message);
-        synthesisArmed = false;
-        synthesisDonorId = null;
-        lastSynthesisResult = changed ? message : null;
-        FinishNexusAction(changed, message);
-        RefreshSynthesisChamber();
-    }
+    void BeginOrConfirmSynthesis() => synthesisView?.Review();
 
     void RefreshSynthesisChamber()
     {
-        if (synthesisChamberPanel == null || chamberReceiver == null) return;
-        HeroInstance receiver = NexusHero();
-        HeroInstance donor = ui.inventory.FindByInstanceId(synthesisDonorId);
-        chamberReceiver.text = receiver == null ? "NENHUM HERÓI DISPONÍVEL" :
-            receiver.displayName + "  " + receiver.Stars + "\n" + RoleName(receiver.role) + " • Nível " + receiver.level +
-            "\nPotencial " + HeroIdentityRules.PotentialLabel(receiver) + "\nAptidões: " + HeroIdentityRules.AptitudesText(receiver);
-        chamberDonor.text = !string.IsNullOrEmpty(lastSynthesisResult) ? "MATERIAL CONSUMIDO\n\nA existência foi transferida." : donor == null ? "NENHUM MATERIAL ESCOLHIDO\n\nA transferência não pode começar." :
-            donor.displayName + "  " + donor.Stars + "\n" + RoleName(donor.role) + " • Nível " + donor.level +
-            "\nAptidões: " + HeroIdentityRules.AptitudesText(donor) + "\nESTE HERÓI SERÁ REMOVIDO";
-        chamberConsequences.text = !string.IsNullOrEmpty(lastSynthesisResult) ? lastSynthesisResult : receiver == null || donor == null ?
-            "Escolha dois heróis diferentes. Integrantes da equipe e favoritos não podem ser usados como material." :
-            "CONSEQUÊNCIAS IRREVERSÍVEIS\n" + donor.displayName + " deixa o elenco permanentemente. " +
-            receiver.displayName + " recebe atributos e pouca EXP residual pelas estrelas do material, mas acumula estresse +" + NexusRules.SynthesisMentalCost(receiver, donor) +
-            " e trauma; habilidade e traço possuem apenas chances raras.\n" +
-            NexusRules.SynthesisPreview(receiver, donor);
-        chamberConsequences.color = synthesisArmed ? new Color(1f, 0.42f, 0.46f) : !string.IsNullOrEmpty(lastSynthesisResult) ? new Color(0.58f, 0.94f, 0.82f) : new Color(0.84f, 0.76f, 0.88f);
-        chamberActionCaption.text = !string.IsNullOrEmpty(lastSynthesisResult) ? "SÍNTESE CONCLUÍDA" : synthesisArmed ? "CONFIRMAR SACRIFÍCIO" : "INICIAR SÍNTESE";
-        chamberActionButton.GetComponent<Image>().color = synthesisArmed ? new Color(0.52f, 0.08f, 0.13f, 1f) : new Color(0.24f, 0.08f, 0.31f, 1f);
-        chamberActionButton.interactable = string.IsNullOrEmpty(lastSynthesisResult) && receiver != null && donor != null && GameSaveService.Current.activeMission == null;
+        if (synthesisView != null && synthesisView.gameObject.activeInHierarchy) synthesisView.Refresh();
     }
 
     void FinishNexusAction(bool changed, string message)

@@ -2161,3 +2161,49 @@ Estas entradas são **proposta — aguardando aprovação do dono**; não consti
   a 81% de memória comprometida (limite 80%). Não repetir a carga nas mesmas
   condições, não encerrar aplicativos do dono e não elevar limites. Teste nativo
   específico está preparado, mas não executado; captura final/build pendentes.
+
+## 07/10/2026 — v0.95.0 / REMAKE 04 de Síntese
+
+- Decisão: um fluxo único de interface (`SynthesisView` + session), com slots
+  explícitos, seletor direto e modal irreversível. Remover builder e execução
+  legada pelo segundo clique no mesmo botão. Motivo: eliminar confirmação
+  ambígua/caminho paralelo. Alternativa descartada: apenas recolorir as pedras.
+- Decisão: reutilizar cálculos oficiais sobre clones, não `SynthesisPreview`
+  legado. Esse método/Calculate atualiza identidades; simular Synthesize numa
+  cópia também revelaria RNG futuro. Alternativas descartadas: alterar as
+  chances/fórmulas ou sortear o resultado durante consulta. Extrair apenas a
+  expressão oficial de EXP, idêntica ao checkpoint, para leitura compartilhada.
+- Decisão: preservar o bloqueio oficial de material na equipe **ativa**, com
+  exceção explícita do tutorial, sem ampliá-lo para todos os presets. Essa
+  diferença foi confirmada no domínio; não corrigir gameplay dentro do remake.
+- Decisão: confirmação captura estado dos participantes/equipes/equipamentos,
+  revalida, cancela após uma execução e exige terminar o gesto de abertura.
+  Cancelar recebe foco inicial. Mudança de estado invalida autorização antiga.
+- Decisão: recibo estruturado único, pendente até reconhecimento, salvo pelo
+  host antes da animação. Inclui identidade temporária/foto do material, mas
+  nunca o recoloca no inventário. Envelope continua 46, campos aditivos; nenhuma
+  seleção de material é persistida nas preferências. Alternativas descartadas:
+  histórico novo, animação dona da transação ou reexecução ao retomar.
+- Decisão: apresentação breve/pulável com tempo não escalado; UiConfirm e
+  SkillAwakened existentes alimentam áudio. Nenhum evento/cue novo foi inventado.
+  Respeitar ReduceMotion global e não inserir flashes/shake.
+- Decisão: não mudar destino de equipamentos. Itens comuns continuam no
+  inventário; vínculos pessoais com consumido podem torná-los indisponíveis.
+  Avisar claramente e registrar backlog; não usar regra de morte/Memorial para
+  liberar itens sem autorização. Outros agendamentos/ofícios antigos requerem
+  auditoria específica, não mudança silenciosa de regra nesta tarefa.
+- Decisão: seleção recicla células, usa apenas foto existente; ficha read-only
+  em clone e modelo sob demanda. Busca salva preferências após debounce em vez
+  de escrever por tecla. Alternativa descartada: preview/modelo em cada candidato.
+- Decisão: FEH e captura oficial da Velvet Room foram inspecionados; HSR ficou
+  parcial sem captura relevante. Não transformar guia/diagrama em prova de UI.
+  Nenhum conteúdo protegido foi importado.
+- Decisão: continuar com validação parcial conforme resposta do dono. Memória
+  medida em 81–82%, acima do guarda 80%; não iniciar Unity/compiler, matar apps,
+  relaxar limites ou repetir carga. Checks estáticos não substituem domínio,
+  compilação, save migration nativa, capturas, benchmark, build ou dispositivo.
+- Decisão: observar sucesso da gravação pelo próprio GameSaveService (flag,
+  sem segundo store/journal). Campanha write-protected bloqueia a confirmação;
+  falha ao reconhecer resultado conserva o recibo e avisa. O caso de falha de
+  disco real está pendente de teste. Um encerramento antes da primeira gravação
+  bem-sucedida não pode ser vendido como operação persistida/recuperável.

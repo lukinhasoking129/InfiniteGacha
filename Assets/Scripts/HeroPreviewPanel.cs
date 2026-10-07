@@ -33,12 +33,22 @@ public partial class HeroPreviewPanel : MonoBehaviour
     ScrollRect statsScroll;
     Button featsButton;
     bool summonDetails;
+    bool readOnlyDetails;
     public bool Visible => panelRoot != null && panelRoot.activeInHierarchy;
     public void HideSummonDetails(){if(summonDetails)Hide();}
     public void ShowFromSummon(HeroInstance hero)
     {
         Show(hero);
         summonDetails = hero != null && Visible;
+    }
+
+    public void ShowReadOnly(HeroInstance hero)
+    {
+        // Legacy stats/description builders normalize identity. Consultation
+        // receives a clone, never the campaign participant being reviewed.
+        Show(SynthesisProjection.Copy(hero));
+        readOnlyDetails = true;
+        RefreshEquipmentActions();
     }
 
     void Awake()
@@ -142,6 +152,7 @@ public partial class HeroPreviewPanel : MonoBehaviour
 
     public void Show(HeroInstance data)
     {
+        readOnlyDetails = false;
         if (data == null)
         {
             Debug.LogWarning("HeroPreviewPanel.Show: data is null");

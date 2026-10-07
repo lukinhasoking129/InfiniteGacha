@@ -23,6 +23,7 @@ public static class GameSaveService
     static bool ProductionInitialization => !IsValidationSession || freshAccountValidation;
     public static string LastLoadMessage { get; private set; } = "Save ainda não carregado.";
     public static string LastSaveMessage { get; private set; } = "Nenhuma gravação nesta sessão.";
+    public static bool LastSaveSucceeded { get; private set; }
     public static bool WriteProtected => writeProtected;
 
     public static GameSaveData Current
@@ -43,9 +44,11 @@ public static class GameSaveService
 
     public static void Save()
     {
+        LastSaveSucceeded = false;
         if (IsValidationSession && validationDirectory == null)
         {
             LastSaveMessage = "Sessão de validação: gravação em disco suprimida.";
+            LastSaveSucceeded = true; // Isolated in-memory validation, not disk certification.
             return;
         }
         if (writeProtected)
@@ -66,6 +69,7 @@ public static class GameSaveService
             new GameSaveDiskStore(CampaignDirectory).Write(data, recoveredFromBackup);
             recoveredFromBackup = false;
             LastSaveMessage = "Campanha salva com segurança.";
+            LastSaveSucceeded = true;
         }
         catch (Exception exception)
         {
@@ -219,6 +223,7 @@ public static class GameSaveService
         readonly GameSaveData previous = current;
         readonly bool priorProtected = writeProtected, priorRecovered = recoveredFromBackup;
         readonly string priorLoad = LastLoadMessage, priorSave = LastSaveMessage;
+        readonly bool priorSaved = LastSaveSucceeded;
         readonly string sandbox;
         public ValidationDiskScope(bool fresh = false, int seed = 0)
         {
@@ -231,6 +236,7 @@ public static class GameSaveService
         {
             current = previous; writeProtected = priorProtected; recoveredFromBackup = priorRecovered;
             LastLoadMessage = priorLoad; LastSaveMessage = priorSave; validationDirectory = null;
+            LastSaveSucceeded = priorSaved;
             freshAccountValidation = false; freshAccountSeed = 0;
             // Own nonce directory only, never the personal campaign directory.
             try { Directory.Delete(sandbox, true); } catch (IOException) { }

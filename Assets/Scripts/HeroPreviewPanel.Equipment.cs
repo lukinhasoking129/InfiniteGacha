@@ -36,11 +36,11 @@ public partial class HeroPreviewPanel
     void RefreshEquipmentActions()
     {
         BuildEquipmentActions(); if (sheetWeaponButton == null) return;
-        var save = GameSaveService.Current; bool enabled = EquipmentChangePreview.CanEdit(save, currentData?.instanceId);
+        var save = GameSaveService.Current; bool enabled = !readOnlyDetails && EquipmentChangePreview.CanEdit(save, currentData?.instanceId);
         sheetWeaponButton.interactable = sheetArmorButton.interactable = enabled;
         sheetWeaponButton.GetComponentInChildren<Text>().text = GameText.Get("items70.changeWeapon");
         sheetArmorButton.GetComponentInChildren<Text>().text = GameText.Get("items70.changeArmor");
-        sheetEquipmentHint.text = GameText.Get(save.activeMission != null ? "items70.missionLocked" :
+        sheetEquipmentHint.text = readOnlyDetails ? SynthesisView.T("readOnly") : GameText.Get(save.activeMission != null ? "items70.missionLocked" :
             enabled ? "items70.compareHint" : "items70.teamRequired");
     }
     public void RefreshEquipmentDetails(string heroId)

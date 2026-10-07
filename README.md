@@ -1,4 +1,13 @@
-# Pick Me Up Infinite Gacha — v0.94.1
+# Pick Me Up Infinite Gacha — v0.95.0
+
+v0.95.0 integra o REMAKE 04 da Síntese: participantes explícitos, seletor
+direto, prévia sobre cópias, confirmação irreversível e resultado das mudanças
+reais, com recibo pendente e apresentação pulável. Gameplay e save 46 preservados.
+**Validação parcial:** 270 checks estáticos aprovados; compilação, testes nativos,
+capturas/aceite visual, desempenho e build pendentes pelo guarda de memória.
+Não é certificado como remake finalizado. Estado e cinco passos:
+`Docs/0.95.0/CHECKLIST.md` e `Docs/0.95.0/TESTAR.md`.
+Runner protegido: `Tools/ValidateSynthesisRemake.ps1 -FullSuite -CaptureUI -BuildWindows`.
 
 v0.94.1 remove o zoom/recorte da ilustração da faixa de Invocação de Heróis:
 cada altar mostra sua pintura completa, proporcional e encaixada ao lado do

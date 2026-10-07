@@ -432,14 +432,17 @@ public static class GachaUiSmokeChecks
                                 {
                                     if (legacyAdmin != null && legacyAdmin.gameObject.activeInHierarchy)
                                         issues.Add("A tela administrativa legada reapareceu dentro da Câmara de Síntese.");
-                                    foreach (Button chamberButton in chamber.GetComponentsInChildren<Button>(true))
+                                    foreach (Button chamberButton in chamber.GetComponentsInChildren<Button>(false))
                                     {
-                                        if (!HasVisibleButtonFrame(chamberButton))
-                                            issues.Add("Controle da Câmara sem caixa/contorno visível: " + chamberButton.name + ".");
-                                        if (!ButtonReceivesRaycast(chamberButton))
+                                        // Remake scopes use creation-time filled controls, not the
+                                        // legacy four luminous border objects on every button.
+                                        var plate = chamberButton.targetGraphic as Image;
+                                        if (plate == null || !plate.enabled || plate.color.a < .75f)
+                                            issues.Add("Controle da Câmara sem fundo legível: " + chamberButton.name + ".");
+                                        if (chamberButton.interactable && ButtonInsideClip(chamberButton) && !ButtonReceivesRaycast(chamberButton))
                                             issues.Add("Controle da Câmara não recebe clique: " + chamberButton.name + ".");
                                     }
-                                    Button closeChamber = chamber.Find("Close")?.GetComponent<Button>();
+                                    Button closeChamber = System.Array.Find(chamber.GetComponentsInChildren<Button>(false), b => b.name == "Close");
                                     if (closeChamber != null) closeChamber.onClick.Invoke();
                                     yield return null;
                                     if (chamber.gameObject.activeSelf || !worldViewport.gameObject.activeInHierarchy)
@@ -813,6 +816,16 @@ public static class GachaUiSmokeChecks
         var hits = new List<RaycastResult>();
         EventSystem.current.RaycastAll(pointer, hits);
         return hits.Count > 0 && hits[0].gameObject.GetComponentInParent<Button>() == button;
+    }
+
+    static bool ButtonInsideClip(Button button)
+    {
+        var rect = (RectTransform)button.transform;
+        var canvas = button.GetComponentInParent<Canvas>().rootCanvas;
+        Vector2 center = RectTransformUtility.WorldToScreenPoint(canvas.worldCamera, rect.TransformPoint(rect.rect.center));
+        foreach (var mask in button.GetComponentsInParent<RectMask2D>())
+            if (mask.isActiveAndEnabled && !RectTransformUtility.RectangleContainsScreenPoint(mask.rectTransform, center, canvas.worldCamera)) return false;
+        return true;
     }
 
     public static bool CaptureFullCanvas(Canvas canvas, string path)

@@ -42,6 +42,8 @@ public sealed class GameSaveData
     public HeroRosterPreferences heroRosterPreferences; // Additive presentation schema; save envelope remains 46.
     public ItemInventoryPreferences itemInventoryPreferences; // Independent per-tab presentation state; envelope unchanged.
     public SummonPresentationPreferences summonPresentation; // UI only; additive envelope 46.
+    public SynthesisPresentationPreferences synthesisPresentation; // UI only, no participant IDs.
+    public SynthesisReceipt pendingSynthesisReceipt; // One unacknowledged result, not a history.
     public int accessibilityFontPercent = 100;
     public int accessibilityPalette;
     public bool accessibilityInitialized;

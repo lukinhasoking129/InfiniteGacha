@@ -271,6 +271,13 @@ public static class GameText
             var entries=new List<StringTableEntry>(document.entries);
             if(extra.entries!=null)entries.AddRange(extra.entries);document.entries=entries.ToArray();
         }
+        TextAsset synthesisRemake = Resources.Load<TextAsset>("Localization/SynthesisRemake/" + requestedLocale);
+        if (document != null && synthesisRemake != null)
+        {
+            var extra = JsonUtility.FromJson<StringTableDocument>(synthesisRemake.text);
+            var entries = new List<StringTableEntry>(document.entries);
+            if (extra.entries != null) entries.AddRange(extra.entries); document.entries = entries.ToArray();
+        }
         return document;
     }
 

@@ -470,6 +470,7 @@ tela azul. Goldens/replays/save são tratados pelas regras versionadas.
   aceite visual: testes gráficos continuam suspensos pelo dono.
 - [pendente] Android/iOS [não validado em dispositivo].
 
+
 ## Adendo v0.75.1 — Pesquisa/Estudo Mágico
 
 - [validado] Reproduzido fechamento após o primeiro ponto. A notificação de
@@ -764,3 +765,15 @@ tela azul. Goldens/replays/save são tratados pelas regras versionadas.
   executados. Suíte completa/build dispensados nesta etapa pelo dono. Sem retry
   ou aumento dos limites. Evidências e roteiro em ../0.94.1/CHECKLIST.md.
 - [pendente] Android/iOS [não validado em dispositivo].
+
+## 07/10/2026 — REMAKE 04 / v0.95.0
+
+- [validado] 270 checks estáticos, paridade PT/EN, fórmula oficial de EXP
+  preservada por comparação de fonte e save pessoal principal intacto.
+- [parcial] Câmara integrada com seletor direto, prévia em cópias, confirmação
+  irreversível, resultado real e recibo pendente. Sem alteração de arte protegida.
+- [pendente] Compilação, domínio/PlayMode, migração nativa, regressão/golden,
+  capturas antes/depois, aprovação artística, benchmark e build Windows.
+  Dono autorizou parcial; memória 81–82% (guarda 80%). Sem cargas repetidas.
+- [pendente] Android/iOS [não validado em dispositivo]. Não há frames atuais
+  nem métricas de performance certificadas. Ver ../0.95.0/CHECKLIST.md.

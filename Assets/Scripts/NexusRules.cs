@@ -316,8 +316,7 @@ public static class NexusRules
         receiver.intelligence += transfer.intelligence;
         receiver.resistance += transfer.resistance;
         receiver.agility += transfer.agility;
-        int synthesisExperience = HeroProgressionRules.Enabled(save) ? Math.Max(1, donor.starGrade * ProgressionContent.Data.synthesisXpPerStar) :
-            Math.Max(1, donor.starGrade * 2 + donor.level / 5);
+        int synthesisExperience = SynthesisExperience(save, donor);
         CampaignRules.AddExperience(receiver, synthesisExperience);
         HeroSkillInstance inherited;
         int inheritanceChance;
@@ -490,6 +489,12 @@ public static class NexusRules
             transfer.agility = Math.Min(rule.synthesisCap, transfer.agility / rule.synthesisDivisor);
         }
         return transfer;
+    }
+
+    public static int SynthesisExperience(GameSaveData save, HeroInstance donor)
+    {
+        return HeroProgressionRules.Enabled(save) ? Math.Max(1, donor.starGrade * ProgressionContent.Data.synthesisXpPerStar) :
+            Math.Max(1, donor.starGrade * 2 + donor.level / 5);
     }
 
     static int SynthesisChamberLevel(GameSaveData save)

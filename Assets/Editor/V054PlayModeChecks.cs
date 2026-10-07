@@ -198,12 +198,18 @@ public static partial class V054PlayModeChecks
         Check(guide.CurrentStep == FtueStep.Synthesis, "First real floor not completed");
         Click("FtueAction"); yield return null; CaptureSet(canvas, "05-synthesis");
         Click("Choose", "SynthesisChamber"); yield return null;
+        var materialChoice = System.Array.Find(ui.NavigationUI.Synthesis.GetComponentsInChildren<Button>(false), b => b.name == "SelectSynthesisCandidate" && b.interactable);
+        Check(materialChoice != null, "No eligible tutorial synthesis material"); materialChoice.onClick.Invoke(); yield return null;
         int count = save.heroes.Count; Click("Commit", "SynthesisChamber");
         Check(save.heroes.Count == count, "Synthesis destroyed hero without confirmation");
-        Click("Commit", "SynthesisChamber");
+        yield return new WaitForSecondsRealtime(.4f);
+        Click("ConfirmIrreversibleSynthesis", "SynthesisChamber");
         Check(save.heroes.Count == count - 1, "Confirmed real synthesis did not consume material");
         yield return new WaitForSecondsRealtime(.3f);
         Check(guide.CurrentStep == FtueStep.Skill, "Synthesis observation missing");
+        ui.NavigationUI.Synthesis.Skip(); yield return null;
+        CaptureSet(canvas, "06-synthesis-result");
+        Click("Close", "SynthesisChamber"); yield return null;
         CaptureSet(canvas, "06-skill");
         for (int i = 0; i < 18 && guide.CurrentStep == FtueStep.Skill; i++)
         {

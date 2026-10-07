@@ -197,3 +197,22 @@ Roteiro protegido e estado de cada aceite em `Docs/0.90.0/CHECKLIST.md`.
   antigas fora da regra de avanço sem aprovação do dono.
 - [pendente] Benchmarks reais 10/50/200/500: abrir, scroll, filtrar, memória/GC,
   cache de PNG e modelo selecionado. Não contar checks leves como performance.
+
+## v0.95.0 — síntese / limites identificados
+
+- [pendente] **SYNTHESIS_PERSONAL_ITEM_ORPHAN:** `NexusRules.Synthesize` não
+  elimina `personalHeroId` de equipamento do consumido. Regra de equipar pode
+  continuar bloqueando o item. Nova UI avisa; requer decisão de gameplay sobre
+  vínculo/destino, não liberar silenciosamente neste remake. Prioridade alta.
+- [pendente] **SYNTHESIS_ASSIGNMENT_AUDIT:** checar atribuições de trabalhador,
+  agendas, consumíveis/carga e referências externas após consumir um herói.
+  Síntese não é morte/Memorial/conversão; não presumir regras equivalentes.
+- [parcial] **SYNTHESIS_REMAKE_ACCEPTANCE:** código integrado; 270 checks estáticos.
+  Compilação, suíte/golden/migração nativa, capturas atuais e aprovação visual
+  pendentes por memória. Não anunciar v0.95.0 como acabamento final aprovado.
+- [pendente] **SYNTHESIS_PRESENTATION_METRICS:** executar amostras 10/50/200/500,
+  baseline/after controlados e sessão longa/player. Runner entrega medidas de
+  chamada no Editor, não GPU/FPS/GC por frame; nenhuma porcentagem demonstrada.
+- [pendente] **SHARED_HERO_SHEET_EN:** finalizar tradução da ficha/descrições
+  procedurais compartilhadas ainda fora das novas chaves de síntese; EN novo
+  da tela aguarda revisão humana. Não ampliar silenciosamente a regra de skill.
