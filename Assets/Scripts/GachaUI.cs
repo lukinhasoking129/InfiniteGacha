@@ -52,7 +52,7 @@ public partial class GachaUI : MonoBehaviour
     public NexusStartupUI StartupUI { get; private set; }
     public PartyManager Party { get; private set; }
     public ExpeditionController Expedition { get; private set; }
-    public const string UiVersion = "0.92.1";
+    public const string UiVersion = "0.93.0";
 
     void OnApplicationPause(bool paused)
     {
@@ -93,6 +93,7 @@ public partial class GachaUI : MonoBehaviour
         {
             equipmentSummonUI = gameObject.AddComponent<EquipmentSummonUI>();
             equipmentSummonUI.Initialize(this, rootCanvas);
+            InitializeSummonHub(rootCanvas);
         }
         RefreshGems();
         RestoreRecentResults();
@@ -435,6 +436,7 @@ public partial class GachaUI : MonoBehaviour
                 NexusEconomyRules.CanReceiveHeroes(save, count, out housingMessage);
         }
         if (equipmentSummonUI != null) equipmentSummonUI.RefreshButtons();
+        SummonHub?.Refresh();
     }
 
     void RefreshLocalizedChrome()
@@ -474,14 +476,21 @@ public partial class GachaUI : MonoBehaviour
 
     public void SetAltarMode(bool showEquipment)
     {
+        if(SummonPresentationBusy)return;
         if (showEquipment && NavigationUI != null && !NavigationUI.RequireTutorialAction("ItemSummon")) return;
         equipmentMode = showEquipment;
+        if(SummonHub!=null)SummonHub.Preferences.equipment=showEquipment;
         ApplyAltarMode();
         UpdateResultsStatus();
     }
 
     void ApplyAltarMode()
     {
+        if(SummonHub!=null)
+        {
+            if(!altarVisible){Ceremony.Close();heroSpendConfirmation.Close();equipmentSummonUI.ClosePresentation();}
+            HideLegacySummonControls();SummonHub.SetVisible(altarVisible);return;
+        }
         bool showHeroes = altarVisible && !equipmentMode;
         RefreshSummonExperience(showHeroes);
         bool wasVisible = resultsView.gameObject.activeSelf;
@@ -525,7 +534,13 @@ public partial class GachaUI : MonoBehaviour
         TryPullTier(count, advanced ? SummonTier.Advanced : SummonTier.Standard);
     }
 
+    bool executingSummon;
     void TryPullTier(int count, SummonTier tier)
+    {
+        if(executingSummon||equipmentSummonUI?.Ceremony?.Busy==true)return;
+        executingSummon=true;try{TryPullTierCore(count,tier);}finally{executingSummon=false;}
+    }
+    void TryPullTierCore(int count, SummonTier tier)
     {
         if (NavigationUI != null && !NavigationUI.RequireTutorialAction("HeroSummon")) return;
         if (Ceremony != null && Ceremony.Busy || heroSpendConfirmation != null && heroSpendConfirmation.Busy) return;
@@ -612,6 +627,7 @@ public partial class GachaUI : MonoBehaviour
     // --- UI: adiciona slots ao container (append) ---
     void AppendResultsUI(List<HeroInstance> results)
     {
+        if(SummonHub!=null)return; // The fixed portraits are presented by the existing ceremony, not duplicated behind it.
         if (resultsContainer == null || resultSlotPrefab == null)
         {
             Debug.LogWarning("AppendResultsUI: resultsContainer ou resultSlotPrefab não atribuídos.");

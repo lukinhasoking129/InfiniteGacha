@@ -8,7 +8,7 @@ public sealed class CeremonyFrame
     public GameObject Root { get; private set; }
     public RectTransform Safe, Stage;
     public Text Heading, Subtitle, Position;
-    public Button Next, Skip, Repeat;
+    public Button Next, Skip, Repeat, SkipCurrent;
     public SummonPortalGraphic Portal;
 
     public static float Duration(int grade, bool equipment, bool reduced)
@@ -18,8 +18,11 @@ public sealed class CeremonyFrame
     public static CeremonyFrame Create(Canvas canvas, string name, Action next, Action skip)
     {
         var f = new CeremonyFrame { Root = SummonUiElements.Modal(name, canvas) };
+        f.Root.AddComponent<SummonUiScope>();
         f.Safe = SummonUiElements.Rect("SafeContent", f.Root.transform, Vector2.zero, Vector2.one);
         f.Safe.gameObject.AddComponent<SafeAreaInset>();
+        var backdrop=SummonUiElements.Rect("CeremonyAtmosphere",f.Safe,Vector2.zero,Vector2.one).gameObject.AddComponent<RawImage>();
+        backdrop.texture=Resources.Load<Texture2D>("UI/NexusManhwaBackdrop-v1");backdrop.color=new Color(.18f,.22f,.32f,.45f);backdrop.raycastTarget=false;
         var rail = SummonUiElements.Plate("CeremonyRail", f.Safe, new Vector2(.04f, .875f), new Vector2(.96f, .98f), new Color(.018f, .03f, .06f));
         SummonUiElements.Plate("Accent", rail.transform, new Vector2(0, 0), new Vector2(1, .025f), new Color(.30f, .66f, .76f));
         f.Heading = SummonUiElements.Label("CeremonyHeading", f.Safe, new Vector2(.06f, .89f), new Vector2(.76f, .97f), "", 36);
@@ -29,7 +32,8 @@ public sealed class CeremonyFrame
         f.Portal = SummonUiElements.Rect("Portal", f.Stage, Vector2.zero, Vector2.one).gameObject.AddComponent<SummonPortalGraphic>();
         f.Portal.raycastTarget = false;
         f.Next = SummonUiElements.Button("NextReveal", f.Safe, new Vector2(.75f, .025f), new Vector2(.96f, .11f), GameText.Get("summon.ceremony.reveal"), () => next());
-        f.Skip = SummonUiElements.Button("SkipAll", f.Safe, new Vector2(.80f, .89f), new Vector2(.96f, .97f), GameText.Get("summon.ceremony.skip"), () => skip());
+        f.Skip = SummonUiElements.Button("SkipAll", f.Safe, new Vector2(.80f, .89f), new Vector2(.96f, .97f), SummonHubView.T("skipAll"), () => skip());
+        f.SkipCurrent=SummonUiElements.Button("SkipAnimation",f.Safe,new Vector2(.47f,.025f),new Vector2(.72f,.11f),SummonHubView.T("skipAnimation"),()=>next());
         return f;
     }
 
@@ -45,33 +49,33 @@ public sealed class CeremonyFrame
     public void Complete(Action repeat)
     {
         Skip.gameObject.SetActive(false);
+        SkipCurrent.gameObject.SetActive(false);
         Next.GetComponentInChildren<Text>().text = GameText.Get("summon.ceremony.done");
         if (repeat != null) Repeat = SummonUiElements.Button("SummonAgain", Safe, new Vector2(.45f, .025f), new Vector2(.73f, .11f), GameText.Get("summon.ceremony.again"), () => repeat());
     }
     public RectTransform SummaryRow(out ScrollRect scroll, bool single=false)
     {
         RectTransform row = SummonUiElements.Rect("ResultsRow", Safe, new Vector2(.04f, .23f), new Vector2(.96f, .84f));
-        scroll = row.gameObject.AddComponent<ScrollRect>(); scroll.horizontal = !single; scroll.vertical = false;
+        scroll = row.gameObject.AddComponent<ScrollRect>(); scroll.horizontal = false; scroll.vertical = true;
         scroll.movementType = ScrollRect.MovementType.Clamped;
         RectTransform viewport = SummonUiElements.Rect("Viewport", row, Vector2.zero, Vector2.one);
         viewport.gameObject.AddComponent<RectMask2D>(); viewport.gameObject.AddComponent<Image>().color = Color.clear;
-        RectTransform content = SummonUiElements.Rect("Cards", viewport, Vector2.zero, new Vector2(0, 1)); content.pivot = new Vector2(0, .5f);
-        if(single){content.anchorMin=new Vector2(.5f,0);content.anchorMax=new Vector2(.5f,1);content.pivot=new Vector2(.5f,.5f);}
-        var layout = content.gameObject.AddComponent<HorizontalLayoutGroup>(); layout.spacing = 20; layout.padding = new RectOffset(12, 12, 12, 12);
-        layout.childControlWidth = layout.childControlHeight = true; layout.childForceExpandWidth = false; layout.childForceExpandHeight = true;
-        content.gameObject.AddComponent<ContentSizeFitter>().horizontalFit = ContentSizeFitter.FitMode.PreferredSize;
+        RectTransform content = SummonUiElements.Rect("Cards", viewport, new Vector2(0,1), Vector2.one);content.pivot=new Vector2(.5f,1);
+        var layout=content.gameObject.AddComponent<GridLayoutGroup>();layout.spacing=new Vector2(16,16);layout.padding=new RectOffset(16,16,16,16);layout.constraint=GridLayoutGroup.Constraint.FixedColumnCount;
         scroll.viewport = viewport; scroll.content = content;
+        var responsive=row.gameObject.AddComponent<SummonResultLayout>();responsive.Scroll=scroll;responsive.Single=single;responsive.Reflow();
         return content;
     }
     public void FocusButton(ScrollRect scroll, int best)
     {
+        if(scroll.content.childCount<2)return;
         SummonUiElements.Button("FocusBest", Safe, new Vector2(.16f, .025f), new Vector2(.43f, .11f), GameText.Get("summon.ceremony.best"), () =>
         {
             if(scroll.content.childCount<2)return;
             Canvas.ForceUpdateCanvases();
-            float max = Mathf.Max(1, scroll.content.rect.width - scroll.viewport.rect.width);
+            float max = Mathf.Max(1, scroll.content.rect.height - scroll.viewport.rect.height);
             var selected = scroll.content.GetChild(best) as RectTransform;
-            scroll.horizontalNormalizedPosition = Mathf.Clamp01((selected.anchoredPosition.x - scroll.viewport.rect.width * .5f) / max);
+            scroll.verticalNormalizedPosition = 1-Mathf.Clamp01((-selected.anchoredPosition.y - scroll.viewport.rect.height * .5f) / max);
         });
     }
     public void Close()

@@ -19,6 +19,12 @@ public sealed class EquipmentSummonUI : MonoBehaviour
     SummonSpendConfirmation confirmation;
     Canvas canvas;
     public int LastPullCount { get; private set; }
+    public bool ConfirmationBusy=>confirmation!=null&&confirmation.Busy;
+    bool executing;
+    public void PullFromSelection(int count)=>Pull(count);
+    public void ClosePresentation(){Ceremony?.Close();confirmation?.Close();details?.Hide();}
+    public void HideLegacyControls()
+    {selectorRoot.SetActive(false);resultsRoot.SetActive(false);pullOneButton.gameObject.SetActive(false);pullTenButton.gameObject.SetActive(false);}
     bool pageVisible, equipmentMode;
 
     public void Initialize(GachaUI ui, Canvas canvas)
@@ -61,7 +67,7 @@ public sealed class EquipmentSummonUI : MonoBehaviour
         pullTenButton = Button(canvas.transform, "PullEquipmentTen", "INVOCAR EQUIP. ×10\n1000 OURO", 0.515f, 0.055f, 0.71f, 0.145f, () => Pull(10));
         details = gameObject.AddComponent<EquipmentDetailsUI>();
         details.Initialize(canvas, font);
-        Ceremony=gameObject.AddComponent<EquipmentSummonCeremony>();Ceremony.Initialize(canvas,details);
+        Ceremony=gameObject.AddComponent<EquipmentSummonCeremony>();Ceremony.Initialize(canvas,details,()=>owner.SummonHub?.Refresh());
         confirmation=gameObject.AddComponent<SummonSpendConfirmation>();
         ShowRecent();
         SetAltarState(false, false);
@@ -95,6 +101,12 @@ public sealed class EquipmentSummonUI : MonoBehaviour
 
     void Pull(int count)
     {
+        if(executing||owner.Ceremony.Busy)return;
+        executing=true;try{PullCore(count);}finally{executing=false;}
+    }
+    void PullCore(int count)
+    {
+        if(!SummonSelectionProjection.ValidQuantity(true,SummonTier.Standard,count)||GameSaveService.Current.activeMission!=null)return;
         if (!owner.NavigationUI.RequireTutorialAction("ItemSummon")) return;
         if(Ceremony!=null&&Ceremony.Busy||confirmation!=null&&confirmation.Busy)return;
         List<EquipmentInstance> results;
@@ -107,7 +119,7 @@ public sealed class EquipmentSummonUI : MonoBehaviour
         }
         GameSaveService.Save();
         owner.RefreshAfterEquipmentChange();
-        RefreshRows(results);
+        if(owner.SummonHub==null)RefreshRows(results);
         status.text = message + " Selecione uma peça para ver os detalhes.";
         LastPullCount=count;
         Ceremony.Begin(results,RequestRepeat);
@@ -117,7 +129,7 @@ public sealed class EquipmentSummonUI : MonoBehaviour
         if(LastPullCount<=0)return;
         int count=LastPullCount,cost=count*EquipmentGachaRules.CostPerPull;
         confirmation.Request(canvas,GameText.Get("summon.repeat.items",GameText.Arg("count",count)),cost,false,
-            ()=>GameSaveService.Current.gold<cost?GameText.Get("summon.repeat.insufficient"):null,
+            ()=>GameSaveService.Current.activeMission!=null?SummonHubView.T("mission"):!TutorialNavigationRules.AllowsAction(GameSaveService.Current,"ItemSummon")?GameText.LocalizeLiteral(TutorialRules.Guidance(GameSaveService.Current)):GameSaveService.Current.gold<cost?GameText.Get("summon.repeat.insufficient"):null,
             ()=>{Ceremony.Close();Pull(count);},message=>{status.text=message;Ceremony.ReportRepeatUnavailable(message);});
     }
 

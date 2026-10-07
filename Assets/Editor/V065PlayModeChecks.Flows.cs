@@ -36,7 +36,7 @@ public static partial class V065PlayModeChecks
         Check(GameObject.Find("ConfirmSummon")==null,"Gold hero repeat opened confirmation");
         Check(save.totalPulls==countBefore+10&&save.gold==goldBefore-ui.costPerPull*10,"Common x10 repeat changed cost/quantity");ui.Ceremony.Close();
         ui.SetAltarMode(true);yield return null;yield return Capture("Equipment-Altar");
-        Click("PullEquipmentTen",0);Check(equipment.Ceremony.Busy,"Paid equipment did not start ceremony");equipment.Ceremony.SkipAll();yield return null;
+        Click(ui.SummonHub!=null?"SummonPullTen":"PullEquipmentTen",0);Check(equipment.Ceremony.Busy,"Paid equipment did not start ceremony");equipment.Ceremony.SkipAll();yield return null;
         for(int i=0;i<3;i++)
         {
             int gold=save.gold,total=save.totalEquipmentPulls;
@@ -51,8 +51,8 @@ public static partial class V065PlayModeChecks
         save.gold=balance;equipment.Ceremony.Close();
         // Paid results are compared to a direct roll from an identical RNG snapshot.
         var clone=JsonUtility.FromJson<GameSaveData>(JsonUtility.ToJson(save));
-        Check(EquipmentGachaRules.Pull(clone,1,out var expected,out _),"Comparison roll failed");
-        Click("PullEquipmentOnce");equipment.Ceremony.Evaluate(1);equipment.Ceremony.SkipAll();yield return null;
+        Check(EquipmentGachaRules.Pull(clone,1,out var expected,out _,true),"Comparison roll failed");
+        Click(ui.SummonHub!=null?"SummonPullOne":"PullEquipmentOnce");equipment.Ceremony.Evaluate(1);equipment.Ceremony.SkipAll();yield return null;
         Check(save.equipmentRandomState==clone.equipmentRandomState&&save.gold==clone.gold&&save.totalEquipmentPulls==clone.totalEquipmentPulls&&
             JsonUtility.ToJson(save.equipmentInventory[save.equipmentInventory.Count-1])==JsonUtility.ToJson(expected[0]),"Scene changed item roll/RNG");
         equipment.Ceremony.Close();ui.NavigationUI.Show(NexusPage.Nexus);

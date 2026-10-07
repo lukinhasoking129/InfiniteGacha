@@ -6,15 +6,16 @@ using UnityEngine.UI;
 public sealed class SummonSpendConfirmation : MonoBehaviour
 {
     GameObject root;
+    bool executing;
     public bool Busy => root != null;
     // All repeat shortcuts share this currency policy. Gold never opens a modal.
     public void Request(Canvas canvas, string request, int cost, bool gems, Func<string> unavailable, Action repeat, Action<string> rejected)
     {
-        if (Busy) return;
+        if (Busy||executing) return;
         if (gems) { Show(canvas, request, cost, true, unavailable, repeat); return; }
         string reason = unavailable();
         if (!string.IsNullOrEmpty(reason)) { rejected?.Invoke(reason); return; }
-        repeat();
+        executing=true;try{repeat();}finally{executing=false;}
     }
     public void Show(Canvas canvas, string request, int cost, bool gems, Func<string> unavailable, Action confirm)
     {

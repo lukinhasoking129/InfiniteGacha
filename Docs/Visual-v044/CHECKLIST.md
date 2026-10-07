@@ -713,3 +713,22 @@ tela azul. Goldens/replays/save são tratados pelas regras versionadas.
   indisponível (-1), sem baseline controlado/player FPS/hardware certificado.
 - [pendente] Aprovação visual, revisão humana EN e Android/iOS
   [não validado em dispositivo]. Estado: ../0.92.1/CHECKLIST.md.
+
+## Adendo v0.93.0 — REMAKE 03 / Invocação
+
+- [validado] Seleção compartilhada Heróis/Equipamentos, altares/custos/chances
+  reais, garantia distinta do preço, resumo grade/lista e detalhes com contexto.
+- [validado] Duas cerimônias existentes refinadas; repetição de ouro direta,
+  gemas confirmadas/revalidadas uma vez, pular sem alterar o resultado.
+- [validado] Preferências aditivas/save 46, verso 3D único sob demanda,
+  tema/localização locais sem escala dupla; alvos de 48 unidades nos resumos.
+- [validado] 100 métodos previstos aprovados: matriz histórica headless,
+  gráficos V065/V093, golden idêntico, economia fresca e build Windows 0/0.
+  154 imagens novas; saves/backup/DOCX/golden intactos por SHA-256.
+- [parcial] Ilustrações por família e fichas legadas; histórico persistente de
+  equipamento não existe. V091 teve falha transitória de raça não reproduzida,
+  causa não comprovada e evidência mantida. Gráficos históricos completos não
+  repetidos. Medições são chamadas no Editor, não FPS/GC/GPU do player.
+- [pendente] Aceite visual, revisão humana EN, certificação do hardware mínimo
+  e Android/iOS [não validado em dispositivo]. Detalhes: ../0.93.0/CHECKLIST.md;
+  revisão: ../0.93.0/REVIEW.html. Nenhuma alteração de arte protegida nesta tarefa.

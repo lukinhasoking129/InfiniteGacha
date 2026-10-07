@@ -78,7 +78,7 @@ public static partial class V091PlayModeChecks
         foreach(HeroRace race in Enum.GetValues(typeof(HeroRace)))
         {
             Click("RosterFilters",-1);yield return null;Click("FilterRace",0);yield return null;Click("Choice_"+(int)race,0);yield return null;Click("CloseRosterDialog",-1);yield return null;
-            Check(view.Results.Count>0 && view.Results.All(h=>h.race==race),"UI race selection "+race);
+            Check(view.Results.Count>0 && view.Results.All(h=>h.race==race),"UI race selection "+race+" filter="+JsonUtility.ToJson(view.Preferences.filter)+" count="+view.Results.Count+" roster="+string.Join(",",GameSaveService.Current.heroes.Select(h=>h.instanceId+":"+h.race+":"+h.isAlive))+" results="+string.Join(",",view.Results.Select(h=>h.instanceId+":"+h.race)));
         }
         Click("ClearRosterFilters",0);yield return null;Click("RosterScope3",0);yield return null;
         Check(view.Results.All(h=>h.isFavorite),"Favorites shortcut");Capture(ui,"Favorites");Click("RosterScope0",-1);yield return null;

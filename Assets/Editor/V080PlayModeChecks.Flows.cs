@@ -97,7 +97,7 @@ public static partial class V080PlayModeChecks
         ui.SetAltarMode(true); yield return null;
         foreach (int count in new[] { 1, 10 })
         {
-            Click(count == 1 ? "PullEquipmentOnce" : "PullEquipmentTen"); yield return null;
+            Click(ui.SummonHub!=null?(count==1?"SummonPullOne":"SummonPullTen"):(count == 1 ? "PullEquipmentOnce" : "PullEquipmentTen")); yield return null;
             Check(GameObject.Find("PersistentGuide") == null && GameObject.Find("InGameSettings") == null, "Companion covers item ceremony");
             Click("SkipAll"); yield return null;
             for (int i = 0; i < 3; i++)

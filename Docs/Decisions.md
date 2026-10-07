@@ -2040,3 +2040,65 @@ Estas entradas são **proposta — aguardando aprovação do dono**; não consti
   passa pela API real das Configurações para aumentar/restaurar a fonte; verifica
   nome e ação principal após restaurar. Não alterar runtime para compensar um
   evento omitido pelo teste. Capturas finais regeneradas com esse fluxo.
+
+## 07/10/2026 — v0.93.0 / REMAKE 03 — Invocação
+
+- Branch `feat/summon-remake-v0930`; checkpoint recuperável `13b3b65` /
+  `checkpoint-before-summon-remake-v0930`. Preservados arquivos sujos anteriores,
+  saves pessoais, imagens históricas e checkpoints. Sem pacotes ou arte protegida.
+- Um hub de seleção, alimentado pelas regras existentes, integra as duas
+  cerimônias existentes. Descartada terceira implementação de cerimônia ou
+  duplicação de lógica de geração na UI. `CeremonyFrame` compartilha estrutura.
+- Quantidades exibidas: Comum 1/10, Avançado/Premium 1, Arsenal 1/10. Não oferecer
+  x10 de gemas com preço unitário; nenhum custo, taxa ou garantia foi alterado.
+  Todos os preços e faixas provêm dos serviços atuais e de BalanceCatalog.
+- Garantia heroica excepcional usa o contador compartilhado real de gemas;
+  garantia de lote comum não é trasladada ao equipamento. Equipamentos exibem
+  o pity B+ e a regra própria do lote. Base e próxima garantida são separados.
+- Histórico heroico mantém retenção 100. Equipamentos não têm diário persistente:
+  comunicar a lacuna e oferecer inventário, não fabricar histórico por estoque.
+  Dia de campanha não é tratado como hora civil de aquisição.
+- Preferências: DTO aditivo de apresentação, schema interno 1, save externo 46
+  inalterado. Modalidade/altar/ritmo/resumo não consomem DeterministicRandom.
+  Sem autoinvocação ao carregar; confirmação obrigatória de gemas permanece.
+- Ordem por raridade modifica somente índices de visualização, com desempate
+  pela ordem original. Dados persistidos/lista premiada não são reordenados.
+- Atlas original de itens compartilhado por família, rotulado como ilustração
+  da família. Sem afirmar correspondência exata de forma/desgaste/rank. Carta
+  heroica usa retrato persistente; somente um verso 3D ativo por resumo.
+- Tema e tradução do hub pertencem a SummonUiScope; excluídos do adaptador
+  global para evitar duplicação da fonte/pseudo. Layout mede texto na largura
+  final, em vez de reduzir fonte. Registros EN aguardam revisão humana.
+- O teste gráfico inicial V065 já falhou antes de alterações: clone chamava
+  Pull com compose=false, enquanto UI usa compose=true desde P74. Corrigir
+  exclusivamente o fixture, manter o assert de JSON/RNG e produção intactos.
+  Fixtures V065/V080 passam a clicar nas ações reais do novo hub.
+- Prévia de seleção é portal/insígnia, não promessa de herói premiado. Não se
+  acrescentou arte de banner copiada, sorteio de preview ou conteúdo novo.
+- Sem Android conectado, emulador, Mac ou conta Apple Developer. Capturas por
+  proporção no Windows NÃO certificam aparelho; iOS [não validado em dispositivo].
+- Não houve magenta reproduzido nas amostras iniciais; nenhuma troca de cor
+  mascarou shader/material ausente. Resultado visual ainda depende do dono.
+- Último altar heroico não é substituído ao selecionar o Arsenal. Restaurar
+  apresentação padrão sincroniza também a modalidade proprietária; histórico
+  conserva o filtro todos/altar ao mudar idioma. Projeções continuam imutáveis.
+- O runner gráfico V065 encontrou botão ItemDetails com 44,1 unidades no
+  resumo padrão. Corrigida a célula para reservar pelo menos 52,65 unidades
+  mesmo no tamanho pequeno; rank/nome/ilustração deslocados sem sobreposição.
+  Não reduzir a exigência de 48. V093 passa a verificar ações nas cerimônias
+  e nos três tamanhos de resumo de itens. Melhor resultado existe só em lotes,
+  não como ação redundante/no-op em resultado individual.
+- V093 aguarda um quadro após trocar idioma antes de raycast: o popup é
+  reconstruído e o recorte do Canvas precisa completar seu ciclo. Mantida
+  a checagem real do botão atingido, sem substituir por onClick direto.
+- V091/Polish falhou uma vez no filtro Draconid e passou na execução diagnóstica
+  sem mudança de regra/consulta. Causa não comprovada; dump do assert ampliado,
+  critério intacto e tentativa falhada preservada. Não alegar correção sem prova.
+- Escopo de validação: matriz histórica headless + gráficos V065/V093 + golden,
+  economia fresca e Windows. Não afirmar execução de todos os gráficos históricos
+  do VisualSlice. Retomada reaproveita checks históricos desta sessão; checks
+  novos/golden/economia/build e capturas pertinentes são executados novamente.
+- Autorização para remover somente o build v0.89.0 recebida, mas a ferramenta
+  bloqueou a operação exata. Nada removido nem contornado por outro mecanismo.
+  Seu tamanho é aproximadamente 293 MiB, não os 3 GiB necessários antes.
+  Guardas originais mantidos; a folga posterior veio do estado do próprio host.

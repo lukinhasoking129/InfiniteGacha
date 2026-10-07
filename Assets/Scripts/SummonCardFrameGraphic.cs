@@ -6,6 +6,7 @@ using UnityEngine.EventSystems;
 [RequireComponent(typeof(CanvasRenderer))]
 public sealed class SummonCardFrameGraphic : MaskableGraphic
 {
+    public bool Compact, Plain;
     protected override void OnPopulateMesh(VertexHelper vh)
     {
         vh.Clear();Rect r=rectTransform.rect;
@@ -14,6 +15,7 @@ public sealed class SummonCardFrameGraphic : MaskableGraphic
         Border(vh,new Rect(r.x+7,r.y+7,r.width-14,r.height-14),1,Color.Lerp(color,Color.white,.30f));
         Color soft=color;soft.a=.32f;
         Border(vh,new Rect(r.x+12,r.y+12,r.width-24,r.height-24),1,soft);
+        if(Compact||Plain)return;
         Vector2 center=new Vector2(r.center.x,r.y+r.height*.69f);
         for(int ring=0;ring<3;ring++)
         {

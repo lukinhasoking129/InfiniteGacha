@@ -13,21 +13,22 @@ public sealed class EquipmentSummonCeremony : MonoBehaviour
     IReadOnlyList<EquipmentInstance> items;
     GameObject card;
     Action repeat;
+    Action refreshed;
     int index;
     float elapsed;
     bool revealed, summary;
     public bool Busy => frame!=null&&frame.Root!=null;
     public bool ManualClock { get; set; }
     public bool Summary => summary;
-    public float Duration=>CeremonyFrame.Duration(Busy?Grade(items[index]):1,true,PlayerAccessibility.ReduceMotion);
-    public void Initialize(Canvas target, EquipmentDetailsUI itemDetails){canvas=target;details=itemDetails;}
+    public float Duration=>CeremonyFrame.Duration(Busy?Grade(items[index]):1,true,PlayerAccessibility.ReduceMotion||SummonPresentationPreferences.Read(GameSaveService.Current).quick);
+    public void Initialize(Canvas target, EquipmentDetailsUI itemDetails,Action onClose=null){canvas=target;details=itemDetails;refreshed=onClose;}
     public void Begin(IReadOnlyList<EquipmentInstance> results,Action onRepeat=null)
     {
         Close();if(results==null||results.Count==0)return;
         items=results;repeat=onRepeat;index=0;summary=false;
         frame=CeremonyFrame.Create(canvas,"EquipmentSummonCeremony",Next,SkipAll);
         GameEventBus.Publish(new EquipmentSummonPresentationStarted(results.Count));
-        ShowItem();
+        if(SummonPresentationPreferences.Read(GameSaveService.Current).skip)SkipAll();else ShowItem();
     }
     static int Grade(EquipmentInstance item)=>Mathf.Clamp((int)item.rank+1,1,7);
     void ShowItem()
@@ -78,17 +79,19 @@ public sealed class EquipmentSummonCeremony : MonoBehaviour
         frame.Heading.text=GameText.Get("summon.item.complete");frame.Subtitle.text=GameText.Get("summon.item.summary");
         frame.Position.text=items.Count.ToString();frame.Complete(repeat);
         var content=frame.SummaryRow(out ScrollRect scroll,items.Count==1);
-        for(int i=0;i<items.Count;i++)
+        var order=SummonResultLayout.Order(items.Count,i=>(int)items[i].rank*4+(int)items[i].rankModifier);
+        for(int n=0;n<order.Length;n++)
         {
-            var entry=EquipmentRevealCard.Create(content,items[i],i==best,ShowDetails);
+            int i=order[n];
+            var entry=EquipmentRevealCard.Create(content,items[i],items.Count>1&&i==best,ShowDetails);
             var layout=entry.AddComponent<LayoutElement>();layout.minWidth=240;layout.preferredWidth=items.Count==1?400:280;
         }
-        frame.FocusButton(scroll,best);Canvas.ForceUpdateCanvases();scroll.horizontalNormalizedPosition=0;
+        frame.FocusButton(scroll,Array.IndexOf(order,best));Canvas.ForceUpdateCanvases();scroll.horizontalNormalizedPosition=0;
     }
     public void ReportRepeatUnavailable(string message) { if (Busy) frame.Subtitle.text = message; }
     void ShowDetails(EquipmentInstance item)=>details?.ShowFromSummon(item);
     public void Close()
-    {details?.Hide();frame?.Close();frame=null;items=null;card=null;repeat=null;}
+    {bool wasBusy=Busy;details?.Hide();frame?.Close();frame=null;items=null;card=null;repeat=null;if(wasBusy)refreshed?.Invoke();}
     void OnDisable()=>Close();
 }
 public readonly struct EquipmentSummonPresentationStarted

@@ -96,7 +96,7 @@ public sealed class LocalizedCanvas : MonoBehaviour
         foreach (Text label in texts)
         {
             if (label == null) continue;
-            bool ownsText = label.GetComponentInParent<ItemInventoryView>() != null;
+            bool ownsText = label.GetComponentInParent<ItemInventoryView>() != null || label.GetComponentInParent<SummonUiScope>() != null;
             if (!states.TryGetValue(label, out TextState state))
             {
                 state = new TextState { source = label.text, shown = null, baseSize = label.fontSize,

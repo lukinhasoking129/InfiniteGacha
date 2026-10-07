@@ -1,0 +1,10 @@
+operation,elapsed_ms,managed_memory_bytes,objects,cameras,render_textures,scope
+open_selection,10.3426,621744128,6435,3,2,Editor_call_not_player_frame_GC_unavailable
+equipment_tab,2.0498,659075072,6419,2,10,Editor_call_not_player_frame_GC_unavailable
+open_history,3.9293,686911488,6436,2,10,Editor_call_not_player_frame_GC_unavailable
+open_presentation,5.9948,688713728,6452,2,4,Editor_call_not_player_frame_GC_unavailable
+hero_x10_summary,270.9051,732114944,8262,11,16,Editor_call_not_player_frame_GC_unavailable
+hero_details,56.0719,736690176,6744,3,8,Editor_call_not_player_frame_GC_unavailable
+item_x10_summary,55.1712,666611712,6552,2,7,Editor_call_not_player_frame_GC_unavailable
+item_details,4.7841,668622848,6557,2,7,Editor_call_not_player_frame_GC_unavailable
+settled_after_40_ceremonies,0.0594,724459520,6445,2,5,Editor_call_not_player_frame_GC_unavailable

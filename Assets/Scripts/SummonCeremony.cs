@@ -26,7 +26,7 @@ public sealed partial class SummonCeremony : MonoBehaviour
     public bool Busy => root != null;
     public bool ManualClock { get; set; }
     public int CurrentIndex => index;
-    public float Duration => CeremonyFrame.Duration(Busy ? heroes[index].starGrade : 1, false, PlayerAccessibility.ReduceMotion);
+    public float Duration => CeremonyFrame.Duration(Busy ? heroes[index].starGrade : 1, false, PlayerAccessibility.ReduceMotion || SummonPresentationPreferences.Read(GameSaveService.Current).quick);
     public bool Summary => summary;
 
     public void Initialize(Canvas target)
@@ -45,7 +45,7 @@ public sealed partial class SummonCeremony : MonoBehaviour
         silhouette=SummonUiElements.Rect("Silhouette",stage,new Vector2(.19f,.02f),new Vector2(.81f,.98f)).gameObject.AddComponent<RawImage>();
         var aspect=silhouette.gameObject.AddComponent<AspectRatioFitter>();aspect.aspectMode=AspectRatioFitter.AspectMode.FitInParent;aspect.aspectRatio=1;
         silhouette.raycastTarget=false;
-        ShowHero();
+        if(SummonPresentationPreferences.Read(GameSaveService.Current).skip)SkipAll();else ShowHero();
     }
     void ShowHero()
     {

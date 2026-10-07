@@ -1,0 +1,2 @@
+Magenta pixels=0
+Simulated landscape layout on Windows; not device certified.

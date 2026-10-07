@@ -1,4 +1,16 @@
-# Pick Me Up Infinite Gacha — v0.92.1
+# Pick Me Up Infinite Gacha — v0.93.0
+
+v0.93.0 integra o REMAKE 03 de Invocação: seleção compartilhada de Heróis e
+Equipamentos, custos/chances/garantias reais, as duas cerimônias refinadas,
+resumos em grade/lista, detalhes e repetição segura. Preferências são somente
+de apresentação; save 46, geração e goldens preservados. Candidato integrado,
+não aceite visual final nem certificação móvel. Evidências e limites:
+`Docs/0.93.0/CHECKLIST.md`; comparação: `Docs/0.93.0/REVIEW.html`;
+cinco passos: `Docs/0.93.0/TESTAR.md`.
+Cem métodos previstos aprovados (históricos headless + gráficos V065/V093),
+154 capturas novas e rebuild Windows com zero erros/avisos. Desempenho no
+executável e aparelhos continuam não certificados; escopo completo no checklist.
+Runner protegido: `Tools/ValidateSummonRemake.ps1 -FullSuite -CaptureUI -BuildWindows`.
 
 v0.92.1 refina Itens com grade compacta, controles mais enxutos, seleção clara,
 resumo hierarquizado e ações fixas. Atlas original pintado compartilhado por

@@ -27,8 +27,9 @@ public static class SummonUiElements
         text.color = new Color(.91f,.94f,.97f);
         text.alignment = TextAnchor.MiddleCenter;
         text.fontSize = size;
+        if(parent.GetComponentInParent<SummonUiScope>()!=null)text.fontSize=Mathf.RoundToInt(size*PlayerAccessibility.FontPercent/100f);
         text.resizeTextForBestFit = true;
-        text.resizeTextMinSize = 12; text.resizeTextMaxSize = size;
+        text.resizeTextMinSize = 12; text.resizeTextMaxSize = text.fontSize;
         text.raycastTarget = false; text.text = value;
         return text;
     }
