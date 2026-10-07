@@ -751,3 +751,16 @@ tela azul. Goldens/replays/save são tratados pelas regras versionadas.
   de apps do usuário. Limite de 80% atingiu 81% e interrompeu a própria sessão.
 - [pendente] Aceite visual, revisão humana EN, FPS/GPU/GC do player, aparelhos
   Android/iOS [não validado em dispositivo]. Evidências: ../0.94.0/CHECKLIST.md.
+
+## v0.94.1 — imagem inteira na faixa de Invocação (07/10/2026)
+
+- [validado] 630 checks leves do método real: banda completa por altar, UVs
+  sem recorte, isolamento de banda e clamp. Runtime compilado sem diagnósticos.
+- [validado] Save/backup pessoais, golden histórico, DOCX e pintura preservados
+  por SHA-256. Nenhum caminho protegido de arte editado.
+- [parcial] FitInParent e slot responsivo separado do texto integrados. Não
+  confundir UVs testadas com aprovação visual nativa do layout final.
+- [pendente] Editor parou a 81% de commit; teste nativo e captura final não
+  executados. Suíte completa/build dispensados nesta etapa pelo dono. Sem retry
+  ou aumento dos limites. Evidências e roteiro em ../0.94.1/CHECKLIST.md.
+- [pendente] Android/iOS [não validado em dispositivo].

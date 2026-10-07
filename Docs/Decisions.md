@@ -2141,3 +2141,23 @@ Estas entradas são **proposta — aguardando aprovação do dono**; não consti
   ao início desta tarefa (10:47:49 / 10:47:08); SHA final registrado. Os hashes
   da v0.93.0 não devem ser usados como baseline de hoje, pois houve sessão do
   dono entre as versões. Não restaurar ou sobrescrever seu progresso atual.
+
+## 07/10/2026 — v0.94.1: pintura inteira na faixa de Invocação
+
+- Causa do zoom: SummonBannerArt.Crop calculava UVs de preenchimento (cover)
+  usando a proporção do banner completo. Em faixas largas, descartava o topo
+  e a parte inferior da pintura. Não era zoom da câmera ou do modelo 3D.
+- Usar a banda COMPLETA do altar selecionado no atlas, não mostrar as três
+  pinturas simultaneamente. AspectRatioFitter em FitInParent mantém a razão
+  2:1 em um slot separado à direita do texto, acompanhando a largura responsiva.
+  Aceitar margens do fundo existente quando as proporções não coincidirem.
+  Alternativas descartadas: distorcer a pintura, recortá-la para preencher,
+  regenerar a arte ou colocá-la atrás de todo o texto.
+- Alteração exclusivamente de apresentação, sem assets novos, regras, RNG,
+  custos, chances, conteúdo de save ou dependências externas. API Crop mantida
+  por compatibilidade com os testes existentes, agora retorna a banda inteira.
+- Dono dispensou a suíte completa nesta etapa. Executados somente checks leves
+  do método real e compilação gerenciada. Runtime aprovado; Editor interrompido
+  a 81% de memória comprometida (limite 80%). Não repetir a carga nas mesmas
+  condições, não encerrar aplicativos do dono e não elevar limites. Teste nativo
+  específico está preparado, mas não executado; captura final/build pendentes.

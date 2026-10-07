@@ -3,6 +3,7 @@ using UnityEngine.UI;
 
 public sealed partial class SummonHubView
 {
+    RectTransform artworkSlot;
     Color Accent=>prefs.equipment?new Color(.94f,.77f,.43f):prefs.altar==0?new Color(.87f,.67f,.42f):prefs.altar==1?new Color(.49f,.8f,.87f):new Color(.79f,.65f,.95f);
     Text Type(string name,Transform parent,string value,int offset=0,bool bold=false)
     {var text=ui.Text(name,parent,value,ui.FontSize+offset,bold);typeSizes[text]=offset;text.gameObject.AddComponent<SummonTextLayout>();return text;}
@@ -23,7 +24,8 @@ public sealed partial class SummonHubView
         body=RosterUiElements.Rect("SummonBody",layout);RosterUiElements.Size(body).flexibleHeight=1;body.gameObject.AddComponent<RectMask2D>();
         visual=RosterUiElements.Rect("AltarVisual",body);RosterUiElements.Stretch(visual);
         var backdrop=visual.gameObject.AddComponent<RawImage>();backdrop.texture=Resources.Load<Texture2D>("UI/NexusManhwaBackdrop-v1");backdrop.color=new Color(.3f,.34f,.45f,.45f);backdrop.raycastTarget=false;
-        var artwork=RosterUiElements.Rect("HeroAltarIllustration",visual);RosterUiElements.Stretch(artwork);banner=artwork.gameObject.AddComponent<SummonBannerArt>();
+        artworkSlot=RosterUiElements.Rect("HeroAltarArtworkSlot",visual);Anchor(artworkSlot,.38f,0,1,1);
+        var artwork=RosterUiElements.Rect("HeroAltarIllustration",artworkSlot);RosterUiElements.Stretch(artwork);banner=artwork.gameObject.AddComponent<SummonBannerArt>();
         BuildEquipmentShowcase();
         var shade=RosterUiElements.Rect("BannerReadability",visual);RosterUiElements.Stretch(shade);Surface(shade,SummonSurfaceKind.BannerShade,Color.white);
         information=ui.Stack("AltarInformation",body,false,16);Anchor(information,0,.02f,.38f,.98f);
@@ -96,6 +98,7 @@ public sealed partial class SummonHubView
     {
         if(!initialized)return;ui=new RosterUiElements(ui.Font,canvas);Canvas.ForceUpdateCanvases();
         information.anchorMax=new Vector2(layout.rect.width<1500?.43f:.38f,.98f);
+        artworkSlot.anchorMin=new Vector2(information.anchorMax.x,0);
         foreach(var text in GetComponentsInChildren<Text>(true))
         {text.fontSize=ui.FontSize+(typeSizes.TryGetValue(text,out int offset)?offset:0);if(text.transform.parent.GetComponent<LayoutGroup>()!=null&&text.GetComponent<SummonTextLayout>()==null)text.gameObject.AddComponent<SummonTextLayout>();}
         foreach(var button in GetComponentsInChildren<Button>(true))

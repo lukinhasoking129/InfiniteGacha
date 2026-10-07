@@ -1,4 +1,11 @@
-# Pick Me Up Infinite Gacha — v0.94.0
+# Pick Me Up Infinite Gacha — v0.94.1
+
+v0.94.1 remove o zoom/recorte da ilustração da faixa de Invocação de Heróis:
+cada altar mostra sua pintura completa, proporcional e encaixada ao lado do
+texto. Arte, regras e save 46 preservados. Compilação gerenciada do runtime e
+630 checks leves aprovados; Editor interrompido pelo guarda de memória.
+Sem suíte completa/build/captura final nesta etapa. Evidências e cinco passos:
+`Docs/0.94.1/CHECKLIST.md` e `Docs/0.94.1/TESTAR.md`.
 
 v0.94.0 refina a seleção de Invocação: arte original por altar, seletores
 compactos, Arsenal sem coluna vazia, garantia visual e ações com custo/moeda
