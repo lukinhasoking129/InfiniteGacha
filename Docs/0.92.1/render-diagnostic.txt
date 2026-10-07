@@ -1,0 +1,6 @@
+atlas=RGBA32
+ItemsHeading size=(1788.00, 50.00) min=50 preferred=50 flex=0
+ItemTools size=(1788.00, 55.50) min=50 preferred=55,5 flex=0
+ItemSearch size=(1170.00, 55.50) min=55,5 preferred=55,5 flex=0
+ItemBody size=(1788.00, 615.50) min=84 preferred=97 flex=1
+ItemSummaryScroll size=(346.00, 518.50) min=0 preferred=0 flex=1

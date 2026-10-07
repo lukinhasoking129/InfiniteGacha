@@ -17,20 +17,9 @@ public sealed partial class ItemInventoryView
         int columns=ItemCollectionLayout.Columns(available,Current.size,ui.FontSize,Current.compact);
         float cellWidth=(available-(columns-1)*12)/columns;
         float cellHeight=ItemCollectionLayout.CellHeight(ui.FontSize,Current.compact,Current.showLocation,Current.showState);
-        // Budget title space for actual translated names instead of clipping long names.
+        // Bounded two-line labels. An outlier name must never enlarge the entire inventory.
         empty.fontSize=ui.FontSize;
-        foreach(var row in query.Results)
-        {
-            float nameHeight=TextHeight(row.name,Current.compact?cellWidth*.5f:cellWidth-24,ui.FontSize);
-            cellHeight=Mathf.Max(cellHeight,nameHeight/(Current.compact ? .5f : .25f));
-            if(Current.showLocation)
-                cellHeight=Mathf.Max(cellHeight,TextHeight(Location(row),cellWidth*(Current.compact ? .76f : .88f),ui.FontSize-3)/(Current.compact ? .42f : .13f));
-            if(Current.showState)
-            {
-                string state=GameText.Get("items92."+(row.broken?"broken":row.missionLocked?"mission":row.retained?"escrow":row.bonded?"personal":"blank"));
-                cellHeight=Mathf.Max(cellHeight,TextHeight(state,cellWidth*(Current.compact ? .24f : .39f),ui.FontSize-3)/(Current.compact ? .45f : .15f));
-            }
-        }
+        if(!Current.compact)cellHeight=ItemCollectionLayout.GridHeight(cellWidth,ui.FontSize);
         float y=10;int column=0;string previous=null;
         foreach(var row in query.Results)
         {
@@ -71,7 +60,7 @@ public sealed partial class ItemInventoryView
             {
                 if(cells==pool.Count)pool.Add(ItemCollectionCell.Create(content,ui,Current.compact,Select));
                 var cell=pool[cells++];cell.gameObject.SetActive(true);Place((RectTransform)cell.transform,token.rect);
-                cell.Bind(token.row,selected?.id==token.row.id,Current,ui,Location(token.row));
+                cell.Bind(token.row,selected?.id==token.row.id,Current,ui,CompactLocation(token.row));
             }
             else
             {
@@ -86,6 +75,12 @@ public sealed partial class ItemInventoryView
     {rect.anchorMin=rect.anchorMax=new Vector2(0,1);rect.pivot=new Vector2(0,1);rect.anchoredPosition=new Vector2(box.x,-box.y);rect.sizeDelta=box.size;}
     string Location(ItemCollectionRow row)
     {return row.LocationLabel??(row.LocationLabel=BuildLocation(row));}
+    string CompactLocation(ItemCollectionRow row)
+    {
+        if(row.retained)return T("escrow");
+        if(row.equipped)return row.ownerName??T("scope.Equipped");
+        return Location(row);
+    }
     string BuildLocation(ItemCollectionRow row)
     {
         if(row.kind==ItemCollectionKind.Material)return GameText.Get("items70.type."+(MaterialStockType)row.type);

@@ -1,0 +1,12 @@
+{
+  "Method": "V078TrainingAudit.RunAfterBatch",
+  "ExitCode": 0,
+  "StopReason": null,
+  "ElapsedSeconds": 25.96,
+  "NoGraphics": true,
+  "Workers": 2,
+  "MinimumFreeMemoryMB": 4096,
+  "MaximumCommitPercent": 80,
+  "MaximumUnityPrivateMB": 5120,
+  "Log": "C:\\Users\\Usuario\\Documents\\Projetos\\Unity\\Infinite Gacha\\InfiniteGacha\\Docs\\0.92.1\\HostChecks\\20261006-234349-V078TrainingAudit-RunAfterBatch\\unity.log"
+}

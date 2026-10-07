@@ -59,7 +59,14 @@ public static partial class V092PlayModeChecks
         var view=ui.NavigationUI.ItemCollection;Check(view!=null,"New items view not integrated");var save=GameSaveService.Current;
         int rng=save.randomState,equipmentRng=save.equipmentRandomState;
         if(view==null)yield break;view.Preferences.equipment.RestoreDefault();view.SetMaterials(false);view.RefreshData();view.RebuildLayoutNow();
+        if(IsPolish)ValidatePolish(view);
         Capture(ui,"Equipment");
+        if(IsPolish&&SessionState.GetBool(Graphics,false))
+        {
+            int originalFont=save.accessibilityFontPercent;PlayerAccessibility.SetFontPercent(150);
+            try{CaptureAt(ui,"EquipmentFont150","pt-BR",new Vector2Int(1920,1080));CaptureAt(ui,"EquipmentFont150",GameText.PseudoLocale,new Vector2Int(2340,1080));}
+            finally{PlayerAccessibility.SetFontPercent(originalFont);view.RebuildLayoutNow();}
+        }
         foreach(bool touch in new[]{false,true})
         {
             GameInput.ForceTouchForTests=touch;view.RebuildLayoutNow();
@@ -77,6 +84,11 @@ public static partial class V092PlayModeChecks
         view.Preview(save.heroes[0],save.equipmentInventory[3],EquipmentSlot.MainHand);yield return null;Capture(ui,"Comparison");
         string weapon=save.heroes[0].equippedMainHandId;Click("CancelItemComparison",-1);yield return null;Check(save.heroes[0].equippedMainHandId==weapon,"Cancel equipped candidate");
         view.SetMaterials(true);yield return null;view.RebuildLayoutNow();Capture(ui,"Materials");
+        if(IsPolish)
+        {
+            Check(ItemIconGraphic.MaterialAtlas!=null&&ItemIconGraphic.MaterialAtlas.format!=TextureFormat.Alpha8,"Material atlas lacks painted RGB");
+            Check(view.GetComponentsInChildren<ItemIconGraphic>().All(g=>g.mainTexture==ItemIconGraphic.MaterialAtlas||g.mainTexture==ItemIconGraphic.Atlas),"Material pool uses unrelated texture");
+        }
         view.SelectId("material:Wood");yield return null;view.OpenMaterialUses((MaterialStockEntry)view.Selected.source);yield return null;Capture(ui,"MaterialUses");Click("CloseItemDialog",-1);yield return null;
         var csv=new List<string>{"equipment_instances,operation,elapsed_ms,allocation_bytes,active_cells,pooled_cells,total_memory_bytes,scope"};
         foreach(int n in new[]{10,50,200,500})
@@ -98,12 +110,13 @@ public static partial class V092PlayModeChecks
             Check(view.GetComponentsInChildren<RawImage>(true).Length==0&&view.GetComponentsInChildren<Camera>(true).Length==0,"Per-cell 3D preview");
         }
         Check(save.randomState==rng&&save.equipmentRandomState==equipmentRng,"Presentation consumed campaign RNG");
-        Directory.CreateDirectory("Docs/0.92.0");File.WriteAllLines("Docs/0.92.0/ui-benchmark.csv",csv);
+        Directory.CreateDirectory(OutputFolder);File.WriteAllLines(OutputFolder+"/ui-benchmark.csv",csv);
     }
     static void Measure(List<string> csv,int n,string operation,ItemInventoryView view,Action action)
     {
+        bool available=V092AllocationCounter.Available;
         long start=GC.GetAllocatedBytesForCurrentThread();var timer=Stopwatch.StartNew();action();timer.Stop();
-        csv.Add(n+","+operation+","+timer.Elapsed.TotalMilliseconds.ToString("F4",CultureInfo.InvariantCulture)+","+(GC.GetAllocatedBytesForCurrentThread()-start)+","+view.ActiveCellCount+","+view.PooledCellCount+","+GC.GetTotalMemory(false)+",editor_UI_call_not_frame_or_player");
+        csv.Add(n+","+operation+","+timer.Elapsed.TotalMilliseconds.ToString("F4",CultureInfo.InvariantCulture)+","+V092AllocationCounter.Delta(start)+","+view.ActiveCellCount+","+view.PooledCellCount+","+GC.GetTotalMemory(false)+",editor_UI_call_not_frame_or_player"+(available?"":"_allocation_counter_unavailable"));
     }
     static void Click(string name,int pointer)
     {
@@ -112,8 +125,8 @@ public static partial class V092PlayModeChecks
     }
     static void Finish(bool ok,string reason)
     {
-        if(finished)return;finished=true;code=ok?0:1;Directory.CreateDirectory("Docs/0.92.0");
-        File.WriteAllText("Docs/0.92.0/"+(SessionState.GetBool(Graphics,false)?"ui":"playmode")+"-result.txt",(ok?"PASS ":"FAIL ")+checks+"\n"+reason);
+        if(finished)return;finished=true;code=ok?0:1;Directory.CreateDirectory(OutputFolder);
+        File.WriteAllText(OutputFolder+"/"+(SessionState.GetBool(Graphics,false)?"ui":"playmode")+"-result.txt",(ok?"PASS ":"FAIL ")+checks+"\n"+reason);
         UnityEngine.Debug.Log("V092_PLAY_"+(ok?"PASS ":"FAIL ")+checks+" "+reason);GameInput.ForceTouchForTests=false;if(EditorApplication.isPlaying)EditorApplication.ExitPlaymode();
     }
 }

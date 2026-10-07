@@ -1,4 +1,12 @@
-# Pick Me Up Infinite Gacha — v0.92.0
+# Pick Me Up Infinite Gacha — v0.92.1
+
+v0.92.1 refina Itens com grade compacta, controles mais enxutos, seleção clara,
+resumo hierarquizado e ações fixas. Atlas original pintado compartilhado por
+família substitui as silhuetas geométricas. Testes nativos, golden e 128 capturas
+novas passaram; aprovação visual e certificação em aparelhos permanecem pendentes.
+97 métodos de validação aprovados e build Windows com zero erros/avisos.
+Resultado e limites: `Docs/0.92.1/CHECKLIST.md`.
+Comparação visual: `Docs/0.92.1/REVIEW.html`; cinco passos: `Docs/0.92.1/TESTAR.md`.
 
 v0.92.0 integra o REMAKE 02: coleção reciclada de equipamentos/materiais,
 filtros de seleção direta, localização real por herói/slot, comparação antes

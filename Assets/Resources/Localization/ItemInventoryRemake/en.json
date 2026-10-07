@@ -2,6 +2,18 @@
   "schemaVersion": 1,
   "locale": "en",
   "entries": [
+    { "key": "items92.materialSearch", "text": "Search materials by name…" },
+    { "key": "items92.selectionHint", "text": "Select an item to inspect or compare" },
+    { "key": "items92.illustration", "text": "Item family illustration" },
+    { "key": "items92.effectMore", "text": "View effect and conditions" },
+    { "key": "items92.durabilityShort", "text": "Durability {current}/{max}" },
+    { "key": "items92.rust", "text": "Rust {value}%" },
+    { "key": "items92.edge", "text": "Sharpness {value}%" },
+    { "key": "items92.attr.strength", "text": "Strength" },
+    { "key": "items92.attr.intelligence", "text": "Intelligence" },
+    { "key": "items92.attr.resistance", "text": "Resistance" },
+    { "key": "items92.attr.agility", "text": "Agility" },
+    { "key": "items92.noStatBonus", "text": "No direct attribute bonus" },
     {
       "key": "items92.carrier",
       "text": "{hero}: {count} dose(s) · {team}"
@@ -209,11 +221,11 @@
     },
     {
       "key": "items92.equipmentCount",
-      "text": "{total} instances · {found} results"
+      "text": "{total} items · {found} shown"
     },
     {
       "key": "items92.materialCount",
-      "text": "{total} owned types · {found} results"
+      "text": "{total} types · {found} shown"
     },
     {
       "key": "items92.activeFilters",
@@ -405,7 +417,7 @@
     },
     {
       "key": "items92.details",
-      "text": "Full details"
+      "text": "Details"
     },
     {
       "key": "items92.compare",

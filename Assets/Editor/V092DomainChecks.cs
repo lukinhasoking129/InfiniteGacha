@@ -10,6 +10,8 @@ using UnityEngine;
 public static class V092DomainChecks
 {
     static int checks;
+    static string OutputFolder="Docs/0.92.0";
+    public static void RunPolishBatch(){OutputFolder="Docs/0.92.1";RunBatch();}
     static void Check(bool ok,string why){checks++;if(!ok)throw new InvalidOperationException(why);}
     public static GameSaveData Fixture(int count=50)
     {
@@ -73,7 +75,7 @@ public static class V092DomainChecks
             var old=JsonUtility.FromJson<GameSaveData>(before);old.itemInventoryPreferences=restored;var migrated=JsonUtility.FromJson<GameSaveData>(JsonUtility.ToJson(old));
             Check(migrated.saveVersion==46&&migrated.gold==save.gold&&migrated.randomState==save.randomState&&migrated.heroes.Count==save.heroes.Count&&migrated.equipmentInventory.Count==save.equipmentInventory.Count,"Additive migration lost progress");
             Check(GameText.ReadDocument("pt-BR").entries.Where(e=>e.key.StartsWith("items92.")).All(e=>GameText.HasKey(e.key,"en")),"Missing localization");
-            Benchmarks();Directory.CreateDirectory("Docs/0.92.0");File.WriteAllText("Docs/0.92.0/domain-result.txt","PASS "+checks+"\nNative projection/query/preview/save checks; not visual approval.");
+            Benchmarks();Directory.CreateDirectory(OutputFolder);File.WriteAllText(OutputFolder+"/inventory-domain-result.txt","PASS "+checks+"\nNative projection/query/preview/save checks; not visual approval.");
             UnityEngine.Debug.Log("V092_DOMAIN_PASS "+checks);EditorApplication.Exit(0);
         }
         catch(Exception e){UnityEngine.Debug.LogException(e);EditorApplication.Exit(1);}
@@ -81,14 +83,15 @@ public static class V092DomainChecks
     static void Benchmarks()
     {
         var csv=new List<string>{"instances,iterations,query_ms,allocation_bytes,scope"};
+        bool available=V092AllocationCounter.Available;
         foreach(int n in new[]{10,50,200,500})
         {
             var save=Fixture(n);string before=JsonUtility.ToJson(save);var rows=ItemInventoryProjection.Equipment(save);
             var q=new ItemCollectionQuery();var p=new ItemCollectionPreferences();q.Fill(rows,p);
             long start=GC.GetAllocatedBytesForCurrentThread();var timer=Stopwatch.StartNew();for(int i=0;i<100;i++)q.Fill(rows,p);timer.Stop();
-            csv.Add(n+",100,"+timer.Elapsed.TotalMilliseconds.ToString("F4",CultureInfo.InvariantCulture)+","+(GC.GetAllocatedBytesForCurrentThread()-start)+",query_only_not_UI");
+            csv.Add(n+",100,"+timer.Elapsed.TotalMilliseconds.ToString("F4",CultureInfo.InvariantCulture)+","+V092AllocationCounter.Delta(start)+",query_only_not_UI"+(available?"":"_allocation_counter_unavailable"));
             Check(JsonUtility.ToJson(save)==before,"Benchmark mutated isolated fixture");
         }
-        Directory.CreateDirectory("Docs/0.92.0");File.WriteAllLines("Docs/0.92.0/query-benchmark.csv",csv);
+        Directory.CreateDirectory(OutputFolder);File.WriteAllLines(OutputFolder+"/query-benchmark.csv",csv);
     }
 }

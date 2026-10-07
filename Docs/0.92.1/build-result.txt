@@ -1,0 +1,4 @@
+[Build v0.92.1] Succeeded • 0 erro(s) • 0 aviso(s) • 319953487 bytes • C:\Users\Usuario\Documents\Projetos\Unity\Infinite Gacha\InfiniteGacha\Builds\InfiniteGacha-v0.92.1-Windows\InfiniteGacha.exe
+Native command exit: 0
+Evidence: HostChecks/20261007-004510-InfiniteGachaBuild-BuildWindowsBatch/result.json
+Compilation only: player FPS/device validation not measured.

@@ -1,0 +1,1 @@
+PASS 2070 actual-source query/preferences/layout checks; no Unity serialization/raycast/render/player validation.

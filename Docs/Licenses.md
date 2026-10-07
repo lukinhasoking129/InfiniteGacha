@@ -13,3 +13,13 @@ licença desse repositório é atribuída aos assets próprios. As dependências
 Unity preexistentes continuam sob seus respectivos termos.
 
 Este registro não afirma que assets anteriores já tenham sido auditados.
+
+## Inventário — v0.92.1 (06–07/10/2026)
+
+`Assets/Resources/UI/ItemIllustrationsV0921.png` e
+`MaterialIllustrationsV0921.png`: ilustrações originais produzidas com geração
+de imagens nesta tarefa, com prompts em `Docs/0.92.1/ART_PROMPT.md` e
+`MATERIAL_ART_PROMPT.md`. Nenhuma imagem de Genshin, HSR, FFXIV, GW2 ou manhwa
+incorporada; referências são apenas princípios de apresentação. Não são
+assets baixados de terceiros. Esta origem não equivale a aprovação artística
+nem a parecer jurídico de exclusividade/licenciabilidade.

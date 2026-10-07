@@ -55,6 +55,9 @@ public static partial class V091PlayModeChecks
     static void InstallFixture(GachaUI ui,int count)
     {
         var save=GameSaveService.Current;var fixture=V091DomainChecks.Fixture(count);
+        // The fixture used pre-v009 identity records: normal save migration replaces
+        // their duties. Upgrade first, then assign the deliberate UI coverage roles.
+        foreach(var hero in fixture.heroes){var duty=hero.squadDuty;HeroIdentityRules.UpgradeHero(hero);hero.squadDuty=duty;}
         save.heroes.Clear();save.heroes.AddRange(fixture.heroes);save.partyPresets=fixture.partyPresets;save.partyHeroIds=fixture.partyHeroIds;save.activePartyIndex=0;
         save.tutorialCompleted=true;save.ftue=null;save.story=null;save.returnLoop=null;save.activeMission=null;save.missionReturnSummaries=null;
         ui.Party.Initialize(ui.inventory);ui.StartupUI.DismissForAutomatedTest();ui.inventory.NotifyProgressChanged();
@@ -69,7 +72,7 @@ public static partial class V091PlayModeChecks
         foreach(HeroSquadDuty duty in Enum.GetValues(typeof(HeroSquadDuty)))
         {
             Click("RosterFilters",-1);yield return null;Click("FilterRole",0);yield return null;Click("Choice_"+(int)duty,0);yield return null;Click("CloseRosterDialog",-1);yield return null;
-            Check(view.Results.Count>0 && view.Results.All(h=>h.squadDuty==duty && ui.Party.TeamForHero(h.instanceId)>=0),"UI duty selection "+duty);Capture(ui,"Duty-"+duty);
+            Check(view.Results.Count>0 && view.Results.All(h=>h.squadDuty==duty && ui.Party.TeamForHero(h.instanceId)>=0),"UI duty selection "+duty+" filter="+view.Preferences.filter.duty+" count="+view.Results.Count+" results="+string.Join(",",view.Results.Select(h=>h.instanceId+":"+h.squadDuty+":"+ui.Party.TeamForHero(h.instanceId))));Capture(ui,"Duty-"+duty);
         }
         Click("ClearRosterFilters",0);yield return null;
         foreach(HeroRace race in Enum.GetValues(typeof(HeroRace)))

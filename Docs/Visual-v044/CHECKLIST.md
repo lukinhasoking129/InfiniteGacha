@@ -695,3 +695,21 @@ tela azul. Goldens/replays/save são tratados pelas regras versionadas.
   aceitou parcial. Suíte nativa/golden/build/capturas/performance não executados.
 - [pendente] Aceite visual e Android/iOS [não validado em dispositivo]. Estado
   detalhado: ../0.92.0/CHECKLIST.md. Não declarar o remake finalizado.
+
+## Adendo v0.92.1 — revisão visual de Itens
+
+- [validado] Grade compacta, duas faixas de controles, disponibilidade direta,
+  resumo hierárquico e ações fixas; nomes longos não inflam o estoque inteiro.
+- [validado] Fonte/localização locais isoladas do adaptador global, sem escala
+  duplicada; recorte/reciclagem e CanvasRenderer testados nativamente.
+- [validado] 97 métodos com último resultado aprovado, original 505 checks,
+  golden P02 idêntico, economia fresca e build Windows zero erros/avisos.
+- [validado] 128 capturas em PT/EN/pseudo, seis proporções e fonte 150%; save
+  pessoal, backup, DOCX e golden preservados por SHA-256. Sem editar arte protegida.
+- [parcial] 46 ilustrações originais geradas por imagem, por família/material;
+  não representam individualmente todas as variantes/ranks/desgastes. Popup
+  completo legado mantém estilo anterior. Preview 3D exato solicitado à arte.
+- [parcial] Tempos de UI no Editor medidos com 10/50/200/500 itens; alocação
+  indisponível (-1), sem baseline controlado/player FPS/hardware certificado.
+- [pendente] Aprovação visual, revisão humana EN e Android/iOS
+  [não validado em dispositivo]. Estado: ../0.92.1/CHECKLIST.md.

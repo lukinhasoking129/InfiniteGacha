@@ -2,6 +2,18 @@
   "schemaVersion": 1,
   "locale": "pt-BR",
   "entries": [
+    { "key": "items92.materialSearch", "text": "Buscar material pelo nome…" },
+    { "key": "items92.selectionHint", "text": "Selecione um item para consultar ou comparar" },
+    { "key": "items92.illustration", "text": "Ilustração da família do item" },
+    { "key": "items92.effectMore", "text": "Ver efeito e condições" },
+    { "key": "items92.durabilityShort", "text": "Durabilidade {current}/{max}" },
+    { "key": "items92.rust", "text": "Ferrugem {value}%" },
+    { "key": "items92.edge", "text": "Fio {value}%" },
+    { "key": "items92.attr.strength", "text": "Força" },
+    { "key": "items92.attr.intelligence", "text": "Inteligência" },
+    { "key": "items92.attr.resistance", "text": "Resistência" },
+    { "key": "items92.attr.agility", "text": "Agilidade" },
+    { "key": "items92.noStatBonus", "text": "Sem bônus direto de atributos" },
     {
       "key": "items92.carrier",
       "text": "{hero}: {count} dose(s) · {team}"
@@ -209,11 +221,11 @@
     },
     {
       "key": "items92.equipmentCount",
-      "text": "{total} instâncias · {found} resultados"
+      "text": "{total} itens · {found} exibidos"
     },
     {
       "key": "items92.materialCount",
-      "text": "{total} tipos possuídos · {found} resultados"
+      "text": "{total} tipos · {found} exibidos"
     },
     {
       "key": "items92.activeFilters",
@@ -405,7 +417,7 @@
     },
     {
       "key": "items92.details",
-      "text": "Detalhes completos"
+      "text": "Detalhes"
     },
     {
       "key": "items92.compare",

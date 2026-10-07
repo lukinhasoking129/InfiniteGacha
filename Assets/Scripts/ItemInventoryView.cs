@@ -12,11 +12,11 @@ public sealed partial class ItemInventoryView : MonoBehaviour
     ItemCollectionPreferences Current=>preferences.materials?preferences.stock:preferences.equipment;
     readonly ItemCollectionQuery query=new ItemCollectionQuery();
     List<ItemCollectionRow> all=new List<ItemCollectionRow>();
-    RectTransform layout,body,collection,content,summary,summaryRows,tags;
+    RectTransform layout,body,collection,content,summary,summaryRows,summaryActions,tags;
     ScrollRect scroll;
     InputField search;
     Text count,message,empty;
-    Button equipmentTab,materialsTab,summaryButton,orderButton;
+    Button equipmentTab,materialsTab,summaryButton,orderButton,clearButton,scopeButton;
     readonly List<Button> scopes=new List<Button>();
     ItemCollectionRow selected;
     bool initialized,applying,geometry,drawer,restoreScroll;
@@ -72,7 +72,7 @@ public sealed partial class ItemInventoryView : MonoBehaviour
         if(selected==null&&!string.IsNullOrEmpty(Current.selectedId))selected=all.Find(r=>r.id==Current.selectedId);
         // A filtered-out selection is cleared, never replaced by an unrelated recycled cell.
         if(selected!=null&&!query.Results.Exists(r=>r.id==selected.id)) {selected=null;Current.selectedId="";CloseDrawer();}
-        applying=true;search.SetTextWithoutNotify(Current.filter.search);((Text)search.placeholder).text=T("search");applying=false;
+        applying=true;search.SetTextWithoutNotify(Current.filter.search);((Text)search.placeholder).text=T(preferences.materials?"materialSearch":"search");applying=false;
         count.text=T(preferences.materials?"materialCount":"equipmentCount",GameText.Arg("total",all.Count),GameText.Arg("found",query.Results.Count));
         orderButton.GetComponentInChildren<Text>().text=T("order."+Current.order)+(Current.descending?" ↓":" ↑");
         equipmentTab.GetComponent<Image>().color=preferences.materials?ui.Ink:new Color(.09f,.20f,.28f);
@@ -80,14 +80,16 @@ public sealed partial class ItemInventoryView : MonoBehaviour
         for(int i=0;i<scopes.Count;i++)
         {scopes[i].gameObject.SetActive(!preferences.materials);scopes[i].GetComponent<Image>().color=(int)Current.filter.scope==i?new Color(.12f,.24f,.31f):ui.Ink;}
         empty.gameObject.SetActive(query.Results.Count==0);empty.text=T(all.Count==0?"empty":"noMatch");
-        BuildTags();RefreshSummary();geometry=true;if(resetScroll){restoreScroll=false;Current.scroll=0;content.anchoredPosition=Vector2.zero;}
+        scopeButton.GetComponentInChildren<Text>().text=T("scope."+Current.filter.scope);
+        scopeButton.gameObject.SetActive(!preferences.materials);
+        BuildTags();RefreshSummary();RefreshChrome();geometry=true;if(resetScroll){restoreScroll=false;Current.scroll=0;content.anchoredPosition=Vector2.zero;}
         if(selected==null)summaryButton.interactable=false;else summaryButton.interactable=true;
     }
     void Changed() {SaveLater();Query(true);}
     void SaveLater() {saveAt=Time.unscaledTime+1;}
     void Persist()
     {if(!initialized)return;Current.scroll=Mathf.Max(0,content.anchoredPosition.y);GameSaveService.Current.itemInventoryPreferences=preferences;GameSaveService.Save();}
-    public void SetMessage(string text) {if(message!=null)message.text=GameText.LocalizeLiteral(text);}
+    public void SetMessage(string text) {if(message!=null){message.text=GameText.LocalizeLiteral(text);message.gameObject.SetActive(!string.IsNullOrWhiteSpace(text));}}
     public void HidePopups() {CloseModal();CloseDrawer();}
     void LateUpdate()
     {

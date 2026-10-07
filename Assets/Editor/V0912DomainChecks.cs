@@ -65,6 +65,9 @@ public static class V0912DomainChecks
             if(!ReferenceEquals(missing,null))fakeNullCases++;
             try{graphic.SetClipRect(new Rect(0,0,100,100),true);}
             catch(MissingComponentException){legacyExceptions++;}
+            // This Editor reports true CLR-null as NullReferenceException instead.
+            // Catch only the deliberately invalid legacy fixture, never real graphics.
+            catch(NullReferenceException){legacyExceptions++;}
             // Some Unity revisions repair true CLR null lazily. Record that honestly.
             Check(fakeNullCases==0 || legacyExceptions==1,"Legacy fake-null case did not reproduce the exception");
         }

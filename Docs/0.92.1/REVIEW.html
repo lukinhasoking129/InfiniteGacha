@@ -1,0 +1,14 @@
+<!doctype html><html lang="pt-BR"><meta charset="utf-8"><meta name="viewport" content="width=device-width"><title>Inventário — v0.92.1</title>
+<style>body{background:#0a101c;color:#edf3ff;font:17px system-ui;margin:0;padding:32px}main{max-width:1500px;margin:auto}h1{font-size:28px}p{color:#afbfce;line-height:1.6}nav{display:flex;flex-wrap:wrap;gap:8px;margin:20px 0}button,select{background:#23364a;color:#edf3ff;border:1px solid #486075;padding:12px;font:inherit;cursor:pointer}img{width:100%;height:auto;background:#050910;display:block;margin-top:12px}small{color:#a6b5c5}a{color:#92d4f1}</style>
+<main><h1>Inventário de equipamentos e materiais · v0.92.1</h1>
+<p>Capturas reais do Unity em save isolado de teste. Comparação anterior fornecida pelo dono.
+Proporções móveis no Windows não certificam Android/iOS. Arte de família não é preview exato de cada instância.
+Qualidade visual aguarda aprovação do dono; consulte o <a href="CHECKLIST.md">checklist</a>.</p>
+<nav><button onclick="before()">Antes (dono)</button><select id="state" onchange="show()"><option>Equipment</option><option>Equipped</option><option>Materials</option><option>Filters</option><option>Comparison</option><option>Personalization</option><option>MaterialUses</option></select>
+<select id="locale" onchange="show()"><option>pt-BR</option><option>en</option><option>qps-ploc</option></select>
+<select id="size" onchange="show()"><option>1920x1080</option><option>1366x768</option><option>2520x1080</option><option>2340x1080</option><option>2556x1179</option><option>2360x1640</option></select><button onclick="show()">Depois</button></nav>
+<nav><button onclick="font150(false)">Fonte 150% · PC</button><button onclick="font150(true)">Fonte 150% · pseudo/toque</button></nav>
+<small id="caption"></small><img id="shot" alt="Captura real da tela selecionada">
+<p>Grade mais compacta, controles diretos, seleção destacada, resumo hierarquizado e ações fixas.
+Os dois atlas originais foram criados com geração de imagens, mantendo texturas compartilhadas sem modelo 3D por célula.</p>
+</main><script>function show(){let file=state.value+'-'+locale.value+'-'+size.value+'.png';shot.src='Captures/'+file;caption.textContent=file+' · Unity/Windows, não aparelho real';}function before(){shot.src='Captures/Before-User-v0920.png';caption.textContent='Antes: captura enviada pelo dono, v0.92.0. Não é benchmark controlado.';}function font150(touch){let file='EquipmentFont150-'+(touch?'qps-ploc-2340x1080':'pt-BR-1920x1080')+'.png';shot.src='Captures/'+file;caption.textContent=file+' · fonte 150%, Windows, não aparelho real';}show();</script></html>

@@ -19,7 +19,7 @@ public sealed partial class ItemInventoryView
         ui.Scroll("ItemDialogScroll",panel,out var rows);UiPopupLayer.Show(root);return rows;
     }
     void CloseModal() {if(modalRoot!=null){modalRoot.SetActive(false);Destroy(modalRoot);modalRoot=null;}}
-    void CloseDrawer() {drawerRows=null;if(drawerRoot!=null){drawerRoot.SetActive(false);Destroy(drawerRoot);drawerRoot=null;}}
+    void CloseDrawer() {drawerRows=drawerActions=null;if(drawerRoot!=null){drawerRoot.SetActive(false);Destroy(drawerRoot);drawerRoot=null;}}
     void Choose(string heading,List<Choice> values,Action<int> select,Action back)
     {
         CloseModal();var rows=Modal("ItemChoiceDialog",heading,out modalRoot);
@@ -66,7 +66,7 @@ public sealed partial class ItemInventoryView
             }
             Filter(rows,"ItemOwnerFilter",T("ownerLabel"),labels,owners.IndexOf(f.owner),value=>f.owner=value<0?"":owners[value]);
             var teams=new List<Choice>{new Choice(-1,T("all"))};var presets=GameSaveService.Current.partyPresets;
-            if(presets!=null)for(int i=0;i<presets.Count;i++)teams.Add(new Choice(i,T("team",GameText.Arg("number",i+1))+" · "+presets[i].name));
+            if(presets!=null)for(int i=0;i<presets.Count;i++)teams.Add(new Choice(i,TeamLabel(i)));
             Filter(rows,"ItemTeamFilter",T("teamLabel"),teams,f.team,value=>f.team=value);
             var states=new List<Choice>{new Choice(-1,T("all"))};for(int i=0;i<3;i++)states.Add(new Choice(i,T("state."+i)));
             Filter(rows,"ItemStateFilter",T("condition"),states,f.state,value=>f.state=value);

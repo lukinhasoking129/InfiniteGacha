@@ -96,6 +96,7 @@ public sealed class LocalizedCanvas : MonoBehaviour
         foreach (Text label in texts)
         {
             if (label == null) continue;
+            bool ownsText = label.GetComponentInParent<ItemInventoryView>() != null;
             if (!states.TryGetValue(label, out TextState state))
             {
                 state = new TextState { source = label.text, shown = null, baseSize = label.fontSize,
@@ -110,13 +111,13 @@ public sealed class LocalizedCanvas : MonoBehaviour
                 state.baseColor = label.color;
             if (force || label.text != state.shown)
             {
-                string display = GameText.TryTranslateLiteral(state.source, out string translated) ? translated : state.source;
+                string display = !ownsText && GameText.TryTranslateLiteral(state.source, out string translated) ? translated : state.source;
                 if (label.text != display) label.text = display;
                 state.shown = display;
             }
-            int size = Mathf.Max(8, Mathf.RoundToInt(state.baseSize * scale));
+            int size = ownsText ? state.baseSize : Mathf.Max(8, Mathf.RoundToInt(state.baseSize * scale));
             if (label.fontSize != size) label.fontSize = size;
-            if (label.resizeTextForBestFit)
+            if (!ownsText && label.resizeTextForBestFit)
             {
                 label.resizeTextMinSize = Mathf.Max(8, Mathf.RoundToInt(state.minSize * scale));
                 label.resizeTextMaxSize = Mathf.Max(label.resizeTextMinSize, Mathf.RoundToInt(state.maxSize * scale));

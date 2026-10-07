@@ -21,15 +21,20 @@ public static partial class V085PlayModeChecks
         foreach (var world in UnityEngine.Object.FindObjectsOfType<NexusWorldView>()) world.enabled = false;
         int rng = save.randomState, equipmentCount = save.equipmentInventory.Count;
         ui.NavigationUI.Show(NexusPage.Equipment); yield return null; yield return null;
+        if(ui.NavigationUI.ItemCollection!=null)
+        {
+            var collection=ui.NavigationUI.ItemCollection;collection.Preferences.equipment.RestoreDefault();
+            collection.SetMaterials(false);collection.RefreshData();collection.RebuildLayoutNow();yield return null;
+        }
         var details = ui.NavigationUI.GetComponents<EquipmentDetailsUI>().Single(d =>
             d.GetType().GetField("root", BindingFlags.NonPublic | BindingFlags.Instance).GetValue(d) is GameObject r && r.name == "EquipmentInventoryDetails");
         var source = Active("EquipmentInventory"); Capture(ui, "01-inventario");
         // This is the real inventory row button, not a direct Show substitute.
-        Click(RowButton("InventoryEquipment_sword", "Details"), -1); yield return null;
+        yield return InventoryDetails(ui,"sword",-1); yield return null;
         var weapon = Active("EquipmentInventoryDetails"); Front(weapon, source);
         Blocker(weapon); Capture(ui, "02-detalhe-arma-frente"); Click(Inside(weapon, "Close"), -1); yield return null;
         Check(!details.Visible && source.activeInHierarchy, "Close destroyed/closed source inventory");
-        Click(RowButton("InventoryEquipment_armor", "Details"), 0); yield return null;
+        yield return InventoryDetails(ui,"armor",0); yield return null;
         var armor = Active("EquipmentInventoryDetails"); Front(armor, source); Blocker(armor);
         Capture(ui, "03-detalhe-armadura-frente"); Click(Inside(armor, "Close"), 0); yield return null;
 
@@ -77,6 +82,15 @@ public static partial class V085PlayModeChecks
     static GameObject Active(string name) => GameObject.Find(name) ?? throw new System.InvalidOperationException("Missing active root " + name);
     static Button Inside(GameObject root, string name) => root.GetComponentsInChildren<Button>().Single(b => b.name == name);
     static Button RowButton(string row, string name) => Inside(Active(row), name);
+    static IEnumerator InventoryDetails(GachaUI ui,string id,int pointer)
+    {
+        if(ui.NavigationUI.ItemCollection==null){Click(RowButton("InventoryEquipment_"+id,"Details"),pointer);yield break;}
+        ui.NavigationUI.ItemCollection.RebuildLayoutNow();Canvas.ForceUpdateCanvases();
+        Click(Active("ItemCell_equipment:"+id).GetComponent<Button>(),pointer);
+        yield return null;
+        ui.NavigationUI.ItemCollection.RebuildLayoutNow();
+        Canvas.ForceUpdateCanvases();Click(Active("ItemFullDetails").GetComponent<Button>(),pointer);
+    }
     static void Front(GameObject popup, GameObject source)
     {
         var layer = popup.GetComponent<UiPopupLayer>(); var sourceCanvas = source.GetComponentInParent<Canvas>();

@@ -31,7 +31,7 @@ public sealed class ItemCollectionPreferences
     public int schemaVersion=1;
     public ItemCollectionFilter filter=new ItemCollectionFilter();
     public ItemCollectionOrder order=ItemCollectionOrder.Name;
-    public ItemCollectionGrouping grouping=ItemCollectionGrouping.Category;
+    public ItemCollectionGrouping grouping=ItemCollectionGrouping.None;
     public bool descending, compact, hideSummary, showLocation=true, showState=true;
     public int size=1;
     public string selectedId="";
@@ -67,7 +67,7 @@ public sealed class ItemCollectionPreferences
     {if(v?.filter==null)return;filter=v.filter.Copy();order=v.order;grouping=v.grouping;descending=v.descending;
         compact=v.compact;hideSummary=v.hideSummary;size=v.size;showLocation=v.showLocation;showState=v.showState;Normalize();}
     public void RestoreDefault()
-    {filter=new ItemCollectionFilter();order=ItemCollectionOrder.Name;grouping=ItemCollectionGrouping.Category;
+    {filter=new ItemCollectionFilter();order=ItemCollectionOrder.Name;grouping=ItemCollectionGrouping.None;
         descending=compact=hideSummary=false;showLocation=showState=true;size=1;selectedId="";scroll=0;}
 }
 [Serializable]

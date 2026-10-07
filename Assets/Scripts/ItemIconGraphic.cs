@@ -7,12 +7,71 @@ public sealed class ItemIconGraphic : MaskableGraphic
 {
     ItemCollectionKind kind;
     int family,armorFamily,type;
+    int illustration;
+    static Texture2D atlas;
+    static bool atlasLoaded;
+    static Texture2D materialAtlas;
+    static bool materialAtlasLoaded;
+    public static Texture2D Atlas {get {if(!atlasLoaded){atlas=Resources.Load<Texture2D>("UI/ItemIllustrationsV0921");atlasLoaded=true;}return atlas;}}
+    public static Texture2D MaterialAtlas {get {if(!materialAtlasLoaded){materialAtlas=Resources.Load<Texture2D>("UI/MaterialIllustrationsV0921");materialAtlasLoaded=true;}return materialAtlas;}}
+    Texture2D IllustrationTexture=>illustration>=30?MaterialAtlas:Atlas;
+    public override Texture mainTexture=>IllustrationTexture!=null?IllustrationTexture:base.mainTexture;
     Color accent;
     public void Configure(ItemCollectionRow row,Color tint)
-    {kind=row.kind;family=row.family;armorFamily=row.armorFamily;type=row.type;accent=tint;SetVerticesDirty();}
+    {kind=row.kind;family=row.family;armorFamily=row.armorFamily;type=row.type;accent=tint;int next=Illustration(row);if((illustration>=30)!=(next>=30))SetMaterialDirty();illustration=next;SetVerticesDirty();}
+    public static int Illustration(ItemCollectionRow row)
+    {
+        if(row.kind==ItemCollectionKind.Weapon)
+        {
+            switch((WeaponFamily)row.family)
+            {
+                case WeaponFamily.Sword:return 0;case WeaponFamily.Dagger:return 1;case WeaponFamily.Polearm:return 2;
+                case WeaponFamily.Axe:return 3;case WeaponFamily.Impact:return row.source is EquipmentInstance e&&e.weapon==HeroWeapon.Warhammer?5:4;
+                case WeaponFamily.Bow:return 6;case WeaponFamily.Crossbow:return 7;case WeaponFamily.Staff:return 8;
+                case WeaponFamily.Firearm:return 9;case WeaponFamily.Shield:return 10;case WeaponFamily.Thrown:return 11;
+                default:return 0;
+            }
+        }
+        if(row.kind==ItemCollectionKind.Armor)return Mathf.Clamp(row.armorFamily+11,12,22);
+        if(row.kind==ItemCollectionKind.Cargo)return 23;
+        if(row.kind==ItemCollectionKind.Consumable)return 24;
+        switch(row.id)
+        {
+            case "material:Wood":return 25;case "material:RawMeat":return 30;
+            case "material:DragonScale":return 31;case "material:LifeTreeWood":return 32;
+            case "material:ArcaneFiber":return 33;case "material:essence":case "material:MonsterCore":return 34;
+            case "material:AdventStone":return 35;case "material:UncutJewel":return 36;
+            case "material:TemperedSteel":case "material:MoonSilver":case "material:StarMetal":return 37;
+            case "material:LowFireAttributeStone":return 38;case "material:LowWaterAttributeStone":return 39;
+            case "material:LowWindAttributeStone":return 40;case "material:LowEarthAttributeStone":return 41;
+            case "material:SpiritStoneBasic":return 42;case "material:AdvancementStoneLow":return 43;
+            case "material:EvolutionStoneIntermediate":case "material:AdvancementStoneMid":return 44;
+            case "material:AdvancementStoneHigh":case "material:seals":case "material:cores":return 45;
+            case "material:regeneration":return 42;
+        }
+        if(row.type==(int)MaterialStockType.Organic)return 26;
+        if(row.type==(int)MaterialStockType.Metal)return 27;
+        if(row.type==(int)MaterialStockType.Resource)return 29;
+        return 28;
+    }
+    public static Rect IllustrationUv(int index)
+    {
+        if(index>=30){int cell=index-30;float insetLeft=index==31?.07f:.01f;return new Rect((cell%4+insetLeft)/4f,(3-cell/4+.01f)/4f,(.99f-insetLeft)/4f,.98f/4f);}
+        float left=.015f,right=.015f,bottom=index==23?.065f:.015f,top=index==6?.065f:.015f;
+        return new Rect((index%6+left)/6f,(4-index/6+bottom)/5f,(1-left-right)/6f,(1-bottom-top)/5f);
+    }
+    void PaintedIcon(VertexHelper vh)
+    {
+        var r=rectTransform.rect;float side=Mathf.Min(r.width,r.height);var c=r.center;var uv=IllustrationUv(illustration);
+        vh.AddVert(new Vector3(c.x-side/2,c.y-side/2),Color.white,new Vector2(uv.xMin,uv.yMin));
+        vh.AddVert(new Vector3(c.x-side/2,c.y+side/2),Color.white,new Vector2(uv.xMin,uv.yMax));
+        vh.AddVert(new Vector3(c.x+side/2,c.y+side/2),Color.white,new Vector2(uv.xMax,uv.yMax));
+        vh.AddVert(new Vector3(c.x+side/2,c.y-side/2),Color.white,new Vector2(uv.xMax,uv.yMin));
+        vh.AddTriangle(0,1,2);vh.AddTriangle(2,3,0);
+    }
     protected override void OnPopulateMesh(VertexHelper vh)
     {
-        vh.Clear();Color steel=new Color(.76f,.87f,.93f),leather=new Color(.58f,.37f,.20f);
+        vh.Clear();if(IllustrationTexture!=null){PaintedIcon(vh);return;}Color steel=new Color(.76f,.87f,.93f),leather=new Color(.58f,.37f,.20f);
         if(kind==ItemCollectionKind.Weapon)
         {
             switch((WeaponFamily)family)

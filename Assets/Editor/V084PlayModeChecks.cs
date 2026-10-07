@@ -86,9 +86,11 @@ public static partial class V084PlayModeChecks
 
         s.nexusBuildings.RemoveAll(b=>b.type==NexusBuildingType.Smithy || b.type==NexusBuildingType.Carpentry || b.type==NexusBuildingType.EquipmentWorkshop || b.type==NexusBuildingType.ReinforcementFacility);
         ui.NavigationUI.Show(NexusPage.Equipment);yield return null;
+        Click(Active("ItemActions"));yield return null;
         Locked(Active("OpenCrafting"),"Forja");Locked(Active("CraftCargo"),"Carpintaria");Capture(ui,"Itens-bloqueados");
         s.nexusBuildings.Add(new NexusBuildingState{instanceId="v084-ui-workshop",type=NexusBuildingType.EquipmentWorkshop,level=1});
         ui.NavigationUI.Show(NexusPage.Equipment);yield return null;
+        Click(Active("ItemActions"));yield return null;
         Check(Active("OpenCrafting").interactable && Active("CraftCargo").interactable,"Workshop gate did not refresh");Capture(ui,"Itens-liberados");
 
         s.nexusBuildings.RemoveAll(b=>NexusResearchRules.IsResearchFacility(b));

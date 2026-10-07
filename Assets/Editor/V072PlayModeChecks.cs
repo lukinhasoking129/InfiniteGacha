@@ -100,7 +100,9 @@ public static class V072PlayModeChecks
         var walker=residents[0];var residentType=walker.GetType();
         residentType.GetField("wait").SetValue(walker,0f);residentType.GetField("insideBuilding").SetValue(walker,false);
         residentType.GetField("routineStep").SetValue(walker,5);
-        typeof(NexusWorldView).GetMethod("SetResidentVisible",BindingFlags.Static|BindingFlags.NonPublic).Invoke(null,new[]{walker,(object)true});
+        // The resident renderer cache is instance-owned since the navigation/performance refactor.
+        var visibility=typeof(NexusWorldView).GetMethod("SetResidentVisible",BindingFlags.Instance|BindingFlags.NonPublic);
+        Check(visibility!=null,"Resident visibility hook missing");visibility.Invoke(world,new[]{walker,(object)true});
         var bench=typeof(NexusWorldView).GetMethod("TryBenchRoutine",BindingFlags.Instance|BindingFlags.NonPublic);
         for(int spot=0;spot<4;spot++)if((bool)bench.Invoke(world,new[]{walker,(object)spot}))break;
         Check((string)residentType.GetField("activity").GetValue(walker)==GameText.Get("living.resident.bench"),"Bench routine absent");

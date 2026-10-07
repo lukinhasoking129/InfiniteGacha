@@ -1971,3 +1971,72 @@ Estas entradas são **proposta — aguardando aprovação do dono**; não consti
 - **Dependências/plataformas:** nenhuma dependência adicionada; entrada acessível
   por botões/mouse/teclado/toque pelo sistema existente. Android/iOS permanecem
   [não validado em dispositivo]; proporções no Windows não são certificação.
+
+## 06/10/2026 — v0.92.1 / polimento do inventário
+
+- Decisão: duas faixas permanentes, disponibilidade em seleção direta e ações
+  principais fixas. Nome longo nunca aumenta todas as células; resumo mantém
+  identidade completa. Alternativa descartada: cartões altos ou fonte menor.
+- Decisão: excluir ItemInventoryView do AnimeUiPolish global. Tema local é
+  proprietário da apresentação; não acumular mais molduras para destacar tudo.
+- Decisão: atlas original gerado por imagem em Resources/UI, fora dos paths
+  protegidos; 46 ilustrações por família/material em dois atlas, sem RT/modelo por célula. Importação
+  RGBA32 explícita corrige silhueta branca. Arte individual/preview exato ficam
+  solicitados ao responsável, sem forçar placeholder como resultado final.
+- Decisão: preferência nova e Restaurar padrão usam sem agrupamento; opções
+  previamente salvas permanecem. Não mexer na ordem deliberadamente escolhida.
+- Decisão: mínimos de faixas, campo de busca e ações atualizados na mudança
+  de escala. Não reduzir touch target para mascarar altura calculada erroneamente.
+- Decisão: sonda no contador de alocações. Se Unity/Mono retornar zero constante,
+  CSV registra -1/indisponível. Não afirmar UI allocation-free sem medição válida.
+- Nenhuma dependência, alteração de gameplay ou atualização do formato do save.
+  Sem uso dos saves pessoais nos testes. Aprovação visual e aparelhos pendentes.
+- Regressão: V072PlayModeChecks ainda procurava SetResidentVisible como static;
+  a implementação atual usa cache de renderers por instância. Atualizado somente
+  o binding do teste e mantido o cenário/asserts de visibilidade/movimentação.
+  Não mudar gameplay para satisfazer uma assinatura antiga do teste.
+- Retomada da suíte: -ResumePassedChecks reutiliza resultados bem-sucedidos
+  desta sessão para os testes históricos; checks do inventário e golden P02
+  são sempre executados novamente. Não apaga tentativas falhadas nem eleva guardas.
+- Compatibilidade de testes: V084 abre explicitamente o menu Ações antes de
+  verificar os mesmos gates de Forja/Carpintaria/Oficina. Esses atalhos saíram
+  da faixa permanente no remake, não foram removidos nem tiveram gates relaxados.
+  O runner transmite -residentTrafficStress somente aos cenários isolados
+  V083/V089 que exigem 48 residentes; não altera o limite real do jogador.
+- GateButton do remake passa a reutilizar FeatureAvailabilityUI.Apply: faltava
+  seu FeatureLockMarker, embora legenda e interactable já respeitassem a regra.
+  Sem reduzir fonte automaticamente; botão bloqueado recebe altura suficiente
+  para a condição. Não alterar os requisitos reais para contornar teste legado.
+- V085/V0861: o teste de camada abre o detalhe pelo clique na célula reciclada
+  e pela ação Detalhes completos, em vez de procurar a linha antiga. Mantidos
+  raycast real, prioridade de Canvas, backdrop, arma/armadura, herói, comparação,
+  configurações e cerimônias. Não trocar por chamada direta que contorne o UI.
+- V0901: EditMode não dispara OnDestroy do componente runtime que o teste
+  adiciona sem ExecuteAlways. Testa-se o hook explicitamente em domínio e a
+  destruição real (instância antiga/ativa) no runner V092 PlayMode. Não adicionar
+  ExecuteAlways nem alterar navegação/simulação para satisfazer esse fixture.
+- V0912: o gráfico propositalmente inválido de reprodução legada gera
+  NullReferenceException neste Editor, em vez de MissingComponentException.
+  Aceitar ambas somente nesse fixture; os gráficos reais continuam sujeitos
+  a CanvasRenderer obrigatório e clipping sem catch/supressão de exceções.
+- V091 fixture: identidades versão 0 eram migradas por Party.Initialize, que
+  legitimamente repõe squadDuty em identidades anteriores à v009. Migrar a
+  amostra antes de atribuir as funções deliberadas do teste. Não alterar a
+  migração ou flexibilizar o assert de todas as funções para fazer UI passar.
+
+## 07/10/2026 — v0.92.1 / fechamento de localização e validação
+
+- Decisão: ItemInventoryView controla suas chaves, pseudo-localização e escala
+  de fonte. LocalizedCanvas mantém adaptação de paleta, mas não reprocessa texto
+  dessa tela. A inspeção revelou escala aplicada duas vezes e setas convertidas
+  em texto pseudo; descartado reduzir fontes para mascarar a duplicação.
+  Testes verificam seta literal e fonte 150% sem multiplicação repetida.
+- Decisão: economia V056 sempre roda novamente ao retomar a validação. O gate
+  do build compara o hash das fontes; um resultado anterior a mudanças de UI
+  ficou corretamente obsoleto. Não ignorar o gate nem alterar sua assinatura.
+  Tentativa anterior do build permanece registrada no relatório.
+- Fixture de capturas: mudar diretamente accessibilityFontPercent contornava
+  PlayerAccessibility.Changed e deixava o resumo na escala anterior. A amostra
+  passa pela API real das Configurações para aumentar/restaurar a fonte; verifica
+  nome e ação principal após restaurar. Não alterar runtime para compensar um
+  evento omitido pelo teste. Capturas finais regeneradas com esse fluxo.

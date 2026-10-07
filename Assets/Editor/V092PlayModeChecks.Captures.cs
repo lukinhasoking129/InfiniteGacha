@@ -29,8 +29,16 @@ public static partial class V092PlayModeChecks
             if(state=="Comparison")view.Preview(GameSaveService.Current.heroes[0],GameSaveService.Current.equipmentInventory[3],EquipmentSlot.MainHand);
             if(state=="MaterialUses"&&view.Selected?.source is MaterialStockEntry material)view.OpenMaterialUses(material);
             Canvas.ForceUpdateCanvases();ValidateText(view);
+            if(IsPolish&&state=="Equipment"&&locale=="pt-BR"&&size.x==1920)
+            {
+                var diagnostic=new System.Collections.Generic.List<string>{"atlas="+ItemIconGraphic.Atlas.format};
+                foreach(var rect in view.GetComponentsInChildren<RectTransform>())
+                    if(rect.name=="ItemsHeading"||rect.name=="ItemTools"||rect.name=="ItemSearch"||rect.name=="ItemBody"||rect.name=="ItemSummaryScroll")
+                        diagnostic.Add(rect.name+" size="+rect.rect.size+" min="+LayoutUtility.GetMinHeight(rect)+" preferred="+LayoutUtility.GetPreferredHeight(rect)+" flex="+LayoutUtility.GetFlexibleHeight(rect));
+                Directory.CreateDirectory(OutputFolder);File.WriteAllLines(OutputFolder+"/render-diagnostic.txt",diagnostic);
+            }
             camera.Render();RenderTexture.active=target;frame.ReadPixels(new Rect(0,0,size.x,size.y),0,0);frame.Apply();
-            Directory.CreateDirectory("Docs/0.92.0/Captures");File.WriteAllBytes("Docs/0.92.0/Captures/"+state+"-"+locale+"-"+size.x+"x"+size.y+".png",frame.EncodeToPNG());
+            Directory.CreateDirectory(OutputFolder+"/Captures");File.WriteAllBytes(OutputFolder+"/Captures/"+state+"-"+locale+"-"+size.x+"x"+size.y+".png",frame.EncodeToPNG());
         }
         finally
         {
