@@ -49,8 +49,8 @@ public static partial class V095PlayModeChecks
                 }
             }
             camera.Render(); RenderTexture.active = rt; image.ReadPixels(new Rect(0, 0, size.x, size.y), 0, 0); image.Apply();
-            Directory.CreateDirectory("Docs/0.95.0/Captures");
-            File.WriteAllBytes("Docs/0.95.0/Captures/" + state + "-" + GameText.Locale + "-" + size.x + "x" + size.y + ".png", image.EncodeToPNG());
+            string captureRoot = Path.Combine(ReportRoot, "Captures"); Directory.CreateDirectory(captureRoot);
+            File.WriteAllBytes(Path.Combine(captureRoot, state + "-" + GameText.Locale + "-" + size.x + "x" + size.y + ".png"), image.EncodeToPNG());
         }
         finally
         {

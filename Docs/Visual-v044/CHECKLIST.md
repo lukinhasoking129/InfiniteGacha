@@ -777,3 +777,19 @@ tela azul. Goldens/replays/save são tratados pelas regras versionadas.
   Dono autorizou parcial; memória 81–82% (guarda 80%). Sem cargas repetidas.
 - [pendente] Android/iOS [não validado em dispositivo]. Não há frames atuais
   nem métricas de performance certificadas. Ver ../0.95.0/CHECKLIST.md.
+
+## 07/10/2026 — refino da Síntese / v0.95.1
+
+- [validado] 375 checks estáticos de fonte/JSON, regras/transação/save comparados
+  integralmente com checkpoint e paridade PT/EN de chaves/argumentos.
+- [validado] Save pessoal principal e baseline histórico mantêm os hashes do
+  início da etapa. Nenhuma arte protegida, pacote ou save foi editado.
+- [parcial] Cartas maiores, emblemas, transferência explícita, resumo dos ganhos,
+  explicações recolhíveis, confirmação com perda fixa e resultado hierarquizado
+  integrados em código. Dependem de compilação e inspeção no Unity.
+- [pendente] Compilação final, domínio/PlayMode/golden, migração executada, suíte
+  completa, build, capturas atuais e benchmark. Tentativa inicial de compilação
+  interrompida pelo guarda de memória; não repetida nas mesmas condições.
+- [pendente] Android/iOS [não validado em dispositivo]. Captura anterior enviada
+  pelo dono preservada como diagnóstico, não como captura nova do runner.
+  Evidências e cinco passos: ../0.95.1/CHECKLIST.md / TESTAR.md.

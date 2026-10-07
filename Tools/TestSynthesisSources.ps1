@@ -36,6 +36,26 @@ Assert-SynthesisSource ($synthesisView -match 'skipPresentation.gameObject.SetAc
 Assert-SynthesisSource ($synthesisCandidate -match 'RequireComponent\(typeof\(RectTransform\), typeof\(CanvasRenderer\)\)' -and $synthesisCandidate -notmatch 'GetOrCapture|RenderTexture|CreateHeroPreview') 'Clipped candidate declares CanvasRenderer; no models/capture'
 $synthesisSave=Read-SynthesisSource 'Assets/Scripts/GameSaveData.cs'
 Assert-SynthesisSource ($synthesisSave -match 'LatestVersion = 46;' -and $synthesisSave -match 'SynthesisPresentationPreferences synthesisPresentation' -and $synthesisSave -match 'SynthesisReceipt pendingSynthesisReceipt') 'Additive save envelope 46'
+if($Version -eq '0.95.1'){
+    $synthesisLayout=Read-SynthesisSource 'Assets/Scripts/SynthesisView.Layout.cs'
+    $synthesisSummary=Read-SynthesisSource 'Assets/Scripts/SynthesisDisplaySummary.cs'
+    $synthesisOutcome=Read-SynthesisSource 'Assets/Scripts/SynthesisView.Outcome.cs'
+    $synthesisPreview=Read-SynthesisSource 'Assets/Scripts/SynthesisView.Preview.cs'
+    Assert-SynthesisSource ($synthesisLayout -match 'element.minWidth = element.preferredWidth = 0;' -and $synthesisView -match 'FlexiblePanel\(participants, 58\)' -and $synthesisView -match 'FlexiblePanel\(preview, 42\)') 'Text preferred widths cannot override declared panel weights'
+    Assert-SynthesisSource ($synthesisPreview -match 'PreviewChanges\(preview\)' -and $synthesisSummary -match 'delta != 0 \|\| includeUnchanged' -and $synthesisPreview -match 'PreviewChanges\(preview, true\)') 'Zero deltas folded; complete comparison retained'
+    Assert-SynthesisSource ($synthesisLayout -match '"TransferSeal"' -and $synthesisLayout -match 'HeroClassBadgeUI.Code\(hero\)' -and $synthesisView -match 'AddComponent<RosterCardFrameGraphic>') 'Transfer mark, shared class emblem and rarity frame'
+    Assert-SynthesisSource ($synthesisView -match 'footerNote.text = receipt != null' -and (Read-SynthesisSource 'Assets/Scripts/SynthesisView.Result.cs') -match '"FixedConfirmationLoss"') 'Permanent loss stays in fixed selection/confirmation footer'
+    Assert-SynthesisSource ($synthesisOutcome -match '"ResultIdentity"' -and $synthesisOutcome -match '"ResultChanges"' -and $synthesisOutcome -match 'LossWarning\(changes, receipt.donorName, true\)') 'Recipient-centered outcome explicitly names permanent loss'
+    Assert-SynthesisSource ($synthesisOutcome -notmatch 'Synthesize\(|SynthesisProjection.Create\(|CalculateSynthesisTransfer\(' -and $synthesisOutcome -match 'foreach \(var change in receipt.changes\)') 'Result uses receipt, not preview/transaction re-execution'
+    Assert-SynthesisSource ($synthesisSummary -notmatch 'DeterministicRandom|Random\.|Synthesize\(|CalculateSynthesisTransfer\(') 'Display projection does not roll/execute/recalculate transfer'
+    Assert-SynthesisSource ((Read-SynthesisSource 'Assets/Scripts/SynthesisSealGraphic.cs') -match 'RequireComponent\(typeof\(CanvasRenderer\)\)') 'New clipped transfer graphic requires CanvasRenderer'
+    foreach($synthesisUnchanged in @('SynthesisSession.cs','SynthesisProjection.cs','NexusRules.cs','GameSaveData.cs','GameSaveService.cs')){
+        $synthesisOld=(& git -C $synthesisRoot show ('checkpoint-before-synthesis-polish-v0951:Assets/Scripts/'+$synthesisUnchanged)) -join "`n"
+        if($LASTEXITCODE -ne 0){throw 'Polish safety checkpoint required.'}
+        $synthesisNow=Read-SynthesisSource ('Assets/Scripts/'+$synthesisUnchanged)
+        Assert-SynthesisSource (([regex]::Replace($synthesisOld,'\s+','')) -ceq ([regex]::Replace($synthesisNow,'\s+',''))) ('Entire transaction/save/rules source unchanged: '+$synthesisUnchanged)
+    }
+}
 # Reverse the one mechanical extraction and compare the ENTIRE authoritative rules source.
 $synthesisRules=Read-SynthesisSource 'Assets/Scripts/NexusRules.cs'
 $synthesisBaseline=(& git -C $synthesisRoot show 'checkpoint-before-synthesis-remake-v0950:Assets/Scripts/NexusRules.cs') -join "`n"

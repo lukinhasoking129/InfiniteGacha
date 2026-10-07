@@ -12,7 +12,9 @@ using UnityEngine.UI;
 [InitializeOnLoad]
 public static partial class V095PlayModeChecks
 {
-    const string Active = "V095.Active", Graphics = "V095.Graphics";
+    const string Active = "V095.Active", Graphics = "V095.Graphics", Report = "V095.Report";
+    static string ReportRoot => SessionState.GetString(Report, "Docs/0.95.0");
+    static bool Polish => ReportRoot == "Docs/0.95.1";
     static bool started, ended;
     static int checks, code;
     static string failure;
@@ -21,9 +23,12 @@ public static partial class V095PlayModeChecks
     static V095PlayModeChecks() { if (SessionState.GetBool(Active, false)) Subscribe(); }
     public static void RunBatch() => Begin(true);
     public static void RunHeadlessBatch() => Begin(false);
-    static void Begin(bool graphics)
+    public static void RunPolishBatch() => Begin(true, "Docs/0.95.1");
+    public static void RunPolishHeadlessBatch() => Begin(false, "Docs/0.95.1");
+    static void Begin(bool graphics, string reportRoot = "Docs/0.95.0")
     {
         if (!GameSaveService.IsValidationSession) throw new InvalidOperationException("Isolated validation required");
+        SessionState.SetString(Report, reportRoot);
         SessionState.SetBool(Active, true); SessionState.SetBool(Graphics, graphics);
         EditorSceneManager.OpenScene("Assets/Scenes/GachaDemo.unity"); Subscribe(); EditorApplication.EnterPlaymode();
     }
@@ -86,9 +91,11 @@ public static partial class V095PlayModeChecks
             Check(view.Session.DonorId == "material", "Direct material selection");
             var originalPreferences = save.synthesisPresentation; save.synthesisPresentation = null;
             Check(before == JsonUtility.ToJson(save), "Selection/filters changed campaign fields"); save.synthesisPresentation = originalPreferences;
+            if (Polish) V0951PlayModeChecks.Preview(view);
             Capture(target, "Preview"); int count = save.heroes.Count; view.Review(); yield return null;
             Check(view.Session.Confirming && save.heroes.Count == count, "Review consumed material");
             Check(EventSystem.current.currentSelectedGameObject.name == "CancelIrreversibleSynthesis", "Destructive default focus");
+            if (Polish) V0951PlayModeChecks.Confirmation(view);
             Capture(target, "Confirmation"); Click("CancelIrreversibleSynthesis", touch); yield return null;
             Check(save.heroes.Count == count && view.Session.DonorId == "material", "Cancel loses participant/context");
             view.Review(); yield return new WaitForSecondsRealtime(.4f); save.heroes[1].isFavorite = true;
@@ -98,7 +105,9 @@ public static partial class V095PlayModeChecks
             Click("ConfirmIrreversibleSynthesis", touch); button.onClick.Invoke(); yield return null;
             Check(save.heroes.Count == count - 1 && view.Receipt != null && save.pendingSynthesisReceipt != null, "Double gesture or missing receipt");
             string committed = JsonUtility.ToJson(save); Capture(target, "Transfer"); view.Skip(); yield return null;
-            Check(committed == JsonUtility.ToJson(save), "Skip changes committed result"); Capture(target, "Result");
+            Check(committed == JsonUtility.ToJson(save), "Skip changes committed result");
+            if (Polish) V0951PlayModeChecks.Result(view);
+            Capture(target, "Result");
             view.Hide(); view.Open(); yield return null; Check(view.Receipt != null, "Unacknowledged result lost on re-open");
             GameSaveService.Save(); GameSaveService.Reload(); Check(GameSaveService.Current.pendingSynthesisReceipt != null, "Result lost on save/restart");
             save = GameSaveService.Current; view.Open(); yield return null; view.NewSynthesis(); yield return null;
@@ -165,9 +174,9 @@ public static partial class V095PlayModeChecks
     }
     static void Finish(bool success, string message)
     {
-        if (ended) return; ended = true; code = success ? 0 : 1; Directory.CreateDirectory("Docs/0.95.0");
-        File.WriteAllText("Docs/0.95.0/" + (SessionState.GetBool(Graphics, false) ? "ui" : "playmode") + "-result.txt", (success ? "PASS " : "FAIL ") + checks + "\n" + message);
-        File.WriteAllLines("Docs/0.95.0/ui-metrics.csv", metrics); GameInput.ForceTouchForTests = false;
+        if (ended) return; ended = true; code = success ? 0 : 1; Directory.CreateDirectory(ReportRoot);
+        File.WriteAllText(Path.Combine(ReportRoot, (SessionState.GetBool(Graphics, false) ? "ui" : "playmode") + "-result.txt"), (success ? "PASS " : "FAIL ") + checks + "\n" + message + (Polish ? "\nAdditional composition assertions: V0951PlayModeChecks (not included in preceding counter)." : ""));
+        File.WriteAllLines(Path.Combine(ReportRoot, "ui-metrics.csv"), metrics); GameInput.ForceTouchForTests = false;
         if (EditorApplication.isPlaying) EditorApplication.ExitPlaymode();
     }
 }

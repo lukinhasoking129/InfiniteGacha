@@ -11,23 +11,25 @@ public sealed partial class SynthesisView : MonoBehaviour
     Canvas canvas;
     Action<bool, string> finished;
     Action closed;
+    Action<string> headingChanged;
     RectTransform layout, bodyRows, donorSlot;
-    Text status;
+    Text status, phase, footerNote;
+    ScrollRect reviewScroll;
     Button review, receiverDetails, presentationOptions, skipPresentation, newSynthesis;
     GameObject modal;
     SynthesisPresentationPreferences prefs;
     SynthesisReceipt receipt;
     readonly SynthesisSession session = new SynthesisSession();
-    bool initialized, presenting, preferencesDirty, resultNotSaved;
+    bool initialized, presenting, preferencesDirty, resultNotSaved, shown;
     float until, lastWidth, savePreferencesAt;
     public bool ManualClock;
     public SynthesisSession Session => session;
     public SynthesisReceipt Receipt => receipt;
     public static string T(string key, params TextArgument[] args) => GameText.Get("synthesis95." + key, args);
     GameSaveData Save => GameSaveService.Current;
-    public void Initialize(Font font, Canvas target, Action<bool, string> action, Action exit)
+    public void Initialize(Font font, Canvas target, Action<bool, string> action, Action exit, Action<string> heading = null)
     {
-        canvas = target; finished = action; closed = exit; ui = new RosterUiElements(font, canvas);
+        canvas = target; finished = action; closed = exit; headingChanged = heading; ui = new RosterUiElements(font, canvas);
         prefs = SynthesisPresentationPreferences.Read(Save); gameObject.AddComponent<SummonUiScope>();
         UiPopupLayer.Install(gameObject); initialized = true;
         GameText.Changed += Rebuild; PlayerAccessibility.Changed += Rebuild;
@@ -35,10 +37,13 @@ public sealed partial class SynthesisView : MonoBehaviour
     }
     public void Open(string receiver = null)
     {
+        shown = true;
         prefs = SynthesisPresentationPreferences.Read(Save);
         receipt = Save.pendingSynthesisReceipt;
         session.New(SynthesisProjection.Find(Save, receiver)?.isAlive == true ? receiver : null);
-        presenting = false; UiPopupLayer.Show(gameObject); Refresh();
+        presenting = false; UiPopupLayer.Show(gameObject);
+        if (reviewScroll != null) reviewScroll.verticalNormalizedPosition = 1;
+        Refresh();
     }
     public void Choose(bool material) { if (receipt == null && !presenting) OpenPicker(material); }
     public void Select(string id, bool material)
@@ -65,7 +70,9 @@ public sealed partial class SynthesisView : MonoBehaviour
         finished?.Invoke(true, T("completed", GameText.Arg("hero", result.receiverName)));
         resultNotSaved = !GameSaveService.LastSaveSucceeded;
         presenting = GameSaveService.LastSaveSucceeded && !PlayerAccessibility.ReduceMotion;
-        until = Time.unscaledTime + (prefs.quick ? .45f : 1.6f); Refresh();
+        until = Time.unscaledTime + (prefs.quick ? .45f : 1.6f);
+        if (reviewScroll != null) reviewScroll.verticalNormalizedPosition = 1;
+        Refresh();
     }
     public void Skip() { presenting = false; Refresh(); }
     public void NewSynthesis()
@@ -73,14 +80,16 @@ public sealed partial class SynthesisView : MonoBehaviour
         if (presenting) return;
         string id = receipt?.receiverId ?? session.ReceiverId;
         if (!AcknowledgeReceipt()) return;
-        receipt = null; session.New(SynthesisProjection.Find(Save, id)?.isAlive == true ? id : null); Refresh();
+        receipt = null; session.New(SynthesisProjection.Find(Save, id)?.isAlive == true ? id : null);
+        if (reviewScroll != null) reviewScroll.verticalNormalizedPosition = 1;
+        Refresh();
     }
     public void Close()
     {
         if (receipt != null && !AcknowledgeReceipt()) return;
-        receipt = null; session.New(); presenting = false; CloseModal(); gameObject.SetActive(false); closed?.Invoke();
+        receipt = null; session.New(); presenting = false; shown = false; CloseModal(); gameObject.SetActive(false); closed?.Invoke();
     }
-    public void Hide() { session.Cancel(); CloseModal(); gameObject.SetActive(false); }
+    public void Hide() { shown = false; session.Cancel(); CloseModal(); gameObject.SetActive(false); }
     bool AcknowledgeReceipt()
     {
         var pending = Save.pendingSynthesisReceipt; Save.pendingSynthesisReceipt = null;
@@ -107,18 +116,23 @@ public sealed partial class SynthesisView : MonoBehaviour
         if (layout != null) { layout.parent.gameObject.SetActive(false); Destroy(layout.parent.gameObject); }
         var safe = RosterUiElements.Rect("SafeArea", transform); RosterUiElements.Stretch(safe, 14); safe.gameObject.AddComponent<SafeAreaInset>();
         layout = ui.Stack("ChamberLayout", safe, false, 16); RosterUiElements.Stretch(layout);
-        var header = ui.Stack("Header", layout, true); ui.RowSize(header);
-        var heading = ui.Text("Title", header, T("title"), ui.FontSize + 7, true); RosterUiElements.Size(heading.transform, -1, -1, 1);
-        presentationOptions = ui.Button("Presentation", header, T("presentation"), OpenPreferences, Mathf.Max(200, ui.FontSize * 10));
-        ui.Button("Close", header, T("back"), Close, Mathf.Max(160, ui.FontSize * 8));
+        var header = CompactRow("Header", layout);
+        var titles = ui.Stack("Heading", header);
+        FlexiblePanel(titles, 1);
+        ui.Text("Title", titles, T("title"), ui.FontSize + 9, true);
+        phase = ui.Text("SynthesisPhase", titles, "", ui.FontSize - 2); phase.color = Muted;
+        presentationOptions = Action("Presentation", header, T("presentation"), OpenPreferences, false);
+        Action("Close", header, T("back"), Close, false);
         var contentScroll = ui.Scroll("SynthesisReviewScroll", layout, out bodyRows);
+        reviewScroll = contentScroll;
         contentScroll.scrollSensitivity = 40;
         status = ui.Text("Status", layout, "");
-        var footer = ui.Stack("Footer", layout, true); ui.RowSize(footer);
-        review = ui.Button("Commit", footer, T("review"), Review);
-        skipPresentation = ui.Button("SkipSynthesisPresentation", footer, T("skip"), Skip);
-        newSynthesis = ui.Button("NewSynthesis", footer, T("new"), NewSynthesis);
-        receiverDetails = ui.Button("ReceiverDetails", footer, T("details"), () => ShowDetails(SynthesisProjection.Find(Save, receipt?.receiverId ?? session.ReceiverId)));
+        var footer = CompactRow("Footer", layout);
+        footerNote = ui.Text("FooterSafety", footer, T("reviewSafety"), ui.FontSize - 2); footerNote.color = Muted; FlexiblePanel(footerNote.rectTransform, 1);
+        receiverDetails = Action("ReceiverDetails", footer, T("receiverDetails"), () => ShowDetails(SynthesisProjection.Find(Save, receipt?.receiverId ?? session.ReceiverId)), false);
+        skipPresentation = Action("SkipSynthesisPresentation", footer, T("skip"), Skip, true);
+        newSynthesis = Action("NewSynthesis", footer, T("new"), NewSynthesis, true);
+        review = Action("Commit", footer, T("reviewAction"), Review, true);
         lastWidth = ((RectTransform)transform).rect.width; Refresh();
         if (wasPicker) OpenPicker(material);
         else if (session.Confirming) OpenConfirmation();
@@ -127,56 +141,72 @@ public sealed partial class SynthesisView : MonoBehaviour
     { for (int i = root.childCount - 1; i >= 0; i--) { var child = root.GetChild(i); child.gameObject.SetActive(false); Destroy(child.gameObject); } }
     public void Refresh()
     {
-        if (!initialized) return; Clear(bodyRows);
+        if (!initialized) return;
+        float scrollPosition = reviewScroll == null ? 1 : reviewScroll.verticalNormalizedPosition;
+        Clear(bodyRows); transferGauge = null;
         review.gameObject.SetActive(receipt == null); review.interactable = session.Blocked(Save) == null;
         skipPresentation.gameObject.SetActive(presenting);
         newSynthesis.gameObject.SetActive(receipt != null && !presenting);
         receiverDetails.interactable = !presenting && SynthesisProjection.Find(Save, receipt?.receiverId ?? session.ReceiverId) != null;
+        receiverDetails.gameObject.SetActive(receipt != null && !presenting);
         presentationOptions.interactable = !presenting;
+        phase.text = T(receipt != null ? presenting ? "phaseTransfer" : "phaseResult" : session.ReceiverId == null || session.DonorId == null ? "phaseSelect" : "phaseReview");
+        if (shown && gameObject.activeInHierarchy) headingChanged?.Invoke(T(receipt == null ? "title" : "result"));
+        var material = SynthesisProjection.Find(Save, session.DonorId);
+        footerNote.text = receipt != null ? T("lossResult", GameText.Arg("hero", receipt.donorName)) : material != null ? T("loss", GameText.Arg("hero", material.displayName)) : T("reviewSafety");
+        footerNote.color = receipt != null || material != null ? Warning : Muted;
         status.text = "";
         if (receipt != null)
         {
             BuildResult();
             if (resultNotSaved && !GameSaveService.LastSaveSucceeded) status.text = T("saveFailed");
             else resultNotSaved = false;
+            RestoreReviewScroll(scrollPosition);
             return;
         }
-        bool wide = !GameInput.TouchMode && ((RectTransform)transform).rect.width >= 1100;
+        bool wide = WideReview;
         var columns = ui.Stack("SelectionAndReview", bodyRows, wide);
         var participants = ui.Stack("Participants", columns, true);
-        RosterUiElements.Size(participants, -1, -1, 1);
+        participants.GetComponent<HorizontalLayoutGroup>().childAlignment = TextAnchor.MiddleCenter;
+        FlexiblePanel(participants, 58);
         Participant(participants, SynthesisProjection.Find(Save, session.ReceiverId), false, true);
+        TransferLink(participants);
         donorSlot = Participant(participants, SynthesisProjection.Find(Save, session.DonorId), true, true);
-        var preview = ui.Stack("Preview", columns, false, 16); ui.Plate(preview, new Color(.026f, .038f, .064f));
-        RosterUiElements.Size(preview, -1, -1, 1); BuildPreview(preview);
+        var preview = ui.Stack("Preview", columns, false, 22); ui.Plate(preview, Panel);
+        FlexiblePanel(preview, 42); BuildPreview(preview);
         if (NexusBaseRules.FindFirst(Save, NexusBuildingType.Temple) == null) status.text = T("building");
+        RestoreReviewScroll(scrollPosition);
     }
-    RectTransform Participant(Transform parent, HeroInstance hero, bool material, bool actions)
+    RectTransform Participant(Transform parent, HeroInstance hero, bool material, bool actions, bool compact = false)
     {
-        var card = ui.Stack(material ? "DonorStone" : "ReceiverStone", parent, false, 14);
-        ui.Plate(card, new Color(.035f, .046f, .072f)); RosterUiElements.Size(card, -1, -1, 1);
-        var label = ui.Text("Role", card, T(material ? receipt == null ? "donor" : "consumed" : "receiver"), 0, true);
-        label.color = material ? new Color(.96f, .67f, .56f) : new Color(.6f, .87f, .93f);
-        var portraitSlot = RosterUiElements.Rect("PortraitSlot", card); RosterUiElements.Size(portraitSlot, ui.FontSize * 8.5f);
+        var card = ui.Stack(material ? "DonorStone" : "ReceiverStone", parent, false, 16);
+        ui.Plate(card, Panel); FlexiblePanel(card, 1);
+        var label = ui.Text("Role", card, T(material ? receipt == null ? "materialShort" : "consumedShort" : "receiverShort"), 0, true);
+        label.color = material ? Warning : ui.Accent;
+        ui.Text("RoleFate", card, T(material ? receipt == null ? "willBeConsumed" : "permanentlyConsumed" : "willRemain"), ui.FontSize - 2).color = material ? Warning : Muted;
+        var portraitSlot = RosterUiElements.Rect("PortraitSlot", card); RosterUiElements.Size(portraitSlot, PortraitHeight(compact));
+        var frame = portraitSlot.gameObject.AddComponent<RosterCardFrameGraphic>(); frame.raycastTarget = false;
+        frame.color = hero == null ? new Color(.24f, .32f, .4f) : ui.Rarity(hero.starGrade);
         var portrait = RosterUiElements.Rect("Portrait", portraitSlot).gameObject.AddComponent<RawImage>();
-        portrait.raycastTarget = false; RosterUiElements.Stretch(portrait.rectTransform);
+        portrait.raycastTarget = false; RosterUiElements.Stretch(portrait.rectTransform, 10);
         portrait.texture = hero == null ? null : HeroCardPortraitService.LoadCurrent(hero);
         portrait.color = portrait.texture == null ? new Color(.08f, .12f, .2f) : Color.white;
         var aspect = portrait.gameObject.AddComponent<AspectRatioFitter>(); aspect.aspectMode = AspectRatioFitter.AspectMode.FitInParent;
         aspect.aspectRatio = portrait.texture == null ? .8f : (float)portrait.texture.width / portrait.texture.height;
-        var name = ui.Text("Hero", card, hero?.displayName ?? T("unselected"), ui.FontSize + 2, true);
+        ui.Text("Hero", card, hero?.displayName ?? T("unselected"), ui.FontSize + 4, true);
         if (hero != null)
         {
-            name.color = ui.Rarity(hero.starGrade);
-            ui.Text("StarsLevel", card, hero.Stars + " · " + T("levelValue", GameText.Arg("level", hero.level)));
-            ui.Text("Class", card, GameText.LocalizeLiteral(HeroRosterQuery.Class(hero)));
+            ui.Text("StarsLevel", card, hero.Stars + " · " + T("levelValue", GameText.Arg("level", hero.level))).color = Color.Lerp(ui.Rarity(hero.starGrade), Color.white, .4f);
+            ClassEmblem(portraitSlot, hero);
+            ui.Text("Class", card, GameText.LocalizeLiteral(HeroRosterQuery.Class(hero)), ui.FontSize - 1).color = Muted;
             int team = HeroRosterProjection.TeamIndex(Save, hero.instanceId);
-            ui.Text("TeamDuty", card, TeamLabel(team) + (team >= 0 ? " · " + GameText.Get("roster68.duty." + hero.squadDuty) : ""));
+            ui.Text("TeamDuty", card, TeamLabel(team) + (team >= 0 ? " · " + GameText.Get("roster68.duty." + hero.squadDuty) : ""), ui.FontSize - 2).color = Muted;
         }
         if (actions)
         {
-            ui.Button(material ? "Choose" : "ChooseReceiver", card, T("choose"), () => Choose(material));
-            var details = ui.Button(material ? "DonorDetails" : "ParticipantDetails", card, T("details"), () => ShowDetails(hero)); details.interactable = hero != null;
+            var row = CompactRow("ParticipantActions", card);
+            var choose = ui.Button(material ? "Choose" : "ChooseReceiver", row, T(hero == null ? "chooseShort" : "change"), () => Choose(material)); Style(choose, false);
+            var details = ui.Button(material ? "DonorDetails" : "ParticipantDetails", row, T("details"), () => ShowDetails(hero)); Style(details, false); details.interactable = hero != null;
         }
         return card;
     }
@@ -188,25 +218,6 @@ public sealed partial class SynthesisView : MonoBehaviour
             GameText.Get("roster91.team", GameText.Arg("number", team + 1), GameText.Arg("name", name));
     }
     void Section(Transform rows, string key) { var t = ui.Text("Section_" + key, rows, T(key), ui.FontSize + 2, true); t.color = new Color(.73f, .85f, .9f); }
-    void Delta(Transform rows, string key, int before, int after)
-    { ui.Text("Delta_" + key, rows, T("delta", GameText.Arg("label", T(key)), GameText.Arg("before", before), GameText.Arg("after", after), GameText.Arg("delta", (after >= before ? "+" : "") + (after - before)))); }
-    void BuildPreview(Transform rows)
-    {
-        var p = SynthesisProjection.Create(Save, SynthesisProjection.Find(Save, session.ReceiverId), SynthesisProjection.Find(Save, session.DonorId));
-        if (p == null) { Section(rows, "start"); ui.Text("EmptyHint", rows, T("emptyHint")); return; }
-        Section(rows, "guaranteed"); Delta(rows, "strength", p.receiver.strength, p.receiver.strength + p.transfer.strength);
-        Delta(rows, "intelligence", p.receiver.intelligence, p.receiver.intelligence + p.transfer.intelligence);
-        Delta(rows, "resistance", p.receiver.resistance, p.receiver.resistance + p.transfer.resistance);
-        Delta(rows, "agility", p.receiver.agility, p.receiver.agility + p.transfer.agility);
-        if (p.receiver.potentialRevealed) Delta(rows, "potential", p.receiver.potential, Mathf.Min(100, p.receiver.potential + p.transfer.potential));
-        ui.Text("TransferredExperience", rows, T("xpGain", GameText.Arg("xp", p.experience)));
-        ui.Text("LevelVariation", rows, T("growthHint"));
-        Section(rows, "possibilities"); ui.Text("SkillChance", rows, T("chance", GameText.Arg("skill", p.skillChance), GameText.Arg("trait", p.traitChance)));
-        ui.Text("Compatibility", rows, T("compatibility"));
-        Section(rows, "consequences"); ui.Text("Loss", rows, T("loss", GameText.Arg("hero", p.donor.displayName)));
-        ui.Text("Mental", rows, T("mental", GameText.Arg("stress", p.stress), GameText.Arg("trauma", p.trauma)));
-        ui.Button("ReviewMore", rows, T("more"), OpenConsequences);
-    }
     void LateUpdate()
     {
         if (!initialized) return;
@@ -222,6 +233,6 @@ public sealed partial class SynthesisView : MonoBehaviour
         if (Mathf.Abs(width - lastWidth) > 10) Rebuild();
         if (pickerOpen && pickerScroll != null && Mathf.Abs(pickerScroll.viewport.rect.width - 16 - pickerWidth) > 2) ReflowCandidates();
     }
-    void OnDisable() { FlushPreferences(); session.Cancel(); CloseModal(); }
+    void OnDisable() { shown = false; FlushPreferences(); session.Cancel(); CloseModal(); }
     void OnDestroy() { GameText.Changed -= Rebuild; PlayerAccessibility.Changed -= Rebuild; }
 }

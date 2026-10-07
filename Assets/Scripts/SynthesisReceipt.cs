@@ -64,7 +64,7 @@ public sealed class SynthesisReceipt
 public sealed class SynthesisPresentationPreferences
 {
     public HeroRosterPreferences selector = new HeroRosterPreferences { grouping = RosterGrouping.None };
-    public bool quick, detailed = true;
+    public bool quick, detailed;
     public void Normalize() { if (selector == null) selector = new HeroRosterPreferences(); selector.Normalize(); selector.grouping = RosterGrouping.None; }
     public static SynthesisPresentationPreferences Read(GameSaveData save)
     { var p = save.synthesisPresentation ?? new SynthesisPresentationPreferences(); p.Normalize(); return p; }

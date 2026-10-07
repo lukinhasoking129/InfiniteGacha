@@ -1,4 +1,14 @@
-# Pick Me Up Infinite Gacha — v0.95.0
+# Pick Me Up Infinite Gacha — v0.95.1
+
+v0.95.1 refina a apresentação da Síntese após a captura do dono: participantes
+maiores com moldura/emblema, direção de transferência, comparação compacta,
+explicações recolhíveis, aviso fixo de perda e resultado centrado no receptor.
+As regras, o envelope 46 e os retratos persistentes permanecem intactos.
+**Validação parcial:** 375 checks estáticos aprovados; tentativa de compilação
+inicial interrompida pelo guarda de memória. Compilação final, testes nativos,
+capturas atuais, desempenho e build ainda pendentes. Não é aceite visual final.
+Estado e cinco passos: `Docs/0.95.1/CHECKLIST.md` e `Docs/0.95.1/TESTAR.md`.
+Runner protegido: `Tools/ValidateSynthesisPolish.ps1 -FullSuite -CaptureUI -BuildWindows`.
 
 v0.95.0 integra o REMAKE 04 da Síntese: participantes explícitos, seletor
 direto, prévia sobre cópias, confirmação irreversível e resultado das mudanças

@@ -17,7 +17,7 @@ public static class V095DomainChecks
         HeroSkillRules.AddAbility(save.heroes[1], "Compostura básica", "Mentalidade", "Fixture isolada");
         return save;
     }
-    public static void RunAssertions()
+    public static void RunAssertions(string reportRoot = "Docs/0.95.0")
     {
         checks = 0;
         var save = Fixture(); var receiver = save.heroes[0]; var material = save.heroes[1];
@@ -78,7 +78,7 @@ public static class V095DomainChecks
         foreach (string locale in new[] { "pt-BR", "en", GameText.PseudoLocale })
         { GameText.SetLocale(locale, false); foreach (string key in new[] { "title", "receiver", "donor", "confirm", "loss", "chance", "changed", "noSkills" }) Check(!SynthesisView.T(key).StartsWith("synthesis95."), "Missing localized key " + key); }
         GameText.SetLocale("pt-BR", false);
-        Directory.CreateDirectory("Docs/0.95.0"); File.WriteAllText("Docs/0.95.0/domain-result.txt", "PASS " + checks + "\nPure preview; official-state equality over 60 seeds; guard/duplicate/cancel; receipt; additive preferences/locales.\n");
+        Directory.CreateDirectory(reportRoot); File.WriteAllText(Path.Combine(reportRoot, "domain-result.txt"), "PASS " + checks + "\nPure preview; official-state equality over 60 seeds; guard/duplicate/cancel; receipt; additive preferences/locales.\n");
     }
     public static void RunBatch()
     {

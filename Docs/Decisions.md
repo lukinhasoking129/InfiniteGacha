@@ -2207,3 +2207,39 @@ Estas entradas são **proposta — aguardando aprovação do dono**; não consti
   falha ao reconhecer resultado conserva o recibo e avisa. O caso de falha de
   disco real está pendente de teste. Um encerramento antes da primeira gravação
   bem-sucedida não pode ser vendido como operação persistida/recuperável.
+
+## 07/10/2026 — v0.95.1 / refino da Síntese após captura do dono
+
+- Decisão: priorizar os participantes na revisão (pesos 58/42) e o receptor
+  no resultado (identidade 38 / mudanças 62). Dar largura mínima/preferida zero
+  aos painéis flexíveis para que o texto não comprima as cartas. Alternativa
+  descartada: apenas aumentar as fontes/cores da composição antiga.
+- Decisão: manter receptor à esquerda e material à direita, com direção de
+  transferência original entre eles e papéis/fatos escritos. Moldura por estrelas
+  e emblema de classe usam componentes existentes; nenhuma arte protegida foi
+  modificada, nenhum retrato foi recapturado para disfarçar o layout.
+- Decisão: exibir no resumo apenas deltas de atributo não nulos; comparação
+  completa e explicação do crescimento de nível continuam acessíveis. EXP
+  residual, chances oficiais, estresse/trauma e perda permanente permanecem
+  visíveis. Não ocultar risco no botão de informações secundárias.
+- Decisão: a perda fica também no rodapé da revisão/resultado e da confirmação,
+  fora da área que rola. Não adicionar confirmação simplificada, remover o atraso
+  de abertura, ampliar exceções de equipe ou alterar a transação do v0.95.0.
+- Decisão: novo padrão de apresentação tem descrições de skills recolhidas,
+  mas sempre acessíveis. Preferências antigas com detailed=true são preservadas;
+  não mudar o esquema 46. Reações sociais ficam numa seção recolhível identificada.
+- Decisão: contextualizar o cabeçalho global com o nome resolvido do mundo e
+  Câmara/Resultado apenas enquanto a tela estiver aberta. Mudanças de idioma
+  numa Síntese escondida não devem mudar o cabeçalho de outra tela.
+- Decisão: preservar scroll na atualização do mesmo estado; iniciar seleção
+  reaberta, operação nova e resultado confirmado no topo. Nunca iniciar uma nova
+  operação com material automaticamente escolhido.
+- Decisão: reutilizar os testes nativos do v0.95.0 com destino de relatório
+  parametrizado, mais V0951. Não sobrescrever capturas/relatórios do v0.95.0
+  pelo novo runner. Referências efetivamente inspecionadas no diagnóstico estão
+  registradas; HSR continua parcial, sem captura relevante de Síntese.
+- Decisão: honrar a autorização de validação parcial. A tentativa inicial de
+  compilação atingiu o guarda (exit 125, 1,36 s), sem diagnóstico de C# completo.
+  Depois, memória comprometida medida em 81%, acima de 80%. Não repetir carga,
+  matar aplicativos ou aumentar limites. Fonte validada não equivale a build
+  compilado, gameplay testado nem acabamento visual aprovado.
