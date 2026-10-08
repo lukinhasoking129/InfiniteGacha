@@ -14,6 +14,9 @@ public static class V095DomainChecks
         save.heroes.Add(new HeroInstance { instanceId = "receiver", displayName = "Ária", visualSeed = seed, starGrade = 2, level = 1, strength = 20, intelligence = 12, resistance = 19, agility = 21, potential = 60, potentialRevealed = true, role = HeroRole.Vanguard, weapon = HeroWeapon.Sword, isAlive = true });
         save.heroes.Add(new HeroInstance { instanceId = "material", displayName = "Téo", visualSeed = seed * 3, starGrade = 2, level = 1, strength = 22, intelligence = 10, resistance = 23, agility = 19, potential = 50, role = HeroRole.Guardian, weapon = HeroWeapon.Shield, isAlive = true });
         foreach (var h in save.heroes) HeroIdentityRules.UpgradeHero(h);
+        // Identity migration hides potential on untrained legacy records. This
+        // isolated preview fixture deliberately covers the revealed-potential UI.
+        save.heroes[0].potentialRevealed = true;
         HeroSkillRules.AddAbility(save.heroes[1], "Compostura básica", "Mentalidade", "Fixture isolada");
         return save;
     }
@@ -22,6 +25,12 @@ public static class V095DomainChecks
         checks = 0;
         var save = Fixture(); var receiver = save.heroes[0]; var material = save.heroes[1];
         string untouched = JsonUtility.ToJson(save);
+        var emptyReceiptSession = new SynthesisSession(); emptyReceiptSession.Select("receiver", false); emptyReceiptSession.Select("material", true);
+        save.pendingSynthesisReceipt = new SynthesisReceipt();
+        Check(emptyReceiptSession.Review(save), "Empty inline JSON receipt blocks a new review");
+        save.pendingSynthesisReceipt = new SynthesisReceipt { receiverId = "receiver" };
+        Check(!emptyReceiptSession.Review(save) && emptyReceiptSession.Blocked(save) == "pending", "Identified unacknowledged result bypassed");
+        save.pendingSynthesisReceipt = null;
         for (int i = 0; i < 100; i++)
         {
             var p = SynthesisProjection.Create(save, receiver, material);
@@ -36,9 +45,11 @@ public static class V095DomainChecks
         for (int seed = 1; seed <= 60; seed++)
         {
             var expected = Fixture(seed); var actual = JsonUtility.FromJson<GameSaveData>(JsonUtility.ToJson(expected));
+            // Mirror the official optional-mission presence flag after inline JSON.
+            if (!actual.missionInProgress) actual.activeMission = null;
             Check(NexusRules.Synthesize(expected, "receiver", "material", out _), "Official fixture fails");
             var session = new SynthesisSession(); session.Select("receiver", false); session.Select("material", true);
-            Check(session.Review(actual), "Review fails");
+            Check(session.Review(actual), "Review fails: " + session.Blocked(actual) + " seed=" + seed);
             Check(session.Commit(actual, out var receipt, out _) && receipt != null, "Confirmed operation fails");
             string snapshot = JsonUtility.ToJson(actual);
             Check(!session.Commit(actual, out _, out _) && snapshot == JsonUtility.ToJson(actual), "Duplicate confirmation");

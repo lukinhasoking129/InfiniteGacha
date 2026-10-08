@@ -8,6 +8,7 @@ public sealed partial class NexusNavigationUI
 {
     void BuildConstructionCatalog(Transform parent)
     {
+        if (baseHud != null) { BuildHudConstructionCatalog(parent); return; }
         RectTransform panel = Rect("ConstructionCatalog", parent, 0.018f, 0.15f, 0.39f, 0.89f);
         constructionCatalogPanel = panel.gameObject;
         panel.gameObject.AddComponent<Image>().color = new Color(0.015f, 0.030f, 0.052f, 0.97f);
@@ -20,6 +21,7 @@ public sealed partial class NexusNavigationUI
 
     void BuildBaseContextPanel(Transform parent)
     {
+        if (baseHud != null) { BuildHudContextPanel(parent); return; }
         RectTransform panel = Rect("BuildingContext", parent, 0.665f, 0.13f, 0.98f, 0.79f);
         baseContextPanel = panel.gameObject;
         panel.gameObject.AddComponent<Image>().color = new Color(0.014f, 0.029f, 0.049f, 0.96f);
@@ -46,6 +48,7 @@ public sealed partial class NexusNavigationUI
 
     void BuildBaseEditPanel(Transform parent)
     {
+        if (baseHud != null) { BuildHudEditPanel(parent); return; }
         RectTransform panel = Rect("EditControls", parent, 0.245f, 0.145f, 0.755f, 0.31f);
         baseEditPanel = panel.gameObject;
         panel.gameObject.AddComponent<Image>().color = new Color(0.014f, 0.030f, 0.050f, 0.97f);
@@ -59,6 +62,7 @@ public sealed partial class NexusNavigationUI
 
     void BuildBaseHeroCard(Transform parent)
     {
+        if (baseHud != null) { BuildHudHeroCard(parent); return; }
         RectTransform panel = Rect("HeroCard", parent, 0.67f, 0.19f, 0.975f, 0.52f);
         baseHeroCardPanel = panel.gameObject;
         panel.gameObject.AddComponent<Image>().color = new Color(0.023f, 0.035f, 0.060f, 0.97f);
@@ -101,6 +105,7 @@ public sealed partial class NexusNavigationUI
 
     void RefreshConstructionCatalog()
     {
+        if (baseHud != null) { RefreshHudCatalog(); return; }
         if (constructionCatalogRows == null) return;
         ClearRows(constructionCatalogRows);
         GameSaveData save = GameSaveService.Current;
@@ -261,6 +266,7 @@ public sealed partial class NexusNavigationUI
         baseContextDemolish.GetComponentInChildren<Text>().text = mandatory ? "ESSENCIAL" : "DEMOLIR";
         if (SettlementRules.Enabled(save)) RefreshSettlementContext(building);
         RefreshFeatureLocks(building,canEdit,fusionPart,magicFusionPart,canFuse,canFuseMagic,fusionReason,magicFusionReason);
+        RefreshHudContext(building);
     }
 
     void OnBaseHeroSelected(HeroInstance hero)
@@ -281,6 +287,7 @@ public sealed partial class NexusNavigationUI
             (NexusResearchRules.HeroSelfAwarenessUnlocked(GameSaveService.Current, hero) ?
                 "\n" + NexusResearchRules.HeroRecommendation(GameSaveService.Current, hero) : "");
         baseHeroCardPanel.SetActive(true);
+        if (baseHud != null) baseHeroSummary.text = NexusHudProjection.Resident(GameSaveService.Current, hero, nexusWorldView.ActivityForHero(hero));
         baseHeroCardPanel.transform.SetAsLastSibling();
     }
 
@@ -308,6 +315,7 @@ public sealed partial class NexusNavigationUI
         bool pinned = nexusWorldView != null && nexusWorldView.PreviewPinned;
         baseEditStatus.text = !pinned ? "CLIQUE NO TERRENO PARA FIXAR A POSIÇÃO" :
             valid ? "POSIÇÃO FIXADA E VÁLIDA • CONFIRME" : "POSIÇÃO INVÁLIDA • CLIQUE EM OUTRO LOCAL";
+        if (baseHud != null) baseEditStatus.text=NexusBaseHudView.T(!pinned?"editPlace":valid?"editValid":"editInvalid");
         baseEditStatus.color = !pinned ? new Color(0.95f, 0.82f, 0.42f) :
             valid ? new Color(0.45f, 1f, 0.68f) : new Color(1f, 0.42f, 0.45f);
         if (baseEditConfirm != null) baseEditConfirm.interactable = valid && pinned;
@@ -318,6 +326,7 @@ public sealed partial class NexusNavigationUI
     {
         nexusMessage = message;
         if (baseToast != null) baseToast.text = message;
+        baseHud?.Notify(message);
         RefreshNexusResourceLine();
         ui?.RefreshAfterEquipmentChange();
         // Building upgrades (especially Dormitories) must invalidate every

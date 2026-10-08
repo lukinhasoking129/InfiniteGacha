@@ -1,4 +1,15 @@
-# Pick Me Up Infinite Gacha — v0.95.1
+# Pick Me Up Infinite Gacha — v0.96.0
+
+v0.96.0 integra o REMAKE 05 do HUD da Base: recursos e navegação compactos,
+contexto de construções/residentes, objetivos/atividades existentes e
+preferências de apresentação. Save 46, regras, RNG e arte preservados.
+Validação e limitações em `Docs/0.96.0/CHECKLIST.md`; capturas/galeria em
+`Docs/0.96.0/REVIEW.html`. Cinco passos em `Docs/0.96.0/TESTAR.md`.
+Runner protegido: `Tools/ValidateBaseHud.ps1 -FullSuite -CaptureUI -BuildWindows`.
+**Entrega parcial:** domínio, funções do HUD, compilação managed e golden passaram.
+A última suíte parou pelo guarda de memória no FTUE; as capturas e o build
+anteriores não certificam o último ajuste do painel compacto. Estado por
+evidência em `Docs/0.96.0/VALIDACAO_FINAL.json`. Saves pessoais intactos.
 
 v0.95.1 refina a apresentação da Síntese após a captura do dono: participantes
 maiores com moldura/emblema, direção de transferência, comparação compacta,

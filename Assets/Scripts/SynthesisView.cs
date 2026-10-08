@@ -39,7 +39,7 @@ public sealed partial class SynthesisView : MonoBehaviour
     {
         shown = true;
         prefs = SynthesisPresentationPreferences.Read(Save);
-        receipt = Save.pendingSynthesisReceipt;
+        receipt = string.IsNullOrEmpty(Save.pendingSynthesisReceipt?.receiverId) ? null : Save.pendingSynthesisReceipt;
         session.New(SynthesisProjection.Find(Save, receiver)?.isAlive == true ? receiver : null);
         presenting = false; UiPopupLayer.Show(gameObject);
         if (reviewScroll != null) reviewScroll.verticalNormalizedPosition = 1;

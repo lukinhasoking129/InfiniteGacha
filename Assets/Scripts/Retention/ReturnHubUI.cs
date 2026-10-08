@@ -16,6 +16,7 @@ public sealed partial class ReturnHubUI : MonoBehaviour
     bool weekly;
     GameSaveData observed;
     public bool Visible => modal != null && modal.activeSelf;
+    public bool EmbeddedGoals { get; set; }
     public static ReturnHubUI Instance { get; private set; }
     public void Initialize(GachaUI ui, Canvas target)
     {
@@ -34,7 +35,7 @@ public sealed partial class ReturnHubUI : MonoBehaviour
     {
         if (owner?.StartupUI == null) return;
         bool available = ReturnRules.Enabled(GameSaveService.Current) && !owner.StartupUI.Visible && !owner.Expedition.ArenaOpen && !(owner.Ceremony?.Busy ?? false) && !FtueRules.Active(GameSaveService.Current);
-        dock.SetActive(available && owner.NavigationUI.CurrentPage == NexusPage.Nexus && !Visible && !owner.NavigationUI.ReturnDockOccluded);
+        dock.SetActive(!EmbeddedGoals && available && owner.NavigationUI.CurrentPage == NexusPage.Nexus && !Visible && !owner.NavigationUI.ReturnDockOccluded);
         if (!available) { if (Visible) Close(); return; }
         poll += Time.unscaledDeltaTime;
         if (poll < 1) return; poll = 0;

@@ -793,3 +793,15 @@ tela azul. Goldens/replays/save são tratados pelas regras versionadas.
 - [pendente] Android/iOS [não validado em dispositivo]. Captura anterior enviada
   pelo dono preservada como diagnóstico, não como captura nova do runner.
   Evidências e cinco passos: ../0.95.1/CHECKLIST.md / TESTAR.md.
+
+## v0.96.0 — REMAKE 05 / HUD do Nexus
+
+- [validado] HUD/contextos e preferências integrados, 1.205 verificações de
+  domínio e 155 funcionais headless no runner corrigido; compilação e golden passaram.
+  Nenhuma arte protegida, economia, regra de residentes ou navegação alterada.
+- [parcial] 106/111 métodos cobertos/aprovados; FTUE interrompido pelo guarda.
+  Capturas e build anteriores não certificam o último ajuste de altura compacta.
+  Estado em ../0.96.0/CHECKLIST.md. Medições de Editor não certificam FPS/hardware.
+- [pendente] Matriz completa de dispositivos/safe area, aprovação visual e
+  revisão humana EN. Android/iOS [não validado em dispositivo].
+  Galeria: ../0.96.0/REVIEW.html; cinco passos: ../0.96.0/TESTAR.md.

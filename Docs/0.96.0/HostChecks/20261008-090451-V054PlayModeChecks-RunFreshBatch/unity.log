@@ -1,0 +1,457 @@
+[Licensing::Module] Trying to connect to existing licensing client channel...
+[Licensing::IpcConnector] Successfully connected to: "LicenseClient-DELL" at "2026-10-08T12:04:51.3676924Z"
+[Licensing::Client] Code 10 while verifying Licensing Client signature (process Id: 14512, path: "C:/Program Files/Unity Hub/UnityLicensingClient_V1/Unity.Licensing.Client.exe")
+[Licensing::Module] LicensingClient has failed validation; ignoring
+[Licensing::Client] Handshaking with LicensingClient:
+  Version:                 1.17.3+a4e98f1
+  Session Id:              e626ae1230d943008de944c9e2d15ca8
+  Correlation Id:          b70dea619de3ddefc5efbe5081a9dd30
+  External correlation Id: 405880832246431225
+  Machine Id:              gUKCFk+ARxG+g3iwvfWasJxkEaM=
+[Licensing::Module] Successfully connected to LicensingClient on channel: "LicenseClient-DELL" (connect: 0.00s, validation: 0.01s, handshake: 0.10s)
+[Licensing::IpcConnector] Successfully connected to: "LicenseClient-DELL-notifications" at "2026-10-08T12:04:51.4766933Z"
+[Licensing::Module] Error: Access token is unavailable; failed to update
+[Licensing::Client] Successfully updated license
+Built from '2022.3/respin/2022.3.62f2-4af31df585-v2' branch; Version is '2022.3.62f3 (96770f904ca7) revision 9860879'; Using compiler version '192829333'; Build Type 'Release'
+OS: 'Windows 10  (10.0.19045) 64bit Professional' Language: 'pt' Physical Memory: 24172 MB
+[Licensing::Client] Successfully resolved entitlement details
+[Licensing::Module] Serial number assigned to: "4673051151757-UnityPersXXXX"
+BatchMode: 1, IsHumanControllingUs: 0, StartBugReporterOnCrash: 0, Is64bit: 1, IsPro: 0
+[Licensing::Client] Successfully resolved entitlement details
+
+COMMAND LINE ARGUMENTS:
+C:\Program Files\Unity\Hub\Editor\2022.3.62f3\Editor\Unity.exe
+-batchmode
+-projectPath
+C:\Users\Usuario\Documents\Projetos\Unity\Infinite Gacha\InfiniteGacha
+-infiniteGachaValidation
+-job-worker-count
+2
+-executeMethod
+V054PlayModeChecks.RunFreshBatch
+-logFile
+C:\Users\Usuario\Documents\Projetos\Unity\Infinite Gacha\InfiniteGacha\Docs\0.96.0\HostChecks\20261008-090451-V054PlayModeChecks-RunFreshBatch\unity.log
+Successfully changed project path to: C:\Users\Usuario\Documents\Projetos\Unity\Infinite Gacha\InfiniteGacha
+C:/Users/Usuario/Documents/Projetos/Unity/Infinite Gacha/InfiniteGacha
+[UnityMemory] Configuration Parameters - Can be set up in boot.config
+    "memorysetup-bucket-allocator-granularity=16"
+    "memorysetup-bucket-allocator-bucket-count=8"
+    "memorysetup-bucket-allocator-block-size=33554432"
+    "memorysetup-bucket-allocator-block-count=8"
+    "memorysetup-main-allocator-block-size=16777216"
+    "memorysetup-thread-allocator-block-size=16777216"
+    "memorysetup-gfx-main-allocator-block-size=16777216"
+    "memorysetup-gfx-thread-allocator-block-size=16777216"
+    "memorysetup-cache-allocator-block-size=4194304"
+    "memorysetup-typetree-allocator-block-size=2097152"
+    "memorysetup-profiler-bucket-allocator-granularity=16"
+    "memorysetup-profiler-bucket-allocator-bucket-count=8"
+    "memorysetup-profiler-bucket-allocator-block-size=33554432"
+    "memorysetup-profiler-bucket-allocator-block-count=8"
+    "memorysetup-profiler-allocator-block-size=16777216"
+    "memorysetup-profiler-editor-allocator-block-size=1048576"
+    "memorysetup-temp-allocator-size-main=16777216"
+    "memorysetup-job-temp-allocator-block-size=2097152"
+    "memorysetup-job-temp-allocator-block-size-background=1048576"
+    "memorysetup-job-temp-allocator-reduction-small-platforms=262144"
+    "memorysetup-allocator-temp-initial-block-size-main=262144"
+    "memorysetup-allocator-temp-initial-block-size-worker=262144"
+    "memorysetup-temp-allocator-size-background-worker=32768"
+    "memorysetup-temp-allocator-size-job-worker=262144"
+    "memorysetup-temp-allocator-size-preload-manager=33554432"
+    "memorysetup-temp-allocator-size-nav-mesh-worker=65536"
+    "memorysetup-temp-allocator-size-audio-worker=65536"
+    "memorysetup-temp-allocator-size-cloud-worker=32768"
+    "memorysetup-temp-allocator-size-gi-baking-worker=262144"
+    "memorysetup-temp-allocator-size-gfx=262144"
+Player connection [27416]  Target information:
+
+Player connection [27416]  * "[IP] 10.10.0.74 [Port] 55504 [Flags] 2 [Guid] 1396369238 [EditorId] 1396369238 [Version] 1048832 [Id] WindowsEditor(7,Lukinhasoking) [Debug] 1 [PackageName] WindowsEditor [ProjectName] Editor" 
+
+Player connection [27416]  * "[IP] 192.168.0.17 [Port] 55504 [Flags] 2 [Guid] 1396369238 [EditorId] 1396369238 [Version] 1048832 [Id] WindowsEditor(7,Lukinhasoking) [Debug] 1 [PackageName] WindowsEditor [ProjectName] Editor" 
+
+Player connection [27416] Host joined multi-casting on [225.0.0.222:54997]...
+Player connection [27416] Host joined alternative multi-casting on [225.0.0.222:34997]...
+JobSystem: Creating JobQueue using job-worker-count value 2
+Input System module state changed to: Initialized.
+[PhysX] Initialized MultithreadedTaskDispatcher with 3 workers.
+[Package Manager] UpmClient::Connect -- Connected to IPC stream "Upm-21616" after 0.6 seconds.
+[Package Manager] Restoring resolved packages state from cache
+[Licensing::Client] Successfully resolved entitlement details
+[Package Manager] Registered 55 packages:
+  Packages from [https://packages.unity.com]:
+    com.unity.ai.navigation@1.1.7 (location: C:\Users\Usuario\Documents\Projetos\Unity\Infinite Gacha\InfiniteGacha\Library\PackageCache\com.unity.ai.navigation@1.1.7)
+    com.unity.collab-proxy@2.10.2 (location: C:\Users\Usuario\Documents\Projetos\Unity\Infinite Gacha\InfiniteGacha\Library\PackageCache\com.unity.collab-proxy@2.10.2)
+    com.unity.textmeshpro@3.0.9 (location: C:\Users\Usuario\Documents\Projetos\Unity\Infinite Gacha\InfiniteGacha\Library\PackageCache\com.unity.textmeshpro@3.0.9)
+    com.unity.timeline@1.7.7 (location: C:\Users\Usuario\Documents\Projetos\Unity\Infinite Gacha\InfiniteGacha\Library\PackageCache\com.unity.timeline@1.7.7)
+    com.unity.visualscripting@1.9.4 (location: C:\Users\Usuario\Documents\Projetos\Unity\Infinite Gacha\InfiniteGacha\Library\PackageCache\com.unity.visualscripting@1.9.4)
+    com.unity.mathematics@1.2.6 (location: C:\Users\Usuario\Documents\Projetos\Unity\Infinite Gacha\InfiniteGacha\Library\PackageCache\com.unity.mathematics@1.2.6)
+    com.unity.burst@1.8.21 (location: C:\Users\Usuario\Documents\Projetos\Unity\Infinite Gacha\InfiniteGacha\Library\PackageCache\com.unity.burst@1.8.21)
+    com.unity.ide.visualstudio@2.0.22 (location: C:\Users\Usuario\Documents\Projetos\Unity\Infinite Gacha\InfiniteGacha\Library\PackageCache\com.unity.ide.visualstudio@2.0.22)
+    com.unity.ide.rider@3.0.36 (location: C:\Users\Usuario\Documents\Projetos\Unity\Infinite Gacha\InfiniteGacha\Library\PackageCache\com.unity.ide.rider@3.0.36)
+    com.unity.ide.vscode@1.2.5 (location: C:\Users\Usuario\Documents\Projetos\Unity\Infinite Gacha\InfiniteGacha\Library\PackageCache\com.unity.ide.vscode@1.2.5)
+    com.unity.editorcoroutines@1.0.0 (location: C:\Users\Usuario\Documents\Projetos\Unity\Infinite Gacha\InfiniteGacha\Library\PackageCache\com.unity.editorcoroutines@1.0.0)
+    com.unity.performance.profile-analyzer@1.2.3 (location: C:\Users\Usuario\Documents\Projetos\Unity\Infinite Gacha\InfiniteGacha\Library\PackageCache\com.unity.performance.profile-analyzer@1.2.3)
+    com.unity.test-framework@1.1.33 (location: C:\Users\Usuario\Documents\Projetos\Unity\Infinite Gacha\InfiniteGacha\Library\PackageCache\com.unity.test-framework@1.1.33)
+    com.unity.testtools.codecoverage@1.2.6 (location: C:\Users\Usuario\Documents\Projetos\Unity\Infinite Gacha\InfiniteGacha\Library\PackageCache\com.unity.testtools.codecoverage@1.2.6)
+    com.unity.searcher@4.9.2 (location: C:\Users\Usuario\Documents\Projetos\Unity\Infinite Gacha\InfiniteGacha\Library\PackageCache\com.unity.searcher@4.9.2)
+    com.unity.settings-manager@2.1.0 (location: C:\Users\Usuario\Documents\Projetos\Unity\Infinite Gacha\InfiniteGacha\Library\PackageCache\com.unity.settings-manager@2.1.0)
+    com.unity.ext.nunit@1.0.6 (location: C:\Users\Usuario\Documents\Projetos\Unity\Infinite Gacha\InfiniteGacha\Library\PackageCache\com.unity.ext.nunit@1.0.6)
+  Built-in packages:
+    com.unity.feature.development@1.0.1 (location: C:\Users\Usuario\Documents\Projetos\Unity\Infinite Gacha\InfiniteGacha\Library\PackageCache\com.unity.feature.development@1.0.1)
+    com.unity.render-pipelines.universal@14.0.12 (location: C:\Users\Usuario\Documents\Projetos\Unity\Infinite Gacha\InfiniteGacha\Library\PackageCache\com.unity.render-pipelines.universal@14.0.12)
+    com.unity.ugui@1.0.0 (location: C:\Users\Usuario\Documents\Projetos\Unity\Infinite Gacha\InfiniteGacha\Library\PackageCache\com.unity.ugui@1.0.0)
+    com.unity.modules.ai@1.0.0 (location: C:\Users\Usuario\Documents\Projetos\Unity\Infinite Gacha\InfiniteGacha\Library\PackageCache\com.unity.modules.ai@1.0.0)
+    com.unity.modules.androidjni@1.0.0 (location: C:\Users\Usuario\Documents\Projetos\Unity\Infinite Gacha\InfiniteGacha\Library\PackageCache\com.unity.modules.androidjni@1.0.0)
+    com.unity.modules.animation@1.0.0 (location: C:\Users\Usuario\Documents\Projetos\Unity\Infinite Gacha\InfiniteGacha\Library\PackageCache\com.unity.modules.animation@1.0.0)
+    com.unity.modules.assetbundle@1.0.0 (location: C:\Users\Usuario\Documents\Projetos\Unity\Infinite Gacha\InfiniteGacha\Library\PackageCache\com.unity.modules.assetbundle@1.0.0)
+    com.unity.modules.audio@1.0.0 (location: C:\Users\Usuario\Documents\Projetos\Unity\Infinite Gacha\InfiniteGacha\Library\PackageCache\com.unity.modules.audio@1.0.0)
+    com.unity.modules.cloth@1.0.0 (location: C:\Users\Usuario\Documents\Projetos\Unity\Infinite Gacha\InfiniteGacha\Library\PackageCache\com.unity.modules.cloth@1.0.0)
+    com.unity.modules.director@1.0.0 (location: C:\Users\Usuario\Documents\Projetos\Unity\Infinite Gacha\InfiniteGacha\Library\PackageCache\com.unity.modules.director@1.0.0)
+    com.unity.modules.imageconversion@1.0.0 (location: C:\Users\Usuario\Documents\Projetos\Unity\Infinite Gacha\InfiniteGacha\Library\PackageCache\com.unity.modules.imageconversion@1.0.0)
+    com.unity.modules.imgui@1.0.0 (location: C:\Users\Usuario\Documents\Projetos\Unity\Infinite Gacha\InfiniteGacha\Library\PackageCache\com.unity.modules.imgui@1.0.0)
+    com.unity.modules.jsonserialize@1.0.0 (location: C:\Users\Usuario\Documents\Projetos\Unity\Infinite Gacha\InfiniteGacha\Library\PackageCache\com.unity.modules.jsonserialize@1.0.0)
+    com.unity.modules.particlesystem@1.0.0 (location: C:\Users\Usuario\Documents\Projetos\Unity\Infinite Gacha\InfiniteGacha\Library\PackageCache\com.unity.modules.particlesystem@1.0.0)
+    com.unity.modules.physics@1.0.0 (location: C:\Users\Usuario\Documents\Projetos\Unity\Infinite Gacha\InfiniteGacha\Library\PackageCache\com.unity.modules.physics@1.0.0)
+    com.unity.modules.physics2d@1.0.0 (location: C:\Users\Usuario\Documents\Projetos\Unity\Infinite Gacha\InfiniteGacha\Library\PackageCache\com.unity.modules.physics2d@1.0.0)
+    com.unity.modules.screencapture@1.0.0 (location: C:\Users\Usuario\Documents\Projetos\Unity\Infinite Gacha\InfiniteGacha\Library\PackageCache\com.unity.modules.screencapture@1.0.0)
+    com.unity.modules.terrain@1.0.0 (location: C:\Users\Usuario\Documents\Projetos\Unity\Infinite Gacha\InfiniteGacha\Library\PackageCache\com.unity.modules.terrain@1.0.0)
+    com.unity.modules.terrainphysics@1.0.0 (location: C:\Users\Usuario\Documents\Projetos\Unity\Infinite Gacha\InfiniteGacha\Library\PackageCache\com.unity.modules.terrainphysics@1.0.0)
+    com.unity.modules.tilemap@1.0.0 (location: C:\Users\Usuario\Documents\Projetos\Unity\Infinite Gacha\InfiniteGacha\Library\PackageCache\com.unity.modules.tilemap@1.0.0)
+    com.unity.modules.ui@1.0.0 (location: C:\Users\Usuario\Documents\Projetos\Unity\Infinite Gacha\InfiniteGacha\Library\PackageCache\com.unity.modules.ui@1.0.0)
+    com.unity.modules.uielements@1.0.0 (location: C:\Users\Usuario\Documents\Projetos\Unity\Infinite Gacha\InfiniteGacha\Library\PackageCache\com.unity.modules.uielements@1.0.0)
+    com.unity.modules.umbra@1.0.0 (location: C:\Users\Usuario\Documents\Projetos\Unity\Infinite Gacha\InfiniteGacha\Library\PackageCache\com.unity.modules.umbra@1.0.0)
+    com.unity.modules.unityanalytics@1.0.0 (location: C:\Users\Usuario\Documents\Projetos\Unity\Infinite Gacha\InfiniteGacha\Library\PackageCache\com.unity.modules.unityanalytics@1.0.0)
+    com.unity.modules.unitywebrequest@1.0.0 (location: C:\Users\Usuario\Documents\Projetos\Unity\Infinite Gacha\InfiniteGacha\Library\PackageCache\com.unity.modules.unitywebrequest@1.0.0)
+    com.unity.modules.unitywebrequestassetbundle@1.0.0 (location: C:\Users\Usuario\Documents\Projetos\Unity\Infinite Gacha\InfiniteGacha\Library\PackageCache\com.unity.modules.unitywebrequestassetbundle@1.0.0)
+    com.unity.modules.unitywebrequestaudio@1.0.0 (location: C:\Users\Usuario\Documents\Projetos\Unity\Infinite Gacha\InfiniteGacha\Library\PackageCache\com.unity.modules.unitywebrequestaudio@1.0.0)
+    com.unity.modules.unitywebrequesttexture@1.0.0 (location: C:\Users\Usuario\Documents\Projetos\Unity\Infinite Gacha\InfiniteGacha\Library\PackageCache\com.unity.modules.unitywebrequesttexture@1.0.0)
+    com.unity.modules.unitywebrequestwww@1.0.0 (location: C:\Users\Usuario\Documents\Projetos\Unity\Infinite Gacha\InfiniteGacha\Library\PackageCache\com.unity.modules.unitywebrequestwww@1.0.0)
+    com.unity.modules.vehicles@1.0.0 (location: C:\Users\Usuario\Documents\Projetos\Unity\Infinite Gacha\InfiniteGacha\Library\PackageCache\com.unity.modules.vehicles@1.0.0)
+    com.unity.modules.video@1.0.0 (location: C:\Users\Usuario\Documents\Projetos\Unity\Infinite Gacha\InfiniteGacha\Library\PackageCache\com.unity.modules.video@1.0.0)
+    com.unity.modules.vr@1.0.0 (location: C:\Users\Usuario\Documents\Projetos\Unity\Infinite Gacha\InfiniteGacha\Library\PackageCache\com.unity.modules.vr@1.0.0)
+    com.unity.modules.wind@1.0.0 (location: C:\Users\Usuario\Documents\Projetos\Unity\Infinite Gacha\InfiniteGacha\Library\PackageCache\com.unity.modules.wind@1.0.0)
+    com.unity.modules.xr@1.0.0 (location: C:\Users\Usuario\Documents\Projetos\Unity\Infinite Gacha\InfiniteGacha\Library\PackageCache\com.unity.modules.xr@1.0.0)
+    com.unity.modules.subsystems@1.0.0 (location: C:\Users\Usuario\Documents\Projetos\Unity\Infinite Gacha\InfiniteGacha\Library\PackageCache\com.unity.modules.subsystems@1.0.0)
+    com.unity.render-pipelines.core@14.0.12 (location: C:\Users\Usuario\Documents\Projetos\Unity\Infinite Gacha\InfiniteGacha\Library\PackageCache\com.unity.render-pipelines.core@14.0.12)
+    com.unity.shadergraph@14.0.12 (location: C:\Users\Usuario\Documents\Projetos\Unity\Infinite Gacha\InfiniteGacha\Library\PackageCache\com.unity.shadergraph@14.0.12)
+    com.unity.render-pipelines.universal-config@14.0.10 (location: C:\Users\Usuario\Documents\Projetos\Unity\Infinite Gacha\InfiniteGacha\Library\PackageCache\com.unity.render-pipelines.universal-config@14.0.10)
+[Subsystems] No new subsystems found in resolved package list.
+Package Manager log level set to [2]
+[Package Manager] Done registering packages in 0.39 seconds
+Refreshing native plugins compatible for Editor in 27.76 ms, found 3 plugins.
+Preloading 0 native plugins for Editor in 0.00 ms.
+Initialize engine version: 2022.3.62f3 (96770f904ca7)
+[Subsystems] Discovering subsystems at path C:/Program Files/Unity/Hub/Editor/2022.3.62f3/Editor/Data/Resources/UnitySubsystems
+[Subsystems] Discovering subsystems at path C:/Users/Usuario/Documents/Projetos/Unity/Infinite Gacha/InfiniteGacha/Assets
+GfxDevice: creating device client; threaded=0; jobified=0
+Direct3D:
+    Version:  Direct3D 11.0 [level 11.1]
+    Renderer: Intel(R) UHD Graphics (ID=0x9b41)
+    Vendor:   Intel
+    VRAM:     12086 MB
+    Driver:   31.0.101.2145
+[Licensing::Client] Successfully resolved entitlement details
+Initialize mono
+Mono path[0] = 'C:/Program Files/Unity/Hub/Editor/2022.3.62f3/Editor/Data/Managed'
+Mono path[1] = 'C:/Program Files/Unity/Hub/Editor/2022.3.62f3/Editor/Data/MonoBleedingEdge/lib/mono/unityjit-win32'
+Mono config path = 'C:/Program Files/Unity/Hub/Editor/2022.3.62f3/Editor/Data/MonoBleedingEdge/etc'
+Using monoOptions --debugger-agent=transport=dt_socket,embedding=1,server=y,suspend=n,address=127.0.0.1:56616
+Using cacheserver namespaces - metadata:defaultmetadata, artifacts:defaultartifacts
+Using cacheserver namespaces - metadata:defaultmetadata, artifacts:defaultartifacts
+ImportWorker Server TCP listen port: 0
+Begin MonoManager ReloadAssembly
+Registering precompiled unity dll's ...
+Register platform support module: C:/Program Files/Unity/Hub/Editor/2022.3.62f3/Editor/Data/PlaybackEngines/WebGLSupport/UnityEditor.WebGL.Extensions.dll
+[Licensing::Client] Successfully resolved entitlement details
+Register platform support module: C:/Program Files/Unity/Hub/Editor/2022.3.62f3/Editor/Data/PlaybackEngines/AndroidPlayer/UnityEditor.Android.Extensions.dll
+Register platform support module: C:/Program Files/Unity/Hub/Editor/2022.3.62f3/Editor/Data/PlaybackEngines/WindowsStandaloneSupport/UnityEditor.WindowsStandalone.Extensions.dll
+Registered in 0.040903 seconds.
+- Loaded All Assemblies, in  0.617 seconds
+Native extension for WindowsStandalone target not found
+Native extension for Android target not found
+Android Extension - Scanning For ADB Devices 2392 ms
+Native extension for WebGL target not found
+Mono: successfully reloaded assembly
+- Finished resetting the current domain, in  2.814 seconds
+Domain Reload Profiling: 3427ms
+	BeginReloadAssembly (207ms)
+		ExecutionOrderSort (0ms)
+		DisableScriptedObjects (0ms)
+		BackupInstance (0ms)
+		ReleaseScriptingObjects (0ms)
+		CreateAndSetChildDomain (1ms)
+	RebuildCommonClasses (52ms)
+	RebuildNativeTypeToScriptingClass (16ms)
+	initialDomainReloadingComplete (122ms)
+	LoadAllAssembliesAndSetupDomain (216ms)
+		LoadAssemblies (202ms)
+		RebuildTransferFunctionScriptingTraits (0ms)
+		AnalyzeDomain (212ms)
+			TypeCache.Refresh (211ms)
+				TypeCache.ScanAssembly (192ms)
+			ScanForSourceGeneratedMonoScriptInfo (0ms)
+			ResolveRequiredComponents (1ms)
+	FinalizeReload (2815ms)
+		ReleaseScriptCaches (0ms)
+		RebuildScriptCaches (0ms)
+		SetupLoadedEditorAssemblies (2754ms)
+			LogAssemblyErrors (0ms)
+			InitializePlatformSupportModulesInManaged (2535ms)
+			SetLoadedEditorAssemblies (5ms)
+			RefreshPlugins (0ms)
+			BeforeProcessingInitializeOnLoad (3ms)
+			ProcessInitializeOnLoadAttributes (145ms)
+			ProcessInitializeOnLoadMethodAttributes (66ms)
+			AfterProcessingInitializeOnLoad (0ms)
+			EditorAssembliesLoaded (0ms)
+		ExecutionOrderSort2 (0ms)
+		AwakeInstancesAfterBackupRestoration (0ms)
+[Licensing::Client] Successfully resolved entitlement details
+Application.AssetDatabase Initial Refresh Start
+Starting: C:\Program Files\Unity\Hub\Editor\2022.3.62f3\Editor\Data\bee_backend.exe --ipc --defer-dag-verification --dagfile="Library/Bee/1900b0aE.dag" --continue-on-failure --profile="Library/Bee/backend1.traceevents" ScriptAssemblies
+WorkingDir: C:/Users/Usuario/Documents/Projetos/Unity/Infinite Gacha/InfiniteGacha
+DisplayProgressbar: Compiling Scripts
+ExitCode: 0 Duration: 0s506ms
+[529/671    0s] ILPP-Configuration Library/ilpp-configuration.nevergeneratedoutput
+*** Tundra build success (0.46 seconds), 1 items updated, 671 evaluated
+AssetDatabase: script compilation time: 1.079549s
+Begin MonoManager ReloadAssembly
+- Loaded All Assemblies, in  1.070 seconds
+Refreshing native plugins compatible for Editor in 7.16 ms, found 3 plugins.
+Preloading 0 native plugins for Editor in 0.00 ms.
+Refreshing native plugins compatible for Editor in 8.56 ms, found 3 plugins.
+Native extension for WindowsStandalone target not found
+Native extension for Android target not found
+Native extension for WebGL target not found
+Mono: successfully reloaded assembly
+- Finished resetting the current domain, in  3.395 seconds
+Domain Reload Profiling: 4457ms
+	BeginReloadAssembly (219ms)
+		ExecutionOrderSort (0ms)
+		DisableScriptedObjects (9ms)
+		BackupInstance (0ms)
+		ReleaseScriptingObjects (0ms)
+		CreateAndSetChildDomain (33ms)
+	RebuildCommonClasses (44ms)
+	RebuildNativeTypeToScriptingClass (18ms)
+	initialDomainReloadingComplete (52ms)
+	LoadAllAssembliesAndSetupDomain (729ms)
+		LoadAssemblies (500ms)
+		RebuildTransferFunctionScriptingTraits (0ms)
+		AnalyzeDomain (357ms)
+			TypeCache.Refresh (307ms)
+				TypeCache.ScanAssembly (284ms)
+			ScanForSourceGeneratedMonoScriptInfo (32ms)
+			ResolveRequiredComponents (15ms)
+	FinalizeReload (3395ms)
+		ReleaseScriptCaches (0ms)
+		RebuildScriptCaches (0ms)
+		SetupLoadedEditorAssemblies (3069ms)
+			LogAssemblyErrors (0ms)
+			InitializePlatformSupportModulesInManaged (28ms)
+			SetLoadedEditorAssemblies (6ms)
+			RefreshPlugins (0ms)
+			BeforeProcessingInitializeOnLoad (126ms)
+			ProcessInitializeOnLoadAttributes (2800ms)
+			ProcessInitializeOnLoadMethodAttributes (93ms)
+			AfterProcessingInitializeOnLoad (17ms)
+			EditorAssembliesLoaded (0ms)
+		ExecutionOrderSort2 (0ms)
+		AwakeInstancesAfterBackupRestoration (26ms)
+Asset Pipeline Refresh (id=14fea004c4d2c324dbab66b2ee24ab9e): Total: 8.378 seconds - Initiated by InitialRefreshV2(ForceSynchronousImport)
+	Summary:
+		Imports: total=40 (actual=0, local cache=40, cache server=0)
+		Asset DB Process Time: managed=0 ms, native=2578 ms
+		Asset DB Callback time: managed=29 ms, native=1 ms
+		Scripting: domain reloads=1, domain reload time=4617 ms, compile time=1082 ms, other=68 ms
+		Project Asset Count: scripts=6794, non-scripts=2028
+		Asset File Changes: new=0, changed=0, moved=0, deleted=0
+		Scan Filter Count: 0
+	InvokeBeforeRefreshCallbacks: 1.774ms
+	ApplyChangesToAssetFolders: 0.095ms
+	Scan: 138.426ms
+	OnSourceAssetsModified: 0.004ms
+	GetAllGuidsForCategorization: 1.831ms
+	CategorizeAssets: 249.453ms
+	ImportOutOfDateAssets: 3490.597ms (2361.668ms without children)
+		CompileScripts: 1081.984ms
+		ReloadNativeAssets: 0.019ms
+		UnloadImportedAssets: 41.072ms
+		EnsureUptoDateAssetsAreRegisteredWithGuidPM: 3.428ms
+		InitializingProgressBar: 0.004ms
+		PostProcessAllAssetNotificationsAddChangedAssets: 0.001ms
+		OnDemandSchedulerStart: 2.420ms
+	PostProcessAllAssets: 29.664ms
+	GatherAllCurrentPrimaryArtifactRevisions: 0.001ms
+	UnloadStreamsBegin: 0.450ms
+	PersistCurrentRevisions: 0.376ms
+	UnloadStreamsEnd: 0.103ms
+	GenerateScriptTypeHashes: 15.732ms
+	Untracked: 4465.502ms
+Application.AssetDatabase Initial Refresh End
+Launched and connected shader compiler UnityShaderCompiler.exe after 0.05 seconds
+Scanning for USB devices : 5.582ms
+Initializing Unity extensions:
+[Licensing::Client] Successfully resolved entitlement details
+[MODES] ModeService[none].Initialize
+[MODES] ModeService[none].LoadModes
+[MODES] Loading mode Default (0) for mode-current-id-InfiniteGacha
+[PhysX] Initialized MultithreadedTaskDispatcher with 3 workers.
+ProgressiveSceneManager::Cancel()
+Unloading 75 Unused Serialized files (Serialized files now loaded: 0)
+Unloading 191 unused Assets / (5.7 MB). Loaded Objects now: 6244.
+Memory consumption went from 164.6 MB to 158.9 MB.
+Total: 11.405500 ms (FindLiveObjects: 0.711700 ms CreateObjectMapping: 0.811300 ms MarkObjects: 5.432500 ms  DeleteObjects: 4.442800 ms)
+
+Opening scene 'Assets/Scenes/GachaDemo.unity'
+[PhysX] Initialized MultithreadedTaskDispatcher with 3 workers.
+Unloading 14 Unused Serialized files (Serialized files now loaded: 0)
+Loaded scene 'Assets/Scenes/GachaDemo.unity'
+	Deserialize:            45.877 ms
+	Integration:            295.974 ms
+	Integration of assets:  8.169 ms
+	Thread Wait Time:       0.098 ms
+	Total Operation Time:   350.117 ms
+Unloading 2 unused Assets / (1.1 KB). Loaded Objects now: 6463.
+Memory consumption went from 141.7 MB to 141.7 MB.
+Total: 5.725000 ms (FindLiveObjects: 0.538000 ms CreateObjectMapping: 0.608100 ms MarkObjects: 4.548500 ms  DeleteObjects: 0.029400 ms)
+
+[Project] Loading completed in 18.305 seconds
+	Project init time: 				14.356 seconds
+		Template init time: 		0.000 seconds
+		Package Manager init time: 		0.600 seconds
+		Asset Database init time: 		0.694 seconds
+		Global illumination init time: 	0.005 seconds
+		Assemblies load time: 			3.461 seconds
+		Unity extensions init time: 	0.007 seconds
+		Asset Database refresh time: 	0.000 seconds
+	Scene opening time: 			2.589 seconds
+##utp:{"type":"ProjectInfo","version":2,"phase":"Immediate","time":1791461109656,"processId":21616,"projectLoad":18.3054165,"projectInit":14.3559139,"templateInit":0.0,"packageManagerInit":0.6002359,"assetDatabaseInit":0.6938506,"globalIlluminationInit":0.0047969,"assembliesLoad":3.4613929,"unityExtensionsInit":0.007182,"assetDatabaseRefresh":0.0,"sceneOpening":2.5894389}
+##utp:{"type":"EditorInfo","version":2,"phase":"Immediate","time":1791461109656,"processId":21616,"editorVersion":"2022.3.62f3 (96770f904ca7)","branch":"2022.3/respin/2022.3.62f2-4af31df585-v2","buildType":"Release","platform":"Windows"}
+Reloading assemblies for play mode.
+Reloading assemblies after forced synchronous recompile.
+Begin MonoManager ReloadAssembly
+- Loaded All Assemblies, in  0.647 seconds
+Refreshing native plugins compatible for Editor in 7.49 ms, found 3 plugins.
+Native extension for WindowsStandalone target not found
+Native extension for Android target not found
+Native extension for WebGL target not found
+Mono: successfully reloaded assembly
+- Finished resetting the current domain, in  1.474 seconds
+Domain Reload Profiling: 2119ms
+	BeginReloadAssembly (396ms)
+		ExecutionOrderSort (0ms)
+		DisableScriptedObjects (11ms)
+		BackupInstance (0ms)
+		ReleaseScriptingObjects (0ms)
+		CreateAndSetChildDomain (244ms)
+	RebuildCommonClasses (39ms)
+	RebuildNativeTypeToScriptingClass (19ms)
+	initialDomainReloadingComplete (43ms)
+	LoadAllAssembliesAndSetupDomain (147ms)
+		LoadAssemblies (203ms)
+		RebuildTransferFunctionScriptingTraits (0ms)
+		AnalyzeDomain (45ms)
+			TypeCache.Refresh (11ms)
+				TypeCache.ScanAssembly (0ms)
+			ScanForSourceGeneratedMonoScriptInfo (0ms)
+			ResolveRequiredComponents (30ms)
+	FinalizeReload (1475ms)
+		ReleaseScriptCaches (0ms)
+		RebuildScriptCaches (0ms)
+		SetupLoadedEditorAssemblies (1059ms)
+			LogAssemblyErrors (0ms)
+			InitializePlatformSupportModulesInManaged (30ms)
+			SetLoadedEditorAssemblies (9ms)
+			RefreshPlugins (0ms)
+			BeforeProcessingInitializeOnLoad (121ms)
+			ProcessInitializeOnLoadAttributes (524ms)
+			ProcessInitializeOnLoadMethodAttributes (349ms)
+			AfterProcessingInitializeOnLoad (26ms)
+			EditorAssembliesLoaded (0ms)
+		ExecutionOrderSort2 (0ms)
+		AwakeInstancesAfterBackupRestoration (56ms)
+Asset Pipeline Refresh (id=bf0f98c42333f2643b5eb30fc3131a90): Total: 2.815 seconds - Initiated by StopAssetImportingV2(ForceSynchronousImport | ForceDomainReload)
+	Summary:
+		Imports: total=0 (actual=0, local cache=0, cache server=0)
+		Asset DB Process Time: managed=0 ms, native=574 ms
+		Asset DB Callback time: managed=36 ms, native=1 ms
+		Scripting: domain reloads=1, domain reload time=2199 ms, compile time=4 ms, other=0 ms
+		Project Asset Count: scripts=6794, non-scripts=2028
+		Asset File Changes: new=0, changed=0, moved=0, deleted=0
+		Scan Filter Count: 0
+	InvokeBeforeRefreshCallbacks: 1.428ms
+	ApplyChangesToAssetFolders: 0.084ms
+	Scan: 0.001ms
+	OnSourceAssetsModified: 0.002ms
+	GetAllGuidsForCategorization: 2.048ms
+	CategorizeAssets: 245.698ms
+	ImportOutOfDateAssets: 1533.469ms (1521.510ms without children)
+		CompileScripts: 3.879ms
+		CollectScriptTypesHashes: 0.375ms
+		ReloadNativeAssets: 0.449ms
+		UnloadImportedAssets: 1.625ms
+		EnsureUptoDateAssetsAreRegisteredWithGuidPM: 3.166ms
+		InitializingProgressBar: 0.001ms
+		PostProcessAllAssetNotificationsAddChangedAssets: 0.001ms
+		OnDemandSchedulerStart: 2.464ms
+	PostProcessAllAssets: 36.712ms
+	GatherAllCurrentPrimaryArtifactRevisions: 0.930ms
+	UnloadStreamsBegin: 0.206ms
+	PersistCurrentRevisions: 0.478ms
+	UnloadStreamsEnd: 0.093ms
+	GenerateScriptTypeHashes: 3.121ms
+	Untracked: 994.349ms
+[PhysX] Initialized MultithreadedTaskDispatcher with 3 workers.
+Loaded scene 'Temp/__Backupscenes/0.backup'
+	Deserialize:            7.395 ms
+	Integration:            1734.505 ms
+	Integration of assets:  0.029 ms
+	Thread Wait Time:       0.003 ms
+	Total Operation Time:   1741.932 ms
+Refreshing native plugins compatible for Editor in 8.34 ms, found 3 plugins.
+Preloading 0 native plugins for Editor in 0.00 ms.
+Refreshing native plugins compatible for Editor in 9.09 ms, found 3 plugins.
+Preloading 0 native plugins for Editor in 0.00 ms.
+Refreshing native plugins compatible for Editor in 8.40 ms, found 3 plugins.
+Preloading 0 native plugins for Editor in 0.00 ms.
+Refreshing native plugins compatible for Editor in 8.75 ms, found 3 plugins.
+Preloading 0 native plugins for Editor in 0.00 ms.
+Refreshing native plugins compatible for Editor in 9.31 ms, found 3 plugins.
+Preloading 0 native plugins for Editor in 0.00 ms.
+Refreshing native plugins compatible for Editor in 8.32 ms, found 3 plugins.
+Preloading 0 native plugins for Editor in 0.00 ms.
+Refreshing native plugins compatible for Editor in 8.42 ms, found 3 plugins.
+Preloading 0 native plugins for Editor in 0.00 ms.
+[MODES] ModeService[none].Initialize
+[MODES] ModeService[none].LoadModes
+[MODES] Loading mode Default (0) for mode-current-id-InfiniteGacha
+Unloading 310 Unused Serialized files (Serialized files now loaded: 0)
+[PhysX] Initialized MultithreadedTaskDispatcher with 3 workers.
+UnloadTime: 97.109200 ms
+Loaded scene 'Temp/__Backupscenes/0.backup'
+	Deserialize:            4.754 ms
+	Integration:            421.271 ms
+	Integration of assets:  0.002 ms
+	Thread Wait Time:       90.872 ms
+	Total Operation Time:   516.900 ms
+Unloading 379 unused Assets / (4.4 MB). Loaded Objects now: 18119.
+Memory consumption went from 409.3 MB to 404.9 MB.
+Total: 19.633500 ms (FindLiveObjects: 1.503800 ms CreateObjectMapping: 1.694300 ms MarkObjects: 13.545700 ms  DeleteObjects: 2.888500 ms)
+
+Refreshing native plugins compatible for Editor in 9.07 ms, found 3 plugins.
+Preloading 0 native plugins for Editor in 0.00 ms.
+Refreshing native plugins compatible for Editor in 8.09 ms, found 3 plugins.
+Preloading 0 native plugins for Editor in 0.00 ms.
+Refreshing native plugins compatible for Editor in 8.03 ms, found 3 plugins.
+Preloading 0 native plugins for Editor in 0.00 ms.
+Refreshing native plugins compatible for Editor in 7.42 ms, found 3 plugins.
+Preloading 0 native plugins for Editor in 0.00 ms.
+Refreshing native plugins compatible for Editor in 8.60 ms, found 3 plugins.
+Preloading 0 native plugins for Editor in 0.00 ms.
+Refreshing native plugins compatible for Editor in 8.00 ms, found 3 plugins.
+Preloading 0 native plugins for Editor in 0.00 ms.
+Refreshing native plugins compatible for Editor in 7.41 ms, found 3 plugins.
+Preloading 0 native plugins for Editor in 0.00 ms.
+Created GICache directory at C:/Users/Usuario/AppData/LocalLow/Unity/Caches/GiCache. Took: 0.065s, timestamps: [24.492 - 24.557]

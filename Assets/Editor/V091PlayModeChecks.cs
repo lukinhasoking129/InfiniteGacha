@@ -55,9 +55,10 @@ public static partial class V091PlayModeChecks
     static void InstallFixture(GachaUI ui,int count)
     {
         var save=GameSaveService.Current;var fixture=V091DomainChecks.Fixture(count);
-        // The fixture used pre-v009 identity records: normal save migration replaces
-        // their duties. Upgrade first, then assign the deliberate UI coverage roles.
-        foreach(var hero in fixture.heroes){var duty=hero.squadDuty;HeroIdentityRules.UpgradeHero(hero);hero.squadDuty=duty;}
+        // Upgrade legacy records before installing deliberate UI coverage roles.
+        // Mark the explicit race as migrated so Party.Initialize/Save.Upgrade do
+        // not reroll this isolated all-races fixture through legacy AssignRace.
+        foreach(var hero in fixture.heroes){var duty=hero.squadDuty;HeroIdentityRules.UpgradeHero(hero);hero.squadDuty=duty;hero.raceVersion=WorldGenerationRules.CurrentProfileVersion;}
         save.heroes.Clear();save.heroes.AddRange(fixture.heroes);save.partyPresets=fixture.partyPresets;save.partyHeroIds=fixture.partyHeroIds;save.activePartyIndex=0;
         save.tutorialCompleted=true;save.ftue=null;save.story=null;save.returnLoop=null;save.activeMission=null;save.missionReturnSummaries=null;
         ui.Party.Initialize(ui.inventory);ui.StartupUI.DismissForAutomatedTest();ui.inventory.NotifyProgressChanged();

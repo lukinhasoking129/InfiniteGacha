@@ -114,7 +114,7 @@ public sealed partial class NexusNavigationUI
 
     void BuildNexusBase(Transform parent)
     {
-        RectTransform overlay = Rect("NexusBaseMap", parent, 0.005f, 0.005f, 0.995f, 0.91f);
+        RectTransform overlay = Rect("NexusBaseMap", parent, 0, 0, 1, 1);
         nexusBasePanel = overlay.gameObject;
         overlay.gameObject.AddComponent<SafeAreaInset>();
         Image background = overlay.gameObject.AddComponent<Image>();
@@ -130,19 +130,7 @@ public sealed partial class NexusNavigationUI
         nexusWorldView.HeroSelected += OnBaseHeroSelected;
         nexusWorldView.EditModeChanged += OnBaseEditChanged;
 
-        baseTitle = Label(overlay, "BaseTitle", "SALA DE ESPERA • BASE PRINCIPAL", 0.025f, 0.91f, 0.40f, 0.985f, 17, TextAnchor.MiddleLeft);
-        baseTitle.fontStyle = FontStyle.Bold;
-        Button rotateCamera = Button(overlay, "RotateCamera", "↻ CÂMERA", 0.79f, 0.92f, 0.89f, 0.98f, () => nexusWorldView?.RotateCamera());
-        Button resetCamera = Button(overlay, "ResetCamera", "CENTRAR", 0.90f, 0.92f, 0.975f, 0.98f, () => nexusWorldView?.ResetCamera());
-        AttachTooltip(rotateCamera, "Gira a câmera 90°. A orientação é salva.");
-        AttachTooltip(resetCamera, "Restaura posição, zoom e orientação da câmera.");
-
-        RectTransform toastRoot = Rect("Toast", overlay, GameInput.TouchMode ? 0.42f : 0.29f,
-            0.875f, 0.77f, 0.95f);
-        toastRoot.gameObject.AddComponent<Image>().color = new Color(0.025f, 0.055f, 0.075f, 0.88f);
-        baseToast = Label(toastRoot, "Text", GameInput.TouchMode ? GameText.Get("nexus.mobile.controls") :
-            "Arraste para mover a câmera • roda do mouse para zoom", 0.035f, 0.06f, 0.965f, 0.94f, 12, TextAnchor.MiddleCenter);
-        baseToast.resizeTextForBestFit = true; baseToast.resizeTextMinSize = 9; baseToast.resizeTextMaxSize = 12;
+        InitializeBaseHud(overlay);
 
         BuildConstructionCatalog(overlay);
         BuildBaseContextPanel(overlay);
@@ -154,34 +142,13 @@ public sealed partial class NexusNavigationUI
         BuildProgressionUI(overlay);
         BuildResearchUI(overlay);
 
-        RectTransform quickBar = Rect("QuickBar", overlay, 0.015f, 0.015f, 0.985f, 0.125f);
-        quickBar.gameObject.AddComponent<Image>().color = new Color(0.012f, 0.025f, 0.043f, 0.94f);
-        Button build = Button(quickBar, "Build", "＋ CONSTRUIR", 0.005f, 0.12f, 0.14f, 0.88f, ToggleConstructionCatalog);
-        Button summon = Button(quickBar, "Summon", "◇ INVOCAR", 0.145f, 0.12f, 0.28f, 0.88f, () => Show(NexusPage.Altar));
-        Button synthesis = Button(quickBar, "Synthesis", "✦ SÍNTESE", 0.285f, 0.12f, 0.42f, 0.88f, OpenSynthesisTemple);
-        Button heroes = Button(quickBar, "Heroes", "♙ HERÓIS", 0.425f, 0.12f, 0.56f, 0.88f, () => Show(NexusPage.Heroes));
-        Button items = Button(quickBar, "Items", "▣ ITENS", 0.565f, 0.12f, 0.675f, 0.88f, () => Show(NexusPage.Equipment));
-        Button shop = Button(quickBar, "CombatShop", "◆ LOJA", 0.68f, 0.12f, 0.79f, 0.88f, () => Show(NexusPage.CombatShop));
-        Button prepare = Button(quickBar, "Prepare", "⚔ PREPARAR", 0.795f, 0.12f, 0.895f, 0.88f, () => Show(NexusPage.Preparation));
-        Button tower = Button(quickBar, "Tower", "▲ TORRE", 0.90f, 0.12f, 0.995f, 0.88f, () => Show(NexusPage.Mission));
-        RememberTutorialShortcut(build, action: "Build"); RememberTutorialShortcut(summon, NexusPage.Altar);
-        RememberTutorialShortcut(synthesis, action: "Synthesis"); RememberTutorialShortcut(heroes, NexusPage.Heroes);
-        RememberTutorialShortcut(items, NexusPage.Equipment); RememberTutorialShortcut(shop, NexusPage.CombatShop);
-        RememberTutorialShortcut(prepare, NexusPage.Preparation); RememberTutorialShortcut(tower, NexusPage.Mission);
-        AttachTooltip(build, "Abra o catálogo para comprar e posicionar estruturas.");
-        AttachTooltip(summon, "Acesse as invocações do Portal.");
-        AttachTooltip(synthesis, "Entre na Câmara de Síntese. O material escolhido será removido permanentemente.");
-        AttachTooltip(heroes, "Veja moradores, atributos e equipe.");
-        AttachTooltip(items, "Abra o inventário e os equipamentos.");
-        AttachTooltip(shop, "Compre livros de progressão suplementar diretamente no menu global.");
-        AttachTooltip(prepare, "Prepare a formação antes de uma atividade.");
-        AttachTooltip(tower, "Entre na Torre, escolha uma rota e receba recompensas.");
         nexusWorldView.SetRendering(false);
         nexusBasePanel.SetActive(false);
     }
 
     void CloseBasePopups()
     {
+        baseHud?.CloseTransient();
         if (constructionCatalogPanel != null) constructionCatalogPanel.SetActive(false);
         if (baseContextPanel != null) baseContextPanel.SetActive(false);
         if (baseHeroCardPanel != null) baseHeroCardPanel.SetActive(false);
@@ -207,9 +174,11 @@ public sealed partial class NexusNavigationUI
         changed |= NexusHousingRules.ApplyDailyNeeds(save, out housingMessage);
         if (!string.IsNullOrEmpty(trainingMessage)) nexusMessage = trainingMessage;
         else if (!string.IsNullOrEmpty(housingMessage)) nexusMessage = housingMessage;
+        if (!string.IsNullOrEmpty(trainingMessage)) baseHud?.Notify(trainingMessage);
+        else if (!string.IsNullOrEmpty(housingMessage)) baseHud?.Notify(housingMessage);
         if (changed) GameSaveService.Save();
         RectTransform nexusRect = nexusPanel == null ? null : nexusPanel.transform as RectTransform;
-        if (nexusRect != null) SummonResultsView.Stretch(nexusRect, new Vector2(0.012f, 0.02f), new Vector2(0.988f, 0.885f));
+        if (nexusRect != null) SummonResultsView.Stretch(nexusRect, Vector2.zero, Vector2.one);
         nexusBasePanel.SetActive(true);
         if (returnToBaseButton != null) returnToBaseButton.gameObject.SetActive(false);
         nexusBasePanel.transform.SetAsLastSibling();
@@ -218,10 +187,16 @@ public sealed partial class NexusNavigationUI
         nextProductionRefresh = Time.unscaledTime + 30f;
         RefreshNexusResourceLine();
         if (baseToast != null) baseToast.text = BaseHint();
+        SetBaseHudChrome(true);
+        baseHud?.Layout();
+        baseHud?.RefreshState();
+        if (nexusWorldView?.SelectedBuilding != null) OnBaseSelection(nexusWorldView.SelectedBuilding);
+        else if (selectedBaseHero != null && selectedBaseHero.isAlive) OnBaseHeroSelected(selectedBaseHero);
     }
 
     void HideNexusBase()
     {
+        SetBaseHudChrome(false);
         nexusWorldView?.CancelEditing();
         CloseBasePopups();
         nexusWorldView?.SetRendering(false);
@@ -267,6 +242,7 @@ public sealed partial class NexusNavigationUI
             if (progressionManagement != null && progressionManagement.gameObject.activeInHierarchy) progressionManagement.Refresh();
             nexusMessage = trainingMessage;
             if (baseToast != null) baseToast.text = trainingMessage;
+            baseHud?.Notify(trainingMessage);
         }
         if (changed) GameSaveService.Save();
         RefreshNexusResourceLine();
@@ -518,6 +494,7 @@ public sealed partial class NexusNavigationUI
 
     void RefreshNexusResourceLine()
     {
+        baseHud?.RefreshState();
         if (nexusResources == null) return;
         GameSaveData save = GameSaveService.Current;
         nexusResources.text = "GEMAS  " + save.gems + "  •  MATERIAIS  " + save.nexusMaterials + "/" + NexusEconomyRules.MaterialsCapacity(save) + "  •  ESSÊNCIA  " + save.heroEssence +

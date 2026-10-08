@@ -16,7 +16,9 @@ public sealed class SynthesisSession
     public void Cancel() { Confirming = false; stamp = null; }
     public string Blocked(GameSaveData save)
     {
-        if (save?.pendingSynthesisReceipt != null) return "pending";
+        // Unity's inline JSON can recreate an empty receipt after a null field.
+        // Only an identified, committed result blocks a new review.
+        if (!string.IsNullOrEmpty(save?.pendingSynthesisReceipt?.receiverId)) return "pending";
         return SynthesisProjection.Blocked(save, SynthesisProjection.Find(save, ReceiverId), false, null) ??
             SynthesisProjection.Blocked(save, SynthesisProjection.Find(save, DonorId), true, ReceiverId);
     }

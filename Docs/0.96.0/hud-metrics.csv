@@ -1,0 +1,5 @@
+operation,residents,milliseconds,managed_bytes,objects,cameras,render_textures,scope
+refresh,10,0.1210,591396864,8061,3,4,Editor_call_not_FPS_GC_frame_unavailable
+open,50,12.7218,606064640,15585,3,4,Editor_call_not_FPS_GC_frame_unavailable
+refresh,50,0.1438,606339072,15585,3,4,Editor_call_not_FPS_GC_frame_unavailable
+building_selection,50,1.1616,606601216,15585,3,4,Editor_call_not_FPS_GC_frame_unavailable

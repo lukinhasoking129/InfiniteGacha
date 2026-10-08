@@ -1,0 +1,84 @@
+{
+    "schemaVersion": 1,
+    "step": 10,
+    "skipped": false,
+    "starterClaimed": true,
+    "synthesisDeclined": false,
+    "skillReviewed": true,
+    "socialReviewed": true,
+    "metricsOptIn": true,
+    "wishlistSaved": true,
+    "openingSlide": 2,
+    "baselineSyntheses": 0,
+    "prologueVersion": 1,
+    "prologueState": 3,
+    "activeSeconds": 21.092041015625,
+    "firstSummonSeconds": 4.146717548370361,
+    "firstCombatSeconds": 1.4583425521850587,
+    "initialSkills": [
+        "tutorial_6c8e9fdf/skill_4b78d4cb",
+        "hero_0000002_28c990dc/skill_0a3ff1ca"
+    ],
+    "metrics": [
+        {
+            "step": "opening",
+            "outcome": "completed",
+            "seconds": 1.1128336191177369
+        },
+        {
+            "step": "summon",
+            "outcome": "first_combat",
+            "seconds": 1.4583425521850587
+        },
+        {
+            "step": "summon",
+            "outcome": "first_summon",
+            "seconds": 4.146717548370361
+        },
+        {
+            "step": "summon",
+            "outcome": "completed",
+            "seconds": 4.529359340667725
+        },
+        {
+            "step": "construction",
+            "outcome": "completed",
+            "seconds": 6.777063846588135
+        },
+        {
+            "step": "party",
+            "outcome": "completed",
+            "seconds": 8.586722373962403
+        },
+        {
+            "step": "first_floor",
+            "outcome": "completed",
+            "seconds": 11.248787879943848
+        },
+        {
+            "step": "synthesis",
+            "outcome": "completed",
+            "seconds": 13.213478088378907
+        },
+        {
+            "step": "skill",
+            "outcome": "completed",
+            "seconds": 14.457465171813965
+        },
+        {
+            "step": "social",
+            "outcome": "completed",
+            "seconds": 15.717536926269532
+        },
+        {
+            "step": "climb",
+            "outcome": "completed",
+            "seconds": 20.603961944580079
+        },
+        {
+            "step": "hook",
+            "outcome": "completed",
+            "seconds": 21.092041015625
+        }
+    ]
+}

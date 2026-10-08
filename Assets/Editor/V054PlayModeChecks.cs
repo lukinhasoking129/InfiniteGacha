@@ -151,16 +151,22 @@ public static partial class V054PlayModeChecks
         Check(guide.CurrentStep == FtueStep.Construction, "Construction guidance missing"); CaptureSet(canvas, "02-construction");
         Click("FtueAction"); yield return null;
         NexusWorldView world = UnityEngine.Object.FindObjectOfType<NexusWorldView>();
-        Check(world != null && world.IsEditing, "Real edit mode not opened");
-        Camera worldCamera = (Camera)typeof(NexusWorldView).GetField("worldCamera", BindingFlags.NonPublic | BindingFlags.Instance).GetValue(world);
-        RawImage target = (RawImage)typeof(NexusWorldView).GetField("target", BindingFlags.NonPublic | BindingFlags.Instance).GetValue(world);
-        GameObject worldRoot = (GameObject)typeof(NexusWorldView).GetField("world", BindingFlags.NonPublic | BindingFlags.Instance).GetValue(world);
-        Vector3 point = worldCamera.WorldToViewportPoint(worldRoot.transform.TransformPoint(new Vector3(-6.15f, .1f, 6.15f))); Rect rect = target.rectTransform.rect;
-        Vector3 local = new Vector3(Mathf.Lerp(rect.xMin, rect.xMax, point.x), Mathf.Lerp(rect.yMin, rect.yMax, point.y));
-        Vector2 screen = RectTransformUtility.WorldToScreenPoint(canvas.worldCamera, target.rectTransform.TransformPoint(local));
-        world.OnPointerClick(new PointerEventData(EventSystem.current) { pointerId = GameInput.TouchMode ? 0 : -1, position = screen, button = PointerEventData.InputButton.Left });
-        Check(world.PreviewPinned && world.PreviewValid, "Touch/mouse cannot pin valid construction");
-        Click("Rotate", "EditControls"); Click("Confirm", "EditControls");
+        Check(world != null, "Construction world missing");
+        if (SettlementRules.CustomizerUnlocked(save))
+        {
+            Check(world.IsEditing, "Real edit mode not opened after customizer unlock");
+            Camera worldCamera = (Camera)typeof(NexusWorldView).GetField("worldCamera", BindingFlags.NonPublic | BindingFlags.Instance).GetValue(world);
+            RawImage target = (RawImage)typeof(NexusWorldView).GetField("target", BindingFlags.NonPublic | BindingFlags.Instance).GetValue(world);
+            GameObject worldRoot = (GameObject)typeof(NexusWorldView).GetField("world", BindingFlags.NonPublic | BindingFlags.Instance).GetValue(world);
+            Vector3 point = worldCamera.WorldToViewportPoint(worldRoot.transform.TransformPoint(new Vector3(-6.15f, .1f, 6.15f))); Rect rect = target.rectTransform.rect;
+            Vector3 local = new Vector3(Mathf.Lerp(rect.xMin, rect.xMax, point.x), Mathf.Lerp(rect.yMin, rect.yMax, point.y));
+            Vector2 screen = RectTransformUtility.WorldToScreenPoint(canvas.worldCamera, target.rectTransform.TransformPoint(local));
+            world.OnPointerClick(new PointerEventData(EventSystem.current) { pointerId = GameInput.TouchMode ? 0 : -1, position = screen, button = PointerEventData.InputButton.Left });
+            Check(world.PreviewPinned && world.PreviewValid, "Touch/mouse cannot pin valid construction");
+            Click("Rotate", "EditControls"); Click("Confirm", "EditControls");
+        }
+        else Check(!world.IsEditing && NexusBaseRules.BuildingCount(save,NexusBuildingType.Temple)==1,
+            "Locked customizer must use official automatic placement during first construction");
         yield return new WaitForSecondsRealtime(.3f);
         Check(guide.CurrentStep == FtueStep.Party && NexusBaseRules.BuildingCount(save, NexusBuildingType.Temple) == 1, "Construction did not persist");
         int resumeRng = save.randomState;
@@ -169,14 +175,14 @@ public static partial class V054PlayModeChecks
         else
         {
             Click("TutorialSkipConfirm"); yield return null; Check(save.ftue.skipped, "Cannot skip guidance");
-            Click("FtueHelp"); yield return null; Click("party", "FtueCodex");
+            yield return OpenFtueCodex(); Click("party", "FtueCodex");
             Click("FtueResume"); yield return null;
         }
         Check(FtueRules.Active(save) && guide.CurrentStep == FtueStep.Party && save.randomState == resumeRng, "Codex resume resets progress/RNG");
         Click("FtueAction"); yield return null;
         Click("Choose", "PartySlot_0"); yield return null;
-        Click("ToggleParty", "Hero_" + save.heroes[0].instanceId); yield return null;
-        Click("ToggleParty", "Hero_" + save.heroes[1].instanceId); yield return null;
+        yield return ToggleHeroMembership(save.heroes[0].instanceId);
+        yield return ToggleHeroMembership(save.heroes[1].instanceId);
         Check(ui.Party.Count == 2, "Cannot add actual second member by pointer");
         Click("FtueAction"); yield return null;
         HeroSquadDuty duty = save.heroes[1].squadDuty;
@@ -232,12 +238,12 @@ public static partial class V054PlayModeChecks
                 for(int recruit=0;recruit<2;recruit++)
                 {
                     int prior=save.heroes.Count;
-                    Click("PullOnce"); yield return null; Click("SkipAll","SummonCeremony"); yield return null; Click("NextReveal","SummonCeremony"); yield return null;
+                    Click(ui.SummonHub!=null ? "SummonPullOne" : "PullOnce"); yield return null; Click("SkipAll","SummonCeremony"); yield return null; Click("NextReveal","SummonCeremony"); yield return null;
                     Check(save.heroes.Count==prior+1,"Paid reinforcement unavailable");
                 }
                 Click("TabHeroes"); yield return null;
                 foreach(var hero in save.heroes)
-                    if(!ui.Party.Contains(hero.instanceId)) { Click("ToggleParty","Hero_"+hero.instanceId); yield return null; }
+                    if(!ui.Party.Contains(hero.instanceId)) yield return ToggleHeroMembership(hero.instanceId);
             }
             if (ui.NavigationUI.CurrentPage == NexusPage.Nexus) Click("Prepare", "QuickBar");
             else Click("TabPreparation");
@@ -248,7 +254,7 @@ public static partial class V054PlayModeChecks
         }
         Check(guide.CurrentStep == FtueStep.Hook && save.highestTowerFloor == 4, "Floor 5 hook missing"); CaptureSet(canvas, "08-hook");
         Click("FtueAction"); Check(guide.CurrentStep == FtueStep.Complete, "Guide cannot finish");
-        Click("FtueHelp"); yield return null; CaptureSet(canvas, "09-codex"); Click("FtueCodexClose");
+        yield return OpenFtueCodex(); CaptureSet(canvas, "09-codex"); Click("FtueCodexClose");
         guide.ShowDemoEnd(); yield return null; CaptureSet(canvas,"10-demo-end");
         Click("DemoWishlist"); Check(save.ftue.wishlistSaved, "Local wishlist CTA failed"); Click("DemoClose");
         string json = JsonUtility.ToJson(save); Check(JsonUtility.ToJson(JsonUtility.FromJson<GameSaveData>(json)) == json, "FTUE save resume changed state");
@@ -303,6 +309,10 @@ public static partial class V054PlayModeChecks
         Check(GameSaveService.Current.activeMission == null && !ui.Expedition.ArenaOpen, "Return button did not settle the floor: " + ui.Expedition.LastMessage);
         Check(ui.Expedition.ReturnSummaryView.Visible, "Mission return summary missing before tutorial resumes");
         Click("ContinueMissionReturn"); yield return null;
+        // A successful mission can still lose a hero permanently. Acknowledge
+        // the existing memorial notice; never restore the hero to pass FTUE.
+        if(GameObject.Find("IselDeathNotice")!=null)
+        {Click("Close","IselDeathNotice");yield return null;}
     }
     static void Click(string id, string parent = null)
     {
@@ -312,15 +322,46 @@ public static partial class V054PlayModeChecks
         {
             if (button.name != id || !button.interactable || parent != null && !HasParent(button.transform, parent)) continue;
             Canvas.ForceUpdateCanvases();
+            var scroll=button.GetComponentInParent<ScrollRect>();
+            if(scroll!=null && button.transform.IsChildOf(scroll.content))
+            {
+                float delta=scroll.viewport.rect.center.y-scroll.viewport.InverseTransformPoint(button.transform.TransformPoint(((RectTransform)button.transform).rect.center)).y;
+                scroll.content.anchoredPosition=new Vector2(0,Mathf.Clamp(scroll.content.anchoredPosition.y+delta,0,Mathf.Max(0,scroll.content.rect.height-scroll.viewport.rect.height)));
+                Canvas.ForceUpdateCanvases();
+            }
             Canvas root = button.GetComponentInParent<Canvas>().rootCanvas;
             Vector2 screen = RectTransformUtility.WorldToScreenPoint(root.worldCamera, button.transform.TransformPoint(((RectTransform)button.transform).rect.center));
             var pointer = new PointerEventData(EventSystem.current) { pointerId = GameInput.TouchMode ? 0 : -1, position = screen, button = PointerEventData.InputButton.Left };
             var hits = new System.Collections.Generic.List<RaycastResult>(); EventSystem.current.RaycastAll(pointer, hits);
             Check(hits.Count > 0 && ExecuteEvents.GetEventHandler<IPointerClickHandler>(hits[0].gameObject) == button.gameObject,
-                "Button blocked by overlay: " + id + " / " + (hits.Count == 0 ? "no hit" : hits[0].gameObject.name));
+                "Button blocked by overlay: " + id + " / " + (hits.Count == 0 ? "no hit" : hits[0].gameObject.name)+
+                " position="+screen+" screen="+Screen.width+"x"+Screen.height+" culled="+button.targetGraphic.canvasRenderer.cull+
+                (scroll==null ? "" : " scroll="+scroll.content.anchoredPosition+" content="+scroll.content.rect.size+" viewport="+scroll.viewport.rect.size));
             ExecuteEvents.Execute(button.gameObject, pointer, ExecuteEvents.pointerClickHandler); checks++; return;
         }
         throw new InvalidOperationException("Missing usable button " + id + " / " + parent);
+    }
+    static IEnumerator ToggleHeroMembership(string heroId)
+    {
+        HeroRosterTestAccess.Action(heroId,"ToggleParty");
+        // Selection rebuilds the drawer and scrolls its management action. Let
+        // layout/clipping settle before raycasting, instead of selecting again
+        // in the same click that should activate the already visible action.
+        yield return null;
+        Click("ToggleParty");
+        yield return null;
+        if(GameObject.Find("CloseHeroSummary")!=null)
+        {Click("CloseHeroSummary");yield return null;}
+    }
+    static IEnumerator OpenFtueCodex()
+    {
+        if(GameObject.Find("FtueHelp")!=null)Click("FtueHelp");
+        else
+        {
+            Click("PersistentGuide");yield return null;
+            Click("GuideCodex","PersistentGuideHelp");
+        }
+        yield return null;
     }
     static bool HasParent(Transform value, string name) { for (; value != null; value = value.parent) if (value.name.Contains(name)) return true; return false; }
     static void Finish(bool success, string message)

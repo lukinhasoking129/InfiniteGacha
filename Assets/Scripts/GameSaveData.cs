@@ -43,6 +43,7 @@ public sealed class GameSaveData
     public ItemInventoryPreferences itemInventoryPreferences; // Independent per-tab presentation state; envelope unchanged.
     public SummonPresentationPreferences summonPresentation; // UI only; additive envelope 46.
     public SynthesisPresentationPreferences synthesisPresentation; // UI only, no participant IDs.
+    public NexusHudPreferences nexusHudPreferences; // Additive presentation only; envelope remains 46.
     public SynthesisReceipt pendingSynthesisReceipt; // One unacknowledged result, not a history.
     public int accessibilityFontPercent = 100;
     public int accessibilityPalette;
@@ -168,6 +169,8 @@ public sealed class GameSaveData
 
     public void Upgrade()
     {
+        // Inline JsonUtility classes may materialize a null presentation receipt.
+        if (pendingSynthesisReceipt != null && string.IsNullOrEmpty(pendingSynthesisReceipt.receiverId)) pendingSynthesisReceipt = null;
         int loadedVersion = saveVersion;
         ReturnRules.Normalize(this);
         DungeonActivityRules.Normalize(this);

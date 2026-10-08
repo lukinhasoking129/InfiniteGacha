@@ -8,7 +8,7 @@ public sealed partial class NexusNavigationUI
     {
         public Button button;
         public NexusPage? page;
-        public string action, caption;
+        public string action, caption, captionKey;
     }
     readonly List<TutorialShortcut> tutorialShortcuts = new List<TutorialShortcut>();
     public bool RequireTutorialPage(NexusPage destination)
@@ -21,10 +21,10 @@ public sealed partial class NexusNavigationUI
         if (TutorialNavigationRules.AllowsAction(GameSaveService.Current, action)) return true;
         ui.GetComponent<FtueController>()?.ShowNavigationGate(); return false;
     }
-    void RememberTutorialShortcut(Button button, NexusPage? destination = null, string action = null)
+    void RememberTutorialShortcut(Button button, NexusPage? destination = null, string action = null, string captionKey = null)
     {
         tutorialShortcuts.Add(new TutorialShortcut { button = button, page = destination, action = action,
-            caption = button.GetComponentInChildren<Text>().text });
+            caption = button.GetComponentInChildren<Text>().text, captionKey = captionKey });
     }
     public void RefreshTutorialIndicators()
     {
@@ -44,7 +44,7 @@ public sealed partial class NexusNavigationUI
                 !TutorialNavigationRules.AllowsAction(save, shortcut.action);
             var access=locked?new FeatureAvailability(false,TutorialUnlockCondition(save)):
                 shortcut.action=="Synthesis"?FeatureAvailabilityRules.For(save,GatedFeature.Synthesis):new FeatureAvailability(true);
-            FeatureAvailabilityUI.Apply(shortcut.button,GameText.LocalizeLiteral(shortcut.caption),access,allowContinuation:locked);
+            FeatureAvailabilityUI.Apply(shortcut.button,string.IsNullOrEmpty(shortcut.captionKey)?GameText.LocalizeLiteral(shortcut.caption):GameText.Get(shortcut.captionKey),access,allowContinuation:locked);
         }
     }
     static string TutorialUnlockCondition(GameSaveData save) => GameText.Get("access84.tutorialStep",GameText.Arg("step",

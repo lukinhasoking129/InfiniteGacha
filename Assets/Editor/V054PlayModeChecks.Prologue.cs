@@ -22,6 +22,8 @@ public static partial class V054PlayModeChecks
         Check(run.phase==MissionPhase.Victory,"Fresh prologue failed/stalled");
         ui.GetComponent<ExpeditionArenaView>().RenderState(run,false);yield return null;Click("Return");
         ui.Expedition.enabled=true;yield return new WaitForSecondsRealtime(.3f);
+        Check(ui.Expedition.ReturnSummaryView.Visible,"Prologue return summary missing");
+        Click("ContinueMissionReturn");yield return null;
         Check(save.ftue.prologueState==FtuePrologueState.Completed&&save.ftue.step==FtueStep.Summon,"Prologue does not hand off to summon");
     }
 }

@@ -278,6 +278,13 @@ public static class GameText
             var entries = new List<StringTableEntry>(document.entries);
             if (extra.entries != null) entries.AddRange(extra.entries); document.entries = entries.ToArray();
         }
+        TextAsset baseRemake = Resources.Load<TextAsset>("Localization/BaseHudRemake/" + requestedLocale);
+        if (document != null && baseRemake != null)
+        {
+            var extra = JsonUtility.FromJson<StringTableDocument>(baseRemake.text);
+            var entries = new List<StringTableEntry>(document.entries);
+            if (extra.entries != null) entries.AddRange(extra.entries); document.entries = entries.ToArray();
+        }
         return document;
     }
 

@@ -9,6 +9,14 @@ public sealed class NexusCompanionUI : MonoBehaviour
     RectTransform helpRect, settingsRect, toastRect, toastDismiss; bool arenaLayout;
     Vector2 layoutSize; Rect layoutSafe; bool layoutTouch; int layoutPercent;
     bool firstDeathSeen;
+    bool embeddedInBase;
+    public void EmbedInBase(bool value) { embeddedInBase = value; RefreshSharedControls(owner?.Expedition?.ArenaOpen == true); }
+    void RefreshSharedControls(bool arena)
+    {
+        bool local = embeddedInBase && !arena;
+        helpRect?.gameObject.SetActive(!local); settingsRect?.gameObject.SetActive(!local);
+        owner?.NavigationUI?.BaseHud?.SetSharedControlsOccluded(arena);
+    }
     PreviewRenderer.PreviewHandle preview;
     readonly NexusNoticeInbox inbox = new NexusNoticeInbox();
     public bool HelpVisible => panel != null && panel.activeSelf;
@@ -107,6 +115,7 @@ public sealed class NexusCompanionUI : MonoBehaviour
         bool arena = owner.Expedition.ArenaOpen;
         if (arenaLayout != arena || layoutSize.x != Screen.width || layoutSize.y != Screen.height || layoutSafe != Screen.safeArea || layoutTouch != GameInput.TouchMode || layoutPercent != PlayerAccessibility.TouchButtonPercent)
         {
+            RefreshSharedControls(arena);
             arenaLayout = arena;layoutSize=new Vector2(Screen.width,Screen.height);layoutSafe=Screen.safeArea;layoutTouch=GameInput.TouchMode;layoutPercent=PlayerAccessibility.TouchButtonPercent;
             // Combat already owns the top-right pause/retreat cluster; don't cover it.
             float pixels=NexusCompanionLayout.MinimumPixels(Screen.dpi,layoutTouch,layoutPercent);

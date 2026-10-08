@@ -53,7 +53,15 @@ public static partial class V076PlayModeChecks
         ReturnRules.Install(s,DungeonActivityRules.Clock);ui.Party.Initialize(ui.inventory);ui.StartupUI.DismissForAutomatedTest();ui.NavigationUI.Show(NexusPage.Nexus);
         yield return null;yield return new WaitForSecondsRealtime(1.1f);ui.NavigationUI.AudioWorldView.enabled=false;
         var hub=ui.GetComponent<ReturnHubUI>();Check(hub!=null,"Agenda missing");
-        Capture(ui,"Nexus-Goals");Click("OpenReturnHub");yield return null;yield return null;Check(hub.Visible,"Agenda does not open");Capture(ui,"Daily");
+        Capture(ui,"Nexus-Goals");
+        if(Find("OpenReturnHub")!=null)Click("OpenReturnHub");
+        else
+        {
+            // REMAKE 05 folds the old duplicate dock into the Base goal widget.
+            // Follow its actual two-step UI route, not hub.Open() directly.
+            Click("BaseObjectives");yield return null;Click("BaseReturnAgenda");
+        }
+        yield return null;yield return null;Check(hub.Visible,"Agenda does not open");Capture(ui,"Daily");
         Click("LoginAction",0);yield return null;Check(s.returnLoop.streak==1&&s.returnLoop.loginClaimed,"Touch login not credited");
         Click("PeriodAction");yield return null;Check(Find("Period").GetComponentInChildren<Text>().text==GameText.Get("return.weekly"),"Weekly switch failed");Capture(ui,"Weekly");
         Click("ReturnTab1",0);yield return null;Capture(ui,"Codex");Click("CategoryAction");yield return null;

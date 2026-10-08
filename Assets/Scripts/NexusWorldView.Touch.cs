@@ -6,7 +6,8 @@ public sealed partial class NexusWorldView
     void UpdateTouchCamera()
     {
         if (Input.touchCount == 0) touchCameraGesture = false;
-        if (!GameInput.TouchMode || Input.touchCount != 2 || target == null || worldCamera == null) return;
+        bool blocked = NexusHudInputShield.TouchBlocked();
+        if (blocked || !GameInput.TouchMode || Input.touchCount != 2 || target == null || worldCamera == null) return;
         Touch first = Input.GetTouch(0), second = Input.GetTouch(1);
         RectTransform area = target.rectTransform;
         if (!RectTransformUtility.RectangleContainsScreenPoint(area, first.position) ||

@@ -1,0 +1,19 @@
+{
+  "Version": "0.96.0",
+  "CreatedUtc": "2026-10-07T21:45:45.0542330Z",
+  "Expected": 111,
+  "Executed": 2,
+  "Scope": "Historical registered headless suite + recent remakes + fresh FTUE PC/touch; captures optional; no device certification",
+  "Methods": [
+    {
+      "Method": "GachaDomainChecks.RunBatch",
+      "Passed": true,
+      "Reason": null
+    },
+    {
+      "Method": "InfiniteGachaBuild.BuildWindowsBatch",
+      "Passed": false,
+      "Reason": "Unity check failed with exit 1. See C:\\Users\\Usuario\\Documents\\Projetos\\Unity\\Infinite Gacha\\InfiniteGacha\\Docs\\0.96.0\\HostChecks\\20261007-184517-InfiniteGachaBuild-BuildWindowsBatch\\unity.log"
+    }
+  ]
+}

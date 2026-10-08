@@ -149,6 +149,7 @@ public sealed partial class NexusNavigationUI : MonoBehaviour
         if (CurrentPage == NexusPage.Party) RefreshParty();
         if (CurrentPage == NexusPage.Preparation) RefreshPreparation();
         if (CurrentPage == NexusPage.Equipment) RefreshEquipmentInventory();
+        RefreshBaseHudLanguage();
     }
 
     static NexusPage TutorialPage(GameSaveData save)

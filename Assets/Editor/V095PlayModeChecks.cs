@@ -65,6 +65,16 @@ public static partial class V095PlayModeChecks
     }
     static IEnumerator Run(GachaUI target)
     {
+        // Compare the complete save across frames without unrelated wall-clock
+        // accrual/rotation. UI callbacks remain enabled; production is covered by
+        // its own tests. Restore both components even if this fixture fails.
+        bool navigationEnabled = target.NavigationUI.enabled;
+        var returnHub = UnityEngine.Object.FindObjectOfType<ReturnHubUI>();
+        bool returnHubEnabled = returnHub != null && returnHub.enabled;
+        target.NavigationUI.enabled = false;
+        if (returnHub != null) returnHub.enabled = false;
+        try
+        {
         var save = GameSaveService.Current; save.tutorialCompleted = true; save.ftue = null; save.story = null; save.activeMission = null;
         save.pendingSynthesisReceipt = null; save.synthesisPresentation = null; save.partyHeroIds.Clear();
         foreach (var p in save.partyPresets) p.heroIds.Clear();
@@ -149,6 +159,12 @@ public static partial class V095PlayModeChecks
             view.NewSynthesis();
         }
         Check(skill && noSkill && level, "Outcome fixtures do not cover skill/no skill/level"); view.Close();
+        }
+        finally
+        {
+            if (target.NavigationUI != null) target.NavigationUI.enabled = navigationEnabled;
+            if (returnHub != null) returnHub.enabled = returnHubEnabled;
+        }
     }
     static GameObject Find(string name) => GameObject.Find(name) ?? throw new InvalidOperationException("Missing " + name);
     static void PrepareFixturePortraits(SynthesisView view, List<HeroInstance> heroes)

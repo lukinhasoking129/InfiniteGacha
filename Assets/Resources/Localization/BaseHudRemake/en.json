@@ -1,0 +1,267 @@
+{
+  "schemaVersion": 1,
+  "locale": "en",
+  "entries": [
+    {"key":"base96.editPlace","text":"Tap or click the terrain to pin the position"},
+    {"key":"base96.editValid","text":"Position pinned and valid · confirm"},
+    {"key":"base96.editInvalid","text":"Invalid position · choose another spot"},
+    {"key":"base96.camera","text":"Camera"},
+    {"key":"base96.cameraTouch","text":"Drag the terrain to pan. Use two fingers to orbit/zoom, or the buttons below."},
+    {"key":"base96.cameraPc","text":"Drag the terrain to pan; scroll to zoom. The buttons below also let you pan, orbit and zoom."},
+    {"key":"base96.zoomIn","text":"Zoom in +"},
+    {"key":"base96.zoomOut","text":"Zoom out −"},
+    {
+      "key": "base96.build",
+      "text": "Build"
+    },
+    {
+      "key": "base96.summon",
+      "text": "Summon"
+    },
+    {
+      "key": "base96.heroes",
+      "text": "Heroes"
+    },
+    {
+      "key": "base96.items",
+      "text": "Items"
+    },
+    {
+      "key": "base96.tower",
+      "text": "Tower"
+    },
+    {
+      "key": "base96.synthesis",
+      "text": "Synthesis"
+    },
+    {
+      "key": "base96.shop",
+      "text": "Shop"
+    },
+    {
+      "key": "base96.prepare",
+      "text": "Prepare"
+    },
+    {
+      "key": "base96.more",
+      "text": "More"
+    },
+    {
+      "key": "base96.settings",
+      "text": "Settings"
+    },
+    {
+      "key": "base96.personalize",
+      "text": "HUD"
+    },
+    {
+      "key": "base96.objectives",
+      "text": "Next steps"
+    },
+    {
+      "key": "base96.activities",
+      "text": "Activities · {count}"
+    },
+    {
+      "key": "base96.activitiesTitle",
+      "text": "Base activities"
+    },
+    {
+      "key": "base96.rotate",
+      "text": "Rotate"
+    },
+    {
+      "key": "base96.center",
+      "text": "Center"
+    },
+    {
+      "key": "base96.observe",
+      "text": "Observe"
+    },
+    {
+      "key": "base96.restoreHud",
+      "text": "Show HUD"
+    },
+    {
+      "key": "base96.gold",
+      "text": "Gold  {value}"
+    },
+    {
+      "key": "base96.gems",
+      "text": "Gems  {value}"
+    },
+    {
+      "key": "base96.progress",
+      "text": "Plaza {plaza} · Account {account} · Tower {floor}"
+    },
+    {
+      "key": "base96.buildingLevel",
+      "text": "Level {level}"
+    },
+    {
+      "key": "base96.stored",
+      "text": "Ready: {gold} gold · {materials} materials"
+    },
+    {
+      "key": "base96.upgradeCost",
+      "text": "Upgrade: {materials} materials + {gems} gems"
+    },
+    { "key": "base96.buildCost", "text": "Construction: {materials} materials + {gems} gems" },
+    {
+      "key": "base96.level",
+      "text": "Level {level}"
+    },
+    {
+      "key": "base96.freeHero",
+      "text": "No team"
+    },
+    {
+      "key": "base96.team",
+      "text": "Team {team} · {name}"
+    },
+    {
+      "key": "base96.training",
+      "text": "Training ground"
+    },
+    {
+      "key": "base96.assigned",
+      "text": "{count} assigned heroes · resource-based training"
+    },
+    {
+      "key": "base96.physical",
+      "text": "Physical training"
+    },
+    {
+      "key": "base96.farm",
+      "text": "Daily farm"
+    },
+    {
+      "key": "base96.farmStatus",
+      "text": "Team {team} · {cycles} cycles"
+    },
+    {
+      "key": "base96.exploration",
+      "text": "Exploration"
+    },
+    {
+      "key": "base96.research",
+      "text": "Research"
+    },
+    {
+      "key": "base96.researchPoints",
+      "text": "{count} points to allocate · no timer"
+    },
+    {
+      "key": "base96.ready",
+      "text": "Deadline reached; check the facility"
+    },
+    {
+      "key": "base96.remaining",
+      "text": "{minutes} min remaining"
+    },
+    {
+      "key": "base96.close",
+      "text": "Close"
+    },
+    {
+      "key": "base96.resources",
+      "text": "Resources and progress"
+    },
+    {
+      "key": "base96.capacity",
+      "text": "Living heroes: {living}/{capacity} · dormitory beds"
+    },
+    {
+      "key": "base96.materials",
+      "text": "Open materials"
+    },
+    {
+      "key": "base96.inspect",
+      "text": "Inspect"
+    },
+    {
+      "key": "base96.noActivities",
+      "text": "No activities recorded at the moment."
+    },
+    {
+      "key": "base96.expanded",
+      "text": "Expanded shortcuts"
+    },
+    {
+      "key": "base96.allLabels",
+      "text": "Label all buildings"
+    },
+    {
+      "key": "base96.dockLeft",
+      "text": "Left-aligned shortcuts"
+    },
+    {
+      "key": "base96.shortcutOrder",
+      "text": "Quick shortcut order"
+    },
+    {
+      "key": "base96.defaults",
+      "text": "Restore default HUD"
+    },
+    {
+      "key": "base96.on",
+      "text": "On"
+    },
+    {
+      "key": "base96.off",
+      "text": "Off"
+    },
+    {
+      "key": "base96.catalog",
+      "text": "Construction"
+    },
+    {
+      "key": "base96.details",
+      "text": "View details"
+    },
+    {
+      "key": "base96.open",
+      "text": "Open facility"
+    },
+    {
+      "key": "base96.upgrade",
+      "text": "Upgrade"
+    },
+    {
+      "key": "base96.moreActions",
+      "text": "More actions"
+    },
+    {
+      "key": "base96.workers",
+      "text": "Workers"
+    },
+    {
+      "key": "base96.move",
+      "text": "Move"
+    },
+    {
+      "key": "base96.ground",
+      "text": "Ground style"
+    },
+    {
+      "key": "base96.walls",
+      "text": "Wall style"
+    },
+    {
+      "key": "base96.demolish",
+      "text": "Demolish…"
+    },
+    {
+      "key": "base96.heroDetails",
+      "text": "Full hero details"
+    },
+    {
+      "key": "base96.confirm",
+      "text": "Confirm"
+    },
+    {
+      "key": "base96.cancel",
+      "text": "Cancel"
+    }
+  ]
+}

@@ -2243,3 +2243,125 @@ Estas entradas são **proposta — aguardando aprovação do dono**; não consti
   Depois, memória comprometida medida em 81%, acima de 80%. Não repetir carga,
   matar aplicativos ou aumentar limites. Fonte validada não equivale a build
   compilado, gameplay testado nem acabamento visual aprovado.
+
+## 07/10/2026 — REMAKE 05 / HUD da Base v0.96.0
+
+- Decisão: branch `feat/base-hud-remake-v0960` e tag recuperável
+  `checkpoint-before-base-hud-v0960` em `1e933a1`. Não incorporar alterações
+  preexistentes de arte, capturas históricas ou documentos alheios ao prompt.
+- Decisão: um HUD local substitui o chrome global redundante apenas na Base.
+  Cinco atalhos no PC, quatro no toque; os outros continuam em Mais. Durante o
+  tutorial, os oito alvos registrados ficam acessíveis. Alternativa descartada:
+  manter duas barras completas ou esconder funções sem um acesso identificado.
+- Decisão: construir contexto por ID de instalação; resumo por padrão e
+  detalhes/ações secundárias recolhíveis. Não modificar custos, fusões, anexos,
+  portas, regras de demolição, trabalhadores, residentes ou NavMesh.
+- Decisão: reutilizar ReturnGoals/ReturnHub, ajuda existente, configurações
+  compartilhadas e sessões de atividade atuais. Nenhum novo timer ou histórico
+  persistente de notificações. Pesquisa por pontos é descrita como tal.
+- Decisão: preferências de HUD são aditivas no save 46, independentes da disposição
+  das construções. Ordem inválida é normalizada numa cópia, preservando acesso
+  aos oito destinos sem consumir RNG. Não subir o envelope apenas por opções visuais.
+- Decisão: projeção do nome usa NexusNamingRules, mas isola a inicialização tardia
+  em um objeto temporário quando o nome revelado está ausente. Não chamar a regra
+  mutável sobre o save a partir de uma leitura do HUD.
+- Decisão: botões de zoom e deslocamento delegam aos handlers atuais de câmera;
+  a câmera continua tendo o mesmo limite e persistência. Preferências não mudam
+  a lógica de posicionamento. Gestos iniciados na UI são isolados do mundo.
+- Decisão: validar 50 heróis com o limite de apresentação preexistente de 48
+  pela flag de stress restrita a stores isolados. O limite padrão de 12 não foi
+  aumentado nem reduzido; medir o HUD sem atribuir a ele o culling antigo.
+- Decisão: calibrar o CanvasScaler do runner para cada resolução de captura,
+  pois a atualização do componente não ocorre no mesmo quadro da troca de câmera.
+  Preservar as capturas Before e declarar a limitação de comparação da escala
+  tipográfica. Não inventar baseline quantitativa de desempenho ou porcentagem
+  de redução do HUD anterior.
+- Decisão: a memória estava abaixo do limite nesta retomada; cargas passam pelos
+  mesmos guardas (80% de commit, reserva 4 GiB, Unity privada 5 GiB). Não encerrar
+  programas do dono, elevar limites ou repetir interrupções de segurança.
+- Decisão: nenhuma dependência ou asset externo. Referências foram examinadas
+  no navegador, com natureza/limitações registradas em Docs/0.96.0/REFERENCIAS.md.
+  Android/iOS permanecem [não validado em dispositivo].
+- Decisão: preservar os IDs compartilhados `PersistentGuide`/`InGameSettings`
+  também no HUD local, com alternância explícita para os controles globais ao
+  abrir combate. A regressão V072 revelou que ocultar os globais durante toda
+  a página Base também os escondia no replay aberto por cima dessa página.
+- Decisão: o runner desta entrega usa a lista histórica registrada no v0.93.0,
+  testes dos remakes recentes e FTUE do zero com guardas por processo. Não usar
+  o runner antigo sem as mesmas reservas de memória/disco. Uma retomada pode
+  reutilizar apenas evidências de domínio aprovadas nesta mesma versão;
+  PlayMode/capturas/golden rodam novamente, e o relatório aponta a origem de
+  cada evidência reutilizada. Nunca repetir automaticamente uma carga que
+  interrompeu por segurança ou tratar um relatório incompleto como suíte aprovada.
+- Decisão: corrigir somente a versão de raça do fixture de V091. A suíte antiga
+  instalava raças explícitas com `raceVersion=0`; a inicialização oficial da
+  equipe as ressorteava e deixava o filtro sem Revenante na amostra. Não mudar
+  geração, enfraquecer a asserção de cobertura ou criar uma exceção de produção
+  para fazer o teste passar. V076 também segue o novo acesso de agenda pela UI.
+- Decisão: corrigir o bloqueio de apresentação legado encontrado em V095,
+  necessário para preservar a abertura da instalação pela nova navegação. Um
+  recibo inline sem `receiverId` não representa síntese confirmada. Normalizar
+  somente esse placeholder e preservar recibos identificados; não executar,
+  repetir, desfazer ou recalcular síntese ao carregar. O clone do teste respeita
+  a flag oficial de missão, sem mudar a regra de missões. Alternativa descartada:
+  ignorar o teste ou apagar todo resultado pendente, inclusive resultados reais.
+- Decisão de validação: depois de corrigir apenas fixtures, permitir uma retomada
+  explícita com `-ResumeUnchangedSceneEvidence`. Ela recusa reutilização se qualquer
+  asset/configuração de runtime tiver data posterior ao início da rodada anterior;
+  registra hash de código/dados e a origem das evidências. Sem essa opção, somente
+  domínio é reutilizado como antes. HUD, golden, síntese corrigida, gate econômico
+  e build sempre executam novamente. Os resultados anteriores não são rebatizados
+  como testes novos, e uma interrupção de segurança nunca aciona retry automático.
+- Decisão: a revelação de potencial em V0951 é um estado deliberado do fixture,
+  marcado depois de migrar a identidade. Preservar o teste separado de informação
+  oculta; não expor potencial real ao jogador para satisfazer uma asserção de UI.
+- Decisão: o bot V054 de conta nova deve reconhecer também o resumo de retorno
+  do prólogo, como já faz nos andares normais. Clicar no botão oficial, verificar
+  sua presença e manter o raycast que impede entrada atrás do modal. Alternativa
+  descartada: dispensar o resumo ou enfraquecer a checagem de oclusão no runtime.
+- Decisão: V054 deve seguir a construção automática oficial até desbloquear
+  o customizador, verificando a instalação realmente construída; manter o ramo
+  de edição manual quando liberado. V096 cobre o fixture com edição liberada.
+  Não conceder pesquisa/desbloqueio antecipado à conta nova para o teste passar.
+- Decisão: atualizar V054 para a gestão do herói selecionado, com layout/scroll
+  estabilizados antes do raycast, e para o botão `SummonPullOne` do hub atual.
+  Não invocar métodos de gameplay diretamente nem reativar controles legados
+  invisíveis. A proteção de oclusão permanece no teste.
+- Decisão: reconhecer no bot o aviso oficial de morte que pode acompanhar
+  uma vitória e abrir o Códice pelo assistente persistente quando `FtueHelp`
+  estiver recolhido. Não ressuscitar baixas, apagar memoriais ou desativar
+  os avisos de produção para encurtar a validação do onboarding.
+- 07/10/2026 — decisão de localização: guardar chaves estáveis nos rótulos
+  fixos do HUD e nos atalhos registrados pelo tutorial; atualizar contextos
+  apenas no evento de idioma/seleção. Motivo: o teste visual de recorte passou,
+  mas a inspeção revelou texto PT-BR persistindo em EN/pseudo. Acrescentar
+  asserções semânticas de rótulos, sem depender apenas de clipping. Alternativa
+  descartada: incluir o HUD na varredura global periódica de localização/estilo.
+  A mudança de runtime invalida a reutilização de evidência de cenas; elas
+  executam de novo na rodada final. Tradução integral dos interiores antigos
+  permanece fora da certificação deste remake.
+- 08/10/2026 — decisão de layout: contexto da construção acompanha a altura
+  preferida do conteúdo ativo, limitado a 68% do viewport quando expandido.
+  Motivo: a captura compacta revelou grande área vazia após recolher detalhes.
+  Recalcular somente ao selecionar, trocar idioma/escala ou expandir ações;
+  preservar scroll e handlers. Alternativa descartada: manter um painel de
+  altura fixa ocupando a lateral mesmo sem informação para preenchê-lo.
+- 08/10/2026 — decisão de isolamento de teste: pausar os updaters de relógio
+  de NexusNavigationUI e ReturnHubUI somente no fixture V095 e restaurar em
+  finally. A reprodução forçada alterou apenas lastProductionUtcTicks de sete
+  instalações durante uma comparação estrita de cancelamento/favorito; não
+  executou síntese. Preservar igualdade do save inteiro e handlers de UI.
+  Alternativas descartadas: ignorar diferenças no save, reduzir a proteção de
+  favorito ou desativar produção no jogo. Evidência completa em Docs/0.96.0/Diagnostics.
+- 08/10/2026 — decisão de evidência visual: CaptureAt também respeita Graphics
+  antes de criar câmera/RenderTexture. Sete PNGs headless vazios preservados em
+  Diagnostics/HeadlessNotVisualEvidence e removidos da galeria. Alternativa
+  descartada: publicar PNG de dispositivo nulo como captura ou apagar a falha.
+  O teste funcional corrigido passou com 155 checks; a contagem antiga incluía
+  verificações indevidas de captura.
+- 08/10/2026 — entrega parcial após o guarda de memória interromper FTUE PC
+  a 81% de commit (limite 80%). Seguir a autorização anterior do dono para
+  validação parcial: não repetir carga gráfica, não elevar limite e não encerrar
+  apps. Compilação leve e headless concluídos; build/capturas anteriores não
+  são certificação do último ajuste de altura. Suíte final 106/111 cobertos;
+  evidências e pendências detalhadas em Docs/0.96.0/VALIDACAO_FINAL.json.
