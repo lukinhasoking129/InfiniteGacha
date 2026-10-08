@@ -9,6 +9,11 @@ public sealed partial class WorldDialogueController : MonoBehaviour
     GameObject choices; string refusedHero, presentedKey, fullText;
     float poll, reveal;
     public bool Visible => modal != null;
+    public bool EmbeddedInBase { get; set; }
+    public bool CanOpenLog => owner != null && owner.StartupUI != null && !owner.StartupUI.Visible &&
+        WorldIdentityRules.IsGenerated(GameSaveService.Current) && !TutorialNavigationRules.Pending(GameSaveService.Current) &&
+        MissionReturnSummaryRules.Pending(GameSaveService.Current) == null && !owner.Expedition.ArenaOpen && !owner.Ceremony.Busy && modal == null;
+    public void OpenLogFromHud() { if (CanOpenLog) ShowLog(); }
     public void Initialize(GachaUI ui, Canvas target)
     {
         owner = ui; canvas = target;
@@ -30,7 +35,7 @@ public sealed partial class WorldDialogueController : MonoBehaviour
         var save = GameSaveService.Current;
         if (MissionReturnSummaryRules.Pending(save) != null) { book.SetActive(false); return; }
         bool playing = !owner.StartupUI.Visible && WorldIdentityRules.IsGenerated(save) && !TutorialNavigationRules.Pending(save);
-        book.SetActive(playing && owner.NavigationUI.CurrentPage==NexusPage.Nexus && !owner.Expedition.ArenaOpen && modal == null && !owner.Ceremony.Busy);
+        book.SetActive(!EmbeddedInBase && CanOpenLog && owner.NavigationUI.CurrentPage==NexusPage.Nexus);
         if (!playing || owner.Expedition.IsReplayPlayback) return;
         if (modal != null && line != null) {
             reveal += Time.unscaledDeltaTime * Mathf.Clamp(save.story.charactersPerSecond, 20, 120);

@@ -29,6 +29,7 @@ public sealed partial class NexusWorldView
         label.fontSize = 48;
         label.characterSize = 0.032f;
         label.color = new Color(0.90f, 0.97f, 1f);
+        label.GetComponent<Renderer>().enabled = false; // Screen-space HUD owns label presentation.
         return label;
     }
 
@@ -202,6 +203,8 @@ public sealed partial class NexusWorldView
     void OnDestroy()
     {
         ReleaseLivingEnvironment();
+        if (screenLabelRoot != null) Destroy(screenLabelRoot.gameObject);
+        screenLabels.Clear(); labelNames.Clear();
         ClearResidents();
         if (target != null && target.texture == renderTexture) target.texture = null;
         if (worldCamera != null) worldCamera.targetTexture = null;

@@ -2365,3 +2365,42 @@ Estas entradas são **proposta — aguardando aprovação do dono**; não consti
   apps. Compilação leve e headless concluídos; build/capturas anteriores não
   são certificação do último ajuste de altura. Suíte final 106/111 cobertos;
   evidências e pendências detalhadas em Docs/0.96.0/VALIDACAO_FINAL.json.
+
+## 08/10/2026 — v0.96.1 / refino do HUD aprovado para implementação
+
+- Decisão: corrigir nitidez pela resolução/aspecto do viewport, dentro de
+  tetos por qualidade e plataforma. PC Baixo/Médio/Alto: 1280/1920/2560 de
+  aresta máxima e 0,92/2,07/3,69 MP; mobile: 960/1280/1600 e 0,52/0,92/1,44 MP.
+  URP mantém renderScale 0,7/0,85/1 já existente. São limites, não certificação
+  de FPS. Alternativa descartada: RT sempre 1024×640 ou 4K em qualquer aparelho.
+- Decisão: rótulos de apresentação em screen space, selecionado prioritário,
+  demais construções opcionais, até 12 e supressão de sobreposição. TextMesh
+  antigo permanece como dado de atividade mas sem renderer. Sem mudar destino,
+  ocupação ou navegação. Alternativa descartada: inclinar/ampliar todos os
+  textos dos moradores e adicionar outro sistema de rotinas.
+- Decisão: integrar Histórias a Mais preservando o predicado de acesso da
+  fonte oficial; não inventar contadores de histórias não lidas. Câmera reúne
+  ações existentes; Ocultar HUD deixa Mostrar HUD evidente. Priorizar mundo,
+  evitar duplicação de navegação e preservar IDs do tutorial.
+- Decisão: reutilizar a assistente procedural existente numa fotografia única
+  de 128×128 em memória, liberar câmera/RT após a captura; não acrescentar
+  uma câmera persistente por widget nem importar arte de referência.
+- Validação gráfica interrompida a 81% de memória comprometida, antes de
+  gerar capturas. Respeitar autorização do dono para validação parcial; não
+  repetir gráficos nas mesmas condições. Compilação/testes leves continuam;
+  capturas, aceite visual, build e certificação do player seguem separados.
+- Decisão: corrigir a altura do LayoutElement da identidade junto à escala
+  de fonte, inclusive na inicialização com texto ainda vazio. O teste adicional
+  reproduziu necessidade de 39,37 unidades contra 36 disponíveis em PT-BR 150%.
+  Reflow por mudança de identidade/níveis ou necessidade de altura, não por
+  varredura periódica de estilo. Alternativa descartada: reduzir a fonte ou
+  ignorar a falha do teste. Correção compilada; reteste headless também parou
+  a 81% de commit e continua pendente, sem nova tentativa de Unity nesta etapa.
+- Decisão: medir o método puro de orçamento fora do Editor como alternativa
+  leve, sem tratar isso como teste gráfico/IL2CPP. 10.000 chamadas após warmup
+  tiveram zero bytes CLR; uso de Mathf.Min sem array params. Alternativa
+  descartada: atribuir esse resultado a GC/frame do HUD completo.
+- Decisão: manter separado o relatório parcial de quatro métodos do runner
+  FullSuite. O campo Scope agora distingue o conjunto HUD/golden da suíte
+  histórica. Relatórios antigos e falhas permanecem intactos; não recarimbar
+  aprovação de captura/build da v0.96.0 sobre fontes da v0.96.1.

@@ -1,7 +1,7 @@
-param([switch]$FullSuite,[switch]$CaptureUI,[switch]$BuildWindows,[string]$ResumePassedReport,[switch]$ResumeUnchangedSceneEvidence)
+param([switch]$FullSuite,[switch]$CaptureUI,[switch]$BuildWindows,[string]$ResumePassedReport,[switch]$ResumeUnchangedSceneEvidence,[string]$Version='0.96.0')
 $ErrorActionPreference='Stop'
 $hudProjectRoot=[IO.Path]::GetFullPath((Join-Path $PSScriptRoot '..'))
-$hudVersion='0.96.0'
+$hudVersion=$Version
 # A player build switches Bee to the player graph and can remove the Editor
 # response files. Let Unity regenerate them under the same guards; never write Library.
 if(-not (Test-Path -LiteralPath (Join-Path $hudProjectRoot 'Library/Bee/artifacts/1900b0aE.dag/Assembly-CSharp-Editor.rsp'))){
@@ -10,13 +10,16 @@ if(-not (Test-Path -LiteralPath (Join-Path $hudProjectRoot 'Library/Bee/artifact
 }
 & (Join-Path $PSScriptRoot 'CompileHeroRosterManaged.ps1') -Version $hudVersion
 $hudJobs=@('V096DomainChecks.RunBatch','V096PlayModeChecks.RunHeadlessBatch','V0454GoldenMasterChecks.RunBatch'|ForEach-Object {[pscustomobject]@{Method=$_;NoGraphics=$true}})
+if($Version -eq '0.96.1'){
+    $hudJobs=@('V0961DomainChecks.RunBatch','V096DomainChecks.RunBatch','V096PlayModeChecks.RunPolishHeadlessBatch','V0454GoldenMasterChecks.RunBatch'|ForEach-Object {[pscustomobject]@{Method=$_;NoGraphics=$true}})
+}
 if($FullSuite){
     $hudPrevious=Get-Content -LiteralPath (Join-Path $hudProjectRoot 'Docs/0.93.0/regression-final.json') -Raw|ConvertFrom-Json
     $hudJobs+=@($hudPrevious.Methods|Where-Object {$_.Method -notin @('V056DomainChecks.RunBatch','InfiniteGachaBuild.BuildWindowsBatch')})
     $hudJobs+=@('V094DomainChecks.RunBatch','V0941DomainChecks.RunBatch','V095DomainChecks.RunBatch','V0951DomainChecks.RunBatch','V095PlayModeChecks.RunHeadlessBatch','V0951PlayModeChecks.RunHeadlessBatch'|ForEach-Object {[pscustomobject]@{Method=$_;NoGraphics=$true}})
     $hudJobs+=@('V054PlayModeChecks.RunFreshBatch','V054PlayModeChecks.RunFreshTouchBatch'|ForEach-Object {[pscustomobject]@{Method=$_;NoGraphics=$false}})
 }
-if($CaptureUI){$hudJobs+=[pscustomobject]@{Method='V096PlayModeChecks.RunBatch';NoGraphics=$false}}
+if($CaptureUI){$hudJobs+=[pscustomobject]@{Method=$(if($Version -eq '0.96.1'){'V096PlayModeChecks.RunPolishBatch'}else{'V096PlayModeChecks.RunBatch'});NoGraphics=$false}}
 if($FullSuite -or $BuildWindows){$hudJobs+=[pscustomobject]@{Method='V056DomainChecks.RunBatch';NoGraphics=$true}}
 if($BuildWindows){$hudJobs+=[pscustomobject]@{Method='InfiniteGachaBuild.BuildWindowsBatch';NoGraphics=$false}}
 $hudUnique=[Collections.Generic.HashSet[string]]::new()
@@ -52,13 +55,13 @@ if($ResumePassedReport){
 try {
     foreach($hudJob in $hudJobs){
         # Never reuse final HUD/golden/build or the changed synthesis fixtures.
-        $hudAlwaysRun=@('V096DomainChecks.RunBatch','V096PlayModeChecks.RunHeadlessBatch','V096PlayModeChecks.RunBatch','V0454GoldenMasterChecks.RunBatch','V095DomainChecks.RunBatch','V0951DomainChecks.RunBatch','V056DomainChecks.RunBatch','InfiniteGachaBuild.BuildWindowsBatch')
+        $hudAlwaysRun=@('V0961DomainChecks.RunBatch','V096DomainChecks.RunBatch','V096PlayModeChecks.RunPolishHeadlessBatch','V096PlayModeChecks.RunPolishBatch','V096PlayModeChecks.RunHeadlessBatch','V096PlayModeChecks.RunBatch','V0454GoldenMasterChecks.RunBatch','V095DomainChecks.RunBatch','V0951DomainChecks.RunBatch','V056DomainChecks.RunBatch','InfiniteGachaBuild.BuildWindowsBatch')
         if($hudPassed.ContainsKey($hudJob.Method) -and $hudJob.Method -notin $hudAlwaysRun){
             Write-Output "Evidência já executada nesta versão: $($hudJob.Method)"
             $hudOutcomes.Add([pscustomobject]@{Method=$hudJob.Method;Passed=$true;Reason=$null;ReusedEvidence=[IO.Path]::GetFullPath($ResumePassedReport)})
             continue
         }
-        $hudStress=$hudJob.Method -match '^V0(83|89|96)PlayModeChecks\.Run(Headless|Baseline)?Batch$'
+        $hudStress=$hudJob.Method -match '^V0(83|89|96)PlayModeChecks\.Run(Polish)?(Headless|Baseline)?Batch$'
         Write-Output "Validando $($hudJob.Method) ($($hudOutcomes.Count+1)/$($hudJobs.Count))"
         try {
             & (Join-Path $PSScriptRoot 'InvokeGuardedUnityCheck.ps1') -Project $hudProjectRoot -Method $hudJob.Method -Version $hudVersion -NoGraphics:$hudJob.NoGraphics -ResidentTrafficStress:$hudStress -TimeoutSeconds 900
@@ -70,5 +73,6 @@ try {
     }
 } finally {
     $hudActuallyRun=@($hudOutcomes|Where-Object {-not $_.ReusedEvidence}).Count
-    [pscustomobject]@{Version=$hudVersion;CreatedUtc=[DateTime]::UtcNow.ToString('o');Expected=$hudJobs.Count;Covered=$hudOutcomes.Count;Executed=$hudActuallyRun;Scope='Historical registered headless suite + recent remakes + fresh FTUE PC/touch; captures optional; no device certification';ResumePassedEvidence=$ResumePassedReport;SceneEvidenceReuse=[bool]$ResumeUnchangedSceneEvidence;RuntimeProof=$hudRuntimeProof;Methods=@($hudOutcomes)}|ConvertTo-Json -Depth 6|Set-Content -LiteralPath $hudReport -Encoding utf8
+    $hudScope=if($FullSuite){'Historical registered suite + recent remakes + fresh FTUE PC/touch; no device certification'}else{'HUD domains, HUD headless flows and golden only; NOT the complete historical suite'}
+    [pscustomobject]@{Version=$hudVersion;CreatedUtc=[DateTime]::UtcNow.ToString('o');Expected=$hudJobs.Count;Covered=$hudOutcomes.Count;Executed=$hudActuallyRun;Scope=$hudScope;ResumePassedEvidence=$ResumePassedReport;SceneEvidenceReuse=[bool]$ResumeUnchangedSceneEvidence;RuntimeProof=$hudRuntimeProof;Methods=@($hudOutcomes)}|ConvertTo-Json -Depth 6|Set-Content -LiteralPath $hudReport -Encoding utf8
 }

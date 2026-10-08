@@ -805,3 +805,22 @@ tela azul. Goldens/replays/save são tratados pelas regras versionadas.
 - [pendente] Matriz completa de dispositivos/safe area, aprovação visual e
   revisão humana EN. Android/iOS [não validado em dispositivo].
   Galeria: ../0.96.0/REVIEW.html; cinco passos: ../0.96.0/TESTAR.md.
+
+## v0.96.1 — refino do HUD após a captura do dono
+
+- [validado] Compilação managed final runtime/Editor: zero erros/avisos;
+  479 checks estruturais e 145 do método real de resolução no CLR; saves e
+  golden histórico byte a byte preservados. Envelope 46, sem gameplay novo.
+- [parcial] Cabeçalho unificado, Histórias em Mais, câmera contextual,
+  glifos/acento seletivo, próximo desafio acionável, rótulos horizontais e
+  RT com aspecto/tetos por qualidade. Fotografia da assistente integrada.
+- [parcial] Rodada nativa intermediária: domínio HUD 1.205 + refino 250,
+  domínio-base 505, PlayMode headless 167, golden 5 andares/replays.
+  Não é aprovação da matriz visual nem suíte final completa.
+- [parcial] Corte de identidade na fonte 150% reproduzido/corrigido nas fontes;
+  reteste nativo interrompido por segurança. Logs de falha preservados.
+- [pendente] Capturas atuais, aceite visual, regressão/golden finais, build
+  Windows e certificação de desempenho. Guardas 80%/4 GiB/5 GiB preservados.
+- [pendente] Android/iOS [não validado em dispositivo] e revisão humana EN.
+  Estado: ../0.96.1/CHECKLIST.md; galeria parcial: ../0.96.1/REVIEW.html;
+  cinco passos: ../0.96.1/TESTAR.md. Não houve novo PNG gráfico certificado.

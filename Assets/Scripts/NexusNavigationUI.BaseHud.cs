@@ -35,6 +35,8 @@ public sealed partial class NexusNavigationUI
         ui.gemsText.gameObject.SetActive(!active); title?.gameObject.SetActive(!active);
         var header = root.Find("GlobalHeaderPanel"); if (header != null) header.gameObject.SetActive(!active);
         NexusCompanionUI.Instance?.EmbedInBase(active);
+        var stories = ui.GetComponent<WorldDialogueController>();
+        if (stories != null) stories.EmbeddedInBase = active;
         if (ReturnHubUI.Instance != null) ReturnHubUI.Instance.EmbeddedGoals = active;
     }
     RectTransform HudPanel(string name, Transform parent)

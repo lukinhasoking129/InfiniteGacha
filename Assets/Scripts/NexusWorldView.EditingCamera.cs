@@ -276,20 +276,7 @@ public sealed partial class NexusWorldView
             AnimePostProcess post = cameraObject.AddComponent<AnimePostProcess>();
             post.Configure(new Color(0.30f, 0.82f, 1f), true);
         }
-        renderTexture = new RenderTexture(1024, 640, 24, RenderTextureFormat.ARGB32)
-        {
-            name = "NexusLivingBaseRT",
-            useMipMap = false,
-            autoGenerateMips = false
-        };
-        renderTexture.Create();
-        worldCamera.targetTexture = renderTexture;
-        if (target != null)
-        {
-            target.texture = renderTexture;
-            target.color = Color.white;
-            target.material = null;
-        }
+        RefreshViewport();
         ApplyCameraPose();
     }
 

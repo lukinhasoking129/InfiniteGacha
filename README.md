@@ -1,4 +1,20 @@
-# Pick Me Up Infinite Gacha — v0.96.0
+# Pick Me Up Infinite Gacha — v0.96.1
+
+v0.96.1 refina o HUD após a captura do dono: cabeçalho unificado, Histórias
+integradas a Mais, câmera contextual, próximo desafio acionável, glifos
+originais, rótulos horizontais e resolução do Nexus ajustada ao viewport
+dentro de tetos por qualidade/plataforma. Regras, arte protegida e save 46
+preservados. Nenhum pacote novo.
+**Entrega parcial:** compilação managed final sem erros/avisos; verificações
+leves finais aprovadas. Domínio, fluxos headless e golden passaram antes dos
+últimos ajustes de layout. O teste adicional encontrou um corte com fonte
+150%; a correção está aplicada, mas o reteste foi interrompido pelo limite
+de memória. Não há capturas novas nem build Windows da v0.96.1 certificado.
+Estado detalhado: `Docs/0.96.1/CHECKLIST.md` e `VALIDACAO_FINAL.json`;
+diagnóstico/referências/entrada visual: `Docs/0.96.1/REVIEW.html`;
+cinco passos: `Docs/0.96.1/TESTAR.md`.
+Runner: `Tools/ValidateBaseHudPolish.ps1 -FullSuite -CaptureUI -BuildWindows`.
+Sem abrir Unity: `Tools/CheckNexusHudPolish.ps1` (escopo limitado).
 
 v0.96.0 integra o REMAKE 05 do HUD da Base: recursos e navegação compactos,
 contexto de construções/residentes, objetivos/atividades existentes e

@@ -273,6 +273,7 @@ public sealed partial class NexusNavigationUI
     {
         if (hero == null || baseHeroCardPanel == null) return;
         selectedBaseHero = hero;
+        nexusWorldView?.SetHudResidentLabel(hero);
         if (constructionCatalogPanel != null) constructionCatalogPanel.SetActive(false);
         if (baseContextPanel != null) baseContextPanel.SetActive(false);
         baseHeroName.text = hero.displayName.ToUpperInvariant() + "  " + hero.Stars;

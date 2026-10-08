@@ -5,6 +5,7 @@ using UnityEngine.UI;
 
 public static partial class V096PlayModeChecks
 {
+    public static void CapturePolishState(GachaUI target,string state) => CaptureAt(target,state,new Vector2Int(1920,1080));
     static void Capture(GachaUI target,string state)
     {
         if(!UnityEditor.SessionState.GetBool(Graphics,false))return;
@@ -29,6 +30,7 @@ public static partial class V096PlayModeChecks
             scaler.enabled=false;canvas.scaleFactor=Mathf.Pow(size.x/scaler.referenceResolution.x,1-scaler.matchWidthOrHeight)*Mathf.Pow(size.y/scaler.referenceResolution.y,scaler.matchWidthOrHeight);
             Canvas.ForceUpdateCanvases();target.NavigationUI.BaseHud.Layout();Canvas.ForceUpdateCanvases();
             foreach(var context in target.NavigationUI.BaseHud.transform.parent.GetComponentsInChildren<NexusHudContextLayout>())context.Apply();Canvas.ForceUpdateCanvases();
+            target.NavigationUI.AudioWorldView.RenderHudValidationFrame();
             if(state=="building" && size.x==1920)
             {
                 var context=target.NavigationUI.BaseHud.transform.parent.Find("BuildingContext") as RectTransform;
@@ -42,8 +44,9 @@ public static partial class V096PlayModeChecks
                 float required=t.cachedTextGeneratorForLayout.GetPreferredHeight(t.text,t.GetGenerationSettings(t.rectTransform.rect.size))/t.pixelsPerUnit;
                 Check(required<=t.rectTransform.rect.height+2,"Truncated "+t.transform.parent.name+"/"+t.name+" "+size+" "+GameText.Locale+" required="+required+" actual="+t.rectTransform.rect.height);
             }
-            camera.Render();RenderTexture.active=rt;image.ReadPixels(new Rect(0,0,size.x,size.y),0,0);image.Apply();Directory.CreateDirectory("Docs/0.96.0/Captures");
-            File.WriteAllBytes("Docs/0.96.0/Captures/"+state+"-"+GameText.Locale+"-"+size.x+"x"+size.y+".png",image.EncodeToPNG());
+            string folder="Docs/"+UnityEditor.SessionState.GetString("V096.OutputVersion","0.96.0");
+            camera.Render();RenderTexture.active=rt;image.ReadPixels(new Rect(0,0,size.x,size.y),0,0);image.Apply();Directory.CreateDirectory(folder+"/Captures");
+            File.WriteAllBytes(folder+"/Captures/"+state+"-"+GameText.Locale+"-"+size.x+"x"+size.y+".png",image.EncodeToPNG());
             if(state=="normal")RecordCoverage(target.NavigationUI.BaseHud,canvas,size);
         }
         finally
@@ -65,7 +68,7 @@ public static partial class V096PlayModeChecks
             var p=new Vector2(Mathf.Lerp(area.rect.xMin,area.rect.xMax,(x+.5f)/width),Mathf.Lerp(area.rect.yMin,area.rect.yMax,(y+.5f)/height));
             foreach(var r in rects)if(r.Contains(p)){covered++;break;}
         }
-        string path="Docs/0.96.0/hud-coverage.csv";if(!File.Exists(path))File.WriteAllText(path,"width,height,hud_percent,world_unobstructed_percent,method\n");
+        string path="Docs/"+UnityEditor.SessionState.GetString("V096.OutputVersion","0.96.0")+"/hud-coverage.csv";if(!File.Exists(path))File.WriteAllText(path,"width,height,hud_percent,world_unobstructed_percent,method\n");
         float pct=100f*covered/(width*height);File.AppendAllText(path,size.x+","+size.y+","+pct.ToString("F2",System.Globalization.CultureInfo.InvariantCulture)+","+(100-pct).ToString("F2",System.Globalization.CultureInfo.InvariantCulture)+",native_rect_union_sampling_192x108\n");
     }
 }

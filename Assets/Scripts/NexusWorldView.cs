@@ -403,6 +403,7 @@ public sealed partial class NexusWorldView : MonoBehaviour, IPointerClickHandler
         if (hero != null)
         {
             selectedBuildingId = null;
+            hudResidentId = hero.hero.instanceId;
             RebuildBuildings();
             SelectionChanged?.Invoke(null);
             HeroSelected?.Invoke(hero.hero);
@@ -410,6 +411,7 @@ public sealed partial class NexusWorldView : MonoBehaviour, IPointerClickHandler
             return;
         }
         NexusBuildingState selected = BuildingAtPoint(point);
+        hudResidentId = null;
         selectedBuildingId = selected == null ? null : selected.instanceId;
         RebuildBuildings();
         SelectionChanged?.Invoke(selected);

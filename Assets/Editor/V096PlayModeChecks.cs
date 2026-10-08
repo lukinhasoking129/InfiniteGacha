@@ -18,6 +18,8 @@ public static partial class V096PlayModeChecks
     static V096PlayModeChecks(){if(SessionState.GetBool(Active,false))Subscribe();}
     public static void RunBatch()=>Begin(true);
     public static void RunHeadlessBatch()=>Begin(false);
+    public static void RunPolishBatch() { SessionState.SetString("V096.OutputVersion","0.96.1"); Begin(true); }
+    public static void RunPolishHeadlessBatch() { SessionState.SetString("V096.OutputVersion","0.96.1"); Begin(false); }
     static void Begin(bool graphics)
     {
         if(!GameSaveService.IsValidationSession)throw new InvalidOperationException("Isolated session required");
@@ -106,7 +108,7 @@ public static partial class V096PlayModeChecks
         {
             world.SelectHudBuilding(s.nexusBuildings[0].instanceId);yield return null;
             GameText.SetLocale(locale,false);yield return null;
-            foreach(var label in new[]{new[]{"InGameSettings","settings"},new[]{"BaseHudOptions","personalize"},new[]{"BaseMore","more"},new[]{"BaseRotateCamera","rotate"},new[]{"BaseResetCamera","center"},new[]{"BaseCameraMenu","camera"},new[]{"Build","build"}})
+            foreach(var label in new[]{new[]{"InGameSettings","settings"},new[]{"BaseHudOptions","personalize"},new[]{"BaseMore","more"},new[]{"BaseCameraMenu","camera"},new[]{"Build","build"}})
                 Check(Find(label[0]).GetComponentInChildren<Text>().text==NexusBaseHudView.T(label[1]),"Stale locale label "+label[0]+" "+locale);
             Check(Find("BuildingDetails").GetComponentInChildren<Text>().text==NexusBaseHudView.T("details"),"Stale context details locale");
             Check(Find("BuildingMoreActions").GetComponentInChildren<Text>().text==NexusBaseHudView.T("moreActions"),"Stale context actions locale");
@@ -123,6 +125,7 @@ public static partial class V096PlayModeChecks
         Measure("refresh",50,()=>hud.RefreshState());Measure("building_selection",50,()=>world.SelectHudBuilding(s.nexusBuildings[0].instanceId));
         Check(world.ResidentCount==Mathf.Min(50,PresentationPerformance.ResidentDisplayLimit),"Resident count expected="+Mathf.Min(50,PresentationPerformance.ResidentDisplayLimit)+" actual="+world.ResidentCount);
         CaptureAt(ui,"residents50",new Vector2Int(1920,1080));
+        if (SessionState.GetString("V096.OutputVersion","")=="0.96.1") checks += V0961PlayModeChecks.Validate(ui);
         Check(hud.GetComponentsInChildren<Camera>(true).Length==0,"HUD creates cameras");
         foreach(var g in hud.GetComponentsInChildren<Graphic>(true))Check(g.GetComponent<CanvasRenderer>()!=null,"Missing CanvasRenderer "+g.name);
     }
@@ -152,8 +155,8 @@ public static partial class V096PlayModeChecks
     {var timer=System.Diagnostics.Stopwatch.StartNew();action();timer.Stop();metrics.Add(op+","+residents+","+timer.Elapsed.TotalMilliseconds.ToString("F4",System.Globalization.CultureInfo.InvariantCulture)+","+GC.GetTotalMemory(false)+","+Resources.FindObjectsOfTypeAll<GameObject>().Length+","+UnityEngine.Object.FindObjectsOfType<Camera>().Length+","+Resources.FindObjectsOfTypeAll<RenderTexture>().Length+",Editor_call_not_FPS_GC_frame_unavailable");}
     static void Finish(bool success,string message)
     {
-        if(ended)return;ended=true;code=success?0:1;Directory.CreateDirectory("Docs/0.96.0");
-        File.WriteAllText("Docs/0.96.0/"+(SessionState.GetBool(Graphics,false)?"ui":"playmode")+"-result.txt",(success?"PASS ":"FAIL ")+checks+"\n"+message);
-        File.WriteAllLines("Docs/0.96.0/hud-metrics.csv",metrics);GameInput.ForceTouchForTests=false;if(EditorApplication.isPlaying)EditorApplication.ExitPlaymode();
+        if(ended)return;ended=true;code=success?0:1;string folder="Docs/"+SessionState.GetString("V096.OutputVersion","0.96.0");Directory.CreateDirectory(folder);
+        File.WriteAllText(folder+"/"+(SessionState.GetBool(Graphics,false)?"ui":"playmode")+"-result.txt",(success?"PASS ":"FAIL ")+checks+"\n"+message);
+        File.WriteAllLines(folder+"/hud-metrics.csv",metrics);GameInput.ForceTouchForTests=false;if(EditorApplication.isPlaying)EditorApplication.ExitPlaymode();
     }
 }

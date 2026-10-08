@@ -2,6 +2,9 @@
   "schemaVersion": 1,
   "locale": "en",
   "entries": [
+    {"key":"base96.stories","text":"Stories"},
+    {"key":"base96.nextChallenge","text":"Next challenge · Floor {floor}\nSpecial mission · view goals ›"},
+    {"key":"base96.prepareChallenge","text":"Prepare my team"},
     {"key":"base96.editPlace","text":"Tap or click the terrain to pin the position"},
     {"key":"base96.editValid","text":"Position pinned and valid · confirm"},
     {"key":"base96.editInvalid","text":"Invalid position · choose another spot"},
@@ -76,7 +79,7 @@
     },
     {
       "key": "base96.observe",
-      "text": "Observe"
+      "text": "Hide HUD"
     },
     {
       "key": "base96.restoreHud",
@@ -92,7 +95,7 @@
     },
     {
       "key": "base96.progress",
-      "text": "Plaza {plaza} · Account {account} · Tower {floor}"
+      "text": "Plaza lv.{plaza} · Account lv.{account} · Tower: floor {floor}"
     },
     {
       "key": "base96.buildingLevel",

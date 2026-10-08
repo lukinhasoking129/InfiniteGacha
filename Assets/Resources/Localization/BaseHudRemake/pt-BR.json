@@ -2,6 +2,9 @@
   "schemaVersion": 1,
   "locale": "pt-BR",
   "entries": [
+    {"key":"base96.stories","text":"Histórias"},
+    {"key":"base96.nextChallenge","text":"Próximo desafio · Andar {floor}\nMissão especial · ver metas ›"},
+    {"key":"base96.prepareChallenge","text":"Preparar minha equipe"},
     {"key":"base96.editPlace","text":"Toque ou clique no terreno para fixar a posição"},
     {"key":"base96.editValid","text":"Posição fixada e válida · confirme"},
     {"key":"base96.editInvalid","text":"Posição inválida · escolha outro local"},
@@ -76,7 +79,7 @@
     },
     {
       "key": "base96.observe",
-      "text": "Observar"
+      "text": "Ocultar HUD"
     },
     {
       "key": "base96.restoreHud",
@@ -92,7 +95,7 @@
     },
     {
       "key": "base96.progress",
-      "text": "Praça {plaza} · Conta {account} · Torre {floor}"
+      "text": "Praça nv.{plaza} · Conta nv.{account} · Torre: andar {floor}"
     },
     {
       "key": "base96.buildingLevel",

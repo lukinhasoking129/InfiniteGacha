@@ -14,6 +14,7 @@ public sealed partial class NexusBaseHudView : MonoBehaviour
     RectTransform header, dock, goals, utilities, cameraTools;
     Text identity, progress, objective, activityCaption, feedback;
     Button gold, gems, more;
+    Button stories;
     GameObject menu, detail, notice;
     RectTransform menuRows, detailRows;
     NexusHudPreferences prefs;
@@ -57,7 +58,7 @@ public sealed partial class NexusBaseHudView : MonoBehaviour
             shortcuts[i].GetComponentInChildren<Text>().rectTransform.offsetMin=new Vector2(40,8);
             shortcuts[i].GetComponent<RosterButtonLabelSizer>().HorizontalInset=48;
         }
-        more = LocalButton("BaseMore", dock, "more", () => { menu.SetActive(!menu.activeSelf); if (menu.activeSelf) menu.transform.SetAsLastSibling(); });
+        more = LocalButton("BaseMore", dock, "more", () => { RefreshState(); Layout(); menu.SetActive(!menu.activeSelf); if (menu.activeSelf) menu.transform.SetAsLastSibling(); });
         RosterUiElements.Size(more.transform, ui.Target, 0, 1);
         utilities = ui.Stack("BaseUtilities", transform, true, 8); ui.Plate(utilities); Footprint.Add(utilities);
         // Keep the shared help/settings target IDs across Base and the other pages.
@@ -65,6 +66,7 @@ public sealed partial class NexusBaseHudView : MonoBehaviour
         ui.Button("PersistentGuide", utilities, NexusLivingContent.Name, () => NexusCompanionUI.Instance?.ShowHelp());
         LocalButton("InGameSettings", utilities, "settings", () => owner.StartupUI.OpenInGameSettings());
         LocalButton("BaseHudOptions", utilities, "personalize", Options);
+        stories = LocalButton("WorldStories", menuRows, "stories", () => { menu.SetActive(false); owner.GetComponent<WorldDialogueController>()?.OpenLogFromHud(); });
         goals = ui.Stack("BaseObjectiveWidget", transform, false, 10); ui.Plate(goals); Footprint.Add(goals);
         ui.Button("BaseObjectives", goals, T("objectives"), GoalsDetail);
         objective = goals.Find("BaseObjectives").GetComponentInChildren<Text>();
@@ -79,6 +81,7 @@ public sealed partial class NexusBaseHudView : MonoBehaviour
         feedback = ui.Text("BaseFeedbackText", feedbackLine, "");RosterUiElements.Size(feedback.transform,-1,0,1);
         ui.Button("DismissBaseFeedback",feedbackLine,"×",()=>notice.SetActive(false),Target);
         GameText.Changed += Language; GameEventBus.Subscribe<BuildingCompleted>(Built); GameEventBus.Subscribe<BuildingUpgraded>(Upgraded);
+        ApplyHudFinish();
         Layout(); RefreshState();
     }
     public static string T(string key, params TextArgument[] args) => NexusHudProjection.T(key, args);
@@ -90,14 +93,22 @@ public sealed partial class NexusBaseHudView : MonoBehaviour
     {
         if (owner == null) return;
         var s = GameSaveService.Current;
-        identity.text = NexusHudProjection.Identity(s); progress.text = NexusHudProjection.Progress(s);
+        string name = NexusHudProjection.Identity(s), levels = NexusHudProjection.Progress(s);
+        bool identityChanged = identity.text != name || progress.text != levels;
+        identity.text = name; progress.text = levels;
         gold.GetComponentInChildren<Text>().text = T("gold", GameText.Arg("value", s.gold));
         gems.GetComponentInChildren<Text>().text = T("gems", GameText.Arg("value", s.gems));
-        objective.text = T("objectives")+"\n"+ReturnGoals.Special(s);
+        objective.text = NexusHudProjection.NextChallenge(s);
+        var dialogue = owner.GetComponent<WorldDialogueController>();
+        stories.gameObject.SetActive(dialogue != null && dialogue.CanOpenLog);
         NexusHudProjection.Activities(s, DungeonActivityRules.Clock.UtcNow.Ticks, activities);
         activityCaption.text = T("activities", GameText.Arg("count", activities.Count));
         if (activityDetailOpen && ModalVisible) RefreshActivityRows();
         world?.SetHudBuildingLabels(prefs.labelsAll);
+        // Reflow only when identity wraps differently or a resource needs more header space.
+        // A changed balance does not rebuild widgets or the Nexus.
+        if (identityChanged || LabelHeight(gold,((RectTransform)gold.transform).rect.width)+24>header.rect.height+2 ||
+            LabelHeight(gems,((RectTransform)gems.transform).rect.width)+24>header.rect.height+2) Layout();
     }
     void Language() { CloseDetail(); Layout(); RefreshState(); }
     void Built(BuildingCompleted _) => RefreshState();
@@ -121,12 +132,14 @@ public sealed partial class NexusBaseHudView : MonoBehaviour
     {
         // A tutorial can never lose its controls to a presentation preference.
         Reduced = !Reduced && !TutorialNavigationRules.Pending(GameSaveService.Current);
+        menu.SetActive(false);
         Layout();
     }
-    void OnEnable() { if (owner != null) { prefs = NexusHudPreferences.Read(GameSaveService.Current); Layout(); RefreshState(); } }
-    void OnDisable() { if (menu != null) CloseTransient(); }
+    void OnEnable() { if (owner != null) { prefs = NexusHudPreferences.Read(GameSaveService.Current); Layout(); RefreshState(); EnsureGuideSnapshot(); } }
+    void OnDisable() { guideCapturePending=false; if (menu != null) CloseTransient(); }
     void OnDestroy()
     {
         GameText.Changed -= Language; GameEventBus.Unsubscribe<BuildingCompleted>(Built); GameEventBus.Unsubscribe<BuildingUpgraded>(Upgraded);
+        if (guideSnapshot != null) Destroy(guideSnapshot);
     }
 }

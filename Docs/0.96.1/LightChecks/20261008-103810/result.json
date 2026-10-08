@@ -1,0 +1,22 @@
+{
+  "Passed": true,
+  "StructuralChecks": 479,
+  "ActualBudgetChecks": 145,
+  "BudgetCalls": 10000,
+  "BudgetAllocatedBytes": 0,
+  "Preserved": [
+    {
+      "File": "golden-baseline.json",
+      "Sha256": "27BF797A31A987089DB2EF2975A75E809BCE7C6D2978CB12963DB337C2CECF11"
+    },
+    {
+      "File": "infinite_gacha_save.json",
+      "Sha256": "589B1B0AE596F8DB02C8ACFEA2F8C8DD7AF4DE10A912989185AC27E10CDB7501"
+    },
+    {
+      "File": "infinite_gacha_save.backup.json",
+      "Sha256": "589B1B0AE596F8DB02C8ACFEA2F8C8DD7AF4DE10A912989185AC27E10CDB7501"
+    }
+  ],
+  "Scope": "Final source/data validation and actual pure viewport method in CLR only. NOT Unity geometry, rendering, full-game GC/frame, FPS or player build."
+}

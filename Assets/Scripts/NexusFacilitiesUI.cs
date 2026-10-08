@@ -149,6 +149,7 @@ public sealed partial class NexusNavigationUI
     void CloseBasePopups()
     {
         baseHud?.CloseTransient();
+        nexusWorldView?.ClearHudResidentLabel();
         if (constructionCatalogPanel != null) constructionCatalogPanel.SetActive(false);
         if (baseContextPanel != null) baseContextPanel.SetActive(false);
         if (baseHeroCardPanel != null) baseHeroCardPanel.SetActive(false);

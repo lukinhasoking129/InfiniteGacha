@@ -35,6 +35,7 @@ public sealed partial class NexusBaseHudView
     {
         BeginDetail(T("objectives")); var s = GameSaveService.Current;
         ui.Text("TowerGoal",detailRows,ReturnGoals.Special(s)); ui.Text("ConstructionGoal",detailRows,ReturnGoals.Building(s)); ui.Text("AdvanceGoal",detailRows,ReturnGoals.Advance(s));
+        ui.Button("BasePrepareChallenge", detailRows, T("prepareChallenge"), () => { CloseDetail(); owner.NavigationUI.Show(NexusPage.Preparation); });
         ui.Button("BaseReturnAgenda",detailRows,GameText.Get("return.open"),()=> {CloseDetail(); ReturnHubUI.Instance?.Open();});
     }
     void ActivityDetail()
