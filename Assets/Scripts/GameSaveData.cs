@@ -44,6 +44,7 @@ public sealed class GameSaveData
     public SummonPresentationPreferences summonPresentation; // UI only; additive envelope 46.
     public SynthesisPresentationPreferences synthesisPresentation; // UI only, no participant IDs.
     public NexusHudPreferences nexusHudPreferences; // Additive presentation only; envelope remains 46.
+    public CombatShopPreferences combatShopPreferences; // Presentation only, no pending/accepted purchases.
     public SynthesisReceipt pendingSynthesisReceipt; // One unacknowledged result, not a history.
     public int accessibilityFontPercent = 100;
     public int accessibilityPalette;

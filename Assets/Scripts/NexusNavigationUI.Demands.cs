@@ -80,7 +80,7 @@ public sealed partial class NexusNavigationUI
         switch (hero.deploymentDemandType)
         {
             case "Trust":
-                combatShopHeroIndex = Mathf.Max(0, GameSaveService.Current.heroes.IndexOf(hero));
+                combatShopHeroId = hero.instanceId;
                 Show(NexusPage.CombatShop); break;
             case "Training":
                 if (!RequireTutorialAction("Training")) break;

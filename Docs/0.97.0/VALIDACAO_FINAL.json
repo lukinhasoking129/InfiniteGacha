@@ -1,0 +1,42 @@
+{
+  "version": "0.97.0",
+  "date": "2026-10-08",
+  "status": "partial",
+  "domain": { "passed": true, "checks": 3015, "evidence": "HostChecks/20261008-152538-V097DomainChecks-RunRegressionBatch/result.json" },
+  "baseAndGolden": { "passed": true, "baseChecks": 505, "goldenUpdated": false, "evidence": "regression-result.txt" },
+  "functionalHeadless": { "passed": true, "checks": 203, "evidence": "HostChecks/20261008-152647-V097PlayModeChecks-RunHeadlessBatch/result.json" },
+  "managedCompile": { "passed": true, "errors": 0, "warnings": 0, "evidence": "ManagedCompile/20261008-153800/result.json" },
+  "graphicsIntermediate": { "passed": true, "checks": 5383, "certifiesFinalSource": false, "evidence": "HostChecks/20261008-143107-V097PlayModeChecks-RunBatch/result.json" },
+  "graphicsFinal": {
+    "passed": false,
+    "status": "interrupted_memory_guard",
+    "observedCommitPercent": 81,
+    "limitCommitPercent": 80,
+    "evidence": "HostChecks/20261008-152807-V097PlayModeChecks-RunBatch/result.json",
+    "finalCaptures": ["Captures/Books-PC-1920x1080.png", "Captures/GemConfirmation-1920x1080.png", "Captures/RecipientDetails-1920x1080.png"],
+    "otherCaptures": "intermediate_source"
+  },
+  "historicalSuite": {
+    "passed": false,
+    "passedMethods": 110,
+    "coveredMethods": 111,
+    "expectedMethods": 114,
+    "failure": "V096PlayModeChecks: InGameSettings truncation,1366x768,pseudo-loc,font150%",
+    "evidence": "regression-20261008-142936.json"
+  },
+  "freshFtue": { "status": "not_executed", "reason": "registered runners stopped before FTUE" },
+  "windowsBuild": {
+    "passed": false,
+    "errors": 2,
+    "warnings": 0,
+    "reason": "EconomyRobustnessBuildGate rejected stale source fingerprint",
+    "evidence": "HostChecks/20261008-153827-InfiniteGachaBuild-BuildWindowsBatch/result.json",
+    "certifiedExecutable": false
+  },
+  "economyIntermediate": { "passed": true, "checks": 57551, "certifiesFinalSource": false, "evidence": "EconomyIntermediate/result.json" },
+  "economyFinal": { "passed": false, "status": "interrupted_memory_guard", "evidence": "HostChecks/20261008-154052-V056DomainChecks-RunBatch/result.json" },
+  "deviceValidation": { "android": "not_validated_on_device", "ios": "not_validated_on_device" },
+  "performance": "Editor method-call metrics only; no controlled baseline,player FPS,GC/frame or hardware certification",
+  "pending": ["final graphical matrix", "fresh PC/touch FTUE", "historical HUD truncation", "fresh economy gate and Windows build", "player performance/long session", "EN human review", "six preexisting book gameplay consumers"],
+  "safety": "no user programs closed; no guard relaxed; no automatic retry of interrupted loads"
+}

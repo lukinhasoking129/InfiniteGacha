@@ -216,3 +216,21 @@ Roteiro protegido e estado de cada aceite em `Docs/0.90.0/CHECKLIST.md`.
 - [pendente] **SHARED_HERO_SHEET_EN:** finalizar tradução da ficha/descrições
   procedurais compartilhadas ainda fora das novas chaves de síntese; EN novo
   da tela aguarda revisão humana. Não ampliar silenciosamente a regra de skill.
+
+## v0.97.0 — Loja de Combate / lacunas identificadas
+
+- [pendente] **SHOP_CONTEXT_BOOK_EFFECTS** (alta): Primeiros Socorros,
+  Cartografia, Natação, Culinária de Acampamento, Linguagem de Sinais e Domínio
+  de Cordas são ensinados pela compra oficial, mas não foi encontrado consumidor
+  mecânico específico. A UI informa a lacuna; não promete o benefício antigo.
+  Definir implementação em prompt de gameplay, com testes por efeito, sem
+  alterar os preços/regras silenciosamente no remake.
+- [pendente] **SHOP_PLAYER_PERFORMANCE**: baseline/player, GC por quadro e
+  sessão longa com orçamento P03; chamadas isoladas no Editor não certificam FPS.
+- [pendente] **SHOP_DEVICE_QA**: revisão visual em aparelhos Android/iOS,
+  safe area/notch real e revisão humana das traduções EN.
+- [pendente] **HUD_SETTINGS_FONT150** (alta): a regressão de v0.96.1 executada
+  em 08/10/2026 reproduziu corte em InGameSettings, 1366×768, pseudo-loc,
+  fonte150% (66,08 necessários / 51,48 disponíveis). Não é arquivo alterado
+  pela loja; corrigir no refino do HUD. Evidência nova preservada em
+  Docs/0.97.0/HostChecks/20261008-152144-V096PlayModeChecks-RunPolishHeadlessBatch.

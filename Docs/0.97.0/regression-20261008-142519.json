@@ -1,0 +1,22 @@
+{
+  "Version": "0.97.0",
+  "CreatedUtc": "2026-10-08T17:28:41.6330076Z",
+  "Expected": 114,
+  "Covered": 2,
+  "Scope": "Historical registered suite plus recent remakes and fresh FTUE; not mobile certification",
+  "CapturesRequested": true,
+  "BuildRequested": true,
+  "LegacyReportBackup": "C:\\Users\\Usuario\\AppData\\Local\\Temp\\InfiniteGacha-ShopReports-d5cacbcba277436c885f3ed6eb36e97b",
+  "Methods": [
+    {
+      "Method": "V097DomainChecks.RunRegressionBatch",
+      "Passed": true,
+      "Reason": null
+    },
+    {
+      "Method": "V097PlayModeChecks.RunHeadlessBatch",
+      "Passed": false,
+      "Reason": "Unity check failed with exit 1. See C:\\Users\\Usuario\\Documents\\Projetos\\Unity\\Infinite Gacha\\InfiniteGacha\\Docs\\0.97.0\\HostChecks\\20261008-142730-V097PlayModeChecks-RunHeadlessBatch\\unity.log"
+    }
+  ]
+}

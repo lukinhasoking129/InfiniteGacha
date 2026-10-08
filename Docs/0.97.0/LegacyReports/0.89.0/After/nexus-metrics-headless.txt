@@ -1,0 +1,1 @@
+minimum distance=0,7200; moved samples=7080; agent 1 turn=165,1; agent 2 turn=153,7; first five seconds turn=0,0/0,0; unique moving residents=39

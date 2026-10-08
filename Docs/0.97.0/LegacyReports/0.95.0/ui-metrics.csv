@@ -1,0 +1,13 @@
+operation,heroes,elapsed_ms,managed_bytes,active_candidates,objects,cameras,render_textures,scope
+open_selector,10,32.2446,732692480,10,6633,3,4,Editor_call_not_player_frame_GC_unavailable
+scroll_bottom,10,0.1484,733904896,10,6627,3,4,Editor_call_not_player_frame_GC_unavailable
+filter,10,2.5928,734040064,1,6627,3,4,Editor_call_not_player_frame_GC_unavailable
+open_selector,50,49.9946,740196352,18,6729,3,4,Editor_call_not_player_frame_GC_unavailable
+scroll_bottom,50,0.0574,742297600,18,6723,3,4,Editor_call_not_player_frame_GC_unavailable
+filter,50,1.8956,742449152,11,6723,3,4,Editor_call_not_player_frame_GC_unavailable
+open_selector,200,50.2193,722763776,18,6729,3,4,Editor_call_not_player_frame_GC_unavailable
+scroll_bottom,200,0.0476,724684800,18,6723,3,4,Editor_call_not_player_frame_GC_unavailable
+filter,200,3.0523,724824064,18,6723,3,4,Editor_call_not_player_frame_GC_unavailable
+open_selector,500,47.4451,751124480,18,6729,3,4,Editor_call_not_player_frame_GC_unavailable
+scroll_bottom,500,0.0482,753053696,18,6723,3,4,Editor_call_not_player_frame_GC_unavailable
+filter,500,3.0305,753192960,18,6723,3,4,Editor_call_not_player_frame_GC_unavailable

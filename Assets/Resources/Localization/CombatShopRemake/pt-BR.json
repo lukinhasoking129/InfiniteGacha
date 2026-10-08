@@ -1,0 +1,546 @@
+{
+  "schemaVersion": 1,
+  "locale": "pt-BR",
+  "entries": [
+    {
+      "key": "shop97.title",
+      "text": "Loja de Combate"
+    },
+    {
+      "key": "shop97.books",
+      "text": "Livros"
+    },
+    {
+      "key": "shop97.gifts",
+      "text": "Presentes"
+    },
+    {
+      "key": "shop97.view",
+      "text": "Visualização"
+    },
+    {
+      "key": "shop97.back",
+      "text": "Voltar à Base"
+    },
+    {
+      "key": "shop97.balance",
+      "text": "{gems} gemas  ·  {gold} ouro"
+    },
+    {
+      "key": "shop97.gemCost",
+      "text": "{cost} gemas"
+    },
+    {
+      "key": "shop97.goldCost",
+      "text": "{cost} ouro"
+    },
+    {
+      "key": "shop97.chooseRecipient",
+      "text": "Escolha quem receberá"
+    },
+    {
+      "key": "shop97.changeHero",
+      "text": "Escolher herói"
+    },
+    {
+      "key": "shop97.heroDetails",
+      "text": "Ver ficha"
+    },
+    {
+      "key": "shop97.level",
+      "text": "Nível {level}"
+    },
+    {
+      "key": "shop97.skillCapacity",
+      "text": "Habilidades {count}/{capacity}"
+    },
+    {
+      "key": "shop97.search",
+      "text": "Buscar por nome ou categoria…"
+    },
+    {
+      "key": "shop97.filters",
+      "text": "Filtros"
+    },
+    {
+      "key": "shop97.sort",
+      "text": "Ordenar"
+    },
+    {
+      "key": "shop97.clear",
+      "text": "Limpar filtros"
+    },
+    {
+      "key": "shop97.inspection",
+      "text": "Consultar produto"
+    },
+    {
+      "key": "shop97.review",
+      "text": "Revisar compra"
+    },
+    {
+      "key": "shop97.reviewGift",
+      "text": "Revisar oferta"
+    },
+    {
+      "key": "shop97.reviewBook",
+      "text": "Revisar aprendizado"
+    },
+    {
+      "key": "shop97.bookCount",
+      "text": "{count} livros exibidos · aprendizado direto"
+    },
+    {
+      "key": "shop97.giftCount",
+      "text": "{count} presentes exibidos · oferta imediata"
+    },
+    {
+      "key": "shop97.noResults",
+      "text": "Nenhum produto corresponde aos filtros. Use Limpar filtros."
+    },
+    {
+      "key": "shop97.directLearning",
+      "text": "Ensina diretamente ao herói; não cria um livro no inventário. Comprar novamente não evolui a habilidade."
+    },
+    {
+      "key": "shop97.offerWarning",
+      "text": "Comprar e oferecer agora. O herói pode recusar; o ouro gasto não é devolvido."
+    },
+    {
+      "key": "shop97.unverifiedEffect",
+      "text": "Ensina a habilidade. O benefício contextual anunciado no catálogo ainda não possui aplicação mecânica identificada. Não conte com esse benefício."
+    },
+    {
+      "key": "shop97.social",
+      "text": "Social · repetível"
+    },
+    {
+      "key": "shop97.functional",
+      "text": "Funcional · único"
+    },
+    {
+      "key": "shop97.noApplicableAptitude",
+      "text": "A aptidão civil mais alta recebe +1, até 10. Sem aptidão, ou se a mais alta já estiver em 10, não há ganho funcional."
+    },
+    {
+      "key": "shop97.toHero",
+      "text": "Destinatário: {hero}"
+    },
+    {
+      "key": "shop97.confirmation",
+      "text": "Confira antes de comprar"
+    },
+    {
+      "key": "shop97.balanceChange",
+      "text": "Saldo: {before} → {after}"
+    },
+    {
+      "key": "shop97.cancel",
+      "text": "Cancelar"
+    },
+    {
+      "key": "shop97.buyOffer",
+      "text": "Comprar e oferecer"
+    },
+    {
+      "key": "shop97.buyTeach",
+      "text": "Comprar e ensinar"
+    },
+    {
+      "key": "shop97.all",
+      "text": "Todas"
+    },
+    {
+      "key": "shop97.category",
+      "text": "Categoria"
+    },
+    {
+      "key": "shop97.giftType",
+      "text": "Tipo de presente"
+    },
+    {
+      "key": "shop97.availableOnly",
+      "text": "Disponíveis para este herói"
+    },
+    {
+      "key": "shop97.affordableOnly",
+      "text": "Dentro do saldo"
+    },
+    {
+      "key": "shop97.unlearnedOnly",
+      "text": "Ainda não aprendidos"
+    },
+    {
+      "key": "shop97.apply",
+      "text": "Aplicar e voltar"
+    },
+    {
+      "key": "shop97.compact",
+      "text": "Lista compacta"
+    },
+    {
+      "key": "shop97.grouped",
+      "text": "Agrupar por categoria"
+    },
+    {
+      "key": "shop97.secondary",
+      "text": "Mostrar categoria nas entradas"
+    },
+    {
+      "key": "shop97.size",
+      "text": "Tamanho das entradas"
+    },
+    {
+      "key": "shop97.preferencesScope",
+      "text": "Preferências independentes por aba. Nenhuma opção desativa confirmações ou altera preços e efeitos."
+    },
+    {
+      "key": "shop97.restore",
+      "text": "Restaurar visualização padrão"
+    },
+    {
+      "key": "shop97.browseHint",
+      "text": "Selecione um produto para consultar. Selecionar não compra."
+    },
+    {
+      "key": "shop97.learnedResult",
+      "text": "Aprendizado concluído"
+    },
+    {
+      "key": "shop97.acceptedResult",
+      "text": "Presente aceito"
+    },
+    {
+      "key": "shop97.rejectedResult",
+      "text": "Presente recusado"
+    },
+    {
+      "key": "shop97.debited",
+      "text": "Debitado: {cost}"
+    },
+    {
+      "key": "shop97.assimilated",
+      "text": "Integradas na combinação: {names}"
+    },
+    {
+      "key": "shop97.finalSkillState",
+      "text": "Aprendizado aplicado. Consulte a ficha para ver o estado final das habilidades."
+    },
+    {
+      "key": "shop97.acceptedExplanation",
+      "text": "Oferta aceita. Abaixo estão as mudanças reais; valores no limite podem não subir."
+    },
+    {
+      "key": "shop97.rejectedExplanation",
+      "text": "A oferta foi recusada. O ouro foi gasto e nenhum benefício foi aplicado."
+    },
+    {
+      "key": "shop97.approval",
+      "text": "Opinião sobre o Mestre"
+    },
+    {
+      "key": "shop97.trust",
+      "text": "Confiança"
+    },
+    {
+      "key": "shop97.willpower",
+      "text": "Força de vontade"
+    },
+    {
+      "key": "shop97.noFunctionalChange",
+      "text": "Sem ganho funcional: nenhuma aptidão aplicável ou valor já no limite. O presente foi aceito e registrado."
+    },
+    {
+      "key": "shop97.hiddenFunctionalChange",
+      "text": "Benefício funcional aplicado; os detalhes ainda não foram revelados."
+    },
+    {
+      "key": "shop97.continue",
+      "text": "Continuar comprando"
+    },
+    {
+      "key": "shop97.saveFailed",
+      "text": "A compra foi aplicada, mas o salvamento falhou. Tente salvar novamente, sem repetir a compra."
+    },
+    {
+      "key": "shop97.retrySave",
+      "text": "Tentar salvar novamente"
+    },
+    {
+      "key": "shop97.saveBlocked",
+      "text": "Salvamento protegido: compras indisponíveis."
+    },
+    {
+      "key": "shop97.recipientCount",
+      "text": "{count} heróis vivos · escolha diretamente"
+    },
+    {
+      "key": "shop97.select",
+      "text": "Selecionar"
+    },
+    {
+      "key": "shop97.order.Name",
+      "text": "Nome"
+    },
+    {
+      "key": "shop97.order.Price",
+      "text": "Preço"
+    },
+    {
+      "key": "shop97.order.Category",
+      "text": "Categoria"
+    },
+    {
+      "key": "shop97.order.Availability",
+      "text": "Disponibilidade"
+    },
+    {
+      "key": "shop97.state.available",
+      "text": "Disponível"
+    },
+    {
+      "key": "shop97.state.noHero",
+      "text": "Escolha um herói vivo"
+    },
+    {
+      "key": "shop97.state.noProduct",
+      "text": "Escolha um produto"
+    },
+    {
+      "key": "shop97.state.tutorial",
+      "text": "Continue o tutorial para liberar a Loja"
+    },
+    {
+      "key": "shop97.state.mission",
+      "text": "Conclua a missão antes de comprar"
+    },
+    {
+      "key": "shop97.state.learned",
+      "text": "Já aprendido ou assimilado"
+    },
+    {
+      "key": "shop97.state.capacity",
+      "text": "Capacidade de habilidades atingida"
+    },
+    {
+      "key": "shop97.state.received",
+      "text": "Presente único já recebido"
+    },
+    {
+      "key": "shop97.state.balance",
+      "text": "Saldo insuficiente"
+    },
+    {
+      "key": "shop97.state.changed",
+      "text": "O estado mudou. Revise a compra novamente; nada foi gasto."
+    },
+    {
+      "key": "shop97.removeFilter",
+      "text": "Remover: {filter}"
+    },
+    {
+      "key": "shop97.category.Mobilidade",
+      "text": "Mobilidade"
+    },
+    {
+      "key": "shop97.category.Sobrevivência",
+      "text": "Sobrevivência"
+    },
+    {
+      "key": "shop97.category.Exploração",
+      "text": "Exploração"
+    },
+    {
+      "key": "shop97.category.Sustento",
+      "text": "Sustento"
+    },
+    {
+      "key": "shop97.category.Coordenação",
+      "text": "Coordenação"
+    },
+    {
+      "key": "shop97.category.Mental",
+      "text": "Mental"
+    },
+    {
+      "key": "shop97.category.Gentle",
+      "text": "Delicadeza"
+    },
+    {
+      "key": "shop97.category.Food",
+      "text": "Alimentação"
+    },
+    {
+      "key": "shop97.category.Knowledge",
+      "text": "Conhecimento"
+    },
+    {
+      "key": "shop97.category.Craft",
+      "text": "Ofício"
+    },
+    {
+      "key": "shop97.category.Style",
+      "text": "Estilo"
+    },
+    {
+      "key": "shop97.category.Freedom",
+      "text": "Liberdade"
+    },
+    {
+      "key": "shop97.category.Protection",
+      "text": "Proteção"
+    },
+    {
+      "key": "shop97.product.riding_1.name",
+      "text": "Hipismo Iniciante"
+    },
+    {
+      "key": "shop97.product.riding_1.description",
+      "text": "Melhora velocidade e consumo de energia ao conduzir uma montaria compatível."
+    },
+    {
+      "key": "shop97.product.first_aid_1.name",
+      "text": "Primeiros Socorros de Campo"
+    },
+    {
+      "key": "shop97.product.first_aid_1.description",
+      "text": "Ensina a habilidade. Benefício contextual ainda não implementado."
+    },
+    {
+      "key": "shop97.product.cartography_1.name",
+      "text": "Cartografia Prática"
+    },
+    {
+      "key": "shop97.product.cartography_1.description",
+      "text": "Ensina a habilidade. Benefício contextual ainda não implementado."
+    },
+    {
+      "key": "shop97.product.swimming_1.name",
+      "text": "Natação de Travessia"
+    },
+    {
+      "key": "shop97.product.swimming_1.description",
+      "text": "Ensina a habilidade. Benefício contextual ainda não implementado."
+    },
+    {
+      "key": "shop97.product.camp_cooking_1.name",
+      "text": "Culinária de Acampamento"
+    },
+    {
+      "key": "shop97.product.camp_cooking_1.description",
+      "text": "Ensina a habilidade. Benefício contextual ainda não implementado."
+    },
+    {
+      "key": "shop97.product.signals_1.name",
+      "text": "Linguagem de Sinais"
+    },
+    {
+      "key": "shop97.product.signals_1.description",
+      "text": "Ensina a habilidade. Benefício contextual ainda não implementado."
+    },
+    {
+      "key": "shop97.product.ropes_1.name",
+      "text": "Domínio de Cordas"
+    },
+    {
+      "key": "shop97.product.ropes_1.description",
+      "text": "Ensina a habilidade. Benefício contextual ainda não implementado."
+    },
+    {
+      "key": "shop97.product.composure_1.name",
+      "text": "Compostura"
+    },
+    {
+      "key": "shop97.product.composure_1.description",
+      "text": "Reduz a perda de sanidade por dano e favorece a resistência mental em combate."
+    },
+    {
+      "key": "shop97.product.pain_resistance_1.name",
+      "text": "Resistência à Dor"
+    },
+    {
+      "key": "shop97.product.pain_resistance_1.description",
+      "text": "Reduz penalidades de lesões; não impede sangramento nem a morte."
+    },
+    {
+      "key": "shop97.product.hunting_1.name",
+      "text": "Rastreamento de Caça"
+    },
+    {
+      "key": "shop97.product.hunting_1.description",
+      "text": "A cada duas presas abatidas na coleta, recupera uma porção adicional de carne."
+    },
+    {
+      "key": "shop97.product.gathering_1.name",
+      "text": "Extração Criteriosa"
+    },
+    {
+      "key": "shop97.product.gathering_1.description",
+      "text": "A cada três coletas na dungeon, recupera uma carga adicional de material."
+    },
+    {
+      "key": "shop97.product.wildflowers.name",
+      "text": "Ramo de Flores do Jardim"
+    },
+    {
+      "key": "shop97.product.wildflowers.description",
+      "text": "Gesto social. Se aceito, pode melhorar opinião e confiança; não aumenta atributos."
+    },
+    {
+      "key": "shop97.product.spiced_meal.name",
+      "text": "Refeição Especial"
+    },
+    {
+      "key": "shop97.product.spiced_meal.description",
+      "text": "Presente social. Se aceito, melhora opinião e confiança; não substitui alimentação ou recuperação."
+    },
+    {
+      "key": "shop97.product.field_journal.name",
+      "text": "Diário de Campo Encadernado"
+    },
+    {
+      "key": "shop97.product.field_journal.description",
+      "text": "Presente social para quem aprecia conhecimento; não aumenta EXP ou atributos."
+    },
+    {
+      "key": "shop97.product.care_kit.name",
+      "text": "Estojo de Cuidado de Equipamento"
+    },
+    {
+      "key": "shop97.product.care_kit.description",
+      "text": "Presente social. Não repara nem melhora equipamentos."
+    },
+    {
+      "key": "shop97.product.tailored_accessory.name",
+      "text": "Acessório Sob Medida"
+    },
+    {
+      "key": "shop97.product.tailored_accessory.description",
+      "text": "Presente social. Não cria um acessório equipável."
+    },
+    {
+      "key": "shop97.product.travel_token.name",
+      "text": "Símbolo de Viagem"
+    },
+    {
+      "key": "shop97.product.travel_token.description",
+      "text": "Presente social ligado à liberdade; não cria um item de viagem."
+    },
+    {
+      "key": "shop97.product.masterwork_tools.name",
+      "text": "Ferramentas de Ofício Magistrais"
+    },
+    {
+      "key": "shop97.product.masterwork_tools.description",
+      "text": "Se aceito, +1 na maior aptidão civil existente, até nível 10. Não revela aptidões ocultas. Único por herói."
+    },
+    {
+      "key": "shop97.product.guardian_charm.name",
+      "text": "Amuleto de Proteção Autêntico"
+    },
+    {
+      "key": "shop97.product.guardian_charm.description",
+      "text": "Se aceito, +1 permanente em força de vontade. Único por herói."
+    }
+  ]
+}

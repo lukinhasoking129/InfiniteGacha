@@ -1,0 +1,2 @@
+PASS legacy=505
+Historical golden compare passed. This is a subset, not the full versioned suite.

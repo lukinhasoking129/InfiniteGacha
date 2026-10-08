@@ -112,7 +112,12 @@ public static class CombatShopRules
     /// for free by repeatedly pressing the same button.
     /// </summary>
     public static bool BuyGift(GameSaveData save, HeroInstance hero, CombatShopGift gift, out string message)
+        => BuyGift(save, hero, gift, out message, out _);
+
+    // Structured presentation outcome; legacy callers keep identical rules/results.
+    public static bool BuyGift(GameSaveData save, HeroInstance hero, CombatShopGift gift, out string message, out bool accepted)
     {
+        accepted = false;
         if (save == null || hero == null || gift == null) { message = "Presente inválido."; return false; }
         if (save.activeMission != null) { message = "Presentes são entregues somente na Sala de Espera."; return false; }
         if (!hero.isAlive) { message = "Selecione um herói vivo."; return false; }
@@ -138,6 +143,7 @@ public static class CombatShopRules
             return true;
         }
 
+        accepted = true;
         int approval = Math.Max(2, Math.Min(16, 6 + affinity / 4));
         hero.masterApproval = Math.Min(100, hero.masterApproval + approval);
         hero.trust = Math.Min(100, hero.trust + Math.Max(1, approval / 3));

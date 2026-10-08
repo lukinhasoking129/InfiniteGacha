@@ -2404,3 +2404,72 @@ Estas entradas são **proposta — aguardando aprovação do dono**; não consti
   FullSuite. O campo Scope agora distingue o conjunto HUD/golden da suíte
   histórica. Relatórios antigos e falhas permanecem intactos; não recarimbar
   aprovação de captura/build da v0.96.0 sobre fontes da v0.96.1.
+
+## 08/10/2026 — v0.97.0 / REMAKE 06: Loja de Combate
+
+- Decisão: manter loja como menu. Catálogo oficial confirma 11 livros em
+  gemas e oito presentes em ouro; compra ensina/oferece imediatamente.
+  CombatShop permanece aposentado no catálogo de construções. Alternativa
+  descartada: nova instalação, estoque de livros ou carrinho comercial.
+- Decisão: destinatário por ID estável, vivos com/sem equipe; produtos por ID
+  oficial, consulta sobre cópia normalizada. CanLearn/HasLearnedAbility e
+  identidade não são presumidos puros. Alternativa descartada: usar índice
+  de herói, chamar Ensure no save durante filtros ou prever oferta com BuyGift.
+- Decisão: uma revisão vinculada ao produto, destinatário, preço, saldo,
+  sequências/RNG e estado do herói autoriza uma execução revalidada pelo
+  comando oficial. Gemas sempre confirmadas; presentes confirmam consequência
+  de recusa paga. Foco inicial em Cancelar e atraso de entrada compartilhado.
+  Alternativa descartada: gasto no clique da célula, botão repetível ou
+  opção de dispensar confirmação de gemas.
+- Decisão: retorno estruturado da aceitação via overload compatível de BuyGift;
+  snapshots apenas delimitam o resultado. Recusa válida continua debitando
+  ouro. Não interpretar mensagens portuguesas para decidir sucesso.
+- Decisão: preferências aditivas por aba no envelope 46; sem confirmação aceita
+  nem sacrifício/compra automática persistidos. Produto que sai do filtro é
+  desmarcado, sem substituir a seleção. Scroll normalizado é conservado,
+  limitado pela extensão nova. Compra usa save oficial antes do resultado;
+  após reabrir o app o efeito permanece, mas não há novo histórico/recibo
+  permanente de compras nem promessa de reabrir o modal antigo.
+- Decisão: não implementar gameplay fora do remake para seis livros sem
+  consumidor específico encontrado. Consulta/confirmar avisam a lacuna e o
+  backlog registra os efeitos pendentes. Alternativa descartada: apresentar
+  a descrição comercial como benefício comprovado.
+- Decisão: glifos vetoriais originais por disciplina/tema, criados localmente;
+  nenhuma arte externa, pacote, modelo ou caminho protegido editado. Pedido
+  opcional de ilustração em Requests/REMAKE06-COMBAT-SHOP-ICONS.md.
+- Decisão: reflow por escala/tamanho/toque e métricas reais de texto; conservar
+  diálogo de resultado/revisão em resize sem aceitar transação. Render em RT
+  aplica explicitamente a escala de produção, pois CanvasScaler.Update não
+  roda na mesma chamada de captura. Alternativa descartada: reduzir fontes
+  para esconder corte ou usar escala antiga do GameView como prova de layout.
+- Decisão: no teste atravessando frames excluir somente combatShopPreferences
+  do digest de gameplay (gravação intencional/debounced). Domínio mantém
+  igualdade estrita do JSON nas consultas/cancelamento. A auditoria confirmou
+  que a primeira divergência gráfica era apresentação, não saldo/RNG/heróis.
+- Decisão: preservar relatórios históricos já existentes em backup temporário
+  e copiar evidência nova para Docs/0.97.0/LegacyReports antes de restaurá-los.
+  Runner FullSuite não reusa aprovação de versão anterior. Guardas não foram
+  elevados; baseline inicial interrompido por memória permanece falha. Uma
+  nova tentativa só ocorreu com mudança real para ~33–52% de commit.
+- Decisão: o recibo não revela nome/nível de aptidão oculta. Ferramentas mantêm
+  a seleção oficial da maior aptidão existente; a descrição passa a explicar
+  isso sem prometer revelação. Benefício oculto usa mensagem genérica, sem
+  confundi-lo com ausência de efeito. Alternativa descartada: filtrar aptidões
+  ocultas na regra e assim mudar o gameplay desta compra.
+- Decisão: ativar/recolher a consulta antes de medir a grade; a primeira seleção
+  não pode manter a largura anterior das células. Confirmação PC tem janela
+  menor e scroll, sem espaço vazio excessivo. Mudanças de idioma/fonte mantêm
+  o estado revisado, mas nunca aceitam automaticamente a compra.
+- Decisão: usar o cabeçalho compartilhado de recursos/ajuda/configurações e
+  não duplicar saldo dentro da loja integrada. O catálogo ocupa também o
+  espaço da barra de abas legada, com retorno explícito à Base; outros menus
+  continuam acessíveis pelo HUD. Alternativa descartada: manter sete abas
+  largas mais a barra da loja, sacrificando a altura disponível aos produtos.
+- Decisão de entrega: manter explícita a validação parcial. Gráficos e economia
+  finais foram interrompidos em81% de commit; não repetir cargas, elevar guardas
+  ou encerrar aplicativos do dono. Build bloqueado por fingerprint de economia
+  antigo, sem bypass. Alternativa descartada: usar PASS intermediário ou
+  compilação C# como se certificasse o executável/fonte final gráfica.
+- Decisão de escopo: registrar o corte preexistente de InGameSettings do HUD,
+  que interrompeu a suíte histórica no método111/114, sem corrigir arquivos
+  de outro remake silenciosamente. FTUE final e certificação integral pendentes.

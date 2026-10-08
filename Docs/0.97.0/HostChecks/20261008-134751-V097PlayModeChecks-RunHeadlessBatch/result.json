@@ -1,0 +1,12 @@
+{
+  "Method": "V097PlayModeChecks.RunHeadlessBatch",
+  "ExitCode": 1,
+  "StopReason": null,
+  "ElapsedSeconds": 35.76,
+  "NoGraphics": true,
+  "Workers": 2,
+  "MinimumFreeMemoryMB": 4096,
+  "MaximumCommitPercent": 80,
+  "MaximumUnityPrivateMB": 5120,
+  "Log": "C:\\Users\\Usuario\\Documents\\Projetos\\Unity\\Infinite Gacha\\InfiniteGacha\\Docs\\0.97.0\\HostChecks\\20261008-134751-V097PlayModeChecks-RunHeadlessBatch\\unity.log"
+}

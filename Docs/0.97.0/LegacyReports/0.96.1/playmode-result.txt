@@ -1,0 +1,2 @@
+FAIL 88
+Layout truncation: InGameSettings (1366, 768) qps-ploc 150 required=66,07762 available=51,48353

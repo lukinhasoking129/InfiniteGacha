@@ -824,3 +824,22 @@ tela azul. Goldens/replays/save são tratados pelas regras versionadas.
 - [pendente] Android/iOS [não validado em dispositivo] e revisão humana EN.
   Estado: ../0.96.1/CHECKLIST.md; galeria parcial: ../0.96.1/REVIEW.html;
   cinco passos: ../0.96.1/TESTAR.md. Não houve novo PNG gráfico certificado.
+
+## v0.97.0 — REMAKE 06 / Loja de Combate
+
+- [validado] Livros/Presentes, destinatário vivo por ID, catálogo/consulta,
+  filtros e preferências, confirmação revalidada e resultado de recusa paga.
+  3.015 checks de domínio,203 funcionais headless e compilação final sem
+  erros/avisos;505-base/golden preservados. Formato46 e regras comerciais iguais.
+- [parcial] Rodada gráfica intermediária5.383 checks; final interrompida em
+  81% de commit, sem repetir a carga. Três capturas atuais em1920×1080; demais
+  capturas intermediárias. Sem baseline gráfico anterior atual.
+- [parcial]110 métodos históricos aprovados; falha no InGameSettings do HUD
+  anterior em1366×768 pseudo/fonte150%, registrada no backlog. FTUE final não
+  executado. Build falhou no gate de economia antigo; revalidação da economia
+  interrompida por memória81%, sem bypass. Nenhum executável certificado.
+- [pendente] Matriz visual final, sessão longa/P03, revisão humana EN e seis
+  efeitos específicos de livros preexistentes fora deste escopo.
+- [pendente] Android/iOS [não validado em dispositivo]. Guardas80%/4GiB/5GiB
+  mantidos; nenhum programa do dono encerrado. Estado: ../0.97.0/CHECKLIST.md,
+  galeria: ../0.97.0/REVIEW.html; cinco passos: ../0.97.0/TESTAR.md.

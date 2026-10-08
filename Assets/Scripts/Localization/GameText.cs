@@ -285,6 +285,13 @@ public static class GameText
             var entries = new List<StringTableEntry>(document.entries);
             if (extra.entries != null) entries.AddRange(extra.entries); document.entries = entries.ToArray();
         }
+        TextAsset shopRemake = Resources.Load<TextAsset>("Localization/CombatShopRemake/" + requestedLocale);
+        if (document != null && shopRemake != null)
+        {
+            var extra = JsonUtility.FromJson<StringTableDocument>(shopRemake.text);
+            var entries = new List<StringTableEntry>(document.entries);
+            if (extra.entries != null) entries.AddRange(extra.entries); document.entries = entries.ToArray();
+        }
         return document;
     }
 

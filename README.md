@@ -1,4 +1,16 @@
-# Pick Me Up Infinite Gacha — v0.96.1
+# Pick Me Up Infinite Gacha — v0.97.0
+
+v0.97.0 integra o REMAKE 06 da Loja de Combate: Livros/Presentes separados,
+destinatário por ID com seleção direta de vivos, catálogo consultável antes
+da compra, filtros combináveis, grade/lista e preferências por aba. Compra
+revisada e revalidada, gasto único e resultado real (inclusive recusa paga).
+Preços, efeitos, chances, construção aposentada, regras e save 46 preservados.
+Sem novos produtos, pacotes ou arte externa. Consultas normalizam cópias,
+nunca o herói do save. Seis livros com lacuna mecânica anterior são sinalizados.
+Estado comprovado e limitações: `Docs/0.97.0/CHECKLIST.md`;
+diagnóstico/referências/capturas: `Docs/0.97.0/REVIEW.html`;
+cinco passos: `Docs/0.97.0/TESTAR.md`.
+Runner protegido: `Tools/ValidateCombatShopRemake.ps1 -FullSuite -CaptureUI -BuildWindows`.
 
 v0.96.1 refina o HUD após a captura do dono: cabeçalho unificado, Histórias
 integradas a Mais, câmera contextual, próximo desafio acionável, glifos

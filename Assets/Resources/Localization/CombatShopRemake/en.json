@@ -1,0 +1,546 @@
+{
+  "schemaVersion": 1,
+  "locale": "en",
+  "entries": [
+    {
+      "key": "shop97.title",
+      "text": "Combat Shop"
+    },
+    {
+      "key": "shop97.books",
+      "text": "Books"
+    },
+    {
+      "key": "shop97.gifts",
+      "text": "Gifts"
+    },
+    {
+      "key": "shop97.view",
+      "text": "View"
+    },
+    {
+      "key": "shop97.back",
+      "text": "Return to base"
+    },
+    {
+      "key": "shop97.balance",
+      "text": "{gems} gems  ·  {gold} gold"
+    },
+    {
+      "key": "shop97.gemCost",
+      "text": "{cost} gems"
+    },
+    {
+      "key": "shop97.goldCost",
+      "text": "{cost} gold"
+    },
+    {
+      "key": "shop97.chooseRecipient",
+      "text": "Choose a recipient"
+    },
+    {
+      "key": "shop97.changeHero",
+      "text": "Choose hero"
+    },
+    {
+      "key": "shop97.heroDetails",
+      "text": "Hero details"
+    },
+    {
+      "key": "shop97.level",
+      "text": "Level {level}"
+    },
+    {
+      "key": "shop97.skillCapacity",
+      "text": "Skills {count}/{capacity}"
+    },
+    {
+      "key": "shop97.search",
+      "text": "Search by name or category…"
+    },
+    {
+      "key": "shop97.filters",
+      "text": "Filters"
+    },
+    {
+      "key": "shop97.sort",
+      "text": "Sort"
+    },
+    {
+      "key": "shop97.clear",
+      "text": "Clear filters"
+    },
+    {
+      "key": "shop97.inspection",
+      "text": "Inspect product"
+    },
+    {
+      "key": "shop97.review",
+      "text": "Review purchase"
+    },
+    {
+      "key": "shop97.reviewGift",
+      "text": "Review offer"
+    },
+    {
+      "key": "shop97.reviewBook",
+      "text": "Review learning"
+    },
+    {
+      "key": "shop97.bookCount",
+      "text": "{count} books shown · direct learning"
+    },
+    {
+      "key": "shop97.giftCount",
+      "text": "{count} gifts shown · offered immediately"
+    },
+    {
+      "key": "shop97.noResults",
+      "text": "No products match your filters. Use Clear filters."
+    },
+    {
+      "key": "shop97.directLearning",
+      "text": "Teaches the hero directly; no book is stored in inventory. Buying again does not level the skill."
+    },
+    {
+      "key": "shop97.offerWarning",
+      "text": "Buy and offer now. The hero may refuse; spent gold is not refunded."
+    },
+    {
+      "key": "shop97.unverifiedEffect",
+      "text": "Teaches the skill. The contextual benefit advertised in the catalog has no identified mechanical implementation yet. Do not rely on that benefit."
+    },
+    {
+      "key": "shop97.social",
+      "text": "Social · repeatable"
+    },
+    {
+      "key": "shop97.functional",
+      "text": "Functional · one-time"
+    },
+    {
+      "key": "shop97.noApplicableAptitude",
+      "text": "The highest civil aptitude gains +1, up to 10. Without an aptitude, or if the highest is already 10, there is no functional gain."
+    },
+    {
+      "key": "shop97.toHero",
+      "text": "Recipient: {hero}"
+    },
+    {
+      "key": "shop97.confirmation",
+      "text": "Review before purchasing"
+    },
+    {
+      "key": "shop97.balanceChange",
+      "text": "Balance: {before} → {after}"
+    },
+    {
+      "key": "shop97.cancel",
+      "text": "Cancel"
+    },
+    {
+      "key": "shop97.buyOffer",
+      "text": "Buy and offer"
+    },
+    {
+      "key": "shop97.buyTeach",
+      "text": "Buy and teach"
+    },
+    {
+      "key": "shop97.all",
+      "text": "All"
+    },
+    {
+      "key": "shop97.category",
+      "text": "Category"
+    },
+    {
+      "key": "shop97.giftType",
+      "text": "Gift type"
+    },
+    {
+      "key": "shop97.availableOnly",
+      "text": "Available for this hero"
+    },
+    {
+      "key": "shop97.affordableOnly",
+      "text": "Within balance"
+    },
+    {
+      "key": "shop97.unlearnedOnly",
+      "text": "Not learned yet"
+    },
+    {
+      "key": "shop97.apply",
+      "text": "Apply and return"
+    },
+    {
+      "key": "shop97.compact",
+      "text": "Compact list"
+    },
+    {
+      "key": "shop97.grouped",
+      "text": "Group by category"
+    },
+    {
+      "key": "shop97.secondary",
+      "text": "Show category on entries"
+    },
+    {
+      "key": "shop97.size",
+      "text": "Entry size"
+    },
+    {
+      "key": "shop97.preferencesScope",
+      "text": "Independent preferences per tab. No option disables confirmations or changes prices or effects."
+    },
+    {
+      "key": "shop97.restore",
+      "text": "Restore default view"
+    },
+    {
+      "key": "shop97.browseHint",
+      "text": "Select a product to inspect it. Selecting does not buy."
+    },
+    {
+      "key": "shop97.learnedResult",
+      "text": "Learning completed"
+    },
+    {
+      "key": "shop97.acceptedResult",
+      "text": "Gift accepted"
+    },
+    {
+      "key": "shop97.rejectedResult",
+      "text": "Gift refused"
+    },
+    {
+      "key": "shop97.debited",
+      "text": "Debited: {cost}"
+    },
+    {
+      "key": "shop97.assimilated",
+      "text": "Integrated into combination: {names}"
+    },
+    {
+      "key": "shop97.finalSkillState",
+      "text": "Learning applied. View hero details for the final skill state."
+    },
+    {
+      "key": "shop97.acceptedExplanation",
+      "text": "Offer accepted. Actual changes are shown below; capped values may not increase."
+    },
+    {
+      "key": "shop97.rejectedExplanation",
+      "text": "The offer was refused. Gold was spent and no benefit was applied."
+    },
+    {
+      "key": "shop97.approval",
+      "text": "Opinion of the Master"
+    },
+    {
+      "key": "shop97.trust",
+      "text": "Trust"
+    },
+    {
+      "key": "shop97.willpower",
+      "text": "Willpower"
+    },
+    {
+      "key": "shop97.noFunctionalChange",
+      "text": "No functional gain: no applicable aptitude or its value is capped. The gift was accepted and recorded."
+    },
+    {
+      "key": "shop97.hiddenFunctionalChange",
+      "text": "Functional benefit applied; its details have not been revealed yet."
+    },
+    {
+      "key": "shop97.continue",
+      "text": "Continue shopping"
+    },
+    {
+      "key": "shop97.saveFailed",
+      "text": "The purchase was applied, but saving failed. Retry saving, not purchasing."
+    },
+    {
+      "key": "shop97.retrySave",
+      "text": "Retry saving"
+    },
+    {
+      "key": "shop97.saveBlocked",
+      "text": "Save is protected: purchasing is unavailable."
+    },
+    {
+      "key": "shop97.recipientCount",
+      "text": "{count} living heroes · choose directly"
+    },
+    {
+      "key": "shop97.select",
+      "text": "Select"
+    },
+    {
+      "key": "shop97.order.Name",
+      "text": "Name"
+    },
+    {
+      "key": "shop97.order.Price",
+      "text": "Price"
+    },
+    {
+      "key": "shop97.order.Category",
+      "text": "Category"
+    },
+    {
+      "key": "shop97.order.Availability",
+      "text": "Availability"
+    },
+    {
+      "key": "shop97.state.available",
+      "text": "Available"
+    },
+    {
+      "key": "shop97.state.noHero",
+      "text": "Choose a living hero"
+    },
+    {
+      "key": "shop97.state.noProduct",
+      "text": "Choose a product"
+    },
+    {
+      "key": "shop97.state.tutorial",
+      "text": "Continue the tutorial to unlock the Shop"
+    },
+    {
+      "key": "shop97.state.mission",
+      "text": "Finish the mission before purchasing"
+    },
+    {
+      "key": "shop97.state.learned",
+      "text": "Already learned or assimilated"
+    },
+    {
+      "key": "shop97.state.capacity",
+      "text": "Skill capacity reached"
+    },
+    {
+      "key": "shop97.state.received",
+      "text": "One-time gift already received"
+    },
+    {
+      "key": "shop97.state.balance",
+      "text": "Insufficient balance"
+    },
+    {
+      "key": "shop97.state.changed",
+      "text": "State changed. Review the purchase again; nothing was spent."
+    },
+    {
+      "key": "shop97.removeFilter",
+      "text": "Remove: {filter}"
+    },
+    {
+      "key": "shop97.category.Mobilidade",
+      "text": "Mobility"
+    },
+    {
+      "key": "shop97.category.Sobrevivência",
+      "text": "Survival"
+    },
+    {
+      "key": "shop97.category.Exploração",
+      "text": "Exploration"
+    },
+    {
+      "key": "shop97.category.Sustento",
+      "text": "Sustenance"
+    },
+    {
+      "key": "shop97.category.Coordenação",
+      "text": "Coordination"
+    },
+    {
+      "key": "shop97.category.Mental",
+      "text": "Mental"
+    },
+    {
+      "key": "shop97.category.Gentle",
+      "text": "Gentleness"
+    },
+    {
+      "key": "shop97.category.Food",
+      "text": "Food"
+    },
+    {
+      "key": "shop97.category.Knowledge",
+      "text": "Knowledge"
+    },
+    {
+      "key": "shop97.category.Craft",
+      "text": "Craft"
+    },
+    {
+      "key": "shop97.category.Style",
+      "text": "Style"
+    },
+    {
+      "key": "shop97.category.Freedom",
+      "text": "Freedom"
+    },
+    {
+      "key": "shop97.category.Protection",
+      "text": "Protection"
+    },
+    {
+      "key": "shop97.product.riding_1.name",
+      "text": "Beginner Riding"
+    },
+    {
+      "key": "shop97.product.riding_1.description",
+      "text": "Improves speed and energy use while riding a compatible mount."
+    },
+    {
+      "key": "shop97.product.first_aid_1.name",
+      "text": "Field First Aid"
+    },
+    {
+      "key": "shop97.product.first_aid_1.description",
+      "text": "Teaches the skill. Contextual benefit is not implemented yet."
+    },
+    {
+      "key": "shop97.product.cartography_1.name",
+      "text": "Practical Cartography"
+    },
+    {
+      "key": "shop97.product.cartography_1.description",
+      "text": "Teaches the skill. Contextual benefit is not implemented yet."
+    },
+    {
+      "key": "shop97.product.swimming_1.name",
+      "text": "Crossing Swimming"
+    },
+    {
+      "key": "shop97.product.swimming_1.description",
+      "text": "Teaches the skill. Contextual benefit is not implemented yet."
+    },
+    {
+      "key": "shop97.product.camp_cooking_1.name",
+      "text": "Camp Cooking"
+    },
+    {
+      "key": "shop97.product.camp_cooking_1.description",
+      "text": "Teaches the skill. Contextual benefit is not implemented yet."
+    },
+    {
+      "key": "shop97.product.signals_1.name",
+      "text": "Sign Language"
+    },
+    {
+      "key": "shop97.product.signals_1.description",
+      "text": "Teaches the skill. Contextual benefit is not implemented yet."
+    },
+    {
+      "key": "shop97.product.ropes_1.name",
+      "text": "Rope Mastery"
+    },
+    {
+      "key": "shop97.product.ropes_1.description",
+      "text": "Teaches the skill. Contextual benefit is not implemented yet."
+    },
+    {
+      "key": "shop97.product.composure_1.name",
+      "text": "Composure"
+    },
+    {
+      "key": "shop97.product.composure_1.description",
+      "text": "Reduces sanity loss from damage and supports mental resilience in combat."
+    },
+    {
+      "key": "shop97.product.pain_resistance_1.name",
+      "text": "Pain Resistance"
+    },
+    {
+      "key": "shop97.product.pain_resistance_1.description",
+      "text": "Reduces injury penalties; does not prevent bleeding or death."
+    },
+    {
+      "key": "shop97.product.hunting_1.name",
+      "text": "Hunting Tracking"
+    },
+    {
+      "key": "shop97.product.hunting_1.description",
+      "text": "Recovers an extra portion of meat for every two prey defeated while gathering."
+    },
+    {
+      "key": "shop97.product.gathering_1.name",
+      "text": "Careful Extraction"
+    },
+    {
+      "key": "shop97.product.gathering_1.description",
+      "text": "Recovers an extra load of material every three dungeon gathering actions."
+    },
+    {
+      "key": "shop97.product.wildflowers.name",
+      "text": "Garden Flowers"
+    },
+    {
+      "key": "shop97.product.wildflowers.description",
+      "text": "A social gesture. If accepted, it may improve opinion and trust; no attribute boost."
+    },
+    {
+      "key": "shop97.product.spiced_meal.name",
+      "text": "Special Meal"
+    },
+    {
+      "key": "shop97.product.spiced_meal.description",
+      "text": "A social gift. If accepted, it improves opinion and trust; it does not replace food or recovery."
+    },
+    {
+      "key": "shop97.product.field_journal.name",
+      "text": "Bound Field Journal"
+    },
+    {
+      "key": "shop97.product.field_journal.description",
+      "text": "A social gift for those who appreciate knowledge; no EXP or attribute boost."
+    },
+    {
+      "key": "shop97.product.care_kit.name",
+      "text": "Equipment Care Kit"
+    },
+    {
+      "key": "shop97.product.care_kit.description",
+      "text": "A social gift. Does not repair or improve equipment."
+    },
+    {
+      "key": "shop97.product.tailored_accessory.name",
+      "text": "Tailored Accessory"
+    },
+    {
+      "key": "shop97.product.tailored_accessory.description",
+      "text": "A social gift. Does not create equippable gear."
+    },
+    {
+      "key": "shop97.product.travel_token.name",
+      "text": "Travel Token"
+    },
+    {
+      "key": "shop97.product.travel_token.description",
+      "text": "A social gift associated with freedom; no travel item is created."
+    },
+    {
+      "key": "shop97.product.masterwork_tools.name",
+      "text": "Masterwork Tools"
+    },
+    {
+      "key": "shop97.product.masterwork_tools.description",
+      "text": "If accepted, adds +1 to the highest existing civil aptitude, up to level 10. Does not reveal hidden aptitudes. Once per hero."
+    },
+    {
+      "key": "shop97.product.guardian_charm.name",
+      "text": "Authentic Guardian Charm"
+    },
+    {
+      "key": "shop97.product.guardian_charm.description",
+      "text": "If accepted, adds +1 permanent willpower. Once per hero."
+    }
+  ]
+}
