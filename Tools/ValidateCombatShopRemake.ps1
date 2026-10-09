@@ -1,10 +1,11 @@
-param([switch]$FullSuite,[switch]$CaptureUI,[switch]$BuildWindows,[switch]$FreshFtue,[string]$Version='0.97.0')
+param([switch]$FullSuite,[switch]$CaptureUI,[switch]$BuildWindows,[switch]$FreshFtue,[switch]$ContinueFunctionalFailures,[string]$Version='0.97.0')
 $ErrorActionPreference='Stop'
 $shopProjectRoot=[IO.Path]::GetFullPath((Join-Path $PSScriptRoot '..'))
 $shopReportRoot=Join-Path $shopProjectRoot "Docs/$Version"
 New-Item -ItemType Directory -Path $shopReportRoot -Force | Out-Null
 & (Join-Path $PSScriptRoot 'CompileHeroRosterManaged.ps1') -Version $Version
-$shopJobs=@('V097DomainChecks.RunRegressionBatch','V097PlayModeChecks.RunHeadlessBatch'|ForEach-Object {[pscustomobject]@{Method=$_;NoGraphics=$true}})
+$shopDomain=if($Version -eq '0.97.1'){'V0971DomainChecks.RunBatch'}else{'V097DomainChecks.RunRegressionBatch'}
+$shopJobs=@($shopDomain,'V097PlayModeChecks.RunHeadlessBatch'|ForEach-Object {[pscustomobject]@{Method=$_;NoGraphics=$true}})
 if($CaptureUI){$shopJobs+=[pscustomobject]@{Method='V097PlayModeChecks.RunBatch';NoGraphics=$false}}
 if($FullSuite){
     $shopHistorical=Get-Content -LiteralPath (Join-Path $shopProjectRoot 'Docs/0.93.0/regression-final.json') -Raw | ConvertFrom-Json
@@ -41,6 +42,14 @@ try {
             $shopOutcomes.Add([pscustomobject]@{Method=$shopJob.Method;Passed=$true;Reason=$null})
         } catch {
             $shopOutcomes.Add([pscustomobject]@{Method=$shopJob.Method;Passed=$false;Reason=$_.Exception.Message})
+            # A recorded functional assertion may leave unrelated checks untested.
+            # Never continue after memory/disk/timeout/preflight interruptions or compiler errors.
+            if($ContinueFunctionalFailures -and $_.Exception.Message -match '^Unity check failed with exit 1[.]'){
+                $shopLast=Get-ChildItem -LiteralPath (Join-Path $shopReportRoot 'HostChecks') -Directory | Sort-Object Name -Descending | Select-Object -First 1
+                $shopResult=Get-Content -LiteralPath (Join-Path $shopLast.FullName 'result.json') -Raw | ConvertFrom-Json
+                $shopCompilerError=Select-String -LiteralPath $shopResult.Log -Pattern 'error CS\d|Scripts have compiler errors' -Quiet
+                if($shopResult.Method -eq $shopJob.Method -and -not $shopResult.StopReason -and -not $shopCompilerError){continue}
+            }
             throw # No retry after safety interruption or failed check.
         }
     }
@@ -58,3 +67,4 @@ try {
     $shopScope=if($FullSuite){'Historical registered suite plus recent remakes and fresh FTUE; not mobile certification'}else{'Shop domain/base/golden, shop PlayMode and optional fresh FTUE/build; NOT full historical suite'}
     [pscustomobject]@{Version=$Version;CreatedUtc=[DateTime]::UtcNow.ToString('o');Expected=$shopJobs.Count;Covered=$shopOutcomes.Count;Scope=$shopScope;CapturesRequested=[bool]$CaptureUI;BuildRequested=[bool]$BuildWindows;LegacyReportBackup=$shopBackup;Methods=@($shopOutcomes)} | ConvertTo-Json -Depth 6 | Set-Content -LiteralPath $shopReport -Encoding utf8
 }
+if(@($shopOutcomes | Where-Object {-not $_.Passed}).Count -gt 0){throw 'Functional failures recorded; regression is NOT certified. See versioned regression report.'}

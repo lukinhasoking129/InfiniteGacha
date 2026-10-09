@@ -2,6 +2,14 @@
   "schemaVersion": 1,
   "locale": "en",
   "entries": [
+    { "key": "shop97.recipient", "text": "RECIPIENT" },
+    { "key": "shop97.recipientHint", "text": "Select a living hero to check availability." },
+    { "key": "shop97.effect", "text": "EFFECT" },
+    { "key": "shop97.forRecipient", "text": "FOR THIS HERO" },
+    { "key": "shop97.more", "text": "How it works" },
+    { "key": "shop97.less", "text": "Hide details" },
+    { "key": "shop97.buyTeachCost", "text": "Buy and teach · {cost}" },
+    { "key": "shop97.buyOfferCost", "text": "Buy and offer · {cost}" },
     {
       "key": "shop97.title",
       "text": "Combat Shop"
@@ -40,7 +48,7 @@
     },
     {
       "key": "shop97.changeHero",
-      "text": "Choose hero"
+      "text": "Change hero"
     },
     {
       "key": "shop97.heroDetails",
@@ -88,11 +96,11 @@
     },
     {
       "key": "shop97.bookCount",
-      "text": "{count} books shown · direct learning"
+      "text": "{count} books · gems"
     },
     {
       "key": "shop97.giftCount",
-      "text": "{count} gifts shown · offered immediately"
+      "text": "{count} gifts · gold"
     },
     {
       "key": "shop97.noResults",

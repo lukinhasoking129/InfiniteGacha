@@ -2,6 +2,14 @@
   "schemaVersion": 1,
   "locale": "pt-BR",
   "entries": [
+    { "key": "shop97.recipient", "text": "QUEM RECEBE" },
+    { "key": "shop97.recipientHint", "text": "Selecione um herói vivo para consultar disponibilidade." },
+    { "key": "shop97.effect", "text": "EFEITO" },
+    { "key": "shop97.forRecipient", "text": "PARA ESTE HERÓI" },
+    { "key": "shop97.more", "text": "Como funciona" },
+    { "key": "shop97.less", "text": "Recolher detalhes" },
+    { "key": "shop97.buyTeachCost", "text": "Comprar e ensinar · {cost}" },
+    { "key": "shop97.buyOfferCost", "text": "Comprar e oferecer · {cost}" },
     {
       "key": "shop97.title",
       "text": "Loja de Combate"
@@ -40,7 +48,7 @@
     },
     {
       "key": "shop97.changeHero",
-      "text": "Escolher herói"
+      "text": "Trocar herói"
     },
     {
       "key": "shop97.heroDetails",
@@ -88,11 +96,11 @@
     },
     {
       "key": "shop97.bookCount",
-      "text": "{count} livros exibidos · aprendizado direto"
+      "text": "{count} livros · gemas"
     },
     {
       "key": "shop97.giftCount",
-      "text": "{count} presentes exibidos · oferta imediata"
+      "text": "{count} presentes · ouro"
     },
     {
       "key": "shop97.noResults",

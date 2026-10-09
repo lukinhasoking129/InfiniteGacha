@@ -1,0 +1,17 @@
+{
+    "checks": 1533443,
+    "residents": 50,
+    "frames": 1200,
+    "arrived": 50,
+    "waits": 220,
+    "detours": 6865,
+    "maxPairChecks": 4072,
+    "minimumDistance": 0.720079243183136,
+    "legacyBlockedSteps": 73,
+    "legacyRecoveryJump": 2.3999998569488527,
+    "warmAllocatedBytes": 0,
+    "baselineMedianMs": 0.04757,
+    "medianMs": 0.36153,
+    "p95Ms": 0.39373,
+    "scope": "Local controller only; not whole-game FPS/GPU/render certification"
+}

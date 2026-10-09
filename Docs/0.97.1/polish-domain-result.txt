@@ -1,0 +1,2 @@
+PASS 1408
+Base=505; historical golden identical; 19 distinct bounded vector illustrations; original commerce parity in domain-result.txt.

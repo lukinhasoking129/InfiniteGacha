@@ -1,0 +1,3 @@
+PASS 407
+Elapsed total domain ms: 528
+Geometry only; not a GPU/FPS measurement.

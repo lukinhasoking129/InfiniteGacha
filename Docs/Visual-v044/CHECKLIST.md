@@ -1,5 +1,17 @@
 # Checklist — v0.45.1 / acabamento visual em revisão
 
+## Adendo v0.97.1 — refino da Loja de Combate
+
+- [validado] Cabeçalho/destinatário/19 ícones/consulta/revisão integrados,
+  paridade comercial, golden, testes de domínio e fluxos reais da loja.
+- [validado] Matriz gráfica final PT/EN/pseudo,72 capturas, mouse/teclado e
+  toque simulado. Não certifica aparelhos ou todas as telas externas.
+- [parcial] Regressão histórica112/113; corte legado de Ajustes na Base.
+  Build e limites finais em `../0.97.1/CHECKLIST.md`;
+  galeria/referências em REVIEW.html, cinco passos em TESTAR.md.
+- [pendente] P03/player, sessão longa, revisão EN e aprovação estética.
+  Android/iOS [não validado em dispositivo]. Nenhuma arte protegida editada.
+
 ## Adendo v0.90.1 — hotfix de compilação
 
 - [validado] Removida chamada residual `paths.Clear()` no teardown do NavMesh;

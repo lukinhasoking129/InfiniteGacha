@@ -1,0 +1,12 @@
+﻿{
+    "Method":  "V0453RepositoryChecks.RunBatch",
+    "ExitCode":  0,
+    "StopReason":  null,
+    "ElapsedSeconds":  18.02,
+    "NoGraphics":  true,
+    "Workers":  2,
+    "MinimumFreeMemoryMB":  4096,
+    "MaximumCommitPercent":  80,
+    "MaximumUnityPrivateMB":  5120,
+    "Log":  "C:\\Users\\Usuario\\Documents\\Projetos\\Unity\\Infinite Gacha\\InfiniteGacha\\Docs\\0.97.1\\HostChecks\\20261008-212905-V0453RepositoryChecks-RunBatch\\unity.log"
+}

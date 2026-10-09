@@ -17,7 +17,7 @@ public static class V097DomainChecks
     }
     static GameSaveData Clone(GameSaveData s)
     { var copy = JsonUtility.FromJson<GameSaveData>(JsonUtility.ToJson(s)); copy.activeMission = null; return copy; }
-    public static void RunAssertions()
+    public static void RunAssertions(string outputRoot = "Docs/0.97.0")
     {
         checks = 0; GameText.Initialize(null);
         Check(CombatShopRules.All.Count == 11 && CombatShopRules.Gifts.Count == 8, "Catalog unexpectedly expanded");
@@ -106,7 +106,7 @@ public static class V097DomainChecks
             foreach (var key in new[] { "offerWarning", "confirmation", "buyTeach", "balance", "state.changed", "unverifiedEffect", "hiddenFunctionalChange" }) Check(!CombatShopView.T(key).StartsWith("shop97."), "Missing UI translation");
         }
         GameText.SetLocale("pt-BR", false);
-        Directory.CreateDirectory("Docs/0.97.0"); File.WriteAllText("Docs/0.97.0/domain-result.txt", "PASS " + checks + "\n11 books + 8 gifts over 20 seeds; exact official state; pure queries/cancel; stale/duplicate; acceptance/refusal; filters; legacy preferences; locales.\n");
+        Directory.CreateDirectory(outputRoot); File.WriteAllText(outputRoot + "/domain-result.txt", "PASS " + checks + "\n11 books + 8 gifts over 20 seeds; exact official state; pure queries/cancel; stale/duplicate; acceptance/refusal; filters; legacy preferences; locales.\n");
     }
     public static void RunBatch()
     {

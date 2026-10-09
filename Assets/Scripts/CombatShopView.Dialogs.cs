@@ -7,7 +7,7 @@ using UnityEngine.EventSystems;
 public sealed partial class CombatShopView
 {
     RectTransform dialogFrame;
-    RectTransform Dialog(string name, string title)
+    RectTransform Dialog(string name, string title, bool headerCancel = true)
     {
         CloseModal(); var root = RosterUiElements.Rect(name, canvas.transform); RosterUiElements.Stretch(root);
         root.gameObject.AddComponent<SummonUiScope>(); ui.Plate(root, new Color(.006f, .012f, .025f, .97f)); modal = root.gameObject;
@@ -16,7 +16,7 @@ public sealed partial class CombatShopView
         ui.Plate(dialogFrame, Panel);
         if (Wide) { dialogFrame.anchorMin = new Vector2(.15f, .06f); dialogFrame.anchorMax = new Vector2(.85f, .94f); }
         var heading = Row("DialogHeading", dialogFrame); Flex(ui.Text("Title", heading, title, ui.FontSize + 5, true).transform);
-        Action("CloseShopDialog", heading, T("cancel"), () => { session.Cancel(); CloseModal(); }, 150);
+        if (headerCancel) Action("CloseShopDialog", heading, T("cancel"), () => { session.Cancel(); CloseModal(); }, 150);
         ui.Scroll("DialogBody", dialogFrame, out var rows); UiPopupLayer.Show(modal); return rows;
     }
     void CloseModal()
@@ -28,26 +28,37 @@ public sealed partial class CombatShopView
     public void OpenProductDetails()
     {
         session.Cancel(); var p = projection.Product(session.ProductId); if (p == null) return;
-        var rows = Dialog("ShopProductDetails", p.Name); BuildProductDetails(rows, p);
+        var rows = Dialog("ShopProductDetails", p.Name); BuildProductDetails(rows, p, true);
         modalRebuild = OpenProductDetails;
-        var action = ui.Button("ReviewShopProduct", dialogFrame, T(p.IsGift ? "reviewGift" : "reviewBook"), ReviewPurchase);
+        var action = ui.Button("ReviewShopProduct", dialogFrame, PurchaseLabel(p), ReviewPurchase);
         action.interactable = projection.State(Save, p) == "available";
     }
     void OpenConfirmation()
     {
         var p = projection.Product(session.ProductId); if (p == null) return;
-        var rows = Dialog("ShopConfirmation", T("confirmation")); confirmFrame = Time.frameCount;
-        if (Wide) { dialogFrame.anchorMin = new Vector2(.18f, .2f); dialogFrame.anchorMax = new Vector2(.82f, .8f); }
+        var rows = Dialog("ShopConfirmation", T("confirmation"), false); confirmFrame = Time.frameCount;
+        if (Wide) { dialogFrame.anchorMin = new Vector2(.24f, .19f); dialogFrame.anchorMax = new Vector2(.76f, .81f); }
         modalRebuild = () => { if (session.Confirming) OpenConfirmation(); };
-        ui.Text("ReviewedHero", rows, T("toHero", GameText.Arg("hero", projection.Hero.displayName)), ui.FontSize + 4, true);
-        ui.Text("ReviewedProduct", rows, p.Name, ui.FontSize + 3, true); ui.Text("Expense", rows, Cost(p), ui.FontSize + 3, true).color = p.IsGift ? Warning : ui.Accent;
+        var participants = ui.Stack("ReviewedParticipants", rows, true, 10); ui.Plate(participants, new Color(.05f,.082f,.11f));
+        participants.GetComponent<HorizontalLayoutGroup>().childForceExpandWidth = false;
+        var icon = RosterUiElements.Rect("ReviewedGlyph", participants); RosterUiElements.Size(icon, 92, 92);
+        var glyph = icon.gameObject.AddComponent<CombatShopGlyph>(); glyph.Bind(p); glyph.color = p.IsGift ? Warning : ui.Accent; glyph.raycastTarget = false;
+        var identity = ui.Stack("ReviewedIdentity", participants); Flex(identity);
+        ui.Text("ReviewedProduct", identity, p.Name, ui.FontSize + 3, true);
+        ui.Text("ReviewedHero", identity, T("toHero", GameText.Arg("hero", projection.Hero.displayName)), ui.FontSize, true);
+        var portraitRoot = RosterUiElements.Rect("ReviewedPortrait", participants); RosterUiElements.Size(portraitRoot, 92, 74);
+        var portrait = RosterUiElements.Rect("Photograph", portraitRoot); RosterUiElements.Stretch(portrait);
+        var fit = portrait.gameObject.AddComponent<AspectRatioFitter>(); fit.aspectMode = AspectRatioFitter.AspectMode.FitInParent; fit.aspectRatio = .8f;
+        var photograph = portrait.gameObject.AddComponent<RawImage>(); photograph.texture = recipientPortrait.texture; photograph.raycastTarget = false;
+        photograph.color = photograph.texture != null ? Color.white : Color.clear;
+        ui.Text("Expense", rows, Cost(p), ui.FontSize + 3, true).color = p.IsGift ? Warning : ui.Accent;
         int funds = p.IsGift ? Save.gold : Save.gems;
         ui.Text("BalanceBeforeAfter", rows, T("balanceChange", GameText.Arg("before", funds), GameText.Arg("after", funds - p.Price)));
         ui.Text("Effect", rows, !p.IsGift && !CombatShopProjection.EffectVerified(p.Id) ? T("unverifiedEffect") : p.Description);
         ui.Text("Consequence", rows, T(p.IsGift ? "offerWarning" : "directLearning")).color = Warning;
         var actions = Row("ConfirmActions", dialogFrame);
         var cancel = ui.Button("CancelShopPurchase", actions, T("cancel"), CancelPurchase);
-        var confirm = ui.Button("ConfirmShopPurchase", actions, T(p.IsGift ? "buyOffer" : "buyTeach"), ConfirmPurchase);
+        var confirm = ui.Button("ConfirmShopPurchase", actions, PurchaseLabel(p), ConfirmPurchase);
         confirm.GetComponent<Image>().color = Selected; confirm.gameObject.AddComponent<SynthesisConfirmationDelay>().Initialize(confirm);
         if (EventSystem.current != null) EventSystem.current.SetSelectedGameObject(cancel.gameObject);
     }
@@ -113,7 +124,7 @@ public sealed partial class CombatShopView
         if (f.affordableOnly) Tag(T("affordableOnly"), () => f.affordableOnly = false);
         if (!prefs.gifts && f.unlearnedOnly) Tag(T("unlearnedOnly"), () => f.unlearnedOnly = false);
         if (prefs.gifts && f.giftType >= 0) Tag(T(f.giftType == 1 ? "functional" : "social"), () => f.giftType = -1);
-        filterTags.gameObject.SetActive(count > 0); chips.gameObject.SetActive(count == 0);
+        filterTags.gameObject.SetActive(count > 0); chips.gameObject.SetActive(false);
     }
     void OpenResult()
     {

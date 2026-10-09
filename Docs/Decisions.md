@@ -2473,3 +2473,44 @@ Estas entradas são **proposta — aguardando aprovação do dono**; não consti
 - Decisão de escopo: registrar o corte preexistente de InGameSettings do HUD,
   que interrompeu a suíte histórica no método111/114, sem corrigir arquivos
   de outro remake silenciosamente. FTUE final e certificação integral pendentes.
+
+## 08/10/2026 — Loja de Combate v0.97.1: hierarquia e evidência do refino
+
+- Decisão: substituir a duplicação de cabeçalho pela faixa compacta local,
+  incluindo saldo e chamadas aos mesmos serviços de ajuda/configurações.
+  Controles globais incorporados pelo mecanismo EmbedInBase já existente,
+  restaurados ao sair. Alternativa descartada: sobrepor mais uma barra à loja.
+- Decisão: usar base96.settings, rótulo simples existente. living.settings
+  inclui ícone Unicode e quebra de linha para outro controle; reutilizá-lo
+  literalmente deixava espaço vazio/desalinhamento no botão compacto.
+- Decisão: ilustrações vetoriais originais por ID oficial; estojo e ferramentas
+  não são a mesma figura mesmo compartilhando o tema. Malha reconstruída
+  somente quando dirty. Não importar arte de referência ou editar arte protegida.
+  Alternativa descartada: letras/símbolos genéricos como única identificação.
+- Decisão: consulta por identidade/efeito/situação/custo; explicação técnica
+  recolhível. Recusa com perda de ouro permanece sempre visível. Nenhuma
+  fórmula, preço ou validação comercial mudou; botões com custo ainda revisam.
+- Decisão: confirmação com um Cancelar, produto/destinatário associados e
+  imagens sem esticar. Ficha do herói dentro da consulta modal no toque; não
+  permitir clicar na ficha atrás dela. Teste gráfico encontrou a oclusão de
+  um clique inválido do bot; fluxo passou a usar o acesso frontal real.
+- Decisão: reutilizar a suíte V097 com output da versão atual, sem sobrescrever
+  a baseline antiga. Prévia anterior é a captura existente v0.97.0, não uma
+  falsa baseline reexecutada. Falhas de teste/reflexão e tentativas ficam nos logs.
+- Decisão: opção explícita para continuar somente após falhas funcionais da
+  suíte histórica, registrando-as e falhando o resultado global. Segurança e
+  compilação continuam terminando a execução. Alternativa descartada: tratar
+  uma falha de outro HUD como aprovação ou impedir toda evidência independente.
+- Decisão: manter separados aceite visual, testes de compra, build e P03.
+  Margem real de memória voltou a permitir testes nativos nesta etapa; os
+  limites não foram elevados e nenhum aplicativo do dono foi encerrado.
+- Decisão: presentes não oferecem recolher/expandir texto inexistente; o risco
+  de recusa já é permanente. Capacidade de habilidades só é apresentada quando
+  existe destinatário válido. Não preencher estados vazios com números fictícios.
+- Decisão de evidência: a rodada histórica executou113 métodos,112 aprovados.
+  Única falha foi InGameSettings do HUD da Base em1366×768/pseudo/fonte150%,
+  já registrada na v0.97.0. FTUE novo PC/toque e build foram executados, sem
+  declarar a suíte integral aprovada. Após as duas limpezas finais de UI, repetir
+  domínio/fluxos/capturas/economia/build; a rodada histórica permanece vinculada
+  à fonte anterior a essas limpezas. Alternativa descartada: esconder a falha
+  ou atribuir a essa fonte final todos os testes executados antes dela.

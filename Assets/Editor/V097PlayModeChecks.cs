@@ -11,13 +11,14 @@ public static partial class V097PlayModeChecks
 {
     const string Flag = "V097.Shop", Baseline = "V097.Baseline", Graphics = "V097.Graphics";
     static bool started, finished; static int code, checks; static double deadline;
+    static string OutputRoot => "Docs/" + GachaUI.UiVersion;
     static V097PlayModeChecks() { if (SessionState.GetBool(Flag, false)) Subscribe(); }
     public static void RunBaselineBatch() => Begin(true, true);
     public static void RunBatch() => Begin(false, true);
     public static void RunHeadlessBatch() => Begin(false, false);
     static void Begin(bool baseline, bool graphics)
     {
-        if (baseline && GachaUI.UiVersion == "0.97.0") throw new InvalidOperationException("Pre-change baseline runner expired; do not label the new UI as Before.");
+        if (baseline) throw new InvalidOperationException("Pre-change baseline runner expired; do not label the new UI as Before.");
         if (!GameSaveService.IsValidationSession) throw new InvalidOperationException("Validation save required");
         SessionState.SetBool(Flag, true); SessionState.SetBool(Baseline, baseline); SessionState.SetBool(Graphics, graphics);
         if (graphics) EditorSceneManager.OpenScene("Assets/Scenes/GachaDemo.unity");
@@ -85,14 +86,14 @@ public static partial class V097PlayModeChecks
             canvas.scaleFactor = Mathf.Pow(width / scaler.referenceResolution.x, 1 - scaler.matchWidthOrHeight) * Mathf.Pow(height / scaler.referenceResolution.y, scaler.matchWidthOrHeight);
             Canvas.ForceUpdateCanvases(); if (!SessionState.GetBool(Baseline, false)) { ui.NavigationUI.ShopView.ReflowForCapture(); Canvas.ForceUpdateCanvases(); ValidateShopLayout(ui.NavigationUI.ShopView); }
             camera.Render(); RenderTexture.active = target; image.ReadPixels(new Rect(0, 0, width, height), 0, 0); image.Apply();
-            Directory.CreateDirectory("Docs/0.97.0/Captures"); File.WriteAllBytes("Docs/0.97.0/Captures/" + name + "-" + width + "x" + height + ".png", image.EncodeToPNG());
+            Directory.CreateDirectory(OutputRoot + "/Captures"); File.WriteAllBytes(OutputRoot + "/Captures/" + name + "-" + width + "x" + height + ".png", image.EncodeToPNG());
         }
         finally { GameInput.ForceTouchForTests = touch; canvas.renderMode = mode; canvas.worldCamera = prior; canvas.planeDistance = distance; canvas.scaleFactor = scale; scaler.enabled = scalerEnabled; RenderTexture.active = active; camera.targetTexture = null; target.Release(); UnityEngine.Object.DestroyImmediate(target); UnityEngine.Object.DestroyImmediate(image); UnityEngine.Object.DestroyImmediate(node); if (!SessionState.GetBool(Baseline, false)) ui.NavigationUI.ShopView.ReflowForCapture(); }
     }
     static void Finish(bool ok, string message)
     {
-        if (finished) return; finished = true; code = ok ? 0 : 1; Directory.CreateDirectory("Docs/0.97.0");
-        File.WriteAllText("Docs/0.97.0/" + (SessionState.GetBool(Baseline, false) ? "baseline" : SessionState.GetBool(Graphics, false) ? "ui" : "playmode") + "-result.txt", (ok ? "PASS " : "FAIL ") + checks + "\n" + message);
+        if (finished) return; finished = true; code = ok ? 0 : 1; Directory.CreateDirectory(OutputRoot);
+        File.WriteAllText(OutputRoot + "/" + (SessionState.GetBool(Baseline, false) ? "baseline" : SessionState.GetBool(Graphics, false) ? "ui" : "playmode") + "-result.txt", (ok ? "PASS " : "FAIL ") + checks + "\n" + message);
         if (EditorApplication.isPlaying) EditorApplication.ExitPlaymode();
     }
     static IEnumerator Exercise(GachaUI ui) => ExerciseShop(ui.NavigationUI.ShopView, ui);

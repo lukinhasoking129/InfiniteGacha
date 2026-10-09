@@ -1,0 +1,3 @@
+PASS 280
+Custom types: 12; legacy fake-null cases: 1; legacy exceptions: 1
+Native active/inactive creation and direct clipping. Not visual acceptance or player build.

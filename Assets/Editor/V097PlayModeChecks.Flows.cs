@@ -18,6 +18,23 @@ public static partial class V097PlayModeChecks
         PreparePortraits(s);
         var originalHeroes = s.heroes.ConvertAll(CombatShopProjection.Copy);
         view.SelectHero("receiver"); yield return null; yield return null;
+        V0971DomainChecks.CheckPresentation(view);
+        // Presentation assertions rebuild the tabs synchronously. Native graphics
+        // must register on a rendered frame before the next pointer raycast.
+        yield return null; yield return null;
+        if (ui != null)
+        {
+            Check(!GameObject.Find("PersistentGuide") && !GameObject.Find("InGameSettings"), "Duplicated shared helper controls over shop");
+            string state = GameplaySnapshot(s);
+            ClickShop("ShopHelp", -1); yield return null;
+            Check(NexusCompanionUI.Instance.HelpVisible, "Shop help does not open official guide");
+            Capture(ui, "ShopHelp", 1920, 1080); NexusCompanionUI.Instance.CloseHelp(); yield return null;
+            ClickShop("ShopSettings", -1); yield return null;
+            Check(ui.StartupUI.InGameSettingsVisible, "Shop settings does not open official settings");
+            Capture(ui, "ShopSettings", 1920, 1080); ui.StartupUI.CloseInGameSettings(); yield return null;
+            Check(view.isActiveAndEnabled && !ui.StartupUI.InGameSettingsVisible, "Settings return loses shop");
+            AssertGameplay(state, s, "Help/settings consultation changes gameplay");
+        }
         metrics.Clear(); metrics.Add("operation,elapsed_ms,managed_memory_bytes,active_recipient_views,scope");
         Measure(view, "refresh_catalog", view.RefreshData);
         Check(view.Products.Count == 11, "Books mixed with gifts");
@@ -31,13 +48,14 @@ public static partial class V097PlayModeChecks
             {
                 string heroId = view.RecipientId, productId = view.Session.ProductId;
                 float position = view.Preferences.Current.scroll; string snapshot = GameplaySnapshot(s);
-                ClickShop("ShopHeroDetails", touch ? 1 : -1); yield return null;
+                ClickShop(touch ? "ProductHeroDetails" : "ShopHeroDetails", touch ? 1 : -1); yield return null;
                 Check(HeroPreviewPanel.Instance.Visible, "Recipient details not accessible");
                 Capture(ui, "RecipientDetails", 1920, 1080);
                 HeroPreviewPanel.Instance.Hide(); yield return null;
                 Check(view.RecipientId == heroId && view.Session.ProductId == productId && Mathf.Abs(view.Preferences.Current.scroll - position) < .01f,
                     "Recipient details loses shop context");
                 AssertGameplay(snapshot, s, "Read-only recipient details changes gameplay");
+                if (touch) { view.CancelPurchase(); yield return null; }
             }
             if (ui != null) Capture(ui, "Books-" + (touch ? "TouchSim" : "PC"), 1920, 1080);
             string initial = GameplaySnapshot(s), fullBefore = JsonUtility.ToJson(s); int gems = s.gems;
@@ -57,7 +75,7 @@ public static partial class V097PlayModeChecks
                 ExecuteEvents.Execute(cancel, new BaseEventData(EventSystem.current), ExecuteEvents.submitHandler);
             }
             yield return null; AssertGameplay(initial, s, "Cancel changes gameplay");
-            if (fullBefore != JsonUtility.ToJson(s)) File.WriteAllText("Docs/0.97.0/cancel-state-difference.txt", "Gameplay identical. Only combatShopPreferences excluded: intentional debounced UI preference persistence. Domain queries also tested against full JSON.\n");
+            if (fullBefore != JsonUtility.ToJson(s)) File.WriteAllText(OutputRoot + "/cancel-state-difference.txt", "Gameplay identical. Only combatShopPreferences excluded: intentional debounced UI preference persistence. Domain queries also tested against full JSON.\n");
             view.ReviewPurchase(); yield return new WaitForSecondsRealtime(.35f);
             ClickShop("ConfirmShopPurchase", touch ? 1 : -1); view.ConfirmPurchase(); yield return null;
             Check(s.gems == gems - 500 && HeroSkillRules.HasLearnedAbility(s.heroes[0], "Hipismo Iniciante"), "Book spend/learning");
@@ -125,7 +143,7 @@ public static partial class V097PlayModeChecks
             foreach (string locale in new[] { "pt-BR", "en", GameText.PseudoLocale })
             {
                 GameText.SetLocale(locale, false);
-                foreach (var size in new[] { new Vector2Int(1366,768), new Vector2Int(1920,1080), new Vector2Int(2560,1440), new Vector2Int(2520,1080), new Vector2Int(2340,1080), new Vector2Int(2556,1179), new Vector2Int(2360,1640) })
+                foreach (var size in new[] { new Vector2Int(1280,720), new Vector2Int(1366,768), new Vector2Int(1920,1080), new Vector2Int(2560,1440), new Vector2Int(3840,2160), new Vector2Int(2520,1080), new Vector2Int(2340,1080), new Vector2Int(2556,1179), new Vector2Int(2360,1640) })
                 {
                     view.SelectTab(false); yield return null; Capture(ui, "Books-" + locale, size.x, size.y);
                     view.SelectTab(true); yield return null; Capture(ui, "Gifts-" + locale, size.x, size.y);
@@ -133,7 +151,7 @@ public static partial class V097PlayModeChecks
             }
             PlayerAccessibility.SetFontPercent(150); yield return null; Capture(ui, "Font150-Pseudo", 1920, 1080); PlayerAccessibility.SetFontPercent(100);
         }
-        GameText.SetLocale("pt-BR", false); Directory.CreateDirectory("Docs/0.97.0"); File.WriteAllLines("Docs/0.97.0/ui-metrics.csv", metrics);
+        GameText.SetLocale("pt-BR", false); Directory.CreateDirectory(OutputRoot); File.WriteAllLines(OutputRoot + "/ui-metrics.csv", metrics);
     }
     static string GameplaySnapshot(GameSaveData save)
     {
@@ -146,8 +164,8 @@ public static partial class V097PlayModeChecks
         string after = GameplaySnapshot(save);
         if (before != after)
         {
-            Directory.CreateDirectory("Docs/0.97.0"); File.WriteAllText("Docs/0.97.0/failed-state-before.json", before);
-            File.WriteAllText("Docs/0.97.0/failed-state-after.json", after);
+            Directory.CreateDirectory(OutputRoot); File.WriteAllText(OutputRoot + "/failed-state-before.json", before);
+            File.WriteAllText(OutputRoot + "/failed-state-after.json", after);
         }
         Check(before == after, reason);
     }

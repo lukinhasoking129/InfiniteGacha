@@ -9,25 +9,31 @@ public sealed partial class NexusNavigationUI
 
     void BuildCombatShopUI(Transform canvas)
     {
-        // Keep shared resources/help/settings, and cover the redundant legacy
-        // tab strip so the catalogue has more vertical room.
+        // One local compact header replaces the legacy title/resource/tab rails.
+        // Help/settings still open their official shared panels.
         var panel = RosterUiElements.Rect("CombatShop", canvas);
-        panel.anchorMin = new Vector2(.02f, .03f); panel.anchorMax = new Vector2(.98f, .885f);
+        panel.anchorMin = new Vector2(.02f, .02f); panel.anchorMax = new Vector2(.98f, .985f);
         panel.offsetMin = panel.offsetMax = Vector2.zero;
         panel.gameObject.AddComponent<UnityEngine.UI.Image>().color = new Color(.018f, .027f, .053f, .98f);
         combatShopPanel = panel.gameObject;
         combatShopView = panel.gameObject.AddComponent<CombatShopView>();
         combatShopView.Initialize(font, canvas.GetComponent<Canvas>(), () =>
-        { GameSaveService.Save(); ui.inventory.NotifyProgressChanged(); ui.currency.RefreshFromSave(); }, CloseCombatShop, true);
+        { GameSaveService.Save(); ui.inventory.NotifyProgressChanged(); ui.currency.RefreshFromSave(); }, CloseCombatShop, false,
+            () => NexusCompanionUI.Instance?.ShowHelp(), () => ui.StartupUI.OpenInGameSettings());
         combatShopPanel.SetActive(false);
     }
     void OpenCombatShop() => Show(NexusPage.CombatShop);
-    void HideCombatShop() { if (combatShopView != null) combatShopView.Hide(); if (combatShopPanel != null) combatShopPanel.SetActive(false); }
+    void HideCombatShop()
+    {
+        if (combatShopPanel != null && combatShopPanel.activeSelf) NexusCompanionUI.Instance?.EmbedInBase(false);
+        if (combatShopView != null) combatShopView.Hide(); if (combatShopPanel != null) combatShopPanel.SetActive(false);
+    }
     void CloseCombatShop() => Show(NexusPage.Nexus);
     HeroInstance CombatShopHero() => CombatShopProjection.Find(GameSaveService.Current, combatShopView?.RecipientId);
     void RefreshCombatShop()
     {
         if (combatShopView == null) return;
+        NexusCompanionUI.Instance?.EmbedInBase(true);
         if (!string.IsNullOrEmpty(combatShopHeroId)) { combatShopView.SelectHero(combatShopHeroId); combatShopHeroId = null; }
         combatShopView.RefreshData();
     }

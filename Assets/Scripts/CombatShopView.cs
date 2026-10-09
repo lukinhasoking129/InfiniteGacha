@@ -9,12 +9,12 @@ public sealed partial class CombatShopView : MonoBehaviour
     RosterUiElements ui;
     Canvas canvas;
     Action purchased, exited;
-    RectTransform layout, catalogContent, detailRows;
+    RectTransform layout, catalogContent, detailRows, footer;
     ScrollRect catalogScroll;
-    Text balance, recipientText, resultCount, empty, status, chips;
+    Text balance, recipientText, recipientMeta, resultCount, empty, status, chips;
     RectTransform filterTags;
     RawImage recipientPortrait;
-    Button booksTab, giftsTab, buy, inspect, collapse;
+    Button booksTab, giftsTab, buy, inspect, collapse, clearFilters, filterButton, orderButton;
     InputField search;
     GameObject modal, detailPanel;
     readonly Dictionary<string, CombatShopProductCard> cards = new Dictionary<string, CombatShopProductCard>();
@@ -23,7 +23,8 @@ public sealed partial class CombatShopView : MonoBehaviour
     readonly CombatShopSession session = new CombatShopSession();
     CombatShopPreferences prefs;
     CombatShopReceipt receipt;
-    bool initialized, rebuilding, dirty, suppressScroll, collapsed, sharedCurrency;
+    bool initialized, rebuilding, dirty, suppressScroll, collapsed, sharedCurrency, expandedDetails;
+    Action help, settings;
     float saveAt, lastWidth, lastScale;
     bool lastTouch;
     Action modalRebuild;
@@ -37,9 +38,10 @@ public sealed partial class CombatShopView : MonoBehaviour
     GameSaveData Save => GameSaveService.Current;
     public static string T(string key, params TextArgument[] args) => GameText.Get("shop97." + key, args);
     public static string Cost(CombatShopProduct p) => T(p.IsGift ? "goldCost" : "gemCost", GameText.Arg("cost", p.Price));
-    public void Initialize(Font font, Canvas target, Action purchase, Action exit, bool useSharedCurrency = false)
+    public void Initialize(Font font, Canvas target, Action purchase, Action exit, bool useSharedCurrency = false, Action showHelp = null, Action showSettings = null)
     {
         canvas = target; ui = new RosterUiElements(font, canvas); purchased = purchase; exited = exit; sharedCurrency = useSharedCurrency;
+        help = showHelp; settings = showSettings;
         prefs = CombatShopPreferences.Read(Save); gameObject.AddComponent<SummonUiScope>(); initialized = true;
         GameText.Changed += RebuildForViewport; PlayerAccessibility.Changed += RebuildForViewport; RebuildLayout();
     }
@@ -67,7 +69,8 @@ public sealed partial class CombatShopView : MonoBehaviour
         projection.SetHero(CombatShopProjection.Find(Save, session.HeroId)); projection.Fill(Save, prefs);
         balance.text = T("balance", GameText.Arg("gems", Save.gems), GameText.Arg("gold", Save.gold));
         var hero = projection.Hero;
-        recipientText.text = hero == null ? T("chooseRecipient") : hero.displayName + "  " + hero.Stars + " · " + T("level", GameText.Arg("level", hero.level)) + "\n" +
+        recipientText.text = hero == null ? T("chooseRecipient") : hero.displayName;
+        recipientMeta.text = hero == null ? T("recipientHint") : hero.Stars + " · " + T("level", GameText.Arg("level", hero.level)) + " · " +
             GameText.LocalizeLiteral(HeroRosterQuery.Class(hero)) + " · " + TeamLabel(HeroRosterProjection.TeamIndex(Save, hero.instanceId)) +
             (HeroRosterProjection.TeamIndex(Save, hero.instanceId) < 0 ? "" : " · " + GameText.Get("roster68.duty." + hero.squadDuty)) +
             (prefs.gifts ? "" : " · " + T("skillCapacity", GameText.Arg("count", projection.SkillCount), GameText.Arg("capacity", projection.SkillCapacity)));
@@ -76,6 +79,9 @@ public sealed partial class CombatShopView : MonoBehaviour
         resultCount.text = T(prefs.gifts ? "giftCount" : "bookCount", GameText.Arg("count", projection.Results.Count));
         if (!projection.Results.Exists(p => p.Id == session.ProductId)) session.SelectProduct(null);
         chips.text = FilterSummary();
+        clearFilters.gameObject.SetActive(HasFilters);
+        orderButton.GetComponentInChildren<Text>().text = T("order." + prefs.Current.order) + (prefs.Current.descending ? " ↓" : " ↑");
+        filterButton.GetComponentInChildren<Text>().text = T("filters") + (HasFilters ? " •" : "");
         RefreshFilterTags();
         empty.gameObject.SetActive(projection.Results.Count == 0); empty.text = T("noResults");
         booksTab.GetComponent<Image>().color = prefs.gifts ? Panel : Selected;
@@ -84,15 +90,15 @@ public sealed partial class CombatShopView : MonoBehaviour
     }
     public void ReviewPurchase()
     {
-        if (GameSaveService.WriteProtected) { status.text = T("saveBlocked"); return; }
-        if (!session.Review(Save)) { status.text = T("state." + (session.Blocked(Save) ?? "noProduct")); return; }
+        if (GameSaveService.WriteProtected) { SetStatus(T("saveBlocked")); return; }
+        if (!session.Review(Save)) { SetStatus(T("state." + (session.Blocked(Save) ?? "noProduct"))); return; }
         OpenConfirmation();
     }
     public void ConfirmPurchase()
     {
         if (!session.Confirming || Time.frameCount <= confirmFrame) return;
-        if (GameSaveService.WriteProtected) { session.Cancel(); CloseModal(); status.text = T("saveBlocked"); return; }
-        if (!session.Commit(Save, out var r, out var reason)) { CloseModal(); RefreshData(); status.text = T("state." + reason); return; }
+        if (GameSaveService.WriteProtected) { session.Cancel(); CloseModal(); SetStatus(T("saveBlocked")); return; }
+        if (!session.Commit(Save, out var r, out var reason)) { CloseModal(); RefreshData(); SetStatus(T("state." + reason)); return; }
         receipt = r; CloseModal(); GameEventBus.Publish(new UiConfirm("combat_shop_purchase"));
         // Official save/roster notification happens before the visual result.
         purchased?.Invoke(); RefreshData(); OpenResult();
@@ -102,6 +108,8 @@ public sealed partial class CombatShopView : MonoBehaviour
     public void ReflowForCapture() { RebuildForViewport(); Canvas.ForceUpdateCanvases(); }
     public void Close() { Hide(); exited?.Invoke(); }
     void ShowHeroDetails(HeroInstance hero) { if (hero != null && HeroPreviewPanel.Instance != null) HeroPreviewPanel.Instance.ShowReadOnly(hero); }
+    void SetStatus(string value) { status.text = value; RefreshFooter(); }
+    void RefreshFooter() { if (footer != null) footer.gameObject.SetActive(inspect.gameObject.activeSelf || !string.IsNullOrEmpty(status.text)); }
     void SchedulePreferences()
     { dirty = true; saveAt = Time.unscaledTime + .4f; }
     void FlushPreferences()
