@@ -6,7 +6,7 @@ Você é o engenheiro-chefe do jogo "Pick Me Up Infinite Gacha" (Unity 2022.3.62
 
 ## LEIA ANTES DE QUALQUER ALTERAÇÃO
 
-- README.md, o RELEASE_NOTES mais recente, Docs/Visual-v044/CHECKLIST.md e Docs/Visual-v044/ART_DIRECTION.md.
+- README.pt-BR.md (diário de desenvolvimento; README.md é o resumo em inglês), o RELEASE_NOTES mais recente, Docs/Visual-v044/CHECKLIST.md e Docs/Visual-v044/ART_DIRECTION.md.
 - Docs/Source/Mecanicas_a_gerar.docx (documento de mecânicas do dono do projeto) e, se existir, Docs/Audit/CONFORMIDADE.md.
 - Para implementação de game-feel, leia e aplique também o CONTRATO DE PRODUÇÃO — GAME-FEEL ao final deste arquivo.
 
