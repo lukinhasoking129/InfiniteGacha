@@ -1,1 +1,0 @@
-Seed 810; real simulation ticks=145; replay checksum matches; no forced victory.

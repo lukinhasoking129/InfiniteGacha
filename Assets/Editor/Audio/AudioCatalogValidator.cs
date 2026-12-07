@@ -5,7 +5,7 @@ using UnityEditor.Build;
 using UnityEditor.Build.Reporting;
 using UnityEngine;
 
-public sealed class AudioCatalogValidator : IPreprocessBuildWithReport
+public sealed partial class AudioCatalogValidator : IPreprocessBuildWithReport
 {
     public int callbackOrder => 15;
     public void OnPreprocessBuild(BuildReport report) { AudioBuildPreparation.Prepare(); Validate(Resources.Load<GameAudioCatalog>(GameAudioCatalog.ResourcePath)); }
@@ -30,6 +30,7 @@ public sealed class AudioCatalogValidator : IPreprocessBuildWithReport
         }
         foreach (var id in AudioPlaceholderBuilder.CueIds) if (!ids.Contains(id)) throw new BuildFailedException("Orphan required audio id: " + id);
         foreach (var id in GameAudioMappings.EventCues) if (!ids.Contains(id)) throw new BuildFailedException("Orphan event audio id: " + id);
-        if (catalog.maxDecodedClipBytes <= 0 || decoded > catalog.maxDecodedClipBytes) throw new BuildFailedException("Decoded audio exceeds the catalog budget: " + decoded);
+        ValidateLayers(ids,ref decoded);
+        if (catalog.maxDecodedClipBytes <= 0 || decoded > catalog.maxDecodedClipBytes) throw new BuildFailedException("Decoded audio exceeds the combined catalog/layer budget: " + decoded);
     }
 }

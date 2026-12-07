@@ -1,9 +1,0 @@
-Succeeded
-BuildReport errors: 0
-BuildReport warnings: 0
-BuildReport bytes: 307171559
-Guard elapsed seconds: 111.99 (not game frame time)
-Executable: Builds/InfiniteGacha-v0.87.0-Windows/InfiniteGacha.exe
-Evidence: HostChecks/20261005-191650-InfiniteGachaBuild-BuildWindowsBatch/result.json
-Native build line: [Build v0.87.0] Succeeded • 0 erro(s) • 0 aviso(s) • 307171559 bytes
-Windows player generated; gameplay validated in native Editor PlayMode, not a new device/FPS certification.

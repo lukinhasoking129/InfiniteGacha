@@ -1,1 +1,0 @@
-PASS header/recipient/disclosure/cost/one cancel; no empty gift disclosure or capacity without recipient. Native component checks, not visual certification.

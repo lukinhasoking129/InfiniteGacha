@@ -31,6 +31,14 @@ public sealed partial class NexusNavigationUI
     void SetBaseHudChrome(bool active)
     {
         if (ui?.gemsText == null) return;
+        if (sharedNavigation != null)
+        {
+            ui.gemsText.gameObject.SetActive(false); title?.gameObject.SetActive(false);
+            NexusCompanionUI.Instance?.EmbedInBase(true);
+            var dialogue = ui.GetComponent<WorldDialogueController>(); if (dialogue != null) dialogue.EmbeddedInBase=active;
+            if(ReturnHubUI.Instance!=null)ReturnHubUI.Instance.EmbeddedGoals=active;
+            return;
+        }
         var root = ui.gemsText.GetComponentInParent<Canvas>().transform;
         ui.gemsText.gameObject.SetActive(!active); title?.gameObject.SetActive(!active);
         var header = root.Find("GlobalHeaderPanel"); if (header != null) header.gameObject.SetActive(!active);

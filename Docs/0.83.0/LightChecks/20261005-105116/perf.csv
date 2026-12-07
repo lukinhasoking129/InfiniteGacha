@@ -1,2 +1,0 @@
-"Population","Samples","StepsPerSample","BaselineMathMedianMs","ControllerMedianMs","ControllerP95Ms","WarmAllocatedBytes","Scope"
-"50","300","10","0,0722","0,45694999999999997","0,59402","0","Math/controller only, no Transform, terrain callback, animation, renderer or GPU"

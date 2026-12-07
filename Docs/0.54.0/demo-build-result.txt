@@ -1,6 +1,0 @@
-Succeeded
-Errors: 0
-Warnings: 0
-Bytes: 129099098
-Duration: 00:00:50.5945750
-Executable: C:\Users\Usuario\Documents\Projetos\Unity\Infinite Gacha\InfiniteGacha\Builds\InfiniteGacha-v0.54.0-DEMO-Windows\InfiniteGacha.exe

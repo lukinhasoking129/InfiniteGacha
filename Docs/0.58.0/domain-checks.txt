@@ -1,4 +1,0 @@
-PASS 141
-seed=58001, ticks=1249, seconds=63,44932, living=14, checksum=-1663524182
-seed=58002, ticks=982, seconds=50,09952, living=15, checksum=-1750683182
-seed=58003, ticks=1336, seconds=67,79954, living=15, checksum=2014880390

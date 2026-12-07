@@ -1,0 +1,391 @@
+{
+  "locale": "en",
+  "entries": [
+    {
+      "key": "combat102.pause",
+      "text": "Pause",
+      "needsReview": true
+    },
+    {
+      "key": "combat102.resume",
+      "text": "Resume",
+      "needsReview": true
+    },
+    {
+      "key": "combat102.options",
+      "text": "More",
+      "needsReview": true
+    },
+    {
+      "key": "combat102.allOrders",
+      "text": "All orders",
+      "needsReview": true
+    },
+    {
+      "key": "combat102.attack",
+      "text": "Attack",
+      "needsReview": true
+    },
+    {
+      "key": "combat102.skill",
+      "text": "Skill",
+      "needsReview": true
+    },
+    {
+      "key": "combat102.formations",
+      "text": "Formations",
+      "needsReview": true
+    },
+    {
+      "key": "combat102.locked",
+      "text": "locked",
+      "needsReview": true
+    },
+    {
+      "key": "combat102.currentOrder",
+      "text": "Current order · {order}",
+      "needsReview": true
+    },
+    {
+      "key": "combat102.sent",
+      "text": "Sent · {order}",
+      "needsReview": true
+    },
+    {
+      "key": "combat102.formationSent",
+      "text": "Formation requested",
+      "needsReview": true
+    },
+    {
+      "key": "combat102.sentNotObeyed",
+      "text": "Sent does not mean everyone obeyed.",
+      "needsReview": true
+    },
+    {
+      "key": "combat102.currentFormation",
+      "text": "Current formation · {formation}",
+      "needsReview": true
+    },
+    {
+      "key": "combat102.manual",
+      "text": "Manual",
+      "needsReview": true
+    },
+    {
+      "key": "combat102.auto",
+      "text": "Automatic",
+      "needsReview": true
+    },
+    {
+      "key": "combat102.replay",
+      "text": "Replay",
+      "needsReview": true
+    },
+    {
+      "key": "combat102.paused",
+      "text": "PAUSED",
+      "needsReview": true
+    },
+    {
+      "key": "combat102.controlled",
+      "text": "control",
+      "needsReview": true
+    },
+    {
+      "key": "combat102.camera",
+      "text": "camera",
+      "needsReview": true
+    },
+    {
+      "key": "combat102.controls",
+      "text": "Controlling · {name}",
+      "needsReview": true
+    },
+    {
+      "key": "combat102.aiControls",
+      "text": "AI · {name}",
+      "needsReview": true
+    },
+    {
+      "key": "combat102.useManual",
+      "text": "Control leader",
+      "needsReview": true
+    },
+    {
+      "key": "combat102.useAuto",
+      "text": "Automatic",
+      "needsReview": true
+    },
+    {
+      "key": "combat102.noSkill",
+      "text": "No skill",
+      "needsReview": true
+    },
+    {
+      "key": "combat102.cooldown",
+      "text": "Cooldown · {seconds}s",
+      "needsReview": true
+    },
+    {
+      "key": "combat102.noMana",
+      "text": "Insufficient mana",
+      "needsReview": true
+    },
+    {
+      "key": "combat102.noEnergy",
+      "text": "Insufficient energy",
+      "needsReview": true
+    },
+    {
+      "key": "combat102.skillCost",
+      "text": "Skill · {mana} MP / {energy} EN",
+      "needsReview": true
+    },
+    {
+      "key": "combat102.noTarget",
+      "text": "Target · none\nTap to select",
+      "needsReview": true
+    },
+    {
+      "key": "combat102.target",
+      "text": "Target · {name}\nHP {hp}/{max}",
+      "needsReview": true
+    },
+    {
+      "key": "combat102.dead",
+      "text": "Dead",
+      "needsReview": true
+    },
+    {
+      "key": "combat102.nearDeath",
+      "text": "Near death",
+      "needsReview": true
+    },
+    {
+      "key": "combat102.down",
+      "text": "Down",
+      "needsReview": true
+    },
+    {
+      "key": "combat102.bleeding",
+      "text": "Bleeding",
+      "needsReview": true
+    },
+    {
+      "key": "combat102.refusing",
+      "text": "Refusing",
+      "needsReview": true
+    },
+    {
+      "key": "combat102.injury",
+      "text": "Injury",
+      "needsReview": true
+    },
+    {
+      "key": "combat102.reserve",
+      "text": "Reserve",
+      "needsReview": true
+    },
+    {
+      "key": "combat102.energy",
+      "text": "EN",
+      "needsReview": true
+    },
+    {
+      "key": "combat102.inactive",
+      "text": "Command unavailable in this state.",
+      "needsReview": true
+    },
+    {
+      "key": "combat102.replayBlock",
+      "text": "Replay: recorded commands, inspection allowed.",
+      "needsReview": true
+    },
+    {
+      "key": "combat102.researchBlock",
+      "text": "Requires Tactics Room research.",
+      "needsReview": true
+    },
+    {
+      "key": "combat102.retreatBlock",
+      "text": "This activity does not allow withdrawal.",
+      "needsReview": true
+    },
+    {
+      "key": "combat102.continue",
+      "text": "Continue",
+      "needsReview": true
+    },
+    {
+      "key": "combat102.timeContinues",
+      "text": "Modal inspection: battle continues. Movement and attack are blocked. Pause before a long inspection.",
+      "needsReview": true
+    },
+    {
+      "key": "combat102.participants",
+      "text": "Participants",
+      "needsReview": true
+    },
+    {
+      "key": "combat102.cameraOptions",
+      "text": "Camera",
+      "needsReview": true
+    },
+    {
+      "key": "combat102.targets",
+      "text": "Select target",
+      "needsReview": true
+    },
+    {
+      "key": "combat102.objectiveDetails",
+      "text": "Objective and information",
+      "needsReview": true
+    },
+    {
+      "key": "combat102.customize",
+      "text": "Customize HUD",
+      "needsReview": true
+    },
+    {
+      "key": "combat102.exit",
+      "text": "Exit activity / replay",
+      "needsReview": true
+    },
+    {
+      "key": "combat102.cameraIsNotControl",
+      "text": "Camera focus changes neither leader nor control.",
+      "needsReview": true
+    },
+    {
+      "key": "combat102.cameraMode",
+      "text": "Switch camera",
+      "needsReview": true
+    },
+    {
+      "key": "combat102.rotate",
+      "text": "Rotate camera",
+      "needsReview": true
+    },
+    {
+      "key": "combat102.zoomIn",
+      "text": "Zoom in",
+      "needsReview": true
+    },
+    {
+      "key": "combat102.zoomOut",
+      "text": "Zoom out",
+      "needsReview": true
+    },
+    {
+      "key": "combat102.enemyIdentity",
+      "text": "Show / hide enemy names",
+      "needsReview": true
+    },
+    {
+      "key": "combat102.details",
+      "text": "Show / collapse secondary resources",
+      "needsReview": true
+    },
+    {
+      "key": "combat102.sizeNormal",
+      "text": "Controls · default",
+      "needsReview": true
+    },
+    {
+      "key": "combat102.sizeLarge",
+      "text": "Controls · larger",
+      "needsReview": true
+    },
+    {
+      "key": "combat102.shortcut",
+      "text": "Shortcut {slot}",
+      "needsReview": true
+    },
+    {
+      "key": "combat102.restore",
+      "text": "Restore default HUD",
+      "needsReview": true
+    },
+    {
+      "key": "combat102.unidentified",
+      "text": "Hidden identity",
+      "needsReview": true
+    },
+    {
+      "key": "combat102.leader",
+      "text": "leader",
+      "needsReview": true
+    },
+    {
+      "key": "combat102.ability",
+      "text": "Skill · {name}",
+      "needsReview": true
+    },
+    {
+      "key": "combat102.targetHelp",
+      "text": "Focus attack uses the selected enemy. Protect target follows the official leader protection logic; it does not select an ally.",
+      "needsReview": true
+    },
+    {
+      "key": "combat102.close",
+      "text": "Close",
+      "needsReview": true
+    }
+    ,{"key":"combat102.source.Advance","text":"Advance","needsReview":true}
+    ,{"key":"combat102.source.Focus","text":"Focus attack","needsReview":true}
+    ,{"key":"combat102.source.Protect","text":"Protect target","needsReview":true}
+    ,{"key":"combat102.source.Retreat","text":"Withdraw","needsReview":true}
+    ,{"key":"combat102.source.DefendPosition","text":"Defend position","needsReview":true}
+    ,{"key":"combat102.source.SplitTeams","text":"Split teams","needsReview":true}
+    ,{"key":"combat102.source.UseSkills","text":"Use skills","needsReview":true}
+    ,{"key":"combat102.source.PrioritizeSurvival","text":"Prioritize survival","needsReview":true}
+    ,{"key":"combat102.source.Line","text":"Line","needsReview":true}
+    ,{"key":"combat102.source.Wedge","text":"Wedge","needsReview":true}
+    ,{"key":"combat102.source.Defensive","text":"Defensive","needsReview":true}
+    ,{"key":"combat102.source.Split","text":"Split","needsReview":true}
+    ,{"key":"combat102.objective.Elimination","text":"Elimination","needsReview":true}
+    ,{"key":"combat102.objective.Survival","text":"Survival","needsReview":true}
+    ,{"key":"combat102.objective.Defense","text":"Defense","needsReview":true}
+    ,{"key":"combat102.objective.Reconnaissance","text":"Reconnaissance","needsReview":true}
+    ,{"key":"combat102.objective.Escort","text":"Escort","needsReview":true}
+    ,{"key":"combat102.objective.Simultaneous","text":"Simultaneous objectives","needsReview":true}
+    ,{"key":"combat102.objective.Escape","text":"Escape","needsReview":true}
+    ,{"key":"combat102.objective.Rescue","text":"Rescue","needsReview":true}
+    ,{"key":"combat102.objective.CapturePosition","text":"Capture position","needsReview":true}
+    ,{"key":"combat102.objective.ProtectStructure","text":"Protect structure","needsReview":true}
+    ,{"key":"combat102.objective.DestroyTarget","text":"Destroy target","needsReview":true}
+    ,{"key":"combat102.objective.SplitOperation","text":"Split operation","needsReview":true}
+    ,{"key":"combat102.objective.Boss","text":"Milestone boss","needsReview":true}
+    ,{"key":"combat102.objective.Narrative","text":"Narrative mission","needsReview":true}
+    ,{"key":"combat102.objective.Gathering","text":"Gathering and extraction","needsReview":true}
+    ,{"key":"combat102.objectiveHeader","text":"Objective","needsReview":true}
+    ,{"key":"combat102.threats","text":"threats","needsReview":true}
+    ,{"key":"combat102.integrity","text":"integrity","needsReview":true}
+    ,{"key":"combat102.cargoPortal","text":"loads at portal","needsReview":true}
+    ,{"key":"combat102.awaitReading","text":"awaiting information","needsReview":true}
+    ,{"key":"combat102.order.Advance","text":"Advance","needsReview":true}
+    ,{"key":"combat102.order.Focus","text":"Focus attack","needsReview":true}
+    ,{"key":"combat102.order.Protect","text":"Protect target","needsReview":true}
+    ,{"key":"combat102.order.Retreat","text":"Retreat","needsReview":true}
+    ,{"key":"combat102.order.DefendPosition","text":"Hold position","needsReview":true}
+    ,{"key":"combat102.order.SplitTeams","text":"Split teams","needsReview":true}
+    ,{"key":"combat102.order.UseSkills","text":"Use skills","needsReview":true}
+    ,{"key":"combat102.order.PrioritizeSurvival","text":"Prioritize survival","needsReview":true}
+    ,{"key":"combat102.combatDetails","text":"More details","needsReview":true}
+    ,{"key":"combat102.quickReadOnly","text":"Quick inspection: combat continues. More details blocks input while open.","needsReview":true}
+    ,{"key":"combat102.endVictory","text":"Victory","needsReview":true}
+    ,{"key":"combat102.endDefeat","text":"Defeat","needsReview":true}
+    ,{"key":"combat102.endRetreated","text":"Retreated","needsReview":true}
+    ,{"key":"combat102.endHint","text":"Finish returning to review recorded rewards and changes.","needsReview":true}
+    ,{"key":"combat102.endReplayHint","text":"Playback ended. Replays do not grant rewards.","needsReview":true}
+    ,{"key":"combat102.endContinue","text":"Finish and view report","needsReview":true}
+    ,{"key":"combat102.endReplay","text":"End replay","needsReview":true}
+    ,{"key":"combat102.participantsChanged","text":"Participant changes","needsReview":true}
+    ,{"key":"combat102.developmentChanges","text":"Development","needsReview":true}
+    ,{"key":"combat102.conditionChanges","text":"Conditions and losses","needsReview":true}
+    ,{"key":"combat102.recordedChanges","text":"Changes recorded in this mission","needsReview":true}
+    ,{"key":"combat102.heroDetailsShort","text":"View current profile","needsReview":true}
+    ,{"key":"combat102.showSkillDescriptions","text":"Show skill descriptions","needsReview":true}
+    ,{"key":"combat102.hideSkillDescriptions","text":"Collapse descriptions","needsReview":true}
+  ]
+}

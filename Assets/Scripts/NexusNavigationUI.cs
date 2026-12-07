@@ -47,20 +47,7 @@ public sealed partial class NexusNavigationUI : MonoBehaviour
         title.resizeTextMinSize = 14;
         title.resizeTextMaxSize = 25;
 
-        RectTransform navigation = Rect("NexusTabs", canvas.transform, 0.055f, 0.815f, 0.945f, 0.88f);
-        navigationRoot = navigation.gameObject;
-        Image navigationPlate = navigation.gameObject.AddComponent<Image>();
-        navigationPlate.color = new Color(0.012f, 0.025f, 0.060f, 0.88f);
-        AnimeUiPolish.AddVisibleFrame(navigation, new Color(0.28f, 0.78f, 1f, 0.68f));
-        tabs[0] = Button(navigation, "TabAltar", GameText.Get("nav.summon"), 0, 0, 0.13f, 1, () => Show(NexusPage.Altar));
-        tabs[1] = Button(navigation, "TabHeroes", GameText.Get("nav.heroes"), 0.14f, 0, 0.27f, 1, () => Show(NexusPage.Heroes));
-        tabs[2] = Button(navigation, "TabEquipment", GameText.Get("nav.items"), 0.28f, 0, 0.41f, 1, () => Show(NexusPage.Equipment));
-        tabs[3] = Button(navigation, "TabParty", GameText.Get("nav.party"), 0.432f, 0, 0.564f, 1, () => Show(NexusPage.Party));
-        tabs[3].gameObject.SetActive(false);
-        tabs[4] = Button(navigation, "TabNexus", GameText.Get("nav.base"), 0.42f, 0, 0.55f, 1, () => Show(NexusPage.Nexus));
-        tabs[7] = Button(navigation, "TabCombatShop", GameText.Get("nav.shop"), 0.56f, 0, 0.69f, 1, () => Show(NexusPage.CombatShop));
-        tabs[5] = Button(navigation, "TabPreparation", GameText.Get("nav.prepare"), 0.70f, 0, 0.83f, 1, () => Show(NexusPage.Preparation));
-        tabs[6] = Button(navigation, "TabMission", GameText.Get("nav.tower"), 0.84f, 0, 1, 1, () => Show(NexusPage.Mission));
+        InitializeSharedNavigation(canvas);
         BuildHeroes(canvas.transform);
         BuildEquipmentInventory(canvas.transform);
         BuildParty(canvas.transform);
@@ -87,7 +74,19 @@ public sealed partial class NexusNavigationUI : MonoBehaviour
     public void Show(NexusPage destination)
     {
         if (ui == null) return;
+        if (ui.SummonPresentationBusy) return;
         if (!RequireTutorialPage(destination)) return;
+        if (hasShownPage && destination == CurrentPage && !ReturnDockOccluded)
+        {
+            // Internal expedition routing refreshes room/route choices after combat.
+            // Clicking the current dock destination is filtered in the shared view.
+            if (destination == NexusPage.Mission) RefreshMission();
+            RefreshSharedNavigation(); return;
+        }
+        hasShownPage = true;
+        sharedNavigation?.CloseModal();
+        if (CurrentPage == NexusPage.Party || CurrentPage == NexusPage.Preparation) SetBaseHudChrome(false);
+        RememberTeamOrigin(destination);
         HideResourceCapacity();
         HideDemandDetails();
         HidePreparationSuggestion();
@@ -103,7 +102,7 @@ public sealed partial class NexusNavigationUI : MonoBehaviour
         HideResearchUI();
         HideCombatShop();
         CurrentPage = destination;
-        if (navigationRoot != null) navigationRoot.SetActive(destination != NexusPage.Nexus);
+        if (navigationRoot != null) navigationRoot.SetActive(true);
         ui.SetAltarVisible(destination == NexusPage.Altar);
         heroesPanel.SetActive(destination == NexusPage.Heroes);
         equipmentInventoryPanel.SetActive(destination == NexusPage.Equipment);
@@ -113,7 +112,7 @@ public sealed partial class NexusNavigationUI : MonoBehaviour
         preparationPanel.SetActive(destination == NexusPage.Preparation);
         missionPanel.SetActive(destination == NexusPage.Mission);
         combatShopPanel.SetActive(destination == NexusPage.CombatShop);
-        string domainName = GameText.LocalizeLiteral(NexusNamingRules.DisplayName(GameSaveService.Current));
+        string domainName = NexusHudProjection.Identity(GameSaveService.Current);
         string titleKey = TitleKey(destination);
         title.text = GameText.Get(titleKey, GameText.Arg("world", domainName));
         UpdateTabs();
@@ -125,6 +124,10 @@ public sealed partial class NexusNavigationUI : MonoBehaviour
         if (destination == NexusPage.Preparation) RefreshPreparation();
         if (destination == NexusPage.Mission) RefreshMission();
         if (destination == NexusPage.CombatShop) RefreshCombatShop();
+        if (destination == NexusPage.Party) teamsView?.Enter();
+        if (destination == NexusPage.Preparation) preparationView?.Enter();
+        if (destination == NexusPage.Party || destination == NexusPage.Preparation) SetBaseHudChrome(true);
+        RefreshSharedNavigation();
     }
 
     static string TitleKey(NexusPage destination) => destination == NexusPage.Altar ? "nav.title.summon"
@@ -143,7 +146,7 @@ public sealed partial class NexusNavigationUI : MonoBehaviour
         for (int i = 0; i < tabs.Length; i++)
             if (tabs[i] != null) tabs[i].GetComponentInChildren<Text>().text = GameText.Get(keys[i]);
         title.text = GameText.Get(TitleKey(CurrentPage),
-            GameText.Arg("world", GameText.LocalizeLiteral(NexusNamingRules.DisplayName(GameSaveService.Current))));
+            GameText.Arg("world", NexusHudProjection.Identity(GameSaveService.Current)));
         UpdateTabs();
         if (CurrentPage == NexusPage.Heroes) RefreshHeroes();
         if (CurrentPage == NexusPage.Party) RefreshParty();
@@ -197,6 +200,7 @@ public sealed partial class NexusNavigationUI : MonoBehaviour
 
     void BuildParty(Transform canvas)
     {
+        if (BuildModernTeamPage(canvas, false)) return;
         RectTransform panel = Panel("PartyFormation", canvas);
         partyPanel = panel.gameObject;
         partyTeamHeading = Label(panel, "Heading", "SUA EQUIPE", 0.03f, 0.89f, 0.63f, 0.97f, 20);
@@ -321,6 +325,7 @@ public sealed partial class NexusNavigationUI : MonoBehaviour
 
     void RefreshParty()
     {
+        if (teamsView != null) { teamsView.RefreshData(); return; }
         ClearRows(partyRows);
         int activeTeam = party.ActiveTeamIndex;
         PartyPresetState activePreset = GameSaveService.Current.partyPresets[activeTeam];
@@ -396,7 +401,7 @@ public sealed partial class NexusNavigationUI : MonoBehaviour
     void ShowLeaderSuggestion()
     {
         string suggestion = HeroRelationshipRules.LeaderSuggestion(GameSaveService.Current, party.ActiveTeamIndex);
-        if (CurrentPage == NexusPage.Preparation || CurrentPage == NexusPage.Heroes) ShowPreparationSuggestion(suggestion);
+        if (CurrentPage == NexusPage.Preparation || CurrentPage == NexusPage.Heroes || teamsView != null) ShowPreparationSuggestion(suggestion);
         else partyMessage.text = suggestion;
     }
 
@@ -406,14 +411,14 @@ public sealed partial class NexusNavigationUI : MonoBehaviour
         {
             duelFirstHeroId = heroId;
             HeroInstance hero = GameSaveService.Current.heroes.Find(value => value != null && value.instanceId == heroId);
-            partyMessage.text = (hero == null ? "Herói" : hero.displayName) + " desafia alguém. Clique em DUELO no oponente.";
+            SetTeamPageStatus((hero == null ? "Herói" : hero.displayName) + " desafia alguém. Clique em DUELO no oponente.");
             return;
         }
         string message;
         bool changed = HeroRelationshipRules.TryDuel(GameSaveService.Current, duelFirstHeroId, heroId, duelSynthesisStake, out message);
         duelFirstHeroId = null;
         if (changed) { GameSaveService.Save(); ui.inventory.NotifyProgressChanged(); }
-        partyMessage.text = message; RefreshParty();
+        SetTeamPageStatus(message); RefreshParty();
     }
 
     void SwitchPartyTeam(int index)
@@ -431,7 +436,7 @@ public sealed partial class NexusNavigationUI : MonoBehaviour
         party.Toggle(instanceId, out message);
         if (rosterMessage != null) rosterMessage.text = message;
         heroCollection?.SetMessage(message);
-        partyMessage.text = message;
+        if (partyMessage != null) partyMessage.text = message;
     }
 
     void ToggleFavorite(string instanceId)
@@ -469,11 +474,7 @@ public sealed partial class NexusNavigationUI : MonoBehaviour
 
     void UpdateTabs()
     {
-        tabs[3].GetComponentInChildren<Text>().text = GameText.Get("nav.party") + "  " + party.Count + "/5";
-        int selectedTab = CurrentPage == NexusPage.Party ? 5 : CurrentPage == NexusPage.CombatShop ? 7 : (int)CurrentPage;
-        for (int i = 0; i < tabs.Length; i++)
-            tabs[i].GetComponent<Image>().color = i == selectedTab
-                ? new Color(0.11f, 0.38f, 0.49f, 1) : new Color(0.06f, 0.13f, 0.20f, 1);
+        sharedNavigation?.SetPage(CurrentPage);
         RefreshTutorialIndicators();
         ui.UpdateResultsStatus();
     }

@@ -1,4 +1,449 @@
-# Pick Me Up Infinite Gacha — v0.97.1
+# Pick Me Up Infinite Gacha — fontes v0.123.0
+
+Modelos fornecidos pelo dono removidos para reconstrução: 24 armas/escudo,
+16 props, sete criaturas/montarias e nove peças de heróis, com fontes/derivados.
+Vínculos v1212 retirados; caminhos legados preservados. Conceitos, Downloads,
+checkpoints e históricos Git preservados. Nenhum Doc histórico recuperado.
+[Escopo, evidências e cinco passos](Docs/0.123.0/CHECKLIST.md).
+Validação de arquivos/referências concluída; compilação/Unity/build e retorno
+visual em execução pendentes por margem de memória/ausência de Library.
+
+## Entrega anterior — v0.121.1
+
+Contrato de corpos aprovados, materiais compartilhados por peça/submesh e
+armadura visual pela família oficialmente equipada integrado ao sistema existente.
+Catálogos novos vazios por padrão: nenhum corpo/roupa novo ativado na campanha,
+nenhum sorteio, retrato salvo, regra ou formato46 alterado. Autorização limitada
+a três scripts gráficos, demais caminhos protegidos preservados.
+[Estado, provas e cinco passos](Docs/0.121.1/REVIEW.md),
+[checklist](Docs/0.121.1/CHECKLIST.md). Calça candidata no kit42 somente em Editor;
+não representa correção/admissão do corpo feminino Meshy70 ou do pacote completo.
+Build e suíte histórica completa continuam pendentes, sem recuperar Docs apagados.
+
+## Entrega anterior — v0.120.1 (GAME-FEEL04; parcial)
+
+Em preparação, sem substituir modelos no jogo: [heróis0.121.0](Docs/0.121.0/REVIEW.md).
+Revisão feminina em pose e primeira transferência experimental executadas após
+liberação de memória: deformação/encaixe ainda reprovados para admissão.
+[Provas nativas e limitações](Docs/0.121.0/RIG_FEMININA.md). Colants são a base;
+nenhum modelo novo foi ativado na campanha.
+
+Refinamento de vida/dano: correção visual de MP/energia zero, números locais e
+estáveis, semântica dos eventos, estados do grupo, HP do alvo e resposta local dos
+comandos oficiais. Sem novas regras, agrupamento, animações ou formato de save.
+Resultados e limites: [relatório](Docs/0.120.1/REVIEW.md),
+[checklist](Docs/0.120.1/CHECKLIST.md). A pedido do dono, entrega parcial após
+interrupção pela guarda; último ajuste espacial e vídeo atualizado pendentes.
+Nenhum Doc histórico removido deve ser recuperado para liberar testes/build.
+
+## Entrega anterior — v0.120.0
+
+HP oficial imediato, faixa hachurada de perda recente, números contextuais com
+prioridade/espaço protegido e retorno de comandos somente após aceitação oficial.
+Sem dano residual novo, agrupamento de golpes ou alteração do formato46/regras/RNG.
+Evidência nova e limites: [Docs/0.120.0/REVIEW.md](Docs/0.120.0/REVIEW.md),
+[checklist](Docs/0.120.0/CHECKLIST.md). Não recuperar Docs históricos apagados.
+Build/suíte histórica completa e aparelhos continuam separados da validação local.
+
+## Entrega anterior — v0.119.0
+
+Impactos visíveis/contextuais, release pós-pose sem fase inferida, cooldown por
+contato/emissor/papel, UI sem duck indevido e216variantes sintéticas por família.
+4.125 verificações atuais+505núcleo; A/B720pLow com mesma fita lógica e saída
+real do mixer. Sem alterar save46/regras/RNG, originais ou caminhos protegidos.
+Fase/rig/foley final, escuta humana, validação integral/build e dispositivos
+continuam pendentes. Não restaurar Docs históricos apagados. Estado e cinco passos:
+[Docs/0.119.0/REVIEW.md](Docs/0.119.0/REVIEW.md),
+[CHECKLIST](Docs/0.119.0/CHECKLIST.md). Não é certificação AAA.
+
+## Entrega anterior — v0.118.0 (GAME-FEEL 03; aceite parcial)
+
+Áudio consolidado por contato, assinatura por família, crítico sem outro impacto
+completo, pool/reserva de informação, variação privada e mix com recuperação.
+3.118 checks atuais +505 núcleo, replay ON/OFF nos andares1/2/5/20, lifecycle
+PlayMode e captura nativa do mixer aprovados no escopo declarado. Vídeo24s/720p
+com RMS equivalente em Docs/0.118.0/Video-final-20261021-audio.
+O catálogo continua SINTÉTICO/PROVISÓRIO; foley, voz, queda com contato e aceite
+auditivo humano permanecem parciais/pendentes. Build/goldens bloqueados por
+dependências históricas removidas, sem recuperação. Relatório e cinco passos:
+[Docs/0.118.0/REVIEW.md](Docs/0.118.0/REVIEW.md).
+
+## Entrega anterior — v0.117.0 (GAME-FEEL 02; aceite parcial)
+
+Trajetórias curtas seguem a malha realmente equipada após pose/IK. Maça/estocada,
+clarão da pistola, virote alinhado e foco de cajado usam políticas próprias, sem
+animações novas, edição de rig ou regra. Nativo4185 novos+505 núcleo aprovados;
+save46/replay ON/OFF e preservação atual2584 hashes conferidos. MP4 real21,6s/720p
+com quatro armas, antes/depois e distância padrão, em Docs/0.117.0/Video-four-20261021-172845.
+Pistola/cajado candidatos interrompidos pela guarda, sem aceite visual integral;
+ergonomia/API de fase/referências artísticas e validação integral ainda parciais.
+Build/goldens dependem de Docs removidos que NÃO serão recuperados. Evidências,
+limites e cinco passos em [Docs/0.117.0/REVIEW.md](Docs/0.117.0/REVIEW.md) e
+[CHECKLIST.md](Docs/0.117.0/CHECKLIST.md). Não é declaração de acabamento AAA.
+
+## Entrega anterior — v0.116.0 (GAME-FEEL 01; aceite parcial)
+
+Impactos por família visual, contato localizado, dano zero neutro, parada
+excepcional limitada e câmera sem auto-aim. Sem alteração de regras/save46/RNG.
+228 checks novos de domínio e362 na captura PlayMode aprovados; vídeo real12s
+em Docs/0.116.0/Video-20261021-144500. Save/mobile adicional interrompido pela
+guarda antes da execução. Build/goldens/suíte completa pendentes: não recuperar
+Docs antigos removidos. Escopo, referências e limitações no CHECKLIST.md,
+DIAGNOSTICO.md e REVIEW.md de Docs/0.116.0. Não é aceite artístico integral.
+
+## Entrega anterior — v0.115.1 (orientação corrigida; validação parcial)
+
+Escudo com face decorada para fora; fio inferior em Katana/Wakizashi/Dao/Nodachi/
+Cimitarra na mão principal. Encaixe espelhado da secundária respeitado. Sem
+trocar ponta/pomo, alterar rig/clips, fontes, materiais, regras, RNG ou save46.
+Comparação real e limites em Docs/0.115.1/REVIEW.md; estado no CHECKLIST.md.
+Domínio específico 11.948, 110 capturas 720p, famílias 58, domínio geral 505,
+golden/economia e save anterior aprovados; auditoria final 1.295 hashes iguais.
+Histórica sem GPU consolidada: 130 PASS/17 FAIL em 147 métodos, não suíte integral
+verde. 4K interrompido em 83% de commit; aspectos/build/smoke pendentes. Testes
+encerrados a pedido do dono em 21/10. Guard herdado/dedos continuam parciais.
+
+## Entrega anterior — v0.115.0 (dez armas específicas; aceite parcial)
+
+Escudo, katana, wakizashi, pistola, jian, dao, nodachi, rapieira, cimitarra e
+falcata com modelos exatos nos tipos existentes. Três LODs/PBR2K e registros
+independentes compartilhados sob demanda. Sem novas regras/animações ou save.
+Domínio508, save anterior e111capturas Unity aprovados, até4K em casos descritos.
+Golden/economia57551 e domínio geral505 PASS. Auditoria posterior1070 hashes
+iguais, incluindo dois saves pessoais e áreas protegidas inventariadas.
+Build Windows0erros/0avisos e smoke do executável PASS. Consolidação186/187:
+165PASS/20FAIL/um corte de memória no HUD V102, toque HUD equivalente pendente.
+Não é suíte única toda verde.6412 relatórios presentes restaurados; retomada
+reutiliza cópias por hash. Disco temporário8→6GiB autorizado pelo dono, memória
+intacta; smoke/reteste usam10GiB. V1041 reteste58PASS cobre o novo escudo.
+Guard do escudo, apoio da pistola e pose da nodachi ainda parciais; dois cabos
+originais da nodachi preservados. Evidências/limites em Docs/0.115.0/RELATORIO.md,
+REVIEW.md, CHECKLIST.md e REGRESSAO.md; cinco passos em COMO_TESTAR.md.
+
+## Entrega anterior — v0.114.0 (oito modelos integrados; aceite global parcial)
+
+Besta, maça, varinha, chakram e grimório com modelos por tipo exato; árvore e
+plantas aquáticas no Pântano; parede/poste urbano nos cenários existentes.
+Três LODs, materiais compartilhados e originais preservados. Domínio242,
+galeria1831 e arenas50+50+27+27 aprovados, com capturas até4K.
+Build Windows0erros/0avisos e smoke isolado aprovados. Economia57.551/golden
+e save anterior passaram; auditoria final824 hashes iguais, saves incluídos.
+Mãos Staff/Thrown ainda exigem acabamento;
+não foram criados recarga/páginas/ataques novos, luz ou bioma Interior.
+Consolidação de181 entradas:161PASS/20FAIL, não uma rodada integral verde.
+Falhas históricas/entradas antigas ausentes e interrupções discriminadas;
+restauração da primeira interrupção abrupta não integralmente certificada.
+Evidências/limites: Docs/0.114.0/RELATORIO.md, REVIEW.md, CHECKLIST.md e
+REGRESSAO.md. Guia de cinco passos: Docs/0.114.0/COMO_TESTAR.md.
+
+## Entrega anterior — v0.113.0 (goblin integrado; aceite global parcial)
+
+Integra os seis movimentos aprovados do goblin desmontado com espada padrão,
+preservando malhas/materiais V106, saves/formato 46 e simulação. Demais criaturas,
+armas e montarias continuam no caminho provisório. Domínio específico: 3420 PASS;
+galeria, arena e leitura real de fixture anterior em store isolado aprovadas.
+Vídeo final: Docs/0.113.0/Video-r04/Goblin-integrado-Unity.mp4.
+Build Windows: 0 erros/0 avisos; smoke do executável aprovado. Regressão completa:
+170/170 entradas executadas, 153 PASS/17 FAIL (15 já reprovadas antes, duas com
+baselines agora ausentes). Não é aprovação integral. Auditoria: 666 hashes iguais,
+incluindo dois saves pessoais. LOD2 conserva fragmentação preexistente.
+Estado/evidências: Docs/0.113.0/CHECKLIST.md e RELATORIO.md; cinco passos:
+COMO_TESTAR.md nessa pasta; RELEASE_NOTES-v0.113.0.md.
+
+## Entrega anterior — v0.111.1 (REMAKE12 refinado; validação parcial)
+
+Ficha de equipamentos refinada: identidade mais clara, painel opaco, números
+alinhados, comparação com dois itens identificados, custos junto do estoque e
+confirmação fixa. Modelo3D ampliado sob demanda, faixa própria no toque e opções
+compactas. Domínio334+38 e rodada visual2900 PASS; golden e economia57.551 PASS.
+Execução interrompida:69/169 resultados gerais (60 PASS/9 FAIL); build/smoke0.111.1
+pendentes, sem runner Unity ativo. Auditoria final726 hashes iguais, saves incluídos.
+Restauração dos relatórios antigos não certificada após a interrupção; backups
+continuam disponíveis. Estado detalhado em Docs/0.111.1/INTERRUPCAO.md.
+Saves pessoais não são usados nos testes. Evidências e limites:
+Docs/0.111.1/CHECKLIST.md, REVIEW.md, METRICAS.md e COMO_TESTAR.md;
+RELEASE_NOTES-v0.111.1.md. Não é certificação de aparelhos ou do projeto inteiro.
+
+## Entrega anterior — v0.111.0 (REMAKE12 integrado; aceite global parcial)
+
+Ficha compartilhada de equipamentos com seções diretas, comparação contextual,
+condição, revisão antes de gastar e modelo3D sob demanda. Sem alteração de
+regras, economia, RNG ou formato46. Domínio final334, visual final2484 e
+integração real191 PASS. Build Windows0 erros/0 avisos e smoke isolado do
+executável aprovados. Golden/replays e economia57.551 passaram novamente.
+Consolidação da série histórica e retestes:169 métodos com resultado,
+154 PASS/15 FAIL; não é reexecução integral após toda edição final nem
+aprovação integral do projeto. Interrupções anteriores por disco/memória
+preservadas; retomada somente após o dono liberar recursos, sem elevar guardas.
+Auditoria final726 hashes, incluindo dois saves pessoais, iguais.
+Evidências e limites em Docs/0.111.0/CHECKLIST.md; cinco passos em
+Docs/0.111.0/COMO_TESTAR.md; galeria Docs/0.111.0/REVIEW.md;
+RELEASE_NOTES-v0.111.0.md. Abertura mais cara no
+benchmark isolado, conforme METRICAS.md. EN e aparelhos exigem revisão própria.
+
+## Entrega anterior — v0.110.0 (assets integrados; regressão/build parciais)
+
+v0.110.0 integra modelos próprios Meshy de espada curta, espada longa, mosquete
+e pilar de Ruínas. Assets anteriores preservados; visual por tipo também vale
+para equipamentos existentes, sem recapturar retratos. Três LODs e PBR2K,
+meshes/materiais compartilhados, nenhum collider/câmera/rig por peça.
+Testes específicos: domínio145, apresentação1.101 e arena52 PASS. Mosquete
+reutiliza a pose Crossbow já existente, sem novo clip de recarga. Domínio505,
+golden e economia57.551 PASS.109/166 métodos com evidência atual:99 PASS,
+8 falhas e2 interrupções;57 não executados. Build interrompido pela guarda,
+sem executável0.110 aprovado; não há aprovação integral. Checklist, evidências e
+cinco passos em Docs/0.110.0; notas RELEASE_NOTES-v0.110.0.md. Save46 preservado;
+960 arquivos anteriores e dois saves pessoais iguais na auditoria final.
+
+## Entrega anterior — v0.109.0 (regressão parcial)
+
+v0.109.0 adiciona rosto rígido por socket e catálogos de roupas externas.
+Rosto com 43 verificações de domínio e 1.227 de PlayMode na etapa específica,
+com vídeo de 21 s; os módulos antigos permanecem. Reteste final de rosto pendente.
+Pipeline automático do dono executado em camisa sem pesos no Blender 4.4.3;
+importação/exportação LINEAR corrigida e aceita pelo gate original do Unity.
+Catálogos 153/movimento 933/cena 22 PASS; vídeo de 21 s com paleta correta.
+Build Windows: 0 erros/0 avisos. Série geral: 155/163 métodos cobertos,
+137 PASS, 15 falhas e três interrupções de memória; oito não alcançados.
+Smoke do executável e aprovação integral pendentes. Veja REGRESSAO.md/VALIDACAO.md.
+Estado: Docs/0.109.0/CHECKLIST.md; guia: Docs/Art/PIPELINE_ROUPA.md;
+notas: RELEASE_NOTES-v0.109.0.md. Save 46 e geração padrão preservados;
+dois saves pessoais intactos na auditoria final.
+
+## Entrega anterior — v0.108.0 (validação parcial da regressão geral)
+
+v0.108.0 permite cabelo rígido via socket e peças skinned externas com os ossos
+do Model principal. Dez cabelos e módulos legados preservados, RNG/perfis
+padrão e save46 sem alteração. Exemplos locais: topete e duas camisas;
+nenhum FBX mestre alterado. Transferência de pesos de peças novas ainda é
+trabalho manual do artista no rig correto. Cena de demonstração isolada:
+Assets/Scenes/ModularAttachmentsV108.unity. Hair59/867, attach344/887 e demo12 PASS.
+Build Windows0erros/0avisos e smoke do executável PASS.906arquivos comparados:
+902inalterados/4mudanças autorizadas; dois saves pessoais intactos. Regressão:
+157/157métodos executados, mais subset final;158métodos consolidados,
+143PASS/15FAIL. Treze falhas com evidências anteriores, duas sem baseline
+equivalente; sem aprovação integral. Ver REGRESSAO.md nesta versão.
+Checklist/importação: Docs/Art/ModularAttachments-v108.md. Evidências e cinco
+passos: Docs/0.108.0. Release: RELEASE_NOTES-v0.108.0.md.
+
+## Entrega anterior — v0.107.0 (validação parcial)
+
+v0.107.0 integra oito modelos do dono: montaria de lobo, árvore/tronco de
+Floresta, grama/pedras de Planície e cristal/carrinho/torre de Minas. PBR2K,
+três LODs e rig de51ossos do lobo preservado. Minas diárias usa os novos props;
+colisões, coleta, montarias, regras e save46 permanecem iguais. Marcha/pose
+provisórias, sem clips completos ou certificação móvel.
+
+Domínio final288checks e PlayMode104checks passaram;29capturas reais em
+Docs/0.107.0/Captures/20261013-174605. Consolidação da suíte registrada153métodos:
+123 PASS/12 FAIL históricos/1interrompido/17pendentes. Gráfico antigo parou em81%
+pela guarda80%; restante gráfico/build Windows pendentes, sem aprovação integral.
+Compilação do Editor e gerenciada passaram.688arquivos e dois saves pessoais
+inalterados; bundleVersion e UI0.107.0. Save46 sem migração necessária.
+Revisão: Docs/0.107.0/REVIEW.md. Estado: CHECKLIST.md/VALIDACAO.md nessa pasta;
+RELEASE_NOTES-v0.107.0.md e instruções em cinco passos em TESTAR.md.
+O dono apagou Docs antigos pessoalmente para liberar espaço. Apenas11entradas
+pequenas de testes foram recuperadas do backup; nenhum golden recalculado.
+Nenhum arquivo excluído pelo agente, aplicativo do dono encerrado ou guarda elevada.
+
+## Entrega anterior — v0.106.0 (validação parcial)
+
+v0.106.0 integra seis visuais Meshy do dono: goblin, lobisomem, louva-a-deus,
+besouro, ogro e cavalo, com PBR2K, rigs e três LODs. Tipos incompatíveis mantêm
+fallback; não cria espécies, equipamentos ou montarias. A fonte tem somente
+pose de referência, não clips completos; movimentação/grips são provisórios.
+Pacotes/cópias/importação nativa verificados; domínio179, GPU113,43 capturas e
+economia/golden57.551 aprovados. Build Windows0 erros/0 avisos. Suíte registrada
+151 métodos:136 PASS/15 FAIL; subset final4/4 após ajuste da palma. Saves e510
+arquivos anteriores inventariados intactos. Não há aprovação integral do projeto.
+Estado: Docs/0.106.0/CHECKLIST.md, REVIEW.html e RELEASE_NOTES-v0.106.0.md.
+Nada foi excluído; sem chamada paga, arte protegida editada ou save46 alterado.
+
+## Entrega anterior — v0.105.0 (validação parcial)
+
+v0.105.0 corrige iluminação/renderização no URP14 existente: profiles persistidos,
+HDR/MSAA, sombras, ambient/névoa/reflexos por câmera, arena responsiva, previews
+e ciclo de recursos. Gameplay e formato46 preservados. Sem exclusão de arquivos;
+compressão lossless de Docs/Builds/Logs e LZ4HC no player novo. Build0 erros/0 avisos;
+domínio225, PlayMode50, integração28 e smoke isolado do player aprovados. Suíte
+registrada134 PASS/15 FAIL; não há aprovação integral. Estado verificável em
+Docs/0.105.0/CHECKLIST.md, VALIDACAO.md e RELEASE_NOTES-v0.105.0.md. Locais opcionais
+para descarte manual em Docs/0.105.0/ARMAZENAMENTO.md; nada foi excluído pelo agente.
+
+## Entrega anterior — v0.104.1 (validação parcial)
+
+v0.104.1 amplia os seis modelos Meshy para43 tipos das famílias oficiais
+compatíveis, com escala por variante e empunhadura preservada, inclusive em
+equipamentos antigos. Os14 tipos sem representante compatível conservam o
+visual anterior. Domínio710 e PlayMode55 aprovados; cinco capturas finais,
+compilação C# sem erros/avisos, save pessoal e474 arquivos inventariados intactos.
+Suíte completa e novo build não executados, conforme o pedido de validação
+reduzida. Modelos individuais das variantes continuam provisórios.
+Evidências e cinco passos em Docs/0.104.1; RELEASE_NOTES-v0.104.1.md.
+
+## Entrega anterior — v0.104.0
+
+v0.104.0 integra seis armas Meshy fornecidas/autorizadas pelo dono: espada,
+adaga, machado, lança, martelo e cajado, com PBR 2K e três LODs. Adaptador de
+apresentação, sem mudar regras ou formato 46. Domínio 377, PlayMode gráfico
+142, regressão Gacha 505, economia 57.551 e golden/replays aprovados. Build final
+Windows 0 erros/0 avisos. Regressão headless 118 PASS/10 FAIL em 128 métodos;
+nove falhas antigas e uma preservação de metadados de importação. Smoke parcial:
+Base/três arenas/retorno renderizados; trecho legado de invocação x10 falhou.
+Save pessoal inalterado; baseline gráfico pós-importação estável.
+Evidências e limites: `Docs/0.104.0/CHECKLIST.md`, `VALIDACAO.md`, comparação e
+cinco passos. Notas: `RELEASE_NOTES-v0.104.0.md`. Não certifica Android/iOS.
+
+## Entrega anterior — v0.103.1
+
+v0.103.1 troca somente as texturas do pinheiro pelo ZIP novo do dono:
+cor, normal e acabamento PBR2K, mantendo malhas, UVs, LODs e demais assets.
+Mapas anteriores e save pessoal preservados. Sem chamada paga ou pacote UPM.
+Build Windows0 erros/0 avisos; domínio específico140 verificações, integração
+anterior261, PlayMode gráfico/headless23 cada, golden/replays e economia
+aprovados. Suíte completa não repetida por orçamento de disco; dispositivos
+móveis não certificados. Evidências: `Docs/0.103.1/VALIDACAO.md`, checklist e
+cinco passos em `Docs/0.103.1`. Notas: `RELEASE_NOTES-v0.103.1.md`.
+
+## Entrega anterior — v0.103.0
+
+v0.103.0 integra os cinco modelos Meshy fornecidos pelo dono no Nexus:
+duas árvores, pedras, muralha e poço decorativo, com texturas2K e LODs.
+Sem construção/produção nova, collider, mudança de NavMesh ou formato46.
+Estado dos testes: `Docs/0.103.0/CHECKLIST.md`; notas:
+`RELEASE_NOTES-v0.103.0.md`. game-dev instalado localmente não é dependência
+do jogo. Validação Windows não certifica Android/iOS.
+Build Windows: 0 erros/0 avisos. Suíte de 140 métodos: 128 PASS/12 FAIL, mesmas
+falhas da 0.102.1; sem aprovação integral. Domínio dos assets: 261 verificações;
+PlayMode gráfico/headless: 23 cada. Relatório em `Docs/0.103.0/VALIDACAO.md`.
+
+## Entrega anterior — v0.102.0
+
+v0.102.0 integra o REMAKE11: HUD de combate, ordens diretas não modais,
+formações, condições e preferências PC/toque. Sem mudanças de regras, passo
+de simulação ou envelope46. Validação em `Docs/0.102.0/CHECKLIST.md` e
+`RELEASE_NOTES-v0.102.0.md`. Build Windows:0 erros/0 avisos. Consolidação
+da suíte:125 PASS/12 FAIL em137 entradas; sem aprovação integral.
+
+## Entrega anterior — v0.101.1
+
+v0.101.1 refina a ficha: identidade integrada, navegação leve, saúde/EXP com
+progresso real, condição separada e equipamentos visuais. Regras/envelope46,
+retratos persistentes, preferências e fluxos existentes preservados.
+Estado atual de testes e limites: `Docs/0.101.1/CHECKLIST.md`;
+diagnóstico e cinco passos: `Docs/0.101.1/DIAGNOSTICO.md` e `TESTAR.md`.
+Build Windows final0 erros/0 avisos e26 capturas nativas. Suíte completa:
+122 PASS/12 FAIL em134 métodos; não há aprovação integral do projeto.
+
+## Entrega anterior — v0.101.0
+
+v0.101.0 integra o REMAKE10: ficha compartilhada em seções, identidade
+compacta, atributos oficiais, equipamentos, habilidades, perfil/aptidões,
+condições/relações e registros. Retrato persistente; modelo3D explícito.
+Consultas usam projeções isoladas; permissões e origem são preservadas.
+
+Capturas e validação específica em `Docs/0.101.0`; escopo e limitações em
+`Docs/0.101.0/CHECKLIST.md`, cinco passos em `Docs/0.101.0/TESTAR.md`.
+Não há mudança de regras, combate ou formato46. A aprovação específica
+não certifica todas as plataformas ou toda a suíte histórica.
+Ficha: domínio563, gráfico1.398 e headless436 aprovados; build Windows0 erros/
+0 avisos. Regressão registrada:117 PASS/11 FAIL em128 métodos; motivos em
+`Docs/0.101.0/VALIDACAO.md`. Antes/depois em `Docs/0.101.0/COMPARACAO.md`.
+
+## Entrega anterior — v0.100.2
+
+v0.100.2 refina a navegação global: dock centralizado e proporcional,
+ícones junto aos nomes, estado ativo sem ponto redundante, cabeçalho
+alinhado e Ajustes legível. Base recebe objetivo hierárquico e Construir
+prioritário. Preferências existentes, destinos, regras e envelope46 mantidos.
+
+Validação nativa específica e505 checks de domínio passaram; capturas
+nas oito páginas,21:9 e toque simulado. Isso não aprova toda a suíte histórica,
+performance comparativa ou dispositivos móveis. Evidências e limitações
+em `Docs/0.100.2/CHECKLIST.md`; cinco passos em `Docs/0.100.2/TESTAR.md`.
+
+## Entrega anterior — v0.100.1
+
+v0.100.1 corrige duas regressões de inicialização do REMAKE09: recursão
+de NexusPageRegion nos eventos de dimensão e acesso ao pai ainda ausente
+em SafeAreaInset. Nenhuma mudança de regras, save ou RNG.
+
+Validação parcial: checks leves executam o C# real contra callbacks
+modelados; não certificam o Unity. Teste nativo mínimo interrompido pela
+guarda de memória antes das asserções. Tempo real de entrada, suíte,
+build e capturas continuam pendentes. Consulte `Docs/0.100.1/CHECKLIST.md`,
+`RELEASE_NOTES-v0.100.1.md` e os cinco passos em `Docs/0.100.1/TESTAR.md`.
+
+## Entrega anterior — v0.100.0
+
+v0.100.0 integra o REMAKE09: status e navegação compartilhados nas oito
+páginas principais, dock inferior, menu completo com Equipes, personalização
+separada para mouse/toque e área de conteúdo comum. Base conserva suas
+ferramentas locais; combate fica fora. Nenhuma mudança do envelope46/RNG.
+
+Validação parcial: compilação C# runtime/Editor final sem erros/avisos e
+checks leves de preferências/fonte/JSON. Baseline gráfico interrompido com
+81% de commit (guarda80%), sem capturas. PlayMode/suíte/golden/build,
+layout real e desempenho continuam pendentes. Não há aprovação visual.
+Detalhes: `RELEASE_NOTES-v0.100.0.md`, `Docs/0.100.0/CHECKLIST.md` e
+cinco passos em `Docs/0.100.0/TESTAR.md`.
+
+## Entrega anterior — v0.99.1
+
+v0.99.1 refina a Torre e suas subtelas **fora do combate**: cartões reais de
+andar, dossiê recolhível, revisão de grupos por retratos, atividades diretas,
+planner com abas fixas e contexto preservado, relatórios/recibos organizados
+e arquivo de gravações com consulta contextual. Regras e envelope46 mantidos.
+
+Validação parcial:4003 checks estáticos e170 chaves pareadas; compilação,
+PlayMode, suíte/build, capturas e desempenho não certificados. Preflight
+bloqueado com81% de commit, guarda80%. Não herdou aprovação da0.99.0.
+Detalhes: `Docs/0.99.1/CHECKLIST.md`, `ANTES_DEPOIS.md`, `REFERENCIAS.md`,
+`TESTES.md` e cinco passos em `TESTAR.md`.
+
+## Entrega anterior — v0.99.0
+
+v0.99.0 integra o REMAKE08: seleção direta da Torre por faixa/número,
+dossiê sob consulta, revisão de entrada, atividades separadas, arquivo de
+gravações, seletores de exploração/farm, ordens/formações diretas e deploy
+do andar20 com condições alternativas explícitas. O retorno utiliza o recibo
+existente, com diferenças físicas/mentais reais nas novas operações.
+
+**Validação parcial, autorizada pelo dono:** somente revisão estática/JSON.
+Não há compilação, PlayMode, golden, build, métricas de desempenho ou capturas
+certificados desta versão. Memória comprometida82–83%, acima do guarda80%.
+Não tratar a aprovação anterior da0.98.1 como aprovação desta fonte.
+Estado: `Docs/0.99.0/CHECKLIST.md`; mapa: `MAPA_E_DIAGNOSTICO.md`;
+referências: `REFERENCIAS.md`; cinco passos: `TESTAR.md`.
+O envelope de save permanece46; não houve alteração dos golden masters.
+
+## Entrega anterior — v0.98.1
+
+v0.98.1 refina a composição de Equipes/Preparar: retratos maiores, vagas
+discretas, slots2×2, condições por indicadores, rodapé único e faixa de
+integrantes para toque. Regras e save46 preservados. Validação parcial:
+preview gráfico aprovado; matriz interrompida pelo guarda de memória e
+correções posteriores verificadas headless, não por novas capturas.
+Estado/evidências: `Docs/0.98.1/CHECKLIST.md` e `TESTES.md`;
+cinco passos: `Docs/0.98.1/TESTAR.md`. Build0.98.1 ainda não certificado.
+Último ajuste de setas/raycast ainda precisa compilar/testar; histórica
+headless também interrompida por segurança. Não declarar a suíte integral verde.
+
+v0.98.0 integra Preparar e Equipes como telas próprias: consulta de equipes
+sem ativação silenciosa, escolha direta de integrantes, funções e liderança,
+equipamentos com comparação e remoção com consequência explícita.
+Regras, composição persistida, RNG, equipamentos e save46 preservados.
+Evidências e limitações: `Docs/0.98.0/CHECKLIST.md`; instruções: `TESTAR.md`.
+Galeria: `Docs/0.98.0/REVIEW.html`; domínio401, fluxos62, robustez424 e
+matriz15.566 aprovados,165 capturas em Windows. Regressão direcionada20/20
+com golden/FTUE PC/toque e reteste final6/6 após corrigir a comparação.
+Build Windows final Succeeded,0 erros/0 avisos no BuildReport.
+**Aceite parcial:** suíte histórica118 executada com116 aprovações naquela
+fonte; fixture V098 corrigida/retestada, Ajustes global preexistente ainda
+falha em pseudo/fonte150%. P03/player, revisão humana EN e aparelhos pendentes.
+Não confundir capturas móveis no Windows com certificação Android/iOS.
+Runner: `Tools/ValidateTeamPreparationRemake.ps1 -AffectedSuite -CaptureUI -FreshFtue -BuildWindows`;
+histórica: `-FullSuite -CaptureUI -BuildWindows`. Fontes/limites em TESTES.md.
 
 v0.97.1 refina a Loja de Combate: cabeçalho único, destinatário destacado,
 19 desenhos vetoriais originais, catálogo mais alto e consulta organizada.

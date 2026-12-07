@@ -1,2 +1,0 @@
-PASS 2076
-56 weapons + 22 armors; 11 families each; no save, RNG or enum change.

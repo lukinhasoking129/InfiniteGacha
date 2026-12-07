@@ -1,0 +1,1 @@
+PASS real pre-edit campaign, format=46, heroes=5, equipment=11, teams=5, Tower records=5, replays=5. Exact progress/economy/RNG/equipment/cards preserved. Original read only; migration/reload on isolated copy. No historical fixture recreated.

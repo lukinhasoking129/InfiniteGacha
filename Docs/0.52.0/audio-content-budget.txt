@@ -1,3 +1,0 @@
-Decoded short clips estimate: 4755968 bytes
-Configured limit: 8388608 bytes
-Streaming native buffers and device audio memory: measured separately; mobile not certified

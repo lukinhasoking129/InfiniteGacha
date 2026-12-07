@@ -1,0 +1,1 @@
+PASS production data activated: human/unmounted female and male body copies, two faces, asymmetrical hair, top/pants/boot pair and light armor on both anatomies. Sparse global indices retain all legacy entries. No save/version/RNG/economy/animation change. Run VerifyBatch in a fresh process.

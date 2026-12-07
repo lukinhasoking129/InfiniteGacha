@@ -1,0 +1,83 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e63a74a0af017f74db6036b16ec5509a, type: 3}
+  m_Name: MeshyCreatureSet
+  m_EditorClassIdentifier: 
+  models:
+  - kind: 0
+    prefab: {fileID: 4027020784297054309, guid: e7bde54a1919a4e49b4a9ab647e6aa14, type: 3}
+    surface: {fileID: 2100000, guid: bf31a53360e3ede48aa245dfbb9347c7, type: 2}
+    sourceBoneCount: 45
+    gaitBones:
+    - Bone_009
+    - Bone_014
+    - Bone_020
+    - Bone_025
+    rightGripBone: Bone_017
+    rightGripOffset: {x: -0.05196588, y: 0.07998031, z: 0.10334272}
+  - kind: 1
+    prefab: {fileID: 3791694680031196574, guid: c07740c152b382f428e2614b066e4a84, type: 3}
+    surface: {fileID: 2100000, guid: 221aa9790896bde40abae6865e168a13, type: 2}
+    sourceBoneCount: 45
+    gaitBones:
+    - Bone_010
+    - Bone_015
+    - Bone_022
+    - Bone_027
+    rightGripBone: 
+    rightGripOffset: {x: 0, y: 0, z: 0}
+  - kind: 2
+    prefab: {fileID: 6423307339457245219, guid: 3dca25449cb51a347aab2e5ba7a3583b, type: 3}
+    surface: {fileID: 2100000, guid: 87c0113adafcf4045a8d1c6e658c6364, type: 2}
+    sourceBoneCount: 42
+    gaitBones:
+    - Bone_012
+    - Bone_017
+    - Bone_022
+    - Bone_027
+    rightGripBone: 
+    rightGripOffset: {x: 0, y: 0, z: 0}
+  - kind: 3
+    prefab: {fileID: 2214316904860080601, guid: 1f82b62b49ef68148ab99ff16df929f9, type: 3}
+    surface: {fileID: 2100000, guid: a42fbfd809bb44648988033cdd9f5e3a, type: 2}
+    sourceBoneCount: 53
+    gaitBones:
+    - Bone_009
+    - Bone_014
+    - Bone_019
+    - Bone_024
+    - Bone_029
+    - Bone_037
+    rightGripBone: 
+    rightGripOffset: {x: 0, y: 0, z: 0}
+  - kind: 4
+    prefab: {fileID: 8175085299195861938, guid: 46ac97e215801f0458281640ae27c21b, type: 3}
+    surface: {fileID: 2100000, guid: 9b03e8c2f4ca6c94b91e892ea287d003, type: 2}
+    sourceBoneCount: 69
+    gaitBones:
+    - Bone_010
+    - Bone_015
+    - Bone_022
+    - Bone_027
+    rightGripBone: Bone_024
+    rightGripOffset: {x: 0.09891529, y: 0.07290338, z: 0.04410899}
+  - kind: 5
+    prefab: {fileID: 1296887542194035593, guid: 8833459bd1002674498dc817022252ec, type: 3}
+    surface: {fileID: 2100000, guid: 67a0f5bbb6ef85e48aa863c94ae84c7f, type: 2}
+    sourceBoneCount: 55
+    gaitBones:
+    - Bone_016
+    - Bone_022
+    - Bone_026
+    - Bone_024
+    rightGripBone: 
+    rightGripOffset: {x: 0, y: 0, z: 0}

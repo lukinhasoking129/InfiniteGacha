@@ -1,7 +1,0 @@
-Succeeded
-Errors: 0
-Warnings: 0
-Bytes (whole build): 307177399
-Executable: Builds/InfiniteGacha-v0.89.0-Windows/InfiniteGacha.exe
-Evidence: HostChecks/20261006-084617-InfiniteGachaBuild-BuildWindowsBatch/unity.log, line 6872
-Runtime source unchanged since this build; subsequent changes are Editor tests/docs only.

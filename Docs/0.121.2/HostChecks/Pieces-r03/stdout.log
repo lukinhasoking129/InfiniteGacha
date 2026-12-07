@@ -1,0 +1,65 @@
+FBX version: 7400
+
+FBX export starting... 'C:\\Users\\Usuario\\Documents\\Projetos\\Unity\\Infinite Gacha\\AssetSources\\Meshy-v0.121.0\\Prepared\\HeroSet-r05\\Pieces-r03\\FemaleBody\\FemaleBody.fbx'
+export finished in 0.0412 sec.
+PIECE_PREPARED FemaleBody [{'lod': 0, 'triangles': 1221, 'vertices': 1169, 'weights': {'vertices': 1169, 'unweighted': 0, 'maxInfluences': 4, 'maxSumError': 2.9802322387695312e-08}}, {'lod': 1, 'triangles': 671, 'vertices': 812, 'weights': {'vertices': 812, 'unweighted': 0, 'maxInfluences': 4, 'maxSumError': 2.9802322387695312e-08}}, {'lod': 2, 'triangles': 366, 'vertices': 550, 'weights': {'vertices': 550, 'unweighted': 0, 'maxInfluences': 4, 'maxSumError': 4.470348358154297e-08}}]
+FBX version: 7400
+
+FBX export starting... 'C:\\Users\\Usuario\\Documents\\Projetos\\Unity\\Infinite Gacha\\AssetSources\\Meshy-v0.121.0\\Prepared\\HeroSet-r05\\Pieces-r03\\FemaleTop\\FemaleTop.fbx'
+export finished in 0.0512 sec.
+PIECE_PREPARED FemaleTop [{'lod': 0, 'triangles': 2099, 'vertices': 1173, 'weights': {'vertices': 1173, 'unweighted': 0, 'maxInfluences': 4, 'maxSumError': 3.841705620288849e-08}}, {'lod': 1, 'triangles': 1154, 'vertices': 673, 'weights': {'vertices': 673, 'unweighted': 0, 'maxInfluences': 4, 'maxSumError': 4.470348358154297e-08}}, {'lod': 2, 'triangles': 630, 'vertices': 379, 'weights': {'vertices': 379, 'unweighted': 0, 'maxInfluences': 4, 'maxSumError': 3.7328561575122876e-08}}]
+FBX version: 7400
+
+FBX export starting... 'C:\\Users\\Usuario\\Documents\\Projetos\\Unity\\Infinite Gacha\\AssetSources\\Meshy-v0.121.0\\Prepared\\HeroSet-r05\\Pieces-r03\\FemalePants\\FemalePants.fbx'
+export finished in 0.0424 sec.
+PIECE_PREPARED FemalePants [{'lod': 0, 'triangles': 1850, 'vertices': 1029, 'weights': {'vertices': 1029, 'unweighted': 0, 'maxInfluences': 3, 'maxSumError': 3.969762474298477e-08}}, {'lod': 1, 'triangles': 1017, 'vertices': 595, 'weights': {'vertices': 595, 'unweighted': 0, 'maxInfluences': 3, 'maxSumError': 4.470348358154297e-08}}, {'lod': 2, 'triangles': 555, 'vertices': 346, 'weights': {'vertices': 346, 'unweighted': 0, 'maxInfluences': 3, 'maxSumError': 3.3527612686157227e-08}}]
+FBX version: 7400
+
+FBX export starting... 'C:\\Users\\Usuario\\Documents\\Projetos\\Unity\\Infinite Gacha\\AssetSources\\Meshy-v0.121.0\\Prepared\\HeroSet-r05\\Pieces-r03\\FemaleBoots\\FemaleBoots.fbx'
+export finished in 0.0376 sec.
+PIECE_PREPARED FemaleBoots [{'lod': 0, 'triangles': 1649, 'vertices': 827, 'weights': {'vertices': 827, 'unweighted': 0, 'maxInfluences': 2, 'maxSumError': 2.9802322387695312e-08}}, {'lod': 1, 'triangles': 906, 'vertices': 453, 'weights': {'vertices': 453, 'unweighted': 0, 'maxInfluences': 2, 'maxSumError': 2.9802322387695312e-08}}, {'lod': 2, 'triangles': 494, 'vertices': 247, 'weights': {'vertices': 247, 'unweighted': 0, 'maxInfluences': 2, 'maxSumError': 2.9802322387695312e-08}}]
+FBX version: 7400
+CAGE_EXCESS Mesh_0 [{'from': (0.0001826586085371673, 0.013683789409697056, 1.001284122467041), 'target': (-0.007437734864652157, 0.0669020488858223, 0.9332104325294495), 'shift': 0.08674261300381393, 'signed': -0.06520096096210182}, {'from': (-0.10196730494499207, -0.027600347995758057, 1.3285011053085327), 'target': (-0.11184855550527573, -0.08652805536985397, 1.359861135482788), 'shift': 0.0674801099502179, 'signed': -0.05948008759878576}, {'from': (-0.10666394233703613, -0.027600347995758057, 1.3265091180801392), 'target': (-0.16660195589065552, -0.056471556425094604, 1.3312979936599731), 'shift': 0.0667011651814169, 'signed': -0.058672903847764246}, {'from': (-0.10592108964920044, -0.028527548536658287, 1.3289989233016968), 'target': (-0.131377711892128, -0.08112481236457825, 1.3588547706604004), 'shift': 0.06561922973287042, 'signed': -0.05761920101940632}, {'from': (-0.11336055397987366, -0.003015296533703804, 1.3464306592941284), 'target': (-0.16279686987400055, 0.027954502031207085, 1.3280296325683594), 'shift': 0.061169236016701406, 'signed': -0.04125615581870079}, {'from': (-0.09422540664672852, -0.044299449771642685, 1.2891556024551392), 'target': (-0.1408149003982544, -0.06518382579088211, 1.2562657594680786), 'shift': 0.060732856279841624, 'signed': -0.05273284437134862}]
+PIECE_FAILED FemaleArmor Initial cage needs local refit, max shift=0.08674261300381393
+FBX version: 7400
+
+FBX export starting... 'C:\\Users\\Usuario\\Documents\\Projetos\\Unity\\Infinite Gacha\\AssetSources\\Meshy-v0.121.0\\Prepared\\HeroSet-r05\\Pieces-r03\\FaceOval\\FaceOval.fbx'
+export finished in 0.0472 sec.
+PIECE_PREPARED FaceOval [{'lod': 0, 'triangles': 1899, 'vertices': 969, 'weights': {'vertices': 969, 'unweighted': 0, 'maxInfluences': 3, 'maxSumError': 2.9802322387695312e-08}}, {'lod': 1, 'triangles': 1045, 'vertices': 536, 'weights': {'vertices': 536, 'unweighted': 0, 'maxInfluences': 3, 'maxSumError': 3.725290298461914e-08}}, {'lod': 2, 'triangles': 569, 'vertices': 296, 'weights': {'vertices': 296, 'unweighted': 0, 'maxInfluences': 3, 'maxSumError': 3.725290298461914e-08}}]
+FBX version: 7400
+
+FBX export starting... 'C:\\Users\\Usuario\\Documents\\Projetos\\Unity\\Infinite Gacha\\AssetSources\\Meshy-v0.121.0\\Prepared\\HeroSet-r05\\Pieces-r03\\FaceNarrow\\FaceNarrow.fbx'
+export finished in 0.0373 sec.
+PIECE_PREPARED FaceNarrow [{'lod': 0, 'triangles': 1899, 'vertices': 1033, 'weights': {'vertices': 1033, 'unweighted': 0, 'maxInfluences': 4, 'maxSumError': 4.470348358154297e-08}}, {'lod': 1, 'triangles': 1045, 'vertices': 601, 'weights': {'vertices': 601, 'unweighted': 0, 'maxInfluences': 4, 'maxSumError': 4.5941987991682254e-08}}, {'lod': 2, 'triangles': 569, 'vertices': 355, 'weights': {'vertices': 355, 'unweighted': 0, 'maxInfluences': 4, 'maxSumError': 2.9802322387695312e-08}}]
+FBX version: 7400
+
+FBX export starting... 'C:\\Users\\Usuario\\Documents\\Projetos\\Unity\\Infinite Gacha\\AssetSources\\Meshy-v0.121.0\\Prepared\\HeroSet-r05\\Pieces-r03\\MaleBody\\MaleBody.fbx'
+export finished in 0.0273 sec.
+PIECE_PREPARED MaleBody [{'lod': 0, 'triangles': 1606, 'vertices': 1456, 'weights': {'vertices': 1456, 'unweighted': 0, 'maxInfluences': 3, 'maxSumError': 2.9802322387695312e-08}}, {'lod': 1, 'triangles': 883, 'vertices': 1002, 'weights': {'vertices': 1002, 'unweighted': 0, 'maxInfluences': 3, 'maxSumError': 3.31487495230931e-08}}, {'lod': 2, 'triangles': 481, 'vertices': 658, 'weights': {'vertices': 658, 'unweighted': 0, 'maxInfluences': 4, 'maxSumError': 4.470348358154297e-08}}]
+FBX version: 7400
+
+FBX export starting... 'C:\\Users\\Usuario\\Documents\\Projetos\\Unity\\Infinite Gacha\\AssetSources\\Meshy-v0.121.0\\Prepared\\HeroSet-r05\\Pieces-r03\\MaleTop\\MaleTop.fbx'
+export finished in 0.0413 sec.
+PIECE_PREPARED MaleTop [{'lod': 0, 'triangles': 2099, 'vertices': 1172, 'weights': {'vertices': 1172, 'unweighted': 0, 'maxInfluences': 4, 'maxSumError': 4.470348358154297e-08}}, {'lod': 1, 'triangles': 1154, 'vertices': 673, 'weights': {'vertices': 673, 'unweighted': 0, 'maxInfluences': 4, 'maxSumError': 4.470348358154297e-08}}, {'lod': 2, 'triangles': 630, 'vertices': 382, 'weights': {'vertices': 382, 'unweighted': 0, 'maxInfluences': 4, 'maxSumError': 4.470348358154297e-08}}]
+FBX version: 7400
+
+FBX export starting... 'C:\\Users\\Usuario\\Documents\\Projetos\\Unity\\Infinite Gacha\\AssetSources\\Meshy-v0.121.0\\Prepared\\HeroSet-r05\\Pieces-r03\\MalePants\\MalePants.fbx'
+export finished in 0.0309 sec.
+PIECE_PREPARED MalePants [{'lod': 0, 'triangles': 1849, 'vertices': 1035, 'weights': {'vertices': 1035, 'unweighted': 0, 'maxInfluences': 3, 'maxSumError': 4.284083843231201e-08}}, {'lod': 1, 'triangles': 1016, 'vertices': 596, 'weights': {'vertices': 596, 'unweighted': 0, 'maxInfluences': 3, 'maxSumError': 4.470348358154297e-08}}, {'lod': 2, 'triangles': 555, 'vertices': 350, 'weights': {'vertices': 350, 'unweighted': 0, 'maxInfluences': 3, 'maxSumError': 4.470348358154297e-08}}]
+FBX version: 7400
+
+FBX export starting... 'C:\\Users\\Usuario\\Documents\\Projetos\\Unity\\Infinite Gacha\\AssetSources\\Meshy-v0.121.0\\Prepared\\HeroSet-r05\\Pieces-r03\\MaleBoots\\MaleBoots.fbx'
+export finished in 0.0448 sec.
+PIECE_PREPARED MaleBoots [{'lod': 0, 'triangles': 1649, 'vertices': 827, 'weights': {'vertices': 827, 'unweighted': 0, 'maxInfluences': 2, 'maxSumError': 2.9802322387695312e-08}}, {'lod': 1, 'triangles': 907, 'vertices': 454, 'weights': {'vertices': 454, 'unweighted': 0, 'maxInfluences': 2, 'maxSumError': 2.9802322387695312e-08}}, {'lod': 2, 'triangles': 495, 'vertices': 248, 'weights': {'vertices': 248, 'unweighted': 0, 'maxInfluences': 2, 'maxSumError': 2.9802322387695312e-08}}]
+FBX version: 7400
+CAGE_EXCESS Mesh_0 [{'from': (0.0001826586085371673, 0.013683789409697056, 1.001284122467041), 'target': (-0.0005346380639821291, 0.09168285876512527, 1.0193991661071777), 'shift': 0.0800782383185231, 'signed': -0.07207824288434495}, {'from': (0.19087544083595276, 0.022497907280921936, 1.4216352701187134), 'target': (0.24437737464904785, 0.06645946204662323, 1.4496828317642212), 'shift': 0.07471104997534475, 'signed': -0.06671102717518806}, {'from': (-0.19287897646427155, 0.022497907280921936, 1.4216352701187134), 'target': (-0.23168298602104187, 0.06376882642507553, 1.468005657196045), 'shift': 0.07320691769478495, 'signed': -0.06520689651370049}, {'from': (0.19078300893306732, 0.024816855788230896, 1.3987261056900024), 'target': (0.14816665649414062, -0.02200470119714737, 1.3633991479873657), 'shift': 0.07250107286025283, 'signed': -0.05739624612033367}, {'from': (-0.19078300893306732, 0.024816855788230896, 1.3987261056900024), 'target': (-0.1519220769405365, -0.023940857499837875, 1.3621164560317993), 'shift': 0.07230320159728998, 'signed': -0.053958349861204624}, {'from': (0.17802123725414276, -0.0006953930133022368, 1.4355807304382324), 'target': (0.20654229819774628, -0.05850064009428024, 1.4528545141220093), 'shift': 0.06673290900581741, 'signed': -0.05873291473835707}, {'from': (-0.19147399067878723, 0.027135806158185005, 1.3827885389328003), 'target': (-0.150892436504364, -0.016279658302664757, 1.3530060052871704), 'shift': 0.06647378716311278, 'signed': -0.05187108274549246}, {'from': (-0.18988153338432312, 0.027600355446338654, 1.3827885389328003), 'target': (-0.150892436504364, -0.016279658302664757, 1.3530060052871704), 'shift': 0.06582252427270449, 'signed': -0.05062984395772219}]
+PIECE_FAILED MaleArmor Initial cage needs local refit, max shift=0.0800782383185231
+FBX version: 7400
+HAIR_EXTRACTED_POLYGONS 3037
+
+FBX export starting... 'C:\\Users\\Usuario\\Documents\\Projetos\\Unity\\Infinite Gacha\\AssetSources\\Meshy-v0.121.0\\Prepared\\HeroSet-r05\\Pieces-r03\\HairAsymmetric\\HairAsymmetric.fbx'
+export finished in 0.0110 sec.
+HAIR_PREPARED [{'lod': 0, 'triangles': 1749, 'vertices': 909, 'weights': None}, {'lod': 1, 'triangles': 979, 'vertices': 518, 'weights': None}, {'lod': 2, 'triangles': 524, 'vertices': 287, 'weights': None}]
+Blender 4.4.3 (hash 802179c51ccc built 2025-04-29 15:39:58)
+
+Blender quit

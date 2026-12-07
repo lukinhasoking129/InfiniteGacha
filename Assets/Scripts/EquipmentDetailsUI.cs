@@ -14,8 +14,30 @@ public sealed class EquipmentDetailsUI : MonoBehaviour
     EquipmentInstance shownItem;
     Action changed;
     Font font;
+    EquipmentDetailsView modern;
+    public EquipmentDetailsView DetailsView => modern;
     public bool Visible=>root!=null&&root.activeInHierarchy;
-    public void ShowFromSummon(EquipmentInstance item) => Show(item);
+    public void ShowFromSummon(EquipmentInstance item)
+    { if(modern!=null){Show(item,new EquipmentDetailsContext {origin="summon"});return;} Show(item); }
+    // Consultation from a read-only hero context cannot expose maintenance,
+    // improvement or rank-up on a detached item.
+    public void ShowReadOnly(EquipmentInstance item)
+    {
+        if (item == null) return;
+        if(modern!=null){Show(item,new EquipmentDetailsContext {readOnly=true,origin="consultation"});return;}
+        Show(JsonUtility.FromJson<EquipmentInstance>(JsonUtility.ToJson(item)));
+        improveButton.interactable = maintenanceButton.interactable = rankUpButton.interactable = false;
+    }
+    void Update()
+    {
+        if (!Visible || !Input.GetKeyDown(KeyCode.Escape) || UiPopupLayer.LastClosedFrame == Time.frameCount) return;
+        var own = root.GetComponent<Canvas>();
+        foreach (var canvas in own.rootCanvas.GetComponentsInChildren<Canvas>())
+            if (canvas.isActiveAndEnabled && canvas.overrideSorting && canvas.sortingOrder > own.sortingOrder &&
+                (modern==null||!canvas.transform.IsChildOf(modern.transform))) return;
+        if(modern==null||!modern.Back())Hide();
+    }
+    void OnDestroy() { if (root != null) Destroy(root); }
 
     public void Initialize(Canvas canvas, Font sourceFont, string rootName = "EquipmentDetails", Action onChanged = null)
     {
@@ -24,7 +46,14 @@ public sealed class EquipmentDetailsUI : MonoBehaviour
         RectTransform overlay = Rect(rootName, canvas.transform, 0, 0, 1, 1);
         root = overlay.gameObject;
         Image shade = overlay.gameObject.AddComponent<Image>();
-        shade.color = new Color(0.006f, 0.013f, 0.025f, 0.985f);
+        shade.color = new Color(0.006f, 0.013f, 0.025f, 1f);
+
+        // The isolated baseline method is the only opt-in for the prior record.
+        if(!GameSaveService.IsValidationSession || !Array.Exists(Environment.GetCommandLineArgs(),a=>a=="V111BaselineChecks.RunBatch"||a=="V111PlayModeChecks.RunBaselineBatch"))
+        {
+            modern=root.AddComponent<EquipmentDetailsView>();modern.Initialize(this,sourceFont);
+            root.SetActive(false);UiPopupLayer.Install(root);return;
+        }
 
         RectTransform panel = Rect("Record", overlay, 0.045f, 0.055f, 0.955f, 0.945f);
         Image panelImage = panel.gameObject.AddComponent<Image>();
@@ -62,6 +91,7 @@ public sealed class EquipmentDetailsUI : MonoBehaviour
     public void Show(EquipmentInstance item)
     {
         if (root == null || item == null) return;
+        if(modern!=null){Show(item,new EquipmentDetailsContext {origin="inventory"});return;}
         shownItem = item;
         for (int i = preview.childCount - 1; i >= 0; i--)
         {
@@ -92,6 +122,10 @@ public sealed class EquipmentDetailsUI : MonoBehaviour
         FeatureAvailabilityUI.Apply(rankUpButton,"SUBIR RANK",access,usable);
         UiPopupLayer.Show(root);
     }
+
+    public void Show(EquipmentInstance item,EquipmentDetailsContext context)
+    {if(root==null||item==null)return;if(modern==null){Show(item);return;}UiPopupLayer.Show(root);modern.Show(item,context);}
+    public void NotifyChanged() => changed?.Invoke();
 
     void ImproveShown()
     {
@@ -139,6 +173,7 @@ public sealed class EquipmentDetailsUI : MonoBehaviour
 
     public void Hide()
     {
+        if(root!=null&&root.activeSelf)modern?.Closed();
         if (root != null) root.SetActive(false);
     }
 

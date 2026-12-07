@@ -1,0 +1,1849 @@
+08:42:40 | INFO: Data are loaded, start creating Blender stuff
+08:42:40 | INFO: Blender create Mesh node ForestLog_LOD0
+08:42:40 | INFO: Blender create Mesh node ForestLog_LOD1
+08:42:40 | INFO: Blender create Mesh node ForestLog_LOD2
+08:42:40 | INFO: glTF import finished in 0.02s
+AUDIT MeshyBiomesV107 ForestLog
+08:42:41 | INFO: Data are loaded, start creating Blender stuff
+08:42:41 | INFO: Blender create Mesh node ForestTree_LOD0
+08:42:41 | INFO: Blender create Mesh node ForestTree_LOD1
+08:42:41 | INFO: Blender create Mesh node ForestTree_LOD2
+08:42:41 | INFO: glTF import finished in 0.03s
+AUDIT MeshyBiomesV107 ForestTree
+08:42:41 | INFO: Data are loaded, start creating Blender stuff
+08:42:41 | INFO: Blender create Mesh node MineCart_LOD0
+08:42:41 | INFO: Blender create Mesh node MineCart_LOD1
+08:42:41 | INFO: Blender create Mesh node MineCart_LOD2
+08:42:41 | INFO: glTF import finished in 0.02s
+AUDIT MeshyBiomesV107 MineCart
+08:42:41 | INFO: Data are loaded, start creating Blender stuff
+08:42:41 | INFO: Blender create Mesh node MineCrystal_LOD0
+08:42:41 | INFO: Blender create Mesh node MineCrystal_LOD1
+08:42:41 | INFO: Blender create Mesh node MineCrystal_LOD2
+08:42:41 | INFO: glTF import finished in 0.03s
+AUDIT MeshyBiomesV107 MineCrystal
+08:42:42 | INFO: Data are loaded, start creating Blender stuff
+08:42:42 | INFO: Blender create Mesh node MineTower_LOD0
+08:42:42 | INFO: Blender create Mesh node MineTower_LOD1
+08:42:42 | INFO: Blender create Mesh node MineTower_LOD2
+08:42:42 | INFO: glTF import finished in 0.03s
+AUDIT MeshyBiomesV107 MineTower
+08:42:42 | INFO: Data are loaded, start creating Blender stuff
+08:42:42 | INFO: Blender create Mesh node PlainsGrass_LOD0
+08:42:42 | INFO: Blender create Mesh node PlainsGrass_LOD1
+08:42:42 | INFO: Blender create Mesh node PlainsGrass_LOD2
+08:42:42 | INFO: glTF import finished in 0.02s
+AUDIT MeshyBiomesV107 PlainsGrass
+08:42:43 | INFO: Data are loaded, start creating Blender stuff
+08:42:43 | INFO: Blender create Mesh node PlainsRocks_LOD0
+08:42:43 | INFO: Blender create Mesh node PlainsRocks_LOD1
+08:42:43 | INFO: Blender create Mesh node PlainsRocks_LOD2
+08:42:43 | INFO: glTF import finished in 0.02s
+AUDIT MeshyBiomesV107 PlainsRocks
+08:42:43 | INFO: Data are loaded, start creating Blender stuff
+08:42:43 | INFO: Blender create Mesh node WolfMount_LOD0
+08:42:43 | INFO: Blender create Mesh node WolfMount_LOD1
+08:42:43 | INFO: Blender create Mesh node WolfMount_LOD2
+08:42:43 | INFO: glTF import finished in 0.09s
+AUDIT MeshyBiomesV107 WolfMount
+08:42:44 | INFO: Data are loaded, start creating Blender stuff
+08:42:44 | INFO: Blender create Mesh node Beetle_LOD0
+08:42:44 | INFO: Blender create Mesh node Beetle_LOD1
+08:42:44 | INFO: Blender create Mesh node Beetle_LOD2
+08:42:44 | INFO: glTF import finished in 0.07s
+AUDIT MeshyCreaturesV106 Beetle
+08:42:45 | INFO: Data are loaded, start creating Blender stuff
+08:42:45 | INFO: Blender create Mesh node Goblin_LOD0
+08:42:45 | INFO: Blender create Mesh node Goblin_LOD1
+08:42:45 | INFO: Blender create Mesh node Goblin_LOD2
+08:42:45 | INFO: glTF import finished in 0.08s
+AUDIT MeshyCreaturesV106 Goblin
+08:42:45 | INFO: Data are loaded, start creating Blender stuff
+08:42:45 | INFO: Blender create Mesh node Horse_LOD0
+08:42:45 | INFO: Blender create Mesh node Horse_LOD1
+08:42:45 | INFO: Blender create Mesh node Horse_LOD2
+08:42:45 | INFO: glTF import finished in 0.08s
+AUDIT MeshyCreaturesV106 Horse
+08:42:46 | INFO: Data are loaded, start creating Blender stuff
+08:42:46 | INFO: Blender create Mesh node Mantis_LOD0
+08:42:46 | INFO: Blender create Mesh node Mantis_LOD1
+08:42:46 | INFO: Blender create Mesh node Mantis_LOD2
+08:42:46 | INFO: glTF import finished in 0.08s
+AUDIT MeshyCreaturesV106 Mantis
+08:42:46 | INFO: Data are loaded, start creating Blender stuff
+08:42:46 | INFO: Blender create Mesh node Ogre_LOD0
+08:42:47 | INFO: Blender create Mesh node Ogre_LOD1
+08:42:47 | INFO: Blender create Mesh node Ogre_LOD2
+08:42:47 | INFO: glTF import finished in 0.10s
+AUDIT MeshyCreaturesV106 Ogre
+08:42:47 | INFO: Data are loaded, start creating Blender stuff
+08:42:47 | INFO: Blender create Mesh node Werewolf_LOD0
+08:42:47 | INFO: Blender create Mesh node Werewolf_LOD1
+08:42:47 | INFO: Blender create Mesh node Werewolf_LOD2
+08:42:47 | INFO: glTF import finished in 0.08s
+AUDIT MeshyCreaturesV106 Werewolf
+08:42:48 | INFO: Data are loaded, start creating Blender stuff
+08:42:48 | INFO: Blender create Mesh node Rocks_LOD0
+08:42:48 | INFO: Blender create Mesh node Rocks_LOD1
+08:42:48 | INFO: Blender create Mesh node Rocks_LOD2
+08:42:48 | INFO: glTF import finished in 0.10s
+AUDIT MeshyEnvironmentV103 Rocks
+08:42:49 | INFO: Data are loaded, start creating Blender stuff
+08:42:49 | INFO: Blender create Mesh node TreeBroadleaf_LOD0
+08:42:49 | INFO: Blender create Mesh node TreeBroadleaf_LOD1
+08:42:49 | INFO: Blender create Mesh node TreeBroadleaf_LOD2
+08:42:49 | INFO: glTF import finished in 0.03s
+AUDIT MeshyEnvironmentV103 TreeBroadleaf
+08:42:49 | INFO: Data are loaded, start creating Blender stuff
+08:42:49 | INFO: Blender create Mesh node TreeEvergreen_LOD0
+08:42:49 | INFO: Blender create Mesh node TreeEvergreen_LOD1
+08:42:49 | INFO: Blender create Mesh node TreeEvergreen_LOD2
+08:42:49 | INFO: glTF import finished in 0.03s
+AUDIT MeshyEnvironmentV103 TreeEvergreen
+08:42:50 | INFO: Data are loaded, start creating Blender stuff
+08:42:50 | INFO: Blender create Mesh node Wall_LOD0
+08:42:50 | INFO: Blender create Mesh node Wall_LOD1
+08:42:50 | INFO: Blender create Mesh node Wall_LOD2
+08:42:50 | INFO: glTF import finished in 0.03s
+AUDIT MeshyEnvironmentV103 Wall
+08:42:50 | INFO: Data are loaded, start creating Blender stuff
+08:42:50 | INFO: Blender create Mesh node Well_LOD0
+08:42:50 | INFO: Blender create Mesh node Well_LOD1
+08:42:50 | INFO: Blender create Mesh node Well_LOD2
+08:42:50 | INFO: glTF import finished in 0.03s
+AUDIT MeshyEnvironmentV103 Well
+08:42:51 | INFO: Data are loaded, start creating Blender stuff
+08:42:51 | INFO: Blender create Mesh node TreeEvergreen_LOD0
+08:42:51 | INFO: Blender create Mesh node TreeEvergreen_LOD1
+08:42:51 | INFO: Blender create Mesh node TreeEvergreen_LOD2
+08:42:51 | INFO: glTF import finished in 0.03s
+AUDIT MeshyEnvironmentV1031 TreeEvergreen
+08:42:51 | INFO: Data are loaded, start creating Blender stuff
+08:42:51 | INFO: Blender create Mesh node LongSword_LOD0
+08:42:51 | INFO: Blender create Mesh node LongSword_LOD1
+08:42:51 | INFO: Blender create Mesh node LongSword_LOD2
+08:42:51 | INFO: glTF import finished in 0.03s
+AUDIT MeshyEquipmentRuinsV110 LongSword
+08:42:52 | INFO: Data are loaded, start creating Blender stuff
+08:42:52 | INFO: Blender create Mesh node Musket_LOD0
+08:42:52 | INFO: Blender create Mesh node Musket_LOD1
+08:42:52 | INFO: Blender create Mesh node Musket_LOD2
+08:42:52 | INFO: glTF import finished in 0.03s
+AUDIT MeshyEquipmentRuinsV110 Musket
+08:42:52 | INFO: Data are loaded, start creating Blender stuff
+08:42:52 | INFO: Blender create Mesh node RuinsPillar_LOD0
+08:42:52 | INFO: Blender create Mesh node RuinsPillar_LOD1
+08:42:52 | INFO: Blender create Mesh node RuinsPillar_LOD2
+08:42:52 | INFO: glTF import finished in 0.03s
+AUDIT MeshyEquipmentRuinsV110 RuinsPillar
+08:42:53 | INFO: Data are loaded, start creating Blender stuff
+08:42:53 | INFO: Blender create Mesh node ShortSword_LOD0
+08:42:53 | INFO: Blender create Mesh node ShortSword_LOD1
+08:42:53 | INFO: Blender create Mesh node ShortSword_LOD2
+08:42:53 | INFO: glTF import finished in 0.03s
+AUDIT MeshyEquipmentRuinsV110 ShortSword
+08:42:53 | INFO: Data are loaded, start creating Blender stuff
+08:42:53 | INFO: Blender create Mesh node Dao_LOD0
+08:42:53 | INFO: Blender create Mesh node Dao_LOD1
+08:42:53 | INFO: Blender create Mesh node Dao_LOD2
+08:42:53 | INFO: glTF import finished in 0.02s
+AUDIT MeshyTenWeaponsV115 Dao
+08:42:54 | INFO: Data are loaded, start creating Blender stuff
+08:42:54 | INFO: Blender create Mesh node Falcata_LOD0
+08:42:54 | INFO: Blender create Mesh node Falcata_LOD1
+08:42:54 | INFO: Blender create Mesh node Falcata_LOD2
+08:42:54 | INFO: glTF import finished in 0.03s
+AUDIT MeshyTenWeaponsV115 Falcata
+08:42:54 | INFO: Data are loaded, start creating Blender stuff
+08:42:54 | INFO: Blender create Mesh node Jian_LOD0
+08:42:54 | INFO: Blender create Mesh node Jian_LOD1
+08:42:54 | INFO: Blender create Mesh node Jian_LOD2
+08:42:54 | INFO: glTF import finished in 0.02s
+AUDIT MeshyTenWeaponsV115 Jian
+08:42:55 | INFO: Data are loaded, start creating Blender stuff
+08:42:55 | INFO: Blender create Mesh node Katana_LOD0
+08:42:55 | INFO: Blender create Mesh node Katana_LOD1
+08:42:55 | INFO: Blender create Mesh node Katana_LOD2
+08:42:55 | INFO: glTF import finished in 0.02s
+AUDIT MeshyTenWeaponsV115 Katana
+08:42:55 | INFO: Data are loaded, start creating Blender stuff
+08:42:55 | INFO: Blender create Mesh node Nodachi_LOD0
+08:42:55 | INFO: Blender create Mesh node Nodachi_LOD1
+08:42:55 | INFO: Blender create Mesh node Nodachi_LOD2
+08:42:55 | INFO: glTF import finished in 0.03s
+AUDIT MeshyTenWeaponsV115 Nodachi
+08:42:56 | INFO: Data are loaded, start creating Blender stuff
+08:42:56 | INFO: Blender create Mesh node Pistol_LOD0
+08:42:56 | INFO: Blender create Mesh node Pistol_LOD1
+08:42:56 | INFO: Blender create Mesh node Pistol_LOD2
+08:42:56 | INFO: glTF import finished in 0.03s
+AUDIT MeshyTenWeaponsV115 Pistol
+08:42:56 | INFO: Data are loaded, start creating Blender stuff
+08:42:56 | INFO: Blender create Mesh node Rapier_LOD0
+08:42:56 | INFO: Blender create Mesh node Rapier_LOD1
+08:42:56 | INFO: Blender create Mesh node Rapier_LOD2
+08:42:56 | INFO: glTF import finished in 0.02s
+AUDIT MeshyTenWeaponsV115 Rapier
+08:42:57 | INFO: Data are loaded, start creating Blender stuff
+08:42:57 | INFO: Blender create Mesh node Scimitar_LOD0
+08:42:57 | INFO: Blender create Mesh node Scimitar_LOD1
+08:42:57 | INFO: Blender create Mesh node Scimitar_LOD2
+08:42:57 | INFO: glTF import finished in 0.03s
+AUDIT MeshyTenWeaponsV115 Scimitar
+08:42:57 | INFO: Data are loaded, start creating Blender stuff
+08:42:57 | INFO: Blender create Mesh node Shield_LOD0
+08:42:57 | INFO: Blender create Mesh node Shield_LOD1
+08:42:57 | INFO: Blender create Mesh node Shield_LOD2
+08:42:57 | INFO: glTF import finished in 0.05s
+AUDIT MeshyTenWeaponsV115 Shield
+08:42:58 | INFO: Data are loaded, start creating Blender stuff
+08:42:58 | INFO: Blender create Mesh node Wakizashi_LOD0
+08:42:58 | INFO: Blender create Mesh node Wakizashi_LOD1
+08:42:58 | INFO: Blender create Mesh node Wakizashi_LOD2
+08:42:58 | INFO: glTF import finished in 0.03s
+AUDIT MeshyTenWeaponsV115 Wakizashi
+08:42:58 | INFO: Data are loaded, start creating Blender stuff
+08:42:58 | INFO: Blender create Mesh node Chakram_LOD0
+08:42:58 | INFO: Blender create Mesh node Chakram_LOD1
+08:42:58 | INFO: Blender create Mesh node Chakram_LOD2
+08:42:58 | INFO: glTF import finished in 0.03s
+AUDIT MeshyWeaponsSwampCityV114 Chakram
+08:42:59 | INFO: Data are loaded, start creating Blender stuff
+08:42:59 | INFO: Blender create Mesh node CityLampWall_LOD0
+08:42:59 | INFO: Blender create Mesh node CityLampWall_LOD1
+08:42:59 | INFO: Blender create Mesh node CityLampWall_LOD2
+08:42:59 | INFO: glTF import finished in 0.03s
+AUDIT MeshyWeaponsSwampCityV114 CityLampWall
+08:42:59 | INFO: Data are loaded, start creating Blender stuff
+08:42:59 | INFO: Blender create Mesh node Crossbow_LOD0
+08:42:59 | INFO: Blender create Mesh node Crossbow_LOD1
+08:42:59 | INFO: Blender create Mesh node Crossbow_LOD2
+08:42:59 | INFO: glTF import finished in 0.03s
+AUDIT MeshyWeaponsSwampCityV114 Crossbow
+08:43:00 | INFO: Data are loaded, start creating Blender stuff
+08:43:00 | INFO: Blender create Mesh node Grimoire_LOD0
+08:43:00 | INFO: Blender create Mesh node Grimoire_LOD1
+08:43:00 | INFO: Blender create Mesh node Grimoire_LOD2
+08:43:00 | INFO: glTF import finished in 0.02s
+AUDIT MeshyWeaponsSwampCityV114 Grimoire
+08:43:00 | INFO: Data are loaded, start creating Blender stuff
+08:43:00 | INFO: Blender create Mesh node LilyPads_LOD0
+08:43:00 | INFO: Blender create Mesh node LilyPads_LOD1
+08:43:00 | INFO: Blender create Mesh node LilyPads_LOD2
+08:43:00 | INFO: glTF import finished in 0.02s
+AUDIT MeshyWeaponsSwampCityV114 LilyPads
+08:43:01 | INFO: Data are loaded, start creating Blender stuff
+08:43:01 | INFO: Blender create Mesh node Mace_LOD0
+08:43:01 | INFO: Blender create Mesh node Mace_LOD1
+08:43:01 | INFO: Blender create Mesh node Mace_LOD2
+08:43:01 | INFO: glTF import finished in 0.03s
+AUDIT MeshyWeaponsSwampCityV114 Mace
+08:43:02 | INFO: Data are loaded, start creating Blender stuff
+08:43:02 | INFO: Blender create Mesh node SwampTree_LOD0
+08:43:02 | INFO: Blender create Mesh node SwampTree_LOD1
+08:43:02 | INFO: Blender create Mesh node SwampTree_LOD2
+08:43:02 | INFO: glTF import finished in 0.03s
+AUDIT MeshyWeaponsSwampCityV114 SwampTree
+08:43:02 | INFO: Data are loaded, start creating Blender stuff
+08:43:02 | INFO: Blender create Mesh node Wand_LOD0
+08:43:02 | INFO: Blender create Mesh node Wand_LOD1
+08:43:02 | INFO: Blender create Mesh node Wand_LOD2
+08:43:02 | INFO: glTF import finished in 0.02s
+AUDIT MeshyWeaponsSwampCityV114 Wand
+08:43:03 | INFO: Data are loaded, start creating Blender stuff
+08:43:03 | INFO: Blender create Mesh node Axe_LOD0
+08:43:03 | INFO: Blender create Mesh node Axe_LOD1
+08:43:03 | INFO: Blender create Mesh node Axe_LOD2
+08:43:03 | INFO: glTF import finished in 0.03s
+AUDIT MeshyWeaponsV104 Axe
+08:43:03 | INFO: Data are loaded, start creating Blender stuff
+08:43:03 | INFO: Blender create Mesh node Dagger_LOD0
+08:43:03 | INFO: Blender create Mesh node Dagger_LOD1
+08:43:03 | INFO: Blender create Mesh node Dagger_LOD2
+08:43:03 | INFO: glTF import finished in 0.03s
+AUDIT MeshyWeaponsV104 Dagger
+08:43:04 | INFO: Data are loaded, start creating Blender stuff
+08:43:04 | INFO: Blender create Mesh node Hammer_LOD0
+08:43:04 | INFO: Blender create Mesh node Hammer_LOD1
+08:43:04 | INFO: Blender create Mesh node Hammer_LOD2
+08:43:04 | INFO: glTF import finished in 0.02s
+AUDIT MeshyWeaponsV104 Hammer
+08:43:04 | INFO: Data are loaded, start creating Blender stuff
+08:43:04 | INFO: Blender create Mesh node Spear_LOD0
+08:43:04 | INFO: Blender create Mesh node Spear_LOD1
+08:43:04 | INFO: Blender create Mesh node Spear_LOD2
+08:43:04 | INFO: glTF import finished in 0.02s
+AUDIT MeshyWeaponsV104 Spear
+08:43:05 | INFO: Data are loaded, start creating Blender stuff
+08:43:05 | INFO: Blender create Mesh node Staff_LOD0
+08:43:05 | INFO: Blender create Mesh node Staff_LOD1
+08:43:05 | INFO: Blender create Mesh node Staff_LOD2
+08:43:05 | INFO: glTF import finished in 0.02s
+AUDIT MeshyWeaponsV104 Staff
+08:43:06 | INFO: Data are loaded, start creating Blender stuff
+08:43:06 | INFO: Blender create Mesh node Sword_LOD0
+08:43:06 | INFO: Blender create Mesh node Sword_LOD1
+08:43:06 | INFO: Blender create Mesh node Sword_LOD2
+08:43:06 | INFO: glTF import finished in 0.04s
+AUDIT MeshyWeaponsV104 Sword
+08:43:06 | INFO: Data are loaded, start creating Blender stuff
+08:43:06 | INFO: Blender create Mesh node ForestLog_LOD0
+08:43:06 | INFO: Blender create Mesh node ForestLog_LOD1
+08:43:06 | INFO: Blender create Mesh node ForestLog_LOD2
+08:43:06 | INFO: glTF import finished in 0.02s
+08:43:07 | INFO: Data are loaded, start creating Blender stuff
+08:43:07 | INFO: Blender create Mesh node ForestTree_LOD0
+08:43:07 | INFO: Blender create Mesh node ForestTree_LOD1
+08:43:07 | INFO: Blender create Mesh node ForestTree_LOD2
+08:43:07 | INFO: glTF import finished in 0.02s
+08:43:07 | INFO: Data are loaded, start creating Blender stuff
+08:43:07 | INFO: Blender create Mesh node MineCart_LOD0
+08:43:08 | INFO: Blender create Mesh node MineCart_LOD1
+08:43:08 | INFO: Blender create Mesh node MineCart_LOD2
+08:43:08 | INFO: glTF import finished in 0.03s
+08:43:08 | INFO: Data are loaded, start creating Blender stuff
+08:43:08 | INFO: Blender create Mesh node MineCrystal_LOD0
+08:43:08 | INFO: Blender create Mesh node MineCrystal_LOD1
+08:43:08 | INFO: Blender create Mesh node MineCrystal_LOD2
+08:43:08 | INFO: glTF import finished in 0.03s
+Blender 4.4.3 (hash 802179c51ccc built 2025-04-29 15:39:58)
+Fra:1 Mem:66.62M (Peak 66.62M) | Time:00:00.00 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | ForestLog_ReviewOnly
+Fra:1 Mem:66.62M (Peak 66.62M) | Time:00:00.00 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Label
+Fra:1 Mem:68.71M (Peak 68.71M) | Time:00:00.00 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Label.001
+Fra:1 Mem:69.09M (Peak 69.09M) | Time:00:00.00 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Label.002
+Fra:1 Mem:69.37M (Peak 69.37M) | Time:00:00.00 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Label.003
+Fra:1 Mem:69.45M (Peak 69.45M) | Time:00:00.00 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | MineCrystal_ReviewOnly
+Fra:1 Mem:70.58M (Peak 70.58M) | Time:00:00.01 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | ForestTree_ReviewOnly
+Fra:1 Mem:71.20M (Peak 71.20M) | Time:00:00.01 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | MineCart_ReviewOnly
+Fra:1 Mem:72.37M (Peak 72.55M) | Time:00:00.01 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Initializing
+Fra:1 Mem:71.59M (Peak 72.55M) | Time:00:00.01 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Updating Images | Loading Meshy_AI_texture_0_normal.003
+Fra:1 Mem:71.59M (Peak 72.55M) | Time:00:00.01 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Updating Images | Loading Meshy_AI_Mushroom_Moss_Log_1013125012_texture
+Fra:1 Mem:72.60M (Peak 72.60M) | Time:00:00.01 | Mem:1.00M, Peak:1.00M | Scene, ViewLayer | Updating Images | Loading MineCrystal_Metallic-MineCrystal_Roughness
+Fra:1 Mem:74.60M (Peak 74.60M) | Time:00:00.01 | Mem:2.00M, Peak:2.00M | Scene, ViewLayer | Updating Images | Loading ForestLog_Metallic-ForestLog_Roughness
+Fra:1 Mem:74.60M (Peak 74.60M) | Time:00:00.01 | Mem:3.00M, Peak:3.00M | Scene, ViewLayer | Updating Images | Loading Meshy_AI_Azure_Amethyst_Core_1013125126_texture
+Fra:1 Mem:76.60M (Peak 76.60M) | Time:00:00.02 | Mem:4.00M, Peak:4.00M | Scene, ViewLayer | Updating Images | Loading Meshy_AI_texture_0_normal
+Fra:1 Mem:76.60M (Peak 76.60M) | Time:00:00.02 | Mem:5.00M, Peak:5.00M | Scene, ViewLayer | Updating Images | Loading Meshy_AI_texture_0_normal.002
+Fra:1 Mem:78.60M (Peak 78.60M) | Time:00:00.02 | Mem:6.00M, Peak:6.00M | Scene, ViewLayer | Updating Images | Loading Meshy_AI_Emerald_Canopy_1013125012_texture
+Fra:1 Mem:78.60M (Peak 78.60M) | Time:00:00.02 | Mem:7.00M, Peak:7.00M | Scene, ViewLayer | Updating Images | Loading MineCart_Metallic-MineCart_Roughness
+Fra:1 Mem:80.60M (Peak 80.60M) | Time:00:00.02 | Mem:8.00M, Peak:8.00M | Scene, ViewLayer | Updating Images | Loading ForestTree_Metallic-ForestTree_Roughness
+Fra:1 Mem:80.60M (Peak 80.60M) | Time:00:00.02 | Mem:9.00M, Peak:9.00M | Scene, ViewLayer | Updating Images | Loading Meshy_AI_Cushioned_Mine_Cart_1013125126_texture
+Fra:1 Mem:81.60M (Peak 81.60M) | Time:00:00.02 | Mem:10.00M, Peak:10.00M | Scene, ViewLayer | Updating Images | Loading Meshy_AI_texture_0_normal.001
+Fra:1 Mem:83.00M (Peak 83.00M) | Time:00:00.02 | Mem:12.00M, Peak:12.00M | Scene, ViewLayer | Waiting for render to start
+Fra:1 Mem:83.00M (Peak 83.00M) | Time:00:00.02 | Mem:12.00M, Peak:12.00M | Scene, ViewLayer | Loading render kernels (may take a few minutes the first time)
+Fra:1 Mem:83.00M (Peak 83.00M) | Time:00:00.02 | Mem:12.00M, Peak:12.00M | Scene, ViewLayer | Updating Scene
+Fra:1 Mem:83.00M (Peak 83.00M) | Time:00:00.02 | Mem:12.00M, Peak:12.00M | Scene, ViewLayer | Updating Shaders
+Fra:1 Mem:83.09M (Peak 83.09M) | Time:00:00.02 | Mem:12.00M, Peak:12.00M | Scene, ViewLayer | Updating Procedurals
+Fra:1 Mem:83.09M (Peak 83.09M) | Time:00:00.02 | Mem:12.00M, Peak:12.00M | Scene, ViewLayer | Updating Background
+Fra:1 Mem:83.09M (Peak 83.09M) | Time:00:00.02 | Mem:12.00M, Peak:12.00M | Scene, ViewLayer | Updating Camera
+Fra:1 Mem:83.09M (Peak 83.09M) | Time:00:00.02 | Mem:12.00M, Peak:12.00M | Scene, ViewLayer | Updating Meshes Flags
+Fra:1 Mem:83.09M (Peak 83.09M) | Time:00:00.02 | Mem:12.00M, Peak:12.00M | Scene, ViewLayer | Updating Objects
+Fra:1 Mem:83.09M (Peak 83.09M) | Time:00:00.02 | Mem:12.00M, Peak:12.00M | Scene, ViewLayer | Updating Objects | Copying Transformations to device
+Fra:1 Mem:83.09M (Peak 83.09M) | Time:00:00.02 | Mem:12.01M, Peak:12.01M | Scene, ViewLayer | Updating Objects | Applying Static Transformations
+Fra:1 Mem:83.09M (Peak 83.09M) | Time:00:00.02 | Mem:12.01M, Peak:12.01M | Scene, ViewLayer | Updating Particle Systems
+Fra:1 Mem:83.09M (Peak 83.09M) | Time:00:00.02 | Mem:12.01M, Peak:12.01M | Scene, ViewLayer | Updating Particle Systems | Copying Particles to device
+Fra:1 Mem:83.09M (Peak 83.09M) | Time:00:00.02 | Mem:12.01M, Peak:12.01M | Scene, ViewLayer | Updating Meshes
+Fra:1 Mem:83.38M (Peak 83.38M) | Time:00:00.02 | Mem:12.01M, Peak:12.01M | Scene, ViewLayer | Updating Mesh | Computing attributes
+Fra:1 Mem:84.67M (Peak 84.67M) | Time:00:00.02 | Mem:12.01M, Peak:12.01M | Scene, ViewLayer | Updating Mesh | Copying Attributes to device
+Fra:1 Mem:84.67M (Peak 84.67M) | Time:00:00.02 | Mem:13.30M, Peak:13.30M | Scene, ViewLayer | Updating Scene BVH | Building
+Fra:1 Mem:84.67M (Peak 84.67M) | Time:00:00.02 | Mem:13.30M, Peak:13.30M | Scene, ViewLayer | Updating Scene BVH | Building BVH
+Fra:1 Mem:84.67M (Peak 84.67M) | Time:00:00.02 | Mem:13.87M, Peak:13.87M | Scene, ViewLayer | Updating Scene BVH | Building BVH 0%
+Fra:1 Mem:84.67M (Peak 84.67M) | Time:00:00.03 | Mem:14.56M, Peak:15.14M | Scene, ViewLayer | Updating Scene BVH | Copying BVH to device
+Fra:1 Mem:84.67M (Peak 84.67M) | Time:00:00.03 | Mem:14.56M, Peak:15.14M | Scene, ViewLayer | Updating Mesh | Computing normals
+Fra:1 Mem:85.62M (Peak 85.62M) | Time:00:00.03 | Mem:14.56M, Peak:15.14M | Scene, ViewLayer | Updating Mesh | Copying Mesh to device
+Fra:1 Mem:85.62M (Peak 85.62M) | Time:00:00.03 | Mem:15.52M, Peak:15.52M | Scene, ViewLayer | Updating Objects Flags
+Fra:1 Mem:85.62M (Peak 85.62M) | Time:00:00.03 | Mem:15.52M, Peak:15.52M | Scene, ViewLayer | Updating Primitive Offsets
+Fra:1 Mem:85.62M (Peak 85.62M) | Time:00:00.03 | Mem:15.52M, Peak:15.52M | Scene, ViewLayer | Updating Images
+Fra:1 Mem:85.62M (Peak 85.62M) | Time:00:00.03 | Mem:15.52M, Peak:15.52M | Scene, ViewLayer | Updating Camera Volume
+Fra:1 Mem:85.62M (Peak 85.62M) | Time:00:00.03 | Mem:15.52M, Peak:15.52M | Scene, ViewLayer | Updating Lookup Tables
+Fra:1 Mem:85.62M (Peak 85.62M) | Time:00:00.03 | Mem:15.60M, Peak:15.60M | Scene, ViewLayer | Updating Lights
+Fra:1 Mem:85.62M (Peak 85.62M) | Time:00:00.03 | Mem:15.60M, Peak:15.60M | Scene, ViewLayer | Updating Lights | Computing tree
+Fra:1 Mem:85.62M (Peak 85.62M) | Time:00:00.03 | Mem:15.60M, Peak:15.60M | Scene, ViewLayer | Updating Integrator
+Fra:1 Mem:85.62M (Peak 85.62M) | Time:00:00.03 | Mem:15.60M, Peak:15.60M | Scene, ViewLayer | Updating Film
+Fra:1 Mem:85.63M (Peak 85.63M) | Time:00:00.03 | Mem:15.52M, Peak:15.60M | Scene, ViewLayer | Updating Lookup Tables
+Fra:1 Mem:85.63M (Peak 85.63M) | Time:00:00.03 | Mem:15.60M, Peak:15.60M | Scene, ViewLayer | Updating Baking
+Fra:1 Mem:85.63M (Peak 85.63M) | Time:00:00.03 | Mem:15.60M, Peak:15.60M | Scene, ViewLayer | Updating Device | Writing constant memory
+Fra:1 Mem:85.63M (Peak 85.63M) | Time:00:00.03 | Mem:15.60M, Peak:15.60M | Scene, ViewLayer | Sample 0/4
+Fra:1 Mem:109.38M (Peak 109.38M) | Time:00:00.24 | Remaining:00:00.60 | Mem:39.35M, Peak:39.35M | Scene, ViewLayer | Sample 1/4
+Fra:1 Mem:119.93M (Peak 141.02M) | Time:00:01.00 | Mem:39.35M, Peak:39.35M | Scene, ViewLayer | Sample 4/4
+Fra:1 Mem:119.93M (Peak 141.02M) | Time:00:01.00 | Mem:39.35M, Peak:39.35M | Scene, ViewLayer | Finished
+Saved: 'C:\Users\Usuario\Documents\Projetos\Unity\Infinite Gacha\InfiniteGacha\Docs\0.121.2\ModelAudit-20261023\NativeSmall\World-1-25.png'
+Time: 00:01.10 (Saving: 00:00.10)
+
+SHEET World 1 25
+08:43:10 | INFO: Data are loaded, start creating Blender stuff
+08:43:10 | INFO: Blender create Mesh node ForestLog_LOD0
+08:43:10 | INFO: Blender create Mesh node ForestLog_LOD1
+08:43:10 | INFO: Blender create Mesh node ForestLog_LOD2
+08:43:10 | INFO: glTF import finished in 0.03s
+08:43:11 | INFO: Data are loaded, start creating Blender stuff
+08:43:11 | INFO: Blender create Mesh node ForestTree_LOD0
+08:43:11 | INFO: Blender create Mesh node ForestTree_LOD1
+08:43:11 | INFO: Blender create Mesh node ForestTree_LOD2
+08:43:11 | INFO: glTF import finished in 0.02s
+08:43:11 | INFO: Data are loaded, start creating Blender stuff
+08:43:11 | INFO: Blender create Mesh node MineCart_LOD0
+08:43:11 | INFO: Blender create Mesh node MineCart_LOD1
+08:43:11 | INFO: Blender create Mesh node MineCart_LOD2
+08:43:11 | INFO: glTF import finished in 0.03s
+08:43:12 | INFO: Data are loaded, start creating Blender stuff
+08:43:12 | INFO: Blender create Mesh node MineCrystal_LOD0
+08:43:12 | INFO: Blender create Mesh node MineCrystal_LOD1
+08:43:12 | INFO: Blender create Mesh node MineCrystal_LOD2
+08:43:12 | INFO: glTF import finished in 0.02s
+Fra:1 Mem:68.62M (Peak 68.62M) | Time:00:00.00 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | ForestLog_ReviewOnly
+Fra:1 Mem:68.62M (Peak 68.62M) | Time:00:00.00 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Label
+Fra:1 Mem:69.24M (Peak 69.24M) | Time:00:00.00 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Label.001
+Fra:1 Mem:69.31M (Peak 69.31M) | Time:00:00.00 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Label.002
+Fra:1 Mem:69.37M (Peak 69.37M) | Time:00:00.00 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Label.003
+Fra:1 Mem:69.71M (Peak 69.71M) | Time:00:00.00 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | MineCrystal_ReviewOnly
+Fra:1 Mem:70.25M (Peak 70.25M) | Time:00:00.00 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | ForestTree_ReviewOnly
+Fra:1 Mem:71.51M (Peak 71.51M) | Time:00:00.01 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | MineCart_ReviewOnly
+Fra:1 Mem:72.37M (Peak 72.55M) | Time:00:00.01 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Initializing
+Fra:1 Mem:71.59M (Peak 72.55M) | Time:00:00.02 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Updating Images | Loading Meshy_AI_texture_0_normal.003
+Fra:1 Mem:72.59M (Peak 72.59M) | Time:00:00.02 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Updating Images | Loading Meshy_AI_Mushroom_Moss_Log_1013125012_texture
+Fra:1 Mem:73.60M (Peak 73.60M) | Time:00:00.02 | Mem:1.00M, Peak:1.00M | Scene, ViewLayer | Updating Images | Loading MineCrystal_Metallic-MineCrystal_Roughness
+Fra:1 Mem:73.60M (Peak 73.60M) | Time:00:00.02 | Mem:2.00M, Peak:2.00M | Scene, ViewLayer | Updating Images | Loading ForestLog_Metallic-ForestLog_Roughness
+Fra:1 Mem:74.60M (Peak 74.60M) | Time:00:00.02 | Mem:3.00M, Peak:3.00M | Scene, ViewLayer | Updating Images | Loading Meshy_AI_Azure_Amethyst_Core_1013125126_texture
+Fra:1 Mem:75.60M (Peak 75.60M) | Time:00:00.02 | Mem:4.00M, Peak:4.00M | Scene, ViewLayer | Updating Images | Loading Meshy_AI_texture_0_normal
+Fra:1 Mem:77.60M (Peak 77.60M) | Time:00:00.02 | Mem:5.00M, Peak:5.00M | Scene, ViewLayer | Updating Images | Loading Meshy_AI_texture_0_normal.002
+Fra:1 Mem:77.60M (Peak 77.60M) | Time:00:00.02 | Mem:6.00M, Peak:6.00M | Scene, ViewLayer | Updating Images | Loading Meshy_AI_Emerald_Canopy_1013125012_texture
+Fra:1 Mem:78.60M (Peak 78.60M) | Time:00:00.02 | Mem:7.00M, Peak:7.00M | Scene, ViewLayer | Updating Images | Loading MineCart_Metallic-MineCart_Roughness
+Fra:1 Mem:79.60M (Peak 79.60M) | Time:00:00.02 | Mem:8.00M, Peak:8.00M | Scene, ViewLayer | Updating Images | Loading ForestTree_Metallic-ForestTree_Roughness
+Fra:1 Mem:80.60M (Peak 80.60M) | Time:00:00.02 | Mem:9.00M, Peak:9.00M | Scene, ViewLayer | Updating Images | Loading Meshy_AI_Cushioned_Mine_Cart_1013125126_texture
+Fra:1 Mem:81.60M (Peak 81.60M) | Time:00:00.02 | Mem:10.00M, Peak:10.00M | Scene, ViewLayer | Updating Images | Loading Meshy_AI_texture_0_normal.001
+Fra:1 Mem:83.00M (Peak 83.00M) | Time:00:00.02 | Mem:12.00M, Peak:12.00M | Scene, ViewLayer | Waiting for render to start
+Fra:1 Mem:83.00M (Peak 83.00M) | Time:00:00.02 | Mem:12.00M, Peak:12.00M | Scene, ViewLayer | Loading render kernels (may take a few minutes the first time)
+Fra:1 Mem:83.00M (Peak 83.00M) | Time:00:00.02 | Mem:12.00M, Peak:12.00M | Scene, ViewLayer | Updating Scene
+Fra:1 Mem:83.00M (Peak 83.00M) | Time:00:00.02 | Mem:12.00M, Peak:12.00M | Scene, ViewLayer | Updating Shaders
+Fra:1 Mem:83.09M (Peak 83.09M) | Time:00:00.02 | Mem:12.00M, Peak:12.00M | Scene, ViewLayer | Updating Procedurals
+Fra:1 Mem:83.09M (Peak 83.09M) | Time:00:00.02 | Mem:12.00M, Peak:12.00M | Scene, ViewLayer | Updating Background
+Fra:1 Mem:83.09M (Peak 83.09M) | Time:00:00.03 | Mem:12.00M, Peak:12.00M | Scene, ViewLayer | Updating Camera
+Fra:1 Mem:83.09M (Peak 83.09M) | Time:00:00.03 | Mem:12.00M, Peak:12.00M | Scene, ViewLayer | Updating Meshes Flags
+Fra:1 Mem:83.09M (Peak 83.09M) | Time:00:00.03 | Mem:12.00M, Peak:12.00M | Scene, ViewLayer | Updating Objects
+Fra:1 Mem:83.09M (Peak 83.09M) | Time:00:00.03 | Mem:12.00M, Peak:12.00M | Scene, ViewLayer | Updating Objects | Copying Transformations to device
+Fra:1 Mem:83.09M (Peak 83.09M) | Time:00:00.03 | Mem:12.01M, Peak:12.01M | Scene, ViewLayer | Updating Objects | Applying Static Transformations
+Fra:1 Mem:83.09M (Peak 83.09M) | Time:00:00.03 | Mem:12.01M, Peak:12.01M | Scene, ViewLayer | Updating Particle Systems
+Fra:1 Mem:83.09M (Peak 83.09M) | Time:00:00.03 | Mem:12.01M, Peak:12.01M | Scene, ViewLayer | Updating Particle Systems | Copying Particles to device
+Fra:1 Mem:83.09M (Peak 83.09M) | Time:00:00.03 | Mem:12.01M, Peak:12.01M | Scene, ViewLayer | Updating Meshes
+Fra:1 Mem:83.38M (Peak 83.38M) | Time:00:00.03 | Mem:12.01M, Peak:12.01M | Scene, ViewLayer | Updating Mesh | Computing attributes
+Fra:1 Mem:84.67M (Peak 84.67M) | Time:00:00.03 | Mem:12.01M, Peak:12.01M | Scene, ViewLayer | Updating Mesh | Copying Attributes to device
+Fra:1 Mem:84.67M (Peak 84.67M) | Time:00:00.03 | Mem:13.30M, Peak:13.30M | Scene, ViewLayer | Updating Scene BVH | Building
+Fra:1 Mem:84.67M (Peak 84.67M) | Time:00:00.03 | Mem:13.30M, Peak:13.30M | Scene, ViewLayer | Updating Scene BVH | Building BVH
+Fra:1 Mem:84.67M (Peak 84.67M) | Time:00:00.03 | Mem:13.87M, Peak:13.87M | Scene, ViewLayer | Updating Scene BVH | Building BVH 0%
+Fra:1 Mem:84.67M (Peak 84.67M) | Time:00:00.04 | Mem:14.56M, Peak:15.14M | Scene, ViewLayer | Updating Scene BVH | Copying BVH to device
+Fra:1 Mem:84.67M (Peak 84.67M) | Time:00:00.04 | Mem:14.56M, Peak:15.14M | Scene, ViewLayer | Updating Mesh | Computing normals
+Fra:1 Mem:85.62M (Peak 85.62M) | Time:00:00.04 | Mem:14.56M, Peak:15.14M | Scene, ViewLayer | Updating Mesh | Copying Mesh to device
+Fra:1 Mem:85.62M (Peak 85.62M) | Time:00:00.04 | Mem:15.52M, Peak:15.52M | Scene, ViewLayer | Updating Objects Flags
+Fra:1 Mem:85.62M (Peak 85.62M) | Time:00:00.04 | Mem:15.52M, Peak:15.52M | Scene, ViewLayer | Updating Primitive Offsets
+Fra:1 Mem:85.62M (Peak 85.62M) | Time:00:00.04 | Mem:15.52M, Peak:15.52M | Scene, ViewLayer | Updating Images
+Fra:1 Mem:85.62M (Peak 85.62M) | Time:00:00.04 | Mem:15.52M, Peak:15.52M | Scene, ViewLayer | Updating Camera Volume
+Fra:1 Mem:85.62M (Peak 85.62M) | Time:00:00.04 | Mem:15.52M, Peak:15.52M | Scene, ViewLayer | Updating Lookup Tables
+Fra:1 Mem:85.62M (Peak 85.62M) | Time:00:00.05 | Mem:15.60M, Peak:15.60M | Scene, ViewLayer | Updating Lights
+Fra:1 Mem:85.62M (Peak 85.62M) | Time:00:00.05 | Mem:15.60M, Peak:15.60M | Scene, ViewLayer | Updating Lights | Computing tree
+Fra:1 Mem:85.62M (Peak 85.62M) | Time:00:00.05 | Mem:15.60M, Peak:15.60M | Scene, ViewLayer | Updating Integrator
+Fra:1 Mem:85.62M (Peak 85.62M) | Time:00:00.05 | Mem:15.60M, Peak:15.60M | Scene, ViewLayer | Updating Film
+Fra:1 Mem:85.63M (Peak 85.63M) | Time:00:00.05 | Mem:15.52M, Peak:15.60M | Scene, ViewLayer | Updating Lookup Tables
+Fra:1 Mem:85.63M (Peak 85.63M) | Time:00:00.05 | Mem:15.60M, Peak:15.60M | Scene, ViewLayer | Updating Baking
+Fra:1 Mem:85.63M (Peak 85.63M) | Time:00:00.05 | Mem:15.60M, Peak:15.60M | Scene, ViewLayer | Updating Device | Writing constant memory
+Fra:1 Mem:85.63M (Peak 85.63M) | Time:00:00.05 | Mem:15.60M, Peak:15.60M | Scene, ViewLayer | Sample 0/4
+Fra:1 Mem:109.38M (Peak 109.38M) | Time:00:00.28 | Remaining:00:00.68 | Mem:39.35M, Peak:39.35M | Scene, ViewLayer | Sample 1/4
+Fra:1 Mem:119.93M (Peak 141.02M) | Time:00:01.09 | Mem:39.35M, Peak:39.35M | Scene, ViewLayer | Sample 4/4
+Fra:1 Mem:119.93M (Peak 141.02M) | Time:00:01.09 | Mem:39.35M, Peak:39.35M | Scene, ViewLayer | Finished
+Saved: 'C:\Users\Usuario\Documents\Projetos\Unity\Infinite Gacha\InfiniteGacha\Docs\0.121.2\ModelAudit-20261023\NativeSmall\World-1-205.png'
+Time: 00:01.25 (Saving: 00:00.15)
+
+SHEET World 1 205
+08:43:14 | INFO: Data are loaded, start creating Blender stuff
+08:43:14 | INFO: Blender create Mesh node MineTower_LOD0
+08:43:14 | INFO: Blender create Mesh node MineTower_LOD1
+08:43:14 | INFO: Blender create Mesh node MineTower_LOD2
+08:43:14 | INFO: glTF import finished in 0.04s
+08:43:15 | INFO: Data are loaded, start creating Blender stuff
+08:43:15 | INFO: Blender create Mesh node PlainsGrass_LOD0
+08:43:15 | INFO: Blender create Mesh node PlainsGrass_LOD1
+08:43:15 | INFO: Blender create Mesh node PlainsGrass_LOD2
+08:43:15 | INFO: glTF import finished in 0.03s
+08:43:16 | INFO: Data are loaded, start creating Blender stuff
+08:43:16 | INFO: Blender create Mesh node PlainsRocks_LOD0
+08:43:16 | INFO: Blender create Mesh node PlainsRocks_LOD1
+08:43:16 | INFO: Blender create Mesh node PlainsRocks_LOD2
+08:43:16 | INFO: glTF import finished in 0.02s
+08:43:16 | INFO: Data are loaded, start creating Blender stuff
+08:43:16 | INFO: Blender create Mesh node Rocks_LOD0
+08:43:16 | INFO: Blender create Mesh node Rocks_LOD1
+08:43:16 | INFO: Blender create Mesh node Rocks_LOD2
+08:43:16 | INFO: glTF import finished in 0.02s
+Fra:1 Mem:64.36M (Peak 64.36M) | Time:00:00.00 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | MineTower_ReviewOnly
+Fra:1 Mem:64.36M (Peak 64.36M) | Time:00:00.00 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Label
+Fra:1 Mem:64.78M (Peak 64.78M) | Time:00:00.00 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Label.001
+Fra:1 Mem:65.14M (Peak 65.14M) | Time:00:00.00 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Label.002
+Fra:1 Mem:65.23M (Peak 65.23M) | Time:00:00.00 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Label.003
+Fra:1 Mem:65.57M (Peak 65.57M) | Time:00:00.00 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Rocks_ReviewOnly
+Fra:1 Mem:66.34M (Peak 66.34M) | Time:00:00.00 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | PlainsGrass_ReviewOnly
+Fra:1 Mem:67.20M (Peak 67.20M) | Time:00:00.00 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | PlainsRocks_ReviewOnly
+Fra:1 Mem:67.70M (Peak 68.08M) | Time:00:00.01 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Initializing
+Fra:1 Mem:66.92M (Peak 68.08M) | Time:00:00.01 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Updating Images | Loading Normal
+Fra:1 Mem:66.92M (Peak 68.08M) | Time:00:00.01 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Updating Images | Loading Meshy_AI_Timber_Watchtower_1013125125_texture
+Fra:1 Mem:67.93M (Peak 68.08M) | Time:00:00.01 | Mem:1.00M, Peak:1.00M | Scene, ViewLayer | Updating Images | Loading Rocks_Metallic-Rocks_Roughness
+Fra:1 Mem:69.93M (Peak 69.93M) | Time:00:00.01 | Mem:2.00M, Peak:2.00M | Scene, ViewLayer | Updating Images | Loading MineTower_Metallic-MineTower_Roughness
+Fra:1 Mem:69.93M (Peak 69.93M) | Time:00:00.01 | Mem:3.00M, Peak:3.00M | Scene, ViewLayer | Updating Images | Loading BaseColor
+Fra:1 Mem:70.93M (Peak 70.93M) | Time:00:00.01 | Mem:4.00M, Peak:4.00M | Scene, ViewLayer | Updating Images | Loading Meshy_AI_texture_0_normal
+Fra:1 Mem:71.93M (Peak 71.93M) | Time:00:00.02 | Mem:5.00M, Peak:5.00M | Scene, ViewLayer | Updating Images | Loading Meshy_AI_texture_0_normal.002
+Fra:1 Mem:72.93M (Peak 72.93M) | Time:00:00.02 | Mem:6.00M, Peak:6.00M | Scene, ViewLayer | Updating Images | Loading Meshy_AI_Meadow_Bloom_1013125047_texture
+Fra:1 Mem:73.93M (Peak 73.93M) | Time:00:00.02 | Mem:7.00M, Peak:7.00M | Scene, ViewLayer | Updating Images | Loading PlainsRocks_Metallic-PlainsRocks_Roughness
+Fra:1 Mem:74.93M (Peak 74.93M) | Time:00:00.02 | Mem:8.00M, Peak:8.00M | Scene, ViewLayer | Updating Images | Loading PlainsGrass_Metallic-PlainsGrass_Roughness
+Fra:1 Mem:75.93M (Peak 75.93M) | Time:00:00.02 | Mem:9.00M, Peak:9.00M | Scene, ViewLayer | Updating Images | Loading Meshy_AI_Sunlit_Stone_Cairn_1013125047_texture
+Fra:1 Mem:76.93M (Peak 76.93M) | Time:00:00.02 | Mem:10.00M, Peak:10.00M | Scene, ViewLayer | Updating Images | Loading Meshy_AI_texture_0_normal.001
+Fra:1 Mem:78.33M (Peak 78.33M) | Time:00:00.02 | Mem:12.00M, Peak:12.00M | Scene, ViewLayer | Waiting for render to start
+Fra:1 Mem:78.33M (Peak 78.33M) | Time:00:00.02 | Mem:12.00M, Peak:12.00M | Scene, ViewLayer | Loading render kernels (may take a few minutes the first time)
+Fra:1 Mem:78.33M (Peak 78.33M) | Time:00:00.02 | Mem:12.00M, Peak:12.00M | Scene, ViewLayer | Updating Scene
+Fra:1 Mem:78.33M (Peak 78.33M) | Time:00:00.02 | Mem:12.00M, Peak:12.00M | Scene, ViewLayer | Updating Shaders
+Fra:1 Mem:78.41M (Peak 78.41M) | Time:00:00.02 | Mem:12.00M, Peak:12.00M | Scene, ViewLayer | Updating Procedurals
+Fra:1 Mem:78.41M (Peak 78.41M) | Time:00:00.02 | Mem:12.00M, Peak:12.00M | Scene, ViewLayer | Updating Background
+Fra:1 Mem:78.41M (Peak 78.41M) | Time:00:00.02 | Mem:12.00M, Peak:12.00M | Scene, ViewLayer | Updating Camera
+Fra:1 Mem:78.41M (Peak 78.41M) | Time:00:00.02 | Mem:12.00M, Peak:12.00M | Scene, ViewLayer | Updating Meshes Flags
+Fra:1 Mem:78.41M (Peak 78.41M) | Time:00:00.02 | Mem:12.00M, Peak:12.00M | Scene, ViewLayer | Updating Objects
+Fra:1 Mem:78.41M (Peak 78.41M) | Time:00:00.02 | Mem:12.00M, Peak:12.00M | Scene, ViewLayer | Updating Objects | Copying Transformations to device
+Fra:1 Mem:78.42M (Peak 78.42M) | Time:00:00.02 | Mem:12.01M, Peak:12.01M | Scene, ViewLayer | Updating Objects | Applying Static Transformations
+Fra:1 Mem:78.42M (Peak 78.42M) | Time:00:00.02 | Mem:12.01M, Peak:12.01M | Scene, ViewLayer | Updating Particle Systems
+Fra:1 Mem:78.42M (Peak 78.42M) | Time:00:00.02 | Mem:12.01M, Peak:12.01M | Scene, ViewLayer | Updating Particle Systems | Copying Particles to device
+Fra:1 Mem:78.42M (Peak 78.42M) | Time:00:00.02 | Mem:12.01M, Peak:12.01M | Scene, ViewLayer | Updating Meshes
+Fra:1 Mem:78.68M (Peak 78.68M) | Time:00:00.02 | Mem:12.01M, Peak:12.01M | Scene, ViewLayer | Updating Mesh | Computing attributes
+Fra:1 Mem:79.89M (Peak 79.89M) | Time:00:00.02 | Mem:12.01M, Peak:12.01M | Scene, ViewLayer | Updating Mesh | Copying Attributes to device
+Fra:1 Mem:79.89M (Peak 79.89M) | Time:00:00.03 | Mem:13.22M, Peak:13.22M | Scene, ViewLayer | Updating Scene BVH | Building
+Fra:1 Mem:79.89M (Peak 79.89M) | Time:00:00.03 | Mem:13.22M, Peak:13.22M | Scene, ViewLayer | Updating Scene BVH | Building BVH
+Fra:1 Mem:79.89M (Peak 79.89M) | Time:00:00.03 | Mem:13.74M, Peak:13.74M | Scene, ViewLayer | Updating Scene BVH | Building BVH 0%
+Fra:1 Mem:79.89M (Peak 79.89M) | Time:00:00.03 | Mem:14.38M, Peak:14.90M | Scene, ViewLayer | Updating Scene BVH | Copying BVH to device
+Fra:1 Mem:79.89M (Peak 79.89M) | Time:00:00.03 | Mem:14.38M, Peak:14.90M | Scene, ViewLayer | Updating Mesh | Computing normals
+Fra:1 Mem:80.90M (Peak 80.90M) | Time:00:00.03 | Mem:14.38M, Peak:14.90M | Scene, ViewLayer | Updating Mesh | Copying Mesh to device
+Fra:1 Mem:80.90M (Peak 80.90M) | Time:00:00.03 | Mem:15.38M, Peak:15.38M | Scene, ViewLayer | Updating Objects Flags
+Fra:1 Mem:80.90M (Peak 80.90M) | Time:00:00.03 | Mem:15.38M, Peak:15.38M | Scene, ViewLayer | Updating Primitive Offsets
+Fra:1 Mem:80.90M (Peak 80.90M) | Time:00:00.03 | Mem:15.38M, Peak:15.38M | Scene, ViewLayer | Updating Images
+Fra:1 Mem:80.90M (Peak 80.90M) | Time:00:00.03 | Mem:15.38M, Peak:15.38M | Scene, ViewLayer | Updating Camera Volume
+Fra:1 Mem:80.90M (Peak 80.90M) | Time:00:00.03 | Mem:15.38M, Peak:15.38M | Scene, ViewLayer | Updating Lookup Tables
+Fra:1 Mem:80.90M (Peak 80.90M) | Time:00:00.04 | Mem:15.46M, Peak:15.46M | Scene, ViewLayer | Updating Lights
+Fra:1 Mem:80.90M (Peak 80.90M) | Time:00:00.04 | Mem:15.47M, Peak:15.47M | Scene, ViewLayer | Updating Lights | Computing tree
+Fra:1 Mem:80.90M (Peak 80.90M) | Time:00:00.04 | Mem:15.47M, Peak:15.47M | Scene, ViewLayer | Updating Integrator
+Fra:1 Mem:80.90M (Peak 80.90M) | Time:00:00.04 | Mem:15.47M, Peak:15.47M | Scene, ViewLayer | Updating Film
+Fra:1 Mem:80.90M (Peak 80.90M) | Time:00:00.04 | Mem:15.38M, Peak:15.47M | Scene, ViewLayer | Updating Lookup Tables
+Fra:1 Mem:80.90M (Peak 80.90M) | Time:00:00.04 | Mem:15.47M, Peak:15.47M | Scene, ViewLayer | Updating Baking
+Fra:1 Mem:80.90M (Peak 80.90M) | Time:00:00.04 | Mem:15.47M, Peak:15.47M | Scene, ViewLayer | Updating Device | Writing constant memory
+Fra:1 Mem:80.90M (Peak 80.90M) | Time:00:00.04 | Mem:15.47M, Peak:15.47M | Scene, ViewLayer | Sample 0/4
+Fra:1 Mem:104.65M (Peak 104.65M) | Time:00:00.22 | Remaining:00:00.53 | Mem:39.21M, Peak:39.21M | Scene, ViewLayer | Sample 1/4
+Fra:1 Mem:115.20M (Peak 136.30M) | Time:00:00.84 | Mem:39.21M, Peak:39.21M | Scene, ViewLayer | Sample 4/4
+Fra:1 Mem:115.20M (Peak 136.30M) | Time:00:00.84 | Mem:39.21M, Peak:39.21M | Scene, ViewLayer | Finished
+Saved: 'C:\Users\Usuario\Documents\Projetos\Unity\Infinite Gacha\InfiniteGacha\Docs\0.121.2\ModelAudit-20261023\NativeSmall\World-2-25.png'
+Time: 00:00.94 (Saving: 00:00.08)
+
+SHEET World 2 25
+08:43:18 | INFO: Data are loaded, start creating Blender stuff
+08:43:18 | INFO: Blender create Mesh node MineTower_LOD0
+08:43:18 | INFO: Blender create Mesh node MineTower_LOD1
+08:43:18 | INFO: Blender create Mesh node MineTower_LOD2
+08:43:18 | INFO: glTF import finished in 0.03s
+08:43:18 | INFO: Data are loaded, start creating Blender stuff
+08:43:18 | INFO: Blender create Mesh node PlainsGrass_LOD0
+08:43:18 | INFO: Blender create Mesh node PlainsGrass_LOD1
+08:43:18 | INFO: Blender create Mesh node PlainsGrass_LOD2
+08:43:18 | INFO: glTF import finished in 0.02s
+08:43:19 | INFO: Data are loaded, start creating Blender stuff
+08:43:19 | INFO: Blender create Mesh node PlainsRocks_LOD0
+08:43:19 | INFO: Blender create Mesh node PlainsRocks_LOD1
+08:43:19 | INFO: Blender create Mesh node PlainsRocks_LOD2
+08:43:19 | INFO: glTF import finished in 0.02s
+08:43:20 | INFO: Data are loaded, start creating Blender stuff
+08:43:20 | INFO: Blender create Mesh node Rocks_LOD0
+08:43:20 | INFO: Blender create Mesh node Rocks_LOD1
+08:43:20 | INFO: Blender create Mesh node Rocks_LOD2
+08:43:20 | INFO: glTF import finished in 0.03s
+Fra:1 Mem:64.36M (Peak 64.36M) | Time:00:00.00 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | MineTower_ReviewOnly
+Fra:1 Mem:64.36M (Peak 64.36M) | Time:00:00.00 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Label
+Fra:1 Mem:65.03M (Peak 65.03M) | Time:00:00.00 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Label.001
+Fra:1 Mem:65.14M (Peak 65.14M) | Time:00:00.00 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Label.002
+Fra:1 Mem:64.89M (Peak 65.14M) | Time:00:00.00 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Label.003
+Fra:1 Mem:65.57M (Peak 65.57M) | Time:00:00.00 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Rocks_ReviewOnly
+Fra:1 Mem:66.07M (Peak 66.07M) | Time:00:00.00 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | PlainsGrass_ReviewOnly
+Fra:1 Mem:67.03M (Peak 67.41M) | Time:00:00.01 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | PlainsRocks_ReviewOnly
+Fra:1 Mem:67.71M (Peak 68.08M) | Time:00:00.01 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Initializing
+Fra:1 Mem:66.92M (Peak 68.08M) | Time:00:00.01 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Updating Images | Loading Normal
+Fra:1 Mem:68.93M (Peak 68.93M) | Time:00:00.01 | Mem:1.00M, Peak:1.00M | Scene, ViewLayer | Updating Images | Loading MineTower_Metallic-MineTower_Roughness
+Fra:1 Mem:68.93M (Peak 68.93M) | Time:00:00.01 | Mem:2.00M, Peak:2.00M | Scene, ViewLayer | Updating Images | Loading Rocks_Metallic-Rocks_Roughness
+Fra:1 Mem:69.93M (Peak 69.93M) | Time:00:00.01 | Mem:3.00M, Peak:3.00M | Scene, ViewLayer | Updating Images | Loading Meshy_AI_texture_0_normal
+Fra:1 Mem:70.93M (Peak 70.93M) | Time:00:00.01 | Mem:4.00M, Peak:4.00M | Scene, ViewLayer | Updating Images | Loading BaseColor
+Fra:1 Mem:71.93M (Peak 71.93M) | Time:00:00.01 | Mem:5.00M, Peak:5.00M | Scene, ViewLayer | Updating Images | Loading Meshy_AI_Meadow_Bloom_1013125047_texture
+Fra:1 Mem:72.93M (Peak 72.93M) | Time:00:00.02 | Mem:6.00M, Peak:6.00M | Scene, ViewLayer | Updating Images | Loading Meshy_AI_texture_0_normal.002
+Fra:1 Mem:73.93M (Peak 73.93M) | Time:00:00.02 | Mem:7.00M, Peak:7.00M | Scene, ViewLayer | Updating Images | Loading PlainsGrass_Metallic-PlainsGrass_Roughness
+Fra:1 Mem:74.93M (Peak 74.93M) | Time:00:00.02 | Mem:8.00M, Peak:8.00M | Scene, ViewLayer | Updating Images | Loading PlainsRocks_Metallic-PlainsRocks_Roughness
+Fra:1 Mem:75.93M (Peak 75.93M) | Time:00:00.02 | Mem:9.00M, Peak:9.00M | Scene, ViewLayer | Updating Images | Loading Meshy_AI_texture_0_normal.001
+Fra:1 Mem:76.93M (Peak 76.93M) | Time:00:00.02 | Mem:10.00M, Peak:10.00M | Scene, ViewLayer | Updating Images | Loading Meshy_AI_Sunlit_Stone_Cairn_1013125047_texture
+Fra:1 Mem:78.33M (Peak 78.33M) | Time:00:00.02 | Mem:12.00M, Peak:12.00M | Scene, ViewLayer | Waiting for render to start
+Fra:1 Mem:78.33M (Peak 78.33M) | Time:00:00.02 | Mem:12.00M, Peak:12.00M | Scene, ViewLayer | Loading render kernels (may take a few minutes the first time)
+Fra:1 Mem:78.33M (Peak 78.33M) | Time:00:00.02 | Mem:12.00M, Peak:12.00M | Scene, ViewLayer | Updating Scene
+Fra:1 Mem:78.33M (Peak 78.33M) | Time:00:00.02 | Mem:12.00M, Peak:12.00M | Scene, ViewLayer | Updating Shaders
+Fra:1 Mem:78.41M (Peak 78.41M) | Time:00:00.02 | Mem:12.00M, Peak:12.00M | Scene, ViewLayer | Updating Procedurals
+Fra:1 Mem:78.41M (Peak 78.41M) | Time:00:00.02 | Mem:12.00M, Peak:12.00M | Scene, ViewLayer | Updating Background
+Fra:1 Mem:78.41M (Peak 78.41M) | Time:00:00.02 | Mem:12.00M, Peak:12.00M | Scene, ViewLayer | Updating Camera
+Fra:1 Mem:78.41M (Peak 78.41M) | Time:00:00.02 | Mem:12.00M, Peak:12.00M | Scene, ViewLayer | Updating Meshes Flags
+Fra:1 Mem:78.41M (Peak 78.41M) | Time:00:00.02 | Mem:12.00M, Peak:12.00M | Scene, ViewLayer | Updating Objects
+Fra:1 Mem:78.41M (Peak 78.41M) | Time:00:00.02 | Mem:12.00M, Peak:12.00M | Scene, ViewLayer | Updating Objects | Copying Transformations to device
+Fra:1 Mem:78.41M (Peak 78.41M) | Time:00:00.02 | Mem:12.01M, Peak:12.01M | Scene, ViewLayer | Updating Objects | Applying Static Transformations
+Fra:1 Mem:78.41M (Peak 78.41M) | Time:00:00.02 | Mem:12.01M, Peak:12.01M | Scene, ViewLayer | Updating Particle Systems
+Fra:1 Mem:78.41M (Peak 78.41M) | Time:00:00.02 | Mem:12.01M, Peak:12.01M | Scene, ViewLayer | Updating Particle Systems | Copying Particles to device
+Fra:1 Mem:78.41M (Peak 78.41M) | Time:00:00.02 | Mem:12.01M, Peak:12.01M | Scene, ViewLayer | Updating Meshes
+Fra:1 Mem:78.68M (Peak 78.68M) | Time:00:00.02 | Mem:12.01M, Peak:12.01M | Scene, ViewLayer | Updating Mesh | Computing attributes
+Fra:1 Mem:79.89M (Peak 79.89M) | Time:00:00.03 | Mem:12.01M, Peak:12.01M | Scene, ViewLayer | Updating Mesh | Copying Attributes to device
+Fra:1 Mem:79.89M (Peak 79.89M) | Time:00:00.03 | Mem:13.22M, Peak:13.22M | Scene, ViewLayer | Updating Scene BVH | Building
+Fra:1 Mem:79.89M (Peak 79.89M) | Time:00:00.03 | Mem:13.22M, Peak:13.22M | Scene, ViewLayer | Updating Scene BVH | Building BVH
+Fra:1 Mem:79.89M (Peak 79.89M) | Time:00:00.03 | Mem:13.74M, Peak:13.74M | Scene, ViewLayer | Updating Scene BVH | Building BVH 0%
+Fra:1 Mem:79.89M (Peak 79.89M) | Time:00:00.03 | Mem:14.38M, Peak:14.90M | Scene, ViewLayer | Updating Scene BVH | Copying BVH to device
+Fra:1 Mem:79.89M (Peak 79.89M) | Time:00:00.03 | Mem:14.38M, Peak:14.90M | Scene, ViewLayer | Updating Mesh | Computing normals
+Fra:1 Mem:80.90M (Peak 80.90M) | Time:00:00.03 | Mem:14.38M, Peak:14.90M | Scene, ViewLayer | Updating Mesh | Copying Mesh to device
+Fra:1 Mem:80.90M (Peak 80.90M) | Time:00:00.03 | Mem:15.38M, Peak:15.38M | Scene, ViewLayer | Updating Objects Flags
+Fra:1 Mem:80.90M (Peak 80.90M) | Time:00:00.04 | Mem:15.38M, Peak:15.38M | Scene, ViewLayer | Updating Primitive Offsets
+Fra:1 Mem:80.90M (Peak 80.90M) | Time:00:00.04 | Mem:15.38M, Peak:15.38M | Scene, ViewLayer | Updating Images
+Fra:1 Mem:80.90M (Peak 80.90M) | Time:00:00.04 | Mem:15.38M, Peak:15.38M | Scene, ViewLayer | Updating Camera Volume
+Fra:1 Mem:80.90M (Peak 80.90M) | Time:00:00.04 | Mem:15.38M, Peak:15.38M | Scene, ViewLayer | Updating Lookup Tables
+Fra:1 Mem:80.90M (Peak 80.90M) | Time:00:00.04 | Mem:15.46M, Peak:15.46M | Scene, ViewLayer | Updating Lights
+Fra:1 Mem:80.90M (Peak 80.90M) | Time:00:00.04 | Mem:15.47M, Peak:15.47M | Scene, ViewLayer | Updating Lights | Computing tree
+Fra:1 Mem:80.90M (Peak 80.90M) | Time:00:00.04 | Mem:15.47M, Peak:15.47M | Scene, ViewLayer | Updating Integrator
+Fra:1 Mem:80.90M (Peak 80.90M) | Time:00:00.04 | Mem:15.47M, Peak:15.47M | Scene, ViewLayer | Updating Film
+Fra:1 Mem:80.90M (Peak 80.90M) | Time:00:00.04 | Mem:15.38M, Peak:15.47M | Scene, ViewLayer | Updating Lookup Tables
+Fra:1 Mem:80.90M (Peak 80.90M) | Time:00:00.04 | Mem:15.47M, Peak:15.47M | Scene, ViewLayer | Updating Baking
+Fra:1 Mem:80.90M (Peak 80.90M) | Time:00:00.04 | Mem:15.47M, Peak:15.47M | Scene, ViewLayer | Updating Device | Writing constant memory
+Fra:1 Mem:80.90M (Peak 80.90M) | Time:00:00.04 | Mem:15.47M, Peak:15.47M | Scene, ViewLayer | Sample 0/4
+Fra:1 Mem:104.65M (Peak 104.65M) | Time:00:00.23 | Remaining:00:00.55 | Mem:39.21M, Peak:39.21M | Scene, ViewLayer | Sample 1/4
+Fra:1 Mem:115.20M (Peak 136.30M) | Time:00:00.81 | Mem:39.21M, Peak:39.21M | Scene, ViewLayer | Sample 4/4
+Fra:1 Mem:115.20M (Peak 136.30M) | Time:00:00.81 | Mem:39.21M, Peak:39.21M | Scene, ViewLayer | Finished
+Saved: 'C:\Users\Usuario\Documents\Projetos\Unity\Infinite Gacha\InfiniteGacha\Docs\0.121.2\ModelAudit-20261023\NativeSmall\World-2-205.png'
+Time: 00:00.90 (Saving: 00:00.08)
+
+SHEET World 2 205
+08:43:21 | INFO: Data are loaded, start creating Blender stuff
+08:43:21 | INFO: Blender create Mesh node TreeBroadleaf_LOD0
+08:43:21 | INFO: Blender create Mesh node TreeBroadleaf_LOD1
+08:43:21 | INFO: Blender create Mesh node TreeBroadleaf_LOD2
+08:43:21 | INFO: glTF import finished in 0.03s
+08:43:22 | INFO: Data are loaded, start creating Blender stuff
+08:43:22 | INFO: Blender create Mesh node Wall_LOD0
+08:43:22 | INFO: Blender create Mesh node Wall_LOD1
+08:43:22 | INFO: Blender create Mesh node Wall_LOD2
+08:43:22 | INFO: glTF import finished in 0.02s
+08:43:22 | INFO: Data are loaded, start creating Blender stuff
+08:43:22 | INFO: Blender create Mesh node Well_LOD0
+08:43:22 | INFO: Blender create Mesh node Well_LOD1
+08:43:22 | INFO: Blender create Mesh node Well_LOD2
+08:43:22 | INFO: glTF import finished in 0.04s
+08:43:23 | INFO: Data are loaded, start creating Blender stuff
+08:43:23 | INFO: Blender create Mesh node TreeEvergreen_LOD0
+08:43:23 | INFO: Blender create Mesh node TreeEvergreen_LOD1
+08:43:23 | INFO: Blender create Mesh node TreeEvergreen_LOD2
+08:43:23 | INFO: glTF import finished in 0.02s
+Fra:1 Mem:65.91M (Peak 65.91M) | Time:00:00.00 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | TreeBroadleaf_ReviewOnly
+Fra:1 Mem:65.91M (Peak 65.91M) | Time:00:00.00 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Label
+Fra:1 Mem:66.65M (Peak 66.65M) | Time:00:00.00 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Label.001
+Fra:1 Mem:66.67M (Peak 66.67M) | Time:00:00.00 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Label.002
+Fra:1 Mem:66.68M (Peak 66.68M) | Time:00:00.00 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Label.003
+Fra:1 Mem:66.75M (Peak 66.75M) | Time:00:00.00 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | TreeEvergreen_ReviewOnly
+Fra:1 Mem:67.08M (Peak 67.08M) | Time:00:00.01 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Wall_ReviewOnly
+Fra:1 Mem:69.18M (Peak 69.18M) | Time:00:00.01 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Well_ReviewOnly
+Fra:1 Mem:69.42M (Peak 69.87M) | Time:00:00.02 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Initializing
+Fra:1 Mem:68.75M (Peak 69.87M) | Time:00:00.02 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Updating Images | Loading BaseColor
+Fra:1 Mem:68.75M (Peak 69.87M) | Time:00:00.02 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Updating Images | Loading Normal.003
+Fra:1 Mem:70.76M (Peak 70.76M) | Time:00:00.02 | Mem:1.00M, Peak:1.00M | Scene, ViewLayer | Updating Images | Loading TreeBroadleaf_Metallic-TreeBroadleaf_Roughness
+Fra:1 Mem:71.76M (Peak 71.76M) | Time:00:00.02 | Mem:2.00M, Peak:2.00M | Scene, ViewLayer | Updating Images | Loading TreeEvergreen_Metallic-TreeEvergreen_Roughness
+Fra:1 Mem:72.76M (Peak 72.76M) | Time:00:00.02 | Mem:3.00M, Peak:3.00M | Scene, ViewLayer | Updating Images | Loading Normal
+Fra:1 Mem:72.76M (Peak 72.76M) | Time:00:00.02 | Mem:4.00M, Peak:4.00M | Scene, ViewLayer | Updating Images | Loading BaseColor.003
+Fra:1 Mem:74.76M (Peak 74.76M) | Time:00:00.02 | Mem:5.00M, Peak:5.00M | Scene, ViewLayer | Updating Images | Loading BaseColor.001
+Fra:1 Mem:74.76M (Peak 74.76M) | Time:00:00.02 | Mem:6.00M, Peak:6.00M | Scene, ViewLayer | Updating Images | Loading Normal.002
+Fra:1 Mem:75.76M (Peak 75.76M) | Time:00:00.02 | Mem:7.00M, Peak:7.00M | Scene, ViewLayer | Updating Images | Loading Wall_Metallic-Wall_Roughness
+Fra:1 Mem:76.76M (Peak 76.76M) | Time:00:00.02 | Mem:8.00M, Peak:8.00M | Scene, ViewLayer | Updating Images | Loading Well_Metallic-Well_Roughness
+Fra:1 Mem:77.76M (Peak 77.76M) | Time:00:00.02 | Mem:9.00M, Peak:9.00M | Scene, ViewLayer | Updating Images | Loading Normal.001
+Fra:1 Mem:78.76M (Peak 78.76M) | Time:00:00.02 | Mem:10.00M, Peak:10.00M | Scene, ViewLayer | Updating Images | Loading BaseColor.002
+Fra:1 Mem:80.16M (Peak 80.16M) | Time:00:00.02 | Mem:12.00M, Peak:12.00M | Scene, ViewLayer | Waiting for render to start
+Fra:1 Mem:80.16M (Peak 80.16M) | Time:00:00.03 | Mem:12.00M, Peak:12.00M | Scene, ViewLayer | Loading render kernels (may take a few minutes the first time)
+Fra:1 Mem:80.16M (Peak 80.16M) | Time:00:00.03 | Mem:12.00M, Peak:12.00M | Scene, ViewLayer | Updating Scene
+Fra:1 Mem:80.16M (Peak 80.16M) | Time:00:00.03 | Mem:12.00M, Peak:12.00M | Scene, ViewLayer | Updating Shaders
+Fra:1 Mem:80.24M (Peak 80.24M) | Time:00:00.03 | Mem:12.00M, Peak:12.00M | Scene, ViewLayer | Updating Procedurals
+Fra:1 Mem:80.24M (Peak 80.24M) | Time:00:00.03 | Mem:12.00M, Peak:12.00M | Scene, ViewLayer | Updating Background
+Fra:1 Mem:80.24M (Peak 80.24M) | Time:00:00.03 | Mem:12.00M, Peak:12.00M | Scene, ViewLayer | Updating Camera
+Fra:1 Mem:80.24M (Peak 80.24M) | Time:00:00.03 | Mem:12.00M, Peak:12.00M | Scene, ViewLayer | Updating Meshes Flags
+Fra:1 Mem:80.24M (Peak 80.24M) | Time:00:00.03 | Mem:12.00M, Peak:12.00M | Scene, ViewLayer | Updating Objects
+Fra:1 Mem:80.24M (Peak 80.24M) | Time:00:00.03 | Mem:12.00M, Peak:12.00M | Scene, ViewLayer | Updating Objects | Copying Transformations to device
+Fra:1 Mem:80.25M (Peak 80.25M) | Time:00:00.03 | Mem:12.01M, Peak:12.01M | Scene, ViewLayer | Updating Objects | Applying Static Transformations
+Fra:1 Mem:80.25M (Peak 80.25M) | Time:00:00.03 | Mem:12.01M, Peak:12.01M | Scene, ViewLayer | Updating Particle Systems
+Fra:1 Mem:80.25M (Peak 80.25M) | Time:00:00.03 | Mem:12.01M, Peak:12.01M | Scene, ViewLayer | Updating Particle Systems | Copying Particles to device
+Fra:1 Mem:80.25M (Peak 80.25M) | Time:00:00.03 | Mem:12.01M, Peak:12.01M | Scene, ViewLayer | Updating Meshes
+Fra:1 Mem:80.52M (Peak 80.52M) | Time:00:00.03 | Mem:12.01M, Peak:12.01M | Scene, ViewLayer | Updating Mesh | Computing attributes
+Fra:1 Mem:81.84M (Peak 81.84M) | Time:00:00.03 | Mem:12.01M, Peak:12.01M | Scene, ViewLayer | Updating Mesh | Copying Attributes to device
+Fra:1 Mem:81.84M (Peak 81.84M) | Time:00:00.03 | Mem:13.32M, Peak:13.32M | Scene, ViewLayer | Updating Scene BVH | Building
+Fra:1 Mem:81.84M (Peak 81.84M) | Time:00:00.03 | Mem:13.32M, Peak:13.32M | Scene, ViewLayer | Updating Scene BVH | Building BVH
+Fra:1 Mem:81.84M (Peak 81.84M) | Time:00:00.03 | Mem:13.87M, Peak:13.87M | Scene, ViewLayer | Updating Scene BVH | Building BVH 0%
+Fra:1 Mem:81.84M (Peak 81.84M) | Time:00:00.04 | Mem:14.47M, Peak:15.03M | Scene, ViewLayer | Updating Scene BVH | Copying BVH to device
+Fra:1 Mem:81.84M (Peak 81.84M) | Time:00:00.04 | Mem:14.47M, Peak:15.03M | Scene, ViewLayer | Updating Mesh | Computing normals
+Fra:1 Mem:82.88M (Peak 82.88M) | Time:00:00.04 | Mem:14.47M, Peak:15.03M | Scene, ViewLayer | Updating Mesh | Copying Mesh to device
+Fra:1 Mem:82.88M (Peak 82.88M) | Time:00:00.04 | Mem:15.52M, Peak:15.52M | Scene, ViewLayer | Updating Objects Flags
+Fra:1 Mem:82.88M (Peak 82.88M) | Time:00:00.04 | Mem:15.52M, Peak:15.52M | Scene, ViewLayer | Updating Primitive Offsets
+Fra:1 Mem:82.88M (Peak 82.88M) | Time:00:00.04 | Mem:15.52M, Peak:15.52M | Scene, ViewLayer | Updating Images
+Fra:1 Mem:82.88M (Peak 82.88M) | Time:00:00.04 | Mem:15.52M, Peak:15.52M | Scene, ViewLayer | Updating Camera Volume
+Fra:1 Mem:82.88M (Peak 82.88M) | Time:00:00.04 | Mem:15.52M, Peak:15.52M | Scene, ViewLayer | Updating Lookup Tables
+Fra:1 Mem:82.88M (Peak 82.88M) | Time:00:00.04 | Mem:15.60M, Peak:15.60M | Scene, ViewLayer | Updating Lights
+Fra:1 Mem:82.88M (Peak 82.88M) | Time:00:00.04 | Mem:15.60M, Peak:15.60M | Scene, ViewLayer | Updating Lights | Computing tree
+Fra:1 Mem:82.88M (Peak 82.88M) | Time:00:00.04 | Mem:15.60M, Peak:15.60M | Scene, ViewLayer | Updating Integrator
+Fra:1 Mem:82.88M (Peak 82.88M) | Time:00:00.04 | Mem:15.60M, Peak:15.60M | Scene, ViewLayer | Updating Film
+Fra:1 Mem:82.89M (Peak 82.89M) | Time:00:00.04 | Mem:15.52M, Peak:15.60M | Scene, ViewLayer | Updating Lookup Tables
+Fra:1 Mem:82.89M (Peak 82.89M) | Time:00:00.04 | Mem:15.61M, Peak:15.61M | Scene, ViewLayer | Updating Baking
+Fra:1 Mem:82.89M (Peak 82.89M) | Time:00:00.04 | Mem:15.61M, Peak:15.61M | Scene, ViewLayer | Updating Device | Writing constant memory
+Fra:1 Mem:82.89M (Peak 82.89M) | Time:00:00.04 | Mem:15.61M, Peak:15.61M | Scene, ViewLayer | Sample 0/4
+Fra:1 Mem:106.64M (Peak 106.64M) | Time:00:00.23 | Remaining:00:00.54 | Mem:39.35M, Peak:39.35M | Scene, ViewLayer | Sample 1/4
+Fra:1 Mem:117.19M (Peak 138.28M) | Time:00:00.80 | Mem:39.35M, Peak:39.35M | Scene, ViewLayer | Sample 4/4
+Fra:1 Mem:117.19M (Peak 138.28M) | Time:00:00.80 | Mem:39.35M, Peak:39.35M | Scene, ViewLayer | Finished
+Saved: 'C:\Users\Usuario\Documents\Projetos\Unity\Infinite Gacha\InfiniteGacha\Docs\0.121.2\ModelAudit-20261023\NativeSmall\World-3-25.png'
+Time: 00:00.90 (Saving: 00:00.09)
+
+SHEET World 3 25
+08:43:25 | INFO: Data are loaded, start creating Blender stuff
+08:43:25 | INFO: Blender create Mesh node TreeBroadleaf_LOD0
+08:43:25 | INFO: Blender create Mesh node TreeBroadleaf_LOD1
+08:43:25 | INFO: Blender create Mesh node TreeBroadleaf_LOD2
+08:43:25 | INFO: glTF import finished in 0.02s
+08:43:25 | INFO: Data are loaded, start creating Blender stuff
+08:43:25 | INFO: Blender create Mesh node Wall_LOD0
+08:43:25 | INFO: Blender create Mesh node Wall_LOD1
+08:43:25 | INFO: Blender create Mesh node Wall_LOD2
+08:43:25 | INFO: glTF import finished in 0.02s
+08:43:26 | INFO: Data are loaded, start creating Blender stuff
+08:43:26 | INFO: Blender create Mesh node Well_LOD0
+08:43:26 | INFO: Blender create Mesh node Well_LOD1
+08:43:26 | INFO: Blender create Mesh node Well_LOD2
+08:43:26 | INFO: glTF import finished in 0.03s
+08:43:26 | INFO: Data are loaded, start creating Blender stuff
+08:43:26 | INFO: Blender create Mesh node TreeEvergreen_LOD0
+08:43:27 | INFO: Blender create Mesh node TreeEvergreen_LOD1
+08:43:27 | INFO: Blender create Mesh node TreeEvergreen_LOD2
+08:43:27 | INFO: glTF import finished in 0.04s
+Fra:1 Mem:65.91M (Peak 65.91M) | Time:00:00.00 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | TreeBroadleaf_ReviewOnly
+Fra:1 Mem:65.91M (Peak 65.91M) | Time:00:00.00 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Label
+Fra:1 Mem:66.65M (Peak 66.65M) | Time:00:00.00 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Label.001
+Fra:1 Mem:66.67M (Peak 66.67M) | Time:00:00.00 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Label.002
+Fra:1 Mem:66.68M (Peak 66.68M) | Time:00:00.00 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Label.003
+Fra:1 Mem:67.09M (Peak 67.09M) | Time:00:00.00 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | TreeEvergreen_ReviewOnly
+Fra:1 Mem:68.13M (Peak 68.13M) | Time:00:00.00 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Wall_ReviewOnly
+Fra:1 Mem:68.68M (Peak 68.68M) | Time:00:00.01 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Well_ReviewOnly
+Fra:1 Mem:69.42M (Peak 69.83M) | Time:00:00.01 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Initializing
+Fra:1 Mem:68.75M (Peak 69.83M) | Time:00:00.02 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Updating Images | Loading Normal.003
+Fra:1 Mem:68.75M (Peak 69.83M) | Time:00:00.02 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Updating Images | Loading BaseColor
+Fra:1 Mem:69.76M (Peak 69.83M) | Time:00:00.02 | Mem:1.00M, Peak:1.00M | Scene, ViewLayer | Updating Images | Loading TreeEvergreen_Metallic-TreeEvergreen_Roughness
+Fra:1 Mem:70.76M (Peak 70.76M) | Time:00:00.02 | Mem:2.00M, Peak:2.00M | Scene, ViewLayer | Updating Images | Loading TreeBroadleaf_Metallic-TreeBroadleaf_Roughness
+Fra:1 Mem:71.76M (Peak 71.76M) | Time:00:00.02 | Mem:3.00M, Peak:3.00M | Scene, ViewLayer | Updating Images | Loading BaseColor.003
+Fra:1 Mem:72.76M (Peak 72.76M) | Time:00:00.02 | Mem:4.00M, Peak:4.00M | Scene, ViewLayer | Updating Images | Loading Normal
+Fra:1 Mem:73.76M (Peak 73.76M) | Time:00:00.02 | Mem:5.00M, Peak:5.00M | Scene, ViewLayer | Updating Images | Loading Normal.002
+Fra:1 Mem:74.76M (Peak 74.76M) | Time:00:00.02 | Mem:6.00M, Peak:6.00M | Scene, ViewLayer | Updating Images | Loading BaseColor.001
+Fra:1 Mem:75.76M (Peak 75.76M) | Time:00:00.02 | Mem:7.00M, Peak:7.00M | Scene, ViewLayer | Updating Images | Loading Well_Metallic-Well_Roughness
+Fra:1 Mem:76.76M (Peak 76.76M) | Time:00:00.02 | Mem:8.00M, Peak:8.00M | Scene, ViewLayer | Updating Images | Loading Wall_Metallic-Wall_Roughness
+Fra:1 Mem:77.76M (Peak 77.76M) | Time:00:00.02 | Mem:9.00M, Peak:9.00M | Scene, ViewLayer | Updating Images | Loading BaseColor.002
+Fra:1 Mem:78.76M (Peak 78.76M) | Time:00:00.02 | Mem:10.00M, Peak:10.00M | Scene, ViewLayer | Updating Images | Loading Normal.001
+Fra:1 Mem:80.16M (Peak 80.16M) | Time:00:00.02 | Mem:12.00M, Peak:12.00M | Scene, ViewLayer | Waiting for render to start
+Fra:1 Mem:80.16M (Peak 80.16M) | Time:00:00.02 | Mem:12.00M, Peak:12.00M | Scene, ViewLayer | Loading render kernels (may take a few minutes the first time)
+Fra:1 Mem:80.16M (Peak 80.16M) | Time:00:00.02 | Mem:12.00M, Peak:12.00M | Scene, ViewLayer | Updating Scene
+Fra:1 Mem:80.16M (Peak 80.16M) | Time:00:00.02 | Mem:12.00M, Peak:12.00M | Scene, ViewLayer | Updating Shaders
+Fra:1 Mem:80.25M (Peak 80.25M) | Time:00:00.03 | Mem:12.00M, Peak:12.00M | Scene, ViewLayer | Updating Procedurals
+Fra:1 Mem:80.25M (Peak 80.25M) | Time:00:00.03 | Mem:12.00M, Peak:12.00M | Scene, ViewLayer | Updating Background
+Fra:1 Mem:80.25M (Peak 80.25M) | Time:00:00.03 | Mem:12.00M, Peak:12.00M | Scene, ViewLayer | Updating Camera
+Fra:1 Mem:80.25M (Peak 80.25M) | Time:00:00.03 | Mem:12.00M, Peak:12.00M | Scene, ViewLayer | Updating Meshes Flags
+Fra:1 Mem:80.25M (Peak 80.25M) | Time:00:00.03 | Mem:12.00M, Peak:12.00M | Scene, ViewLayer | Updating Objects
+Fra:1 Mem:80.25M (Peak 80.25M) | Time:00:00.03 | Mem:12.00M, Peak:12.00M | Scene, ViewLayer | Updating Objects | Copying Transformations to device
+Fra:1 Mem:80.25M (Peak 80.25M) | Time:00:00.03 | Mem:12.01M, Peak:12.01M | Scene, ViewLayer | Updating Objects | Applying Static Transformations
+Fra:1 Mem:80.25M (Peak 80.25M) | Time:00:00.03 | Mem:12.01M, Peak:12.01M | Scene, ViewLayer | Updating Particle Systems
+Fra:1 Mem:80.25M (Peak 80.25M) | Time:00:00.03 | Mem:12.01M, Peak:12.01M | Scene, ViewLayer | Updating Particle Systems | Copying Particles to device
+Fra:1 Mem:80.25M (Peak 80.25M) | Time:00:00.03 | Mem:12.01M, Peak:12.01M | Scene, ViewLayer | Updating Meshes
+Fra:1 Mem:80.52M (Peak 80.52M) | Time:00:00.03 | Mem:12.01M, Peak:12.01M | Scene, ViewLayer | Updating Mesh | Computing attributes
+Fra:1 Mem:81.84M (Peak 81.84M) | Time:00:00.04 | Mem:12.01M, Peak:12.01M | Scene, ViewLayer | Updating Mesh | Copying Attributes to device
+Fra:1 Mem:81.84M (Peak 81.84M) | Time:00:00.04 | Mem:13.32M, Peak:13.32M | Scene, ViewLayer | Updating Scene BVH | Building
+Fra:1 Mem:81.84M (Peak 81.84M) | Time:00:00.04 | Mem:13.32M, Peak:13.32M | Scene, ViewLayer | Updating Scene BVH | Building BVH
+Fra:1 Mem:81.84M (Peak 81.84M) | Time:00:00.04 | Mem:13.87M, Peak:13.87M | Scene, ViewLayer | Updating Scene BVH | Building BVH 0%
+Fra:1 Mem:81.84M (Peak 81.84M) | Time:00:00.04 | Mem:14.47M, Peak:15.03M | Scene, ViewLayer | Updating Scene BVH | Copying BVH to device
+Fra:1 Mem:81.84M (Peak 81.84M) | Time:00:00.04 | Mem:14.47M, Peak:15.03M | Scene, ViewLayer | Updating Mesh | Computing normals
+Fra:1 Mem:82.88M (Peak 82.88M) | Time:00:00.04 | Mem:14.47M, Peak:15.03M | Scene, ViewLayer | Updating Mesh | Copying Mesh to device
+Fra:1 Mem:82.88M (Peak 82.88M) | Time:00:00.04 | Mem:15.52M, Peak:15.52M | Scene, ViewLayer | Updating Objects Flags
+Fra:1 Mem:82.88M (Peak 82.88M) | Time:00:00.04 | Mem:15.52M, Peak:15.52M | Scene, ViewLayer | Updating Primitive Offsets
+Fra:1 Mem:82.88M (Peak 82.88M) | Time:00:00.04 | Mem:15.52M, Peak:15.52M | Scene, ViewLayer | Updating Images
+Fra:1 Mem:82.88M (Peak 82.88M) | Time:00:00.04 | Mem:15.52M, Peak:15.52M | Scene, ViewLayer | Updating Camera Volume
+Fra:1 Mem:82.88M (Peak 82.88M) | Time:00:00.04 | Mem:15.52M, Peak:15.52M | Scene, ViewLayer | Updating Lookup Tables
+Fra:1 Mem:82.88M (Peak 82.88M) | Time:00:00.04 | Mem:15.60M, Peak:15.60M | Scene, ViewLayer | Updating Lights
+Fra:1 Mem:82.88M (Peak 82.88M) | Time:00:00.04 | Mem:15.60M, Peak:15.60M | Scene, ViewLayer | Updating Lights | Computing tree
+Fra:1 Mem:82.89M (Peak 82.89M) | Time:00:00.04 | Mem:15.60M, Peak:15.60M | Scene, ViewLayer | Updating Integrator
+Fra:1 Mem:82.89M (Peak 82.89M) | Time:00:00.04 | Mem:15.60M, Peak:15.60M | Scene, ViewLayer | Updating Film
+Fra:1 Mem:82.89M (Peak 82.89M) | Time:00:00.04 | Mem:15.52M, Peak:15.60M | Scene, ViewLayer | Updating Lookup Tables
+Fra:1 Mem:82.89M (Peak 82.89M) | Time:00:00.04 | Mem:15.61M, Peak:15.61M | Scene, ViewLayer | Updating Baking
+Fra:1 Mem:82.89M (Peak 82.89M) | Time:00:00.04 | Mem:15.61M, Peak:15.61M | Scene, ViewLayer | Updating Device | Writing constant memory
+Fra:1 Mem:82.89M (Peak 82.89M) | Time:00:00.04 | Mem:15.61M, Peak:15.61M | Scene, ViewLayer | Sample 0/4
+Fra:1 Mem:106.64M (Peak 106.64M) | Time:00:00.23 | Remaining:00:00.56 | Mem:39.35M, Peak:39.35M | Scene, ViewLayer | Sample 1/4
+Fra:1 Mem:117.19M (Peak 138.28M) | Time:00:00.81 | Mem:39.35M, Peak:39.35M | Scene, ViewLayer | Sample 4/4
+Fra:1 Mem:117.19M (Peak 138.28M) | Time:00:00.81 | Mem:39.35M, Peak:39.35M | Scene, ViewLayer | Finished
+Saved: 'C:\Users\Usuario\Documents\Projetos\Unity\Infinite Gacha\InfiniteGacha\Docs\0.121.2\ModelAudit-20261023\NativeSmall\World-3-205.png'
+Time: 00:00.91 (Saving: 00:00.09)
+
+SHEET World 3 205
+08:43:28 | INFO: Data are loaded, start creating Blender stuff
+08:43:28 | INFO: Blender create Mesh node RuinsPillar_LOD0
+08:43:28 | INFO: Blender create Mesh node RuinsPillar_LOD1
+08:43:28 | INFO: Blender create Mesh node RuinsPillar_LOD2
+08:43:28 | INFO: glTF import finished in 0.03s
+08:43:29 | INFO: Data are loaded, start creating Blender stuff
+08:43:29 | INFO: Blender create Mesh node CityLampWall_LOD0
+08:43:29 | INFO: Blender create Mesh node CityLampWall_LOD1
+08:43:29 | INFO: Blender create Mesh node CityLampWall_LOD2
+08:43:29 | INFO: glTF import finished in 0.03s
+08:43:29 | INFO: Data are loaded, start creating Blender stuff
+08:43:29 | INFO: Blender create Mesh node LilyPads_LOD0
+08:43:29 | INFO: Blender create Mesh node LilyPads_LOD1
+08:43:29 | INFO: Blender create Mesh node LilyPads_LOD2
+08:43:29 | INFO: glTF import finished in 0.02s
+08:43:30 | INFO: Data are loaded, start creating Blender stuff
+08:43:30 | INFO: Blender create Mesh node SwampTree_LOD0
+08:43:30 | INFO: Blender create Mesh node SwampTree_LOD1
+08:43:30 | INFO: Blender create Mesh node SwampTree_LOD2
+08:43:30 | INFO: glTF import finished in 0.02s
+Fra:1 Mem:70.25M (Peak 70.25M) | Time:00:00.00 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | RuinsPillar_ReviewOnly
+Fra:1 Mem:70.25M (Peak 70.25M) | Time:00:00.00 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Label
+Fra:1 Mem:70.67M (Peak 70.67M) | Time:00:00.00 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Label.001
+Fra:1 Mem:70.98M (Peak 70.98M) | Time:00:00.00 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Label.002
+Fra:1 Mem:71.04M (Peak 71.04M) | Time:00:00.00 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Label.003
+Fra:1 Mem:71.11M (Peak 71.11M) | Time:00:00.00 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | SwampTree_ReviewOnly
+Fra:1 Mem:72.41M (Peak 72.41M) | Time:00:00.00 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | CityLampWall_ReviewOnly
+Fra:1 Mem:73.09M (Peak 73.09M) | Time:00:00.01 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | LilyPads_ReviewOnly
+Fra:1 Mem:73.64M (Peak 74.49M) | Time:00:00.01 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Initializing
+Fra:1 Mem:72.88M (Peak 74.49M) | Time:00:00.01 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Updating Images | Loading Meshy_AI_texture_0_normal.003
+Fra:1 Mem:72.88M (Peak 74.49M) | Time:00:00.01 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Updating Images | Loading Meshy_AI_Mossbound_Monolith_1014141257_texture
+Fra:1 Mem:73.89M (Peak 74.49M) | Time:00:00.01 | Mem:1.00M, Peak:1.00M | Scene, ViewLayer | Updating Images | Loading Meshy_AI_texture_0_metallic-Meshy_AI_texture_0_roughness.002
+Fra:1 Mem:75.89M (Peak 75.89M) | Time:00:00.01 | Mem:2.00M, Peak:2.00M | Scene, ViewLayer | Updating Images | Loading RuinsPillar_Metallic-RuinsPillar_Roughness
+Fra:1 Mem:76.89M (Peak 76.89M) | Time:00:00.01 | Mem:3.00M, Peak:3.00M | Scene, ViewLayer | Updating Images | Loading Meshy_AI_Emerald_Canopy_1020122254_texture
+Fra:1 Mem:76.89M (Peak 76.89M) | Time:00:00.01 | Mem:4.00M, Peak:4.00M | Scene, ViewLayer | Updating Images | Loading Meshy_AI_texture_0_normal
+Fra:1 Mem:78.89M (Peak 78.89M) | Time:00:00.01 | Mem:5.00M, Peak:5.00M | Scene, ViewLayer | Updating Images | Loading Meshy_AI_texture_0_normal.002
+Fra:1 Mem:78.89M (Peak 78.89M) | Time:00:00.01 | Mem:6.00M, Peak:6.00M | Scene, ViewLayer | Updating Images | Loading Meshy_AI_Lantern_Wall_at_Sunse_1020122335_texture
+Fra:1 Mem:79.89M (Peak 79.89M) | Time:00:00.02 | Mem:7.00M, Peak:7.00M | Scene, ViewLayer | Updating Images | Loading Meshy_AI_texture_0_metallic-Meshy_AI_texture_0_roughness.001
+Fra:1 Mem:81.89M (Peak 81.89M) | Time:00:00.02 | Mem:8.00M, Peak:8.00M | Scene, ViewLayer | Updating Images | Loading Meshy_AI_texture_0_metallic-Meshy_AI_texture_0_roughness
+Fra:1 Mem:82.89M (Peak 82.89M) | Time:00:00.02 | Mem:9.00M, Peak:9.00M | Scene, ViewLayer | Updating Images | Loading Meshy_AI_Lily_Pad_Lagoon_1020122254_texture
+Fra:1 Mem:82.89M (Peak 82.89M) | Time:00:00.02 | Mem:10.00M, Peak:10.00M | Scene, ViewLayer | Updating Images | Loading Meshy_AI_texture_0_normal.001
+Fra:1 Mem:84.29M (Peak 84.29M) | Time:00:00.02 | Mem:12.00M, Peak:12.00M | Scene, ViewLayer | Waiting for render to start
+Fra:1 Mem:84.29M (Peak 84.29M) | Time:00:00.02 | Mem:12.00M, Peak:12.00M | Scene, ViewLayer | Loading render kernels (may take a few minutes the first time)
+Fra:1 Mem:84.29M (Peak 84.29M) | Time:00:00.02 | Mem:12.00M, Peak:12.00M | Scene, ViewLayer | Updating Scene
+Fra:1 Mem:84.29M (Peak 84.29M) | Time:00:00.02 | Mem:12.00M, Peak:12.00M | Scene, ViewLayer | Updating Shaders
+Fra:1 Mem:84.37M (Peak 84.37M) | Time:00:00.02 | Mem:12.00M, Peak:12.00M | Scene, ViewLayer | Updating Procedurals
+Fra:1 Mem:84.37M (Peak 84.37M) | Time:00:00.02 | Mem:12.00M, Peak:12.00M | Scene, ViewLayer | Updating Background
+Fra:1 Mem:84.37M (Peak 84.37M) | Time:00:00.02 | Mem:12.00M, Peak:12.00M | Scene, ViewLayer | Updating Camera
+Fra:1 Mem:84.37M (Peak 84.37M) | Time:00:00.02 | Mem:12.00M, Peak:12.00M | Scene, ViewLayer | Updating Meshes Flags
+Fra:1 Mem:84.37M (Peak 84.37M) | Time:00:00.02 | Mem:12.00M, Peak:12.00M | Scene, ViewLayer | Updating Objects
+Fra:1 Mem:84.37M (Peak 84.37M) | Time:00:00.02 | Mem:12.00M, Peak:12.00M | Scene, ViewLayer | Updating Objects | Copying Transformations to device
+Fra:1 Mem:84.38M (Peak 84.38M) | Time:00:00.02 | Mem:12.01M, Peak:12.01M | Scene, ViewLayer | Updating Objects | Applying Static Transformations
+Fra:1 Mem:84.38M (Peak 84.38M) | Time:00:00.02 | Mem:12.01M, Peak:12.01M | Scene, ViewLayer | Updating Particle Systems
+Fra:1 Mem:84.38M (Peak 84.38M) | Time:00:00.02 | Mem:12.01M, Peak:12.01M | Scene, ViewLayer | Updating Particle Systems | Copying Particles to device
+Fra:1 Mem:84.38M (Peak 84.38M) | Time:00:00.02 | Mem:12.01M, Peak:12.01M | Scene, ViewLayer | Updating Meshes
+Fra:1 Mem:84.65M (Peak 84.65M) | Time:00:00.02 | Mem:12.01M, Peak:12.01M | Scene, ViewLayer | Updating Mesh | Computing attributes
+Fra:1 Mem:85.95M (Peak 85.95M) | Time:00:00.02 | Mem:12.01M, Peak:12.01M | Scene, ViewLayer | Updating Mesh | Copying Attributes to device
+Fra:1 Mem:85.95M (Peak 85.95M) | Time:00:00.02 | Mem:13.31M, Peak:13.31M | Scene, ViewLayer | Updating Scene BVH | Building
+Fra:1 Mem:85.95M (Peak 85.95M) | Time:00:00.02 | Mem:13.31M, Peak:13.31M | Scene, ViewLayer | Updating Scene BVH | Building BVH
+Fra:1 Mem:85.95M (Peak 85.95M) | Time:00:00.02 | Mem:13.86M, Peak:13.86M | Scene, ViewLayer | Updating Scene BVH | Building BVH 0%
+Fra:1 Mem:85.95M (Peak 85.95M) | Time:00:00.03 | Mem:14.52M, Peak:15.07M | Scene, ViewLayer | Updating Scene BVH | Copying BVH to device
+Fra:1 Mem:85.95M (Peak 85.95M) | Time:00:00.03 | Mem:14.52M, Peak:15.07M | Scene, ViewLayer | Updating Mesh | Computing normals
+Fra:1 Mem:87.03M (Peak 87.03M) | Time:00:00.03 | Mem:14.52M, Peak:15.07M | Scene, ViewLayer | Updating Mesh | Copying Mesh to device
+Fra:1 Mem:87.03M (Peak 87.03M) | Time:00:00.03 | Mem:15.60M, Peak:15.60M | Scene, ViewLayer | Updating Objects Flags
+Fra:1 Mem:87.03M (Peak 87.03M) | Time:00:00.03 | Mem:15.60M, Peak:15.60M | Scene, ViewLayer | Updating Primitive Offsets
+Fra:1 Mem:87.03M (Peak 87.03M) | Time:00:00.03 | Mem:15.60M, Peak:15.60M | Scene, ViewLayer | Updating Images
+Fra:1 Mem:87.03M (Peak 87.03M) | Time:00:00.03 | Mem:15.60M, Peak:15.60M | Scene, ViewLayer | Updating Camera Volume
+Fra:1 Mem:87.03M (Peak 87.03M) | Time:00:00.03 | Mem:15.60M, Peak:15.60M | Scene, ViewLayer | Updating Lookup Tables
+Fra:1 Mem:87.03M (Peak 87.03M) | Time:00:00.03 | Mem:15.68M, Peak:15.68M | Scene, ViewLayer | Updating Lights
+Fra:1 Mem:87.03M (Peak 87.03M) | Time:00:00.03 | Mem:15.68M, Peak:15.68M | Scene, ViewLayer | Updating Lights | Computing tree
+Fra:1 Mem:87.03M (Peak 87.03M) | Time:00:00.03 | Mem:15.68M, Peak:15.68M | Scene, ViewLayer | Updating Integrator
+Fra:1 Mem:87.03M (Peak 87.03M) | Time:00:00.03 | Mem:15.68M, Peak:15.68M | Scene, ViewLayer | Updating Film
+Fra:1 Mem:87.03M (Peak 87.03M) | Time:00:00.03 | Mem:15.60M, Peak:15.68M | Scene, ViewLayer | Updating Lookup Tables
+Fra:1 Mem:87.03M (Peak 87.03M) | Time:00:00.03 | Mem:15.68M, Peak:15.68M | Scene, ViewLayer | Updating Baking
+Fra:1 Mem:87.03M (Peak 87.03M) | Time:00:00.03 | Mem:15.68M, Peak:15.68M | Scene, ViewLayer | Updating Device | Writing constant memory
+Fra:1 Mem:87.03M (Peak 87.03M) | Time:00:00.03 | Mem:15.68M, Peak:15.68M | Scene, ViewLayer | Sample 0/4
+Fra:1 Mem:110.79M (Peak 110.79M) | Time:00:00.18 | Remaining:00:00.45 | Mem:39.43M, Peak:39.43M | Scene, ViewLayer | Sample 1/4
+Fra:1 Mem:121.33M (Peak 142.43M) | Time:00:00.67 | Mem:39.43M, Peak:39.43M | Scene, ViewLayer | Sample 4/4
+Fra:1 Mem:121.33M (Peak 142.43M) | Time:00:00.67 | Mem:39.43M, Peak:39.43M | Scene, ViewLayer | Finished
+Saved: 'C:\Users\Usuario\Documents\Projetos\Unity\Infinite Gacha\InfiniteGacha\Docs\0.121.2\ModelAudit-20261023\NativeSmall\World-4-25.png'
+Time: 00:00.75 (Saving: 00:00.08)
+
+SHEET World 4 25
+08:43:31 | INFO: Data are loaded, start creating Blender stuff
+08:43:31 | INFO: Blender create Mesh node RuinsPillar_LOD0
+08:43:31 | INFO: Blender create Mesh node RuinsPillar_LOD1
+08:43:31 | INFO: Blender create Mesh node RuinsPillar_LOD2
+08:43:31 | INFO: glTF import finished in 0.02s
+08:43:32 | INFO: Data are loaded, start creating Blender stuff
+08:43:32 | INFO: Blender create Mesh node CityLampWall_LOD0
+08:43:32 | INFO: Blender create Mesh node CityLampWall_LOD1
+08:43:32 | INFO: Blender create Mesh node CityLampWall_LOD2
+08:43:32 | INFO: glTF import finished in 0.02s
+08:43:33 | INFO: Data are loaded, start creating Blender stuff
+08:43:33 | INFO: Blender create Mesh node LilyPads_LOD0
+08:43:33 | INFO: Blender create Mesh node LilyPads_LOD1
+08:43:33 | INFO: Blender create Mesh node LilyPads_LOD2
+08:43:33 | INFO: glTF import finished in 0.02s
+08:43:33 | INFO: Data are loaded, start creating Blender stuff
+08:43:33 | INFO: Blender create Mesh node SwampTree_LOD0
+08:43:33 | INFO: Blender create Mesh node SwampTree_LOD1
+08:43:33 | INFO: Blender create Mesh node SwampTree_LOD2
+08:43:33 | INFO: glTF import finished in 0.02s
+Fra:1 Mem:70.25M (Peak 70.25M) | Time:00:00.00 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | RuinsPillar_ReviewOnly
+Fra:1 Mem:70.25M (Peak 70.25M) | Time:00:00.00 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Label
+Fra:1 Mem:70.68M (Peak 70.68M) | Time:00:00.00 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Label.001
+Fra:1 Mem:70.98M (Peak 70.98M) | Time:00:00.00 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Label.002
+Fra:1 Mem:71.04M (Peak 71.04M) | Time:00:00.00 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Label.003
+Fra:1 Mem:71.08M (Peak 71.08M) | Time:00:00.00 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | SwampTree_ReviewOnly
+Fra:1 Mem:72.36M (Peak 72.36M) | Time:00:00.00 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | CityLampWall_ReviewOnly
+Fra:1 Mem:73.37M (Peak 73.55M) | Time:00:00.01 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | LilyPads_ReviewOnly
+Fra:1 Mem:73.64M (Peak 74.03M) | Time:00:00.01 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Initializing
+Fra:1 Mem:72.88M (Peak 74.03M) | Time:00:00.01 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Updating Images | Loading Meshy_AI_texture_0_normal.003
+Fra:1 Mem:73.88M (Peak 74.03M) | Time:00:00.01 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Updating Images | Loading Meshy_AI_Mossbound_Monolith_1014141257_texture
+Fra:1 Mem:74.89M (Peak 74.89M) | Time:00:00.01 | Mem:1.00M, Peak:1.00M | Scene, ViewLayer | Updating Images | Loading Meshy_AI_texture_0_metallic-Meshy_AI_texture_0_roughness.002
+Fra:1 Mem:75.89M (Peak 75.89M) | Time:00:00.01 | Mem:2.00M, Peak:2.00M | Scene, ViewLayer | Updating Images | Loading RuinsPillar_Metallic-RuinsPillar_Roughness
+Fra:1 Mem:76.89M (Peak 76.89M) | Time:00:00.01 | Mem:3.00M, Peak:3.00M | Scene, ViewLayer | Updating Images | Loading Meshy_AI_Emerald_Canopy_1020122254_texture
+Fra:1 Mem:77.89M (Peak 77.89M) | Time:00:00.01 | Mem:4.00M, Peak:4.00M | Scene, ViewLayer | Updating Images | Loading Meshy_AI_texture_0_normal
+Fra:1 Mem:77.89M (Peak 77.89M) | Time:00:00.01 | Mem:5.00M, Peak:5.00M | Scene, ViewLayer | Updating Images | Loading Meshy_AI_texture_0_normal.002
+Fra:1 Mem:78.89M (Peak 78.89M) | Time:00:00.01 | Mem:6.00M, Peak:6.00M | Scene, ViewLayer | Updating Images | Loading Meshy_AI_Lantern_Wall_at_Sunse_1020122335_texture
+Fra:1 Mem:80.89M (Peak 80.89M) | Time:00:00.02 | Mem:7.00M, Peak:7.00M | Scene, ViewLayer | Updating Images | Loading Meshy_AI_texture_0_metallic-Meshy_AI_texture_0_roughness
+Fra:1 Mem:80.89M (Peak 80.89M) | Time:00:00.02 | Mem:8.00M, Peak:8.00M | Scene, ViewLayer | Updating Images | Loading Meshy_AI_texture_0_metallic-Meshy_AI_texture_0_roughness.001
+Fra:1 Mem:81.89M (Peak 81.89M) | Time:00:00.02 | Mem:9.00M, Peak:9.00M | Scene, ViewLayer | Updating Images | Loading Meshy_AI_texture_0_normal.001
+Fra:1 Mem:82.89M (Peak 82.89M) | Time:00:00.02 | Mem:10.00M, Peak:10.00M | Scene, ViewLayer | Updating Images | Loading Meshy_AI_Lily_Pad_Lagoon_1020122254_texture
+Fra:1 Mem:84.29M (Peak 84.29M) | Time:00:00.02 | Mem:12.00M, Peak:12.00M | Scene, ViewLayer | Waiting for render to start
+Fra:1 Mem:84.29M (Peak 84.29M) | Time:00:00.02 | Mem:12.00M, Peak:12.00M | Scene, ViewLayer | Loading render kernels (may take a few minutes the first time)
+Fra:1 Mem:84.29M (Peak 84.29M) | Time:00:00.02 | Mem:12.00M, Peak:12.00M | Scene, ViewLayer | Updating Scene
+Fra:1 Mem:84.29M (Peak 84.29M) | Time:00:00.02 | Mem:12.00M, Peak:12.00M | Scene, ViewLayer | Updating Shaders
+Fra:1 Mem:84.37M (Peak 84.37M) | Time:00:00.02 | Mem:12.00M, Peak:12.00M | Scene, ViewLayer | Updating Procedurals
+Fra:1 Mem:84.37M (Peak 84.37M) | Time:00:00.02 | Mem:12.00M, Peak:12.00M | Scene, ViewLayer | Updating Background
+Fra:1 Mem:84.37M (Peak 84.37M) | Time:00:00.02 | Mem:12.00M, Peak:12.00M | Scene, ViewLayer | Updating Camera
+Fra:1 Mem:84.37M (Peak 84.37M) | Time:00:00.02 | Mem:12.00M, Peak:12.00M | Scene, ViewLayer | Updating Meshes Flags
+Fra:1 Mem:84.37M (Peak 84.37M) | Time:00:00.02 | Mem:12.00M, Peak:12.00M | Scene, ViewLayer | Updating Objects
+Fra:1 Mem:84.37M (Peak 84.37M) | Time:00:00.02 | Mem:12.00M, Peak:12.00M | Scene, ViewLayer | Updating Objects | Copying Transformations to device
+Fra:1 Mem:84.38M (Peak 84.38M) | Time:00:00.02 | Mem:12.01M, Peak:12.01M | Scene, ViewLayer | Updating Objects | Applying Static Transformations
+Fra:1 Mem:84.38M (Peak 84.38M) | Time:00:00.02 | Mem:12.01M, Peak:12.01M | Scene, ViewLayer | Updating Particle Systems
+Fra:1 Mem:84.38M (Peak 84.38M) | Time:00:00.02 | Mem:12.01M, Peak:12.01M | Scene, ViewLayer | Updating Particle Systems | Copying Particles to device
+Fra:1 Mem:84.38M (Peak 84.38M) | Time:00:00.02 | Mem:12.01M, Peak:12.01M | Scene, ViewLayer | Updating Meshes
+Fra:1 Mem:84.65M (Peak 84.65M) | Time:00:00.02 | Mem:12.01M, Peak:12.01M | Scene, ViewLayer | Updating Mesh | Computing attributes
+Fra:1 Mem:85.95M (Peak 85.95M) | Time:00:00.02 | Mem:12.01M, Peak:12.01M | Scene, ViewLayer | Updating Mesh | Copying Attributes to device
+Fra:1 Mem:85.95M (Peak 85.95M) | Time:00:00.02 | Mem:13.31M, Peak:13.31M | Scene, ViewLayer | Updating Scene BVH | Building
+Fra:1 Mem:85.95M (Peak 85.95M) | Time:00:00.02 | Mem:13.31M, Peak:13.31M | Scene, ViewLayer | Updating Scene BVH | Building BVH
+Fra:1 Mem:85.95M (Peak 85.95M) | Time:00:00.02 | Mem:13.86M, Peak:13.86M | Scene, ViewLayer | Updating Scene BVH | Building BVH 0%
+Fra:1 Mem:85.95M (Peak 85.95M) | Time:00:00.03 | Mem:14.52M, Peak:15.07M | Scene, ViewLayer | Updating Scene BVH | Copying BVH to device
+Fra:1 Mem:85.95M (Peak 85.95M) | Time:00:00.03 | Mem:14.52M, Peak:15.07M | Scene, ViewLayer | Updating Mesh | Computing normals
+Fra:1 Mem:87.03M (Peak 87.03M) | Time:00:00.03 | Mem:14.52M, Peak:15.07M | Scene, ViewLayer | Updating Mesh | Copying Mesh to device
+Fra:1 Mem:87.03M (Peak 87.03M) | Time:00:00.03 | Mem:15.60M, Peak:15.60M | Scene, ViewLayer | Updating Objects Flags
+Fra:1 Mem:87.03M (Peak 87.03M) | Time:00:00.03 | Mem:15.60M, Peak:15.60M | Scene, ViewLayer | Updating Primitive Offsets
+Fra:1 Mem:87.03M (Peak 87.03M) | Time:00:00.03 | Mem:15.60M, Peak:15.60M | Scene, ViewLayer | Updating Images
+Fra:1 Mem:87.03M (Peak 87.03M) | Time:00:00.03 | Mem:15.60M, Peak:15.60M | Scene, ViewLayer | Updating Camera Volume
+Fra:1 Mem:87.03M (Peak 87.03M) | Time:00:00.03 | Mem:15.60M, Peak:15.60M | Scene, ViewLayer | Updating Lookup Tables
+Fra:1 Mem:87.03M (Peak 87.03M) | Time:00:00.03 | Mem:15.68M, Peak:15.68M | Scene, ViewLayer | Updating Lights
+Fra:1 Mem:87.03M (Peak 87.03M) | Time:00:00.03 | Mem:15.68M, Peak:15.68M | Scene, ViewLayer | Updating Lights | Computing tree
+Fra:1 Mem:87.03M (Peak 87.03M) | Time:00:00.03 | Mem:15.68M, Peak:15.68M | Scene, ViewLayer | Updating Integrator
+Fra:1 Mem:87.03M (Peak 87.03M) | Time:00:00.03 | Mem:15.68M, Peak:15.68M | Scene, ViewLayer | Updating Film
+Fra:1 Mem:87.03M (Peak 87.03M) | Time:00:00.03 | Mem:15.60M, Peak:15.68M | Scene, ViewLayer | Updating Lookup Tables
+Fra:1 Mem:87.03M (Peak 87.03M) | Time:00:00.03 | Mem:15.68M, Peak:15.68M | Scene, ViewLayer | Updating Baking
+Fra:1 Mem:87.03M (Peak 87.03M) | Time:00:00.03 | Mem:15.68M, Peak:15.68M | Scene, ViewLayer | Updating Device | Writing constant memory
+Fra:1 Mem:87.04M (Peak 87.04M) | Time:00:00.03 | Mem:15.68M, Peak:15.68M | Scene, ViewLayer | Sample 0/4
+Fra:1 Mem:110.79M (Peak 110.79M) | Time:00:00.20 | Remaining:00:00.50 | Mem:39.43M, Peak:39.43M | Scene, ViewLayer | Sample 1/4
+Fra:1 Mem:121.34M (Peak 142.43M) | Time:00:00.67 | Mem:39.43M, Peak:39.43M | Scene, ViewLayer | Sample 4/4
+Fra:1 Mem:121.34M (Peak 142.43M) | Time:00:00.67 | Mem:39.43M, Peak:39.43M | Scene, ViewLayer | Finished
+Saved: 'C:\Users\Usuario\Documents\Projetos\Unity\Infinite Gacha\InfiniteGacha\Docs\0.121.2\ModelAudit-20261023\NativeSmall\World-4-205.png'
+Time: 00:00.76 (Saving: 00:00.09)
+
+SHEET World 4 205
+08:43:35 | INFO: Data are loaded, start creating Blender stuff
+08:43:35 | INFO: Blender create Mesh node WolfMount_LOD0
+08:43:35 | INFO: Blender create Mesh node WolfMount_LOD1
+08:43:35 | INFO: Blender create Mesh node WolfMount_LOD2
+08:43:35 | INFO: glTF import finished in 0.08s
+08:43:35 | INFO: Data are loaded, start creating Blender stuff
+08:43:35 | INFO: Blender create Mesh node Beetle_LOD0
+08:43:35 | INFO: Blender create Mesh node Beetle_LOD1
+08:43:35 | INFO: Blender create Mesh node Beetle_LOD2
+08:43:35 | INFO: glTF import finished in 0.08s
+08:43:36 | INFO: Data are loaded, start creating Blender stuff
+08:43:36 | INFO: Blender create Mesh node Goblin_LOD0
+08:43:36 | INFO: Blender create Mesh node Goblin_LOD1
+08:43:36 | INFO: Blender create Mesh node Goblin_LOD2
+08:43:36 | INFO: glTF import finished in 0.07s
+08:43:37 | INFO: Data are loaded, start creating Blender stuff
+08:43:37 | INFO: Blender create Mesh node Horse_LOD0
+08:43:37 | INFO: Blender create Mesh node Horse_LOD1
+08:43:37 | INFO: Blender create Mesh node Horse_LOD2
+08:43:37 | INFO: glTF import finished in 0.09s
+Fra:1 Mem:73.80M (Peak 73.80M) | Time:00:00.00 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | WolfMount_ReviewOnly
+Fra:1 Mem:73.80M (Peak 73.80M) | Time:00:00.00 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Label
+Fra:1 Mem:74.21M (Peak 74.21M) | Time:00:00.00 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Label.001
+Fra:1 Mem:74.49M (Peak 74.49M) | Time:00:00.00 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Label.002
+Fra:1 Mem:74.53M (Peak 74.53M) | Time:00:00.00 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Label.003
+Fra:1 Mem:74.40M (Peak 74.53M) | Time:00:00.00 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Horse_ReviewOnly
+Fra:1 Mem:75.53M (Peak 75.53M) | Time:00:00.00 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Beetle_ReviewOnly
+Fra:1 Mem:76.78M (Peak 76.97M) | Time:00:00.01 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Goblin_ReviewOnly
+Fra:1 Mem:77.35M (Peak 77.54M) | Time:00:00.01 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Initializing
+Fra:1 Mem:76.84M (Peak 77.54M) | Time:00:00.01 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Updating Images | Loading Meshy_AI_texture_0
+Fra:1 Mem:76.84M (Peak 77.54M) | Time:00:00.01 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Updating Images | Loading Meshy_AI_texture_0_normal.003
+Fra:1 Mem:78.86M (Peak 78.86M) | Time:00:00.01 | Mem:1.00M, Peak:1.00M | Scene, ViewLayer | Updating Images | Loading WolfMount_Metallic-WolfMount_Roughness
+Fra:1 Mem:79.86M (Peak 79.86M) | Time:00:00.01 | Mem:2.00M, Peak:2.00M | Scene, ViewLayer | Updating Images | Loading Horse_Metallic-Horse_Roughness
+Fra:1 Mem:80.86M (Peak 80.86M) | Time:00:00.02 | Mem:3.00M, Peak:3.00M | Scene, ViewLayer | Updating Images | Loading Meshy_AI_texture_0_normal
+Fra:1 Mem:81.86M (Peak 81.86M) | Time:00:00.02 | Mem:4.00M, Peak:4.00M | Scene, ViewLayer | Updating Images | Loading Meshy_AI_texture_0.003
+Fra:1 Mem:82.86M (Peak 82.86M) | Time:00:00.02 | Mem:5.00M, Peak:5.00M | Scene, ViewLayer | Updating Images | Loading Meshy_AI_texture_0.001
+Fra:1 Mem:82.86M (Peak 82.86M) | Time:00:00.02 | Mem:6.00M, Peak:6.00M | Scene, ViewLayer | Updating Images | Loading Meshy_AI_texture_0_normal.002
+Fra:1 Mem:83.86M (Peak 83.86M) | Time:00:00.02 | Mem:7.00M, Peak:7.00M | Scene, ViewLayer | Updating Images | Loading Beetle_Metallic-Beetle_Roughness
+Fra:1 Mem:84.86M (Peak 84.86M) | Time:00:00.02 | Mem:8.00M, Peak:8.00M | Scene, ViewLayer | Updating Images | Loading Goblin_Metallic-Goblin_Roughness
+Fra:1 Mem:85.86M (Peak 85.86M) | Time:00:00.02 | Mem:9.00M, Peak:9.00M | Scene, ViewLayer | Updating Images | Loading Meshy_AI_texture_0_normal.001
+Fra:1 Mem:86.86M (Peak 86.86M) | Time:00:00.02 | Mem:10.00M, Peak:10.00M | Scene, ViewLayer | Updating Images | Loading Meshy_AI_texture_0.002
+Fra:1 Mem:88.22M (Peak 88.22M) | Time:00:00.02 | Mem:12.00M, Peak:12.00M | Scene, ViewLayer | Waiting for render to start
+Fra:1 Mem:88.22M (Peak 88.22M) | Time:00:00.02 | Mem:12.00M, Peak:12.00M | Scene, ViewLayer | Loading render kernels (may take a few minutes the first time)
+Fra:1 Mem:88.22M (Peak 88.22M) | Time:00:00.02 | Mem:12.00M, Peak:12.00M | Scene, ViewLayer | Updating Scene
+Fra:1 Mem:88.22M (Peak 88.22M) | Time:00:00.02 | Mem:12.00M, Peak:12.00M | Scene, ViewLayer | Updating Shaders
+Fra:1 Mem:88.30M (Peak 88.30M) | Time:00:00.02 | Mem:12.00M, Peak:12.00M | Scene, ViewLayer | Updating Procedurals
+Fra:1 Mem:88.30M (Peak 88.30M) | Time:00:00.02 | Mem:12.00M, Peak:12.00M | Scene, ViewLayer | Updating Background
+Fra:1 Mem:88.30M (Peak 88.30M) | Time:00:00.02 | Mem:12.00M, Peak:12.00M | Scene, ViewLayer | Updating Camera
+Fra:1 Mem:88.30M (Peak 88.30M) | Time:00:00.02 | Mem:12.00M, Peak:12.00M | Scene, ViewLayer | Updating Meshes Flags
+Fra:1 Mem:88.30M (Peak 88.30M) | Time:00:00.02 | Mem:12.00M, Peak:12.00M | Scene, ViewLayer | Updating Objects
+Fra:1 Mem:88.30M (Peak 88.30M) | Time:00:00.02 | Mem:12.00M, Peak:12.00M | Scene, ViewLayer | Updating Objects | Copying Transformations to device
+Fra:1 Mem:88.31M (Peak 88.31M) | Time:00:00.02 | Mem:12.01M, Peak:12.01M | Scene, ViewLayer | Updating Objects | Applying Static Transformations
+Fra:1 Mem:88.31M (Peak 88.31M) | Time:00:00.02 | Mem:12.01M, Peak:12.01M | Scene, ViewLayer | Updating Particle Systems
+Fra:1 Mem:88.31M (Peak 88.31M) | Time:00:00.02 | Mem:12.01M, Peak:12.01M | Scene, ViewLayer | Updating Particle Systems | Copying Particles to device
+Fra:1 Mem:88.31M (Peak 88.31M) | Time:00:00.02 | Mem:12.01M, Peak:12.01M | Scene, ViewLayer | Updating Meshes
+Fra:1 Mem:88.59M (Peak 88.59M) | Time:00:00.02 | Mem:12.01M, Peak:12.01M | Scene, ViewLayer | Updating Mesh | Computing attributes
+Fra:1 Mem:89.93M (Peak 89.93M) | Time:00:00.02 | Mem:12.01M, Peak:12.01M | Scene, ViewLayer | Updating Mesh | Copying Attributes to device
+Fra:1 Mem:89.92M (Peak 89.93M) | Time:00:00.02 | Mem:13.34M, Peak:13.34M | Scene, ViewLayer | Updating Scene BVH | Building
+Fra:1 Mem:89.92M (Peak 89.93M) | Time:00:00.02 | Mem:13.34M, Peak:13.34M | Scene, ViewLayer | Updating Scene BVH | Building BVH
+Fra:1 Mem:89.92M (Peak 89.93M) | Time:00:00.02 | Mem:13.91M, Peak:13.91M | Scene, ViewLayer | Updating Scene BVH | Building BVH 0%
+Fra:1 Mem:89.92M (Peak 89.93M) | Time:00:00.03 | Mem:14.58M, Peak:15.15M | Scene, ViewLayer | Updating Scene BVH | Copying BVH to device
+Fra:1 Mem:89.92M (Peak 89.93M) | Time:00:00.03 | Mem:14.58M, Peak:15.15M | Scene, ViewLayer | Updating Mesh | Computing normals
+Fra:1 Mem:90.81M (Peak 90.81M) | Time:00:00.03 | Mem:14.58M, Peak:15.15M | Scene, ViewLayer | Updating Mesh | Copying Mesh to device
+Fra:1 Mem:90.81M (Peak 90.81M) | Time:00:00.03 | Mem:15.47M, Peak:15.47M | Scene, ViewLayer | Updating Objects Flags
+Fra:1 Mem:90.81M (Peak 90.81M) | Time:00:00.03 | Mem:15.47M, Peak:15.47M | Scene, ViewLayer | Updating Primitive Offsets
+Fra:1 Mem:90.81M (Peak 90.81M) | Time:00:00.03 | Mem:15.47M, Peak:15.47M | Scene, ViewLayer | Updating Images
+Fra:1 Mem:90.81M (Peak 90.81M) | Time:00:00.03 | Mem:15.47M, Peak:15.47M | Scene, ViewLayer | Updating Camera Volume
+Fra:1 Mem:90.81M (Peak 90.81M) | Time:00:00.03 | Mem:15.47M, Peak:15.47M | Scene, ViewLayer | Updating Lookup Tables
+Fra:1 Mem:90.81M (Peak 90.81M) | Time:00:00.03 | Mem:15.55M, Peak:15.55M | Scene, ViewLayer | Updating Lights
+Fra:1 Mem:90.81M (Peak 90.81M) | Time:00:00.03 | Mem:15.55M, Peak:15.55M | Scene, ViewLayer | Updating Lights | Computing tree
+Fra:1 Mem:90.81M (Peak 90.81M) | Time:00:00.03 | Mem:15.55M, Peak:15.55M | Scene, ViewLayer | Updating Integrator
+Fra:1 Mem:90.81M (Peak 90.81M) | Time:00:00.03 | Mem:15.55M, Peak:15.55M | Scene, ViewLayer | Updating Film
+Fra:1 Mem:90.81M (Peak 90.81M) | Time:00:00.03 | Mem:15.47M, Peak:15.55M | Scene, ViewLayer | Updating Lookup Tables
+Fra:1 Mem:90.81M (Peak 90.81M) | Time:00:00.03 | Mem:15.55M, Peak:15.55M | Scene, ViewLayer | Updating Baking
+Fra:1 Mem:90.81M (Peak 90.81M) | Time:00:00.03 | Mem:15.55M, Peak:15.55M | Scene, ViewLayer | Updating Device | Writing constant memory
+Fra:1 Mem:90.81M (Peak 90.81M) | Time:00:00.03 | Mem:15.55M, Peak:15.55M | Scene, ViewLayer | Sample 0/4
+Fra:1 Mem:114.56M (Peak 114.56M) | Time:00:00.18 | Remaining:00:00.43 | Mem:39.29M, Peak:39.29M | Scene, ViewLayer | Sample 1/4
+Fra:1 Mem:125.11M (Peak 146.21M) | Time:00:00.73 | Mem:39.29M, Peak:39.29M | Scene, ViewLayer | Sample 4/4
+Fra:1 Mem:125.11M (Peak 146.21M) | Time:00:00.73 | Mem:39.29M, Peak:39.29M | Scene, ViewLayer | Finished
+Saved: 'C:\Users\Usuario\Documents\Projetos\Unity\Infinite Gacha\InfiniteGacha\Docs\0.121.2\ModelAudit-20261023\NativeSmall\Creatures-1-25.png'
+Time: 00:00.82 (Saving: 00:00.08)
+
+SHEET Creatures 1 25
+08:43:38 | INFO: Data are loaded, start creating Blender stuff
+08:43:38 | INFO: Blender create Mesh node WolfMount_LOD0
+08:43:38 | INFO: Blender create Mesh node WolfMount_LOD1
+08:43:38 | INFO: Blender create Mesh node WolfMount_LOD2
+08:43:38 | INFO: glTF import finished in 0.08s
+08:43:39 | INFO: Data are loaded, start creating Blender stuff
+08:43:39 | INFO: Blender create Mesh node Beetle_LOD0
+08:43:39 | INFO: Blender create Mesh node Beetle_LOD1
+08:43:39 | INFO: Blender create Mesh node Beetle_LOD2
+08:43:39 | INFO: glTF import finished in 0.10s
+08:43:40 | INFO: Data are loaded, start creating Blender stuff
+08:43:40 | INFO: Blender create Mesh node Goblin_LOD0
+08:43:40 | INFO: Blender create Mesh node Goblin_LOD1
+08:43:40 | INFO: Blender create Mesh node Goblin_LOD2
+08:43:40 | INFO: glTF import finished in 0.09s
+08:43:41 | INFO: Data are loaded, start creating Blender stuff
+08:43:41 | INFO: Blender create Mesh node Horse_LOD0
+08:43:41 | INFO: Blender create Mesh node Horse_LOD1
+08:43:41 | INFO: Blender create Mesh node Horse_LOD2
+08:43:41 | INFO: glTF import finished in 0.10s
+Fra:1 Mem:73.80M (Peak 73.80M) | Time:00:00.00 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | WolfMount_ReviewOnly
+Fra:1 Mem:73.80M (Peak 73.80M) | Time:00:00.00 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Label
+Fra:1 Mem:74.22M (Peak 74.22M) | Time:00:00.00 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Label.001
+Fra:1 Mem:74.49M (Peak 74.49M) | Time:00:00.00 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Label.002
+Fra:1 Mem:74.53M (Peak 74.53M) | Time:00:00.00 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Label.003
+Fra:1 Mem:74.54M (Peak 74.54M) | Time:00:00.00 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Horse_ReviewOnly
+Fra:1 Mem:75.53M (Peak 75.53M) | Time:00:00.00 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Beetle_ReviewOnly
+Fra:1 Mem:77.09M (Peak 77.28M) | Time:00:00.01 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Goblin_ReviewOnly
+Fra:1 Mem:77.35M (Peak 77.54M) | Time:00:00.02 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Initializing
+Fra:1 Mem:76.85M (Peak 77.54M) | Time:00:00.02 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Updating Images | Loading Meshy_AI_texture_0
+Fra:1 Mem:76.85M (Peak 77.54M) | Time:00:00.02 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Updating Images | Loading Meshy_AI_texture_0_normal.003
+Fra:1 Mem:78.86M (Peak 78.86M) | Time:00:00.02 | Mem:1.00M, Peak:1.00M | Scene, ViewLayer | Updating Images | Loading WolfMount_Metallic-WolfMount_Roughness
+Fra:1 Mem:79.86M (Peak 79.86M) | Time:00:00.02 | Mem:2.00M, Peak:2.00M | Scene, ViewLayer | Updating Images | Loading Horse_Metallic-Horse_Roughness
+Fra:1 Mem:79.86M (Peak 79.86M) | Time:00:00.02 | Mem:3.00M, Peak:3.00M | Scene, ViewLayer | Updating Images | Loading Meshy_AI_texture_0_normal
+Fra:1 Mem:81.86M (Peak 81.86M) | Time:00:00.02 | Mem:4.00M, Peak:4.00M | Scene, ViewLayer | Updating Images | Loading Meshy_AI_texture_0.003
+Fra:1 Mem:81.86M (Peak 81.86M) | Time:00:00.02 | Mem:5.00M, Peak:5.00M | Scene, ViewLayer | Updating Images | Loading Meshy_AI_texture_0.001
+Fra:1 Mem:82.86M (Peak 82.86M) | Time:00:00.03 | Mem:6.00M, Peak:6.00M | Scene, ViewLayer | Updating Images | Loading Meshy_AI_texture_0_normal.002
+Fra:1 Mem:83.86M (Peak 83.86M) | Time:00:00.03 | Mem:7.00M, Peak:7.00M | Scene, ViewLayer | Updating Images | Loading Beetle_Metallic-Beetle_Roughness
+Fra:1 Mem:84.86M (Peak 84.86M) | Time:00:00.03 | Mem:8.00M, Peak:8.00M | Scene, ViewLayer | Updating Images | Loading Goblin_Metallic-Goblin_Roughness
+Fra:1 Mem:85.86M (Peak 85.86M) | Time:00:00.03 | Mem:9.00M, Peak:9.00M | Scene, ViewLayer | Updating Images | Loading Meshy_AI_texture_0_normal.001
+Fra:1 Mem:86.86M (Peak 86.86M) | Time:00:00.03 | Mem:10.00M, Peak:10.00M | Scene, ViewLayer | Updating Images | Loading Meshy_AI_texture_0.002
+Fra:1 Mem:88.22M (Peak 88.22M) | Time:00:00.03 | Mem:12.00M, Peak:12.00M | Scene, ViewLayer | Waiting for render to start
+Fra:1 Mem:88.22M (Peak 88.22M) | Time:00:00.03 | Mem:12.00M, Peak:12.00M | Scene, ViewLayer | Loading render kernels (may take a few minutes the first time)
+Fra:1 Mem:88.22M (Peak 88.22M) | Time:00:00.03 | Mem:12.00M, Peak:12.00M | Scene, ViewLayer | Updating Scene
+Fra:1 Mem:88.22M (Peak 88.22M) | Time:00:00.03 | Mem:12.00M, Peak:12.00M | Scene, ViewLayer | Updating Shaders
+Fra:1 Mem:88.31M (Peak 88.31M) | Time:00:00.03 | Mem:12.00M, Peak:12.00M | Scene, ViewLayer | Updating Procedurals
+Fra:1 Mem:88.31M (Peak 88.31M) | Time:00:00.03 | Mem:12.00M, Peak:12.00M | Scene, ViewLayer | Updating Background
+Fra:1 Mem:88.31M (Peak 88.31M) | Time:00:00.03 | Mem:12.00M, Peak:12.00M | Scene, ViewLayer | Updating Camera
+Fra:1 Mem:88.31M (Peak 88.31M) | Time:00:00.03 | Mem:12.00M, Peak:12.00M | Scene, ViewLayer | Updating Meshes Flags
+Fra:1 Mem:88.31M (Peak 88.31M) | Time:00:00.03 | Mem:12.00M, Peak:12.00M | Scene, ViewLayer | Updating Objects
+Fra:1 Mem:88.31M (Peak 88.31M) | Time:00:00.03 | Mem:12.00M, Peak:12.00M | Scene, ViewLayer | Updating Objects | Copying Transformations to device
+Fra:1 Mem:88.31M (Peak 88.31M) | Time:00:00.03 | Mem:12.01M, Peak:12.01M | Scene, ViewLayer | Updating Objects | Applying Static Transformations
+Fra:1 Mem:88.31M (Peak 88.31M) | Time:00:00.03 | Mem:12.01M, Peak:12.01M | Scene, ViewLayer | Updating Particle Systems
+Fra:1 Mem:88.31M (Peak 88.31M) | Time:00:00.03 | Mem:12.01M, Peak:12.01M | Scene, ViewLayer | Updating Particle Systems | Copying Particles to device
+Fra:1 Mem:88.31M (Peak 88.31M) | Time:00:00.03 | Mem:12.01M, Peak:12.01M | Scene, ViewLayer | Updating Meshes
+Fra:1 Mem:88.59M (Peak 88.59M) | Time:00:00.03 | Mem:12.01M, Peak:12.01M | Scene, ViewLayer | Updating Mesh | Computing attributes
+Fra:1 Mem:89.93M (Peak 89.93M) | Time:00:00.04 | Mem:12.01M, Peak:12.01M | Scene, ViewLayer | Updating Mesh | Copying Attributes to device
+Fra:1 Mem:89.93M (Peak 89.93M) | Time:00:00.04 | Mem:13.34M, Peak:13.34M | Scene, ViewLayer | Updating Scene BVH | Building
+Fra:1 Mem:89.93M (Peak 89.93M) | Time:00:00.04 | Mem:13.34M, Peak:13.34M | Scene, ViewLayer | Updating Scene BVH | Building BVH
+Fra:1 Mem:89.93M (Peak 89.93M) | Time:00:00.04 | Mem:13.91M, Peak:13.91M | Scene, ViewLayer | Updating Scene BVH | Building BVH 0%
+Fra:1 Mem:89.93M (Peak 89.93M) | Time:00:00.04 | Mem:14.58M, Peak:15.15M | Scene, ViewLayer | Updating Scene BVH | Copying BVH to device
+Fra:1 Mem:89.93M (Peak 89.93M) | Time:00:00.04 | Mem:14.58M, Peak:15.15M | Scene, ViewLayer | Updating Mesh | Computing normals
+Fra:1 Mem:90.81M (Peak 90.81M) | Time:00:00.04 | Mem:14.58M, Peak:15.15M | Scene, ViewLayer | Updating Mesh | Copying Mesh to device
+Fra:1 Mem:90.81M (Peak 90.81M) | Time:00:00.04 | Mem:15.47M, Peak:15.47M | Scene, ViewLayer | Updating Objects Flags
+Fra:1 Mem:90.81M (Peak 90.81M) | Time:00:00.04 | Mem:15.47M, Peak:15.47M | Scene, ViewLayer | Updating Primitive Offsets
+Fra:1 Mem:90.81M (Peak 90.81M) | Time:00:00.04 | Mem:15.47M, Peak:15.47M | Scene, ViewLayer | Updating Images
+Fra:1 Mem:90.81M (Peak 90.81M) | Time:00:00.04 | Mem:15.47M, Peak:15.47M | Scene, ViewLayer | Updating Camera Volume
+Fra:1 Mem:90.81M (Peak 90.81M) | Time:00:00.04 | Mem:15.47M, Peak:15.47M | Scene, ViewLayer | Updating Lookup Tables
+Fra:1 Mem:90.81M (Peak 90.81M) | Time:00:00.04 | Mem:15.55M, Peak:15.55M | Scene, ViewLayer | Updating Lights
+Fra:1 Mem:90.81M (Peak 90.81M) | Time:00:00.04 | Mem:15.55M, Peak:15.55M | Scene, ViewLayer | Updating Lights | Computing tree
+Fra:1 Mem:90.81M (Peak 90.81M) | Time:00:00.05 | Mem:15.55M, Peak:15.55M | Scene, ViewLayer | Updating Integrator
+Fra:1 Mem:90.81M (Peak 90.81M) | Time:00:00.05 | Mem:15.55M, Peak:15.55M | Scene, ViewLayer | Updating Film
+Fra:1 Mem:90.81M (Peak 90.81M) | Time:00:00.05 | Mem:15.47M, Peak:15.55M | Scene, ViewLayer | Updating Lookup Tables
+Fra:1 Mem:90.81M (Peak 90.81M) | Time:00:00.05 | Mem:15.55M, Peak:15.55M | Scene, ViewLayer | Updating Baking
+Fra:1 Mem:90.81M (Peak 90.81M) | Time:00:00.05 | Mem:15.55M, Peak:15.55M | Scene, ViewLayer | Updating Device | Writing constant memory
+Fra:1 Mem:90.81M (Peak 90.81M) | Time:00:00.05 | Mem:15.55M, Peak:15.55M | Scene, ViewLayer | Sample 0/4
+Fra:1 Mem:114.56M (Peak 114.56M) | Time:00:00.23 | Remaining:00:00.53 | Mem:39.29M, Peak:39.29M | Scene, ViewLayer | Sample 1/4
+Fra:1 Mem:125.11M (Peak 146.21M) | Time:00:00.85 | Mem:39.29M, Peak:39.29M | Scene, ViewLayer | Sample 4/4
+Fra:1 Mem:125.11M (Peak 146.21M) | Time:00:00.85 | Mem:39.29M, Peak:39.29M | Scene, ViewLayer | Finished
+Saved: 'C:\Users\Usuario\Documents\Projetos\Unity\Infinite Gacha\InfiniteGacha\Docs\0.121.2\ModelAudit-20261023\NativeSmall\Creatures-1-205.png'
+Time: 00:00.95 (Saving: 00:00.09)
+
+SHEET Creatures 1 205
+08:43:43 | INFO: Data are loaded, start creating Blender stuff
+08:43:43 | INFO: Blender create Mesh node Mantis_LOD0
+08:43:43 | INFO: Blender create Mesh node Mantis_LOD1
+08:43:43 | INFO: Blender create Mesh node Mantis_LOD2
+08:43:43 | INFO: glTF import finished in 0.07s
+08:43:43 | INFO: Data are loaded, start creating Blender stuff
+08:43:43 | INFO: Blender create Mesh node Ogre_LOD0
+08:43:43 | INFO: Blender create Mesh node Ogre_LOD1
+08:43:43 | INFO: Blender create Mesh node Ogre_LOD2
+08:43:43 | INFO: glTF import finished in 0.07s
+08:43:44 | INFO: Data are loaded, start creating Blender stuff
+08:43:44 | INFO: Blender create Mesh node Werewolf_LOD0
+08:43:44 | INFO: Blender create Mesh node Werewolf_LOD1
+08:43:44 | INFO: Blender create Mesh node Werewolf_LOD2
+08:43:44 | INFO: glTF import finished in 0.08s
+Fra:1 Mem:58.31M (Peak 58.31M) | Time:00:00.00 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Mantis_ReviewOnly
+Fra:1 Mem:58.31M (Peak 58.31M) | Time:00:00.00 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Label
+Fra:1 Mem:58.96M (Peak 58.96M) | Time:00:00.00 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Label.001
+Fra:1 Mem:59.01M (Peak 59.01M) | Time:00:00.00 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Label.002
+Fra:1 Mem:59.05M (Peak 59.05M) | Time:00:00.00 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Werewolf_ReviewOnly
+Fra:1 Mem:60.25M (Peak 60.25M) | Time:00:00.00 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Ogre_ReviewOnly
+Fra:1 Mem:61.13M (Peak 61.32M) | Time:00:00.01 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Initializing
+Fra:1 Mem:60.72M (Peak 61.32M) | Time:00:00.01 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Updating Images | Loading Meshy_AI_texture_0
+Fra:1 Mem:60.72M (Peak 61.32M) | Time:00:00.01 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Updating Images | Loading Meshy_AI_texture_0_normal.002
+Fra:1 Mem:62.73M (Peak 62.73M) | Time:00:00.01 | Mem:1.00M, Peak:1.00M | Scene, ViewLayer | Updating Images | Loading Mantis_Metallic-Mantis_Roughness
+Fra:1 Mem:62.73M (Peak 63.73M) | Time:00:00.01 | Mem:2.00M, Peak:2.00M | Scene, ViewLayer | Updating Images | Loading Werewolf_Metallic-Werewolf_Roughness
+Fra:1 Mem:64.73M (Peak 64.73M) | Time:00:00.01 | Mem:3.00M, Peak:3.00M | Scene, ViewLayer | Updating Images | Loading Meshy_AI_texture_0_normal
+Fra:1 Mem:65.73M (Peak 65.73M) | Time:00:00.01 | Mem:4.00M, Peak:4.00M | Scene, ViewLayer | Updating Images | Loading Meshy_AI_texture_0.002
+Fra:1 Mem:65.73M (Peak 65.73M) | Time:00:00.01 | Mem:5.00M, Peak:5.00M | Scene, ViewLayer | Updating Images | Loading Meshy_AI_texture_0.001
+Fra:1 Mem:66.73M (Peak 66.73M) | Time:00:00.01 | Mem:6.00M, Peak:6.00M | Scene, ViewLayer | Updating Images | Loading Meshy_AI_texture_0_normal.001
+Fra:1 Mem:67.73M (Peak 67.73M) | Time:00:00.01 | Mem:7.00M, Peak:7.00M | Scene, ViewLayer | Updating Images | Loading Ogre_Metallic-Ogre_Roughness
+Fra:1 Mem:69.23M (Peak 69.23M) | Time:00:00.01 | Mem:9.00M, Peak:9.00M | Scene, ViewLayer | Waiting for render to start
+Fra:1 Mem:69.23M (Peak 69.23M) | Time:00:00.01 | Mem:9.00M, Peak:9.00M | Scene, ViewLayer | Loading render kernels (may take a few minutes the first time)
+Fra:1 Mem:69.23M (Peak 69.23M) | Time:00:00.01 | Mem:9.00M, Peak:9.00M | Scene, ViewLayer | Updating Scene
+Fra:1 Mem:69.23M (Peak 69.23M) | Time:00:00.02 | Mem:9.00M, Peak:9.00M | Scene, ViewLayer | Updating Shaders
+Fra:1 Mem:69.31M (Peak 69.31M) | Time:00:00.02 | Mem:9.00M, Peak:9.00M | Scene, ViewLayer | Updating Procedurals
+Fra:1 Mem:69.31M (Peak 69.31M) | Time:00:00.02 | Mem:9.00M, Peak:9.00M | Scene, ViewLayer | Updating Background
+Fra:1 Mem:69.31M (Peak 69.31M) | Time:00:00.02 | Mem:9.00M, Peak:9.00M | Scene, ViewLayer | Updating Camera
+Fra:1 Mem:69.31M (Peak 69.31M) | Time:00:00.02 | Mem:9.00M, Peak:9.00M | Scene, ViewLayer | Updating Meshes Flags
+Fra:1 Mem:69.31M (Peak 69.31M) | Time:00:00.02 | Mem:9.00M, Peak:9.00M | Scene, ViewLayer | Updating Objects
+Fra:1 Mem:69.31M (Peak 69.31M) | Time:00:00.02 | Mem:9.00M, Peak:9.00M | Scene, ViewLayer | Updating Objects | Copying Transformations to device
+Fra:1 Mem:69.31M (Peak 69.31M) | Time:00:00.02 | Mem:9.00M, Peak:9.00M | Scene, ViewLayer | Updating Objects | Applying Static Transformations
+Fra:1 Mem:69.31M (Peak 69.31M) | Time:00:00.02 | Mem:9.00M, Peak:9.00M | Scene, ViewLayer | Updating Particle Systems
+Fra:1 Mem:69.31M (Peak 69.31M) | Time:00:00.02 | Mem:9.00M, Peak:9.00M | Scene, ViewLayer | Updating Particle Systems | Copying Particles to device
+Fra:1 Mem:69.31M (Peak 69.31M) | Time:00:00.02 | Mem:9.00M, Peak:9.00M | Scene, ViewLayer | Updating Meshes
+Fra:1 Mem:69.53M (Peak 69.53M) | Time:00:00.02 | Mem:9.00M, Peak:9.00M | Scene, ViewLayer | Updating Mesh | Computing attributes
+Fra:1 Mem:70.53M (Peak 70.53M) | Time:00:00.02 | Mem:9.01M, Peak:9.01M | Scene, ViewLayer | Updating Mesh | Copying Attributes to device
+Fra:1 Mem:70.53M (Peak 70.53M) | Time:00:00.02 | Mem:10.01M, Peak:10.01M | Scene, ViewLayer | Updating Scene BVH | Building
+Fra:1 Mem:70.53M (Peak 70.53M) | Time:00:00.02 | Mem:10.01M, Peak:10.01M | Scene, ViewLayer | Updating Scene BVH | Building BVH
+Fra:1 Mem:70.53M (Peak 70.53M) | Time:00:00.02 | Mem:10.44M, Peak:10.44M | Scene, ViewLayer | Updating Scene BVH | Building BVH 0%
+Fra:1 Mem:70.53M (Peak 70.53M) | Time:00:00.03 | Mem:10.95M, Peak:11.38M | Scene, ViewLayer | Updating Scene BVH | Copying BVH to device
+Fra:1 Mem:70.53M (Peak 70.53M) | Time:00:00.03 | Mem:10.95M, Peak:11.38M | Scene, ViewLayer | Updating Mesh | Computing normals
+Fra:1 Mem:71.20M (Peak 71.20M) | Time:00:00.03 | Mem:10.95M, Peak:11.38M | Scene, ViewLayer | Updating Mesh | Copying Mesh to device
+Fra:1 Mem:71.20M (Peak 71.20M) | Time:00:00.03 | Mem:11.62M, Peak:11.62M | Scene, ViewLayer | Updating Objects Flags
+Fra:1 Mem:71.20M (Peak 71.20M) | Time:00:00.03 | Mem:11.62M, Peak:11.62M | Scene, ViewLayer | Updating Primitive Offsets
+Fra:1 Mem:71.20M (Peak 71.20M) | Time:00:00.03 | Mem:11.62M, Peak:11.62M | Scene, ViewLayer | Updating Images
+Fra:1 Mem:71.20M (Peak 71.20M) | Time:00:00.03 | Mem:11.62M, Peak:11.62M | Scene, ViewLayer | Updating Camera Volume
+Fra:1 Mem:71.20M (Peak 71.20M) | Time:00:00.03 | Mem:11.62M, Peak:11.62M | Scene, ViewLayer | Updating Lookup Tables
+Fra:1 Mem:71.20M (Peak 71.20M) | Time:00:00.03 | Mem:11.71M, Peak:11.71M | Scene, ViewLayer | Updating Lights
+Fra:1 Mem:71.20M (Peak 71.20M) | Time:00:00.03 | Mem:11.71M, Peak:11.71M | Scene, ViewLayer | Updating Lights | Computing tree
+Fra:1 Mem:71.20M (Peak 71.20M) | Time:00:00.03 | Mem:11.71M, Peak:11.71M | Scene, ViewLayer | Updating Integrator
+Fra:1 Mem:71.20M (Peak 71.20M) | Time:00:00.03 | Mem:11.71M, Peak:11.71M | Scene, ViewLayer | Updating Film
+Fra:1 Mem:71.21M (Peak 71.21M) | Time:00:00.04 | Mem:11.63M, Peak:11.71M | Scene, ViewLayer | Updating Lookup Tables
+Fra:1 Mem:71.21M (Peak 71.21M) | Time:00:00.04 | Mem:11.71M, Peak:11.71M | Scene, ViewLayer | Updating Baking
+Fra:1 Mem:71.21M (Peak 71.21M) | Time:00:00.04 | Mem:11.71M, Peak:11.71M | Scene, ViewLayer | Updating Device | Writing constant memory
+Fra:1 Mem:71.21M (Peak 71.21M) | Time:00:00.04 | Mem:11.71M, Peak:11.71M | Scene, ViewLayer | Sample 0/4
+Fra:1 Mem:94.96M (Peak 94.96M) | Time:00:00.21 | Remaining:00:00.50 | Mem:35.45M, Peak:35.45M | Scene, ViewLayer | Sample 1/4
+Fra:1 Mem:105.51M (Peak 126.60M) | Time:00:00.70 | Mem:35.45M, Peak:35.45M | Scene, ViewLayer | Sample 4/4
+Fra:1 Mem:105.51M (Peak 126.60M) | Time:00:00.70 | Mem:35.45M, Peak:35.45M | Scene, ViewLayer | Finished
+Saved: 'C:\Users\Usuario\Documents\Projetos\Unity\Infinite Gacha\InfiniteGacha\Docs\0.121.2\ModelAudit-20261023\NativeSmall\Creatures-2-25.png'
+Time: 00:00.79 (Saving: 00:00.09)
+
+SHEET Creatures 2 25
+08:43:46 | INFO: Data are loaded, start creating Blender stuff
+08:43:46 | INFO: Blender create Mesh node Mantis_LOD0
+08:43:46 | INFO: Blender create Mesh node Mantis_LOD1
+08:43:46 | INFO: Blender create Mesh node Mantis_LOD2
+08:43:46 | INFO: glTF import finished in 0.07s
+08:43:46 | INFO: Data are loaded, start creating Blender stuff
+08:43:46 | INFO: Blender create Mesh node Ogre_LOD0
+08:43:46 | INFO: Blender create Mesh node Ogre_LOD1
+08:43:46 | INFO: Blender create Mesh node Ogre_LOD2
+08:43:46 | INFO: glTF import finished in 0.06s
+08:43:47 | INFO: Data are loaded, start creating Blender stuff
+08:43:47 | INFO: Blender create Mesh node Werewolf_LOD0
+08:43:47 | INFO: Blender create Mesh node Werewolf_LOD1
+08:43:47 | INFO: Blender create Mesh node Werewolf_LOD2
+08:43:47 | INFO: glTF import finished in 0.08s
+Fra:1 Mem:58.31M (Peak 58.31M) | Time:00:00.00 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Mantis_ReviewOnly
+Fra:1 Mem:58.31M (Peak 58.31M) | Time:00:00.00 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Label
+Fra:1 Mem:58.96M (Peak 58.96M) | Time:00:00.00 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Label.001
+Fra:1 Mem:59.01M (Peak 59.01M) | Time:00:00.00 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Label.002
+Fra:1 Mem:59.05M (Peak 59.05M) | Time:00:00.00 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Werewolf_ReviewOnly
+Fra:1 Mem:60.25M (Peak 60.25M) | Time:00:00.00 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Ogre_ReviewOnly
+Fra:1 Mem:61.13M (Peak 61.33M) | Time:00:00.01 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Initializing
+Fra:1 Mem:60.72M (Peak 61.33M) | Time:00:00.01 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Updating Images | Loading Meshy_AI_texture_0_normal.002
+Fra:1 Mem:60.72M (Peak 61.33M) | Time:00:00.01 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Updating Images | Loading Meshy_AI_texture_0
+Fra:1 Mem:61.73M (Peak 61.73M) | Time:00:00.01 | Mem:1.00M, Peak:1.00M | Scene, ViewLayer | Updating Images | Loading Werewolf_Metallic-Werewolf_Roughness
+Fra:1 Mem:63.73M (Peak 63.73M) | Time:00:00.01 | Mem:2.00M, Peak:2.00M | Scene, ViewLayer | Updating Images | Loading Mantis_Metallic-Mantis_Roughness
+Fra:1 Mem:64.73M (Peak 64.73M) | Time:00:00.01 | Mem:3.00M, Peak:3.00M | Scene, ViewLayer | Updating Images | Loading Meshy_AI_texture_0.002
+Fra:1 Mem:65.73M (Peak 65.73M) | Time:00:00.01 | Mem:4.00M, Peak:4.00M | Scene, ViewLayer | Updating Images | Loading Meshy_AI_texture_0_normal
+Fra:1 Mem:66.73M (Peak 66.73M) | Time:00:00.01 | Mem:5.00M, Peak:5.00M | Scene, ViewLayer | Updating Images | Loading Meshy_AI_texture_0_normal.001
+Fra:1 Mem:67.73M (Peak 67.73M) | Time:00:00.01 | Mem:6.00M, Peak:6.00M | Scene, ViewLayer | Updating Images | Loading Meshy_AI_texture_0.001
+Fra:1 Mem:67.73M (Peak 67.73M) | Time:00:00.01 | Mem:7.00M, Peak:7.00M | Scene, ViewLayer | Updating Images | Loading Ogre_Metallic-Ogre_Roughness
+Fra:1 Mem:69.23M (Peak 69.23M) | Time:00:00.01 | Mem:9.00M, Peak:9.00M | Scene, ViewLayer | Waiting for render to start
+Fra:1 Mem:69.23M (Peak 69.23M) | Time:00:00.01 | Mem:9.00M, Peak:9.00M | Scene, ViewLayer | Loading render kernels (may take a few minutes the first time)
+Fra:1 Mem:69.23M (Peak 69.23M) | Time:00:00.01 | Mem:9.00M, Peak:9.00M | Scene, ViewLayer | Updating Scene
+Fra:1 Mem:69.23M (Peak 69.23M) | Time:00:00.02 | Mem:9.00M, Peak:9.00M | Scene, ViewLayer | Updating Shaders
+Fra:1 Mem:69.31M (Peak 69.31M) | Time:00:00.02 | Mem:9.00M, Peak:9.00M | Scene, ViewLayer | Updating Procedurals
+Fra:1 Mem:69.31M (Peak 69.31M) | Time:00:00.02 | Mem:9.00M, Peak:9.00M | Scene, ViewLayer | Updating Background
+Fra:1 Mem:69.31M (Peak 69.31M) | Time:00:00.02 | Mem:9.00M, Peak:9.00M | Scene, ViewLayer | Updating Camera
+Fra:1 Mem:69.31M (Peak 69.31M) | Time:00:00.02 | Mem:9.00M, Peak:9.00M | Scene, ViewLayer | Updating Meshes Flags
+Fra:1 Mem:69.31M (Peak 69.31M) | Time:00:00.02 | Mem:9.00M, Peak:9.00M | Scene, ViewLayer | Updating Objects
+Fra:1 Mem:69.31M (Peak 69.31M) | Time:00:00.02 | Mem:9.00M, Peak:9.00M | Scene, ViewLayer | Updating Objects | Copying Transformations to device
+Fra:1 Mem:69.31M (Peak 69.31M) | Time:00:00.02 | Mem:9.00M, Peak:9.00M | Scene, ViewLayer | Updating Objects | Applying Static Transformations
+Fra:1 Mem:69.31M (Peak 69.31M) | Time:00:00.02 | Mem:9.00M, Peak:9.00M | Scene, ViewLayer | Updating Particle Systems
+Fra:1 Mem:69.31M (Peak 69.31M) | Time:00:00.02 | Mem:9.00M, Peak:9.00M | Scene, ViewLayer | Updating Particle Systems | Copying Particles to device
+Fra:1 Mem:69.31M (Peak 69.31M) | Time:00:00.02 | Mem:9.00M, Peak:9.00M | Scene, ViewLayer | Updating Meshes
+Fra:1 Mem:69.53M (Peak 69.53M) | Time:00:00.02 | Mem:9.00M, Peak:9.00M | Scene, ViewLayer | Updating Mesh | Computing attributes
+Fra:1 Mem:70.53M (Peak 70.53M) | Time:00:00.02 | Mem:9.01M, Peak:9.01M | Scene, ViewLayer | Updating Mesh | Copying Attributes to device
+Fra:1 Mem:70.53M (Peak 70.53M) | Time:00:00.02 | Mem:10.01M, Peak:10.01M | Scene, ViewLayer | Updating Scene BVH | Building
+Fra:1 Mem:70.53M (Peak 70.53M) | Time:00:00.02 | Mem:10.01M, Peak:10.01M | Scene, ViewLayer | Updating Scene BVH | Building BVH
+Fra:1 Mem:70.53M (Peak 70.53M) | Time:00:00.02 | Mem:10.44M, Peak:10.44M | Scene, ViewLayer | Updating Scene BVH | Building BVH 0%
+Fra:1 Mem:70.53M (Peak 70.53M) | Time:00:00.03 | Mem:10.95M, Peak:11.38M | Scene, ViewLayer | Updating Scene BVH | Copying BVH to device
+Fra:1 Mem:70.53M (Peak 70.53M) | Time:00:00.03 | Mem:10.95M, Peak:11.38M | Scene, ViewLayer | Updating Mesh | Computing normals
+Fra:1 Mem:71.21M (Peak 71.21M) | Time:00:00.03 | Mem:10.95M, Peak:11.38M | Scene, ViewLayer | Updating Mesh | Copying Mesh to device
+Fra:1 Mem:71.21M (Peak 71.21M) | Time:00:00.03 | Mem:11.62M, Peak:11.62M | Scene, ViewLayer | Updating Objects Flags
+Fra:1 Mem:71.21M (Peak 71.21M) | Time:00:00.03 | Mem:11.62M, Peak:11.62M | Scene, ViewLayer | Updating Primitive Offsets
+Fra:1 Mem:71.21M (Peak 71.21M) | Time:00:00.03 | Mem:11.62M, Peak:11.62M | Scene, ViewLayer | Updating Images
+Fra:1 Mem:71.21M (Peak 71.21M) | Time:00:00.03 | Mem:11.62M, Peak:11.62M | Scene, ViewLayer | Updating Camera Volume
+Fra:1 Mem:71.21M (Peak 71.21M) | Time:00:00.03 | Mem:11.62M, Peak:11.62M | Scene, ViewLayer | Updating Lookup Tables
+Fra:1 Mem:71.21M (Peak 71.21M) | Time:00:00.03 | Mem:11.71M, Peak:11.71M | Scene, ViewLayer | Updating Lights
+Fra:1 Mem:71.21M (Peak 71.21M) | Time:00:00.03 | Mem:11.71M, Peak:11.71M | Scene, ViewLayer | Updating Lights | Computing tree
+Fra:1 Mem:71.21M (Peak 71.21M) | Time:00:00.03 | Mem:11.71M, Peak:11.71M | Scene, ViewLayer | Updating Integrator
+Fra:1 Mem:71.21M (Peak 71.21M) | Time:00:00.03 | Mem:11.71M, Peak:11.71M | Scene, ViewLayer | Updating Film
+Fra:1 Mem:71.21M (Peak 71.21M) | Time:00:00.03 | Mem:11.63M, Peak:11.71M | Scene, ViewLayer | Updating Lookup Tables
+Fra:1 Mem:71.21M (Peak 71.21M) | Time:00:00.04 | Mem:11.71M, Peak:11.71M | Scene, ViewLayer | Updating Baking
+Fra:1 Mem:71.21M (Peak 71.21M) | Time:00:00.04 | Mem:11.71M, Peak:11.71M | Scene, ViewLayer | Updating Device | Writing constant memory
+Fra:1 Mem:71.21M (Peak 71.21M) | Time:00:00.04 | Mem:11.71M, Peak:11.71M | Scene, ViewLayer | Sample 0/4
+Fra:1 Mem:94.96M (Peak 94.96M) | Time:00:00.18 | Remaining:00:00.43 | Mem:35.45M, Peak:35.45M | Scene, ViewLayer | Sample 1/4
+Fra:1 Mem:105.51M (Peak 126.60M) | Time:00:00.65 | Mem:35.45M, Peak:35.45M | Scene, ViewLayer | Sample 4/4
+Fra:1 Mem:105.51M (Peak 126.60M) | Time:00:00.65 | Mem:35.45M, Peak:35.45M | Scene, ViewLayer | Finished
+Saved: 'C:\Users\Usuario\Documents\Projetos\Unity\Infinite Gacha\InfiniteGacha\Docs\0.121.2\ModelAudit-20261023\NativeSmall\Creatures-2-205.png'
+Time: 00:00.74 (Saving: 00:00.08)
+
+SHEET Creatures 2 205
+08:43:48 | INFO: Data are loaded, start creating Blender stuff
+08:43:48 | INFO: Blender create Mesh node WolfMount_LOD0
+08:43:49 | INFO: Blender create Mesh node WolfMount_LOD1
+08:43:49 | INFO: Blender create Mesh node WolfMount_LOD2
+08:43:49 | INFO: glTF import finished in 0.10s
+08:43:49 | INFO: Data are loaded, start creating Blender stuff
+08:43:49 | INFO: Blender create Mesh node Beetle_LOD0
+08:43:49 | INFO: Blender create Mesh node Beetle_LOD1
+08:43:49 | INFO: Blender create Mesh node Beetle_LOD2
+08:43:49 | INFO: glTF import finished in 0.06s
+08:43:50 | INFO: Data are loaded, start creating Blender stuff
+08:43:50 | INFO: Blender create Mesh node WolfMount_LOD0
+08:43:50 | INFO: Blender create Mesh node WolfMount_LOD1
+08:43:50 | INFO: Blender create Mesh node WolfMount_LOD2
+08:43:50 | INFO: glTF import finished in 0.08s
+08:43:50 | INFO: Data are loaded, start creating Blender stuff
+08:43:50 | INFO: Blender create Mesh node Beetle_LOD0
+08:43:51 | INFO: Blender create Mesh node Beetle_LOD1
+08:43:51 | INFO: Blender create Mesh node Beetle_LOD2
+08:43:51 | INFO: glTF import finished in 0.07s
+08:43:51 | INFO: Data are loaded, start creating Blender stuff
+08:43:51 | INFO: Blender create Mesh node WolfMount_LOD0
+08:43:51 | INFO: Blender create Mesh node WolfMount_LOD1
+08:43:51 | INFO: Blender create Mesh node WolfMount_LOD2
+08:43:51 | INFO: glTF import finished in 0.09s
+08:43:52 | INFO: Data are loaded, start creating Blender stuff
+08:43:52 | INFO: Blender create Mesh node Beetle_LOD0
+08:43:52 | INFO: Blender create Mesh node Beetle_LOD1
+08:43:52 | INFO: Blender create Mesh node Beetle_LOD2
+08:43:52 | INFO: glTF import finished in 0.06s
+08:43:53 | INFO: Data are loaded, start creating Blender stuff
+08:43:53 | INFO: Blender create Mesh node WolfMount_LOD0
+08:43:53 | INFO: Blender create Mesh node WolfMount_LOD1
+08:43:53 | INFO: Blender create Mesh node WolfMount_LOD2
+08:43:53 | INFO: glTF import finished in 0.07s
+08:43:53 | INFO: Data are loaded, start creating Blender stuff
+08:43:53 | INFO: Blender create Mesh node Beetle_LOD0
+08:43:53 | INFO: Blender create Mesh node Beetle_LOD1
+08:43:53 | INFO: Blender create Mesh node Beetle_LOD2
+08:43:53 | INFO: glTF import finished in 0.08s
+08:43:54 | INFO: Data are loaded, start creating Blender stuff
+08:43:54 | INFO: Blender create Mesh node WolfMount_LOD0
+08:43:54 | INFO: Blender create Mesh node WolfMount_LOD1
+08:43:54 | INFO: Blender create Mesh node WolfMount_LOD2
+08:43:54 | INFO: glTF import finished in 0.08s
+08:43:54 | INFO: Data are loaded, start creating Blender stuff
+08:43:54 | INFO: Blender create Mesh node Beetle_LOD0
+08:43:55 | INFO: Blender create Mesh node Beetle_LOD1
+08:43:55 | INFO: Blender create Mesh node Beetle_LOD2
+08:43:55 | INFO: glTF import finished in 0.08s
+08:43:55 | INFO: Data are loaded, start creating Blender stuff
+08:43:55 | INFO: Blender create Mesh node WolfMount_LOD0
+08:43:55 | INFO: Blender create Mesh node WolfMount_LOD1
+08:43:55 | INFO: Blender create Mesh node WolfMount_LOD2
+08:43:55 | INFO: glTF import finished in 0.08s
+08:43:56 | INFO: Data are loaded, start creating Blender stuff
+08:43:56 | INFO: Blender create Mesh node Beetle_LOD0
+08:43:56 | INFO: Blender create Mesh node Beetle_LOD1
+08:43:56 | INFO: Blender create Mesh node Beetle_LOD2
+08:43:56 | INFO: glTF import finished in 0.07s
+Fra:1 Mem:199.62M (Peak 199.62M) | Time:00:00.00 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | WolfMount_ReviewOnly
+Fra:1 Mem:199.63M (Peak 199.63M) | Time:00:00.00 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Label
+Fra:1 Mem:200.29M (Peak 200.29M) | Time:00:00.00 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Label.001
+Fra:1 Mem:200.37M (Peak 200.37M) | Time:00:00.00 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Label.002
+Fra:1 Mem:200.75M (Peak 200.75M) | Time:00:00.01 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Label.003
+Fra:1 Mem:200.82M (Peak 200.82M) | Time:00:00.01 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Label.004
+Fra:1 Mem:200.88M (Peak 200.88M) | Time:00:00.01 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Label.005
+Fra:1 Mem:200.94M (Peak 200.94M) | Time:00:00.01 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Label.006
+Fra:1 Mem:200.93M (Peak 200.94M) | Time:00:00.01 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Beetle_ReviewOnly
+Fra:1 Mem:201.00M (Peak 201.00M) | Time:00:00.01 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Label.007
+Fra:1 Mem:201.64M (Peak 201.64M) | Time:00:00.01 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Label.008
+Fra:1 Mem:201.71M (Peak 201.71M) | Time:00:00.01 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Label.009
+Fra:1 Mem:201.75M (Peak 201.75M) | Time:00:00.01 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Label.010
+Fra:1 Mem:202.16M (Peak 202.16M) | Time:00:00.01 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Label.011
+Fra:1 Mem:202.23M (Peak 202.23M) | Time:00:00.01 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Beetle_ReviewOnly.005
+Fra:1 Mem:202.41M (Peak 202.41M) | Time:00:00.01 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | WolfMount_ReviewOnly.001
+Fra:1 Mem:202.40M (Peak 202.41M) | Time:00:00.01 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | WolfMount_ReviewOnly.005
+Fra:1 Mem:203.19M (Peak 203.19M) | Time:00:00.01 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Beetle_ReviewOnly.004
+Fra:1 Mem:203.68M (Peak 203.68M) | Time:00:00.02 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | WolfMount_ReviewOnly.004
+Fra:1 Mem:203.86M (Peak 203.86M) | Time:00:00.02 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Beetle_ReviewOnly.003
+Fra:1 Mem:203.86M (Peak 203.86M) | Time:00:00.02 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Beetle_ReviewOnly.001
+Fra:1 Mem:204.86M (Peak 204.86M) | Time:00:00.02 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | WolfMount_ReviewOnly.003
+Fra:1 Mem:205.61M (Peak 205.61M) | Time:00:00.02 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Beetle_ReviewOnly.002
+Fra:1 Mem:205.60M (Peak 205.61M) | Time:00:00.02 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | WolfMount_ReviewOnly.002
+Fra:1 Mem:206.46M (Peak 206.46M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Initializing
+Fra:1 Mem:204.17M (Peak 206.46M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Updating Images | Loading Meshy_AI_texture_0
+Fra:1 Mem:204.17M (Peak 206.46M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Updating Images | Loading Meshy_AI_texture_0_normal.011
+Fra:1 Mem:205.18M (Peak 206.46M) | Time:00:00.03 | Mem:1.00M, Peak:1.00M | Scene, ViewLayer | Updating Images | Loading WolfMount_Metallic-WolfMount_Roughness
+Fra:1 Mem:206.18M (Peak 206.46M) | Time:00:00.03 | Mem:2.00M, Peak:2.00M | Scene, ViewLayer | Updating Images | Loading Beetle_Metallic-Beetle_Roughness.005
+Fra:1 Mem:207.18M (Peak 207.18M) | Time:00:00.03 | Mem:3.00M, Peak:3.00M | Scene, ViewLayer | Updating Images | Loading Meshy_AI_texture_0_normal
+Fra:1 Mem:208.18M (Peak 208.18M) | Time:00:00.03 | Mem:4.00M, Peak:4.00M | Scene, ViewLayer | Updating Images | Loading Meshy_AI_texture_0.011
+Fra:1 Mem:209.18M (Peak 209.18M) | Time:00:00.03 | Mem:5.00M, Peak:5.00M | Scene, ViewLayer | Updating Images | Loading Meshy_AI_texture_0.001
+Fra:1 Mem:210.18M (Peak 210.18M) | Time:00:00.04 | Mem:6.00M, Peak:6.00M | Scene, ViewLayer | Updating Images | Loading Meshy_AI_texture_0_normal.010
+Fra:1 Mem:211.18M (Peak 211.18M) | Time:00:00.04 | Mem:7.00M, Peak:7.00M | Scene, ViewLayer | Updating Images | Loading Beetle_Metallic-Beetle_Roughness
+Fra:1 Mem:212.18M (Peak 212.18M) | Time:00:00.04 | Mem:8.00M, Peak:8.00M | Scene, ViewLayer | Updating Images | Loading WolfMount_Metallic-WolfMount_Roughness.005
+Fra:1 Mem:213.18M (Peak 213.18M) | Time:00:00.04 | Mem:9.00M, Peak:9.00M | Scene, ViewLayer | Updating Images | Loading Meshy_AI_texture_0_normal.001
+Fra:1 Mem:214.18M (Peak 214.18M) | Time:00:00.04 | Mem:10.00M, Peak:10.00M | Scene, ViewLayer | Updating Images | Loading Meshy_AI_texture_0.010
+Fra:1 Mem:215.18M (Peak 215.18M) | Time:00:00.04 | Mem:11.00M, Peak:11.00M | Scene, ViewLayer | Updating Images | Loading Meshy_AI_texture_0.002
+Fra:1 Mem:216.18M (Peak 216.18M) | Time:00:00.04 | Mem:12.00M, Peak:12.00M | Scene, ViewLayer | Updating Images | Loading Meshy_AI_texture_0_normal.009
+Fra:1 Mem:217.18M (Peak 217.18M) | Time:00:00.04 | Mem:13.00M, Peak:13.00M | Scene, ViewLayer | Updating Images | Loading WolfMount_Metallic-WolfMount_Roughness.001
+Fra:1 Mem:218.18M (Peak 218.18M) | Time:00:00.04 | Mem:14.00M, Peak:14.00M | Scene, ViewLayer | Updating Images | Loading Beetle_Metallic-Beetle_Roughness.004
+Fra:1 Mem:219.18M (Peak 219.18M) | Time:00:00.04 | Mem:15.00M, Peak:15.00M | Scene, ViewLayer | Updating Images | Loading Meshy_AI_texture_0_normal.002
+Fra:1 Mem:220.18M (Peak 220.18M) | Time:00:00.04 | Mem:16.00M, Peak:16.00M | Scene, ViewLayer | Updating Images | Loading Meshy_AI_texture_0.009
+Fra:1 Mem:221.18M (Peak 221.18M) | Time:00:00.04 | Mem:17.00M, Peak:17.00M | Scene, ViewLayer | Updating Images | Loading Meshy_AI_texture_0.003
+Fra:1 Mem:222.18M (Peak 222.18M) | Time:00:00.04 | Mem:18.00M, Peak:18.00M | Scene, ViewLayer | Updating Images | Loading Meshy_AI_texture_0_normal.008
+Fra:1 Mem:223.18M (Peak 223.18M) | Time:00:00.05 | Mem:19.00M, Peak:19.00M | Scene, ViewLayer | Updating Images | Loading Beetle_Metallic-Beetle_Roughness.001
+Fra:1 Mem:224.18M (Peak 224.18M) | Time:00:00.05 | Mem:20.00M, Peak:20.00M | Scene, ViewLayer | Updating Images | Loading WolfMount_Metallic-WolfMount_Roughness.004
+Fra:1 Mem:225.18M (Peak 225.18M) | Time:00:00.05 | Mem:21.00M, Peak:21.00M | Scene, ViewLayer | Updating Images | Loading Meshy_AI_texture_0_normal.003
+Fra:1 Mem:226.18M (Peak 226.18M) | Time:00:00.05 | Mem:22.00M, Peak:22.00M | Scene, ViewLayer | Updating Images | Loading Meshy_AI_texture_0.008
+Fra:1 Mem:227.18M (Peak 227.18M) | Time:00:00.05 | Mem:23.00M, Peak:23.00M | Scene, ViewLayer | Updating Images | Loading Meshy_AI_texture_0.004
+Fra:1 Mem:228.18M (Peak 228.18M) | Time:00:00.05 | Mem:24.00M, Peak:24.00M | Scene, ViewLayer | Updating Images | Loading Meshy_AI_texture_0_normal.007
+Fra:1 Mem:229.18M (Peak 229.18M) | Time:00:00.05 | Mem:25.00M, Peak:25.00M | Scene, ViewLayer | Updating Images | Loading WolfMount_Metallic-WolfMount_Roughness.002
+Fra:1 Mem:230.18M (Peak 230.18M) | Time:00:00.05 | Mem:26.00M, Peak:26.00M | Scene, ViewLayer | Updating Images | Loading Beetle_Metallic-Beetle_Roughness.003
+Fra:1 Mem:231.18M (Peak 231.18M) | Time:00:00.06 | Mem:27.00M, Peak:27.00M | Scene, ViewLayer | Updating Images | Loading Meshy_AI_texture_0_normal.004
+Fra:1 Mem:232.18M (Peak 232.18M) | Time:00:00.06 | Mem:28.00M, Peak:28.00M | Scene, ViewLayer | Updating Images | Loading Meshy_AI_texture_0.007
+Fra:1 Mem:234.18M (Peak 234.18M) | Time:00:00.06 | Mem:29.00M, Peak:29.00M | Scene, ViewLayer | Updating Images | Loading Meshy_AI_texture_0.005
+Fra:1 Mem:235.18M (Peak 235.18M) | Time:00:00.06 | Mem:30.00M, Peak:30.00M | Scene, ViewLayer | Updating Images | Loading Meshy_AI_texture_0_normal.006
+Fra:1 Mem:236.18M (Peak 236.18M) | Time:00:00.06 | Mem:31.00M, Peak:31.00M | Scene, ViewLayer | Updating Images | Loading Beetle_Metallic-Beetle_Roughness.002
+Fra:1 Mem:236.18M (Peak 236.18M) | Time:00:00.06 | Mem:32.00M, Peak:32.00M | Scene, ViewLayer | Updating Images | Loading WolfMount_Metallic-WolfMount_Roughness.003
+Fra:1 Mem:238.18M (Peak 238.18M) | Time:00:00.06 | Mem:33.00M, Peak:33.00M | Scene, ViewLayer | Updating Images | Loading Meshy_AI_texture_0_normal.005
+Fra:1 Mem:239.18M (Peak 239.18M) | Time:00:00.06 | Mem:34.00M, Peak:34.00M | Scene, ViewLayer | Updating Images | Loading Meshy_AI_texture_0.006
+Fra:1 Mem:238.45M (Peak 239.18M) | Time:00:00.06 | Mem:36.00M, Peak:36.00M | Scene, ViewLayer | Waiting for render to start
+Fra:1 Mem:238.45M (Peak 239.18M) | Time:00:00.06 | Mem:36.00M, Peak:36.00M | Scene, ViewLayer | Loading render kernels (may take a few minutes the first time)
+Fra:1 Mem:238.45M (Peak 239.18M) | Time:00:00.06 | Mem:36.00M, Peak:36.00M | Scene, ViewLayer | Updating Scene
+Fra:1 Mem:238.45M (Peak 239.18M) | Time:00:00.06 | Mem:36.00M, Peak:36.00M | Scene, ViewLayer | Updating Shaders
+Fra:1 Mem:238.54M (Peak 239.18M) | Time:00:00.06 | Mem:36.01M, Peak:36.01M | Scene, ViewLayer | Updating Procedurals
+Fra:1 Mem:238.54M (Peak 239.18M) | Time:00:00.06 | Mem:36.01M, Peak:36.01M | Scene, ViewLayer | Updating Background
+Fra:1 Mem:238.54M (Peak 239.18M) | Time:00:00.06 | Mem:36.01M, Peak:36.01M | Scene, ViewLayer | Updating Camera
+Fra:1 Mem:238.54M (Peak 239.18M) | Time:00:00.06 | Mem:36.01M, Peak:36.01M | Scene, ViewLayer | Updating Meshes Flags
+Fra:1 Mem:238.54M (Peak 239.18M) | Time:00:00.06 | Mem:36.01M, Peak:36.01M | Scene, ViewLayer | Updating Objects
+Fra:1 Mem:238.54M (Peak 239.18M) | Time:00:00.06 | Mem:36.01M, Peak:36.01M | Scene, ViewLayer | Updating Objects | Copying Transformations to device
+Fra:1 Mem:238.55M (Peak 239.18M) | Time:00:00.06 | Mem:36.02M, Peak:36.02M | Scene, ViewLayer | Updating Objects | Applying Static Transformations
+Fra:1 Mem:238.55M (Peak 239.18M) | Time:00:00.06 | Mem:36.02M, Peak:36.02M | Scene, ViewLayer | Updating Particle Systems
+Fra:1 Mem:238.55M (Peak 239.18M) | Time:00:00.06 | Mem:36.02M, Peak:36.02M | Scene, ViewLayer | Updating Particle Systems | Copying Particles to device
+Fra:1 Mem:238.55M (Peak 239.18M) | Time:00:00.06 | Mem:36.02M, Peak:36.02M | Scene, ViewLayer | Updating Meshes
+Fra:1 Mem:239.09M (Peak 239.18M) | Time:00:00.06 | Mem:36.02M, Peak:36.02M | Scene, ViewLayer | Updating Mesh | Computing attributes
+Fra:1 Mem:241.33M (Peak 241.33M) | Time:00:00.06 | Mem:36.02M, Peak:36.02M | Scene, ViewLayer | Updating Mesh | Copying Attributes to device
+Fra:1 Mem:241.32M (Peak 241.33M) | Time:00:00.06 | Mem:38.25M, Peak:38.25M | Scene, ViewLayer | Updating Scene BVH | Building
+Fra:1 Mem:241.32M (Peak 241.33M) | Time:00:00.06 | Mem:38.25M, Peak:38.25M | Scene, ViewLayer | Updating Scene BVH | Building BVH
+Fra:1 Mem:241.32M (Peak 241.33M) | Time:00:00.06 | Mem:39.33M, Peak:39.33M | Scene, ViewLayer | Updating Scene BVH | Building BVH 0%
+Fra:1 Mem:241.32M (Peak 241.33M) | Time:00:00.07 | Mem:40.63M, Peak:41.71M | Scene, ViewLayer | Updating Scene BVH | Copying BVH to device
+Fra:1 Mem:241.32M (Peak 241.33M) | Time:00:00.07 | Mem:40.63M, Peak:41.71M | Scene, ViewLayer | Updating Mesh | Computing normals
+Fra:1 Mem:243.17M (Peak 243.17M) | Time:00:00.07 | Mem:40.63M, Peak:41.71M | Scene, ViewLayer | Updating Mesh | Copying Mesh to device
+Fra:1 Mem:243.17M (Peak 243.17M) | Time:00:00.07 | Mem:42.47M, Peak:42.47M | Scene, ViewLayer | Updating Objects Flags
+Fra:1 Mem:243.17M (Peak 243.17M) | Time:00:00.07 | Mem:42.47M, Peak:42.47M | Scene, ViewLayer | Updating Primitive Offsets
+Fra:1 Mem:243.17M (Peak 243.17M) | Time:00:00.08 | Mem:42.47M, Peak:42.47M | Scene, ViewLayer | Updating Images
+Fra:1 Mem:243.17M (Peak 243.17M) | Time:00:00.08 | Mem:42.47M, Peak:42.47M | Scene, ViewLayer | Updating Camera Volume
+Fra:1 Mem:243.17M (Peak 243.17M) | Time:00:00.08 | Mem:42.47M, Peak:42.47M | Scene, ViewLayer | Updating Lookup Tables
+Fra:1 Mem:243.17M (Peak 243.17M) | Time:00:00.08 | Mem:42.55M, Peak:42.55M | Scene, ViewLayer | Updating Lights
+Fra:1 Mem:243.17M (Peak 243.17M) | Time:00:00.08 | Mem:42.55M, Peak:42.55M | Scene, ViewLayer | Updating Lights | Computing tree
+Fra:1 Mem:243.17M (Peak 243.17M) | Time:00:00.08 | Mem:42.55M, Peak:42.55M | Scene, ViewLayer | Updating Integrator
+Fra:1 Mem:243.17M (Peak 243.17M) | Time:00:00.08 | Mem:42.55M, Peak:42.55M | Scene, ViewLayer | Updating Film
+Fra:1 Mem:243.18M (Peak 243.18M) | Time:00:00.08 | Mem:42.47M, Peak:42.55M | Scene, ViewLayer | Updating Lookup Tables
+Fra:1 Mem:243.18M (Peak 243.18M) | Time:00:00.08 | Mem:42.56M, Peak:42.56M | Scene, ViewLayer | Updating Baking
+Fra:1 Mem:243.18M (Peak 243.18M) | Time:00:00.08 | Mem:42.56M, Peak:42.56M | Scene, ViewLayer | Updating Device | Writing constant memory
+Fra:1 Mem:243.18M (Peak 243.18M) | Time:00:00.08 | Mem:42.56M, Peak:42.56M | Scene, ViewLayer | Sample 0/4
+Fra:1 Mem:266.93M (Peak 266.93M) | Time:00:00.35 | Remaining:00:00.83 | Mem:66.30M, Peak:66.30M | Scene, ViewLayer | Sample 1/4
+Fra:1 Mem:277.48M (Peak 298.57M) | Time:00:01.26 | Mem:66.30M, Peak:66.30M | Scene, ViewLayer | Sample 4/4
+Fra:1 Mem:277.48M (Peak 298.57M) | Time:00:01.26 | Mem:66.30M, Peak:66.30M | Scene, ViewLayer | Finished
+Saved: 'C:\Users\Usuario\Documents\Projetos\Unity\Infinite Gacha\InfiniteGacha\Docs\0.121.2\ModelAudit-20261023\NativeSmall\CreatureLODs-1-25.png'
+Time: 00:01.35 (Saving: 00:00.08)
+
+SHEET CreatureLODs 1 25
+08:43:58 | INFO: Data are loaded, start creating Blender stuff
+08:43:58 | INFO: Blender create Mesh node Goblin_LOD0
+08:43:58 | INFO: Blender create Mesh node Goblin_LOD1
+08:43:58 | INFO: Blender create Mesh node Goblin_LOD2
+08:43:58 | INFO: glTF import finished in 0.07s
+08:43:58 | INFO: Data are loaded, start creating Blender stuff
+08:43:58 | INFO: Blender create Mesh node Horse_LOD0
+08:43:59 | INFO: Blender create Mesh node Horse_LOD1
+08:43:59 | INFO: Blender create Mesh node Horse_LOD2
+08:43:59 | INFO: glTF import finished in 0.08s
+08:43:59 | INFO: Data are loaded, start creating Blender stuff
+08:43:59 | INFO: Blender create Mesh node Goblin_LOD0
+08:43:59 | INFO: Blender create Mesh node Goblin_LOD1
+08:43:59 | INFO: Blender create Mesh node Goblin_LOD2
+08:43:59 | INFO: glTF import finished in 0.07s
+08:44:00 | INFO: Data are loaded, start creating Blender stuff
+08:44:00 | INFO: Blender create Mesh node Horse_LOD0
+08:44:00 | INFO: Blender create Mesh node Horse_LOD1
+08:44:00 | INFO: Blender create Mesh node Horse_LOD2
+08:44:00 | INFO: glTF import finished in 0.06s
+08:44:00 | INFO: Data are loaded, start creating Blender stuff
+08:44:00 | INFO: Blender create Mesh node Goblin_LOD0
+08:44:01 | INFO: Blender create Mesh node Goblin_LOD1
+08:44:01 | INFO: Blender create Mesh node Goblin_LOD2
+08:44:01 | INFO: glTF import finished in 0.07s
+08:44:01 | INFO: Data are loaded, start creating Blender stuff
+08:44:01 | INFO: Blender create Mesh node Horse_LOD0
+08:44:01 | INFO: Blender create Mesh node Horse_LOD1
+08:44:01 | INFO: Blender create Mesh node Horse_LOD2
+08:44:01 | INFO: glTF import finished in 0.08s
+08:44:02 | INFO: Data are loaded, start creating Blender stuff
+08:44:02 | INFO: Blender create Mesh node Goblin_LOD0
+08:44:02 | INFO: Blender create Mesh node Goblin_LOD1
+08:44:02 | INFO: Blender create Mesh node Goblin_LOD2
+08:44:02 | INFO: glTF import finished in 0.07s
+08:44:03 | INFO: Data are loaded, start creating Blender stuff
+08:44:03 | INFO: Blender create Mesh node Horse_LOD0
+08:44:03 | INFO: Blender create Mesh node Horse_LOD1
+08:44:03 | INFO: Blender create Mesh node Horse_LOD2
+08:44:03 | INFO: glTF import finished in 0.08s
+08:44:03 | INFO: Data are loaded, start creating Blender stuff
+08:44:03 | INFO: Blender create Mesh node Goblin_LOD0
+08:44:03 | INFO: Blender create Mesh node Goblin_LOD1
+08:44:03 | INFO: Blender create Mesh node Goblin_LOD2
+08:44:03 | INFO: glTF import finished in 0.07s
+08:44:04 | INFO: Data are loaded, start creating Blender stuff
+08:44:04 | INFO: Blender create Mesh node Horse_LOD0
+08:44:04 | INFO: Blender create Mesh node Horse_LOD1
+08:44:04 | INFO: Blender create Mesh node Horse_LOD2
+08:44:04 | INFO: glTF import finished in 0.08s
+08:44:05 | INFO: Data are loaded, start creating Blender stuff
+08:44:05 | INFO: Blender create Mesh node Goblin_LOD0
+08:44:05 | INFO: Blender create Mesh node Goblin_LOD1
+08:44:05 | INFO: Blender create Mesh node Goblin_LOD2
+08:44:05 | INFO: glTF import finished in 0.10s
+08:44:05 | INFO: Data are loaded, start creating Blender stuff
+08:44:05 | INFO: Blender create Mesh node Horse_LOD0
+08:44:05 | INFO: Blender create Mesh node Horse_LOD1
+08:44:05 | INFO: Blender create Mesh node Horse_LOD2
+08:44:05 | INFO: glTF import finished in 0.08s
+Fra:1 Mem:196.88M (Peak 196.88M) | Time:00:00.00 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Goblin_ReviewOnly
+Fra:1 Mem:196.88M (Peak 196.88M) | Time:00:00.00 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Label
+Fra:1 Mem:197.31M (Peak 197.31M) | Time:00:00.00 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Label.001
+Fra:1 Mem:197.59M (Peak 197.59M) | Time:00:00.00 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Label.002
+Fra:1 Mem:197.66M (Peak 197.66M) | Time:00:00.00 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Label.003
+Fra:1 Mem:197.73M (Peak 197.73M) | Time:00:00.00 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Label.004
+Fra:1 Mem:197.85M (Peak 197.85M) | Time:00:00.00 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Label.005
+Fra:1 Mem:198.15M (Peak 198.15M) | Time:00:00.00 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Label.006
+Fra:1 Mem:198.20M (Peak 198.20M) | Time:00:00.00 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Label.007
+Fra:1 Mem:198.26M (Peak 198.26M) | Time:00:00.01 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Label.008
+Fra:1 Mem:198.33M (Peak 198.33M) | Time:00:00.01 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Label.009
+Fra:1 Mem:198.39M (Peak 198.39M) | Time:00:00.01 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Label.010
+Fra:1 Mem:198.45M (Peak 198.45M) | Time:00:00.01 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Horse_ReviewOnly
+Fra:1 Mem:198.45M (Peak 198.45M) | Time:00:00.01 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Label.011
+Fra:1 Mem:198.70M (Peak 198.70M) | Time:00:00.01 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Horse_ReviewOnly.005
+Fra:1 Mem:199.43M (Peak 199.43M) | Time:00:00.01 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Goblin_ReviewOnly.005
+Fra:1 Mem:199.90M (Peak 199.90M) | Time:00:00.01 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Horse_ReviewOnly.004
+Fra:1 Mem:200.39M (Peak 200.39M) | Time:00:00.01 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Goblin_ReviewOnly.004
+Fra:1 Mem:200.57M (Peak 200.57M) | Time:00:00.02 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Horse_ReviewOnly.003
+Fra:1 Mem:200.26M (Peak 200.57M) | Time:00:00.02 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Goblin_ReviewOnly.001
+Fra:1 Mem:200.96M (Peak 200.96M) | Time:00:00.02 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Goblin_ReviewOnly.003
+Fra:1 Mem:201.70M (Peak 201.70M) | Time:00:00.02 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Horse_ReviewOnly.002
+Fra:1 Mem:202.00M (Peak 202.00M) | Time:00:00.02 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Horse_ReviewOnly.001
+Fra:1 Mem:202.78M (Peak 202.78M) | Time:00:00.02 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Goblin_ReviewOnly.002
+Fra:1 Mem:203.26M (Peak 203.26M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Initializing
+Fra:1 Mem:201.17M (Peak 203.26M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Updating Images | Loading Meshy_AI_texture_0
+Fra:1 Mem:201.17M (Peak 203.26M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Updating Images | Loading Meshy_AI_texture_0_normal.011
+Fra:1 Mem:203.18M (Peak 203.26M) | Time:00:00.03 | Mem:1.00M, Peak:1.00M | Scene, ViewLayer | Updating Images | Loading Goblin_Metallic-Goblin_Roughness
+Fra:1 Mem:203.18M (Peak 203.26M) | Time:00:00.03 | Mem:2.00M, Peak:2.00M | Scene, ViewLayer | Updating Images | Loading Horse_Metallic-Horse_Roughness.005
+Fra:1 Mem:205.18M (Peak 205.18M) | Time:00:00.03 | Mem:3.00M, Peak:3.00M | Scene, ViewLayer | Updating Images | Loading Meshy_AI_texture_0_normal
+Fra:1 Mem:205.18M (Peak 205.18M) | Time:00:00.03 | Mem:4.00M, Peak:4.00M | Scene, ViewLayer | Updating Images | Loading Meshy_AI_texture_0.011
+Fra:1 Mem:206.18M (Peak 206.18M) | Time:00:00.03 | Mem:5.00M, Peak:5.00M | Scene, ViewLayer | Updating Images | Loading Meshy_AI_texture_0.001
+Fra:1 Mem:207.18M (Peak 207.18M) | Time:00:00.03 | Mem:6.00M, Peak:6.00M | Scene, ViewLayer | Updating Images | Loading Meshy_AI_texture_0_normal.010
+Fra:1 Mem:209.18M (Peak 209.18M) | Time:00:00.03 | Mem:7.00M, Peak:7.00M | Scene, ViewLayer | Updating Images | Loading Horse_Metallic-Horse_Roughness
+Fra:1 Mem:209.18M (Peak 209.18M) | Time:00:00.03 | Mem:8.00M, Peak:8.00M | Scene, ViewLayer | Updating Images | Loading Goblin_Metallic-Goblin_Roughness.005
+Fra:1 Mem:211.18M (Peak 211.18M) | Time:00:00.03 | Mem:9.00M, Peak:9.00M | Scene, ViewLayer | Updating Images | Loading Meshy_AI_texture_0_normal.001
+Fra:1 Mem:211.18M (Peak 211.18M) | Time:00:00.03 | Mem:10.00M, Peak:10.00M | Scene, ViewLayer | Updating Images | Loading Meshy_AI_texture_0.010
+Fra:1 Mem:213.18M (Peak 213.18M) | Time:00:00.04 | Mem:11.00M, Peak:11.00M | Scene, ViewLayer | Updating Images | Loading Meshy_AI_texture_0.002
+Fra:1 Mem:213.18M (Peak 213.18M) | Time:00:00.04 | Mem:12.00M, Peak:12.00M | Scene, ViewLayer | Updating Images | Loading Meshy_AI_texture_0_normal.009
+Fra:1 Mem:215.18M (Peak 215.18M) | Time:00:00.04 | Mem:13.00M, Peak:13.00M | Scene, ViewLayer | Updating Images | Loading Goblin_Metallic-Goblin_Roughness.001
+Fra:1 Mem:215.18M (Peak 215.18M) | Time:00:00.04 | Mem:14.00M, Peak:14.00M | Scene, ViewLayer | Updating Images | Loading Horse_Metallic-Horse_Roughness.004
+Fra:1 Mem:217.18M (Peak 217.18M) | Time:00:00.04 | Mem:15.00M, Peak:15.00M | Scene, ViewLayer | Updating Images | Loading Meshy_AI_texture_0_normal.002
+Fra:1 Mem:217.18M (Peak 217.18M) | Time:00:00.04 | Mem:16.00M, Peak:16.00M | Scene, ViewLayer | Updating Images | Loading Meshy_AI_texture_0.009
+Fra:1 Mem:219.18M (Peak 219.18M) | Time:00:00.04 | Mem:17.00M, Peak:17.00M | Scene, ViewLayer | Updating Images | Loading Meshy_AI_texture_0.003
+Fra:1 Mem:219.18M (Peak 219.18M) | Time:00:00.04 | Mem:18.00M, Peak:18.00M | Scene, ViewLayer | Updating Images | Loading Meshy_AI_texture_0_normal.008
+Fra:1 Mem:220.18M (Peak 220.18M) | Time:00:00.04 | Mem:19.00M, Peak:19.00M | Scene, ViewLayer | Updating Images | Loading Horse_Metallic-Horse_Roughness.001
+Fra:1 Mem:221.18M (Peak 221.18M) | Time:00:00.04 | Mem:20.00M, Peak:20.00M | Scene, ViewLayer | Updating Images | Loading Goblin_Metallic-Goblin_Roughness.004
+Fra:1 Mem:222.18M (Peak 222.18M) | Time:00:00.04 | Mem:21.00M, Peak:21.00M | Scene, ViewLayer | Updating Images | Loading Meshy_AI_texture_0_normal.003
+Fra:1 Mem:223.18M (Peak 223.18M) | Time:00:00.04 | Mem:22.00M, Peak:22.00M | Scene, ViewLayer | Updating Images | Loading Meshy_AI_texture_0.008
+Fra:1 Mem:224.18M (Peak 224.18M) | Time:00:00.04 | Mem:23.00M, Peak:23.00M | Scene, ViewLayer | Updating Images | Loading Meshy_AI_texture_0.004
+Fra:1 Mem:225.18M (Peak 225.18M) | Time:00:00.04 | Mem:24.00M, Peak:24.00M | Scene, ViewLayer | Updating Images | Loading Meshy_AI_texture_0_normal.007
+Fra:1 Mem:226.18M (Peak 226.18M) | Time:00:00.04 | Mem:25.00M, Peak:25.00M | Scene, ViewLayer | Updating Images | Loading Goblin_Metallic-Goblin_Roughness.002
+Fra:1 Mem:227.18M (Peak 227.18M) | Time:00:00.04 | Mem:26.00M, Peak:26.00M | Scene, ViewLayer | Updating Images | Loading Horse_Metallic-Horse_Roughness.003
+Fra:1 Mem:228.18M (Peak 228.18M) | Time:00:00.04 | Mem:27.00M, Peak:27.00M | Scene, ViewLayer | Updating Images | Loading Meshy_AI_texture_0_normal.004
+Fra:1 Mem:230.18M (Peak 230.18M) | Time:00:00.04 | Mem:28.00M, Peak:28.00M | Scene, ViewLayer | Updating Images | Loading Meshy_AI_texture_0.007
+Fra:1 Mem:230.18M (Peak 230.18M) | Time:00:00.04 | Mem:29.00M, Peak:29.00M | Scene, ViewLayer | Updating Images | Loading Meshy_AI_texture_0.005
+Fra:1 Mem:232.18M (Peak 232.18M) | Time:00:00.04 | Mem:30.00M, Peak:30.00M | Scene, ViewLayer | Updating Images | Loading Meshy_AI_texture_0_normal.006
+Fra:1 Mem:233.18M (Peak 233.18M) | Time:00:00.04 | Mem:31.00M, Peak:31.00M | Scene, ViewLayer | Updating Images | Loading Horse_Metallic-Horse_Roughness.002
+Fra:1 Mem:233.18M (Peak 233.18M) | Time:00:00.04 | Mem:32.00M, Peak:32.00M | Scene, ViewLayer | Updating Images | Loading Goblin_Metallic-Goblin_Roughness.003
+Fra:1 Mem:235.18M (Peak 235.18M) | Time:00:00.04 | Mem:33.00M, Peak:33.00M | Scene, ViewLayer | Updating Images | Loading Meshy_AI_texture_0_normal.005
+Fra:1 Mem:236.18M (Peak 236.18M) | Time:00:00.04 | Mem:34.00M, Peak:34.00M | Scene, ViewLayer | Updating Images | Loading Meshy_AI_texture_0.006
+Fra:1 Mem:235.46M (Peak 236.18M) | Time:00:00.04 | Mem:36.00M, Peak:36.00M | Scene, ViewLayer | Waiting for render to start
+Fra:1 Mem:235.46M (Peak 236.18M) | Time:00:00.04 | Mem:36.00M, Peak:36.00M | Scene, ViewLayer | Loading render kernels (may take a few minutes the first time)
+Fra:1 Mem:235.46M (Peak 236.18M) | Time:00:00.04 | Mem:36.00M, Peak:36.00M | Scene, ViewLayer | Updating Scene
+Fra:1 Mem:235.46M (Peak 236.18M) | Time:00:00.04 | Mem:36.00M, Peak:36.00M | Scene, ViewLayer | Updating Shaders
+Fra:1 Mem:235.55M (Peak 236.18M) | Time:00:00.05 | Mem:36.01M, Peak:36.01M | Scene, ViewLayer | Updating Procedurals
+Fra:1 Mem:235.55M (Peak 236.18M) | Time:00:00.05 | Mem:36.01M, Peak:36.01M | Scene, ViewLayer | Updating Background
+Fra:1 Mem:235.55M (Peak 236.18M) | Time:00:00.05 | Mem:36.01M, Peak:36.01M | Scene, ViewLayer | Updating Camera
+Fra:1 Mem:235.55M (Peak 236.18M) | Time:00:00.05 | Mem:36.01M, Peak:36.01M | Scene, ViewLayer | Updating Meshes Flags
+Fra:1 Mem:235.55M (Peak 236.18M) | Time:00:00.05 | Mem:36.01M, Peak:36.01M | Scene, ViewLayer | Updating Objects
+Fra:1 Mem:235.55M (Peak 236.18M) | Time:00:00.05 | Mem:36.01M, Peak:36.01M | Scene, ViewLayer | Updating Objects | Copying Transformations to device
+Fra:1 Mem:235.56M (Peak 236.18M) | Time:00:00.05 | Mem:36.02M, Peak:36.02M | Scene, ViewLayer | Updating Objects | Applying Static Transformations
+Fra:1 Mem:235.56M (Peak 236.18M) | Time:00:00.05 | Mem:36.02M, Peak:36.02M | Scene, ViewLayer | Updating Particle Systems
+Fra:1 Mem:235.56M (Peak 236.18M) | Time:00:00.05 | Mem:36.02M, Peak:36.02M | Scene, ViewLayer | Updating Particle Systems | Copying Particles to device
+Fra:1 Mem:235.56M (Peak 236.18M) | Time:00:00.05 | Mem:36.02M, Peak:36.02M | Scene, ViewLayer | Updating Meshes
+Fra:1 Mem:236.09M (Peak 236.18M) | Time:00:00.05 | Mem:36.02M, Peak:36.02M | Scene, ViewLayer | Updating Mesh | Computing attributes
+Fra:1 Mem:238.32M (Peak 238.32M) | Time:00:00.05 | Mem:36.02M, Peak:36.02M | Scene, ViewLayer | Updating Mesh | Copying Attributes to device
+Fra:1 Mem:238.32M (Peak 238.32M) | Time:00:00.05 | Mem:38.24M, Peak:38.24M | Scene, ViewLayer | Updating Scene BVH | Building
+Fra:1 Mem:238.32M (Peak 238.32M) | Time:00:00.05 | Mem:38.24M, Peak:38.24M | Scene, ViewLayer | Updating Scene BVH | Building BVH
+Fra:1 Mem:238.32M (Peak 238.32M) | Time:00:00.05 | Mem:39.30M, Peak:39.30M | Scene, ViewLayer | Updating Scene BVH | Building BVH 0%
+Fra:1 Mem:238.32M (Peak 238.32M) | Time:00:00.06 | Mem:40.57M, Peak:41.63M | Scene, ViewLayer | Updating Scene BVH | Copying BVH to device
+Fra:1 Mem:238.32M (Peak 238.32M) | Time:00:00.06 | Mem:40.57M, Peak:41.63M | Scene, ViewLayer | Updating Mesh | Computing normals
+Fra:1 Mem:240.11M (Peak 240.11M) | Time:00:00.06 | Mem:40.57M, Peak:41.63M | Scene, ViewLayer | Updating Mesh | Copying Mesh to device
+Fra:1 Mem:240.11M (Peak 240.11M) | Time:00:00.06 | Mem:42.37M, Peak:42.37M | Scene, ViewLayer | Updating Objects Flags
+Fra:1 Mem:240.11M (Peak 240.11M) | Time:00:00.06 | Mem:42.37M, Peak:42.37M | Scene, ViewLayer | Updating Primitive Offsets
+Fra:1 Mem:240.11M (Peak 240.11M) | Time:00:00.06 | Mem:42.37M, Peak:42.37M | Scene, ViewLayer | Updating Images
+Fra:1 Mem:240.11M (Peak 240.11M) | Time:00:00.06 | Mem:42.37M, Peak:42.37M | Scene, ViewLayer | Updating Camera Volume
+Fra:1 Mem:240.11M (Peak 240.11M) | Time:00:00.06 | Mem:42.37M, Peak:42.37M | Scene, ViewLayer | Updating Lookup Tables
+Fra:1 Mem:240.11M (Peak 240.11M) | Time:00:00.06 | Mem:42.45M, Peak:42.45M | Scene, ViewLayer | Updating Lights
+Fra:1 Mem:240.11M (Peak 240.11M) | Time:00:00.06 | Mem:42.45M, Peak:42.45M | Scene, ViewLayer | Updating Lights | Computing tree
+Fra:1 Mem:240.11M (Peak 240.11M) | Time:00:00.06 | Mem:42.45M, Peak:42.45M | Scene, ViewLayer | Updating Integrator
+Fra:1 Mem:240.11M (Peak 240.11M) | Time:00:00.06 | Mem:42.45M, Peak:42.45M | Scene, ViewLayer | Updating Film
+Fra:1 Mem:240.12M (Peak 240.12M) | Time:00:00.06 | Mem:42.37M, Peak:42.45M | Scene, ViewLayer | Updating Lookup Tables
+Fra:1 Mem:240.12M (Peak 240.12M) | Time:00:00.06 | Mem:42.45M, Peak:42.45M | Scene, ViewLayer | Updating Baking
+Fra:1 Mem:240.12M (Peak 240.12M) | Time:00:00.06 | Mem:42.45M, Peak:42.45M | Scene, ViewLayer | Updating Device | Writing constant memory
+Fra:1 Mem:240.12M (Peak 240.12M) | Time:00:00.06 | Mem:42.45M, Peak:42.45M | Scene, ViewLayer | Sample 0/4
+Fra:1 Mem:263.87M (Peak 263.87M) | Time:00:00.44 | Remaining:00:01.13 | Mem:66.20M, Peak:66.20M | Scene, ViewLayer | Sample 1/4
+Fra:1 Mem:274.42M (Peak 295.51M) | Time:00:01.66 | Mem:66.20M, Peak:66.20M | Scene, ViewLayer | Sample 4/4
+Fra:1 Mem:274.42M (Peak 295.51M) | Time:00:01.66 | Mem:66.20M, Peak:66.20M | Scene, ViewLayer | Finished
+Saved: 'C:\Users\Usuario\Documents\Projetos\Unity\Infinite Gacha\InfiniteGacha\Docs\0.121.2\ModelAudit-20261023\NativeSmall\CreatureLODs-2-25.png'
+Time: 00:01.75 (Saving: 00:00.08)
+
+SHEET CreatureLODs 2 25
+08:44:08 | INFO: Data are loaded, start creating Blender stuff
+08:44:08 | INFO: Blender create Mesh node Mantis_LOD0
+08:44:08 | INFO: Blender create Mesh node Mantis_LOD1
+08:44:08 | INFO: Blender create Mesh node Mantis_LOD2
+08:44:08 | INFO: glTF import finished in 0.06s
+08:44:08 | INFO: Data are loaded, start creating Blender stuff
+08:44:08 | INFO: Blender create Mesh node Ogre_LOD0
+08:44:09 | INFO: Blender create Mesh node Ogre_LOD1
+08:44:09 | INFO: Blender create Mesh node Ogre_LOD2
+08:44:09 | INFO: glTF import finished in 0.08s
+08:44:09 | INFO: Data are loaded, start creating Blender stuff
+08:44:09 | INFO: Blender create Mesh node Mantis_LOD0
+08:44:09 | INFO: Blender create Mesh node Mantis_LOD1
+08:44:09 | INFO: Blender create Mesh node Mantis_LOD2
+08:44:09 | INFO: glTF import finished in 0.08s
+08:44:10 | INFO: Data are loaded, start creating Blender stuff
+08:44:10 | INFO: Blender create Mesh node Ogre_LOD0
+08:44:10 | INFO: Blender create Mesh node Ogre_LOD1
+08:44:10 | INFO: Blender create Mesh node Ogre_LOD2
+08:44:10 | INFO: glTF import finished in 0.09s
+08:44:11 | INFO: Data are loaded, start creating Blender stuff
+08:44:11 | INFO: Blender create Mesh node Mantis_LOD0
+08:44:11 | INFO: Blender create Mesh node Mantis_LOD1
+08:44:11 | INFO: Blender create Mesh node Mantis_LOD2
+08:44:11 | INFO: glTF import finished in 0.06s
+08:44:11 | INFO: Data are loaded, start creating Blender stuff
+08:44:11 | INFO: Blender create Mesh node Ogre_LOD0
+08:44:11 | INFO: Blender create Mesh node Ogre_LOD1
+08:44:11 | INFO: Blender create Mesh node Ogre_LOD2
+08:44:11 | INFO: glTF import finished in 0.08s
+08:44:12 | INFO: Data are loaded, start creating Blender stuff
+08:44:12 | INFO: Blender create Mesh node Mantis_LOD0
+08:44:12 | INFO: Blender create Mesh node Mantis_LOD1
+08:44:12 | INFO: Blender create Mesh node Mantis_LOD2
+08:44:12 | INFO: glTF import finished in 0.06s
+08:44:13 | INFO: Data are loaded, start creating Blender stuff
+08:44:13 | INFO: Blender create Mesh node Ogre_LOD0
+08:44:13 | INFO: Blender create Mesh node Ogre_LOD1
+08:44:13 | INFO: Blender create Mesh node Ogre_LOD2
+08:44:13 | INFO: glTF import finished in 0.07s
+08:44:13 | INFO: Data are loaded, start creating Blender stuff
+08:44:13 | INFO: Blender create Mesh node Mantis_LOD0
+08:44:13 | INFO: Blender create Mesh node Mantis_LOD1
+08:44:13 | INFO: Blender create Mesh node Mantis_LOD2
+08:44:13 | INFO: glTF import finished in 0.06s
+08:44:14 | INFO: Data are loaded, start creating Blender stuff
+08:44:14 | INFO: Blender create Mesh node Ogre_LOD0
+08:44:14 | INFO: Blender create Mesh node Ogre_LOD1
+08:44:14 | INFO: Blender create Mesh node Ogre_LOD2
+08:44:14 | INFO: glTF import finished in 0.08s
+08:44:15 | INFO: Data are loaded, start creating Blender stuff
+08:44:15 | INFO: Blender create Mesh node Mantis_LOD0
+08:44:15 | INFO: Blender create Mesh node Mantis_LOD1
+08:44:15 | INFO: Blender create Mesh node Mantis_LOD2
+08:44:15 | INFO: glTF import finished in 0.07s
+08:44:15 | INFO: Data are loaded, start creating Blender stuff
+08:44:15 | INFO: Blender create Mesh node Ogre_LOD0
+08:44:15 | INFO: Blender create Mesh node Ogre_LOD1
+08:44:15 | INFO: Blender create Mesh node Ogre_LOD2
+08:44:15 | INFO: glTF import finished in 0.08s
+Fra:1 Mem:212.54M (Peak 212.54M) | Time:00:00.00 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Mantis_ReviewOnly
+Fra:1 Mem:212.54M (Peak 212.54M) | Time:00:00.00 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Label
+Fra:1 Mem:212.99M (Peak 212.99M) | Time:00:00.00 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Label.001
+Fra:1 Mem:213.29M (Peak 213.29M) | Time:00:00.00 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Label.002
+Fra:1 Mem:213.36M (Peak 213.36M) | Time:00:00.00 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Label.003
+Fra:1 Mem:213.51M (Peak 213.51M) | Time:00:00.00 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Label.004
+Fra:1 Mem:213.81M (Peak 213.81M) | Time:00:00.01 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Label.005
+Fra:1 Mem:213.88M (Peak 213.88M) | Time:00:00.01 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Label.006
+Fra:1 Mem:213.94M (Peak 213.94M) | Time:00:00.01 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Label.007
+Fra:1 Mem:214.01M (Peak 214.01M) | Time:00:00.01 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Label.008
+Fra:1 Mem:214.08M (Peak 214.08M) | Time:00:00.01 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Ogre_ReviewOnly
+Fra:1 Mem:214.08M (Peak 214.08M) | Time:00:00.01 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Label.009
+Fra:1 Mem:214.52M (Peak 214.52M) | Time:00:00.01 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Label.010
+Fra:1 Mem:214.81M (Peak 214.81M) | Time:00:00.01 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Label.011
+Fra:1 Mem:214.89M (Peak 214.89M) | Time:00:00.01 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Ogre_ReviewOnly.005
+Fra:1 Mem:215.38M (Peak 215.38M) | Time:00:00.01 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Mantis_ReviewOnly.005
+Fra:1 Mem:215.56M (Peak 215.56M) | Time:00:00.01 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Ogre_ReviewOnly.004
+Fra:1 Mem:215.69M (Peak 215.69M) | Time:00:00.01 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Mantis_ReviewOnly.001
+Fra:1 Mem:215.98M (Peak 215.98M) | Time:00:00.01 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Mantis_ReviewOnly.004
+Fra:1 Mem:216.51M (Peak 216.51M) | Time:00:00.01 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Ogre_ReviewOnly.003
+Fra:1 Mem:217.25M (Peak 217.25M) | Time:00:00.02 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Ogre_ReviewOnly.001
+Fra:1 Mem:217.83M (Peak 217.83M) | Time:00:00.02 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Mantis_ReviewOnly.003
+Fra:1 Mem:218.57M (Peak 218.57M) | Time:00:00.02 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Ogre_ReviewOnly.002
+Fra:1 Mem:218.86M (Peak 218.86M) | Time:00:00.02 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Mantis_ReviewOnly.002
+Fra:1 Mem:219.42M (Peak 219.42M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Initializing
+Fra:1 Mem:217.04M (Peak 219.42M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Updating Images | Loading Meshy_AI_texture_0
+Fra:1 Mem:217.04M (Peak 219.42M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Updating Images | Loading Meshy_AI_texture_0_normal.011
+Fra:1 Mem:218.05M (Peak 219.42M) | Time:00:00.03 | Mem:1.00M, Peak:1.00M | Scene, ViewLayer | Updating Images | Loading Mantis_Metallic-Mantis_Roughness
+Fra:1 Mem:219.05M (Peak 219.42M) | Time:00:00.03 | Mem:2.00M, Peak:2.00M | Scene, ViewLayer | Updating Images | Loading Ogre_Metallic-Ogre_Roughness.005
+Fra:1 Mem:220.05M (Peak 220.05M) | Time:00:00.03 | Mem:3.00M, Peak:3.00M | Scene, ViewLayer | Updating Images | Loading Meshy_AI_texture_0_normal
+Fra:1 Mem:221.05M (Peak 221.05M) | Time:00:00.03 | Mem:4.00M, Peak:4.00M | Scene, ViewLayer | Updating Images | Loading Meshy_AI_texture_0.011
+Fra:1 Mem:222.05M (Peak 222.05M) | Time:00:00.03 | Mem:5.00M, Peak:5.00M | Scene, ViewLayer | Updating Images | Loading Meshy_AI_texture_0.001
+Fra:1 Mem:223.05M (Peak 223.05M) | Time:00:00.03 | Mem:6.00M, Peak:6.00M | Scene, ViewLayer | Updating Images | Loading Meshy_AI_texture_0_normal.010
+Fra:1 Mem:224.05M (Peak 224.05M) | Time:00:00.03 | Mem:7.00M, Peak:7.00M | Scene, ViewLayer | Updating Images | Loading Ogre_Metallic-Ogre_Roughness
+Fra:1 Mem:225.05M (Peak 225.05M) | Time:00:00.03 | Mem:8.00M, Peak:8.00M | Scene, ViewLayer | Updating Images | Loading Mantis_Metallic-Mantis_Roughness.005
+Fra:1 Mem:226.05M (Peak 226.05M) | Time:00:00.03 | Mem:9.00M, Peak:9.00M | Scene, ViewLayer | Updating Images | Loading Meshy_AI_texture_0_normal.001
+Fra:1 Mem:227.05M (Peak 227.05M) | Time:00:00.03 | Mem:10.00M, Peak:10.00M | Scene, ViewLayer | Updating Images | Loading Meshy_AI_texture_0.010
+Fra:1 Mem:228.05M (Peak 228.05M) | Time:00:00.03 | Mem:11.00M, Peak:11.00M | Scene, ViewLayer | Updating Images | Loading Meshy_AI_texture_0.002
+Fra:1 Mem:229.05M (Peak 229.05M) | Time:00:00.03 | Mem:12.00M, Peak:12.00M | Scene, ViewLayer | Updating Images | Loading Meshy_AI_texture_0_normal.009
+Fra:1 Mem:230.05M (Peak 230.05M) | Time:00:00.03 | Mem:13.00M, Peak:13.00M | Scene, ViewLayer | Updating Images | Loading Mantis_Metallic-Mantis_Roughness.001
+Fra:1 Mem:231.05M (Peak 231.05M) | Time:00:00.03 | Mem:14.00M, Peak:14.00M | Scene, ViewLayer | Updating Images | Loading Ogre_Metallic-Ogre_Roughness.004
+Fra:1 Mem:232.05M (Peak 232.05M) | Time:00:00.03 | Mem:15.00M, Peak:15.00M | Scene, ViewLayer | Updating Images | Loading Meshy_AI_texture_0_normal.002
+Fra:1 Mem:233.05M (Peak 233.05M) | Time:00:00.03 | Mem:16.00M, Peak:16.00M | Scene, ViewLayer | Updating Images | Loading Meshy_AI_texture_0.009
+Fra:1 Mem:234.05M (Peak 234.05M) | Time:00:00.03 | Mem:17.00M, Peak:17.00M | Scene, ViewLayer | Updating Images | Loading Meshy_AI_texture_0.003
+Fra:1 Mem:235.05M (Peak 235.05M) | Time:00:00.03 | Mem:18.00M, Peak:18.00M | Scene, ViewLayer | Updating Images | Loading Meshy_AI_texture_0_normal.008
+Fra:1 Mem:236.05M (Peak 236.05M) | Time:00:00.03 | Mem:19.00M, Peak:19.00M | Scene, ViewLayer | Updating Images | Loading Ogre_Metallic-Ogre_Roughness.001
+Fra:1 Mem:237.05M (Peak 237.05M) | Time:00:00.03 | Mem:20.00M, Peak:20.00M | Scene, ViewLayer | Updating Images | Loading Mantis_Metallic-Mantis_Roughness.004
+Fra:1 Mem:238.05M (Peak 238.05M) | Time:00:00.03 | Mem:21.00M, Peak:21.00M | Scene, ViewLayer | Updating Images | Loading Meshy_AI_texture_0_normal.003
+Fra:1 Mem:239.05M (Peak 239.05M) | Time:00:00.03 | Mem:22.00M, Peak:22.00M | Scene, ViewLayer | Updating Images | Loading Meshy_AI_texture_0.008
+Fra:1 Mem:240.05M (Peak 240.05M) | Time:00:00.04 | Mem:23.00M, Peak:23.00M | Scene, ViewLayer | Updating Images | Loading Meshy_AI_texture_0.004
+Fra:1 Mem:241.05M (Peak 241.05M) | Time:00:00.04 | Mem:24.00M, Peak:24.00M | Scene, ViewLayer | Updating Images | Loading Meshy_AI_texture_0_normal.007
+Fra:1 Mem:242.05M (Peak 242.05M) | Time:00:00.04 | Mem:25.00M, Peak:25.00M | Scene, ViewLayer | Updating Images | Loading Mantis_Metallic-Mantis_Roughness.002
+Fra:1 Mem:243.05M (Peak 243.05M) | Time:00:00.04 | Mem:26.00M, Peak:26.00M | Scene, ViewLayer | Updating Images | Loading Ogre_Metallic-Ogre_Roughness.003
+Fra:1 Mem:244.05M (Peak 244.05M) | Time:00:00.04 | Mem:27.00M, Peak:27.00M | Scene, ViewLayer | Updating Images | Loading Meshy_AI_texture_0_normal.004
+Fra:1 Mem:245.05M (Peak 245.05M) | Time:00:00.04 | Mem:28.00M, Peak:28.00M | Scene, ViewLayer | Updating Images | Loading Meshy_AI_texture_0.007
+Fra:1 Mem:246.05M (Peak 246.05M) | Time:00:00.04 | Mem:29.00M, Peak:29.00M | Scene, ViewLayer | Updating Images | Loading Meshy_AI_texture_0.005
+Fra:1 Mem:247.05M (Peak 247.05M) | Time:00:00.04 | Mem:30.00M, Peak:30.00M | Scene, ViewLayer | Updating Images | Loading Meshy_AI_texture_0_normal.006
+Fra:1 Mem:248.05M (Peak 248.05M) | Time:00:00.04 | Mem:31.00M, Peak:31.00M | Scene, ViewLayer | Updating Images | Loading Ogre_Metallic-Ogre_Roughness.002
+Fra:1 Mem:249.05M (Peak 249.05M) | Time:00:00.04 | Mem:32.00M, Peak:32.00M | Scene, ViewLayer | Updating Images | Loading Mantis_Metallic-Mantis_Roughness.003
+Fra:1 Mem:250.05M (Peak 250.05M) | Time:00:00.04 | Mem:33.00M, Peak:33.00M | Scene, ViewLayer | Updating Images | Loading Meshy_AI_texture_0_normal.005
+Fra:1 Mem:251.05M (Peak 251.05M) | Time:00:00.04 | Mem:34.00M, Peak:34.00M | Scene, ViewLayer | Updating Images | Loading Meshy_AI_texture_0.006
+Fra:1 Mem:251.31M (Peak 251.31M) | Time:00:00.04 | Mem:36.00M, Peak:36.00M | Scene, ViewLayer | Waiting for render to start
+Fra:1 Mem:251.31M (Peak 251.31M) | Time:00:00.04 | Mem:36.00M, Peak:36.00M | Scene, ViewLayer | Loading render kernels (may take a few minutes the first time)
+Fra:1 Mem:251.31M (Peak 251.31M) | Time:00:00.04 | Mem:36.00M, Peak:36.00M | Scene, ViewLayer | Updating Scene
+Fra:1 Mem:251.31M (Peak 251.31M) | Time:00:00.04 | Mem:36.00M, Peak:36.00M | Scene, ViewLayer | Updating Shaders
+Fra:1 Mem:251.40M (Peak 251.40M) | Time:00:00.04 | Mem:36.01M, Peak:36.01M | Scene, ViewLayer | Updating Procedurals
+Fra:1 Mem:251.40M (Peak 251.40M) | Time:00:00.04 | Mem:36.01M, Peak:36.01M | Scene, ViewLayer | Updating Background
+Fra:1 Mem:251.40M (Peak 251.40M) | Time:00:00.04 | Mem:36.01M, Peak:36.01M | Scene, ViewLayer | Updating Camera
+Fra:1 Mem:251.40M (Peak 251.40M) | Time:00:00.04 | Mem:36.01M, Peak:36.01M | Scene, ViewLayer | Updating Meshes Flags
+Fra:1 Mem:251.40M (Peak 251.40M) | Time:00:00.04 | Mem:36.01M, Peak:36.01M | Scene, ViewLayer | Updating Objects
+Fra:1 Mem:251.40M (Peak 251.40M) | Time:00:00.04 | Mem:36.01M, Peak:36.01M | Scene, ViewLayer | Updating Objects | Copying Transformations to device
+Fra:1 Mem:251.41M (Peak 251.41M) | Time:00:00.04 | Mem:36.02M, Peak:36.02M | Scene, ViewLayer | Updating Objects | Applying Static Transformations
+Fra:1 Mem:251.41M (Peak 251.41M) | Time:00:00.05 | Mem:36.02M, Peak:36.02M | Scene, ViewLayer | Updating Particle Systems
+Fra:1 Mem:251.41M (Peak 251.41M) | Time:00:00.05 | Mem:36.02M, Peak:36.02M | Scene, ViewLayer | Updating Particle Systems | Copying Particles to device
+Fra:1 Mem:251.41M (Peak 251.41M) | Time:00:00.05 | Mem:36.02M, Peak:36.02M | Scene, ViewLayer | Updating Meshes
+Fra:1 Mem:251.96M (Peak 251.96M) | Time:00:00.05 | Mem:36.02M, Peak:36.02M | Scene, ViewLayer | Updating Mesh | Computing attributes
+Fra:1 Mem:254.20M (Peak 254.20M) | Time:00:00.05 | Mem:36.02M, Peak:36.02M | Scene, ViewLayer | Updating Mesh | Copying Attributes to device
+Fra:1 Mem:254.19M (Peak 254.20M) | Time:00:00.05 | Mem:38.25M, Peak:38.25M | Scene, ViewLayer | Updating Scene BVH | Building
+Fra:1 Mem:254.20M (Peak 254.20M) | Time:00:00.05 | Mem:38.25M, Peak:38.25M | Scene, ViewLayer | Updating Scene BVH | Building BVH
+Fra:1 Mem:254.20M (Peak 254.20M) | Time:00:00.05 | Mem:39.35M, Peak:39.35M | Scene, ViewLayer | Updating Scene BVH | Building BVH 0%
+Fra:1 Mem:254.20M (Peak 254.20M) | Time:00:00.06 | Mem:40.66M, Peak:41.76M | Scene, ViewLayer | Updating Scene BVH | Copying BVH to device
+Fra:1 Mem:254.20M (Peak 254.20M) | Time:00:00.06 | Mem:40.66M, Peak:41.76M | Scene, ViewLayer | Updating Mesh | Computing normals
+Fra:1 Mem:256.06M (Peak 256.06M) | Time:00:00.06 | Mem:40.66M, Peak:41.76M | Scene, ViewLayer | Updating Mesh | Copying Mesh to device
+Fra:1 Mem:256.06M (Peak 256.06M) | Time:00:00.06 | Mem:42.53M, Peak:42.53M | Scene, ViewLayer | Updating Objects Flags
+Fra:1 Mem:256.06M (Peak 256.06M) | Time:00:00.06 | Mem:42.53M, Peak:42.53M | Scene, ViewLayer | Updating Primitive Offsets
+Fra:1 Mem:256.06M (Peak 256.06M) | Time:00:00.06 | Mem:42.53M, Peak:42.53M | Scene, ViewLayer | Updating Images
+Fra:1 Mem:256.06M (Peak 256.06M) | Time:00:00.06 | Mem:42.53M, Peak:42.53M | Scene, ViewLayer | Updating Camera Volume
+Fra:1 Mem:256.06M (Peak 256.06M) | Time:00:00.06 | Mem:42.53M, Peak:42.53M | Scene, ViewLayer | Updating Lookup Tables
+Fra:1 Mem:256.06M (Peak 256.06M) | Time:00:00.06 | Mem:42.61M, Peak:42.61M | Scene, ViewLayer | Updating Lights
+Fra:1 Mem:256.06M (Peak 256.06M) | Time:00:00.06 | Mem:42.61M, Peak:42.61M | Scene, ViewLayer | Updating Lights | Computing tree
+Fra:1 Mem:256.06M (Peak 256.06M) | Time:00:00.06 | Mem:42.61M, Peak:42.61M | Scene, ViewLayer | Updating Integrator
+Fra:1 Mem:256.06M (Peak 256.06M) | Time:00:00.06 | Mem:42.61M, Peak:42.61M | Scene, ViewLayer | Updating Film
+Fra:1 Mem:256.07M (Peak 256.07M) | Time:00:00.06 | Mem:42.53M, Peak:42.61M | Scene, ViewLayer | Updating Lookup Tables
+Fra:1 Mem:256.07M (Peak 256.07M) | Time:00:00.06 | Mem:42.62M, Peak:42.62M | Scene, ViewLayer | Updating Baking
+Fra:1 Mem:256.07M (Peak 256.07M) | Time:00:00.06 | Mem:42.62M, Peak:42.62M | Scene, ViewLayer | Updating Device | Writing constant memory
+Fra:1 Mem:256.07M (Peak 256.07M) | Time:00:00.06 | Mem:42.62M, Peak:42.62M | Scene, ViewLayer | Sample 0/4
+Fra:1 Mem:279.82M (Peak 279.82M) | Time:00:00.34 | Remaining:00:00.84 | Mem:66.36M, Peak:66.36M | Scene, ViewLayer | Sample 1/4
+Fra:1 Mem:290.37M (Peak 311.46M) | Time:00:01.28 | Mem:66.36M, Peak:66.36M | Scene, ViewLayer | Sample 4/4
+Fra:1 Mem:290.37M (Peak 311.46M) | Time:00:01.28 | Mem:66.36M, Peak:66.36M | Scene, ViewLayer | Finished
+Saved: 'C:\Users\Usuario\Documents\Projetos\Unity\Infinite Gacha\InfiniteGacha\Docs\0.121.2\ModelAudit-20261023\NativeSmall\CreatureLODs-3-25.png'
+Time: 00:01.41 (Saving: 00:00.11)
+
+SHEET CreatureLODs 3 25
+08:44:17 | INFO: Data are loaded, start creating Blender stuff
+08:44:17 | INFO: Blender create Mesh node Werewolf_LOD0
+08:44:17 | INFO: Blender create Mesh node Werewolf_LOD1
+08:44:17 | INFO: Blender create Mesh node Werewolf_LOD2
+08:44:17 | INFO: glTF import finished in 0.09s
+08:44:18 | INFO: Data are loaded, start creating Blender stuff
+08:44:18 | INFO: Blender create Mesh node Werewolf_LOD0
+08:44:18 | INFO: Blender create Mesh node Werewolf_LOD1
+08:44:18 | INFO: Blender create Mesh node Werewolf_LOD2
+08:44:18 | INFO: glTF import finished in 0.10s
+08:44:19 | INFO: Data are loaded, start creating Blender stuff
+08:44:19 | INFO: Blender create Mesh node Werewolf_LOD0
+08:44:19 | INFO: Blender create Mesh node Werewolf_LOD1
+08:44:19 | INFO: Blender create Mesh node Werewolf_LOD2
+08:44:19 | INFO: glTF import finished in 0.09s
+08:44:20 | INFO: Data are loaded, start creating Blender stuff
+08:44:20 | INFO: Blender create Mesh node Werewolf_LOD0
+08:44:20 | INFO: Blender create Mesh node Werewolf_LOD1
+08:44:20 | INFO: Blender create Mesh node Werewolf_LOD2
+08:44:20 | INFO: glTF import finished in 0.15s
+08:44:20 | INFO: Data are loaded, start creating Blender stuff
+08:44:21 | INFO: Blender create Mesh node Werewolf_LOD0
+08:44:21 | INFO: Blender create Mesh node Werewolf_LOD1
+08:44:21 | INFO: Blender create Mesh node Werewolf_LOD2
+08:44:21 | INFO: glTF import finished in 0.09s
+Fra:1 Mem:77.49M (Peak 77.49M) | Time:00:00.00 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Werewolf_ReviewOnly
+Fra:1 Mem:77.49M (Peak 77.49M) | Time:00:00.00 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Label
+Fra:1 Mem:78.15M (Peak 78.15M) | Time:00:00.00 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Label.001
+Fra:1 Mem:78.21M (Peak 78.21M) | Time:00:00.00 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Label.002
+Fra:1 Mem:78.25M (Peak 78.25M) | Time:00:00.00 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Label.003
+Fra:1 Mem:78.65M (Peak 78.65M) | Time:00:00.00 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Label.004
+Fra:1 Mem:78.72M (Peak 78.72M) | Time:00:00.00 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Werewolf_ReviewOnly.004
+Fra:1 Mem:78.90M (Peak 78.90M) | Time:00:00.01 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Werewolf_ReviewOnly.003
+Fra:1 Mem:78.90M (Peak 78.90M) | Time:00:00.01 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Werewolf_ReviewOnly.001
+Fra:1 Mem:79.76M (Peak 79.76M) | Time:00:00.01 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Werewolf_ReviewOnly.002
+Fra:1 Mem:80.65M (Peak 80.84M) | Time:00:00.01 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Initializing
+Fra:1 Mem:79.73M (Peak 80.84M) | Time:00:00.02 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Updating Images | Loading Meshy_AI_texture_0_normal.004
+Fra:1 Mem:79.73M (Peak 80.84M) | Time:00:00.02 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Updating Images | Loading Meshy_AI_texture_0
+Fra:1 Mem:80.74M (Peak 80.84M) | Time:00:00.02 | Mem:1.00M, Peak:1.00M | Scene, ViewLayer | Updating Images | Loading Werewolf_Metallic-Werewolf_Roughness.004
+Fra:1 Mem:82.74M (Peak 82.74M) | Time:00:00.02 | Mem:2.00M, Peak:2.00M | Scene, ViewLayer | Updating Images | Loading Werewolf_Metallic-Werewolf_Roughness
+Fra:1 Mem:82.74M (Peak 82.74M) | Time:00:00.02 | Mem:3.00M, Peak:3.00M | Scene, ViewLayer | Updating Images | Loading Meshy_AI_texture_0.004
+Fra:1 Mem:84.74M (Peak 84.74M) | Time:00:00.02 | Mem:4.00M, Peak:4.00M | Scene, ViewLayer | Updating Images | Loading Meshy_AI_texture_0_normal
+Fra:1 Mem:84.74M (Peak 84.74M) | Time:00:00.03 | Mem:5.00M, Peak:5.00M | Scene, ViewLayer | Updating Images | Loading Meshy_AI_texture_0_normal.003
+Fra:1 Mem:86.74M (Peak 86.74M) | Time:00:00.03 | Mem:6.00M, Peak:6.00M | Scene, ViewLayer | Updating Images | Loading Meshy_AI_texture_0.001
+Fra:1 Mem:86.74M (Peak 86.74M) | Time:00:00.03 | Mem:7.00M, Peak:7.00M | Scene, ViewLayer | Updating Images | Loading Werewolf_Metallic-Werewolf_Roughness.003
+Fra:1 Mem:88.74M (Peak 88.74M) | Time:00:00.03 | Mem:8.00M, Peak:8.00M | Scene, ViewLayer | Updating Images | Loading Werewolf_Metallic-Werewolf_Roughness.001
+Fra:1 Mem:88.74M (Peak 88.74M) | Time:00:00.03 | Mem:9.00M, Peak:9.00M | Scene, ViewLayer | Updating Images | Loading Meshy_AI_texture_0.003
+Fra:1 Mem:90.74M (Peak 90.74M) | Time:00:00.03 | Mem:10.00M, Peak:10.00M | Scene, ViewLayer | Updating Images | Loading Meshy_AI_texture_0_normal.001
+Fra:1 Mem:91.74M (Peak 91.74M) | Time:00:00.03 | Mem:11.00M, Peak:11.00M | Scene, ViewLayer | Updating Images | Loading Meshy_AI_texture_0_normal.002
+Fra:1 Mem:92.74M (Peak 92.74M) | Time:00:00.03 | Mem:12.00M, Peak:12.00M | Scene, ViewLayer | Updating Images | Loading Meshy_AI_texture_0.002
+Fra:1 Mem:92.74M (Peak 92.74M) | Time:00:00.03 | Mem:13.00M, Peak:13.00M | Scene, ViewLayer | Updating Images | Loading Werewolf_Metallic-Werewolf_Roughness.002
+Fra:1 Mem:93.97M (Peak 93.97M) | Time:00:00.03 | Mem:15.00M, Peak:15.00M | Scene, ViewLayer | Waiting for render to start
+Fra:1 Mem:93.97M (Peak 93.97M) | Time:00:00.03 | Mem:15.00M, Peak:15.00M | Scene, ViewLayer | Loading render kernels (may take a few minutes the first time)
+Fra:1 Mem:93.97M (Peak 93.97M) | Time:00:00.03 | Mem:15.00M, Peak:15.00M | Scene, ViewLayer | Updating Scene
+Fra:1 Mem:93.97M (Peak 93.97M) | Time:00:00.04 | Mem:15.00M, Peak:15.00M | Scene, ViewLayer | Updating Shaders
+Fra:1 Mem:94.05M (Peak 94.05M) | Time:00:00.04 | Mem:15.00M, Peak:15.00M | Scene, ViewLayer | Updating Procedurals
+Fra:1 Mem:94.05M (Peak 94.05M) | Time:00:00.04 | Mem:15.00M, Peak:15.00M | Scene, ViewLayer | Updating Background
+Fra:1 Mem:94.05M (Peak 94.05M) | Time:00:00.04 | Mem:15.00M, Peak:15.00M | Scene, ViewLayer | Updating Camera
+Fra:1 Mem:94.05M (Peak 94.05M) | Time:00:00.04 | Mem:15.00M, Peak:15.00M | Scene, ViewLayer | Updating Meshes Flags
+Fra:1 Mem:94.05M (Peak 94.05M) | Time:00:00.04 | Mem:15.00M, Peak:15.00M | Scene, ViewLayer | Updating Objects
+Fra:1 Mem:94.05M (Peak 94.05M) | Time:00:00.04 | Mem:15.00M, Peak:15.00M | Scene, ViewLayer | Updating Objects | Copying Transformations to device
+Fra:1 Mem:94.06M (Peak 94.06M) | Time:00:00.04 | Mem:15.01M, Peak:15.01M | Scene, ViewLayer | Updating Objects | Applying Static Transformations
+Fra:1 Mem:94.06M (Peak 94.06M) | Time:00:00.04 | Mem:15.01M, Peak:15.01M | Scene, ViewLayer | Updating Particle Systems
+Fra:1 Mem:94.06M (Peak 94.06M) | Time:00:00.04 | Mem:15.01M, Peak:15.01M | Scene, ViewLayer | Updating Particle Systems | Copying Particles to device
+Fra:1 Mem:94.06M (Peak 94.06M) | Time:00:00.04 | Mem:15.01M, Peak:15.01M | Scene, ViewLayer | Updating Meshes
+Fra:1 Mem:94.30M (Peak 94.30M) | Time:00:00.04 | Mem:15.01M, Peak:15.01M | Scene, ViewLayer | Updating Mesh | Computing attributes
+Fra:1 Mem:95.36M (Peak 95.36M) | Time:00:00.04 | Mem:15.01M, Peak:15.01M | Scene, ViewLayer | Updating Mesh | Copying Attributes to device
+Fra:1 Mem:95.35M (Peak 95.36M) | Time:00:00.04 | Mem:16.06M, Peak:16.06M | Scene, ViewLayer | Updating Scene BVH | Building
+Fra:1 Mem:95.35M (Peak 95.36M) | Time:00:00.04 | Mem:16.06M, Peak:16.06M | Scene, ViewLayer | Updating Scene BVH | Building BVH
+Fra:1 Mem:95.35M (Peak 95.36M) | Time:00:00.04 | Mem:16.55M, Peak:16.55M | Scene, ViewLayer | Updating Scene BVH | Building BVH 0%
+Fra:1 Mem:95.35M (Peak 95.36M) | Time:00:00.05 | Mem:17.14M, Peak:17.64M | Scene, ViewLayer | Updating Scene BVH | Copying BVH to device
+Fra:1 Mem:95.35M (Peak 95.36M) | Time:00:00.05 | Mem:17.14M, Peak:17.64M | Scene, ViewLayer | Updating Mesh | Computing normals
+Fra:1 Mem:96.19M (Peak 96.19M) | Time:00:00.05 | Mem:17.14M, Peak:17.64M | Scene, ViewLayer | Updating Mesh | Copying Mesh to device
+Fra:1 Mem:96.19M (Peak 96.19M) | Time:00:00.05 | Mem:17.98M, Peak:17.98M | Scene, ViewLayer | Updating Objects Flags
+Fra:1 Mem:96.19M (Peak 96.19M) | Time:00:00.05 | Mem:17.98M, Peak:17.98M | Scene, ViewLayer | Updating Primitive Offsets
+Fra:1 Mem:96.19M (Peak 96.19M) | Time:00:00.05 | Mem:17.98M, Peak:17.98M | Scene, ViewLayer | Updating Images
+Fra:1 Mem:96.19M (Peak 96.19M) | Time:00:00.05 | Mem:17.98M, Peak:17.98M | Scene, ViewLayer | Updating Camera Volume
+Fra:1 Mem:96.19M (Peak 96.19M) | Time:00:00.06 | Mem:17.98M, Peak:17.98M | Scene, ViewLayer | Updating Lookup Tables
+Fra:1 Mem:96.19M (Peak 96.19M) | Time:00:00.06 | Mem:18.06M, Peak:18.06M | Scene, ViewLayer | Updating Lights
+Fra:1 Mem:96.19M (Peak 96.19M) | Time:00:00.06 | Mem:18.06M, Peak:18.06M | Scene, ViewLayer | Updating Lights | Computing tree
+Fra:1 Mem:96.19M (Peak 96.19M) | Time:00:00.06 | Mem:18.06M, Peak:18.06M | Scene, ViewLayer | Updating Integrator
+Fra:1 Mem:96.19M (Peak 96.19M) | Time:00:00.06 | Mem:18.06M, Peak:18.06M | Scene, ViewLayer | Updating Film
+Fra:1 Mem:96.19M (Peak 96.19M) | Time:00:00.06 | Mem:17.98M, Peak:18.06M | Scene, ViewLayer | Updating Lookup Tables
+Fra:1 Mem:96.19M (Peak 96.19M) | Time:00:00.06 | Mem:18.06M, Peak:18.06M | Scene, ViewLayer | Updating Baking
+Fra:1 Mem:96.19M (Peak 96.19M) | Time:00:00.06 | Mem:18.06M, Peak:18.06M | Scene, ViewLayer | Updating Device | Writing constant memory
+Fra:1 Mem:96.20M (Peak 96.20M) | Time:00:00.06 | Mem:18.06M, Peak:18.06M | Scene, ViewLayer | Sample 0/4
+Fra:1 Mem:119.95M (Peak 119.95M) | Time:00:00.29 | Remaining:00:00.69 | Mem:41.81M, Peak:41.81M | Scene, ViewLayer | Sample 1/4
+Fra:1 Mem:130.50M (Peak 151.59M) | Time:00:01.09 | Mem:41.81M, Peak:41.81M | Scene, ViewLayer | Sample 4/4
+Fra:1 Mem:130.50M (Peak 151.59M) | Time:00:01.09 | Mem:41.81M, Peak:41.81M | Scene, ViewLayer | Finished
+Saved: 'C:\Users\Usuario\Documents\Projetos\Unity\Infinite Gacha\InfiniteGacha\Docs\0.121.2\ModelAudit-20261023\NativeSmall\CreatureLODs-4-25.png'
+Time: 00:01.20 (Saving: 00:00.10)
+
+SHEET CreatureLODs 4 25
+READ_ONLY_AUDIT_COMPLETE 48 packages
+
+Blender quit

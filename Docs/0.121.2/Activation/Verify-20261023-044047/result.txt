@@ -1,0 +1,1 @@
+PASS fresh-process Resources data, version0.121.2, actual HeroInstance production factory, both sexes and current 3D description; canonical hero unchanged after explicit pre-existing identity upgrade of legacy synthetic Sample fixture. No upgrade rule/expectation changed. Existing card revision untouched; player not built.

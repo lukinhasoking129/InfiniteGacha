@@ -70,8 +70,7 @@ public static class HeroCardPortraitService
                 name = "CardPortrait_" + SafeName(hero.instanceId) + "_star" + hero.starGrade,
                 hideFlags = HideFlags.DontSave
             };
-            portrait.ReadPixels(new Rect(0, 0, handle.rt.width, handle.rt.height), 0, 0, false);
-            portrait.Apply(false, false);
+            WorldTextureReadback.Into(handle.rt,portrait);
 
             if (!IsUsefulPortrait(portrait))
             {

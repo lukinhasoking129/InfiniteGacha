@@ -1,6 +1,0 @@
-Succeeded
-Errors: 0
-Warnings: 0
-Bytes: 504937324
-Output: C:\Users\Usuario\Documents\Projetos\Unity\Infinite Gacha\InfiniteGacha\Builds\InfiniteGacha-v0.51.0-Android.aab
-Messages:

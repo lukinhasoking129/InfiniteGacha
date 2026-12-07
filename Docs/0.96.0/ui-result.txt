@@ -1,2 +1,0 @@
-PASS 13593
-HUD, selection, official actions, preferences, layers, input, localization

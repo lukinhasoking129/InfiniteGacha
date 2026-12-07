@@ -1,5 +1,0 @@
-seed=-544545107
-ticks=3178
-delivered=20/20
-phase=Victory
-Baked Unity NavMesh; frame-paced bot (10 ticks/frame), boosted isolated roster, not balance certification.

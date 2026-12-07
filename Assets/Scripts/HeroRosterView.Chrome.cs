@@ -10,6 +10,7 @@ public sealed partial class HeroRosterView
         layout=ui.Stack("HeroCollectionLayout",safe,false,18);
         layout.anchorMin=new Vector2(.025f,.055f);layout.anchorMax=new Vector2(.975f,.815f);
         layout.offsetMin=layout.offsetMax=Vector2.zero;
+        NexusPageRegion.Bind(layout);
         layout.GetComponent<VerticalLayoutGroup>().spacing=8;
         ui.Plate(layout,new Color(.024f,.035f,.058f,.97f));
         var heading=ui.Stack("CollectionHeading",layout,true);ui.RowSize(heading);

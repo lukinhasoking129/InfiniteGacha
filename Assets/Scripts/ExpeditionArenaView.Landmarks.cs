@@ -227,6 +227,8 @@ public sealed partial class ExpeditionArenaView
             Transform existing = objectiveRoot.Find(objectName);
             if (existing == null)
             {
+                if(MeshyCreaturePresentation.TryCreateMountPickup(state.mountType,objectName,objectiveRoot,new Vector3(state.x,0,state.z),worldLayer,out var nativeMount))
+                {Primitive("MountSignal",nativeMount.transform,PrimitiveType.Sphere,new Vector3(0,2.15f,0),new Vector3(.22f,.22f,.22f),new Color(.18f,.94f,1f));nativeMount.SetActive(!state.claimed);continue;}
                 Color hide = state.mountType != null && state.mountType.IndexOf("Lobo", System.StringComparison.OrdinalIgnoreCase) >= 0
                     ? new Color(0.22f, 0.25f, 0.31f) : new Color(0.38f, 0.23f, 0.12f);
                 GameObject root = Primitive(objectName, objectiveRoot, PrimitiveType.Capsule,
@@ -266,16 +268,19 @@ public sealed partial class ExpeditionArenaView
 
     void BuildBattlefieldLandmarks(MissionRun run, Color fieldColor)
     {
+        MeshyWeaponsSwampCityPresentation.BuildAmbient(run, world.transform, worldLayer);
         if (run.openWorld)
         {
             if (run.tacticalObstacles != null) foreach (TacticalObstacleState obstacle in run.tacticalObstacles)
             {
                 if (obstacle == null) continue;
-                BuildAnimeObstacle(obstacle, fieldColor);
+                BuildAnimeObstacle(obstacle, fieldColor, run.battlefield);
             }
             BuildBiomeAtmosphere(run, fieldColor);
+            MeshyBiomePresentation.BuildOutskirts(run, world.transform, worldLayer);
             return;
         }
+        if (MeshyBiomePresentation.TryLegacyLandmarks(run, world.transform, worldLayer)) return;
         switch (run.battlefield)
         {
             case BattlefieldType.OpenPlains:
@@ -291,7 +296,13 @@ public sealed partial class ExpeditionArenaView
                 break;
             case BattlefieldType.Ruins:
                 for (int i = -2; i <= 2; i += 2)
-                    Primitive("BrokenColumn", world.transform, PrimitiveType.Cube, new Vector3(i * 4f, 0.55f, i % 3), new Vector3(0.7f, i == 0 ? 0.55f : 1.1f, 0.7f), new Color(0.42f, 0.43f, 0.40f));
+                {
+                    Vector3 size = new Vector3(0.7f, i == 0 ? 0.55f : 1.1f, 0.7f);
+                    Vector3 center = new Vector3(i * 4f, 0.55f, i % 3);
+                    if (!MeshyEquipmentRuinsPresentation.TryPillar(world.transform, worldLayer, center - Vector3.up * size.y * .5f, Quaternion.identity, size))
+                        Primitive("BrokenColumn", world.transform, PrimitiveType.Cube, center, size, new Color(0.42f, 0.43f, 0.40f));
+                }
+                MeshyEquipmentRuinsPresentation.BuildOutskirts(run, world.transform, worldLayer);
                 break;
             case BattlefieldType.BurningVillage:
                 for (int i = -1; i <= 1; i += 2)
@@ -319,7 +330,7 @@ public sealed partial class ExpeditionArenaView
         }
     }
 
-    void BuildAnimeObstacle(TacticalObstacleState obstacle, Color fieldColor)
+    void BuildAnimeObstacle(TacticalObstacleState obstacle, Color fieldColor, BattlefieldType field)
     {
         if (obstacle.kind == 4)
         {
@@ -346,6 +357,7 @@ public sealed partial class ExpeditionArenaView
         blocker.transform.localRotation = Quaternion.Euler(0, obstacle.rotation, 0);
         Renderer blockerRenderer = blocker.GetComponent<Renderer>();
         if (blockerRenderer != null) blockerRenderer.enabled = false;
+        if (MeshyBiomePresentation.TryObstacle(field, obstacle, world.transform, worldLayer)) return;
 
         var random = new DeterministicRandom(unchecked((int)(obstacle.x * 997f) ^ (int)(obstacle.z * 619f) ^ obstacle.kind * 3571));
         if (obstacle.kind == 1)
@@ -372,9 +384,15 @@ public sealed partial class ExpeditionArenaView
             for (int side = -1; side <= 1; side += 2)
             {
                 float pillarHeight = obstacle.height * (side < 0 ? 0.92f : 0.66f);
+                Vector3 size = new Vector3(obstacle.width * 0.30f, pillarHeight, obstacle.depth * 0.60f);
+                Quaternion rotation = Quaternion.Euler(side * 3f, obstacle.rotation, side * 4f);
+                Vector3 center = new Vector3(obstacle.x + side * obstacle.width * 0.27f, pillarHeight * 0.5f, obstacle.z);
+                // Only replace actual Ruins columns; leave lintel and hidden logical blocker intact.
+                if (field == BattlefieldType.Ruins && MeshyEquipmentRuinsPresentation.TryPillar(world.transform, worldLayer,
+                    center - rotation * Vector3.up * (pillarHeight * .5f), rotation, size)) continue;
                 GameObject pillar = Primitive("BrokenRuinPillar", world.transform, PrimitiveType.Cube,
                     new Vector3(obstacle.x + side * obstacle.width * 0.27f, pillarHeight * 0.5f, obstacle.z),
-                    new Vector3(obstacle.width * 0.30f, pillarHeight, obstacle.depth * 0.60f), stone);
+                    size, stone);
                 pillar.transform.localRotation = Quaternion.Euler(side * 3f, obstacle.rotation, side * 4f);
             }
             Primitive("RuinLintel", world.transform, PrimitiveType.Cube,
@@ -421,16 +439,21 @@ public sealed partial class ExpeditionArenaView
             float z = random.Range((int)(-halfDepth * 10), (int)(halfDepth * 10)) / 10f;
             if (run.battlefield == BattlefieldType.Forest || run.battlefield == BattlefieldType.OpenPlains)
             {
+                float grassHeight = random.Range(18, 42) / 100f;
+                float yaw = random.Range(0, 180), tilt = random.Range(-18, 19);
+                if (MeshyBiomePresentation.TryAmbient(run.battlefield, world.transform, worldLayer, new Vector3(x, 0, z), yaw, grassHeight)) continue;
                 GameObject grass = Primitive("AnimeGrassTuft", world.transform, PrimitiveType.Cube,
-                    new Vector3(x, 0.12f, z), new Vector3(0.08f, random.Range(18, 42) / 100f, 0.34f),
+                    new Vector3(x, 0.12f, z), new Vector3(0.08f, grassHeight, 0.34f),
                     Color.Lerp(fieldColor, new Color(0.24f, 0.62f, 0.28f), 0.48f));
-                grass.transform.localRotation = Quaternion.Euler(0, random.Range(0, 180), random.Range(-18, 19));
+                grass.transform.localRotation = Quaternion.Euler(0, yaw, tilt);
             }
             else if (run.battlefield == BattlefieldType.Cavern || run.battlefield == BattlefieldType.FrozenPass)
             {
+                float yaw = random.Range(0, 180);
+                if (MeshyBiomePresentation.TryAmbient(run.battlefield, world.transform, worldLayer, new Vector3(x, 0, z), yaw)) continue;
                 GameObject shard = GlowPrimitive("AmbientShard", PrimitiveType.Cube, new Vector3(x, 0.20f, z),
                     new Vector3(0.12f, 0.42f, 0.12f), Color.Lerp(fieldColor, Color.cyan, 0.54f), 0.35f);
-                shard.transform.localRotation = Quaternion.Euler(10f, random.Range(0, 180), 40f);
+                shard.transform.localRotation = Quaternion.Euler(10f, yaw, 40f);
             }
             else
                 Primitive("AmbientStone", world.transform, PrimitiveType.Sphere, new Vector3(x, 0.08f, z),

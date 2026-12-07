@@ -1,2 +1,0 @@
-infinite_gacha_save.json: all campaign fields preserved; only progression metadata installed (read-only).
-infinite_gacha_save.backup.json: all campaign fields preserved; only progression metadata installed (read-only).

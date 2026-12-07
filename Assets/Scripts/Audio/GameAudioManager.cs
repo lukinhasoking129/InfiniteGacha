@@ -10,6 +10,8 @@ public sealed partial class GameAudioManager : MonoBehaviour
         public AudioSource source;
         public double until, started;
         public int priority;
+        public GameAudioRole role;
+        public float gain;public bool authored;
     }
     public static GameAudioManager Instance { get; private set; }
     GameAudioCatalog catalog;
@@ -49,8 +51,11 @@ public sealed partial class GameAudioManager : MonoBehaviour
         if (catalog == null) throw new InvalidOperationException("Generate the P12 audio catalog before building");
         GameAudioPreferences.Ensure(GameSaveService.Current, PlayerPrefs.GetFloat("InfiniteGacha_MasterVolume", .8f));
         AudioListener.volume = 1;
-        cooldowns = new double[catalog.cues.Length];
+        cooldowns = new double[catalog.cues.Length*RoleCount];
+        lastVariants = new int[catalog.cues.Length];
+        for (int i = 0; i < lastVariants.Length; i++) lastVariants[i] = -1;
         for (int i = 0; i < catalog.cues.Length; i++) lookup.Add(catalog.cues[i].id, i);
+        InitializeLayers();
         int limit = limitOverride > 0 ? limitOverride : Application.isMobilePlatform ? catalog.mobileVoices : catalog.desktopVoices;
         voices = new Voice[Mathf.Clamp(limit, 1, 32)];
         for (int i = 0; i < voices.Length; i++)
@@ -69,39 +74,13 @@ public sealed partial class GameAudioManager : MonoBehaviour
     void PreferencesChanged(AudioPreferencesChanged value) { ApplyPreferences(); }
     void AmbienceRequest(AmbienceRequested value) { SetAmbience(value.id); }
     void DuckRequest(AudioDuckRequested value) { Duck(value.seconds); }
-    void PlayRequest(AudioCueRequested value) { TryPlay(value.id, value.position, value.spatial); }
+    void PlayRequest(AudioCueRequested value) { TryPlay(value); }
     float NextVariation() { variation ^= variation << 13; variation ^= variation >> 17; variation ^= variation << 5; return (variation & 0xFFFFFF) / 16777216f; }
     public bool TryPlay(string id, Vector3 position = default, bool spatial = false)
-    {
-        if (voices == null || suspended || id == null || !lookup.TryGetValue(id, out int index)) return false;
-        GameAudioCue cue = catalog.cues[index]; double now = AudioSettings.dspTime;
-        if (now < cooldowns[index] || cue.clips == null || cue.clips.Length == 0) return false;
-        Voice selected = null;
-        foreach (Voice voice in voices)
-        {
-            if (voice.until <= now) { selected = voice; break; }
-            if (voice.priority <= cue.priority) continue;
-            if (selected == null || voice.priority > selected.priority ||
-                (voice.priority == selected.priority && voice.started < selected.started)) selected = voice;
-        }
-        if (selected == null) { DroppedCues++; return false; }
-        if (selected.until > now) StolenVoices++;
-        AudioClip clip = cue.clips[Mathf.Min(cue.clips.Length - 1, (int)(NextVariation() * cue.clips.Length))];
-        if (clip == null) return false;
-        var source = selected.source; source.Stop(); source.clip = clip;
-        source.outputAudioMixerGroup = catalog.groups[(int)cue.group];
-        source.priority = cue.priority; source.volume = Mathf.Lerp(cue.volume.x, cue.volume.y, NextVariation());
-        source.pitch = Mathf.Lerp(cue.pitch.x, cue.pitch.y, NextVariation()); source.loop = false;
-        source.spatialBlend = spatial && cue.spatial ? 1 : 0; source.minDistance = 2; source.maxDistance = cue.maxDistance;
-        source.rolloffMode = AudioRolloffMode.Logarithmic; source.transform.position = position;
-        selected.started = now; selected.until = now + clip.length / source.pitch; selected.priority = cue.priority;
-        cooldowns[index] = now + cue.cooldown; source.Play(); PlayedCues++;
-        if (cue.duckSeconds > 0) Duck(cue.duckSeconds);
-        PeakVoices = Mathf.Max(PeakVoices, ActiveVoices); return true;
-    }
+        => TryPlay(new AudioCueRequested(id, position, spatial));
     public void Duck(float seconds) { duckUntil = Math.Max(duckUntil, AudioSettings.dspTime + seconds); }
     public void StopEffects() { if (voices != null) foreach (Voice voice in voices) { voice.source.Stop(); voice.until = 0; } }
-    void Update() { if (voices != null) { UpdateLifecycle(); UpdateMusic(); } }
+    void Update() { if (voices != null) { UpdateLifecycle(); UpdateMusic(); UpdateVoiceMix(); } }
     void OnDestroy()
     {
         GameEventBus.Unsubscribe<AudioCueRequested>(PlayRequest); GameEventBus.Unsubscribe<MusicStateRequested>(MusicRequest);

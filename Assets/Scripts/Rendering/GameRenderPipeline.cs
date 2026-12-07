@@ -8,17 +8,22 @@ public static class GameRenderPipeline
 {
     static Material originalCharacterMaterial, runtimeCharacterMaterial;
     static ModularCharacterDefinition characterDefinition;
-    static readonly Dictionary<Camera, bool> worldCameras = new Dictionary<Camera, bool>();
+    readonly struct CameraOptions
+    { public readonly bool allowed, medium; public CameraOptions(bool allowed,bool medium) { this.allowed=allowed; this.medium=medium; } }
+    static readonly Dictionary<Camera, CameraOptions> worldCameras = new Dictionary<Camera, CameraOptions>();
+    public static int RegisteredCameraCount => worldCameras.Count;
 
     public static bool IsUrp => GraphicsSettings.currentRenderPipeline is UniversalRenderPipelineAsset;
-    public static Shader Toon => IsUrp ? Load("AnimeToonURP", "InfiniteGacha/AnimeToonURP") :
+    public static Shader Toon => WorldRenderTarget.BaselineComparison ? Shader.Find("InfiniteGacha/ReviewV105/AnimeToonBaseline") : IsUrp ? Load("AnimeToonURP", "InfiniteGacha/AnimeToonURP") :
         Resources.Load<Shader>("AnimeToon") ?? Resources.Load<Shader>("ArenaFlat");
     public static Shader ToonLite => IsUrp ? Load("AnimeToonURPLite", "InfiniteGacha/AnimeToonURPLite") : Toon;
-    public static Shader Ground => IsUrp ? Load("BattlefieldGroundURP", "InfiniteGacha/BattlefieldGroundURP") :
+    public static Shader Ground => WorldRenderTarget.BaselineComparison ? Shader.Find("InfiniteGacha/ReviewV105/GroundBaseline") : IsUrp ? Load("BattlefieldGroundURP", "InfiniteGacha/BattlefieldGroundURP") :
         Resources.Load<Shader>("BattlefieldGround");
     public static Shader Flat => IsUrp ? Ground : Shader.Find("Unlit/Color");
     public static Shader PreviewTransparent => IsUrp ? Load("PreviewURP", "InfiniteGacha/PreviewURP") :
         Shader.Find("Unlit/Transparent");
+    public static Shader ContactShadow => Load("GameContactShadow","InfiniteGacha/ContactShadow");
+    public static Shader SelectionRing => Load("GameSelectionRing","InfiniteGacha/GameSelectionRing");
 
     static Shader Load(string resource, string shaderName)
     {
@@ -55,11 +60,11 @@ public static class GameRenderPipeline
     public static void ConfigureWorldCamera(Camera camera, bool heavyPost, bool mediumPost = true)
     {
         if (!IsUrp || camera == null) return;
-        worldCameras[camera] = mediumPost;
+        worldCameras[camera] = new CameraOptions(heavyPost,mediumPost);
+        if (camera.GetComponent<WorldCameraRegistration>() == null) camera.gameObject.AddComponent<WorldCameraRegistration>();
         var data = camera.GetComponent<UniversalAdditionalCameraData>();
         if (data == null) data = camera.gameObject.AddComponent<UniversalAdditionalCameraData>();
-        data.renderPostProcessing = heavyPost && (GameQualityProfile.Current == GameQualityTier.High ||
-            GameQualityProfile.Current == GameQualityTier.Medium && mediumPost);
+        data.renderPostProcessing = !WorldRenderTarget.BaselineComparison && heavyPost && GameQualityProfile.Current != GameQualityTier.Low;
         data.requiresColorOption = CameraOverrideOption.Off;
         data.requiresDepthOption = CameraOverrideOption.Off;
         Transform existing = camera.transform.Find("URPWorldVolume");
@@ -80,16 +85,26 @@ public static class GameRenderPipeline
         volume.isGlobal = true;
         volume.sharedProfile = profile;
         data.volumeLayerMask = 1 << volumeRoot.layer;
+        camera.GetComponent<GameLightingRig>()?.RefreshQuality();
     }
+
+    public static void Unregister(Camera camera) { if (!ReferenceEquals(camera,null)) worldCameras.Remove(camera); }
+#if UNITY_EDITOR
+    public static void SetCharacterComparison(bool baseline)
+    {
+        if (runtimeCharacterMaterial != null) runtimeCharacterMaterial.shader = baseline ?
+            Shader.Find("InfiniteGacha/ReviewV105/CharacterBaseline") : Load("ManhwaCharacterURP","InfiniteGacha/ManhwaCharacterURP");
+    }
+#endif
 
     public static void RefreshWorldCameras()
     {
         if (!IsUrp) return;
         var expired = new List<Camera>();
-        var registered = new List<KeyValuePair<Camera, bool>>(worldCameras);
+        var registered = new List<KeyValuePair<Camera, CameraOptions>>(worldCameras);
         foreach (var entry in registered)
             if (entry.Key == null) expired.Add(entry.Key);
-            else ConfigureWorldCamera(entry.Key, true, entry.Value);
+            else { ConfigureWorldCamera(entry.Key, entry.Value.allowed, entry.Value.medium); entry.Key.GetComponent<GameLightingRig>()?.RefreshQuality(); }
         foreach (Camera camera in expired) worldCameras.Remove(camera);
     }
 }

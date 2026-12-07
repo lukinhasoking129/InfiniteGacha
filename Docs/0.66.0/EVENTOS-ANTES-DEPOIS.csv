@@ -1,7 +1,0 @@
-id,antes,depois
-found,"Lia encontrou 2 material(is) nos depósitos antigos.","ACHADO • Lia recuperou 2 materiais nos depósitos antigos. Eles já estão no estoque da base."
-meal,"Lia fez uma boa refeição: moral +4 e estresse reduzido.","RECUPERAÇÃO • Lia fez uma boa refeição. Moral +4; estresse −4, respeitando os limites."
-bond,"Lia e Ivo compartilharam histórias nas estalagens e ficaram mais próximos.","VÍNCULO • Lia e Ivo conversaram no dormitório. A convivência fortaleceu a afinidade entre os dois."
-argument,"Lia e Ivo discutiram durante o treino.","CONFLITO • Lia e Ivo discutiram no treino. A rivalidade cresceu e ambos perderam 2 de moral."
-specialFailure,"A missão especial falhou. O vínculo da Estátua das Deusas Gêmeas consumiu todos os integrantes enviados.","DERROTA • Andar 5. O vínculo da missão especial encerrou a vida de todos os heróis enviados."
-memorial,"O memorial de Lia foi registrado no Centro da Cidade.","LUTO • Lia morreu no andar 5. Sua memória foi registrada; consulte o Salão de Memórias."

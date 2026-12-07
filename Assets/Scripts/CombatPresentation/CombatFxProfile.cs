@@ -1,7 +1,7 @@
 using UnityEngine;
 using TMPro;
 
-public enum CombatFxKind { Normal, Critical, Vital, Poison, Bleeding, Heal, Immune }
+public enum CombatFxKind { Normal, Critical, Vital, Poison, Bleeding, Heal, Immune, NoDamage }
 public enum CombatFxElement { Neutral, Fire, Water, Wind, Earth, Space, Support, Divine, Poison }
 
 [CreateAssetMenu(menuName = "Infinite Gacha/Combat presentation profile")]
@@ -10,6 +10,8 @@ public sealed class CombatFxProfile : ScriptableObject
     public int schema = 1;
     public int pcParticles = 768, mobileParticles = 256, pcSpawnPerFrame = 96, mobileSpawnPerFrame = 32;
     public int pcNumbers = 32, mobileNumbers = 16, queueCapacity = 128;
+    public int pcImpactBursts = 12, mobileImpactBursts = 6;
+    public float impactStopCooldown = .55f;
     public float nearDistance = 22, farDistance = 45, numberSeconds = .85f, dramaCooldown = 3, hitStopCooldown = .12f;
     public float bladeStop = .035f, heavyStop = .06f, rangedStop = .02f, criticalShake = .095f, normalShake = .025f;
     public Material particleMaterial;
@@ -20,7 +22,7 @@ public sealed class CombatFxProfile : ScriptableObject
     {
         switch (kind) { case CombatFxKind.Critical:return critical; case CombatFxKind.Vital:return vital;
             case CombatFxKind.Poison:return poison; case CombatFxKind.Bleeding:return bleeding;
-            case CombatFxKind.Heal:return heal; case CombatFxKind.Immune:return immune; default:return normal; }
+            case CombatFxKind.Heal:return heal; case CombatFxKind.Immune:case CombatFxKind.NoDamage:return immune; default:return normal; }
     }
     public float StopFor(HeroWeapon weapon)
     {

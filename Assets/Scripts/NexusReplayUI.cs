@@ -10,9 +10,19 @@ public sealed partial class NexusNavigationUI
     RectTransform replayRows;
     Text replayLibraryStatus;
     string pendingReplayDeleteId;
+    TowerReplayArchiveView replayArchive;
 
     void BuildReplayLibrary(Transform missionRoot)
     {
+        if (towerView != null)
+        {
+            var modern = RosterUiElements.Rect("MissionReplayLibrary", missionRoot); RosterUiElements.Stretch(modern);
+            replayLibraryPanel = modern.gameObject; modern.gameObject.AddComponent<Image>().color = new Color(.01f,.02f,.04f,1);
+            UiPopupLayer.Install(replayLibraryPanel); replayArchive = modern.gameObject.AddComponent<TowerReplayArchiveView>();
+            replayArchive.Initialize(ui.gemsText.GetComponentInParent<Canvas>(), font, HideReplayLibrary, WatchReplay, id =>
+            { if (GameSaveService.WriteProtected) return; if (MissionReplayRules.Delete(GameSaveService.Current,id)) GameSaveService.Save(); });
+            replayLibraryPanel.SetActive(false); return;
+        }
         RectTransform panel = Rect("MissionReplayLibrary", missionRoot, 0.015f, 0.015f, 0.985f, 0.985f);
         replayLibraryPanel = panel.gameObject;
         Image background = panel.gameObject.AddComponent<Image>();
@@ -51,11 +61,11 @@ public sealed partial class NexusNavigationUI
 
     void RefreshReplayLibrary()
     {
+        if (replayArchive != null) { replayArchive.RefreshData(); return; }
         if (replayRows == null) return;
         ClearRows(replayRows);
         GameSaveData save = GameSaveService.Current;
-        MissionReplayRules.UpgradeSave(save);
-        var records = new List<MissionReplayRecord>(save.missionReplays);
+        var records = new List<MissionReplayRecord>(save.missionReplays ?? new List<MissionReplayRecord>());
         records.Sort((a, b) => (b?.recordedUtcTicks ?? 0).CompareTo(a?.recordedUtcTicks ?? 0));
         foreach (MissionReplayRecord record in records)
         {

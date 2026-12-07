@@ -1,0 +1,255 @@
+{
+  "CreatedUtc": "2026-11-04T16:51:54.2169515Z",
+  "Project": "C:\\Users\\Usuario\\Documents\\Projetos\\Unity\\Infinite Gacha\\InfiniteGacha",
+  "SourceWorkspace": "C:\\Users\\Usuario\\Documents\\Projetos\\Unity\\Infinite Gacha\\AssetSources",
+  "Targets": [
+    {
+      "Scope": "project",
+      "Relative": "Vendor/MeshyEnvironmentV103",
+      "Path": "C:\\Users\\Usuario\\Documents\\Projetos\\Unity\\Infinite Gacha\\InfiniteGacha\\Vendor\\MeshyEnvironmentV103",
+      "Files": 30,
+      "Bytes": 46285466
+    },
+    {
+      "Scope": "project",
+      "Relative": "Vendor/MeshyEnvironmentV1031",
+      "Path": "C:\\Users\\Usuario\\Documents\\Projetos\\Unity\\Infinite Gacha\\InfiniteGacha\\Vendor\\MeshyEnvironmentV1031",
+      "Files": 6,
+      "Bytes": 8591362
+    },
+    {
+      "Scope": "project",
+      "Relative": "Vendor/MeshyWeaponsV104",
+      "Path": "C:\\Users\\Usuario\\Documents\\Projetos\\Unity\\Infinite Gacha\\InfiniteGacha\\Vendor\\MeshyWeaponsV104",
+      "Files": 36,
+      "Bytes": 78946662
+    },
+    {
+      "Scope": "project",
+      "Relative": "Vendor/MeshyCreaturesV106",
+      "Path": "C:\\Users\\Usuario\\Documents\\Projetos\\Unity\\Infinite Gacha\\InfiniteGacha\\Vendor\\MeshyCreaturesV106",
+      "Files": 36,
+      "Bytes": 70121037
+    },
+    {
+      "Scope": "project",
+      "Relative": "Vendor/MeshyBiomesV107",
+      "Path": "C:\\Users\\Usuario\\Documents\\Projetos\\Unity\\Infinite Gacha\\InfiniteGacha\\Vendor\\MeshyBiomesV107",
+      "Files": 48,
+      "Bytes": 81020491
+    },
+    {
+      "Scope": "project",
+      "Relative": "Vendor/MeshyEquipmentRuinsV110",
+      "Path": "C:\\Users\\Usuario\\Documents\\Projetos\\Unity\\Infinite Gacha\\InfiniteGacha\\Vendor\\MeshyEquipmentRuinsV110",
+      "Files": 24,
+      "Bytes": 49727043
+    },
+    {
+      "Scope": "project",
+      "Relative": "Vendor/MeshyWeaponsSwampCityV114",
+      "Path": "C:\\Users\\Usuario\\Documents\\Projetos\\Unity\\Infinite Gacha\\InfiniteGacha\\Vendor\\MeshyWeaponsSwampCityV114",
+      "Files": 48,
+      "Bytes": 92054369
+    },
+    {
+      "Scope": "project",
+      "Relative": "Vendor/MeshyTenWeaponsV115",
+      "Path": "C:\\Users\\Usuario\\Documents\\Projetos\\Unity\\Infinite Gacha\\InfiniteGacha\\Vendor\\MeshyTenWeaponsV115",
+      "Files": 60,
+      "Bytes": 121887619
+    },
+    {
+      "Scope": "project",
+      "Relative": "Assets/Resources/EnvironmentMeshyV103",
+      "Path": "C:\\Users\\Usuario\\Documents\\Projetos\\Unity\\Infinite Gacha\\InfiniteGacha\\Assets\\Resources\\EnvironmentMeshyV103",
+      "Files": 121,
+      "Bytes": 68761120
+    },
+    {
+      "Scope": "project",
+      "Relative": "Assets/Resources/EquipmentMeshyV104",
+      "Path": "C:\\Users\\Usuario\\Documents\\Projetos\\Unity\\Infinite Gacha\\InfiniteGacha\\Assets\\Resources\\EquipmentMeshyV104",
+      "Files": 131,
+      "Bytes": 99686582
+    },
+    {
+      "Scope": "project",
+      "Relative": "Assets/Resources/CreaturesMeshyV106",
+      "Path": "C:\\Users\\Usuario\\Documents\\Projetos\\Unity\\Infinite Gacha\\InfiniteGacha\\Assets\\Resources\\CreaturesMeshyV106",
+      "Files": 95,
+      "Bytes": 83083130
+    },
+    {
+      "Scope": "project",
+      "Relative": "Assets/Resources/BiomesMeshyV107",
+      "Path": "C:\\Users\\Usuario\\Documents\\Projetos\\Unity\\Infinite Gacha\\InfiniteGacha\\Assets\\Resources\\BiomesMeshyV107",
+      "Files": 125,
+      "Bytes": 97926305
+    },
+    {
+      "Scope": "project",
+      "Relative": "Assets/Resources/EquipmentRuinsMeshyV110",
+      "Path": "C:\\Users\\Usuario\\Documents\\Projetos\\Unity\\Infinite Gacha\\InfiniteGacha\\Assets\\Resources\\EquipmentRuinsMeshyV110",
+      "Files": 89,
+      "Bytes": 63224389
+    },
+    {
+      "Scope": "project",
+      "Relative": "Assets/Resources/WeaponsSwampCityMeshyV114",
+      "Path": "C:\\Users\\Usuario\\Documents\\Projetos\\Unity\\Infinite Gacha\\InfiniteGacha\\Assets\\Resources\\WeaponsSwampCityMeshyV114",
+      "Files": 173,
+      "Bytes": 119648444
+    },
+    {
+      "Scope": "project",
+      "Relative": "Assets/Resources/TenWeaponsMeshyV115",
+      "Path": "C:\\Users\\Usuario\\Documents\\Projetos\\Unity\\Infinite Gacha\\InfiniteGacha\\Assets\\Resources\\TenWeaponsMeshyV115",
+      "Files": 235,
+      "Bytes": 155159975
+    },
+    {
+      "Scope": "project",
+      "Relative": "Assets/Vendor/HeroModulesV1212",
+      "Path": "C:\\Users\\Usuario\\Documents\\Projetos\\Unity\\Infinite Gacha\\InfiniteGacha\\Assets\\Vendor\\HeroModulesV1212",
+      "Files": 166,
+      "Bytes": 93169501
+    },
+    {
+      "Scope": "project",
+      "Relative": "Assets/Editor/HeroCandidatesV1211",
+      "Path": "C:\\Users\\Usuario\\Documents\\Projetos\\Unity\\Infinite Gacha\\InfiniteGacha\\Assets\\Editor\\HeroCandidatesV1211",
+      "Files": 53,
+      "Bytes": 41695691
+    },
+    {
+      "Scope": "project",
+      "Relative": "Assets/AnimationSources/GoblinV113",
+      "Path": "C:\\Users\\Usuario\\Documents\\Projetos\\Unity\\Infinite Gacha\\InfiniteGacha\\Assets\\AnimationSources\\GoblinV113",
+      "Files": 3,
+      "Bytes": 2826661
+    },
+    {
+      "Scope": "project",
+      "Relative": "Assets/Resources/CreatureLodsV122",
+      "Path": "C:\\Users\\Usuario\\Documents\\Projetos\\Unity\\Infinite Gacha\\InfiniteGacha\\Assets\\Resources\\CreatureLodsV122",
+      "Files": 0,
+      "Bytes": 0
+    },
+    {
+      "Scope": "project",
+      "Relative": "Docs/0.122.0/SourceGeometry",
+      "Path": "C:\\Users\\Usuario\\Documents\\Projetos\\Unity\\Infinite Gacha\\InfiniteGacha\\Docs\\0.122.0\\SourceGeometry",
+      "Files": 22,
+      "Bytes": 14858655
+    },
+    {
+      "Scope": "project",
+      "Relative": "Docs/0.122.0/Prepared-r01",
+      "Path": "C:\\Users\\Usuario\\Documents\\Projetos\\Unity\\Infinite Gacha\\InfiniteGacha\\Docs\\0.122.0\\Prepared-r01",
+      "Files": 15,
+      "Bytes": 7731653
+    },
+    {
+      "Scope": "sources",
+      "Relative": "Meshy-v0.103.0",
+      "Path": "C:\\Users\\Usuario\\Documents\\Projetos\\Unity\\Infinite Gacha\\AssetSources\\Meshy-v0.103.0",
+      "Files": 222,
+      "Bytes": 679262743
+    },
+    {
+      "Scope": "sources",
+      "Relative": "Meshy-v0.103.1",
+      "Path": "C:\\Users\\Usuario\\Documents\\Projetos\\Unity\\Infinite Gacha\\AssetSources\\Meshy-v0.103.1",
+      "Files": 21,
+      "Bytes": 32459434
+    },
+    {
+      "Scope": "sources",
+      "Relative": "Meshy-v0.104.0",
+      "Path": "C:\\Users\\Usuario\\Documents\\Projetos\\Unity\\Infinite Gacha\\AssetSources\\Meshy-v0.104.0",
+      "Files": 192,
+      "Bytes": 315612376
+    },
+    {
+      "Scope": "sources",
+      "Relative": "Meshy-v0.106.0",
+      "Path": "C:\\Users\\Usuario\\Documents\\Projetos\\Unity\\Infinite Gacha\\AssetSources\\Meshy-v0.106.0",
+      "Files": 344,
+      "Bytes": 579274635
+    },
+    {
+      "Scope": "sources",
+      "Relative": "Meshy-v0.107.0",
+      "Path": "C:\\Users\\Usuario\\Documents\\Projetos\\Unity\\Infinite Gacha\\AssetSources\\Meshy-v0.107.0",
+      "Files": 358,
+      "Bytes": 451989739
+    },
+    {
+      "Scope": "sources",
+      "Relative": "Meshy-v0.110.0",
+      "Path": "C:\\Users\\Usuario\\Documents\\Projetos\\Unity\\Infinite Gacha\\AssetSources\\Meshy-v0.110.0",
+      "Files": 173,
+      "Bytes": 264461705
+    },
+    {
+      "Scope": "sources",
+      "Relative": "Meshy-v0.114.0",
+      "Path": "C:\\Users\\Usuario\\Documents\\Projetos\\Unity\\Infinite Gacha\\AssetSources\\Meshy-v0.114.0",
+      "Files": 459,
+      "Bytes": 601805592
+    },
+    {
+      "Scope": "sources",
+      "Relative": "Meshy-v0.115.0",
+      "Path": "C:\\Users\\Usuario\\Documents\\Projetos\\Unity\\Infinite Gacha\\AssetSources\\Meshy-v0.115.0",
+      "Files": 391,
+      "Bytes": 647634356
+    },
+    {
+      "Scope": "sources",
+      "Relative": "Meshy-v0.121.0",
+      "Path": "C:\\Users\\Usuario\\Documents\\Projetos\\Unity\\Infinite Gacha\\AssetSources\\Meshy-v0.121.0",
+      "Files": 403,
+      "Bytes": 425256667
+    },
+    {
+      "Scope": "sources",
+      "Relative": "AnimationPrototypes/v0.112.0/Goblin",
+      "Path": "C:\\Users\\Usuario\\Documents\\Projetos\\Unity\\Infinite Gacha\\AssetSources\\AnimationPrototypes\\v0.112.0\\Goblin",
+      "Files": 7,
+      "Bytes": 59100844
+    },
+    {
+      "Scope": "sources",
+      "Relative": "AnimationPrototypes/v0.112.1/Goblin",
+      "Path": "C:\\Users\\Usuario\\Documents\\Projetos\\Unity\\Infinite Gacha\\AssetSources\\AnimationPrototypes\\v0.112.1\\Goblin",
+      "Files": 18,
+      "Bytes": 168826297
+    },
+    {
+      "Scope": "sources",
+      "Relative": "AnimationPrototypes/v0.112.2/Goblin",
+      "Path": "C:\\Users\\Usuario\\Documents\\Projetos\\Unity\\Infinite Gacha\\AssetSources\\AnimationPrototypes\\v0.112.2\\Goblin",
+      "Files": 3,
+      "Bytes": 28136093
+    },
+    {
+      "Scope": "sources",
+      "Relative": "AnimationPrototypes/v0.112.3/Goblin",
+      "Path": "C:\\Users\\Usuario\\Documents\\Projetos\\Unity\\Infinite Gacha\\AssetSources\\AnimationPrototypes\\v0.112.3\\Goblin",
+      "Files": 3,
+      "Bytes": 28136429
+    },
+    {
+      "Scope": "sources",
+      "Relative": "AnimationPrototypes/v0.112.4/Goblin",
+      "Path": "C:\\Users\\Usuario\\Documents\\Projetos\\Unity\\Infinite Gacha\\AssetSources\\AnimationPrototypes\\v0.112.4\\Goblin",
+      "Files": 9,
+      "Bytes": 84398070
+    }
+  ],
+  "Guids": 633,
+  "DistinctDesigns": 56,
+  "OriginalDownloadsAndCheckpoints": "preserved"
+}

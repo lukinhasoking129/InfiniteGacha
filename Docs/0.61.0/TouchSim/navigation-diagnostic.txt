@@ -1,6 +1,0 @@
-stage=0,0
-portal=-25,-18
-map=30,22
-triangles=148
-bounds=Center: (1000.10, 0.80, 1000.10), Extents: (30.30, 1.15, 22.30)
-ready=True

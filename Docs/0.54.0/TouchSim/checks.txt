@@ -1,2 +1,0 @@
-PASS 1061
-Virtual bot; real human pacing is not certified. Mobile aspect tests are not devices.

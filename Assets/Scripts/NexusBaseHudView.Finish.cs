@@ -61,7 +61,7 @@ public sealed partial class NexusBaseHudView
         {
             handle.cam.Render(); RenderTexture.active = handle.rt;
             guideSnapshot = new Texture2D(128,128,TextureFormat.RGB24,false) { name = "NexusGuideSnapshot" };
-            guideSnapshot.ReadPixels(new Rect(0,0,128,128),0,0); guideSnapshot.Apply(false,true);
+            WorldTextureReadback.Into(handle.rt,guideSnapshot,false);
         }
         finally { RenderTexture.active = previous; PreviewRenderer.Instance.ReleasePreview(handle); }
         guideImage.texture = guideSnapshot;

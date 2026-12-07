@@ -1,0 +1,15 @@
+{
+  "Method": "V1212HeroFactoryCosts.RunBatch",
+  "ExitCode": 0,
+  "StopReason": null,
+  "ElapsedSeconds": 52.65,
+  "NoGraphics": true,
+  "Workers": 2,
+  "MinimumFreeDiskGiB": 10,
+  "MinimumFreeMemoryMB": 4096,
+  "MaximumCommitPercent": 80,
+  "MaximumUnityPrivateMB": 5120,
+  "GoldenBaseline": null,
+  "GoldenBaselineSha256": null,
+  "Log": "C:\\Users\\Usuario\\Documents\\Projetos\\Unity\\Infinite Gacha\\InfiniteGacha\\Docs\\0.121.2\\HostChecks\\20261023-005825-V1212HeroFactoryCosts-RunBatch\\unity.log"
+}

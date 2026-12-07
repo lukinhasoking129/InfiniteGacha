@@ -3,7 +3,7 @@ using UnityEngine.Rendering;
 
 public sealed partial class CombatPresentationController
 {
-    struct Particle { public bool active; public Vector3 position,velocity; public float size,life,total; public Color color; }
+    struct Particle { public bool active; public Vector3 position,velocity; public float size,life,total,angle; public Vector2 stretch; public Color color; }
     Particle[] particles;
     Mesh particleMesh;
     GameObject particleObject;
@@ -27,6 +27,8 @@ public sealed partial class CombatPresentationController
         particleRenderer.enabled=false;
     }
     bool Emit(Vector3 position,Vector3 velocity,Color color,float size,float seconds)
+    {return Emit(position,velocity,color,size,seconds,Vector2.one,0);}
+    bool Emit(Vector3 position,Vector3 velocity,Color color,float size,float seconds,Vector2 stretch,float angle)
     {
         if(SpawnedThisFrame>=FrameSpawnLimit){DroppedParticles++;return false;}
         if(cameraView!=null)
@@ -39,7 +41,7 @@ public sealed partial class CombatPresentationController
         }
         for(int i=0;i<particles.Length;i++) if(!particles[i].active)
         {
-            particles[i]=new Particle {active=true,position=position,velocity=velocity,color=color,size=size,life=seconds,total=seconds};
+            particles[i]=new Particle {active=true,position=position,velocity=velocity,color=color,size=size,life=seconds,total=seconds,stretch=stretch,angle=angle};
             SpawnedThisFrame++;ActiveParticles++;PeakParticles=Mathf.Max(PeakParticles,ActiveParticles);return true;
         }
         DroppedParticles++;return false;
@@ -87,7 +89,8 @@ public sealed partial class CombatPresentationController
                 else
                 {
                     p.position+=p.velocity*dt;p.velocity+=Vector3.down*(1.2f*dt);alive++;
-                    Vector3 x=right*p.size,y=up*p.size;
+                    float cosine=Mathf.Cos(p.angle),sine=Mathf.Sin(p.angle);
+                    Vector3 x=(right*cosine+up*sine)*p.size*p.stretch.x,y=(up*cosine-right*sine)*p.size*p.stretch.y;
                     vertices[v]=p.position-x-y;vertices[v+1]=p.position+x-y;vertices[v+2]=p.position+x+y;vertices[v+3]=p.position-x+y;
                     Color color=p.color;color.a*=Mathf.Clamp01(p.life/p.total);
                     colors[v]=colors[v+1]=colors[v+2]=colors[v+3]=color;continue;

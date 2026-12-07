@@ -2,7 +2,11 @@ using UnityEngine;
 
 public sealed partial class CombatPresentationController
 {
-    struct DisplayEvent { public int type, amount; public string actor, target; public bool critical, bossFinal;public CombatUnit source,victim; }
+    struct DisplayEvent
+    {
+        public int type, amount; public string actor,target;public bool critical,bossFinal,vital,killed,armored,metal;
+        public CombatUnit source,victim;public CombatImpactSpec impact;public Vector3 direction;
+    }
     DisplayEvent[] pending;
     int queueCount;
     void Subscribe()
@@ -27,14 +31,19 @@ public sealed partial class CombatPresentationController
         var target=Unit(e.victimId);var mission=owner==null || owner.Expedition==null?run:owner.Expedition.Run;
         // Keep the factual unit reference until drain: a killing blow can remove
         // the victim from the next wave before presentation samples the queue.
-        Queue(new DisplayEvent { type=0,actor=e.attackerId,target=e.victimId,amount=e.damage,source=Unit(e.attackerId),victim=target,
-            bossFinal=target!=null && target.enemy && target.hp<=0 && mission!=null && mission.currentRoomType==TowerRoomType.Boss });
+        var source=Unit(e.attackerId);
+        Queue(new DisplayEvent { type=0,actor=e.attackerId,target=e.victimId,amount=e.damage,source=source,victim=target,
+            impact=CombatImpactPolicy.For(source==null?HeroWeapon.Sword:source.weapon,source!=null,source!=null&&source.fightingUnarmed),
+            direction=source==null||target==null?Vector3.right:(Position(target)-Position(source)).normalized,
+            armored=target!=null&&target.armor!=HeroArmor.None,metal=target!=null&&GameAudioMappings.KnownMaterialCue(target.armor)=="impact.metal",vital=target!=null&&target.vitalStrike,killed=target!=null&&target.hp<=0,
+            bossFinal=target!=null&&target.enemy&&target.hp<=0&&mission!=null&&mission.currentRoomType==TowerRoomType.Boss&&
+                (mission.encounter!=null&&target.id==mission.encounter.bossId||target.enemyCommander) });
     }
     void Critical(CriticalHit e)
     {
         // CriticalHit follows HeroHit in the same logical tick; upgrade it, never display twice.
-        for(int i=queueCount-1;i>=0;i--) if(pending[i].type==0 && pending[i].actor==e.attackerId && pending[i].target==e.victimId)
-        { pending[i].critical=true; return; }
+        for(int i=queueCount-1;i>=0;i--) if(pending[i].type==0&&!pending[i].critical&&pending[i].amount>0&&pending[i].actor==e.attackerId&&pending[i].target==e.victimId&&pending[i].amount==e.damage)
+        { pending[i].critical=true;CriticalUpgrades++;return; }
     }
     void NearDeath(HeroNearDeath e) { Queue(new DisplayEvent { type=1,target=e.heroId }); }
     void Death(HeroDied e) { Queue(new DisplayEvent { type=1,target=e.heroId }); }
@@ -53,28 +62,32 @@ public sealed partial class CombatPresentationController
     }
     void DrainEvents()
     {
+        chosenPriority=-1;chosenWeight=0;frameImpactCount=0;
         for(int i=0;i<queueCount;i++)
         {
             var e=pending[i]; var attacker=Unit(e.actor)??e.source; var victim=Unit(e.target)??e.victim;
             if(e.type==0 && victim!=null)
             {
-                var kind=e.amount<=0?CombatFxKind.Immune:e.critical?(victim.vitalStrike?CombatFxKind.Vital:CombatFxKind.Critical):CombatFxKind.Normal;
-                Number(Position(victim)+Vector3.up*2.25f,e.amount,kind);
-                SnapshotHit(victim,e.amount); ProcessedHits++;
-                Vector3 point=Position(victim)+Vector3.up*1.15f;
-                HeroWeapon weapon=attacker==null?HeroWeapon.Sword:attacker.weapon;
-                Color color=e.critical?Profile.critical:Profile.normal;
-                Slash(attacker,victim,color);
-                Burst(point, victim.armor==HeroArmor.None?color:new Color(.85f,.95f,1),e.critical?14:7,.035f,4.5f);
-                if(!ReducedFlashes) { Burst(point,Color.white,3,.14f,.7f,.1f);if(arena!=null)arena.ShowImpactFlash(victim.id); }
-                if(!Preferences.noBlood && e.amount>0) Burst(point,new Color(.64f,.14f,.30f),4,.045f,1.7f,.3f);
-                if(!ReducedShake) { if(realClock>=nextHitStop){TimeSource.HitStop(Profile.StopFor(weapon));nextHitStop=realClock+Profile.hitStopCooldown;} shakeStrength=e.critical?Profile.criticalShake:Profile.normalShake;shakeRemaining=.18f; }
-                if(e.bossFinal || victim.enemy && victim.hp<=0 && run.currentRoomType==TowerRoomType.Boss) Drama(victim);
+                var kind=e.amount<=0?CombatFxKind.NoDamage:e.critical?(e.vital?CombatFxKind.Vital:CombatFxKind.Critical):CombatFxKind.Normal;
+                EmitNumber(Position(victim)+Vector3.up*2.25f,e.amount,kind,e.bossFinal?3:0,victim.id);
+                SnapshotHit(victim,Mathf.Max(0,e.amount));ProcessedHits++;
+                WeaponFact(attacker,victim);
+                if(e.amount<=0)NeutralZeroHits++;
+                if(e.bossFinal)Drama(victim);
             }
             else if(e.type==1 && victim!=null) Drama(victim);
-            else if((e.type==2 || e.type==3) && attacker!=null) SkillEffect(attacker,e.type==3);
-            pending[i]=default;
+            else if((e.type==2 || e.type==3) && attacker!=null){SkillEffect(attacker,e.type==3);if(e.type==2)WeaponFact(attacker,null);}
         }
+        // Reserve contact budget for exceptional facts before routine simultaneous hits.
+        // Numbers keep the factual event order and are never duplicated by CriticalHit.
+        for(int priority=4;priority>=0;priority--)for(int i=0;i<queueCount;i++)
+        {
+            var e=pending[i];if(e.type!=0||Importance(e)!=priority)continue;
+            var victim=Unit(e.target)??e.victim;if(victim==null)continue;
+            if(e.amount>0)PresentImpact(e,victim);else ZeroContact(e,victim);
+        }
+        CommitCameraImpact();
+        for(int i=0;i<queueCount;i++)pending[i]=default;
         queueCount=0;
     }
     CombatFxElement Element(CombatUnit unit)

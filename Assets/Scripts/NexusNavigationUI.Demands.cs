@@ -93,7 +93,7 @@ public sealed partial class NexusNavigationUI
                 int team = party.TeamForHero(hero.instanceId);
                 if (team < 0) { Show(NexusPage.Heroes); break; }
                 if (team != party.ActiveTeamIndex) party.SwitchTeam(team, out _);
-                preparedHeroId = hero.instanceId; Show(NexusPage.Preparation); break;
+                preparedHeroId = hero.instanceId; Show(NexusPage.Preparation); preparationView?.SelectHero(hero.instanceId); break;
             default: Show(NexusPage.Party); break;
         }
     }

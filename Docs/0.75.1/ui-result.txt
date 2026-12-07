@@ -1,2 +1,0 @@
-PASS 511
-Five consecutive allocations per facility/track, rollover, failures and explicit navigation

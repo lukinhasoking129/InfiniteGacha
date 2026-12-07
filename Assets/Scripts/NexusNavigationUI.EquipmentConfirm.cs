@@ -8,14 +8,15 @@ public sealed partial class NexusNavigationUI
     Text equipmentComparison, equipmentChangeTitle, equipmentChangeWarning;
     EquipmentChangePreview pendingEquipmentPreview;
     string pendingEquipmentId;
+    int equipmentReviewFrame, equipmentSelectionTeam;
 
-    bool CanSelectEquipment(string heroId) => equipmentFromDetails ?
-        EquipmentChangePreview.CanEdit(GameSaveService.Current, heroId) : CanPrepareHero(heroId);
+    bool CanSelectEquipment(string heroId) => !GameSaveService.WriteProtected && (equipmentFromDetails ?
+        EquipmentChangePreview.CanEdit(GameSaveService.Current, heroId) : equipmentSelectionTeam == party.ActiveTeamIndex && CanPrepareHero(heroId));
 
     public void OpenHeroEquipmentDetails(HeroInstance hero, EquipmentSlot slot)
     {
         if (hero == null || equipmentSelectionPanel == null || !EquipmentChangePreview.CanEdit(GameSaveService.Current, hero.instanceId)) return;
-        if (slot != EquipmentSlot.MainHand && slot != EquipmentSlot.Armor) return;
+        if (slot != EquipmentSlot.MainHand && slot != EquipmentSlot.OffHand && slot != EquipmentSlot.StoredSecondary && slot != EquipmentSlot.Armor) return;
         equipmentFromDetails = true;
         BeginEquipmentSelection(hero, slot);
     }
@@ -24,6 +25,7 @@ public sealed partial class NexusNavigationUI
 
     void BuildEquipmentConfirmation(Transform parent)
     {
+        if (gearUi != null) { BuildModernEquipmentConfirmation(parent); return; }
         var root = Rect("EquipmentChangeConfirm", parent, 0, 0, 1, 1);
         equipmentConfirmation = root.gameObject;
         root.gameObject.AddComponent<Image>().color = new Color(.012f, .025f, .045f, 1);
@@ -41,10 +43,12 @@ public sealed partial class NexusNavigationUI
         if (!EquipmentChangePreview.TryCreate(GameSaveService.Current, heroId, itemId, equipmentSelectionSlot,
             out var preview, out string message)) { equipmentSelectionMessage.text = GameText.LocalizeLiteral(message); return; }
         pendingEquipmentId = itemId; pendingEquipmentPreview = preview;
+        equipmentReviewFrame = Time.frameCount;
         ShowEquipmentComparison(preview);
     }
     void ShowEquipmentComparison(EquipmentChangePreview preview)
     {
+        RefreshComparisonIdentities(preview);
         var hero = ui.inventory.FindByInstanceId(equipmentSelectionHeroId);
         var item = EquipmentGachaRules.Find(GameSaveService.Current, pendingEquipmentId);
         equipmentChangeTitle.text = GameText.Get("items70.changeHeading", GameText.Arg("hero", hero.displayName),
@@ -55,13 +59,14 @@ public sealed partial class NexusNavigationUI
     }
     void ConfirmEquipmentChange()
     {
+        if (pendingEquipmentPreview == null || equipmentConfirmation == null || !equipmentConfirmation.activeInHierarchy || Time.frameCount <= equipmentReviewFrame) return;
         if (!CanSelectEquipment(equipmentSelectionHeroId)) { HideEquipmentSelection(); return; }
         if (!EquipmentChangePreview.TryCreate(GameSaveService.Current, equipmentSelectionHeroId, pendingEquipmentId,
             equipmentSelectionSlot, out var current, out string message))
         { HideEquipmentConfirmation(); equipmentSelectionMessage.text = GameText.LocalizeLiteral(message); return; }
         if (!current.SameOutcome(pendingEquipmentPreview))
         {
-            pendingEquipmentPreview = current; ShowEquipmentComparison(current);
+            pendingEquipmentPreview = current; equipmentReviewFrame = Time.frameCount; ShowEquipmentComparison(current);
             equipmentChangeWarning.text = GameText.Get("items70.previewChanged"); return;
         }
         string itemId = pendingEquipmentId;

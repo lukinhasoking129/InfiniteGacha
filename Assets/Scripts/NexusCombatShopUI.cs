@@ -14,12 +14,12 @@ public sealed partial class NexusNavigationUI
         var panel = RosterUiElements.Rect("CombatShop", canvas);
         panel.anchorMin = new Vector2(.02f, .02f); panel.anchorMax = new Vector2(.98f, .985f);
         panel.offsetMin = panel.offsetMax = Vector2.zero;
+        NexusPageRegion.Bind(panel);
         panel.gameObject.AddComponent<UnityEngine.UI.Image>().color = new Color(.018f, .027f, .053f, .98f);
         combatShopPanel = panel.gameObject;
         combatShopView = panel.gameObject.AddComponent<CombatShopView>();
         combatShopView.Initialize(font, canvas.GetComponent<Canvas>(), () =>
-        { GameSaveService.Save(); ui.inventory.NotifyProgressChanged(); ui.currency.RefreshFromSave(); }, CloseCombatShop, false,
-            () => NexusCompanionUI.Instance?.ShowHelp(), () => ui.StartupUI.OpenInGameSettings());
+        { GameSaveService.Save(); ui.inventory.NotifyProgressChanged(); ui.currency.RefreshFromSave(); }, CloseCombatShop, true, null, null);
         combatShopPanel.SetActive(false);
     }
     void OpenCombatShop() => Show(NexusPage.CombatShop);

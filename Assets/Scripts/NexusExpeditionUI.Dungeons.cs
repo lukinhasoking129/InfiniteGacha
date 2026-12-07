@@ -12,10 +12,12 @@ public sealed partial class NexusNavigationUI
         FeatureAvailabilityUI.Apply(entry,DungeonText.Get("open"),FeatureAvailabilityRules.For(GameSaveService.Current,GatedFeature.Daily));
     }
     public void OpenDungeonActivities()
+    {OpenDungeonActivityPage(-1);}
+    public void OpenDungeonActivityPage(int page)
     {
         if (!RequireTutorialPage(NexusPage.Mission)) return;
         var access=FeatureAvailabilityRules.For(GameSaveService.Current,GatedFeature.Daily);
-        if(!access.available){missionStatus.text=access.Caption(DungeonText.Get("open"));return;}
+        if(!access.available){if(towerView!=null)towerView.SetStatus(access.Caption(DungeonText.Get("open")));else missionStatus.text=access.Caption(DungeonText.Get("open"));return;}
         if(dungeonManagement==null)dungeonManagement=DungeonManagementView.Create(ui.gemsText.GetComponentInParent<Canvas>().transform,ui.gemsText.font);
         dungeonManagement.Show(GameSaveService.Current,()=>{ui.currency?.RefreshFromSave();RefreshMission();},weekly=>{
             if(weekly)
@@ -28,6 +30,7 @@ public sealed partial class NexusNavigationUI
             else ui.Expedition.StartDailyDungeon();
             RefreshMission();
         });
+        if(page>=0)dungeonManagement.SelectPage(page);
     }
     public void RefreshDungeonProgress()
     {
@@ -36,5 +39,6 @@ public sealed partial class NexusNavigationUI
         if(CurrentPage==NexusPage.Heroes)RefreshHeroes();
         if(CurrentPage==NexusPage.Preparation)RefreshPreparation();
         if(CurrentPage==NexusPage.Equipment)RefreshEquipmentInventory();
+        if(CurrentPage==NexusPage.Mission && towerView!=null)towerView.RefreshData();
     }
 }

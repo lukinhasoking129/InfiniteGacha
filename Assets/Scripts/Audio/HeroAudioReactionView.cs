@@ -55,7 +55,7 @@ public sealed class HeroAudioReactionView : MonoBehaviour
             reactionRoot.transform.SetAsLastSibling(); until[next] = now + 3; next = (next + 1) % 3; ShownReactions++;
         }
         GameEventBus.Publish(new AudioCueRequested(VoiceCue(request.kind))); // Empty until original voice assets are commissioned.
-        GameEventBus.Publish(new AudioDuckRequested(1.8f));
+        // Captions are not recorded speech. The manager ducks only when a voice clip actually plays.
     }
     public static string Key(HeroTemperament temperament, HeroReactionKind kind)
     {

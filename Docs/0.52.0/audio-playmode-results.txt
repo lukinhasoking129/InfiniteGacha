@@ -1,4 +1,0 @@
-Checks: 686
-Output peak observed: 0,04792503
-PC/touch pointer sliders: passed
-Native mobile interruptions/silent mode: not certified

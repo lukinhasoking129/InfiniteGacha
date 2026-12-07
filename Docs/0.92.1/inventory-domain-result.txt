@@ -1,2 +1,0 @@
-PASS 108
-Native projection/query/preview/save checks; not visual approval.

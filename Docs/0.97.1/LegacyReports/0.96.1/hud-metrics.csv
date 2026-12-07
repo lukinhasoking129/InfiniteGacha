@@ -1,5 +1,0 @@
-operation,residents,milliseconds,managed_bytes,objects,cameras,render_textures,scope
-refresh,10,0.1799,625987584,8226,3,4,Editor_call_not_FPS_GC_frame_unavailable
-open,50,12.6058,643371008,15753,3,4,Editor_call_not_FPS_GC_frame_unavailable
-refresh,50,0.1942,643645440,15753,3,4,Editor_call_not_FPS_GC_frame_unavailable
-building_selection,50,1.1960,643907584,15753,3,4,Editor_call_not_FPS_GC_frame_unavailable

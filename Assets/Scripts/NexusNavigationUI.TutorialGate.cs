@@ -30,8 +30,10 @@ public sealed partial class NexusNavigationUI
     {
         string[] keys = { "nav.summon", "nav.heroes", "nav.items", "nav.party", "nav.base", "nav.prepare", "nav.tower", "nav.shop" };
         var save = GameSaveService.Current;
+        if (sharedNavigation != null) sharedNavigation.RefreshDestinations();
         for (int i = 0; i < tabs.Length; i++)
         {
+            if (sharedNavigation != null) break; // Shared buttons have compact locks; explanation lives in More/gate.
             if (tabs[i] == null) continue;
             bool locked = !TutorialNavigationRules.Allows(save, (NexusPage)i);
             FeatureAvailabilityUI.Apply(tabs[i],GameText.Get(keys[i])+(i==3 && !locked?"  "+party.Count+"/5":""),

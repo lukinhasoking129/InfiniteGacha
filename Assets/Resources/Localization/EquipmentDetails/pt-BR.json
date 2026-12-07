@@ -1,0 +1,477 @@
+{
+  "schemaVersion": 1,
+  "locale": "pt-BR",
+  "entries": [
+    { "key": "gear111.backToIllustration", "text": "Voltar à ilustração" },
+    { "key": "gear111.familyLabel", "text": "Família: {value}" },
+    { "key": "gear111.readOnlyShort", "text": "SOMENTE CONSULTA" },
+    { "key": "gear111.illustrationShort", "text": "Ilustração · entender" },
+    { "key": "gear111.specificModelShort", "text": "Modelo do tipo · entender" },
+    { "key": "gear111.familyModelShort", "text": "Modelo da família · entender" },
+    { "key": "gear111.shortSection.Overview", "text": "Visão geral" },
+    { "key": "gear111.shortSection.Attributes", "text": "Atributos" },
+    { "key": "gear111.shortSection.Comparison", "text": "Comparar" },
+    { "key": "gear111.shortSection.Condition", "text": "Condição" },
+    { "key": "gear111.shortSection.Origin", "text": "Origem" },
+    { "key": "gear111.effectHelp", "text": "Quando o efeito se aplica?" },
+    { "key": "gear111.conditionHelp", "text": "Entender a condição" },
+    { "key": "gear111.action.Improve", "text": "Melhorar +1" },
+    { "key": "gear111.action.Maintain", "text": "Manutenção" },
+    { "key": "gear111.action.RankUp", "text": "Elevar rank" },
+    { "key": "gear111.enabled", "text": "✓ Ativado" },
+    { "key": "gear111.disabled", "text": "○ Desativado" },
+    { "key": "gear111.knownResult", "text": "Resultado previsto pelas regras" },
+    { "key": "gear111.bonusLossWarning", "text": "Atenção: alguns bônus diminuem nesta operação. Confira os valores antes de confirmar." },
+    { "key": "gear111.costs", "text": "Recursos desta operação" },
+    { "key": "gear111.resource", "text": "Recurso" },
+    { "key": "gear111.available", "text": "Você tem" },
+    { "key": "gear111.consumed", "text": "Será usado" },
+    { "key": "gear111.costSummary", "text": "Custo: {gold} ouro · {materials} materiais" },
+    { "key": "gear111.currentShort", "text": "Atual" },
+    { "key": "gear111.candidateShort", "text": "Candidato" },
+    { "key": "gear111.category.weapon", "text": "Arma" },
+    { "key": "gear111.category.armor", "text": "Armadura" },
+    { "key": "gear111.stat.strength", "text": "Força" },
+    { "key": "gear111.stat.intelligence", "text": "Inteligência" },
+    { "key": "gear111.stat.resistance", "text": "Resistência" },
+    { "key": "gear111.stat.agility", "text": "Agilidade" },
+    { "key": "gear111.heroTotals", "text": "Atributos do herói nesta posição" },
+    { "key": "gear111.itemTotals", "text": "Bônus próprios dos itens · não somar aos deltas do herói" },
+    { "key": "gear111.before", "text": "Antes" },
+    { "key": "gear111.after", "text": "Depois" },
+    { "key": "gear111.delta", "text": "Diferença" },
+    { "key": "gear111.remove", "text": "Revisar remoção desta posição" },
+    {
+      "key": "gear111.view",
+      "text": "Visualização"
+    },
+    {
+      "key": "gear111.close",
+      "text": "Fechar"
+    },
+    {
+      "key": "gear111.back",
+      "text": "Voltar à ficha"
+    },
+    {
+      "key": "gear111.sections",
+      "text": "Seções da ficha"
+    },
+    {
+      "key": "gear111.section.Overview",
+      "text": "Visão geral"
+    },
+    {
+      "key": "gear111.section.Attributes",
+      "text": "Atributos e efeitos"
+    },
+    {
+      "key": "gear111.section.Comparison",
+      "text": "Comparação"
+    },
+    {
+      "key": "gear111.section.Condition",
+      "text": "Condição e cuidados"
+    },
+    {
+      "key": "gear111.section.Origin",
+      "text": "Origem e descrição"
+    },
+    {
+      "key": "gear111.rank",
+      "text": "Rank {value}"
+    },
+    {
+      "key": "gear111.improvement",
+      "text": "Melhoria +{value}"
+    },
+    {
+      "key": "gear111.illustration",
+      "text": "Ilustração representativa"
+    },
+    {
+      "key": "gear111.view3D",
+      "text": "Ver modelo 3D"
+    },
+    {
+      "key": "gear111.readOnly",
+      "text": "Consulta somente leitura · nenhuma alteração permitida."
+    },
+    {
+      "key": "gear111.return",
+      "text": "Fechar retorna à atividade de origem."
+    },
+    {
+      "key": "gear111.retained",
+      "text": "Item retido no registro memorial. Recuperação somente pelo fluxo oficial."
+    },
+    {
+      "key": "gear111.bearer",
+      "text": "Em uso por {name}\nPosição: {slot}"
+    },
+    {
+      "key": "gear111.arsenal",
+      "text": "Disponível no arsenal"
+    },
+    {
+      "key": "gear111.bond",
+      "text": "Vínculo pessoal: {name}"
+    },
+    {
+      "key": "gear111.unknownOwner",
+      "text": "Herói não localizado"
+    },
+    {
+      "key": "gear111.attributes",
+      "text": "O que este item oferece"
+    },
+    {
+      "key": "gear111.condition",
+      "text": "Condição física"
+    },
+    {
+      "key": "gear111.effect",
+      "text": "Efeito especial"
+    },
+    {
+      "key": "gear111.noEffect",
+      "text": "Sem efeito especial registrado"
+    },
+    {
+      "key": "gear111.compare",
+      "text": "Comparar com equipamento atual"
+    },
+    {
+      "key": "gear111.viewBearer",
+      "text": "Consultar portador"
+    },
+    {
+      "key": "gear111.legacyCondition",
+      "text": "Registro legado: referência física calculada apenas nesta consulta. O item original não foi normalizado."
+    },
+    {
+      "key": "gear111.officialBonuses",
+      "text": "Bônus oficiais do equipamento"
+    },
+    {
+      "key": "gear111.bonusMeaning",
+      "text": "Bônus inclui a melhoria oficial. A contribuição no herói depende da posição e da empunhadura; consulte Comparação."
+    },
+    {
+      "key": "gear111.attribute",
+      "text": "Atributo"
+    },
+    {
+      "key": "gear111.stored",
+      "text": "Registrado"
+    },
+    {
+      "key": "gear111.effective",
+      "text": "Com melhoria"
+    },
+    {
+      "key": "gear111.attributeHelp",
+      "text": "Entender os atributos"
+    },
+    {
+      "key": "gear111.help.strength",
+      "text": "Força contribui para as capacidades físicas pelas fórmulas oficiais. Não é dano direto por golpe."
+    },
+    {
+      "key": "gear111.help.intelligence",
+      "text": "Inteligência participa das capacidades mágicas e intelectuais conforme a habilidade e o contexto."
+    },
+    {
+      "key": "gear111.help.resistance",
+      "text": "Resistência participa da sustentação física e defesa. Não equivale a imunidade."
+    },
+    {
+      "key": "gear111.help.agility",
+      "text": "Agilidade participa da mobilidade e das ações pelas fórmulas do jogo. Não é uma porcentagem de esquiva."
+    },
+    {
+      "key": "gear111.mainEffect",
+      "text": "Efeito da arma: a simulação consulta a arma principal. Secundária e arma guardada não garantem ativação deste efeito."
+    },
+    {
+      "key": "gear111.armorEffect",
+      "text": "Efeito da armadura: aplicado pela simulação ao portador da armadura equipada."
+    },
+    {
+      "key": "gear111.historicalEffect",
+      "text": "Descrição registrada do efeito"
+    },
+    {
+      "key": "gear111.historicalCaution",
+      "text": "Texto histórico pode divergir da implementação. O painel de efeito acima descreve as regras atuais, não cria benefícios."
+    },
+    {
+      "key": "gear111.handling",
+      "text": "Empunhadura e posições"
+    },
+    {
+      "key": "gear111.handlingContext",
+      "text": "Compatibilidade e contribuição variam conforme a posição. A comparação usa a regra oficial e informa bloqueios."
+    },
+    {
+      "key": "gear111.durability",
+      "text": "Durabilidade"
+    },
+    {
+      "key": "gear111.edge",
+      "text": "Fio"
+    },
+    {
+      "key": "gear111.rust",
+      "text": "Ferrugem"
+    },
+    {
+      "key": "gear111.edgeScope",
+      "text": "Campo físico registrado pelo domínio, inclusive em tipos sem lâmina. Não representa uma nova capacidade."
+    },
+    {
+      "key": "gear111.conditionScope",
+      "text": "Valores físicos persistidos; ferrugem alta não é positiva. Penalidades de combate são resolvidas pela simulação, não por esta consulta."
+    },
+    {
+      "key": "gear111.work",
+      "text": "Cuidar e desenvolver"
+    },
+    {
+      "key": "gear111.workCaution",
+      "text": "Selecionar uma operação abre a revisão. Nenhum recurso é gasto antes de confirmar."
+    },
+    {
+      "key": "gear111.operation.Improve",
+      "text": "Revisar melhoria +1"
+    },
+    {
+      "key": "gear111.operation.Maintain",
+      "text": "Revisar manutenção"
+    },
+    {
+      "key": "gear111.operation.RankUp",
+      "text": "Revisar ascensão de rank"
+    },
+    {
+      "key": "gear111.missionLock",
+      "text": "Retorne da missão para alterar equipamentos."
+    },
+    {
+      "key": "gear111.origin",
+      "text": "Origem registrada"
+    },
+    {
+      "key": "gear111.material",
+      "text": "Material descrito"
+    },
+    {
+      "key": "gear111.recordsLimit",
+      "text": "Somente os registros disponíveis. Material descrito não equivale à receita de manutenção."
+    },
+    {
+      "key": "gear111.collapse",
+      "text": "Recolher descrição"
+    },
+    {
+      "key": "gear111.expand",
+      "text": "Ler descrição"
+    },
+    {
+      "key": "gear111.description",
+      "text": "Descrição registrada"
+    },
+    {
+      "key": "gear111.appearance",
+      "text": "Aparência descrita"
+    },
+    {
+      "key": "gear111.historicalCondition",
+      "text": "Condição descritiva"
+    },
+    {
+      "key": "gear111.historicalConditionScope",
+      "text": "Texto descritivo preservado; veja Condição para os valores físicos atuais."
+    },
+    {
+      "key": "gear111.noRecord",
+      "text": "Não registrado"
+    },
+    {
+      "key": "gear111.compactOverview",
+      "text": "Visão geral compacta"
+    },
+    {
+      "key": "gear111.showSecondary",
+      "text": "Mostrar campos secundários"
+    },
+    {
+      "key": "gear111.detailedComparison",
+      "text": "Comparação detalhada"
+    },
+    {
+      "key": "gear111.visualSize",
+      "text": "Tamanho da ilustração"
+    },
+    {
+      "key": "gear111.size.0",
+      "text": "Pequena"
+    },
+    {
+      "key": "gear111.size.1",
+      "text": "Média"
+    },
+    {
+      "key": "gear111.size.2",
+      "text": "Grande"
+    },
+    {
+      "key": "gear111.restore",
+      "text": "Restaurar ficha padrão"
+    },
+    {
+      "key": "gear111.missing",
+      "text": "Equipamento não encontrado."
+    },
+    {
+      "key": "gear111.goldCost",
+      "text": "Custo em ouro"
+    },
+    {
+      "key": "gear111.materialsCost",
+      "text": "Materiais de construção"
+    },
+    {
+      "key": "gear111.catalyst",
+      "text": "Catalisador consumido"
+    },
+    {
+      "key": "gear111.goldAvailable",
+      "text": "Ouro disponível"
+    },
+    {
+      "key": "gear111.materialsAvailable",
+      "text": "Materiais disponíveis"
+    },
+    {
+      "key": "gear111.rankChange",
+      "text": "Rank antes → depois"
+    },
+    {
+      "key": "gear111.improvementChange",
+      "text": "Melhoria antes → depois"
+    },
+    {
+      "key": "gear111.durabilityChange",
+      "text": "Durabilidade antes → depois"
+    },
+    {
+      "key": "gear111.consequence.Improve",
+      "text": "Aumenta a melhoria. A condição física não é restaurada."
+    },
+    {
+      "key": "gear111.consequence.Maintain",
+      "text": "Restaura durabilidade, fio e ferrugem pelas regras atuais; não altera a melhoria."
+    },
+    {
+      "key": "gear111.consequence.RankUp",
+      "text": "Altera rank/modificador, reinicia melhoria para +0 e restaura a durabilidade conforme a regra oficial. Confira o catalisador realmente consumido."
+    },
+    {
+      "key": "gear111.confirm",
+      "text": "Confirmar operação"
+    },
+    {
+      "key": "gear111.done",
+      "text": "Operação registrada"
+    },
+    {
+      "key": "gear111.blocked",
+      "text": "Operação indisponível"
+    },
+    {
+      "key": "gear111.comparisonContext",
+      "text": "Comparação no contexto do herói"
+    },
+    {
+      "key": "gear111.comparisonCaution",
+      "text": "Consultar não equipa. Selecione explicitamente herói e posição."
+    },
+    {
+      "key": "gear111.chooseHero",
+      "text": "Escolher herói para comparar"
+    },
+    {
+      "key": "gear111.chooseSlot",
+      "text": "Escolher posição"
+    },
+    {
+      "key": "gear111.current",
+      "text": "EQUIPAMENTO ATUAL"
+    },
+    {
+      "key": "gear111.candidate",
+      "text": "CANDIDATO"
+    },
+    {
+      "key": "gear111.none",
+      "text": "Sem equipamento"
+    },
+    {
+      "key": "gear111.range",
+      "text": "Alcance de preparação: {before} → {after} · não inclui terreno."
+    },
+    {
+      "key": "gear111.conditional",
+      "text": "A comparação numérica não prevê dano ou garante superioridade. Efeitos condicionais permanecem separados."
+    },
+    {
+      "key": "gear111.confirmEquip",
+      "text": "Revisar e confirmar equipamento"
+    },
+    {
+      "key": "gear111.specificModel",
+      "text": "Modelo específico deste tipo; não é aparência exclusiva da instância."
+    },
+    {
+      "key": "gear111.familyModel",
+      "text": "Modelo provisório compartilhado pela família."
+    },
+    {
+      "key": "gear111.resetModel",
+      "text": "Restaurar"
+    },
+    {
+      "key": "gear111.effect.power",
+      "text": "Acrescenta {power} à potência do golpe antes da resolução oficial de dano. Não equivale a dano final garantido."
+    },
+    {
+      "key": "gear111.effect.chain",
+      "text": "Acrescenta {power} à potência do golpe. Pode atingir outro inimigo vivo a até 3,2 unidades do alvo, com dano-base {chain}, sujeito às regras do encontro."
+    },
+    {
+      "key": "gear111.effect.vampiric",
+      "text": "Em golpe do herói, recupera um quinto do dano calculado, com mínimo de 1 e limitado à saúde máxima."
+    },
+    {
+      "key": "gear111.effect.returning",
+      "text": "Na criação da unidade, amplia o alcance para pelo menos 6,5 unidades. Não adiciona um comando de arremesso à ficha."
+    },
+    {
+      "key": "gear111.effect.ward",
+      "text": "Acrescenta {power} à defesa inicial do portador. Não representa imunidade ou resistência elemental independente."
+    },
+    {
+      "key": "gear111.effect.storm",
+      "text": "Acrescenta {power} à defesa inicial e 0,35 à velocidade da unidade."
+    },
+    {
+      "key": "gear111.effect.regeneration",
+      "text": "Com o herói vivo e abaixo da saúde máxima, restaura {power} de saúde a cada pulso de 4 segundos da simulação."
+    },
+    {
+      "key": "gear111.effect.unknown",
+      "text": "Este efeito não possui descrição mecânica auditada nesta ficha. Consulte o registro; não há benefício adicional inventado."
+    }
+  ]
+}

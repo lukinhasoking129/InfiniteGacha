@@ -1,0 +1,8 @@
+Succeeded
+Errors: 0
+Warnings: 2
+Bytes: 126260912
+Duration: 00:00:38.7962245
+Executable: C:\Users\Usuario\Documents\Projetos\Unity\Infinite Gacha\InfiniteGacha\Builds\Benchmarks\p21-urp-candidate3\InfiniteGacha.exe
+Warning: GfxDevice renderer is null. Unity cannot update the Ambient Probe and Reflection Probes that the SkyManager generates. Run the Editor without the -nographics argument or generate lighting for your scene.
+Warning: GfxDevice renderer is null. Unity cannot update the Ambient Probe and Reflection Probes that the SkyManager generates. Run the Editor without the -nographics argument or generate lighting for your scene.

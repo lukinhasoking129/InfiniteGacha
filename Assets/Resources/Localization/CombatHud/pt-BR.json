@@ -1,0 +1,325 @@
+{
+  "locale": "pt-BR",
+  "entries": [
+    {
+      "key": "combat102.pause",
+      "text": "Pausar"
+    },
+    {
+      "key": "combat102.resume",
+      "text": "Continuar"
+    },
+    {
+      "key": "combat102.options",
+      "text": "Mais"
+    },
+    {
+      "key": "combat102.allOrders",
+      "text": "Todas as ordens"
+    },
+    {
+      "key": "combat102.attack",
+      "text": "Atacar"
+    },
+    {
+      "key": "combat102.skill",
+      "text": "Habilidade"
+    },
+    {
+      "key": "combat102.formations",
+      "text": "Formações"
+    },
+    {
+      "key": "combat102.locked",
+      "text": "bloqueado"
+    },
+    {
+      "key": "combat102.currentOrder",
+      "text": "Ordem vigente · {order}"
+    },
+    {
+      "key": "combat102.sent",
+      "text": "Enviada · {order}"
+    },
+    {
+      "key": "combat102.formationSent",
+      "text": "Formação solicitada"
+    },
+    {
+      "key": "combat102.sentNotObeyed",
+      "text": "Enviada não significa obediência garantida."
+    },
+    {
+      "key": "combat102.currentFormation",
+      "text": "Formação atual · {formation}"
+    },
+    {
+      "key": "combat102.manual",
+      "text": "Manual"
+    },
+    {
+      "key": "combat102.auto",
+      "text": "Automático"
+    },
+    {
+      "key": "combat102.replay",
+      "text": "Replay"
+    },
+    {
+      "key": "combat102.paused",
+      "text": "PAUSADO"
+    },
+    {
+      "key": "combat102.controlled",
+      "text": "controle"
+    },
+    {
+      "key": "combat102.camera",
+      "text": "câmera"
+    },
+    {
+      "key": "combat102.controls",
+      "text": "Controlando · {name}"
+    },
+    {
+      "key": "combat102.aiControls",
+      "text": "IA · {name}"
+    },
+    {
+      "key": "combat102.useManual",
+      "text": "Controlar líder"
+    },
+    {
+      "key": "combat102.useAuto",
+      "text": "Automático"
+    },
+    {
+      "key": "combat102.noSkill",
+      "text": "Sem habilidade"
+    },
+    {
+      "key": "combat102.cooldown",
+      "text": "Recarga · {seconds}s"
+    },
+    {
+      "key": "combat102.noMana",
+      "text": "Mana insuficiente"
+    },
+    {
+      "key": "combat102.noEnergy",
+      "text": "Energia insuficiente"
+    },
+    {
+      "key": "combat102.skillCost",
+      "text": "Habilidade · {mana} MP / {energy} EN"
+    },
+    {
+      "key": "combat102.noTarget",
+      "text": "Alvo · nenhum\nTocar para selecionar"
+    },
+    {
+      "key": "combat102.target",
+      "text": "Alvo · {name}\nHP {hp}/{max}"
+    },
+    {
+      "key": "combat102.dead",
+      "text": "Morto"
+    },
+    {
+      "key": "combat102.nearDeath",
+      "text": "Quase-morte"
+    },
+    {
+      "key": "combat102.down",
+      "text": "Abatido"
+    },
+    {
+      "key": "combat102.bleeding",
+      "text": "Sangrando"
+    },
+    {
+      "key": "combat102.refusing",
+      "text": "Recusando"
+    },
+    {
+      "key": "combat102.injury",
+      "text": "Lesão"
+    },
+    {
+      "key": "combat102.reserve",
+      "text": "Reserva"
+    },
+    {
+      "key": "combat102.energy",
+      "text": "EN"
+    },
+    {
+      "key": "combat102.inactive",
+      "text": "Comando indisponível neste estado."
+    },
+    {
+      "key": "combat102.replayBlock",
+      "text": "Replay: comandos gravados, consulta permitida."
+    },
+    {
+      "key": "combat102.researchBlock",
+      "text": "Exige pesquisa na Sala de Táticas."
+    },
+    {
+      "key": "combat102.retreatBlock",
+      "text": "Esta atividade não permite retirada."
+    },
+    {
+      "key": "combat102.continue",
+      "text": "Continuar"
+    },
+    {
+      "key": "combat102.timeContinues",
+      "text": "Consulta modal: a batalha continua. Movimento e ataque ficam bloqueados. Use Pausar antes de uma consulta longa."
+    },
+    {
+      "key": "combat102.participants",
+      "text": "Participantes"
+    },
+    {
+      "key": "combat102.cameraOptions",
+      "text": "Câmera"
+    },
+    {
+      "key": "combat102.targets",
+      "text": "Selecionar alvo"
+    },
+    {
+      "key": "combat102.objectiveDetails",
+      "text": "Objetivo e informações"
+    },
+    {
+      "key": "combat102.customize",
+      "text": "Personalizar HUD"
+    },
+    {
+      "key": "combat102.exit",
+      "text": "Sair da atividade / replay"
+    },
+    {
+      "key": "combat102.cameraIsNotControl",
+      "text": "Foco de câmera não altera líder nem controle."
+    },
+    {
+      "key": "combat102.cameraMode",
+      "text": "Alternar câmera"
+    },
+    {
+      "key": "combat102.rotate",
+      "text": "Girar câmera"
+    },
+    {
+      "key": "combat102.zoomIn",
+      "text": "Aproximar"
+    },
+    {
+      "key": "combat102.zoomOut",
+      "text": "Afastar"
+    },
+    {
+      "key": "combat102.enemyIdentity",
+      "text": "Mostrar / ocultar nomes inimigos"
+    },
+    {
+      "key": "combat102.details",
+      "text": "Mostrar / recolher recursos secundários"
+    },
+    {
+      "key": "combat102.sizeNormal",
+      "text": "Controles · padrão"
+    },
+    {
+      "key": "combat102.sizeLarge",
+      "text": "Controles · ampliados"
+    },
+    {
+      "key": "combat102.shortcut",
+      "text": "Atalho {slot}"
+    },
+    {
+      "key": "combat102.restore",
+      "text": "Restaurar HUD padrão"
+    },
+    {
+      "key": "combat102.unidentified",
+      "text": "Identidade oculta"
+    },
+    {
+      "key": "combat102.leader",
+      "text": "líder"
+    },
+    {
+      "key": "combat102.ability",
+      "text": "Habilidade · {name}"
+    },
+    {
+      "key": "combat102.targetHelp",
+      "text": "Concentrar ataque usa o inimigo selecionado. Proteger alvo segue a lógica oficial de proteção do líder; não escolhe um aliado."
+    },
+    {
+      "key": "combat102.close",
+      "text": "Fechar"
+    }
+    ,{"key":"combat102.source.Advance","text":"AVANÇAR"}
+    ,{"key":"combat102.source.Focus","text":"CONCENTRAR ATAQUE"}
+    ,{"key":"combat102.source.Protect","text":"PROTEGER ALVO"}
+    ,{"key":"combat102.source.Retreat","text":"RECUAR"}
+    ,{"key":"combat102.source.DefendPosition","text":"DEFENDER POSIÇÃO"}
+    ,{"key":"combat102.source.SplitTeams","text":"SEPARAR EQUIPES"}
+    ,{"key":"combat102.source.UseSkills","text":"USAR HABILIDADES"}
+    ,{"key":"combat102.source.PrioritizeSurvival","text":"PRIORIZAR SOBREVIVÊNCIA"}
+    ,{"key":"combat102.source.Line","text":"LINHA"}
+    ,{"key":"combat102.source.Wedge","text":"CUNHA"}
+    ,{"key":"combat102.source.Defensive","text":"DEFENSIVA"}
+    ,{"key":"combat102.source.Split","text":"DIVIDIDA"}
+    ,{"key":"combat102.objective.Elimination","text":"ELIMINAÇÃO"}
+    ,{"key":"combat102.objective.Survival","text":"SOBREVIVÊNCIA"}
+    ,{"key":"combat102.objective.Defense","text":"DEFESA"}
+    ,{"key":"combat102.objective.Reconnaissance","text":"RECONHECIMENTO"}
+    ,{"key":"combat102.objective.Escort","text":"ESCOLTA"}
+    ,{"key":"combat102.objective.Simultaneous","text":"OBJETIVOS SIMULTÂNEOS"}
+    ,{"key":"combat102.objective.Escape","text":"FUGA"}
+    ,{"key":"combat102.objective.Rescue","text":"RESGATE"}
+    ,{"key":"combat102.objective.CapturePosition","text":"CAPTURA DE POSIÇÃO"}
+    ,{"key":"combat102.objective.ProtectStructure","text":"PROTEÇÃO DE ESTRUTURA"}
+    ,{"key":"combat102.objective.DestroyTarget","text":"DESTRUIÇÃO DE ALVO"}
+    ,{"key":"combat102.objective.SplitOperation","text":"OPERAÇÃO DIVIDIDA"}
+    ,{"key":"combat102.objective.Boss","text":"CHEFE DE MARCO"}
+    ,{"key":"combat102.objective.Narrative","text":"MISSÃO NARRATIVA"}
+    ,{"key":"combat102.objective.Gathering","text":"COLETA E EXTRAÇÃO"}
+    ,{"key":"combat102.objectiveHeader","text":"OBJETIVO"}
+    ,{"key":"combat102.threats","text":"ameaças"}
+    ,{"key":"combat102.integrity","text":"integridade"}
+    ,{"key":"combat102.cargoPortal","text":"cargas no portal"}
+    ,{"key":"combat102.awaitReading","text":"aguardando leitura"}
+    ,{"key":"combat102.order.Advance","text":"Avançar"}
+    ,{"key":"combat102.order.Focus","text":"Concentrar ataque"}
+    ,{"key":"combat102.order.Protect","text":"Proteger alvo"}
+    ,{"key":"combat102.order.Retreat","text":"Recuar"}
+    ,{"key":"combat102.order.DefendPosition","text":"Defender posição"}
+    ,{"key":"combat102.order.SplitTeams","text":"Separar equipes"}
+    ,{"key":"combat102.order.UseSkills","text":"Usar habilidades"}
+    ,{"key":"combat102.order.PrioritizeSurvival","text":"Priorizar sobrevivência"}
+    ,{"key":"combat102.combatDetails","text":"Mais detalhes"}
+    ,{"key":"combat102.quickReadOnly","text":"Consulta rápida: o combate continua. Mais detalhes bloqueia a entrada enquanto aberto."}
+    ,{"key":"combat102.endVictory","text":"Vitória"}
+    ,{"key":"combat102.endDefeat","text":"Derrota"}
+    ,{"key":"combat102.endRetreated","text":"Retirada"}
+    ,{"key":"combat102.endHint","text":"Conclua o retorno para consultar recompensas e mudanças registradas."}
+    ,{"key":"combat102.endReplayHint","text":"Fim da reprodução. Nenhuma recompensa é creditada pelo replay."}
+    ,{"key":"combat102.endContinue","text":"Concluir e ver relatório"}
+    ,{"key":"combat102.endReplay","text":"Encerrar replay"}
+    ,{"key":"combat102.participantsChanged","text":"Alterações dos participantes"}
+    ,{"key":"combat102.developmentChanges","text":"Desenvolvimento"}
+    ,{"key":"combat102.conditionChanges","text":"Condições e perdas"}
+    ,{"key":"combat102.recordedChanges","text":"Mudanças registradas nesta missão"}
+    ,{"key":"combat102.heroDetailsShort","text":"Ver ficha atual"}
+    ,{"key":"combat102.showSkillDescriptions","text":"Ver descrições de habilidades"}
+    ,{"key":"combat102.hideSkillDescriptions","text":"Recolher descrições"}
+  ]
+}

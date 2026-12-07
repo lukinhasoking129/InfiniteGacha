@@ -16,10 +16,8 @@ public sealed partial class NexusWorldView
         var size = NexusViewportBudget.Size(viewport, GameQualityProfile.Current, Application.isMobilePlatform, SystemInfo.maxTextureSize);
         // No churn while a Canvas is being constructed; the settled layout is retried later.
         if (viewport.x < 32 || viewport.y < 32) return;
-        if (renderTexture != null && renderTexture.width == size.x && renderTexture.height == size.y) return;
-        var replacement = new RenderTexture(size.x, size.y, 24, RenderTextureFormat.ARGB32)
-        { name = "NexusLivingBaseRT", useMipMap = false, autoGenerateMips = false, filterMode = FilterMode.Bilinear };
-        replacement.Create();
+        if (WorldRenderTarget.Matches(renderTexture,size)) return;
+        var replacement = WorldRenderTarget.Create(size.x,size.y,"NexusLivingBaseRT");
         if (!replacement.IsCreated()) { Destroy(replacement); return; }
         var previous = renderTexture;
         renderTexture = replacement; worldCamera.targetTexture = replacement;

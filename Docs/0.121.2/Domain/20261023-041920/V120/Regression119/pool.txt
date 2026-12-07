@@ -1,0 +1,1 @@
+12 pooled + 3 reserved loop sources; active <=12; footstep cap2; essential reserve2; priority preemption exercised; private no-repeat clip variation; distance culling; pause/UI; warm active managed allocation=0B/1000 requests. This is not native mixer CPU/FPS/audio latency/perceived intelligibility.

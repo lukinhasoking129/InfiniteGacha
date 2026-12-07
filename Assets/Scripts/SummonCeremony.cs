@@ -28,6 +28,7 @@ public sealed partial class SummonCeremony : MonoBehaviour
     public int CurrentIndex => index;
     public float Duration => CeremonyFrame.Duration(Busy ? heroes[index].starGrade : 1, false, PlayerAccessibility.ReduceMotion || SummonPresentationPreferences.Read(GameSaveService.Current).quick);
     public bool Summary => summary;
+    public int ResultCount => Busy && heroes != null ? heroes.Count : 0;
 
     public void Initialize(Canvas target)
     {

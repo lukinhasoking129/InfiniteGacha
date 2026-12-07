@@ -19,6 +19,7 @@ public sealed partial class NexusNavigationUI
 
     void BuildPreparation(Transform canvas)
     {
+        if (BuildModernTeamPage(canvas, true)) { BuildEquipmentSelection(canvas); return; }
         RectTransform panel = Panel("PreparationPanel", canvas);
         preparationPanel = panel.gameObject;
         BuildPreparationTeams(panel);
@@ -69,6 +70,7 @@ public sealed partial class NexusNavigationUI
 
     HeroInstance PreparationHero()
     {
+        if (preparationView != null) return TeamPreparationProjection.Find(GameSaveService.Current, preparationView.SelectedId);
         RefreshPreparationMembers();
         HeroInstance hero = PreparationTeamRoster.Selected(preparationMembers, preparedHeroId);
         preparedHeroId = hero?.instanceId;
@@ -81,11 +83,13 @@ public sealed partial class NexusNavigationUI
         var hero = PreparationTeamRoster.Move(preparationMembers, preparedHeroId, direction);
         if (hero == null) return;
         HideEquipmentSelection(); preparedHeroId = hero.instanceId;
+        if (preparationView != null) preparationView.SelectHero(preparedHeroId);
         RefreshPreparation();
     }
 
     void RefreshPreparation()
     {
+        if (preparationView != null) { preparationView.RefreshData(); return; }
         HeroInstance hero = PreparationHero();
         GameSaveData save = GameSaveService.Current;
         if (hero != null) HeroIdentityRules.UpgradeHero(hero);
@@ -148,7 +152,7 @@ public sealed partial class NexusNavigationUI
         GameSaveData save = GameSaveService.Current;
         if (hero == null || save == null || !CanPrepareHero(hero.instanceId)) return;
         CargoItemRules.TryCycleConsumable(save, hero, out string message);
-        preparationMessage.text = message;
+        if (preparationMessage != null) preparationMessage.text = message; else preparationView?.SetStatus(GameText.LocalizeLiteral(message));
         GameSaveService.Save();
         RefreshPreparation();
     }
@@ -158,13 +162,14 @@ public sealed partial class NexusNavigationUI
         HeroInstance hero = PreparationHero();
         if (hero == null || !CanPrepareHero(hero.instanceId)) return;
         CargoItemRules.TryCycleCargo(GameSaveService.Current, hero, out string message);
-        preparationMessage.text = message;
+        if (preparationMessage != null) preparationMessage.text = message; else preparationView?.SetStatus(GameText.LocalizeLiteral(message));
         GameSaveService.Save();
         RefreshPreparation();
     }
 
     void BuildMission(Transform canvas)
     {
+        if (BuildModernTower(canvas)) return;
         RectTransform panel = Panel("MissionPanel", canvas);
         missionPanel = panel.gameObject;
         missionTitle = Label(panel, "MissionTitle", "TORRE INFINITA", 0.03f, 0.90f, 0.97f, 0.98f, 21);
@@ -199,6 +204,7 @@ public sealed partial class NexusNavigationUI
 
     void RefreshMission()
     {
+        if (towerView != null) { towerView.Enter(); towerView.SetStatus(ui.Expedition.LastMessage); return; }
         GameSaveData save = GameSaveService.Current;
         MissionRun run = save.activeMission;
         MissionReplayRules.UpgradeSave(save);

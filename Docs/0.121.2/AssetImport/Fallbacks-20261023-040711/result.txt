@@ -1,0 +1,1 @@
+PASS six lighter LOD0 fallback modules per anatomy; original protected kit and original LOD1/2 untouched. Original morph deltas interpolated on copied surfaces, strict bind/three LOD checks passed. Actual factory budget still requires remeasurement.

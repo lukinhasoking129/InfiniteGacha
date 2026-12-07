@@ -8,6 +8,9 @@ using UnityEngine.UI;
 [DisallowMultipleComponent]
 public sealed class UiPopupLayer : MonoBehaviour
 {
+    // An Escape that closes the top layer must not close its origin later in
+    // the same frame, independently of MonoBehaviour update order.
+    public static int LastClosedFrame { get; private set; } = -1;
     readonly List<Canvas> canvases = new List<Canvas>(32);
     Canvas overlay;
     Image backdrop;
@@ -75,6 +78,7 @@ public sealed class UiPopupLayer : MonoBehaviour
     void OnEnable() => BringToFront();
     void OnDisable()
     {
+        LastClosedFrame = Time.frameCount;
         // Closed popups must not leave a high-water mark in the next opening.
         if (overlay != null) overlay.sortingOrder = UiPopupOrder.FirstPopup;
     }

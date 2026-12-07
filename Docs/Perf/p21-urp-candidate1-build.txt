@@ -1,0 +1,6 @@
+Succeeded
+Errors: 0
+Warnings: 2
+Bytes: 126254312
+Duration: 00:01:42.7875829
+Executable: C:\Users\Usuario\Documents\Projetos\Unity\Infinite Gacha\InfiniteGacha\Builds\Benchmarks\p21-urp-candidate1\InfiniteGacha.exe

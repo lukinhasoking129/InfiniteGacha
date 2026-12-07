@@ -1,0 +1,7 @@
+Traceback (most recent call last):
+  File "C:\Users\Usuario\Documents\Projetos\Unity\Infinite Gacha\InfiniteGacha\Tools\AssetIntegration\PrepareHeroPiecesV1212.py", line 168, in <module>
+    if manifest['failures']:raise RuntimeError(str(len(manifest['failures']))+' candidates need refit; see prepared.json')
+                            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+RuntimeError: 1 candidates need refit; see prepared.json
+
+Error: script failed, file: 'C:\Users\Usuario\Documents\Projetos\Unity\Infinite Gacha\InfiniteGacha\Tools\AssetIntegration\PrepareHeroPiecesV1212.py', exiting.

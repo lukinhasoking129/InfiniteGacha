@@ -1,0 +1,7 @@
+Traceback (most recent call last):
+  File "C:\Users\Usuario\Documents\Projetos\Unity\Infinite Gacha\InfiniteGacha\Tools\AssetIntegration\PrepareHeroBodiesV1212.py", line 96, in <module>
+    coords.append(sum((mapping[n]@point)*w/total for n,w in weights))
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AttributeError: Vector addition: (int + Vector) invalid type for this operation
+
+Error: script failed, file: 'C:\Users\Usuario\Documents\Projetos\Unity\Infinite Gacha\InfiniteGacha\Tools\AssetIntegration\PrepareHeroBodiesV1212.py', exiting.

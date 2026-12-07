@@ -8,7 +8,7 @@ public sealed partial class ExpeditionArenaView
 {
     public void PickTarget(Vector2 screenPosition, Camera eventCamera)
     {
-        if (current == null || current.phase != MissionPhase.Active || arenaCamera == null) return;
+        if (TowerChoicePopup.BlocksInput || current == null || current.phase != MissionPhase.Active || arenaCamera == null) return;
         Vector2 local;
         if (!RectTransformUtility.ScreenPointToLocalPointInRectangle(image.rectTransform, screenPosition, eventCamera, out local)) return;
         Rect bounds = image.rectTransform.rect;
@@ -45,7 +45,7 @@ public sealed partial class ExpeditionArenaView
 
     public void OrbitCamera(Vector2 pointerDelta)
     {
-        if (!Visible || arenaCamera == null) return;
+        if (TowerChoicePopup.BlocksInput || !Visible || arenaCamera == null) return;
         cameraYaw = Mathf.Repeat(cameraYaw + pointerDelta.x * 0.28f, 360f);
         float minPitch = GameSaveService.Current.combatCameraMode == CombatCameraMode.ThirdPerson ? 10f : 24f;
         float maxPitch = GameSaveService.Current.combatCameraMode == CombatCameraMode.ThirdPerson ? 62f : 76f;
@@ -54,7 +54,7 @@ public sealed partial class ExpeditionArenaView
 
     public void ZoomCamera(float wheelDelta)
     {
-        if (!Visible || arenaCamera == null || Mathf.Abs(wheelDelta) < 0.001f) return;
+        if (TowerChoicePopup.BlocksInput || !Visible || arenaCamera == null || Mathf.Abs(wheelDelta) < 0.001f) return;
         cameraZoom = Mathf.Clamp(cameraZoom * Mathf.Pow(0.86f, wheelDelta), 0.52f, 1.85f);
     }
 
@@ -89,7 +89,7 @@ public sealed partial class ExpeditionArenaView
         cameraFocusHeroId = heroId;
     }
 
-    public void Close() { if (screen != null) screen.SetActive(false); ReleaseWorld(); current = null; }
+    public void Close() { combatChoices?.Close(); combatHud?.ReleaseMission(); GameInput.Touch.Reset(); if (screen != null) screen.SetActive(false); ReleaseWorld(); current = null; }
 
     void ReleaseWorld()
     {
@@ -116,6 +116,7 @@ public sealed partial class ExpeditionArenaView
         foreach (Material mat in materials) if (mat != null) Destroy(mat);
         materials.Clear();
         surfaceMaterials.Clear(); glowMaterials.Clear();
+        focusRingMaterial=null; selectionRingMaterial=null;
         visibleActorIds.Clear(); removedActorIds.Clear();
         foreach (Texture2D generated in generatedTextures) if (generated != null) Destroy(generated);
         generatedTextures.Clear();

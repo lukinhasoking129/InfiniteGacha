@@ -21,6 +21,7 @@ public sealed class NexusHudGlyph : MaskableGraphic
             case 8: Circle(vh,.5f,.5f,.35f);Circle(vh,.5f,.5f,.23f);Line(vh,.5f,.32f,.5f,.68f);break;
             case 9: Diamond(vh,.5f,.5f,.38f);Line(vh,.12f,.5f,.88f,.5f);Line(vh,.5f,.12f,.37f,.5f);Line(vh,.37f,.5f,.5f,.88f);break;
             case 10: Line(vh,.12f,.22f,.5f,.15f);Line(vh,.5f,.15f,.88f,.22f);Line(vh,.12f,.22f,.12f,.82f);Line(vh,.88f,.22f,.88f,.82f);Line(vh,.12f,.82f,.5f,.75f);Line(vh,.5f,.75f,.88f,.82f);Line(vh,.5f,.15f,.5f,.75f);break;
+            case 11: Circle(vh,.2f,.5f,.045f);Circle(vh,.5f,.5f,.045f);Circle(vh,.8f,.5f,.045f);break;
             default: Line(vh,.22f,.2f,.78f,.2f);Line(vh,.22f,.2f,.22f,.9f);Line(vh,.78f,.2f,.78f,.9f);Line(vh,.22f,.9f,.78f,.9f);Line(vh,.22f,.55f,.78f,.55f);break;
         }
     }

@@ -1,0 +1,552 @@
+{
+  "locale": "pt-BR",
+  "entries": [
+    {"key":"details101.sheetTitle","text":"Status do personagem"},
+    {"key":"details101.manageCharacter","text":"Gerenciar personagem"},
+    {"key":"details101.favoriteState","text":"♥ Favorito protegido"},
+    {"key":"details101.favoriteAction","text":"Favoritar personagem"},
+    {"key":"details101.levelCap","text":"Limite atual de nível"},
+    {"key":"details101.ridingExperience","text":"Experiência de condução"},
+    {"key":"details101.discipline","text":"Disciplina calculada"},
+    {"key":"details101.leadership","text":"Liderança calculada"},
+    {"key":"details101.talents","text":"Indícios de talentos"},
+    {"key":"details101.appearance","text":"Aparência registrada"},
+    {"key":"details101.magicAffinity","text":"Afinidade mágica"},
+    {"key":"details101.secondaryMagicAffinity","text":"Afinidade mágica secundária"},
+    {"key":"details101.lineage","text":"Linhagem registrada"},
+    {"key":"details101.developmentTendency","text":"Tendência registrada"},
+{"key":"details101.drive","text":"Impulso"},
+{"key":"details101.tactic","text":"Tática"},
+{"key":"details101.courage","text":"Coragem"},
+{"key":"details101.teamwork","text":"Trabalho em equipe"},
+{"key":"details101.circle","text":"Laço prévio"},
+{"key":"details101.summonAcceptance","text":"Aceitação da invocação"},
+{"key":"details101.lastDecision","text":"Última decisão do Mestre"},
+{"key":"details101.decisions","text":"Decisões registradas"},
+{"key":"details101.classLabel","text":"Classe"},
+    {
+      "key": "details101.section.Overview",
+      "text": "Visão geral"
+    },
+    {
+      "key": "details101.section.Attributes",
+      "text": "Atributos"
+    },
+    {
+      "key": "details101.section.Equipment",
+      "text": "Equipamentos"
+    },
+    {
+      "key": "details101.section.Skills",
+      "text": "Habilidades"
+    },
+    {
+      "key": "details101.section.Profile",
+      "text": "Perfil e aptidões"
+    },
+    {
+      "key": "details101.section.Condition",
+      "text": "Condição e relações"
+    },
+    {
+      "key": "details101.section.Records",
+      "text": "Feitos e registros"
+    },
+    {
+      "key": "details101.view",
+      "text": "Visualização"
+    },
+    {
+      "key": "details101.close",
+      "text": "Fechar"
+    },
+    {
+      "key": "details101.back",
+      "text": "Voltar à ficha"
+    },
+    {
+      "key": "details101.noTeam",
+      "text": "Sem equipe"
+    },
+    {
+      "key": "details101.level",
+      "text": "Nível {value}"
+    },
+    {
+      "key": "details101.levelLabel",
+      "text": "Nível"
+    },
+    {
+      "key": "details101.duty",
+      "text": "Função: {value}"
+    },
+    {
+      "key": "details101.leader",
+      "text": "Líder da equipe"
+    },
+    {
+      "key": "details101.favorite",
+      "text": "Favoritar / proteger"
+    },
+    {
+      "key": "details101.unfavorite",
+      "text": "Remover favorito"
+    },
+    {
+      "key": "details101.hidden",
+      "text": "Não revelado"
+    },
+    {
+      "key": "details101.readOnly",
+      "text": "Somente leitura — nenhuma alteração permitida neste contexto."
+    },
+    {
+      "key": "details101.returnHint",
+      "text": "Fechar retorna à consulta de origem."
+    },
+    {
+      "key": "details101.pendingDemand",
+      "text": "Exigência pendente"
+    },
+    {
+      "key": "details101.memorial",
+      "text": "Registro memorial"
+    },
+    {
+      "key": "details101.portraitMissing",
+      "text": "Retrato persistente ainda indisponível."
+    },
+    {
+      "key": "details101.persistentPortrait",
+      "text": "Retrato persistente"
+    },
+    {
+      "key": "details101.view3D",
+      "text": "Ver modelo 3D"
+    },
+    {
+      "key": "details101.portrait",
+      "text": "Voltar ao retrato"
+    },
+    {
+      "key": "details101.currentModel",
+      "text": "Modelo atual — retrato preservado"
+    },
+    {
+      "key": "details101.rotate",
+      "text": "Girar 45°"
+    },
+    {
+      "key": "details101.resetModel",
+      "text": "Restaurar"
+    },
+    {
+      "key": "details101.actions",
+      "text": "Ações"
+    },
+    {
+      "key": "details101.health",
+      "text": "Saúde"
+    },
+    {
+      "key": "details101.experience",
+      "text": "EXP"
+    },
+    {
+      "key": "details101.mentalState",
+      "text": "Estado mental"
+    },
+    {
+      "key": "details101.fatigue",
+      "text": "Fadiga"
+    },
+    {
+      "key": "details101.stress",
+      "text": "Estresse"
+    },
+    {
+      "key": "details101.trauma",
+      "text": "Trauma"
+    },
+    {
+      "key": "details101.development",
+      "text": "Desenvolvimento"
+    },
+    {
+      "key": "details101.potential",
+      "text": "Potencial"
+    },
+    {
+      "key": "details101.growth",
+      "text": "Crescimento"
+    },
+    {
+      "key": "details101.skillsCount",
+      "text": "Habilidades disponíveis"
+    },
+    {
+      "key": "details101.awakening",
+      "text": "Despertar"
+    },
+    {
+      "key": "details101.shortStat.0",
+      "text": "FOR"
+    },
+    {
+      "key": "details101.shortStat.1",
+      "text": "INT"
+    },
+    {
+      "key": "details101.shortStat.2",
+      "text": "RES"
+    },
+    {
+      "key": "details101.shortStat.3",
+      "text": "AGI"
+    },
+    {
+      "key": "details101.stat.0",
+      "text": "Força"
+    },
+    {
+      "key": "details101.stat.1",
+      "text": "Intelecto"
+    },
+    {
+      "key": "details101.stat.2",
+      "text": "Vitalidade / resistência"
+    },
+    {
+      "key": "details101.stat.3",
+      "text": "Agilidade"
+    },
+    {
+      "key": "details101.statHelp.0",
+      "text": "Base oficial usada no ataque. Equipamentos e técnicas compatíveis podem alterar o desempenho em combate."
+    },
+    {
+      "key": "details101.statHelp.1",
+      "text": "Base oficial usada no foco. Não representa, sozinha, dano mágico ou uma reserva de mana."
+    },
+    {
+      "key": "details101.statHelp.2",
+      "text": "Base oficial usada na defesa. Saúde é mostrada separadamente."
+    },
+    {
+      "key": "details101.statHelp.3",
+      "text": "Contribui para o comportamento de combate conforme as regras atuais; não é uma porcentagem de acerto."
+    },
+    {
+      "key": "details101.attributeContext",
+      "text": "Totais oficiais do herói no Nexus, incluindo equipamento e condição mental. Referência sem penalidade não é teto de crescimento. Efeitos de habilidades e condições de missão são aplicados no combate; não foram somados aqui."
+    },
+    {
+      "key": "details101.effective",
+      "text": "Total atual: {value}"
+    },
+    {
+      "key": "details101.unpenalized",
+      "text": "Referência sem penalidade mental: {value}"
+    },
+    {
+      "key": "details101.emptySlot",
+      "text": "Nenhuma instância equipada"
+    },
+    {
+      "key": "details101.inspectEquipment",
+      "text": "Consultar slots"
+    },
+    {
+      "key": "details101.details",
+      "text": "Ver detalhes"
+    },
+    {
+      "key": "details101.compareChange",
+      "text": "Comparar / trocar"
+    },
+    {
+      "key": "details101.personalBond",
+      "text": "Vínculo pessoal registrado — restrições preservadas."
+    },
+    {
+      "key": "details101.cargo",
+      "text": "Carga e consumíveis"
+    },
+    {
+      "key": "details101.prepare",
+      "text": "Abrir Preparar"
+    },
+    {
+      "key": "details101.mount",
+      "text": "Montaria"
+    },
+    {
+      "key": "details101.searchSkills",
+      "text": "Buscar habilidade por nome ou categoria…"
+    },
+    {
+      "key": "details101.categories",
+      "text": "Categoria"
+    },
+    {
+      "key": "details101.previous",
+      "text": "Anterior"
+    },
+    {
+      "key": "details101.next",
+      "text": "Próxima"
+    },
+    {
+      "key": "details101.all",
+      "text": "Todas as categorias"
+    },
+    {
+      "key": "details101.skillResults",
+      "text": "{count} habilidades · página {page}"
+    },
+    {
+      "key": "details101.noSkills",
+      "text": "Nenhuma habilidade corresponde à consulta. Limpe a busca ou selecione todas as categorias."
+    },
+    {
+      "key": "details101.active",
+      "text": "Ativa de combate"
+    },
+    {
+      "key": "details101.passive",
+      "text": "Passiva / utilitária"
+    },
+    {
+      "key": "details101.skillDetails",
+      "text": "Efeito e condições"
+    },
+    {
+      "key": "details101.manaCost",
+      "text": "Custo de mana"
+    },
+    {
+      "key": "details101.cooldown",
+      "text": "Recarga"
+    },
+    {
+      "key": "details101.duration",
+      "text": "Duração"
+    },
+    {
+      "key": "details101.seconds",
+      "text": "{value} s"
+    },
+    {
+      "key": "details101.afterEffect",
+      "text": "Consequência após uso"
+    },
+    {
+      "key": "details101.inheritedFrom",
+      "text": "Herdada de"
+    },
+    {
+      "key": "details101.assimilated",
+      "text": "Componentes assimilados — não são habilidades adicionais disponíveis."
+    },
+    {
+      "key": "details101.notRecorded",
+      "text": "Não registrado"
+    },
+    {
+      "key": "details101.noneKnown",
+      "text": "Nenhum registro revelado."
+    },
+    {
+      "key": "details101.origin",
+      "text": "Origem"
+    },
+    {
+      "key": "details101.profession",
+      "text": "Profissão"
+    },
+    {
+      "key": "details101.vocation",
+      "text": "Vocação"
+    },
+    {
+      "key": "details101.temperament",
+      "text": "Temperamento"
+    },
+    {
+      "key": "details101.background",
+      "text": "História"
+    },
+    {
+      "key": "details101.goal",
+      "text": "Objetivo"
+    },
+    {
+      "key": "details101.habit",
+      "text": "Hábito"
+    },
+    {
+      "key": "details101.fear",
+      "text": "Medo"
+    },
+    {
+      "key": "details101.motivation",
+      "text": "Motivação"
+    },
+    {
+      "key": "details101.aptitudes",
+      "text": "Aptidões civis"
+    },
+    {
+      "key": "details101.traits",
+      "text": "Traços revelados"
+    },
+    {
+      "key": "details101.weaponPractice",
+      "text": "Afinidades e prática reveladas"
+    },
+    {
+      "key": "details101.affinityValue",
+      "text": "Afinidade {value}"
+    },
+    {
+      "key": "details101.practiceValue",
+      "text": "Prática {value}"
+    },
+    {
+      "key": "details101.physical",
+      "text": "Condição física"
+    },
+    {
+      "key": "details101.mental",
+      "text": "Condição mental"
+    },
+    {
+      "key": "details101.morale",
+      "text": "Moral"
+    },
+    {
+      "key": "details101.trust",
+      "text": "Confiança"
+    },
+    {
+      "key": "details101.mentalPenalty",
+      "text": "Penalidade mental registrada"
+    },
+    {
+      "key": "details101.injury",
+      "text": "Lesão"
+    },
+    {
+      "key": "details101.days",
+      "text": "{value} dia(s)"
+    },
+    {
+      "key": "details101.autonomy",
+      "text": "Autonomia e exigências"
+    },
+    {
+      "key": "details101.leaderTrust",
+      "text": "Confiança no líder"
+    },
+    {
+      "key": "details101.masterApproval",
+      "text": "Aprovação do Mestre"
+    },
+    {
+      "key": "details101.leaveRequest",
+      "text": "Pedido de saída"
+    },
+    {
+      "key": "details101.relations",
+      "text": "Relações registradas"
+    },
+    {
+      "key": "details101.unknownPerson",
+      "text": "Pessoa não identificada"
+    },
+    {
+      "key": "details101.noRelations",
+      "text": "Nenhum vínculo registrado."
+    },
+    {
+      "key": "details101.bond",
+      "text": "{name} · afinidade {affinity} · rivalidade {rivalry} · {missions} missões conjuntas"
+    },
+    {
+      "key": "details101.recordsScope",
+      "text": "Registros disponíveis, não uma história completa. Títulos desbloqueados são passivos permanentes conforme as regras atuais."
+    },
+    {
+      "key": "details101.missions",
+      "text": "Missões"
+    },
+    {
+      "key": "details101.completed",
+      "text": "Missões concluídas"
+    },
+    {
+      "key": "details101.defeated",
+      "text": "Inimigos derrotados"
+    },
+    {
+      "key": "details101.missionRecord",
+      "text": "Andar {floor} · {type} · {outcome}"
+    },
+    {
+      "key": "details101.progress",
+      "text": "Progresso"
+    },
+    {
+      "key": "details101.injuryHistory",
+      "text": "Lesões tratadas — registros disponíveis"
+    },
+    {
+      "key": "details101.compactOverview",
+      "text": "Visão geral compacta"
+    },
+    {
+      "key": "details101.compactSkills",
+      "text": "Lista de habilidades compacta"
+    },
+    {
+      "key": "details101.showSecondary",
+      "text": "Mostrar informações secundárias"
+    },
+    {
+      "key": "details101.portraitSize",
+      "text": "Tamanho do retrato na visão geral"
+    },
+    {
+      "key": "details101.size.0",
+      "text": "Pequeno"
+    },
+    {
+      "key": "details101.size.1",
+      "text": "Médio"
+    },
+    {
+      "key": "details101.size.2",
+      "text": "Grande"
+    },
+    {
+      "key": "details101.restore",
+      "text": "Restaurar ficha padrão"
+    },
+    {
+      "key": "details101.manageTeam",
+      "text": "Gerenciar equipe"
+    },
+    {
+      "key": "details101.changeDuty",
+      "text": "Alterar função"
+    },
+    {
+      "key": "details101.makeLeader",
+      "text": "Definir líder"
+    },
+    {
+      "key": "details101.actionsContext",
+      "text": "Função e liderança usam a equipe ativa. Gerenciar equipe permite consultar outro grupo sem ativá-lo silenciosamente. Fluxos somente leitura não permitem alterações."
+    }
+  ]
+}

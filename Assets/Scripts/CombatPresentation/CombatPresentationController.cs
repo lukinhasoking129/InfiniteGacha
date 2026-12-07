@@ -25,13 +25,12 @@ public sealed partial class CombatPresentationController : MonoBehaviour
     MissionRun run;
     Camera cameraView, offsetCamera;
     Vector3 baseCameraPosition;
-    Quaternion baseCameraRotation;
     float baseCameraFov, baseCameraSize;
     bool offsetApplied, subscribed, wasVisible, presentationPaused;
-    float shakeRemaining, shakeStrength, dramaRemaining, nextDrama, nextHitStop, realClock;
-    Vector3 dramaFocus;
+    float shakeRemaining, shakeStrength, dramaRemaining, nextDrama, realClock;
     uint presentationRandom = 0x530b3;
-    CombatPresentationPreferences Preferences => CombatPresentationPreferences.Ensure(GameSaveService.Current);
+    readonly CombatPresentationPreferences defaultPreferences = new CombatPresentationPreferences();
+    CombatPresentationPreferences Preferences => GameSaveService.Current.combatPresentation ?? defaultPreferences;
     public bool EffectsEnabled => Preferences.enabled;
     public bool ReducedFlashes => Preferences.reduceFlashes || PlayerAccessibility.ReduceMotion;
     public bool ReducedShake => Preferences.reduceShake || PlayerAccessibility.ReduceMotion;
@@ -50,21 +49,30 @@ public sealed partial class CombatPresentationController : MonoBehaviour
         owner = ui; Profile = profile; MobileBudget = mobile; Instance = this;
         arena = ui == null ? null : ui.GetComponent<ExpeditionArenaView>();
         pending = new DisplayEvent[Mathf.Clamp(profile.queueCapacity, 16, 1024)];
-        BuildPools(); Subscribe(); ObserveSkills();
+        BuildPools(); BuildWeaponStrokes(); Subscribe(); ObserveSkills();
     }
     public void BindForValidation(ExpeditionArenaView view, MissionRun mission, Camera camera)
     { arena = view; run = mission; cameraView = camera; }
-    public void TickForValidation(float delta)
-    { RestoreCamera();if(!EffectsEnabled){queueCount=0;ClearPools();TimeSource.CancelModifiers();TimeSource.Advance(delta,false);return;}TimeSource.Advance(delta,false);SpawnedThisFrame=0;DrainEvents();ObserveUnits();UpdateParticles(TimeSource.Delta);UpdateNumbers(TimeSource.Delta);PeakSpawnedPerFrame=Mathf.Max(PeakSpawnedPerFrame,SpawnedThisFrame);realClock+=delta;shakeRemaining=Mathf.Max(0,shakeRemaining-delta);dramaRemaining=Mathf.Max(0,dramaRemaining-delta); }
+    public void TickForValidation(float delta,bool paused=false)
+    {
+        RestoreCamera();presentationPaused=paused;
+        if(!EffectsEnabled){ResetPresentation();TimeSource.Advance(delta,paused);return;}
+        TimeSource.Advance(delta,paused);SpawnedThisFrame=0;
+        if(paused)return;
+        realClock+=delta;DrainEvents();ObserveUnits();UpdateParticles(TimeSource.Delta);UpdateNumbers(TimeSource.Delta);
+        PeakSpawnedPerFrame=Mathf.Max(PeakSpawnedPerFrame,SpawnedThisFrame);
+        shakeRemaining=Mathf.Max(0,shakeRemaining-delta);dramaRemaining=Mathf.Max(0,dramaRemaining-delta);
+    }
 #if UNITY_EDITOR
     public void BeginValidationSampling(){enabled=false;Subscribe();}
     public void ApplyCameraForValidation(){LateUpdate();}
+    public void CompleteWeaponMotionForValidation(){UpdateWeaponStrokes();UpdateParticles(0);if(numbers!=null)UpdateNumbers(0,true);}
 #endif
     void OnEnable() { if (Profile != null) Subscribe(); }
-    void OnDisable() { Unsubscribe(); RestoreCamera(); TimeSource.CancelModifiers(); }
+    void OnDisable() { Unsubscribe(); ResetPresentation(); }
     void OnDestroy()
     {
-        Unsubscribe(); RestoreCamera(); DisposePools(); if (Instance == this) Instance = null;
+        Unsubscribe(); RestoreCamera(); DisposePools(); DisposeWeaponStrokes(); if (Instance == this) Instance = null;
     }
     void Update()
     {
@@ -78,44 +86,19 @@ public sealed partial class CombatPresentationController : MonoBehaviour
         SpawnedThisFrame = 0;
         if (!visible && wasVisible) { ClearPools(); TimeSource.CancelModifiers(); snapshotCount = 0; }
         wasVisible = visible;
-        if (!EffectsEnabled) { queueCount = 0; ClearPools(); UpdateAlert(); return; }
+        if (!EffectsEnabled) { ResetPresentation(); UpdateAlert(); return; }
         if (visible)
         {
-            DrainEvents(); ObserveUnits(); UpdateParticles(TimeSource.Delta); UpdateNumbers(TimeSource.Delta);
+            if(!paused){DrainEvents(); ObserveUnits();} UpdateParticles(TimeSource.Delta); UpdateNumbers(TimeSource.Delta);
             if (!paused) { shakeRemaining = Mathf.Max(0, shakeRemaining - Time.unscaledDeltaTime); dramaRemaining = Mathf.Max(0, dramaRemaining - Time.unscaledDeltaTime); }
         }
         else queueCount = 0;
         ObserveSkills(); UpdateAlert(); PeakSpawnedPerFrame = Mathf.Max(PeakSpawnedPerFrame, SpawnedThisFrame);
     }
-    void LateUpdate()
-    {
-        if (cameraView == null || run == null || !EffectsEnabled || presentationPaused) return;
-        offsetCamera = cameraView; baseCameraPosition = cameraView.transform.position; baseCameraRotation = cameraView.transform.rotation;
-        baseCameraFov = cameraView.fieldOfView; baseCameraSize = cameraView.orthographicSize; offsetApplied = true;
-        if (!ReducedShake && shakeRemaining > 0)
-        {
-            float amplitude = shakeStrength * Mathf.Clamp01(shakeRemaining / .18f);
-            cameraView.transform.position += cameraView.transform.right * (Mathf.Sin(realClock * 93) * amplitude) +
-                cameraView.transform.up * (Mathf.Sin(realClock * 77 + 1) * amplitude * .55f);
-        }
-        if (!ReducedShake && dramaRemaining > 0)
-        {
-            float t = Mathf.Sin(Mathf.Clamp01(dramaRemaining / .8f) * Mathf.PI);
-            cameraView.fieldOfView = baseCameraFov * (1 - t * .09f);
-            cameraView.orthographicSize = baseCameraSize * (1 - t * .09f);
-            // A small gaze adjustment, never moving the player's saved orbit/focus.
-            Vector3 direction = dramaFocus + Vector3.up - cameraView.transform.position;
-            if (direction.sqrMagnitude > .1f) cameraView.transform.rotation = Quaternion.Slerp(baseCameraRotation, Quaternion.LookRotation(direction), t * .08f);
-        }
-    }
-    void RestoreCamera()
-    {
-        if (!offsetApplied || offsetCamera == null) { offsetApplied = false; return; }
-        offsetCamera.transform.SetPositionAndRotation(baseCameraPosition, baseCameraRotation);
-        offsetCamera.fieldOfView = baseCameraFov; offsetCamera.orthographicSize = baseCameraSize; offsetApplied = false;
-    }
+    void LateUpdate() { RestoreCamera();UpdateWeaponStrokes();UpdateParticles(0);if(numbers!=null)UpdateNumbers(0,true);ApplyImpactCamera(); }
+    void RestoreCamera() { RestoreImpactCamera(); }
     public void ResetPresentation()
-    { RestoreCamera(); TimeSource.CancelModifiers(); ClearPools(); snapshotCount = queueCount = 0; shakeRemaining = dramaRemaining = 0;protectionAt=0;nextDrama=nextHitStop=realClock; }
+    { RestoreCamera(); TimeSource.CancelModifiers(); ClearPools(); snapshotCount = queueCount = 0; shakeRemaining = dramaRemaining = 0;protectionAt=0;nextDrama=realClock;ResetImpacts(); }
     float Random01() { presentationRandom ^= presentationRandom << 13; presentationRandom ^= presentationRandom >> 17; presentationRandom ^= presentationRandom << 5; return (presentationRandom & 0xffff) / 65535f; }
     CombatUnit Unit(string id)
     {
@@ -132,8 +115,8 @@ public sealed partial class CombatPresentationController : MonoBehaviour
     }
     void Drama(CombatUnit unit)
     {
-        if (unit == null || realClock < nextDrama || ReducedShake) return;
-        nextDrama = realClock + Profile.dramaCooldown; dramaRemaining = .8f; dramaFocus = Position(unit);
-        TimeSource.Slow(.35f, .65f); DramaCount++;
+        if (unit == null || realClock < nextDrama || ReducedShake || !VisibleImpact(ContactPoint(unit,Vector3.zero))) return;
+        nextDrama = realClock + Profile.dramaCooldown; dramaRemaining = .8f;
+        DramaCount++;
     }
 }

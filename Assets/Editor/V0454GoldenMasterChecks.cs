@@ -179,6 +179,16 @@ public static class V0454GoldenMasterChecks
     {
         string root = Path.GetFullPath(Path.Combine(Application.dataPath, ".."));
         string path = Path.Combine(root, "Docs/0.45.4/golden-baseline.json");
+        // A read-only preserved baseline may be supplied after the owner deletes
+        // old Docs. The comparison and recording opt-in are otherwise unchanged.
+        string[] arguments = Environment.GetCommandLineArgs();
+        int baselineArgument = Array.IndexOf(arguments, "-goldenBaseline");
+        if (baselineArgument >= 0)
+        {
+            if (baselineArgument + 1 >= arguments.Length) throw new ArgumentException("Golden baseline path missing");
+            path = Path.GetFullPath(arguments[baselineArgument + 1]);
+            Debug.Log("V0454_GOLDEN_READ_ONLY_BASELINE=" + path);
+        }
         if (!File.Exists(path)) throw new FileNotFoundException("Golden baseline ausente", path);
         Fixture expected = JsonUtility.FromJson<Fixture>(File.ReadAllText(path));
         if (expected == null || expected.schema != 1 || expected.cases == null ||

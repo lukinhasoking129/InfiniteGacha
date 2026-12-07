@@ -1,2 +1,0 @@
-PASS 3015
-11 books + 8 gifts over 20 seeds; exact official state; pure queries/cancel; stale/duplicate; acceptance/refusal; filters; legacy preferences; locales.

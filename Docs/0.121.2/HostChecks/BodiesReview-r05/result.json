@@ -1,0 +1,11 @@
+{
+  "Script": "C:\\Users\\Usuario\\Documents\\Projetos\\Unity\\Infinite Gacha\\InfiniteGacha\\Tools\\AssetIntegration\\ReviewHeroBodiesV1212.py",
+  "Arguments": [
+    "C:/Users/Usuario/Documents/Projetos/Unity/Infinite Gacha/AssetSources/Meshy-v0.121.0/Prepared/HeroSet-r05/Bodies",
+    "C:/Users/Usuario/Documents/Projetos/Unity/Infinite Gacha/AssetSources/Meshy-v0.121.0",
+    "C:/Users/Usuario/Documents/Projetos/Unity/Infinite Gacha/InfiniteGacha/Docs/0.121.2/BodiesReview-r05"
+  ],
+  "StopReason": null,
+  "Seconds": 119.519739,
+  "ExitCode": 0
+}

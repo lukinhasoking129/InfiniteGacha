@@ -12,7 +12,7 @@ public sealed class GameplayPerformanceProbe : MonoBehaviour
     [Serializable] public sealed class Report
     {
         public string version, mode, environment, cpu, gpu, resolution, dateUtc, quality;
-        public string note = "Full game simulation + explicit OFFSCREEN world RT and 1920x1080 UI composite, uncapped. NOT presented/vsync FPS. Existing internal arena RT preserved. -1 means unavailable. Stress fixture HP/objective extended, not campaign balance. Floor 10 armies are abstract counts, not 3740 GameObjects.";
+        public string note = "Full game simulation + explicit OFFSCREEN world RT and 1920x1080 UI composite, uncapped. NOT presented/vsync FPS. World targets use the current bounded quality policy. -1 means unavailable. Stress fixture HP/objective extended, not campaign balance. Floor 10 armies are abstract counts, not 3740 GameObjects.";
         public string error;
         public List<GameplayPerformanceResult> scenarios = new List<GameplayPerformanceResult>();
         public int returnCycles, refreshedBuildings, unchangedRefreshes, currentSaveFormat;
@@ -75,6 +75,7 @@ public sealed class GameplayPerformanceProbe : MonoBehaviour
         var save = GameSaveService.Current;
         save.heroes.Clear(); save.partyHeroIds.Clear(); save.activeMission = null; save.missionInProgress = false;
         save.tutorialCompleted = true; save.testMode = true; save.combatControlMode = CombatControlMode.Automatic;
+        save.ftue = null; save.story = null;
         save.randomState = 452001; save.worldSeed = 452001;
         save.worldProfileVersion = 0; WorldGenerationRules.UpgradeSave(save);
         save.worldDifficulty = WorldDifficulty.Standard; save.worldEnemyArchetype = WorldEnemyArchetype.Goblins;
@@ -141,6 +142,18 @@ public sealed class GameplayPerformanceProbe : MonoBehaviour
                 1200 : HasArg("-performanceQuick") ? 12 : largeMission ? 30 : cycle == 0 ? 35 : 100;
             yield return Measure(name, duration, true);
             save.testMode = true; ui.Expedition.Retreat(); ui.Expedition.ReturnToNexus();
+            // The mandatory return receipt now blocks world simulation. A fixture
+            // must acknowledge it through the same button as the player, not
+            // clear receipts or bypass the runtime input/simulation shield.
+            for (int pending = 0; ui.Expedition.ReturnSummaryView?.Visible == true; pending++)
+            {
+                if (pending >= 16) throw new InvalidOperationException("Return receipt did not close in the isolated probe.");
+                var button = Array.Find(ui.Expedition.ReturnSummaryView.GetComponentsInChildren<UnityEngine.UI.Button>(),
+                    entry => entry.name == "ContinueMissionReturn");
+                if (button == null || !button.interactable) throw new InvalidOperationException("Return receipt has no usable Continue action.");
+                button.onClick.Invoke();
+                yield return null;
+            }
             yield return new WaitForSecondsRealtime(2);
             if (ui.Expedition.ArenaOpen) throw new InvalidOperationException("Arena did not close.");
             report.returnCycles++;
@@ -154,11 +167,13 @@ public sealed class GameplayPerformanceProbe : MonoBehaviour
         if (NexusEconomyRules.HeroSlotsAvailable(save) < 10)
             throw new InvalidOperationException("Benchmark needs ten empty housing slots for summon cards.");
         ui.NavigationUI.Show(NexusPage.Altar);
-        ui.OnPullTen();
+        ui.PullFromSelection(10,SummonTier.Standard);
         yield return new WaitForSecondsRealtime(2);
-        var results = FindObjectOfType<SummonResultsView>();
-        if (results == null || results.CardCount < 10)
+        if (ui.Ceremony == null || !ui.Ceremony.Busy || ui.Ceremony.ResultCount != 10)
             throw new InvalidOperationException("Ten-card summon reveal did not populate the UI.");
+        ui.Ceremony.SkipAll(); // Existing explicit presentation action; never summons again.
+        yield return null;
+        if(!ui.Ceremony.Summary) throw new InvalidOperationException("Current summon summary did not open.");
         yield return Measure("summon-ten-results-cards", HasArg("-performanceQuick") ? 10 : 25, false);
     }
     IEnumerator Measure(string name, float seconds, bool combat)

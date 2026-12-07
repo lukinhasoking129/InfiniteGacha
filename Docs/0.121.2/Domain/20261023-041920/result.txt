@@ -1,0 +1,1 @@
+PASS current=238348; previous contract=1209; core=505; V120=4767; V1201=93; localization=24116. Current output destinations only. See build-readiness and archive evidence; not full historical suite or player/device certification.

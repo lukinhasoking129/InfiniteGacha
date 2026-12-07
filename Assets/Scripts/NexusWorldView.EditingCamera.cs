@@ -268,9 +268,10 @@ public sealed partial class NexusWorldView
         worldCamera.clearFlags = CameraClearFlags.SolidColor;
         worldCamera.backgroundColor = new Color(0.055f, 0.12f, 0.19f, 1f);
         worldCamera.cullingMask = 1 << worldLayer;
-        worldCamera.allowHDR = false;
+        worldCamera.allowHDR = WorldRenderTarget.Hdr;
         worldCamera.allowMSAA = true;
-        GameRenderPipeline.ConfigureWorldCamera(worldCamera, true, false);
+        GameRenderPipeline.ConfigureWorldCamera(worldCamera, true);
+        GameLightingRig.Attach(worldCamera,world.transform,WorldLightPreset.Base);
         if (!GameRenderPipeline.IsUrp)
         {
             AnimePostProcess post = cameraObject.AddComponent<AnimePostProcess>();

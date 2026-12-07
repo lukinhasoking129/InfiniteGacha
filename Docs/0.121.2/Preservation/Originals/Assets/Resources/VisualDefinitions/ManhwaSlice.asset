@@ -1,0 +1,119 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: eb9fe95f48db6f74a99559fb40714118, type: 3}
+  m_Name: ManhwaSlice
+  m_EditorClassIdentifier: 
+  revision: 0.63.0-all-races-weapons
+  male: {fileID: 8346182032607517695, guid: baa60441ae55f24459ac246bc8af4c52, type: 3}
+  female: {fileID: 1182189166516285027, guid: 9605026ba8be0b940964bb743da3f817, type: 3}
+  dwarfMale: {fileID: 6538059731297595509, guid: c967f34e4c6fd6a4ca603d391b9a5a55, type: 3}
+  dwarfFemale: {fileID: 6775465502875249402, guid: 377e09b89b93847478efaa7958aa596c, type: 3}
+  faeMale: {fileID: 3892965938323146393, guid: 911657f826e00a14a837397f9a3502cb, type: 3}
+  faeFemale: {fileID: 105926401801368786, guid: 03b8023e07bd68448946c99c1126ed1d, type: 3}
+  sylvanMale: {fileID: 1936238640734217566, guid: aae6777bdce30bb4d8cd97e0976d8ee4, type: 3}
+  sylvanFemale: {fileID: 5705454990327962046, guid: 08726c81675a53b498f6de33c7975568, type: 3}
+  beastkinMale: {fileID: 3796999136440118253, guid: 638d894f0bcb1264995af92137c4fccc, type: 3}
+  beastkinFemale: {fileID: 2435474676823673215, guid: 7672f0afbfe3f504e9b08175dbf15c75, type: 3}
+  draconidMale: {fileID: 6235947823883014049, guid: 8ca7a06aa03eda74297f0bafa4c34b72, type: 3}
+  draconidFemale: {fileID: 777658106813764202, guid: 6f817788c88c3014cbf9969d5ec3c48e, type: 3}
+  revenantMale: {fileID: 3980043781120820971, guid: dcbf4ded9960ea14c8b757501364dad7, type: 3}
+  revenantFemale: {fileID: 5142934321615070583, guid: 58cd4328c1d68164cbb07e90b2f8f96a, type: 3}
+  demonkinMale: {fileID: 8721477264872569747, guid: 065f109efeabce84a89ac17f2052988b, type: 3}
+  demonkinFemale: {fileID: 5072018516771236975, guid: 340c1e5d496e0bb44b39aa573b2fc235, type: 3}
+  riderMale: {fileID: 9103990401259615385, guid: 83927ce39a8a4d649a58fe418561ab81, type: 3}
+  riderFemale: {fileID: 1266177330953305195, guid: b1de8fc59bc910742becd187574c24d4, type: 3}
+  mountHorse: {fileID: 5216546779537458496, guid: f3a7f53c11ff4e5489916088a7055a2e, type: 3}
+  maleAvatar: {fileID: 9000000, guid: 38695741b9147274bb89ff80b1e0f2fc, type: 2}
+  femaleAvatar: {fileID: 9000000, guid: 71c4769cdc0dab44abe52a5ff8c8f75f, type: 2}
+  surface: {fileID: 2100000, guid: 2212da11ae6f06e4b8ae1a26c64e5f30, type: 2}
+  motions:
+  - {fileID: 7400000, guid: e8a1440a1de90da4e960b00f0362b52e, type: 2}
+  - {fileID: 7400000, guid: 1bf45318b39484f4e873ec2cb97911da, type: 2}
+  - {fileID: 7400000, guid: 81a6c8a8b690f024480781a00736204d, type: 2}
+  - {fileID: 7400000, guid: 25549c6f87accd946a2aea602f17ef4e, type: 2}
+  - {fileID: 7400000, guid: a2c7cf4ed30159f4cbd897d52c505ac5, type: 2}
+  - {fileID: 7400000, guid: 519f5ab1bf3266544b68c0ea76d45c54, type: 2}
+  - {fileID: 7400000, guid: 073d18892c1afc64bbcf506587f86a97, type: 2}
+  - {fileID: 7400000, guid: e661f9ba31569aa4fbe573bd3b5865d3, type: 2}
+  - {fileID: 7400000, guid: 1ecd7ed7362e181429555bb1fe7dc6b3, type: 2}
+  - {fileID: 7400000, guid: ca8358011f5d337418350232ea8826ab, type: 2}
+  - {fileID: 7400000, guid: a4e51f76dfb002943a97e9d179d28235, type: 2}
+  - {fileID: 7400000, guid: 32d2902df45b1224aaaf3a23b95472c2, type: 2}
+  - {fileID: 7400000, guid: a5fc766c5a8d1d749aee638ccb1b8a0e, type: 2}
+  - {fileID: 7400000, guid: 4236f7f643d800641b9e0887e0b95f76, type: 2}
+  - {fileID: 7400000, guid: 888e9aaf3d1e8344eaf8ac5b531cdefb, type: 2}
+  blade: {fileID: 8844752854246619226, guid: 1920ffa09891a8c488b0cbd2c1be2f93, type: 3}
+  bow: {fileID: 2507647924006928471, guid: 5ed16b3a73071c2408420fb50d8e6c00, type: 3}
+  crossbow: {fileID: 894493290591964969, guid: c8c074e01e4e15e4d8f9d294c9c391cc, type: 3}
+  staff: {fileID: 449597005921212771, guid: fbb24e4b339cb76468c9dedd6fb2c48c, type: 3}
+  shield: {fileID: 5989555316706345736, guid: ecde61adf81c01d43bc64c5eee0d3489, type: 3}
+  spear: {fileID: 7597365193757895700, guid: 23ddb036b6c668443af8616819daac2e, type: 3}
+  axe: {fileID: 7950948418926830933, guid: edc48bcb5ca08ce4a90b76ca8f2c3fd7, type: 3}
+  hammer: {fileID: 6299107388444323651, guid: c64380e6490647046991228683869fc4, type: 3}
+  pistol: {fileID: 8453313199523545962, guid: 92187a44aa35b5147952a0933c6cc8c6, type: 3}
+  musket: {fileID: 6137053972869354447, guid: ebc64254b946f0549a8380aa1c9642f8, type: 3}
+  rifle: {fileID: 3380155382341023954, guid: 929fb83d62f589f4a818a84001702874, type: 3}
+  chakram: {fileID: 4734996968899912973, guid: 1fc8ca5c3abbb16429b66270ef46c20c, type: 3}
+  hairPrefabs:
+  - {fileID: 0}
+  - {fileID: 0}
+  - {fileID: 0}
+  - {fileID: 0}
+  - {fileID: 0}
+  - {fileID: 0}
+  - {fileID: 0}
+  - {fileID: 0}
+  - {fileID: 0}
+  - {fileID: 0}
+  - {fileID: 8574316063174470476, guid: 6e54b98389a2a8f4ba0cad54528afda3, type: 3}
+  facePrefabs:
+  - {fileID: 0}
+  - {fileID: 0}
+  - {fileID: 0}
+  - {fileID: 0}
+  - {fileID: 0}
+  - {fileID: 0}
+  - {fileID: 4552979997118439579, guid: 4f8c7070f92fb5149bc7e78393db2248, type: 3}
+  - {fileID: 8445230084918330777, guid: 41bf81429fc982441ba031368762f3ba, type: 3}
+  topPrefabs:
+  - {fileID: 0}
+  - {fileID: 0}
+  - {fileID: 0}
+  - {fileID: 0}
+  - {fileID: 0}
+  - {fileID: 0}
+  - {fileID: 0}
+  - {fileID: 0}
+  - {fileID: 0}
+  - {fileID: 0}
+  - {fileID: 0}
+  - {fileID: 0}
+  - {fileID: 6753151416880084097, guid: 4af7f8d4411abfb44afa53660e5b2a8c, type: 3}
+  - {fileID: 1744287797902860542, guid: 7ebfb53a45cf6ef42ba21598c95c9dcf, type: 3}
+  bottomPrefabs:
+  - {fileID: 0}
+  - {fileID: 0}
+  - {fileID: 0}
+  - {fileID: 0}
+  - {fileID: 0}
+  - {fileID: 0}
+  - {fileID: 5346933977685996965, guid: ad7104b46a88f6740bbfb720afc3c391, type: 3}
+  - {fileID: 5050265357438420537, guid: 2eb779cefbbad3c43a2e90e7c294a3c6, type: 3}
+  bootsPrefabs:
+  - {fileID: 0}
+  - {fileID: 0}
+  - {fileID: 0}
+  - {fileID: 645648384441076327, guid: a5a2ee00751a82a4db3606a5066db48d, type: 3}
+  - {fileID: 3498516285179702864, guid: 4fbf8ec94e08d79469d858510d814028, type: 3}
+  worldScale: 1.25
+  maxLod0Triangles: 15000
+  maxActiveRenderers: 14

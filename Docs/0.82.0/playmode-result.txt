@@ -1,2 +1,0 @@
-PASS 20
-REMOVER, living-only roster, unbuilt Hall gate, retained death and Collect button, repeat blocked.

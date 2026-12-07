@@ -1,2 +1,0 @@
-PASS 59
-Integrated collection/filter/details/comparison/pooling checks. Device certification excluded.

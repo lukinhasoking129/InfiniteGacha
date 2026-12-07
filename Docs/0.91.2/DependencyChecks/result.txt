@@ -1,3 +1,0 @@
-﻿PASS 14 source checks. Seven explicit CanvasRenderer dependencies and three native test fixtures.
-MissionRewardIcon, NexusIslandGraphic, RosterCardFrameGraphic, RosterMedallionGraphic, SummonCardFrameGraphic, SummonPortalGraphic, SummonSilhouetteGraphic
-Source audit only; NOT native clipping, captures, performance or build validation.

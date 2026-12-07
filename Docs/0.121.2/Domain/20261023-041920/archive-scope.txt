@@ -1,0 +1,1 @@
+[validado] 5/5 stored integrity checks match on current playback; attempted=5. Original records/expected checksums never regenerated. This is not an old-binary comparison; mismatch cannot be attributed to these visual changes without that comparison. New deterministic replay ON/OFF fixtures are recorded separately in Regression.

@@ -23,6 +23,7 @@ public sealed partial class NexusNavigationUI
 {
     public void ReserveCompanionHeader(float right,bool denseTouch)
     {
+        if (sharedNavigation != null) return;
         if(title!=null){var p=title.rectTransform.anchorMax;p.x=Mathf.Min(.81f,right);title.rectTransform.anchorMax=p;}
         if(navigationRoot!=null){var p=((RectTransform)navigationRoot.transform).anchorMax;p.x=denseTouch?Mathf.Min(.945f,right):.945f;((RectTransform)navigationRoot.transform).anchorMax=p;}
         if(nexusBasePanel==null)return;

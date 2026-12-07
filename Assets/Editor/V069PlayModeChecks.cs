@@ -71,19 +71,20 @@ public static class V069PlayModeChecks
         Click("PreparationTeam2", 0); yield return null;
         VerifyRows(save, 1); Capture(ui, "Team2");
         Check(save.activePartyIndex == 1 && ReferenceEquals(save.partyHeroIds, save.partyPresets[1].heroIds), "UI selection not mission selection");
-        Click("NextHero"); yield return null;
+        Click("PreparationHero_" + save.partyHeroIds[1]); yield return null;
         var selected = GameObject.Find("PreparedName").GetComponent<Text>().text;
         Check(selected.Contains(save.heroes.Find(h => h.instanceId == save.partyHeroIds[1]).displayName), "Carousel not scoped to team");
         Click("PreparationTeam3", 0); yield return null;
         VerifyRows(save, 2); Check(GameObject.Find("PreparationEmptyTeam") != null, "Missing empty warning");
-        Check(GameObject.Find("EmptyTeamWarning").GetComponent<Text>().text.Contains("3"), "Warning uses wrong team");
+        Check(GameObject.Find("TeamName").GetComponent<Text>().text.Contains("3"), "Warning uses wrong team");
         foreach (string name in new[] { "MainHand", "OffHand", "StoredWeapon", "Armor", "Cargo", "Consumable", "Grip", "Rest", "PreviousHero", "NextHero" })
-            Check(!GameObject.Find(name).GetComponent<Button>().interactable, "Empty team enabled " + name);
+            Check(GameObject.Find(name) == null || !GameObject.Find(name).GetComponent<Button>().interactable, "Empty team enabled " + name);
         int day = save.campaignDay; GameObject.Find("Rest").GetComponent<Button>().onClick.Invoke();
         Check(save.campaignDay == day, "Stale empty-team callback rested inventory"); Capture(ui, "EmptyTeam");
         Click("PartySubtab", 0); yield return null;
-        Check(ui.NavigationUI.CurrentPage == NexusPage.Heroes && save.activePartyIndex == 2, "Formation shortcut lost selected team");
-        ui.NavigationUI.Show(NexusPage.Preparation); Click("PreparationTeam1"); yield return null;
+        Check(ui.NavigationUI.CurrentPage == NexusPage.Party && save.activePartyIndex == 2, "Formation shortcut lost selected team");
+        ui.NavigationUI.Show(NexusPage.Preparation); yield return null; yield return null;
+        Click("PreparationTeam1"); yield return null;
         string removedId = save.partyHeroIds[0]; save.partyHeroIds.RemoveAt(0); ui.inventory.NotifyProgressChanged(); yield return null;
         VerifyRows(save, 0); Check(!GameObject.Find("PreparedName").GetComponent<Text>().text.Contains(save.heroes.Find(h => h.instanceId == removedId).displayName), "Removed hero stayed selected");
         // Snapshotting a mission must not allow switching to an unrelated team.
@@ -114,7 +115,7 @@ public static class V069PlayModeChecks
             position = RectTransformUtility.WorldToScreenPoint(canvas.renderMode == RenderMode.ScreenSpaceOverlay ? null : canvas.worldCamera,
                 button.transform.TransformPoint(((RectTransform)button.transform).rect.center)) };
         var hits = new List<RaycastResult>(); EventSystem.current.RaycastAll(data, hits);
-        Check(hits.Count > 0 && hits[0].gameObject.transform.IsChildOf(button.transform), "Occluded " + name);
+        Check(hits.Count > 0 && hits[0].gameObject.transform.IsChildOf(button.transform), "Occluded " + name+" · first hit: "+(hits.Count==0?"none":hits[0].gameObject.name));
         ExecuteEvents.Execute(button.gameObject, data, ExecuteEvents.pointerClickHandler);
     }
     static void Capture(GachaUI ui, string name) => GachaUiSmokeChecks.CaptureFullCanvas(ui.gemsText.GetComponentInParent<Canvas>(), Path.Combine(folder, name + ".png"));

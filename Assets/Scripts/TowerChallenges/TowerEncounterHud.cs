@@ -6,29 +6,34 @@ using UnityEngine.EventSystems;
 /// Pure presentation. All gestures become replayable logical commands.
 public sealed class TowerEncounterHud : MonoBehaviour
 {
+    static TowerEncounterHud active;
+    public static bool PatternVisible => active!=null && active.ritual!=null && active.ritual.activeInHierarchy;
     ExpeditionController owner;
     GameObject root, ritual;
     RectTransform grid;
-    Text heading, cause, points, patternText;
+    Text heading, cause, points, patternText, deploymentConditions;
     Button second, third, blessing;
     Font font;
     float nextRefresh;
     public void Initialize(ExpeditionController controller, Canvas canvas, Font uiFont)
     {
-        owner = controller; font = uiFont;
+        owner = controller; font = uiFont;active=this;
         var safe = new GameObject("Tower20SafeArea", typeof(RectTransform), typeof(SafeAreaInset));
         safe.layer = canvas.gameObject.layer; safe.transform.SetParent(canvas.transform, false);
+        safe.AddComponent<SummonUiScope>();
         root = Panel("Tower20Commands", safe.transform, .025f, .655f, .76f, .865f);
         var commandRect = (RectTransform)root.transform;
         commandRect.anchorMin = new Vector2(.025f, .865f); commandRect.anchorMax = new Vector2(.76f, .865f);
-        commandRect.offsetMin = new Vector2(0, -224); commandRect.offsetMax = Vector2.zero;
-        heading = Label(root.transform, "GuardianName", .04f, .74f, .96f, .98f, 22);
-        cause = Label(root.transform, "ImmunityCause", .04f, .47f, .96f, .73f, 17);
-        points = Label(root.transform, "SealProgress", .04f, .29f, .96f, .46f, 17);
-        second = Button(root.transform, "DeploySecondTeam", .02f, .03f, .34f, .27f, () => owner.DeployTeam(1));
-        third = Button(root.transform, "DeployThirdTeam", .35f, .03f, .66f, .27f, () => owner.DeployTeam(2));
-        blessing = Button(root.transform, "DivinePattern", .67f, .03f, .98f, .27f, () => ritual.SetActive(true));
+        commandRect.offsetMin = new Vector2(0, -290); commandRect.offsetMax = Vector2.zero;
+        heading = Label(root.transform, "GuardianName", .04f, .79f, .96f, .98f, 22);
+        cause = Label(root.transform, "ImmunityCause", .04f, .61f, .96f, .79f, 17);
+        points = Label(root.transform, "SealProgress", .04f, .49f, .96f, .61f, 17);
+        deploymentConditions = Label(root.transform, "DeploymentConditions", .04f, .21f, .96f, .49f, 17);
+        second = Button(root.transform, "DeploySecondTeam", .02f, .02f, .34f, .20f, () => owner.DeployTeam(1));
+        third = Button(root.transform, "DeployThirdTeam", .35f, .02f, .66f, .20f, () => owner.DeployTeam(2));
+        blessing = Button(root.transform, "DivinePattern", .67f, .02f, .98f, .20f, () => UiPopupLayer.Show(ritual));
         ritual = Panel("DivinePatternModal", safe.transform, .21f, .22f, .70f, .76f);
+        UiPopupLayer.Install(ritual);
         patternText = Label(ritual.transform, "PatternInstructions", .05f, .81f, .95f, .98f, 20);
         var gridObject = new GameObject("BlessingGestureGrid", typeof(RectTransform), typeof(Image), typeof(BlessingGestureGrid));
         gridObject.layer = root.layer; gridObject.transform.SetParent(ritual.transform, false);
@@ -44,7 +49,7 @@ public sealed class TowerEncounterHud : MonoBehaviour
             label.text = (index + 1).ToString(); label.alignment = TextAnchor.MiddleCenter;
             label.color = new Color(.64f, .91f, 1); label.raycastTarget = false;
         }
-        Label(ritual.transform, "PatternHelp", .05f, .11f, .95f, .23f, 16).text = GameText.Get("tower58.patternHelp");
+        Label(ritual.transform, "PatternHelp", .05f, .11f, .95f, .23f, 16).text = TowerMissionView.T("patternTap");
         var close = Button(ritual.transform, "CloseDivinePattern", .28f, .015f, .72f, .105f, () => ritual.SetActive(false));
         var closeRect = (RectTransform)close.transform;
         closeRect.anchorMin = new Vector2(.28f, 0); closeRect.anchorMax = new Vector2(.72f, 0);
@@ -61,6 +66,7 @@ public sealed class TowerEncounterHud : MonoBehaviour
         if (Time.unscaledTime < nextRefresh) return;
         nextRefresh = Time.unscaledTime + .15f;
         var boss = run.enemies.Find(e => e.id == run.encounter.bossId);
+        if (boss == null) { root.SetActive(false); ritual.SetActive(false); return; }
         heading.text = GameText.Get("tower58.hud", GameText.Arg("name", boss.name), GameText.Arg("phase", run.encounter.phase),
             GameText.Arg("hp", boss.hp), GameText.Arg("max", boss.maxHp));
         cause.text = TowerChallengeRules.ImmunityCause(run, boss.id);
@@ -68,8 +74,9 @@ public sealed class TowerEncounterHud : MonoBehaviour
         cause.color = TowerChallengeRules.ImmunityCause(run, boss.id).Length > 0 ? new Color(1, .73f, .36f) : new Color(.5f, 1, .73f);
         points.text = GameText.Get("tower58.points", GameText.Arg("left", (int)TowerChallengeRules.Point(run, "immunity").progress),
             GameText.Arg("right", (int)TowerChallengeRules.Point(run, "ward").progress), GameText.Arg("divine", (int)TowerChallengeRules.Point(run, "divine").progress));
-        second.GetComponentInChildren<Text>().text = TowerChallengeRules.DeploymentText(run, 1);
-        third.GetComponentInChildren<Text>().text = TowerChallengeRules.DeploymentText(run, 2);
+        deploymentConditions.text = TowerDeploymentPresentation.Description(run, 1)+"\n"+TowerDeploymentPresentation.Description(run, 2);
+        second.GetComponentInChildren<Text>().text = TowerMissionView.T(TowerChallengeRules.CanDeploy(run,1)?"deployNow":"awaitGroup",GameText.Arg("team",2));
+        third.GetComponentInChildren<Text>().text = TowerMissionView.T(TowerChallengeRules.CanDeploy(run,2)?"deployNow":"awaitGroup",GameText.Arg("team",3));
         second.interactable = !owner.IsReplayPlayback && TowerChallengeRules.CanDeploy(run, 1);
         third.interactable = !owner.IsReplayPlayback && TowerChallengeRules.CanDeploy(run, 2);
         blessing.interactable = !owner.IsReplayPlayback && TowerChallengeRules.BlessingAvailable(run);
@@ -111,7 +118,7 @@ public sealed class TowerEncounterHud : MonoBehaviour
     }
     static void Stretch(RectTransform rect, float x0, float y0, float x1, float y1)
     { rect.anchorMin = new Vector2(x0, y0); rect.anchorMax = new Vector2(x1, y1); rect.offsetMin = rect.offsetMax = Vector2.zero; }
-    void OnDestroy() { if (root != null) Destroy(root.transform.parent.gameObject); }
+    void OnDestroy() { if(active==this)active=null;if (root != null) Destroy(root.transform.parent.gameObject); }
 }
 
 public sealed class BlessingGestureGrid : MonoBehaviour, IPointerDownHandler, IBeginDragHandler, IDragHandler, IEndDragHandler

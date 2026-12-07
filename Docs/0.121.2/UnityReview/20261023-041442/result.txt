@@ -1,0 +1,6 @@
+FAIL 82994
+System.InvalidOperationException: Isolated validation session required.
+  at GameSaveService.OpenIsolatedValidationStore () [0x00019] in C:\Users\Usuario\Documents\Projetos\Unity\Infinite Gacha\InfiniteGacha\Assets\Scripts\GameSaveService.cs:212 
+  at V1212HeroPlayModeChecks.ArenaReview (ModularCharacterDefinition kit, System.String folder) [0x00000] in C:\Users\Usuario\Documents\Projetos\Unity\Infinite Gacha\InfiniteGacha\Assets\Editor\V1212HeroPlayModeChecks.Factory.cs:57 
+  at V1212HeroPlayModeChecks.ActualFactoryReview (ModularCharacterDefinition kit, UnityEngine.Camera camera, UnityEngine.RenderTexture target, UnityEngine.Texture2D pixels, System.String folder) [0x004a1] in C:\Users\Usuario\Documents\Projetos\Unity\Infinite Gacha\InfiniteGacha\Assets\Editor\V1212HeroPlayModeChecks.Factory.cs:52 
+  at V1212HeroPlayModeChecks+<Run>d__16.MoveNext () [0x00e37] in C:\Users\Usuario\Documents\Projetos\Unity\Infinite Gacha\InfiniteGacha\Assets\Editor\V1212HeroPlayModeChecks.cs:111 

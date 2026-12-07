@@ -1,6 +1,0 @@
-PASS 35
-Seed: 810
-Floors: 1-4
-Mortality rules: 1
-Simulation ticks: 1415
-No graphics, fake rewards, forced victories or fake skills.

@@ -1,4 +1,0 @@
-[Build v0.79.0] Succeeded • 0 erro(s) • 0 aviso(s) • 307118991 bytes
-Builds/InfiniteGacha-v0.79.0-Windows/InfiniteGacha.exe
-HostChecks/20261004-215343-InfiniteGachaBuild-BuildWindowsBatch/unity.log:6851
-Exit 0; 88.52 seconds measured by guarded runner; renderer enabled.

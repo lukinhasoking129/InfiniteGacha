@@ -80,21 +80,36 @@ public static class HeroDeploymentRules
         {
             if (preset == null || !preset.outOfControl) continue;
             if (preset.outOfControlHeroIds == null) preset.outOfControlHeroIds = new List<string>();
-            bool synthesized = false;
-            bool demandMet = false;
-            foreach (string id in preset.outOfControlHeroIds)
-            {
-                HeroInstance hero = save.heroes.Find(value => value != null && value.instanceId == id);
-                if (hero == null) { synthesized = true; break; }
-                if (!hero.deploymentRefusalActive || DemandSatisfied(save, hero)) demandMet = true;
-            }
-            if (!synthesized && !demandMet) continue;
+            ControlRelease release = TeamControlRelease(save, preset);
+            if (release == ControlRelease.None) continue;
             preset.outOfControl = false;
-            preset.outOfControlReason = synthesized ?
+            preset.outOfControlReason = release == ControlRelease.MissingMember ?
                 "A Síntese rompeu o bloco rebelde; a equipe precisa reconstruir sua confiança." :
                 "Uma exigência foi atendida; a equipe voltou a aceitar negociações.";
             preset.outOfControlHeroIds.Clear();
         }
+    }
+
+    enum ControlRelease { None, MissingMember, DemandMet }
+    static ControlRelease TeamControlRelease(GameSaveData save, PartyPresetState preset)
+    {
+        if (save?.heroes == null || preset?.outOfControlHeroIds == null) return ControlRelease.None;
+        bool demandMet = false;
+        foreach (string id in preset.outOfControlHeroIds)
+        {
+            HeroInstance hero = save.heroes.Find(value => value != null && value.instanceId == id);
+            if (hero == null) return ControlRelease.MissingMember;
+            if (!hero.deploymentRefusalActive || DemandSatisfied(save, hero)) demandMet = true;
+        }
+        return demandMet ? ControlRelease.DemandMet : ControlRelease.None;
+    }
+
+    /// Same eligibility as the command, without clearing persisted consent or team state.
+    public static bool IsTeamLockedReadOnly(GameSaveData save, int teamIndex)
+    {
+        if (DungeonActivityRules.TeamReserved(save, teamIndex)) return true;
+        PartyPresetState preset = Preset(save, teamIndex);
+        return preset != null && preset.outOfControl && TeamControlRelease(save, preset) == ControlRelease.None;
     }
 
     public static bool IsTeamLocked(GameSaveData save, int teamIndex, out string reason)

@@ -1,2 +1,0 @@
-PASS 149
-Selection, repeat, skip, details, UI lifecycle and immutable presentation

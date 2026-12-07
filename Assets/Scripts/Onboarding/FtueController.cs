@@ -166,6 +166,8 @@ public sealed partial class FtueController : MonoBehaviour
     void ClearHighlight() { if (highlight != null) Destroy(highlight); highlight = null; }
     void Highlight(string id)
     {
+        // Legacy lesson ID remains valid; the dedicated editor owns composition now.
+        if (id == "TabParty" && owner.NavigationUI.CurrentPage == NexusPage.Party) id = "ChooseHeroes";
         if (string.IsNullOrEmpty(id)) { ClearHighlight(); return; }
         if (highlight != null && highlight.gameObject.activeInHierarchy && highlight.name == id) return;
         ClearHighlight();

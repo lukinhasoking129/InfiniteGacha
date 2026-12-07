@@ -4,9 +4,8 @@ using System;
 using System.Collections.Generic;
 using System.Text;
 
-/// HeroPreviewPanel - mostra versão grande do herói (RenderTexture via PreviewRenderer),
-/// além do nome, raridade, ícone, level e outros status.
-/// Esta versão inclui logs de debug para ajudar a identificar se os dados chegam corretamente.
+/// Shared hero sheet with preserved scene/API bindings. HeroDetailsView owns
+/// the presentation; the current 3D model is allocated only on explicit request.
 public partial class HeroPreviewPanel : MonoBehaviour
 {
     public static HeroPreviewPanel Instance { get; private set; }
@@ -44,11 +43,7 @@ public partial class HeroPreviewPanel : MonoBehaviour
 
     public void ShowReadOnly(HeroInstance hero)
     {
-        // Legacy stats/description builders normalize identity. Consultation
-        // receives a clone, never the campaign participant being reviewed.
-        Show(SynthesisProjection.Copy(hero));
-        readOnlyDetails = true;
-        RefreshEquipmentActions();
+        OpenModernDetails(hero, true);
     }
 
     void Awake()
@@ -72,7 +67,7 @@ public partial class HeroPreviewPanel : MonoBehaviour
             panelRoot = CreateDedicatedModalRoot();
         }
 
-        ConfigureModalLayout();
+        ConfigureModernDetails();
 
         // garante que comece desativado
         if (panelRoot != null) panelRoot.SetActive(false);
@@ -146,98 +141,10 @@ public partial class HeroPreviewPanel : MonoBehaviour
 
     void Update()
     {
-        if (panelRoot != null && panelRoot.activeSelf && Input.GetKeyDown(KeyCode.Escape))
-            Hide();
+        if (Input.GetKeyDown(KeyCode.Escape)) HandleDetailsBack();
     }
 
-    public void Show(HeroInstance data)
-    {
-        readOnlyDetails = false;
-        if (data == null)
-        {
-            Debug.LogWarning("HeroPreviewPanel.Show: data is null");
-            return;
-        }
-
-        currentData = data;
-        summonDetails = false;
-        RefreshEquipmentActions();
-
-        if (panelRoot == null)
-        {
-            Debug.LogError("HeroPreviewPanel.Show: panelRoot é null — não é possível abrir o painel.");
-            return;
-        }
-
-        Debug.Log($"HeroPreviewPanel.Show: abrindo painel para '{data.displayName}' (id='{data.instanceId}')");
-        UiPopupLayer.Show(panelRoot);
-        HeroFeatsPanel.Hide(panelRoot.transform);
-
-        Color accent = RarityToColor(data.starGrade);
-        if (rarityAccent != null) rarityAccent.color = accent;
-        if (previewOutline != null) previewOutline.effectColor = new Color(accent.r, accent.g, accent.b, 0.9f);
-
-        // Nome
-        if (nameText != null)
-        {
-            nameText.text = string.IsNullOrEmpty(data.displayName) ? "(sem nome)" : data.displayName;
-            nameText.color = accent;
-        }
-
-        // Raridade (texto + cor)
-        if (rarityText != null && rarityText != statsText)
-        {
-            rarityText.text = data.Stars;
-            rarityText.color = RarityToColor(data.starGrade);
-        }
-
-        // Ícone
-        if (iconImage != null)
-        {
-            if (data.definition != null && data.definition.sprite != null) { iconImage.sprite = data.definition.sprite; iconImage.color = Color.white; }
-            else { iconImage.sprite = null; iconImage.color = new Color(1,1,1,0); }
-        }
-
-        // Stats
-        if (statsText != null)
-        {
-            statsText.text = BuildStatsText(data);
-            Canvas.ForceUpdateCanvases();
-            LayoutRebuilder.ForceRebuildLayoutImmediate(statsText.rectTransform);
-            if (statsScroll != null) statsScroll.verticalNormalizedPosition = 1f;
-        }
-        else
-            Debug.LogWarning("HeroPreviewPanel.Show: statsText não atribuído no Inspector — não será mostrado o texto de status.");
-
-        // Descrição
-        if (descriptionText != null)
-            descriptionText.text = BuildDescriptionText(data);
-
-        // preview grande via PreviewRenderer
-        if (previewHandle != null)
-        {
-            PreviewRenderer.Instance?.ReleasePreview(previewHandle);
-            previewHandle = null;
-        }
-
-        if (PreviewRenderer.Instance != null && bigPreviewRaw != null)
-        {
-            previewHandle = PreviewRenderer.Instance.CreateHeroPreview(
-                data,
-                bigPreviewRaw,
-                previewSize,
-                modelPreviewScale,
-                new Color(0.018f, 0.026f, 0.045f, 1f));
-        }
-        else if (bigPreviewRaw != null)
-        {
-            bigPreviewRaw.texture = null;
-            bigPreviewRaw.color = new Color(1,1,1,0.2f);
-        }
-
-        // debug: imprime todos os campos relevantes no Console para inspecionar valores
-        Debug.Log(BuildDebugLog(data));
-    }
+    public void Show(HeroInstance data) => OpenModernDetails(data, false);
 
     public void Hide()
     {
@@ -490,8 +397,7 @@ public partial class HeroPreviewPanel : MonoBehaviour
         }
         sb.AppendLine();
         sb.AppendLine("<color=#8D9BB3><b>PERFIL</b></color>");
-        sb.AppendLine(ModularCharacterFactory.Supports(data.race,data.weapon,data.offHandWeapon) && ModularCharacterFactory.Definition != null
-            ? CharacterVisualProfile.Create(data.visualSeed,data.gender,data.role,data.starGrade).Describe(data.armor) : data.appearance);
+        sb.AppendLine(ModularHeroAppearance.Describe(data));
         sb.AppendLine($"{ComposedIdentityRules.Prose(data,"background")}.");
         sb.AppendLine($"Objetivo: {ComposedIdentityRules.Prose(data,"goal")}.");
         sb.AppendLine($"Hábito: {ComposedIdentityRules.Prose(data,"habit")}.");
@@ -642,6 +548,13 @@ public partial class HeroPreviewPanel : MonoBehaviour
     void OnDestroy()
     {
         if (panelRoot != null) HeroFeatsPanel.Hide(panelRoot.transform);
+        if (detailsView != null)
+        {
+            detailsView.ReleaseModel();
+            // The modern modal may be a sibling of this controller. It must
+            // not outlive its owner or retain listeners/cameras after teardown.
+            if (panelRoot != null) Destroy(panelRoot);
+        }
         if (previewHandle != null)
         {
             PreviewRenderer.Instance?.ReleasePreview(previewHandle);

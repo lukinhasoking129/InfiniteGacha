@@ -1,0 +1,1 @@
+[pendente] Existing previous fixture missing; do not restore/recreate.

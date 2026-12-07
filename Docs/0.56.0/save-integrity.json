@@ -1,9 +1,0 @@
-{
-  "validation": "SHA256 before/after task; originals never used as a write destination",
-  "primaryUnchanged": true,
-  "backupUnchanged": true,
-  "primarySha256": "6755A0D547ECFDBC5CD74F896278951401E5F28E4F3F3F495225C292DAC40E39",
-  "backupSha256": "9A47E07F26E40AE629FAF29F2235331F584CA70393C7764A0DFB35CE6DECD804",
-  "saveFormat": 41,
-  "migrationTest": "read-only original copied into nonce sandbox; independently upgraded full JSON matched; save/reload and pity preserved"
-}

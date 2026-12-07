@@ -2,7 +2,7 @@
 Max active LOD0 triangles: 12236
 Max LOD0 renderers: 11
 Max GameObjects including inactive modules: 189
-50 generate+inspect+destroy ms: 811,7
-Memory delta (editor, not peak GPU): 1524197
+50 generate+inspect+destroy ms: 974,2
+Memory delta (editor, not peak GPU): 1903907
 GPU: Intel(R) UHD Graphics
 CPU: Intel(R) Core(TM) i5-10310U CPU @ 1.70GHz

@@ -16,12 +16,13 @@ public static partial class V080PlayModeChecks
         for (int i = 0; i < 7; i++)
         {
             seen.Add(hero.squadDuty); Click("PreparationDuty", i % 2 == 0 ? 0 : -1); yield return null;
+            Click("TeamChoice" + (((int)initial + i + 1) % 7)); yield return null;
             Check(hero.squadDuty == (HeroSquadDuty)(((int)initial + i + 1) % 7), "Duty button failed");
-            Check(Named("SelectPreparationMember1").GetComponentsInChildren<Text>().Single(t => t.name == "Duty").text.Contains(GameText.Get("roster68.duty." + hero.squadDuty)), "Duty label stale");
+            Check(Named("PreparationHero_" + hero.instanceId).GetComponentsInChildren<Text>().Single(t => t.name == "Duty").text.Contains(GameText.Get("roster68.duty." + hero.squadDuty)), "Duty label stale");
         }
         Check(seen.Count == 7 && hero.squadDuty == initial && save.randomState == rng, "Seven duties/RNG regression");
-        Click("PreparationDuty"); yield return null; Capture(ui, "Preparacao-funcao-manual");
-        Click("NextHero", -1); yield return null; Capture(ui, "Preparacao-escolher-lider");
+        Click("PreparationDuty"); yield return null; Click("TeamChoice" + (((int)initial + 1) % 7)); yield return null; Capture(ui, "Preparacao-funcao-manual");
+        Click("PreparationHero_" + other.instanceId, -1); yield return null; Capture(ui, "Preparacao-escolher-lider");
         Click("PreparationMakeLeader", 0); yield return null;
         Check(ui.Party.MemberAt(0).instanceId == other.instanceId && save.partyHeroIds[0] == other.instanceId, "Leader change did not persist");
         Check(!Named("PreparationMakeLeader").interactable && GameObject.Find("PreparedName").GetComponent<Text>().text.Contains(other.displayName), "Leader button/selection state incorrect");
@@ -34,6 +35,7 @@ public static partial class V080PlayModeChecks
         Click("PreparationTeam2"); yield return null;
         Check(save.activePartyIndex == 1 && ui.Party.MemberAt(0).instanceId != other.instanceId, "Team switch stale");
         var second = ui.Party.MemberAt(0); var duty = second.squadDuty; Click("PreparationDuty"); yield return null;
+        Click("TeamChoice" + (((int)duty + 1) % 7)); yield return null;
         Check(second.squadDuty != duty && hero.squadDuty == (HeroSquadDuty)(((int)initial + 1) % 7), "Duty altered wrong team");
         Click("PreparationTeam3"); yield return null;
         Check(!Named("PreparationDuty").interactable && !Named("PreparationMakeLeader").interactable && !Named("PreparationLeaderSuggestion").interactable, "Empty team controls allowed");

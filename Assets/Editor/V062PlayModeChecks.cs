@@ -75,14 +75,13 @@ public static class V062PlayModeChecks
         Check(preview != null, "Hero detail modal missing");
         preview.Show(hero);
         yield return new WaitForSecondsRealtime(.2f);
-        Click(preview.panelRoot.transform.Find("OpenFeats").GetComponent<Button>());
+        preview.DetailsView.SelectSection(HeroDetailsSection.Records);
         yield return null;
-        Transform root = preview.panelRoot.transform.Find("HeroFeatsPanel");
+        Transform root = preview.DetailsView.CurrentScroll.content.Find("HeroFeatsPanel");
         Check(root != null && root.gameObject.activeSelf, "Feats tab did not open");
-        Check(!preview.panelRoot.transform.Find("OpenFeats").gameObject.activeSelf &&
-            !preview.panelRoot.transform.Find("RarityAccent").gameObject.activeSelf,
-            "Underlying hero detail controls remain visible above the feats tab");
-        Transform entries = root.Find("Viewport/Entries");
+        Check(preview.DetailsView.Section == HeroDetailsSection.Records && preview.Visible,
+            "Records section lost shared sheet context");
+        Transform entries = root;
         Check(entries != null && entries.childCount >= 30, "Catalog not visible in hero tab");
         Check(entries.Find("Feat_goblin_hunter/Equip") == null, "Obsolete equip action remains");
         Check(entries.Find("Feat_goblin_hunter/Status").GetComponent<Text>().text == "ATIVO PERMANENTEMENTE",
@@ -97,9 +96,9 @@ public static class V062PlayModeChecks
             Capture("HeroFeats-" + (GameInput.TouchMode ? "TouchSim" : "PC"), resolution.x, resolution.y, root);
             yield return null;
         }
-        Click(root.Find("Heading/Close").GetComponent<Button>());
-        Check(!root.gameObject.activeSelf, "Back button did not close feats tab");
-        Check(preview.panelRoot.transform.Find("OpenFeats").gameObject.activeSelf,
+        preview.DetailsView.SelectSection(HeroDetailsSection.Overview);
+        Check(!root.gameObject.activeInHierarchy, "Changing section did not hide feats tab");
+        Check(preview.Visible && preview.DetailsView.Section == HeroDetailsSection.Overview,
             "Hero detail controls did not return after closing feats");
         HeroSkillNoticeView notice = ui.GetComponent<HeroSkillNoticeView>();
         Check(notice != null, "Skill awakening notice presenter missing");

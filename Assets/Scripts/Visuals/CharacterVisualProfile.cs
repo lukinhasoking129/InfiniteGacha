@@ -5,10 +5,13 @@ public struct CharacterVisualProfile
 {
     public int seed, hair, outfit, skinIndex, hairIndex, eyeIndex, face, bodyShape;
     public int top, bottom, boots;
+    // Explicit presentation selection, never generated/persisted by campaign RNG.
+    public string bodyVariantId;
+    public ModularAppearancePreset appearancePreset;
     public bool female;
     public float height, width;
     public Color skin, hairColor, cloth, eyes;
-    public string Signature => female + ":" + hair + ":" + outfit + ":" + skinIndex + ":" + hairIndex + ":" + eyeIndex + ":" + face + ":" + bodyShape + ":" + top + ":" + bottom + ":" + boots + ":" + height.ToString("F3",System.Globalization.CultureInfo.InvariantCulture) + ":" + width.ToString("F3",System.Globalization.CultureInfo.InvariantCulture);
+    public string Signature => female + ":" + hair + ":" + outfit + ":" + skinIndex + ":" + hairIndex + ":" + eyeIndex + ":" + face + ":" + bodyShape + ":" + top + ":" + bottom + ":" + boots + ":" + height.ToString("F3",System.Globalization.CultureInfo.InvariantCulture) + ":" + width.ToString("F3",System.Globalization.CultureInfo.InvariantCulture) + (string.IsNullOrEmpty(bodyVariantId)?"":":body="+bodyVariantId);
     public static CharacterVisualProfile Create(int seed, HeroGender gender, HeroRole role, int stars)
     {
         var p = new CharacterVisualProfile { seed = seed, female = gender == HeroGender.Feminino };
@@ -39,9 +42,23 @@ public struct CharacterVisualProfile
         string[] faces={"oval","estreito","quadrado","de maçãs largas","anguloso","arredondado"};
         string[] builds={"equilibrado","esguio","musculoso"};
         string shell=ModularCharacterView.ArmorSlot(armor);
-        string torso=shell=="ArmorLight"?"proteção leve de couro sobre camisa":shell=="ArmorMedium"?"proteção média de lâminas metálicas e couro":shell=="ArmorHeavy"?"armadura pesada de placas":TopNames[Mathf.Clamp(top,0,11)];
+        string torso=shell=="ArmorLight"?"proteção leve de couro sobre camisa":shell=="ArmorMedium"?"proteção média de lâminas metálicas e couro":shell=="ArmorHeavy"?"armadura pesada de placas":top>=0&&top<TopNames.Length?TopNames[top]:"traje adicional "+top;
         bool fittedLegs=shell=="ArmorMedium"||shell=="ArmorHeavy";
-        return "Pele "+skins[skinIndex]+", cabelo "+hairs[hairIndex]+" "+styles[hair]+", olhos "+eyeNames[eyeIndex]+". Rosto "+faces[face]+"; porte "+builds[bodyShape]+"; "+torso+", "+BottomNames[fittedLegs?0:Mathf.Clamp(bottom,0,5)]+" e "+BootNames[fittedLegs?0:Mathf.Clamp(boots,0,2)]+".";
+        string hairStyle=hair>=0&&hair<styles.Length?styles[hair]:"em estilo adicional "+hair;
+        string faceStyle=face>=0&&face<faces.Length?faces[face]:"adicional "+face;
+        string lower=fittedLegs?BottomNames[0]:bottom>=0&&bottom<BottomNames.Length?BottomNames[bottom]:"inferior adicional "+bottom;
+        string footwear=fittedLegs?BootNames[0]:boots>=0&&boots<BootNames.Length?BootNames[boots]:"botas adicionais "+boots;
+        var authored=appearancePreset;
+        if(authored!=null){
+            if(hair==authored.hair)hairStyle=authored.hairName;
+            if(face==authored.faceEven)faceStyle=authored.faceEvenName;
+            if(face==authored.faceOdd)faceStyle=authored.faceOddName;
+            if(shell==null&&top==authored.top)torso=authored.topName;
+            if(shell=="ArmorLight")torso=authored.armorLightName;
+            if(!fittedLegs&&bottom==authored.bottom)lower=authored.bottomName;
+            if(!fittedLegs&&boots==authored.boots)footwear=authored.bootsName;
+        }
+        return "Pele "+skins[skinIndex]+", cabelo "+hairs[hairIndex]+" "+hairStyle+", olhos "+eyeNames[eyeIndex]+". Rosto "+faceStyle+"; porte "+builds[bodyShape]+"; "+torso+", "+lower+" e "+footwear+".";
     }
     public static readonly string[] TopNames={"camisa e colete","túnica partida","sobreveste civil","avental de linho","avental de couro","gola de viajante","gibão de batedor","túnica com manto","sobreveste militar","gibão com capuz recolhido","casaco de expedição","sobreveste com manto"};
     public static readonly string[] BottomNames={"calças ajustadas","calças com cintas","calças com joelheiras","calções amplos","calções com cintas","calças reforçadas"};

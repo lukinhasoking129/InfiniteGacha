@@ -1,0 +1,37 @@
+Mono path[0] = 'C:/Users/Usuario/Documents/Projetos/Unity/Infinite Gacha/InfiniteGacha/Builds/InfiniteGacha-v0.56.0-Windows/InfiniteGacha_Data/Managed'
+Mono config path = 'C:/Users/Usuario/Documents/Projetos/Unity/Infinite Gacha/InfiniteGacha/Builds/InfiniteGacha-v0.56.0-Windows/MonoBleedingEdge/etc'
+Input System module state changed to: Initialized.
+[PhysX] Initialized MultithreadedTaskDispatcher with 8 workers.
+Initialize engine version: 2022.3.62f3 (96770f904ca7)
+[Subsystems] Discovering subsystems at path C:/Users/Usuario/Documents/Projetos/Unity/Infinite Gacha/InfiniteGacha/Builds/InfiniteGacha-v0.56.0-Windows/InfiniteGacha_Data/UnitySubsystems
+GfxDevice: creating device client; threaded=1; jobified=1
+Direct3D:
+    Version:  Direct3D 11.0 [level 11.1]
+    Renderer: Intel(R) UHD Graphics (ID=0x9b41)
+    Vendor:   Intel
+    VRAM:     12086 MB
+    Driver:   31.0.101.2127
+Begin MonoManager ReloadAssembly
+- Loaded All Assemblies, in  2.124 seconds
+- Finished resetting the current domain, in  0.002 seconds
+<RI> Initializing input.
+<RI> Input initialized.
+<RI> Initialized touch support.
+[PhysX] Initialized MultithreadedTaskDispatcher with 8 workers.
+UnloadTime: 1.101500 ms
+PreviewRenderer: liberado preview, remaining handles: 0
+PreviewRenderer: liberado preview, remaining handles: 1
+PreviewRenderer: liberado preview, remaining handles: 1
+PreviewRenderer: liberado preview, remaining handles: 1
+PreviewRenderer: liberado preview, remaining handles: 1
+PreviewRenderer: liberado preview, remaining handles: 1
+PreviewRenderer: liberado preview, remaining handles: 1
+PreviewRenderer: liberado preview, remaining handles: 1
+PreviewRenderer: liberado preview, remaining handles: 1
+PreviewRenderer: liberado preview, remaining handles: 0
+PreviewRenderer: liberado preview, remaining handles: 0
+PreviewRenderer: liberado preview, remaining handles: 0
+PreviewRenderer: liberado preview, remaining handles: 0
+PreviewRenderer: liberado preview, remaining handles: 0
+PreviewRenderer: liberado preview, remaining handles: 0
+PreviewRenderer: liberado preview, remaining handles: 0

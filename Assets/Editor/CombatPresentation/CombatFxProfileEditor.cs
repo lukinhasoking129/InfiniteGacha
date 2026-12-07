@@ -34,6 +34,7 @@ public sealed class CombatFxProfileEditor : IPreprocessBuildWithReport
             p.pcSpawnPerFrame<1 || p.pcSpawnPerFrame>p.pcParticles || p.mobileSpawnPerFrame<1 || p.mobileSpawnPerFrame>p.mobileParticles ||
             p.pcNumbers<1 || p.pcNumbers>128 || p.mobileNumbers<1 || p.mobileNumbers>p.pcNumbers ||
             p.queueCapacity<16 || p.queueCapacity>1024 || p.numberSeconds<=0 || p.numberSeconds>3 || p.dramaCooldown<2 || p.hitStopCooldown<.075f ||
+            p.pcImpactBursts<1 || p.pcImpactBursts>24 || p.mobileImpactBursts<1 || p.mobileImpactBursts>p.pcImpactBursts || p.impactStopCooldown<.5f ||
             p.normalShake<0 || p.normalShake>.2f || p.criticalShake<0 || p.criticalShake>.3f ||
             p.bladeStop<0 || p.bladeStop>.075f || p.heavyStop<0 || p.heavyStop>.075f || p.rangedStop<0 || p.rangedStop>.075f ||
             p.nearDistance<=0 || p.farDistance<=p.nearDistance)
@@ -41,7 +42,7 @@ public sealed class CombatFxProfileEditor : IPreprocessBuildWithReport
     }
     static bool Finite(CombatFxProfile p)
     {
-        foreach(float value in new[]{p.numberSeconds,p.dramaCooldown,p.hitStopCooldown,p.bladeStop,p.heavyStop,p.rangedStop,p.normalShake,p.criticalShake,p.nearDistance,p.farDistance})
+        foreach(float value in new[]{p.impactStopCooldown,p.numberSeconds,p.dramaCooldown,p.hitStopCooldown,p.bladeStop,p.heavyStop,p.rangedStop,p.normalShake,p.criticalShake,p.nearDistance,p.farDistance})
             if(float.IsNaN(value) || float.IsInfinity(value))return false;
         return true;
     }

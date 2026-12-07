@@ -1,2 +1,0 @@
-PASS 8718
-Unity captures, real UI raycasts, pointerId touch. Mobile device certification not performed.

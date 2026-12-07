@@ -1,0 +1,1 @@
+PASS local working derived assets updated from preserved r10 to r11; high-detail authoring versions preserved, budgeted for actual Meshy loadouts. New visual review required.

@@ -1,2 +1,0 @@
-PASS 73
-New mortality rules v1; campaign format 42; isolated save migration.

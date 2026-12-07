@@ -203,3 +203,36 @@ filtro e recusa sem mutação em V079DomainChecks. Futuras entradas Thrown
 compactas são verificadas no validador de build. Não trata de recuperar um
 projétil lançado nem modifica as regras de ataque; o CSV histórico não é
 reclassificado integralmente. Evidências e limites em `../0.79.0/`.
+
+## Adendo v0.98.0 — consulta e gestão de equipes
+
+Equipes possui acesso próprio sem depender da coleção; consultar outro grupo
+não o ativa. Preparar segue a equipe oficial e preserva a origem da atividade.
+Função manual, liderança/sugestão, renomeação, candidatos, avisos e comparação
+usam os serviços existentes. Remoção informa a liberação dos mesmos itens;
+nenhuma nova equipe, posição tática, sinergia ou fórmula foi adicionada.
+
+Consultas usam projeções; IsTeamLockedReadOnly compartilha o predicado oficial
+sem limpar recusas atendidas. Formato46 mantido e campo de preferências aditivo.
+Domínio401, fluxos62, robustez424 e matriz15.566 aprovados; regressão direcionada
+20/20,505-base/golden e FTUE novo PC/toque aprovados. A suíte histórica118 foi
+executada com116 aprovações naquela fonte: fixture V098 corrigida/retestada,
+Ajustes global preexistente permanece pendente. Não reclassifica o CSV histórico
+inteiro nem certifica performance/aparelhos. Fonte final, capturas, build e
+limites por evidência em `../0.98.0/CHECKLIST.md` e `../0.98.0/TESTES.md`.
+
+## Adendo v0.98.1 — revisão de apresentação, aceite parcial
+
+Retratos/vagas, equipamentos2×2, indicadores de condição, rodapé único,
+ações separadas e consulta comparativa foram integrados sem regras novas.
+Domínio425, fluxos62, robustez425 e contratos headless adicionais aprovados.
+Preview gráfico479;13 capturas da fonte anterior às correções das linhas.
+Matriz final interrompida pelo guarda de memória; não é aprovação visual
+integral. Build/performance/dispositivos permanecem separados. A rodada
+histórica headless é documentada em0.98.1/TESTES.md ao terminar; não
+reclassifica o CSV da auditoria ou métodos gráficos omitidos como aprovados.
+
+Resultado final parcial: histórica headless113 planejados/4 tentados/3
+aprovados/1 parada de segurança. Ajuste final da ordem das setas e teste de
+raycast pendentes de compilação/execução; aprovação anterior de callback não
+certifica o clique frontal. Detalhes e hashes em0.98.1/TESTES.md.

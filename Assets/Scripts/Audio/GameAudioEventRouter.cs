@@ -3,7 +3,7 @@ using System.Collections.Generic;
 using UnityEngine;
 
 /// The domain broadcasts facts; this adapter chooses presentation cues without affecting rules.
-public sealed class GameAudioEventRouter : MonoBehaviour
+public sealed partial class GameAudioEventRouter : MonoBehaviour
 {
     GachaUI owner;
     bool subscribed;
@@ -30,6 +30,7 @@ public sealed class GameAudioEventRouter : MonoBehaviour
     }
     void OnDisable()
     {
+        ClearPending();
         if (!subscribed) return; subscribed = false;
         GameEventBus.Unsubscribe<HeroHit>(Hit); GameEventBus.Unsubscribe<HeroDamaged>(Damaged);
         GameEventBus.Unsubscribe<HeroDied>(Died); GameEventBus.Unsubscribe<HeroNearDeath>(NearDeath);
@@ -56,21 +57,28 @@ public sealed class GameAudioEventRouter : MonoBehaviour
         foreach (CombatUnit unit in run.enemies) if (unit.id == id) return unit;
         return null;
     }
-    void Cue(string id, string actor = null)
+    void Cue(string id, string actor = null, GameAudioRole role = GameAudioRole.Auto,
+        float gain = 1, float pitch = 1, float duration = 0, float offset = 0)
     {
-        bool positional = actor != null && owner != null && owner.Expedition != null && owner.Expedition.ArenaOpen;
-        Vector3 position = positional ? owner.Expedition.AudioPosition(actor) : Vector3.zero;
-        GameEventBus.Publish(new AudioCueRequested(id, position, positional));
+        if (id == null) return;
+        Vector3 position = CuePosition(actor, out bool positional);
+        GameEventBus.Publish(new AudioCueRequested(id, position, positional, role, actor, gain, pitch, duration, offset));
+    }
+    Vector3 CuePosition(string actor, out bool positional)
+    {
+#if UNITY_EDITOR
+        if(owner==null&&validationArena!=null&&actor!=null)
+        { positional=true; return validationArena.AudioPosition(actor); }
+#endif
+        positional = actor != null && owner != null && owner.Expedition != null && owner.Expedition.ArenaOpen;
+        return positional ? owner.Expedition.AudioPosition(actor) : Vector3.zero;
     }
     void Reaction(string id, HeroReactionKind kind) { var unit = Unit(id); if (unit == null || !unit.enemy) GameEventBus.Publish(new HeroReactionRequested(id, kind)); }
     void Hit(HeroHit e)
     {
-        var attacker = Unit(e.attackerId); var victim = Unit(e.victimId);
-        Cue(GameAudioMappings.WeaponCue(attacker == null ? HeroWeapon.Sword : attacker.weapon), e.victimId);
-        if (victim != null) Cue(GameAudioMappings.MaterialCue(victim.armor), e.victimId);
-        if (attacker != null && !attacker.enemy) Reaction(e.attackerId, HeroReactionKind.Effort);
+        QueueHit(e);
     }
-    void Damaged(HeroDamaged e) { Cue("combat.damage", e.heroId); Reaction(e.heroId, HeroReactionKind.Pain); }
+    void Damaged(HeroDamaged e) { QueueDamage(e); }
     void Died(HeroDied e) { if (!announcedDeaths.Add(e.heroId)) return; Cue("combat.death", e.heroId); Reaction(e.heroId, HeroReactionKind.Death); }
     void NearDeath(HeroNearDeath e) { Cue("combat.near-death", e.heroId); Reaction(e.heroId, HeroReactionKind.Pain); }
     void Cast(SkillCast e)
@@ -80,9 +88,9 @@ public sealed class GameAudioEventRouter : MonoBehaviour
         Cue(GameAudioMappings.ElementCue(affinity), e.casterId);
     }
     void Awakened(SkillAwakened e) { Cue("skill.awakened", e.heroId); }
-    void Critical(CriticalHit e) { Cue("combat.critical", e.victimId); }
+    void Critical(CriticalHit e) { UpgradeCritical(e); }
     void Progress(ObjectiveProgress e) { if (e.progress >= 1) Cue("mission.progress"); }
-    void Entered(FloorEntered e) { announcedDeaths.Clear(); Cue("mission.enter"); }
+    void Entered(FloorEntered e) { ClearPending(); announcedDeaths.Clear(); Cue("mission.enter"); }
     void Cleared(FloorCleared e)
     {
         Cue("mission.victory"); GameEventBus.Publish(new MusicStateRequested(GameMusicState.Victory));

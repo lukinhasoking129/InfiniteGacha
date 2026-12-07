@@ -28,11 +28,21 @@ public static class GameQualityProfile
 
     static GameQualityTier Detect()
     {
-        int memory = SystemInfo.systemMemorySize;
-        int graphics = SystemInfo.graphicsMemorySize;
-        if (Application.isMobilePlatform)
+        return DetectCapabilities(SystemInfo.systemMemorySize,SystemInfo.graphicsMemorySize,Application.isMobilePlatform,SystemInfo.graphicsDeviceName);
+    }
+
+    public static GameQualityTier DetectCapabilities(int memory,int graphics,bool mobile,string device)
+    {
+        if (mobile)
             return memory > 0 && memory < 4096 || graphics > 0 && graphics < 1024 ?
                 GameQualityTier.Low : GameQualityTier.Medium;
+        string gpu = (device ?? "").ToLowerInvariant();
+        if(gpu.Contains("basic render") || gpu.Contains("llvmpipe"))return GameQualityTier.Low;
+        bool intelDedicated=gpu.Contains("arc a") || gpu.Contains("arc b");
+        bool amdDedicated=gpu.Contains("radeon rx") || gpu.Contains("rx vega");
+        bool shared = gpu.Contains("intel")&&!intelDedicated || gpu.Contains("integrated") ||
+            gpu.Contains("vega")&&!amdDedicated || gpu.Contains("radeon(tm) graphics") || gpu=="amd radeon graphics";
+        if (shared) return memory >= 12000 ? GameQualityTier.Medium : GameQualityTier.Low;
         if (graphics > 0 && graphics < 2048 || memory > 0 && memory < 8000)
             return GameQualityTier.Low;
         return graphics >= 4096 && memory >= 12000 ? GameQualityTier.High : GameQualityTier.Medium;

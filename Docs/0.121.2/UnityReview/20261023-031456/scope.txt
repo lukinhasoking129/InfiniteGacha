@@ -1,0 +1,1 @@
+Native PlayMode review using all supplied-derived pieces on the existing game42 rig and approved existing clips. Current before reference, not restored historical golden. Finite skin/budget assertions are not proof of absence of clipping; manually inspect captures before activating. Not device certification or full historical suite/build.

@@ -1,3 +1,0 @@
-P17 worlds=50; real pulls per tier/world=20; synthetic mounted sample=every fifth pull; identity checksum=1738411824
-Unity 2022.3.62f3 batch validation: V063_MODULAR_COVERAGE_PASS; exit code 0.
-Unmodified kit: 2042/3000 unmounted heroes modular (68.07%); all 600 synthetic mounted instances fallback to primitives.

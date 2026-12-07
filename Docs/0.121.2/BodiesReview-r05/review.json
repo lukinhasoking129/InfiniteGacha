@@ -1,0 +1,30 @@
+{
+  "Female": {
+    "source": "C:\\Users\\Usuario\\Documents\\Projetos\\Unity\\Infinite Gacha\\AssetSources\\Meshy-v0.121.0\\Prepared\\HeroSet-r05\\Bodies\\Female\\FemaleBase42.fbx",
+    "images": [
+      "Female-Rest-front.png",
+      "Female-Rest-side.png",
+      "Female-Raised-front.png",
+      "Female-Knee-side.png",
+      "Female-RightHand-front.png",
+      "Female-RightHand-back.png",
+      "Female-RightGrip-front.png",
+      "Female-RightGrip-back.png"
+    ],
+    "scope": "Supplied base/colant converted copy, unchanged game42 rest and linear skinning. Synthetic diagnostic rotations, no new animation approved. Neutral supplied BaseColor, not final PBR/Unity or grip approval."
+  },
+  "Male": {
+    "source": "C:\\Users\\Usuario\\Documents\\Projetos\\Unity\\Infinite Gacha\\AssetSources\\Meshy-v0.121.0\\Prepared\\HeroSet-r05\\Bodies\\Male\\MaleBase42.fbx",
+    "images": [
+      "Male-Rest-front.png",
+      "Male-Rest-side.png",
+      "Male-Raised-front.png",
+      "Male-Knee-side.png",
+      "Male-RightHand-front.png",
+      "Male-RightHand-back.png",
+      "Male-RightGrip-front.png",
+      "Male-RightGrip-back.png"
+    ],
+    "scope": "Supplied base/colant converted copy, unchanged game42 rest and linear skinning. Synthetic diagnostic rotations, no new animation approved. Neutral supplied BaseColor, not final PBR/Unity or grip approval."
+  }
+}

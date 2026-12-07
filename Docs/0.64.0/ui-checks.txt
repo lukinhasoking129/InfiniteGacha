@@ -1,2 +1,0 @@
-PASS 1707
-Isolated real uGUI; 3 locales x 3 resolutions; mouse/touch pointer simulation. Not mobile-device certification.

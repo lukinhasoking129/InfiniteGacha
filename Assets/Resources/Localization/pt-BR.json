@@ -2,6 +2,8 @@
   "schemaVersion": 1,
   "locale": "pt-BR",
   "entries": [
+    {"key":"combat120.targetName","text":"Alvo · {name}"},
+    {"key":"combat120.lossLegend","text":"HP mostra a vida atual. A faixa listrada mostra somente vida recém-perdida: não é vida recuperável. ✓ indica comando aceito, não obediência garantida."},
     {"key":"recovery90.title","text":"COMO RETOMAR A CAMPANHA"},
     {"key":"recovery90.recruit","text":"Não há heróis vivos. Seu saldo permite uma invocação: abra Invocar e forme uma nova equipe. Mortos não são ressuscitados."},
     {"key":"recovery90.login","text":"Não há heróis vivos nem saldo para invocar. Consulte as recompensas de Retorno e resgate a sequência de login para reunir saldo; a campanha e o Memorial permanecem guardados."},
@@ -386,6 +388,12 @@
     {"key":"prepare80.suggestionHeading","text":"Conselho do líder • Equipe {team}"},
     {"key":"prepare80.leaderMark","text":" • LÍDER"},
     {"key":"summon80.appearance.firearm","text":"O cano reforçado e a empunhadura firme mantêm o mecanismo de disparo alinhado."},
-    {"key":"summon80.appearance.thrown","text":"O disco equilibrado tem borda de corte e abertura central própria para o arremesso."}
+    {"key":"summon80.appearance.thrown","text":"O disco equilibrado tem borda de corte e abertura central própria para o arremesso."},
+    {"key":"combat1201.number.critical","text":"CRÍTICO"},
+    {"key":"combat1201.number.vital","text":"VITAL"},
+    {"key":"combat1201.number.poison","text":"VENENO"},
+    {"key":"combat1201.number.bleeding","text":"SANGRAMENTO"},
+    {"key":"combat1201.number.immune","text":"IMUNE"},
+    {"key":"combat1201.number.zero","text":"SEM DANO"}
   ]
 }

@@ -1,2 +1,0 @@
-PASS 20779
-Actual Unity captures and raycasts. TouchSim is not a physical mobile validation.

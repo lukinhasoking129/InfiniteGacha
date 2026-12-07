@@ -11,6 +11,7 @@ public partial class GachaUI
     void InitializeSummonHub(Canvas canvas)
     {
         var root=RosterUiElements.Rect("SummonHub",canvas.transform);root.anchorMin=new Vector2(.05f,.055f);root.anchorMax=new Vector2(.95f,.79f);root.offsetMin=root.offsetMax=Vector2.zero;
+        NexusPageRegion.Bind(root);
         SummonHub=root.gameObject.AddComponent<SummonHubView>();SummonHub.Initialize(this,canvas);SummonHub.SetVisible(false);
         equipmentMode=SummonHub.Preferences.equipment;
     }

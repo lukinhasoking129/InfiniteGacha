@@ -1,0 +1,6 @@
+scenario,frames,medianMs,p95Ms,p99Ms,meanCpuMs,cpuSource,meanGpuMs,gpuSource,meanDraws,meanSetPass,meanGcBytes,gcSource,peakGcBytes,memoryBefore,memoryAfter,objectsBefore,objectsAfter,simulationSeconds
+nexus-48,96,124.8338,157.6739,181.482,125.875342105263,ProfilerRecorder,-1,unavailable,1473.1875,1412.47916666667,0,GC.GetAllocatedBytesForCurrentThread/main-thread-only,0,108003807,108337246,4429,4430,0
+combat-10-vs-30,102,118.0932,149.7703,163.5639,118.634865346535,ProfilerRecorder,-1,unavailable,1682.19607843137,334.745098039216,0,GC.GetAllocatedBytesForCurrentThread/main-thread-only,0,152741197,152745146,8255,8250,12.05002
+floor-10-valemural-500-vs-3240-abstract,116,104.7978,129.617,139.3455,103.693571304348,ProfilerRecorder,-1,unavailable,525.741379310345,224.034482758621,0,GC.GetAllocatedBytesForCurrentThread/main-thread-only,0,141175685,140952275,6899,6901,12.00002
+nexus-after-missions,83,121.1077,161.5187,178.1382,122.092153658537,ProfilerRecorder,-1,unavailable,1468.69879518072,1408.66265060241,0,GC.GetAllocatedBytesForCurrentThread/main-thread-only,0,115713215,116290706,4430,4430,0
+summon-ten-results-cards,1245,7.7523,9.9524,20.4867,8.02636615755627,ProfilerRecorder,-1,unavailable,21.9646586345382,0.998393574297189,0,GC.GetAllocatedBytesForCurrentThread/main-thread-only,0,103637599,103705686,906,906,0

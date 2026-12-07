@@ -1,0 +1,45 @@
+using System;
+using System.IO;
+using System.Linq;
+using UnityEditor;
+using UnityEngine;
+
+public static class V113SaveCompatibilityChecks
+{
+    [Serializable] sealed class Progress
+    {
+        public int gold, gems, random, equipmentRandom, floor;
+        public HeroInstance[] heroes; public EquipmentInstance[] equipment;
+        public PartyPresetState[] parties; public string[] party;
+        public TowerFloorRecord[] records; public MissionReplayRecord[] replays;
+        public Progress(GameSaveData s)
+        {
+            gold = s.gold; gems = s.gems; random = s.randomState; equipmentRandom = s.equipmentRandomState; floor = s.highestTowerFloor;
+            heroes = s.heroes.ToArray(); equipment = s.equipmentInventory.ToArray(); parties = s.partyPresets.ToArray();
+            party = s.partyHeroIds.ToArray(); records = s.towerFloorRecords.ToArray(); replays = s.missionReplays.ToArray();
+        }
+    }
+    public static void RunBatch()
+    {
+        string folder = "Docs/0.113.0/SaveCompatibility/" + DateTime.UtcNow.ToString("yyyyMMdd-HHmmss"); Directory.CreateDirectory(folder);
+        try
+        {
+            if (!GameSaveService.IsValidationSession) throw new InvalidOperationException("Isolated validation required");
+            var old = V111DomainChecks.Fixture(); old.randomState = 112233; old.equipmentRandomState = 445566;
+            old.gems = 777; old.highestTowerFloor = 12; old.Upgrade();
+            string expected = JsonUtility.ToJson(new Progress(old));
+            File.WriteAllText(folder + "/previous-format46-fixture.json", JsonUtility.ToJson(old, true));
+            using (GameSaveService.OpenIsolatedValidationStore())
+            {
+                var disk = new GameSaveDiskStore(Path.GetDirectoryName(GameSaveService.SavePath)); disk.Write(old);
+                GameSaveService.Reload(); var loaded = GameSaveService.Current;
+                File.WriteAllText(folder + "/loaded-progress.json", JsonUtility.ToJson(new Progress(loaded), true));
+                if (loaded.saveVersion != 46 || expected != JsonUtility.ToJson(new Progress(loaded)))
+                    throw new InvalidOperationException("Previous format46 progress changed during real disk load");
+            }
+            File.WriteAllText(folder + "/result.txt", "PASS\nPrevious V111 fixture, real isolated disk write/reload; balances, RNG, heroes, equipment, teams, Tower and replay collections. Empty history collections are not a populated replay archive test. Save format remains46; no personal save used.");
+            EditorApplication.Exit(0);
+        }
+        catch (Exception e) { File.WriteAllText(folder + "/result.txt", "FAIL\n" + e); Debug.LogException(e); EditorApplication.Exit(1); }
+    }
+}

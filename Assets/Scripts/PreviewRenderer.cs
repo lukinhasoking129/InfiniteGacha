@@ -5,7 +5,7 @@ using UnityEngine.UI;
 
 /// PreviewRenderer: cria uma câmera dedicada + RenderTexture + instancia o prefab3D em layer isolada
 /// agora com opção de adicionar um rotator suave ao preview para girar horizontalmente.
-public class PreviewRenderer : MonoBehaviour
+public partial class PreviewRenderer : MonoBehaviour
 {
     public static PreviewRenderer Instance { get; private set; }
 
@@ -62,10 +62,10 @@ public class PreviewRenderer : MonoBehaviour
         }
 
         // Criar RenderTexture
-        var rt = new RenderTexture(size, size, 16, RenderTextureFormat.ARGB32);
+        var rt = WorldRenderTarget.Create(size,size,"RT_preview_"+prefab3D.name,true);
         rt.name = $"RT_preview_{prefab3D.name}";
-        rt.useMipMap = false;
-        rt.autoGenerateMips = false;
+        // WorldRenderTarget configures mipmaps in its descriptor BEFORE Create.
+        // Reassigning useMipMap on the created target logs an error on URP.
 
         // Criar camera dedicada como filho deste PreviewRenderer (organiza a cena)
         GameObject camGO = new GameObject($"PreviewCam_{prefab3D.name}_{activeHandles.Count}");
@@ -76,7 +76,7 @@ public class PreviewRenderer : MonoBehaviour
         cam.backgroundColor = bg ?? new Color(0,0,0,0);
         cam.targetTexture = rt;
         cam.cullingMask = 1 << previewLayer;
-        cam.allowHDR = false;
+        cam.allowHDR = WorldRenderTarget.Hdr;
         cam.allowMSAA = true;
         cam.orthographic = false;
         cam.fieldOfView = 30f;
@@ -140,6 +140,8 @@ public class PreviewRenderer : MonoBehaviour
 
         activeHandles.Add(handle);
 
+        GameRenderPipeline.ConfigureWorldCamera(cam,bg.HasValue && bg.Value.a>=.99f);
+        GameLightingRig.Attach(cam,inst.transform,WorldLightPreset.Preview);
         Debug.Log($"PreviewRenderer: criado preview '{inst.name}' com offset {offset} (count={activeHandles.Count}).");
 
         return handle;
@@ -158,12 +160,7 @@ public class PreviewRenderer : MonoBehaviour
             Debug.LogWarning($"PreviewRenderer: layer '{previewLayerName}' não existe.");
             return null;
         }
-        var rt = new RenderTexture(size, size, 16, RenderTextureFormat.ARGB32)
-        {
-            name = "RT_hero_" + hero.instanceId,
-            useMipMap = false,
-            autoGenerateMips = false
-        };
+        var rt = WorldRenderTarget.Create(size,size,"RT_hero_"+hero.instanceId,true);
         GameObject camGO = new GameObject("PreviewCam_hero_" + activeHandles.Count);
         camGO.transform.SetParent(transform, false);
         camGO.hideFlags = HideFlags.HideInHierarchy;
@@ -172,7 +169,7 @@ public class PreviewRenderer : MonoBehaviour
         cam.backgroundColor = bg ?? new Color(0, 0, 0, 0);
         cam.targetTexture = rt;
         cam.cullingMask = 1 << previewLayer;
-        cam.allowHDR = false; cam.allowMSAA = true; cam.fieldOfView = 30f;
+        cam.allowHDR = WorldRenderTarget.Hdr; cam.allowMSAA = true; cam.fieldOfView = 30f;
         cam.nearClipPlane = 0.01f; cam.farClipPlane = 100f;
 
         Shader avatarShader = GameRenderPipeline.Toon;
@@ -200,6 +197,8 @@ public class PreviewRenderer : MonoBehaviour
         var handle = new PreviewHandle { rt = rt, cam = cam, instance = inst, targetRaw = targetRaw,
             worldOffset = offset, slotIndex = slotIndex };
         activeHandles.Add(handle);
+        GameRenderPipeline.ConfigureWorldCamera(cam,bg.HasValue && bg.Value.a>=.99f);
+        GameLightingRig.Attach(cam,inst.transform,WorldLightPreset.Preview);
         return handle;
     }
 
@@ -208,16 +207,13 @@ public class PreviewRenderer : MonoBehaviour
         if (targetRaw == null) return null;
         int previewLayer = LayerMask.NameToLayer(previewLayerName);
         if (previewLayer == -1) return null;
-        var rt = new RenderTexture(size, size, 16, RenderTextureFormat.ARGB32)
-        {
-            name = "RT_Isel", useMipMap = false, autoGenerateMips = false
-        };
+        var rt = WorldRenderTarget.Create(size,size,"RT_Isel",true);
         GameObject camGO = new GameObject("PreviewCam_Isel_" + activeHandles.Count);
         camGO.transform.SetParent(transform, false); camGO.hideFlags = HideFlags.HideInHierarchy;
         Camera cam = camGO.AddComponent<Camera>();
         cam.clearFlags = CameraClearFlags.SolidColor; cam.backgroundColor = new Color(0.015f, 0.04f, 0.07f, 1);
         cam.targetTexture = rt; cam.cullingMask = 1 << previewLayer;
-        cam.allowHDR = false; cam.allowMSAA = true; cam.nearClipPlane = 0.01f; cam.farClipPlane = 100f;
+        cam.allowHDR = WorldRenderTarget.Hdr; cam.allowMSAA = true; cam.nearClipPlane = 0.01f; cam.farClipPlane = 100f;
         int slotIndex = freeSlots.Count > 0 ? freeSlots.Pop() : nextSlotIndex++;
         Vector3 offset = Vector3.right * (slotIndex * worldSpacing);
         GameObject inst = new GameObject("preview_Isel"); inst.layer = previewLayer;
@@ -230,6 +226,8 @@ public class PreviewRenderer : MonoBehaviour
         var handle = new PreviewHandle { rt = rt, cam = cam, instance = inst, targetRaw = targetRaw,
             worldOffset = offset, slotIndex = slotIndex };
         activeHandles.Add(handle);
+        GameRenderPipeline.ConfigureWorldCamera(cam,true);
+        GameLightingRig.Attach(cam,inst.transform,WorldLightPreset.Preview);
         return handle;
     }
 

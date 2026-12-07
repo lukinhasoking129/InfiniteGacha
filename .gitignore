@@ -43,3 +43,11 @@ ValidationProjects/
 ReviewWork/
 *.blend1
 *.blend1.meta
+
+# Local rollback copies for V103 regression; originals/evidence remain tracked.
+Docs/0.103.0/ReportBackups/
+
+# Local asset-pipeline metadata (vendor receipts, generation jobs); not part of the game.
+.game-dev/
+Assets/generated/
+Assets/generated.meta

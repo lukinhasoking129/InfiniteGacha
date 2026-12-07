@@ -1,0 +1,18 @@
+REBUILT Goblin 1 2104 {'islands': 1, 'boundaryEdges': 0, 'nonManifoldEdges': 0, 'zeroAreaFaces': 0}
+REBUILT Goblin 2 1052 {'islands': 1, 'boundaryEdges': 0, 'nonManifoldEdges': 0, 'zeroAreaFaces': 0}
+REBUILT Werewolf 1 2102 {'islands': 1, 'boundaryEdges': 0, 'nonManifoldEdges': 0, 'zeroAreaFaces': 0}
+REBUILT Werewolf 2 1050 {'islands': 1, 'boundaryEdges': 0, 'nonManifoldEdges': 0, 'zeroAreaFaces': 0}
+REBUILT Mantis 1 2108 {'islands': 3, 'boundaryEdges': 10, 'nonManifoldEdges': 0, 'zeroAreaFaces': 0}
+REBUILT Mantis 2 1054 {'islands': 3, 'boundaryEdges': 10, 'nonManifoldEdges': 0, 'zeroAreaFaces': 0}
+REBUILT Beetle 1 2104 {'islands': 1, 'boundaryEdges': 0, 'nonManifoldEdges': 0, 'zeroAreaFaces': 0}
+REBUILT Beetle 2 1052 {'islands': 1, 'boundaryEdges': 0, 'nonManifoldEdges': 0, 'zeroAreaFaces': 0}
+REBUILT Ogre 1 2111 {'islands': 1, 'boundaryEdges': 9, 'nonManifoldEdges': 0, 'zeroAreaFaces': 0}
+REBUILT Ogre 2 1055 {'islands': 1, 'boundaryEdges': 7, 'nonManifoldEdges': 0, 'zeroAreaFaces': 0}
+REBUILT Horse 1 2102 {'islands': 4, 'boundaryEdges': 0, 'nonManifoldEdges': 0, 'zeroAreaFaces': 0}
+REBUILT Horse 2 1050 {'islands': 4, 'boundaryEdges': 0, 'nonManifoldEdges': 0, 'zeroAreaFaces': 0}
+REBUILT WolfMount 1 2107 {'islands': 8, 'boundaryEdges': 5, 'nonManifoldEdges': 0, 'zeroAreaFaces': 0}
+REBUILT WolfMount 2 1053 {'islands': 8, 'boundaryEdges': 5, 'nonManifoldEdges': 0, 'zeroAreaFaces': 0}
+V122_CONNECTED_LODS_PASS 7
+Blender 4.4.3 (hash 802179c51ccc built 2025-04-29 15:39:58)
+
+Blender quit

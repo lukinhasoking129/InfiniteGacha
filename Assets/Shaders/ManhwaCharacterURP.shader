@@ -10,6 +10,7 @@ Shader "InfiniteGacha/ManhwaCharacterURP"
         _Rust("Rust",Range(0,1))=0
         _Glow("Glow",Range(0,1))=0
         _Outline("Outline",Float)=.0012
+        _OutlinePixels("Outline Pixels",Range(0,3))=.7
     }
     SubShader
     {
@@ -23,12 +24,14 @@ Shader "InfiniteGacha/ManhwaCharacterURP"
             #pragma vertex Vert
             #pragma fragment Frag
             #pragma multi_compile _ _MAIN_LIGHT_SHADOWS _MAIN_LIGHT_SHADOWS_CASCADE
+            #pragma multi_compile_fragment _ _SHADOWS_SOFT
+            #pragma multi_compile _ _ADDITIONAL_LIGHTS
             #include "Packages/com.unity.render-pipelines.universal/ShaderLibrary/Core.hlsl"
-            #include "Packages/com.unity.render-pipelines.universal/ShaderLibrary/Lighting.hlsl"
+            #include "GameWorldLighting.hlsl"
             TEXTURE2D(_MainTex); SAMPLER(sampler_MainTex);
             CBUFFER_START(UnityPerMaterial)
             float4 _MainTex_ST, _Skin, _Hair, _Cloth, _Eyes;
-            float _Rust, _Glow, _Outline;
+            float _Rust, _Glow, _Outline, _OutlinePixels;
             CBUFFER_END
             struct Attributes { float4 positionOS:POSITION; float3 normalOS:NORMAL; float2 uv:TEXCOORD0; float4 color:COLOR; };
             struct Varyings { float4 positionCS:SV_POSITION; float3 normalWS:TEXCOORD0; float3 positionWS:TEXCOORD1; float2 uv:TEXCOORD2; float4 color:TEXCOORD3; };
@@ -82,7 +85,13 @@ Shader "InfiniteGacha/ManhwaCharacterURP"
                 else if(category==7){color*=lerp(.55,1.32,saturate(1-input.uv.y));color+=pow(halfDot,38)*.22;}
                 else color=color*shade+rim*float3(.025,.037,.05);
                 if(category==11)color+=_Glow*.25;
-                return half4(color,1);
+                // Material-specific painted response above remains intact, but
+                // every category now participates in real color/intensity/shadow.
+                float3 illumination=GameAmbient(normal)+light.color*lerp(.28,1,light.shadowAttenuation)*.73;
+                illumination+=GameAdditional(normal,input.positionWS);
+                color*=illumination;
+                if(category==11)color+=_Glow*float3(.08,.65,.72);
+                return half4(GameFog(max(0,color),input.positionWS),1);
             }
             ENDHLSL
         }
@@ -94,21 +103,36 @@ Shader "InfiniteGacha/ManhwaCharacterURP"
             HLSLPROGRAM
             #pragma vertex VertOutline
             #pragma fragment FragOutline
-            #include "Packages/com.unity.render-pipelines.universal/ShaderLibrary/Core.hlsl"
+            #include "GameWorldLighting.hlsl"
             CBUFFER_START(UnityPerMaterial)
             float4 _MainTex_ST, _Skin, _Hair, _Cloth, _Eyes;
-            float _Rust, _Glow, _Outline;
+            float _Rust, _Glow, _Outline, _OutlinePixels;
             CBUFFER_END
             struct Attributes { float4 positionOS:POSITION; float3 normalOS:NORMAL; float4 color:COLOR; };
             float4 VertOutline(Attributes input):SV_POSITION
             {
                 int category=(int)floor(input.color.r*16+.001);
                 float amount=category==7||category==9||category==10?0:category==0?.24:category==1?.62:1;
-                return TransformObjectToHClip(input.positionOS.xyz+input.normalOS*_Outline*amount);
+                return GameOutline(input.positionOS.xyz,input.normalOS,_OutlinePixels*amount);
             }
             half4 FragOutline():SV_Target { return half4(.023,.027,.045,1); }
             ENDHLSL
         }
-        UsePass "Universal Render Pipeline/Lit/ShadowCaster"
+        Pass
+        {
+            Name "ShadowCaster"
+            Tags { "LightMode"="ShadowCaster" }
+            ZWrite On ZTest LEqual ColorMask 0 Cull Off
+            HLSLPROGRAM
+            #pragma vertex GameShadowVertex
+            #pragma fragment GameShadowFragment
+            #pragma multi_compile_vertex _ _CASTING_PUNCTUAL_LIGHT_SHADOW
+            #include "GameShadowCaster.hlsl"
+            CBUFFER_START(UnityPerMaterial)
+            float4 _MainTex_ST, _Skin, _Hair, _Cloth, _Eyes;
+            float _Rust, _Glow, _Outline, _OutlinePixels;
+            CBUFFER_END
+            ENDHLSL
+        }
     }
 }

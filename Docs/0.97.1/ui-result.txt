@@ -1,2 +1,0 @@
-PASS 7568
-Shop flow completed

@@ -1,0 +1,9 @@
+Traceback (most recent call last):
+  File "C:\Users\Usuario\Documents\Projetos\Unity\Infinite Gacha\InfiniteGacha\Tools\AssetIntegration\PrepareHeroBodiesV1212.py", line 100, in <module>
+    stats=core.bind(body,surface,rig,owner,.08)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Usuario\Documents\Projetos\Unity\Infinite Gacha\InfiniteGacha\Tools\AssetIntegration\HeroFitCoreV1212.py", line 51, in bind
+    raise RuntimeError('Fit outside gate '+str(max_distance)+': '+str([(i,round(d,4),list(piece.data.vertices[i].co)) for i,d in far]))
+RuntimeError: Fit outside gate 0.08: [(2407, 0.1406, [-0.0936889573931694, -0.34459152817726135, 0.04536426067352295]), (3490, 0.1406, [-0.0936889573931694, -0.34459152817726135, 0.04536426067352295]), (2411, 0.1405, [-0.1067856177687645, -0.34444278478622437, 0.045373521745204926]), (2010, 0.1399, [0.0912272036075592, -0.3433060348033905, 0.035719309002161026]), (1189, 0.1397, [0.097771055996418, -0.3429437577724457, 0.03129976987838745]), (3395, 0.1397, [0.097771055996418, -0.3429437577724457, 0.03129976987838745]), (2406, 0.1391, [-0.10416603088378906, -0.3427525460720062, 0.036353953182697296]), (2412, 0.1391, [-0.10416603088378906, -0.3427525460720062, 0.036353953182697296])]
+
+Error: script failed, file: 'C:\Users\Usuario\Documents\Projetos\Unity\Infinite Gacha\InfiniteGacha\Tools\AssetIntegration\PrepareHeroBodiesV1212.py', exiting.

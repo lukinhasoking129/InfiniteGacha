@@ -1,2 +1,0 @@
-PASS 630 actual-source UV checks; 3 full altar bands, clamping and aspect-independent sampling.
-Scope: managed UV sampling only. Native AspectRatioFitter/rendering is NOT validated by this harness.

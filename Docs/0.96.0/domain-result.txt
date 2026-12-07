@@ -1,2 +1,0 @@
-PASS 1205
-Pure projections, deterministic reads, preferences, additive legacy schema, official activity sources.

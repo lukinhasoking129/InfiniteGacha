@@ -1,0 +1,7 @@
+﻿"id","priority","seed","reachable","observed","recovery_or_decision"
+"NO_LIVING_HERO_NO_PULL","P0","560901","simulated total loss + spent balance","REGISTERED_NOT_FIXED","No mission party, no purchase, no passive gold; new game is the only current recovery. Owner must decide permadeath campaign policy."
+"NO_MATERIAL_WITH_HERO","none","560901","synthetic","recoverable","Floor 1 can be attempted for resources; victory not guaranteed"
+"TEN_HERO_GATE","P1","560902","floor 9 checkpoint + one death/spent roster","REGISTERED_NOT_FIXED","Nine people cannot enter floor 10; replay earlier floors to recruit if a usable group remains. If no survivor/balance, P0 above."
+"ALL_TEAMS_REFUSE","P1","560903","synthetic locked group","REGISTERED_NOT_FIXED","Meet demands or use another group. No tested guaranteed exit if every person refuses and all balances are depleted."
+"LEVEL_CAP_CATALYST","P1","560904","level cap","REGISTERED_NOT_FIXED","Replay/daily gathering can provide ingredients; promotion requires hall, potential, essence and catalyst. Automatic bot does not assume free catalysts."
+"DUNGEON_EMPTY_EXIT_GOLD","none","560905","real command","not detected","zero payout"

@@ -11,8 +11,9 @@ public sealed partial class NexusWorldView
 
     void BuildResidentShadow(Transform parent)
     {
-        Primitive("Shadow", parent, PrimitiveType.Cylinder, new Vector3(0, 0.025f, 0),
+        var shadow = Primitive("Shadow", parent, PrimitiveType.Cylinder, new Vector3(0, 0.025f, 0),
             new Vector3(0.5f, 0.018f, 0.5f), new Color(0.025f, 0.035f, 0.04f));
+        if (!WorldRenderTarget.BaselineComparison && GameRenderPipeline.IsUrp) shadow.GetComponent<Renderer>().sharedMaterial = ContactShadowMaterial();
     }
 
     TextMesh BuildLabel(Transform parent, string heroName, string activity)
@@ -44,8 +45,8 @@ public sealed partial class NexusWorldView
         obj.transform.localScale = scale;
         Renderer renderer = obj.GetComponent<Renderer>();
         renderer.sharedMaterial = Material(color, null, Vector2.one, parent, shareMaterial);
-        renderer.shadowCastingMode = UnityEngine.Rendering.ShadowCastingMode.Off;
-        renderer.receiveShadows = false;
+        renderer.shadowCastingMode = !WorldRenderTarget.BaselineComparison && scale.y > .15f ? UnityEngine.Rendering.ShadowCastingMode.On : UnityEngine.Rendering.ShadowCastingMode.Off;
+        renderer.receiveShadows = !WorldRenderTarget.BaselineComparison;
         Collider collider = obj.GetComponent<Collider>();
         if (collider != null) Destroy(collider);
         return obj;
@@ -61,8 +62,8 @@ public sealed partial class NexusWorldView
         obj.GetComponent<MeshFilter>().sharedMesh = mesh;
         MeshRenderer renderer = obj.GetComponent<MeshRenderer>();
         renderer.sharedMaterial = Material(color, null, Vector2.one, parent, true);
-        renderer.shadowCastingMode = UnityEngine.Rendering.ShadowCastingMode.Off;
-        renderer.receiveShadows = false;
+        renderer.shadowCastingMode = WorldRenderTarget.BaselineComparison ? UnityEngine.Rendering.ShadowCastingMode.Off : UnityEngine.Rendering.ShadowCastingMode.On;
+        renderer.receiveShadows = !WorldRenderTarget.BaselineComparison;
         return obj;
     }
 
@@ -219,5 +220,6 @@ public sealed partial class NexusWorldView
         materials.Clear();
         staticColorMaterials.Clear();
         buildingColorMaterials.Clear();
+        lightingMaterials.Clear();
     }
 }

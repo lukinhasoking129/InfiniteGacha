@@ -1,3 +1,0 @@
-PASS 1633
-Hero/item refinements and actual repeat flows
-Captures: C:\Users\Usuario\Documents\Projetos\Unity\Infinite Gacha\InfiniteGacha\Docs\0.65.0\Captures-20261001-111354

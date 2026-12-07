@@ -1,9 +1,0 @@
-heroes,implementation,iterations,elapsed_ms,allocated_bytes,scope
-10,legacy,100,2.4006,unavailable,query_only_not_UI
-10,new,100,1.6002,unavailable,query_only_not_UI
-50,legacy,100,16.7098,unavailable,query_only_not_UI
-50,new,100,6.1525,unavailable,query_only_not_UI
-200,legacy,100,169.7218,unavailable,query_only_not_UI
-200,new,100,37.1940,unavailable,query_only_not_UI
-500,legacy,100,497.2397,unavailable,query_only_not_UI
-500,new,100,97.8972,unavailable,query_only_not_UI

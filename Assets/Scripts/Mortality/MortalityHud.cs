@@ -18,7 +18,7 @@ public sealed class MortalityHud : MonoBehaviour
         safe.layer=canvas.gameObject.layer;safe.transform.SetParent(canvas.transform,false);
         panel=new GameObject("NearDeathWarning",typeof(RectTransform),typeof(Canvas),typeof(Image));
         panel.layer=canvas.gameObject.layer;panel.transform.SetParent(safe.transform,false);
-        var rect=(RectTransform)panel.transform;rect.anchorMin=new Vector2(.025f,.77f);rect.anchorMax=new Vector2(.72f,.895f);rect.offsetMin=rect.offsetMax=Vector2.zero;
+        var rect=(RectTransform)panel.transform;rect.anchorMin=new Vector2(.27f,.76f);rect.anchorMax=new Vector2(.74f,.89f);rect.offsetMin=rect.offsetMax=Vector2.zero;
         var overlay=panel.GetComponent<Canvas>();overlay.overrideSorting=true;overlay.sortingOrder=330;
         var background=panel.GetComponent<Image>();background.color=new Color(.10f,.018f,.03f,.95f);background.raycastTarget=false;
         warning=Label("CriticalCountdown",font,.52f,.96f,23);hint=Label("CriticalHelp",font,.06f,.49f,17);

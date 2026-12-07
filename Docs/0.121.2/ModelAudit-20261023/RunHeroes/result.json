@@ -1,0 +1,13 @@
+{
+  "Script": "C:\\Users\\Usuario\\Documents\\Projetos\\Unity\\Infinite Gacha\\InfiniteGacha\\Tools\\AssetIntegration\\AuditModelsReadOnly20261023.py",
+  "Arguments": [
+    "--repo",
+    "C:\\Users\\Usuario\\Documents\\Projetos\\Unity\\Infinite Gacha\\InfiniteGacha",
+    "--out",
+    "C:\\Users\\Usuario\\Documents\\Projetos\\Unity\\Infinite Gacha\\InfiniteGacha\\Docs\\0.121.2\\ModelAudit-20261023\\HeroGeometry",
+    "--hero-only"
+  ],
+  "StopReason": null,
+  "Seconds": 7.0807143,
+  "ExitCode": 0
+}

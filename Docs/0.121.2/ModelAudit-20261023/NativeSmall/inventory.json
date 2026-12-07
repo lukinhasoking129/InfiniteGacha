@@ -1,0 +1,3791 @@
+[
+  {
+    "package": "MeshyBiomesV107",
+    "asset": "ForestLog",
+    "path": "C:\\Users\\Usuario\\Documents\\Projetos\\Unity\\Infinite Gacha\\InfiniteGacha\\Vendor\\MeshyBiomesV107\\ForestLog\\model.glb",
+    "sha256Before": "b1cd11134a04e1aaef6146389e43709fa0209e05eb9fd1707fa16e676f639b58",
+    "meshes": [
+      {
+        "name": "ForestLog_LOD0",
+        "vertices": 3937,
+        "triangles": 3664,
+        "uvLayers": 1,
+        "nonFiniteVertices": 0,
+        "zeroAreaTriangles": 0,
+        "weldedIslands": 27,
+        "smallIslandsUnder8Vertices": 0,
+        "weldedBoundaryEdges": 554,
+        "weldedEdgesOver2Faces": 0,
+        "islandSizesLargest": [
+          337,
+          240,
+          100,
+          100,
+          99,
+          98,
+          96,
+          93,
+          91,
+          91
+        ]
+      },
+      {
+        "name": "ForestLog_LOD1",
+        "vertices": 2413,
+        "triangles": 1648,
+        "uvLayers": 1,
+        "nonFiniteVertices": 0,
+        "zeroAreaTriangles": 0,
+        "weldedIslands": 27,
+        "smallIslandsUnder8Vertices": 1,
+        "weldedBoundaryEdges": 480,
+        "weldedEdgesOver2Faces": 0,
+        "islandSizesLargest": [
+          228,
+          186,
+          80,
+          72,
+          46,
+          36,
+          35,
+          35,
+          28,
+          28
+        ]
+      },
+      {
+        "name": "ForestLog_LOD2",
+        "vertices": 1337,
+        "triangles": 656,
+        "uvLayers": 1,
+        "nonFiniteVertices": 0,
+        "zeroAreaTriangles": 0,
+        "weldedIslands": 27,
+        "smallIslandsUnder8Vertices": 10,
+        "weldedBoundaryEdges": 344,
+        "weldedEdgesOver2Faces": 0,
+        "islandSizesLargest": [
+          114,
+          110,
+          43,
+          38,
+          21,
+          17,
+          15,
+          13,
+          13,
+          13
+        ]
+      }
+    ],
+    "sha256After": "b1cd11134a04e1aaef6146389e43709fa0209e05eb9fd1707fa16e676f639b58"
+  },
+  {
+    "package": "MeshyBiomesV107",
+    "asset": "ForestTree",
+    "path": "C:\\Users\\Usuario\\Documents\\Projetos\\Unity\\Infinite Gacha\\InfiniteGacha\\Vendor\\MeshyBiomesV107\\ForestTree\\model.glb",
+    "sha256Before": "3613bd0872e5a1931610206719870c85a504bff8894d0a5382b092f9f5223c0b",
+    "meshes": [
+      {
+        "name": "ForestTree_LOD0",
+        "vertices": 4413,
+        "triangles": 4279,
+        "uvLayers": 1,
+        "nonFiniteVertices": 0,
+        "zeroAreaTriangles": 0,
+        "weldedIslands": 1,
+        "smallIslandsUnder8Vertices": 0,
+        "weldedBoundaryEdges": 3,
+        "weldedEdgesOver2Faces": 0,
+        "islandSizesLargest": [
+          2126
+        ]
+      },
+      {
+        "name": "ForestTree_LOD1",
+        "vertices": 2469,
+        "triangles": 1925,
+        "uvLayers": 1,
+        "nonFiniteVertices": 0,
+        "zeroAreaTriangles": 0,
+        "weldedIslands": 1,
+        "smallIslandsUnder8Vertices": 0,
+        "weldedBoundaryEdges": 3,
+        "weldedEdgesOver2Faces": 0,
+        "islandSizesLargest": [
+          949
+        ]
+      },
+      {
+        "name": "ForestTree_LOD2",
+        "vertices": 1356,
+        "triangles": 769,
+        "uvLayers": 1,
+        "nonFiniteVertices": 0,
+        "zeroAreaTriangles": 0,
+        "weldedIslands": 1,
+        "smallIslandsUnder8Vertices": 0,
+        "weldedBoundaryEdges": 3,
+        "weldedEdgesOver2Faces": 0,
+        "islandSizesLargest": [
+          371
+        ]
+      }
+    ],
+    "sha256After": "3613bd0872e5a1931610206719870c85a504bff8894d0a5382b092f9f5223c0b"
+  },
+  {
+    "package": "MeshyBiomesV107",
+    "asset": "MineCart",
+    "path": "C:\\Users\\Usuario\\Documents\\Projetos\\Unity\\Infinite Gacha\\InfiniteGacha\\Vendor\\MeshyBiomesV107\\MineCart\\model.glb",
+    "sha256Before": "1340ee15f9581a97498a768dc7573d255502d7da5ea68d4982b47060e3ab0255",
+    "meshes": [
+      {
+        "name": "MineCart_LOD0",
+        "vertices": 4484,
+        "triangles": 3934,
+        "uvLayers": 1,
+        "nonFiniteVertices": 0,
+        "zeroAreaTriangles": 0,
+        "weldedIslands": 74,
+        "smallIslandsUnder8Vertices": 1,
+        "weldedBoundaryEdges": 114,
+        "weldedEdgesOver2Faces": 0,
+        "islandSizesLargest": [
+          444,
+          128,
+          88,
+          88,
+          87,
+          87,
+          62,
+          61,
+          56,
+          36
+        ]
+      },
+      {
+        "name": "MineCart_LOD1",
+        "vertices": 2607,
+        "triangles": 1770,
+        "uvLayers": 1,
+        "nonFiniteVertices": 0,
+        "zeroAreaTriangles": 0,
+        "weldedIslands": 74,
+        "smallIslandsUnder8Vertices": 37,
+        "weldedBoundaryEdges": 70,
+        "weldedEdgesOver2Faces": 0,
+        "islandSizesLargest": [
+          241,
+          45,
+          44,
+          43,
+          42,
+          41,
+          34,
+          21,
+          21,
+          17
+        ]
+      },
+      {
+        "name": "MineCart_LOD2",
+        "vertices": 1351,
+        "triangles": 669,
+        "uvLayers": 1,
+        "nonFiniteVertices": 0,
+        "zeroAreaTriangles": 0,
+        "weldedIslands": 74,
+        "smallIslandsUnder8Vertices": 57,
+        "weldedBoundaryEdges": 159,
+        "weldedEdgesOver2Faces": 0,
+        "islandSizesLargest": [
+          100,
+          18,
+          17,
+          17,
+          16,
+          16,
+          16,
+          11,
+          11,
+          10
+        ]
+      }
+    ],
+    "sha256After": "1340ee15f9581a97498a768dc7573d255502d7da5ea68d4982b47060e3ab0255"
+  },
+  {
+    "package": "MeshyBiomesV107",
+    "asset": "MineCrystal",
+    "path": "C:\\Users\\Usuario\\Documents\\Projetos\\Unity\\Infinite Gacha\\InfiniteGacha\\Vendor\\MeshyBiomesV107\\MineCrystal\\model.glb",
+    "sha256Before": "e9085ce9c80b767a4d3d05f910c9154e7bd1039569effda960b8b8c7bb325d0f",
+    "meshes": [
+      {
+        "name": "MineCrystal_LOD0",
+        "vertices": 3845,
+        "triangles": 4144,
+        "uvLayers": 1,
+        "nonFiniteVertices": 0,
+        "zeroAreaTriangles": 0,
+        "weldedIslands": 21,
+        "smallIslandsUnder8Vertices": 0,
+        "weldedBoundaryEdges": 38,
+        "weldedEdgesOver2Faces": 0,
+        "islandSizesLargest": [
+          1598,
+          31,
+          29,
+          29,
+          29,
+          29,
+          29,
+          28,
+          28,
+          28
+        ]
+      },
+      {
+        "name": "MineCrystal_LOD1",
+        "vertices": 2256,
+        "triangles": 1863,
+        "uvLayers": 1,
+        "nonFiniteVertices": 0,
+        "zeroAreaTriangles": 0,
+        "weldedIslands": 21,
+        "smallIslandsUnder8Vertices": 0,
+        "weldedBoundaryEdges": 33,
+        "weldedEdgesOver2Faces": 0,
+        "islandSizesLargest": [
+          681,
+          21,
+          20,
+          18,
+          18,
+          17,
+          17,
+          16,
+          16,
+          15
+        ]
+      },
+      {
+        "name": "MineCrystal_LOD2",
+        "vertices": 1276,
+        "triangles": 745,
+        "uvLayers": 1,
+        "nonFiniteVertices": 0,
+        "zeroAreaTriangles": 0,
+        "weldedIslands": 21,
+        "smallIslandsUnder8Vertices": 6,
+        "weldedBoundaryEdges": 25,
+        "weldedEdgesOver2Faces": 0,
+        "islandSizesLargest": [
+          254,
+          12,
+          11,
+          10,
+          10,
+          10,
+          10,
+          9,
+          9,
+          8
+        ]
+      }
+    ],
+    "sha256After": "e9085ce9c80b767a4d3d05f910c9154e7bd1039569effda960b8b8c7bb325d0f"
+  },
+  {
+    "package": "MeshyBiomesV107",
+    "asset": "MineTower",
+    "path": "C:\\Users\\Usuario\\Documents\\Projetos\\Unity\\Infinite Gacha\\InfiniteGacha\\Vendor\\MeshyBiomesV107\\MineTower\\model.glb",
+    "sha256Before": "4348138ecc50c4099715827506600808a8dbf0ed6b60cf385a59314c1a23aeda",
+    "meshes": [
+      {
+        "name": "MineTower_LOD0",
+        "vertices": 5035,
+        "triangles": 4071,
+        "uvLayers": 1,
+        "nonFiniteVertices": 0,
+        "zeroAreaTriangles": 0,
+        "weldedIslands": 89,
+        "smallIslandsUnder8Vertices": 0,
+        "weldedBoundaryEdges": 23,
+        "weldedEdgesOver2Faces": 0,
+        "islandSizesLargest": [
+          230,
+          100,
+          98,
+          88,
+          85,
+          49,
+          48,
+          48,
+          46,
+          42
+        ]
+      },
+      {
+        "name": "MineTower_LOD1",
+        "vertices": 3012,
+        "triangles": 1827,
+        "uvLayers": 1,
+        "nonFiniteVertices": 0,
+        "zeroAreaTriangles": 0,
+        "weldedIslands": 89,
+        "smallIslandsUnder8Vertices": 17,
+        "weldedBoundaryEdges": 35,
+        "weldedEdgesOver2Faces": 0,
+        "islandSizesLargest": [
+          114,
+          42,
+          42,
+          39,
+          36,
+          21,
+          20,
+          19,
+          18,
+          18
+        ]
+      },
+      {
+        "name": "MineTower_LOD2",
+        "vertices": 1347,
+        "triangles": 683,
+        "uvLayers": 1,
+        "nonFiniteVertices": 0,
+        "zeroAreaTriangles": 0,
+        "weldedIslands": 89,
+        "smallIslandsUnder8Vertices": 69,
+        "weldedBoundaryEdges": 165,
+        "weldedEdgesOver2Faces": 0,
+        "islandSizesLargest": [
+          52,
+          17,
+          17,
+          17,
+          16,
+          11,
+          11,
+          11,
+          11,
+          11
+        ]
+      }
+    ],
+    "sha256After": "4348138ecc50c4099715827506600808a8dbf0ed6b60cf385a59314c1a23aeda"
+  },
+  {
+    "package": "MeshyBiomesV107",
+    "asset": "PlainsGrass",
+    "path": "C:\\Users\\Usuario\\Documents\\Projetos\\Unity\\Infinite Gacha\\InfiniteGacha\\Vendor\\MeshyBiomesV107\\PlainsGrass\\model.glb",
+    "sha256Before": "34e6aa17e01cd0e4ca2abd4eb758ead76c2bc4a1d89792e134056a0c3ea7aaf0",
+    "meshes": [
+      {
+        "name": "PlainsGrass_LOD0",
+        "vertices": 5509,
+        "triangles": 2997,
+        "uvLayers": 1,
+        "nonFiniteVertices": 0,
+        "zeroAreaTriangles": 0,
+        "weldedIslands": 298,
+        "smallIslandsUnder8Vertices": 185,
+        "weldedBoundaryEdges": 269,
+        "weldedEdgesOver2Faces": 0,
+        "islandSizesLargest": [
+          25,
+          24,
+          21,
+          21,
+          20,
+          19,
+          18,
+          18,
+          17,
+          17
+        ]
+      },
+      {
+        "name": "PlainsGrass_LOD1",
+        "vertices": 2836,
+        "triangles": 1219,
+        "uvLayers": 1,
+        "nonFiniteVertices": 0,
+        "zeroAreaTriangles": 0,
+        "weldedIslands": 298,
+        "smallIslandsUnder8Vertices": 269,
+        "weldedBoundaryEdges": 653,
+        "weldedEdgesOver2Faces": 0,
+        "islandSizesLargest": [
+          18,
+          16,
+          15,
+          12,
+          12,
+          12,
+          11,
+          11,
+          11,
+          10
+        ]
+      },
+      {
+        "name": "PlainsGrass_LOD2",
+        "vertices": 880,
+        "triangles": 298,
+        "uvLayers": 1,
+        "nonFiniteVertices": 0,
+        "zeroAreaTriangles": 0,
+        "weldedIslands": 258,
+        "smallIslandsUnder8Vertices": 257,
+        "weldedBoundaryEdges": 846,
+        "weldedEdgesOver2Faces": 0,
+        "islandSizesLargest": [
+          9,
+          7,
+          7,
+          7,
+          5,
+          5,
+          5,
+          5,
+          5,
+          5
+        ]
+      }
+    ],
+    "sha256After": "34e6aa17e01cd0e4ca2abd4eb758ead76c2bc4a1d89792e134056a0c3ea7aaf0"
+  },
+  {
+    "package": "MeshyBiomesV107",
+    "asset": "PlainsRocks",
+    "path": "C:\\Users\\Usuario\\Documents\\Projetos\\Unity\\Infinite Gacha\\InfiniteGacha\\Vendor\\MeshyBiomesV107\\PlainsRocks\\model.glb",
+    "sha256Before": "78e81501db940aa895f5bc84837e65c240fb038b08215766deb33f62911aeb86",
+    "meshes": [
+      {
+        "name": "PlainsRocks_LOD0",
+        "vertices": 4887,
+        "triangles": 3540,
+        "uvLayers": 1,
+        "nonFiniteVertices": 0,
+        "zeroAreaTriangles": 0,
+        "weldedIslands": 141,
+        "smallIslandsUnder8Vertices": 95,
+        "weldedBoundaryEdges": 242,
+        "weldedEdgesOver2Faces": 0,
+        "islandSizesLargest": [
+          1192,
+          18,
+          17,
+          15,
+          14,
+          14,
+          13,
+          13,
+          12,
+          12
+        ]
+      },
+      {
+        "name": "PlainsRocks_LOD1",
+        "vertices": 2316,
+        "triangles": 1491,
+        "uvLayers": 1,
+        "nonFiniteVertices": 0,
+        "zeroAreaTriangles": 0,
+        "weldedIslands": 141,
+        "smallIslandsUnder8Vertices": 125,
+        "weldedBoundaryEdges": 543,
+        "weldedEdgesOver2Faces": 0,
+        "islandSizesLargest": [
+          582,
+          13,
+          12,
+          11,
+          11,
+          11,
+          11,
+          11,
+          11,
+          10
+        ]
+      },
+      {
+        "name": "PlainsRocks_LOD2",
+        "vertices": 1044,
+        "triangles": 517,
+        "uvLayers": 1,
+        "nonFiniteVertices": 0,
+        "zeroAreaTriangles": 0,
+        "weldedIslands": 127,
+        "smallIslandsUnder8Vertices": 126,
+        "weldedBoundaryEdges": 471,
+        "weldedEdgesOver2Faces": 0,
+        "islandSizesLargest": [
+          177,
+          7,
+          7,
+          7,
+          7,
+          6,
+          6,
+          6,
+          6,
+          6
+        ]
+      }
+    ],
+    "sha256After": "78e81501db940aa895f5bc84837e65c240fb038b08215766deb33f62911aeb86"
+  },
+  {
+    "package": "MeshyBiomesV107",
+    "asset": "WolfMount",
+    "path": "C:\\Users\\Usuario\\Documents\\Projetos\\Unity\\Infinite Gacha\\InfiniteGacha\\Vendor\\MeshyBiomesV107\\WolfMount\\model.glb",
+    "sha256Before": "fb62d04a3603b19eb8ab0918b3897a0a412b0021ec863de03f12a47deda14139",
+    "meshes": [
+      {
+        "name": "WolfMount_LOD0",
+        "vertices": 4113,
+        "triangles": 4217,
+        "uvLayers": 1,
+        "nonFiniteVertices": 0,
+        "zeroAreaTriangles": 0,
+        "weldedIslands": 8,
+        "smallIslandsUnder8Vertices": 0,
+        "weldedBoundaryEdges": 5,
+        "weldedEdgesOver2Faces": 0,
+        "islandSizesLargest": [
+          1765,
+          87,
+          87,
+          38,
+          38,
+          37,
+          36,
+          29
+        ],
+        "weights": {
+          "bones": 51,
+          "unweighted": 0,
+          "maxInfluences": 4,
+          "maxSumError": 1.0291114449501038e-07
+        }
+      },
+      {
+        "name": "WolfMount_LOD1",
+        "vertices": 2594,
+        "triangles": 1897,
+        "uvLayers": 1,
+        "nonFiniteVertices": 0,
+        "zeroAreaTriangles": 0,
+        "weldedIslands": 40,
+        "smallIslandsUnder8Vertices": 30,
+        "weldedBoundaryEdges": 1917,
+        "weldedEdgesOver2Faces": 0,
+        "islandSizesLargest": [
+          1393,
+          75,
+          64,
+          55,
+          16,
+          13,
+          11,
+          10,
+          8,
+          8
+        ],
+        "weights": {
+          "bones": 51,
+          "unweighted": 0,
+          "maxInfluences": 4,
+          "maxSumError": 1.2665987014770508e-07
+        }
+      },
+      {
+        "name": "WolfMount_LOD2",
+        "vertices": 1264,
+        "triangles": 759,
+        "uvLayers": 1,
+        "nonFiniteVertices": 0,
+        "zeroAreaTriangles": 0,
+        "weldedIslands": 146,
+        "smallIslandsUnder8Vertices": 113,
+        "weldedBoundaryEdges": 1187,
+        "weldedEdgesOver2Faces": 0,
+        "islandSizesLargest": [
+          106,
+          48,
+          31,
+          31,
+          28,
+          27,
+          26,
+          24,
+          22,
+          22
+        ],
+        "weights": {
+          "bones": 51,
+          "unweighted": 0,
+          "maxInfluences": 4,
+          "maxSumError": 1.1920928955078125e-07
+        }
+      },
+      {
+        "name": "Icosphere",
+        "vertices": 42,
+        "triangles": 80,
+        "uvLayers": 1,
+        "nonFiniteVertices": 0,
+        "zeroAreaTriangles": 0,
+        "weldedIslands": 1,
+        "smallIslandsUnder8Vertices": 0,
+        "weldedBoundaryEdges": 0,
+        "weldedEdgesOver2Faces": 0,
+        "islandSizesLargest": [
+          42
+        ]
+      }
+    ],
+    "sha256After": "fb62d04a3603b19eb8ab0918b3897a0a412b0021ec863de03f12a47deda14139"
+  },
+  {
+    "package": "MeshyCreaturesV106",
+    "asset": "Beetle",
+    "path": "C:\\Users\\Usuario\\Documents\\Projetos\\Unity\\Infinite Gacha\\InfiniteGacha\\Vendor\\MeshyCreaturesV106\\Beetle\\model.glb",
+    "sha256Before": "cc33ee56070436d534674b2a56746092f70f666763f9aa53be754c949281a4e4",
+    "meshes": [
+      {
+        "name": "Beetle_LOD0",
+        "vertices": 3706,
+        "triangles": 4208,
+        "uvLayers": 1,
+        "nonFiniteVertices": 0,
+        "zeroAreaTriangles": 0,
+        "weldedIslands": 1,
+        "smallIslandsUnder8Vertices": 0,
+        "weldedBoundaryEdges": 0,
+        "weldedEdgesOver2Faces": 0,
+        "islandSizesLargest": [
+          2106
+        ],
+        "weights": {
+          "bones": 53,
+          "unweighted": 0,
+          "maxInfluences": 4,
+          "maxSumError": 1.0058283805847168e-07
+        }
+      },
+      {
+        "name": "Beetle_LOD1",
+        "vertices": 2243,
+        "triangles": 1893,
+        "uvLayers": 1,
+        "nonFiniteVertices": 0,
+        "zeroAreaTriangles": 0,
+        "weldedIslands": 33,
+        "smallIslandsUnder8Vertices": 13,
+        "weldedBoundaryEdges": 1683,
+        "weldedEdgesOver2Faces": 0,
+        "islandSizesLargest": [
+          1313,
+          55,
+          53,
+          30,
+          21,
+          17,
+          13,
+          12,
+          11,
+          10
+        ],
+        "weights": {
+          "bones": 53,
+          "unweighted": 0,
+          "maxInfluences": 4,
+          "maxSumError": 1.1920928955078125e-07
+        }
+      },
+      {
+        "name": "Beetle_LOD2",
+        "vertices": 1186,
+        "triangles": 757,
+        "uvLayers": 1,
+        "nonFiniteVertices": 0,
+        "zeroAreaTriangles": 0,
+        "weldedIslands": 119,
+        "smallIslandsUnder8Vertices": 89,
+        "weldedBoundaryEdges": 1091,
+        "weldedEdgesOver2Faces": 0,
+        "islandSizesLargest": [
+          174,
+          92,
+          48,
+          46,
+          18,
+          17,
+          15,
+          14,
+          14,
+          14
+        ],
+        "weights": {
+          "bones": 53,
+          "unweighted": 0,
+          "maxInfluences": 4,
+          "maxSumError": 1.341104507446289e-07
+        }
+      },
+      {
+        "name": "Icosphere",
+        "vertices": 42,
+        "triangles": 80,
+        "uvLayers": 1,
+        "nonFiniteVertices": 0,
+        "zeroAreaTriangles": 0,
+        "weldedIslands": 1,
+        "smallIslandsUnder8Vertices": 0,
+        "weldedBoundaryEdges": 0,
+        "weldedEdgesOver2Faces": 0,
+        "islandSizesLargest": [
+          42
+        ]
+      }
+    ],
+    "sha256After": "cc33ee56070436d534674b2a56746092f70f666763f9aa53be754c949281a4e4"
+  },
+  {
+    "package": "MeshyCreaturesV106",
+    "asset": "Goblin",
+    "path": "C:\\Users\\Usuario\\Documents\\Projetos\\Unity\\Infinite Gacha\\InfiniteGacha\\Vendor\\MeshyCreaturesV106\\Goblin\\model.glb",
+    "sha256Before": "37469fba3526e1a04abcf769513c8ddf9d7a33bbb8bb6776846892ad3ae7d71f",
+    "meshes": [
+      {
+        "name": "Goblin_LOD0",
+        "vertices": 3752,
+        "triangles": 4208,
+        "uvLayers": 1,
+        "nonFiniteVertices": 0,
+        "zeroAreaTriangles": 0,
+        "weldedIslands": 1,
+        "smallIslandsUnder8Vertices": 0,
+        "weldedBoundaryEdges": 0,
+        "weldedEdgesOver2Faces": 0,
+        "islandSizesLargest": [
+          2106
+        ],
+        "weights": {
+          "bones": 45,
+          "unweighted": 0,
+          "maxInfluences": 4,
+          "maxSumError": 9.96515154838562e-08
+        }
+      },
+      {
+        "name": "Goblin_LOD1",
+        "vertices": 2310,
+        "triangles": 1893,
+        "uvLayers": 1,
+        "nonFiniteVertices": 0,
+        "zeroAreaTriangles": 0,
+        "weldedIslands": 13,
+        "smallIslandsUnder8Vertices": 8,
+        "weldedBoundaryEdges": 1709,
+        "weldedEdgesOver2Faces": 0,
+        "islandSizesLargest": [
+          1588,
+          14,
+          13,
+          12,
+          8,
+          6,
+          3,
+          3,
+          3,
+          3
+        ],
+        "weights": {
+          "bones": 45,
+          "unweighted": 0,
+          "maxInfluences": 4,
+          "maxSumError": 1.1920928955078125e-07
+        }
+      },
+      {
+        "name": "Goblin_LOD2",
+        "vertices": 1165,
+        "triangles": 756,
+        "uvLayers": 1,
+        "nonFiniteVertices": 0,
+        "zeroAreaTriangles": 0,
+        "weldedIslands": 121,
+        "smallIslandsUnder8Vertices": 86,
+        "weldedBoundaryEdges": 1124,
+        "weldedEdgesOver2Faces": 0,
+        "islandSizesLargest": [
+          82,
+          57,
+          42,
+          42,
+          42,
+          40,
+          35,
+          25,
+          21,
+          21
+        ],
+        "weights": {
+          "bones": 45,
+          "unweighted": 0,
+          "maxInfluences": 4,
+          "maxSumError": 1.1920928955078125e-07
+        }
+      },
+      {
+        "name": "Icosphere",
+        "vertices": 42,
+        "triangles": 80,
+        "uvLayers": 1,
+        "nonFiniteVertices": 0,
+        "zeroAreaTriangles": 0,
+        "weldedIslands": 1,
+        "smallIslandsUnder8Vertices": 0,
+        "weldedBoundaryEdges": 0,
+        "weldedEdgesOver2Faces": 0,
+        "islandSizesLargest": [
+          42
+        ]
+      }
+    ],
+    "sha256After": "37469fba3526e1a04abcf769513c8ddf9d7a33bbb8bb6776846892ad3ae7d71f"
+  },
+  {
+    "package": "MeshyCreaturesV106",
+    "asset": "Horse",
+    "path": "C:\\Users\\Usuario\\Documents\\Projetos\\Unity\\Infinite Gacha\\InfiniteGacha\\Vendor\\MeshyCreaturesV106\\Horse\\model.glb",
+    "sha256Before": "f3aa1c8a6e9e8528eaf6ac974b077661b3a71cf885267e54af967235a6f4a42b",
+    "meshes": [
+      {
+        "name": "Horse_LOD0",
+        "vertices": 3990,
+        "triangles": 4206,
+        "uvLayers": 1,
+        "nonFiniteVertices": 0,
+        "zeroAreaTriangles": 0,
+        "weldedIslands": 4,
+        "smallIslandsUnder8Vertices": 0,
+        "weldedBoundaryEdges": 0,
+        "weldedEdgesOver2Faces": 0,
+        "islandSizesLargest": [
+          1931,
+          65,
+          53,
+          53
+        ],
+        "weights": {
+          "bones": 55,
+          "unweighted": 0,
+          "maxInfluences": 4,
+          "maxSumError": 1.0244548320770264e-07
+        }
+      },
+      {
+        "name": "Horse_LOD1",
+        "vertices": 2455,
+        "triangles": 1892,
+        "uvLayers": 1,
+        "nonFiniteVertices": 0,
+        "zeroAreaTriangles": 0,
+        "weldedIslands": 39,
+        "smallIslandsUnder8Vertices": 26,
+        "weldedBoundaryEdges": 1870,
+        "weldedEdgesOver2Faces": 0,
+        "islandSizesLargest": [
+          1396,
+          89,
+          41,
+          25,
+          18,
+          17,
+          13,
+          12,
+          10,
+          10
+        ],
+        "weights": {
+          "bones": 55,
+          "unweighted": 0,
+          "maxInfluences": 4,
+          "maxSumError": 1.30385160446167e-07
+        }
+      },
+      {
+        "name": "Horse_LOD2",
+        "vertices": 1182,
+        "triangles": 757,
+        "uvLayers": 1,
+        "nonFiniteVertices": 0,
+        "zeroAreaTriangles": 0,
+        "weldedIslands": 130,
+        "smallIslandsUnder8Vertices": 105,
+        "weldedBoundaryEdges": 1129,
+        "weldedEdgesOver2Faces": 0,
+        "islandSizesLargest": [
+          191,
+          180,
+          23,
+          18,
+          17,
+          16,
+          14,
+          13,
+          12,
+          11
+        ],
+        "weights": {
+          "bones": 55,
+          "unweighted": 0,
+          "maxInfluences": 4,
+          "maxSumError": 1.30385160446167e-07
+        }
+      },
+      {
+        "name": "Icosphere",
+        "vertices": 42,
+        "triangles": 80,
+        "uvLayers": 1,
+        "nonFiniteVertices": 0,
+        "zeroAreaTriangles": 0,
+        "weldedIslands": 1,
+        "smallIslandsUnder8Vertices": 0,
+        "weldedBoundaryEdges": 0,
+        "weldedEdgesOver2Faces": 0,
+        "islandSizesLargest": [
+          42
+        ]
+      }
+    ],
+    "sha256After": "f3aa1c8a6e9e8528eaf6ac974b077661b3a71cf885267e54af967235a6f4a42b"
+  },
+  {
+    "package": "MeshyCreaturesV106",
+    "asset": "Mantis",
+    "path": "C:\\Users\\Usuario\\Documents\\Projetos\\Unity\\Infinite Gacha\\InfiniteGacha\\Vendor\\MeshyCreaturesV106\\Mantis\\model.glb",
+    "sha256Before": "bbafca22e1fba219d751c64b1b1ba98263f69a5214371f71b8ff6e96e0877e50",
+    "meshes": [
+      {
+        "name": "Mantis_LOD0",
+        "vertices": 4084,
+        "triangles": 4216,
+        "uvLayers": 1,
+        "nonFiniteVertices": 0,
+        "zeroAreaTriangles": 0,
+        "weldedIslands": 3,
+        "smallIslandsUnder8Vertices": 0,
+        "weldedBoundaryEdges": 10,
+        "weldedEdgesOver2Faces": 0,
+        "islandSizesLargest": [
+          2067,
+          24,
+          23
+        ],
+        "weights": {
+          "bones": 42,
+          "unweighted": 0,
+          "maxInfluences": 4,
+          "maxSumError": 1.0844087228178978e-07
+        }
+      },
+      {
+        "name": "Mantis_LOD1",
+        "vertices": 2460,
+        "triangles": 1897,
+        "uvLayers": 1,
+        "nonFiniteVertices": 0,
+        "zeroAreaTriangles": 0,
+        "weldedIslands": 35,
+        "smallIslandsUnder8Vertices": 20,
+        "weldedBoundaryEdges": 1893,
+        "weldedEdgesOver2Faces": 0,
+        "islandSizesLargest": [
+          1360,
+          79,
+          44,
+          41,
+          40,
+          36,
+          17,
+          14,
+          13,
+          12
+        ],
+        "weights": {
+          "bones": 42,
+          "unweighted": 0,
+          "maxInfluences": 4,
+          "maxSumError": 1.1920928955078125e-07
+        }
+      },
+      {
+        "name": "Mantis_LOD2",
+        "vertices": 1223,
+        "triangles": 758,
+        "uvLayers": 1,
+        "nonFiniteVertices": 0,
+        "zeroAreaTriangles": 0,
+        "weldedIslands": 145,
+        "smallIslandsUnder8Vertices": 120,
+        "weldedBoundaryEdges": 1162,
+        "weldedEdgesOver2Faces": 0,
+        "islandSizesLargest": [
+          211,
+          42,
+          41,
+          38,
+          30,
+          28,
+          26,
+          25,
+          14,
+          12
+        ],
+        "weights": {
+          "bones": 42,
+          "unweighted": 0,
+          "maxInfluences": 4,
+          "maxSumError": 1.0989606380462646e-07
+        }
+      },
+      {
+        "name": "Icosphere",
+        "vertices": 42,
+        "triangles": 80,
+        "uvLayers": 1,
+        "nonFiniteVertices": 0,
+        "zeroAreaTriangles": 0,
+        "weldedIslands": 1,
+        "smallIslandsUnder8Vertices": 0,
+        "weldedBoundaryEdges": 0,
+        "weldedEdgesOver2Faces": 0,
+        "islandSizesLargest": [
+          42
+        ]
+      }
+    ],
+    "sha256After": "bbafca22e1fba219d751c64b1b1ba98263f69a5214371f71b8ff6e96e0877e50"
+  },
+  {
+    "package": "MeshyCreaturesV106",
+    "asset": "Ogre",
+    "path": "C:\\Users\\Usuario\\Documents\\Projetos\\Unity\\Infinite Gacha\\InfiniteGacha\\Vendor\\MeshyCreaturesV106\\Ogre\\model.glb",
+    "sha256Before": "2b4f80ddaeae25551519edb94be189935f1a6ccac871a1f7bd27609141cda3f1",
+    "meshes": [
+      {
+        "name": "Ogre_LOD0",
+        "vertices": 3786,
+        "triangles": 4223,
+        "uvLayers": 1,
+        "nonFiniteVertices": 0,
+        "zeroAreaTriangles": 0,
+        "weldedIslands": 1,
+        "smallIslandsUnder8Vertices": 0,
+        "weldedBoundaryEdges": 9,
+        "weldedEdgesOver2Faces": 0,
+        "islandSizesLargest": [
+          2114
+        ],
+        "weights": {
+          "bones": 69,
+          "unweighted": 0,
+          "maxInfluences": 4,
+          "maxSumError": 1.0803341865539551e-07
+        }
+      },
+      {
+        "name": "Ogre_LOD1",
+        "vertices": 2331,
+        "triangles": 1900,
+        "uvLayers": 1,
+        "nonFiniteVertices": 0,
+        "zeroAreaTriangles": 0,
+        "weldedIslands": 11,
+        "smallIslandsUnder8Vertices": 8,
+        "weldedBoundaryEdges": 1620,
+        "weldedEdgesOver2Faces": 0,
+        "islandSizesLargest": [
+          1556,
+          12,
+          8,
+          6,
+          6,
+          5,
+          5,
+          5,
+          4,
+          3
+        ],
+        "weights": {
+          "bones": 69,
+          "unweighted": 0,
+          "maxInfluences": 4,
+          "maxSumError": 1.2479722499847412e-07
+        }
+      },
+      {
+        "name": "Ogre_LOD2",
+        "vertices": 1145,
+        "triangles": 760,
+        "uvLayers": 1,
+        "nonFiniteVertices": 0,
+        "zeroAreaTriangles": 0,
+        "weldedIslands": 105,
+        "smallIslandsUnder8Vertices": 65,
+        "weldedBoundaryEdges": 1092,
+        "weldedEdgesOver2Faces": 0,
+        "islandSizesLargest": [
+          61,
+          59,
+          56,
+          45,
+          39,
+          31,
+          30,
+          25,
+          24,
+          22
+        ],
+        "weights": {
+          "bones": 69,
+          "unweighted": 0,
+          "maxInfluences": 4,
+          "maxSumError": 1.2293457984924316e-07
+        }
+      },
+      {
+        "name": "Icosphere",
+        "vertices": 42,
+        "triangles": 80,
+        "uvLayers": 1,
+        "nonFiniteVertices": 0,
+        "zeroAreaTriangles": 0,
+        "weldedIslands": 1,
+        "smallIslandsUnder8Vertices": 0,
+        "weldedBoundaryEdges": 0,
+        "weldedEdgesOver2Faces": 0,
+        "islandSizesLargest": [
+          42
+        ]
+      }
+    ],
+    "sha256After": "2b4f80ddaeae25551519edb94be189935f1a6ccac871a1f7bd27609141cda3f1"
+  },
+  {
+    "package": "MeshyCreaturesV106",
+    "asset": "Werewolf",
+    "path": "C:\\Users\\Usuario\\Documents\\Projetos\\Unity\\Infinite Gacha\\InfiniteGacha\\Vendor\\MeshyCreaturesV106\\Werewolf\\model.glb",
+    "sha256Before": "f496e2aabab5fb1c48d8ec910d30d2999ece965963ebe87e25de4e5af5ab0a97",
+    "meshes": [
+      {
+        "name": "Werewolf_LOD0",
+        "vertices": 3955,
+        "triangles": 4206,
+        "uvLayers": 1,
+        "nonFiniteVertices": 0,
+        "zeroAreaTriangles": 0,
+        "weldedIslands": 1,
+        "smallIslandsUnder8Vertices": 0,
+        "weldedBoundaryEdges": 0,
+        "weldedEdgesOver2Faces": 0,
+        "islandSizesLargest": [
+          2105
+        ],
+        "weights": {
+          "bones": 45,
+          "unweighted": 0,
+          "maxInfluences": 4,
+          "maxSumError": 1.043081283569336e-07
+        }
+      },
+      {
+        "name": "Werewolf_LOD1",
+        "vertices": 2452,
+        "triangles": 1892,
+        "uvLayers": 1,
+        "nonFiniteVertices": 0,
+        "zeroAreaTriangles": 0,
+        "weldedIslands": 21,
+        "smallIslandsUnder8Vertices": 14,
+        "weldedBoundaryEdges": 1858,
+        "weldedEdgesOver2Faces": 0,
+        "islandSizesLargest": [
+          1645,
+          17,
+          12,
+          11,
+          11,
+          9,
+          8,
+          6,
+          6,
+          6
+        ],
+        "weights": {
+          "bones": 45,
+          "unweighted": 0,
+          "maxInfluences": 4,
+          "maxSumError": 1.2665987014770508e-07
+        }
+      },
+      {
+        "name": "Werewolf_LOD2",
+        "vertices": 1208,
+        "triangles": 757,
+        "uvLayers": 1,
+        "nonFiniteVertices": 0,
+        "zeroAreaTriangles": 0,
+        "weldedIslands": 164,
+        "smallIslandsUnder8Vertices": 125,
+        "weldedBoundaryEdges": 1167,
+        "weldedEdgesOver2Faces": 0,
+        "islandSizesLargest": [
+          135,
+          21,
+          19,
+          18,
+          16,
+          16,
+          15,
+          15,
+          14,
+          14
+        ],
+        "weights": {
+          "bones": 45,
+          "unweighted": 0,
+          "maxInfluences": 4,
+          "maxSumError": 1.1920928955078125e-07
+        }
+      },
+      {
+        "name": "Icosphere",
+        "vertices": 42,
+        "triangles": 80,
+        "uvLayers": 1,
+        "nonFiniteVertices": 0,
+        "zeroAreaTriangles": 0,
+        "weldedIslands": 1,
+        "smallIslandsUnder8Vertices": 0,
+        "weldedBoundaryEdges": 0,
+        "weldedEdgesOver2Faces": 0,
+        "islandSizesLargest": [
+          42
+        ]
+      }
+    ],
+    "sha256After": "f496e2aabab5fb1c48d8ec910d30d2999ece965963ebe87e25de4e5af5ab0a97"
+  },
+  {
+    "package": "MeshyEnvironmentV103",
+    "asset": "Rocks",
+    "path": "C:\\Users\\Usuario\\Documents\\Projetos\\Unity\\Infinite Gacha\\InfiniteGacha\\Vendor\\MeshyEnvironmentV103\\Rocks\\model.glb",
+    "sha256Before": "05a188ac3d864493a13e36d21c534310fc0572bb6d2ca02a3d78a4d311d991b7",
+    "meshes": [
+      {
+        "name": "Rocks_LOD0",
+        "vertices": 3887,
+        "triangles": 3807,
+        "uvLayers": 1,
+        "nonFiniteVertices": 0,
+        "zeroAreaTriangles": 0,
+        "weldedIslands": 86,
+        "smallIslandsUnder8Vertices": 46,
+        "weldedBoundaryEdges": 23,
+        "weldedEdgesOver2Faces": 0,
+        "islandSizesLargest": [
+          257,
+          248,
+          199,
+          166,
+          114,
+          95,
+          81,
+          77,
+          65,
+          28
+        ]
+      },
+      {
+        "name": "Rocks_LOD1",
+        "vertices": 2004,
+        "triangles": 1638,
+        "uvLayers": 1,
+        "nonFiniteVertices": 0,
+        "zeroAreaTriangles": 0,
+        "weldedIslands": 86,
+        "smallIslandsUnder8Vertices": 69,
+        "weldedBoundaryEdges": 244,
+        "weldedEdgesOver2Faces": 0,
+        "islandSizesLargest": [
+          167,
+          139,
+          116,
+          85,
+          55,
+          47,
+          36,
+          34,
+          33,
+          13
+        ]
+      },
+      {
+        "name": "Rocks_LOD2",
+        "vertices": 1054,
+        "triangles": 604,
+        "uvLayers": 1,
+        "nonFiniteVertices": 0,
+        "zeroAreaTriangles": 0,
+        "weldedIslands": 86,
+        "smallIslandsUnder8Vertices": 75,
+        "weldedBoundaryEdges": 250,
+        "weldedEdgesOver2Faces": 0,
+        "islandSizesLargest": [
+          58,
+          44,
+          44,
+          30,
+          21,
+          16,
+          15,
+          14,
+          10,
+          9
+        ]
+      }
+    ],
+    "sha256After": "05a188ac3d864493a13e36d21c534310fc0572bb6d2ca02a3d78a4d311d991b7"
+  },
+  {
+    "package": "MeshyEnvironmentV103",
+    "asset": "TreeBroadleaf",
+    "path": "C:\\Users\\Usuario\\Documents\\Projetos\\Unity\\Infinite Gacha\\InfiniteGacha\\Vendor\\MeshyEnvironmentV103\\TreeBroadleaf\\model.glb",
+    "sha256Before": "f536b01f94689199f826b66c44bcaaefe7b299d264b2e3cb20e39788096b8f84",
+    "meshes": [
+      {
+        "name": "TreeBroadleaf_LOD0",
+        "vertices": 4627,
+        "triangles": 4246,
+        "uvLayers": 1,
+        "nonFiniteVertices": 0,
+        "zeroAreaTriangles": 0,
+        "weldedIslands": 8,
+        "smallIslandsUnder8Vertices": 0,
+        "weldedBoundaryEdges": 0,
+        "weldedEdgesOver2Faces": 0,
+        "islandSizesLargest": [
+          661,
+          295,
+          283,
+          209,
+          205,
+          192,
+          153,
+          139
+        ]
+      },
+      {
+        "name": "TreeBroadleaf_LOD1",
+        "vertices": 2691,
+        "triangles": 1910,
+        "uvLayers": 1,
+        "nonFiniteVertices": 0,
+        "zeroAreaTriangles": 0,
+        "weldedIslands": 8,
+        "smallIslandsUnder8Vertices": 0,
+        "weldedBoundaryEdges": 0,
+        "weldedEdgesOver2Faces": 0,
+        "islandSizesLargest": [
+          185,
+          154,
+          144,
+          121,
+          106,
+          105,
+          86,
+          68
+        ]
+      },
+      {
+        "name": "TreeBroadleaf_LOD2",
+        "vertices": 1457,
+        "triangles": 764,
+        "uvLayers": 1,
+        "nonFiniteVertices": 0,
+        "zeroAreaTriangles": 0,
+        "weldedIslands": 8,
+        "smallIslandsUnder8Vertices": 0,
+        "weldedBoundaryEdges": 0,
+        "weldedEdgesOver2Faces": 0,
+        "islandSizesLargest": [
+          98,
+          59,
+          56,
+          46,
+          41,
+          41,
+          32,
+          23
+        ]
+      }
+    ],
+    "sha256After": "f536b01f94689199f826b66c44bcaaefe7b299d264b2e3cb20e39788096b8f84"
+  },
+  {
+    "package": "MeshyEnvironmentV103",
+    "asset": "TreeEvergreen",
+    "path": "C:\\Users\\Usuario\\Documents\\Projetos\\Unity\\Infinite Gacha\\InfiniteGacha\\Vendor\\MeshyEnvironmentV103\\TreeEvergreen\\model.glb",
+    "sha256Before": "02bfbac1eeccdb80169a4378973e979d0120d3b6420bcfad5d7b92daaa94d40a",
+    "meshes": [
+      {
+        "name": "TreeEvergreen_LOD0",
+        "vertices": 6393,
+        "triangles": 4233,
+        "uvLayers": 1,
+        "nonFiniteVertices": 0,
+        "zeroAreaTriangles": 0,
+        "weldedIslands": 27,
+        "smallIslandsUnder8Vertices": 0,
+        "weldedBoundaryEdges": 27,
+        "weldedEdgesOver2Faces": 0,
+        "islandSizesLargest": [
+          225,
+          213,
+          116,
+          116,
+          111,
+          106,
+          103,
+          94,
+          88,
+          81
+        ]
+      },
+      {
+        "name": "TreeEvergreen_LOD1",
+        "vertices": 3506,
+        "triangles": 1903,
+        "uvLayers": 1,
+        "nonFiniteVertices": 0,
+        "zeroAreaTriangles": 0,
+        "weldedIslands": 27,
+        "smallIslandsUnder8Vertices": 0,
+        "weldedBoundaryEdges": 23,
+        "weldedEdgesOver2Faces": 0,
+        "islandSizesLargest": [
+          106,
+          100,
+          61,
+          57,
+          55,
+          48,
+          44,
+          43,
+          39,
+          38
+        ]
+      },
+      {
+        "name": "TreeEvergreen_LOD2",
+        "vertices": 1676,
+        "triangles": 759,
+        "uvLayers": 1,
+        "nonFiniteVertices": 0,
+        "zeroAreaTriangles": 0,
+        "weldedIslands": 27,
+        "smallIslandsUnder8Vertices": 5,
+        "weldedBoundaryEdges": 23,
+        "weldedEdgesOver2Faces": 0,
+        "islandSizesLargest": [
+          48,
+          43,
+          29,
+          24,
+          24,
+          23,
+          20,
+          19,
+          18,
+          18
+        ]
+      }
+    ],
+    "sha256After": "02bfbac1eeccdb80169a4378973e979d0120d3b6420bcfad5d7b92daaa94d40a"
+  },
+  {
+    "package": "MeshyEnvironmentV103",
+    "asset": "Wall",
+    "path": "C:\\Users\\Usuario\\Documents\\Projetos\\Unity\\Infinite Gacha\\InfiniteGacha\\Vendor\\MeshyEnvironmentV103\\Wall\\model.glb",
+    "sha256Before": "94df4e087ab41d457e95c33a23ae8599ad8be005b60eec8b82ddc958720f6480",
+    "meshes": [
+      {
+        "name": "Wall_LOD0",
+        "vertices": 4204,
+        "triangles": 3347,
+        "uvLayers": 1,
+        "nonFiniteVertices": 0,
+        "zeroAreaTriangles": 0,
+        "weldedIslands": 185,
+        "smallIslandsUnder8Vertices": 0,
+        "weldedBoundaryEdges": 41,
+        "weldedEdgesOver2Faces": 0,
+        "islandSizesLargest": [
+          66,
+          32,
+          30,
+          27,
+          24,
+          24,
+          24,
+          23,
+          23,
+          22
+        ]
+      },
+      {
+        "name": "Wall_LOD1",
+        "vertices": 2536,
+        "triangles": 1505,
+        "uvLayers": 1,
+        "nonFiniteVertices": 0,
+        "zeroAreaTriangles": 0,
+        "weldedIslands": 185,
+        "smallIslandsUnder8Vertices": 133,
+        "weldedBoundaryEdges": 41,
+        "weldedEdgesOver2Faces": 0,
+        "islandSizesLargest": [
+          27,
+          19,
+          14,
+          14,
+          14,
+          13,
+          13,
+          12,
+          10,
+          10
+        ]
+      },
+      {
+        "name": "Wall_LOD2",
+        "vertices": 1075,
+        "triangles": 447,
+        "uvLayers": 1,
+        "nonFiniteVertices": 0,
+        "zeroAreaTriangles": 0,
+        "weldedIslands": 185,
+        "smallIslandsUnder8Vertices": 179,
+        "weldedBoundaryEdges": 505,
+        "weldedEdgesOver2Faces": 0,
+        "islandSizesLargest": [
+          17,
+          13,
+          10,
+          10,
+          9,
+          8,
+          7,
+          7,
+          7,
+          6
+        ]
+      }
+    ],
+    "sha256After": "94df4e087ab41d457e95c33a23ae8599ad8be005b60eec8b82ddc958720f6480"
+  },
+  {
+    "package": "MeshyEnvironmentV103",
+    "asset": "Well",
+    "path": "C:\\Users\\Usuario\\Documents\\Projetos\\Unity\\Infinite Gacha\\InfiniteGacha\\Vendor\\MeshyEnvironmentV103\\Well\\model.glb",
+    "sha256Before": "45aad0fb1847d4529f29e0eeed58cf11be11b0da414ef9d23e8c958db6dedb4e",
+    "meshes": [
+      {
+        "name": "Well_LOD0",
+        "vertices": 5354,
+        "triangles": 3856,
+        "uvLayers": 1,
+        "nonFiniteVertices": 0,
+        "zeroAreaTriangles": 0,
+        "weldedIslands": 96,
+        "smallIslandsUnder8Vertices": 9,
+        "weldedBoundaryEdges": 30,
+        "weldedEdgesOver2Faces": 0,
+        "islandSizesLargest": [
+          171,
+          123,
+          74,
+          73,
+          58,
+          50,
+          46,
+          42,
+          34,
+          33
+        ]
+      },
+      {
+        "name": "Well_LOD1",
+        "vertices": 3016,
+        "triangles": 1733,
+        "uvLayers": 1,
+        "nonFiniteVertices": 0,
+        "zeroAreaTriangles": 0,
+        "weldedIslands": 96,
+        "smallIslandsUnder8Vertices": 23,
+        "weldedBoundaryEdges": 35,
+        "weldedEdgesOver2Faces": 0,
+        "islandSizesLargest": [
+          126,
+          52,
+          33,
+          23,
+          23,
+          23,
+          22,
+          20,
+          19,
+          18
+        ]
+      },
+      {
+        "name": "Well_LOD2",
+        "vertices": 1434,
+        "triangles": 672,
+        "uvLayers": 1,
+        "nonFiniteVertices": 0,
+        "zeroAreaTriangles": 0,
+        "weldedIslands": 96,
+        "smallIslandsUnder8Vertices": 85,
+        "weldedBoundaryEdges": 82,
+        "weldedEdgesOver2Faces": 0,
+        "islandSizesLargest": [
+          48,
+          13,
+          13,
+          11,
+          11,
+          10,
+          10,
+          10,
+          10,
+          9
+        ]
+      }
+    ],
+    "sha256After": "45aad0fb1847d4529f29e0eeed58cf11be11b0da414ef9d23e8c958db6dedb4e"
+  },
+  {
+    "package": "MeshyEnvironmentV1031",
+    "asset": "TreeEvergreen",
+    "path": "C:\\Users\\Usuario\\Documents\\Projetos\\Unity\\Infinite Gacha\\InfiniteGacha\\Vendor\\MeshyEnvironmentV1031\\TreeEvergreen\\model.glb",
+    "sha256Before": "d40e8395b5872b2174a8ce9fcc219458b5cfb1510b51ff4235ab55d5e17c4f27",
+    "meshes": [
+      {
+        "name": "TreeEvergreen_LOD0",
+        "vertices": 6393,
+        "triangles": 4233,
+        "uvLayers": 1,
+        "nonFiniteVertices": 0,
+        "zeroAreaTriangles": 0,
+        "weldedIslands": 27,
+        "smallIslandsUnder8Vertices": 0,
+        "weldedBoundaryEdges": 27,
+        "weldedEdgesOver2Faces": 0,
+        "islandSizesLargest": [
+          225,
+          213,
+          116,
+          116,
+          111,
+          106,
+          103,
+          94,
+          88,
+          81
+        ]
+      },
+      {
+        "name": "TreeEvergreen_LOD1",
+        "vertices": 3506,
+        "triangles": 1903,
+        "uvLayers": 1,
+        "nonFiniteVertices": 0,
+        "zeroAreaTriangles": 0,
+        "weldedIslands": 27,
+        "smallIslandsUnder8Vertices": 0,
+        "weldedBoundaryEdges": 23,
+        "weldedEdgesOver2Faces": 0,
+        "islandSizesLargest": [
+          106,
+          100,
+          61,
+          57,
+          55,
+          48,
+          44,
+          43,
+          39,
+          38
+        ]
+      },
+      {
+        "name": "TreeEvergreen_LOD2",
+        "vertices": 1676,
+        "triangles": 759,
+        "uvLayers": 1,
+        "nonFiniteVertices": 0,
+        "zeroAreaTriangles": 0,
+        "weldedIslands": 27,
+        "smallIslandsUnder8Vertices": 5,
+        "weldedBoundaryEdges": 23,
+        "weldedEdgesOver2Faces": 0,
+        "islandSizesLargest": [
+          48,
+          43,
+          29,
+          24,
+          24,
+          23,
+          20,
+          19,
+          18,
+          18
+        ]
+      }
+    ],
+    "sha256After": "d40e8395b5872b2174a8ce9fcc219458b5cfb1510b51ff4235ab55d5e17c4f27"
+  },
+  {
+    "package": "MeshyEquipmentRuinsV110",
+    "asset": "LongSword",
+    "path": "C:\\Users\\Usuario\\Documents\\Projetos\\Unity\\Infinite Gacha\\InfiniteGacha\\Vendor\\MeshyEquipmentRuinsV110\\LongSword\\model.glb",
+    "sha256Before": "142b7ffed8ff0499bdf9e792e02bb1f71487413a5b14956636700db83c6e5e40",
+    "meshes": [
+      {
+        "name": "LongSword_LOD0",
+        "vertices": 3787,
+        "triangles": 3720,
+        "uvLayers": 1,
+        "nonFiniteVertices": 0,
+        "zeroAreaTriangles": 0,
+        "weldedIslands": 30,
+        "smallIslandsUnder8Vertices": 0,
+        "weldedBoundaryEdges": 410,
+        "weldedEdgesOver2Faces": 0,
+        "islandSizesLargest": [
+          611,
+          344,
+          342,
+          210,
+          113,
+          86,
+          79,
+          20,
+          16,
+          14
+        ]
+      },
+      {
+        "name": "LongSword_LOD1",
+        "vertices": 2269,
+        "triangles": 1671,
+        "uvLayers": 1,
+        "nonFiniteVertices": 0,
+        "zeroAreaTriangles": 0,
+        "weldedIslands": 31,
+        "smallIslandsUnder8Vertices": 22,
+        "weldedBoundaryEdges": 317,
+        "weldedEdgesOver2Faces": 0,
+        "islandSizesLargest": [
+          292,
+          167,
+          153,
+          84,
+          80,
+          60,
+          54,
+          14,
+          9,
+          6
+        ]
+      },
+      {
+        "name": "LongSword_LOD2",
+        "vertices": 1188,
+        "triangles": 644,
+        "uvLayers": 1,
+        "nonFiniteVertices": 0,
+        "zeroAreaTriangles": 0,
+        "weldedIslands": 31,
+        "smallIslandsUnder8Vertices": 23,
+        "weldedBoundaryEdges": 264,
+        "weldedEdgesOver2Faces": 0,
+        "islandSizesLargest": [
+          120,
+          66,
+          65,
+          50,
+          34,
+          29,
+          27,
+          10,
+          4,
+          3
+        ]
+      }
+    ],
+    "sha256After": "142b7ffed8ff0499bdf9e792e02bb1f71487413a5b14956636700db83c6e5e40"
+  },
+  {
+    "package": "MeshyEquipmentRuinsV110",
+    "asset": "Musket",
+    "path": "C:\\Users\\Usuario\\Documents\\Projetos\\Unity\\Infinite Gacha\\InfiniteGacha\\Vendor\\MeshyEquipmentRuinsV110\\Musket\\model.glb",
+    "sha256Before": "1987677f99ef233c5c9116fcae6620fdf6e6f6425888d67d177a9868fba18722",
+    "meshes": [
+      {
+        "name": "Musket_LOD0",
+        "vertices": 4539,
+        "triangles": 4038,
+        "uvLayers": 1,
+        "nonFiniteVertices": 0,
+        "zeroAreaTriangles": 0,
+        "weldedIslands": 14,
+        "smallIslandsUnder8Vertices": 0,
+        "weldedBoundaryEdges": 70,
+        "weldedEdgesOver2Faces": 0,
+        "islandSizesLargest": [
+          1245,
+          189,
+          135,
+          84,
+          79,
+          72,
+          42,
+          42,
+          33,
+          33
+        ]
+      },
+      {
+        "name": "Musket_LOD1",
+        "vertices": 2483,
+        "triangles": 1816,
+        "uvLayers": 1,
+        "nonFiniteVertices": 0,
+        "zeroAreaTriangles": 0,
+        "weldedIslands": 14,
+        "smallIslandsUnder8Vertices": 0,
+        "weldedBoundaryEdges": 48,
+        "weldedEdgesOver2Faces": 0,
+        "islandSizesLargest": [
+          578,
+          99,
+          59,
+          43,
+          33,
+          33,
+          23,
+          22,
+          14,
+          10
+        ]
+      },
+      {
+        "name": "Musket_LOD2",
+        "vertices": 1201,
+        "triangles": 722,
+        "uvLayers": 1,
+        "nonFiniteVertices": 0,
+        "zeroAreaTriangles": 0,
+        "weldedIslands": 14,
+        "smallIslandsUnder8Vertices": 6,
+        "weldedBoundaryEdges": 44,
+        "weldedEdgesOver2Faces": 0,
+        "islandSizesLargest": [
+          226,
+          47,
+          29,
+          23,
+          14,
+          13,
+          9,
+          9,
+          6,
+          5
+        ]
+      }
+    ],
+    "sha256After": "1987677f99ef233c5c9116fcae6620fdf6e6f6425888d67d177a9868fba18722"
+  },
+  {
+    "package": "MeshyEquipmentRuinsV110",
+    "asset": "RuinsPillar",
+    "path": "C:\\Users\\Usuario\\Documents\\Projetos\\Unity\\Infinite Gacha\\InfiniteGacha\\Vendor\\MeshyEquipmentRuinsV110\\RuinsPillar\\model.glb",
+    "sha256Before": "8c706c3b1155874cf768d32d4908398b64237a4b448c52e1c9b67462841d69c0",
+    "meshes": [
+      {
+        "name": "RuinsPillar_LOD0",
+        "vertices": 4387,
+        "triangles": 3881,
+        "uvLayers": 1,
+        "nonFiniteVertices": 0,
+        "zeroAreaTriangles": 0,
+        "weldedIslands": 22,
+        "smallIslandsUnder8Vertices": 0,
+        "weldedBoundaryEdges": 201,
+        "weldedEdgesOver2Faces": 0,
+        "islandSizesLargest": [
+          245,
+          245,
+          169,
+          160,
+          138,
+          133,
+          114,
+          109,
+          104,
+          97
+        ]
+      },
+      {
+        "name": "RuinsPillar_LOD1",
+        "vertices": 2570,
+        "triangles": 1745,
+        "uvLayers": 1,
+        "nonFiniteVertices": 0,
+        "zeroAreaTriangles": 0,
+        "weldedIslands": 22,
+        "smallIslandsUnder8Vertices": 0,
+        "weldedBoundaryEdges": 189,
+        "weldedEdgesOver2Faces": 0,
+        "islandSizesLargest": [
+          129,
+          126,
+          98,
+          80,
+          74,
+          73,
+          60,
+          59,
+          36,
+          35
+        ]
+      },
+      {
+        "name": "RuinsPillar_LOD2",
+        "vertices": 1362,
+        "triangles": 698,
+        "uvLayers": 1,
+        "nonFiniteVertices": 0,
+        "zeroAreaTriangles": 0,
+        "weldedIslands": 22,
+        "smallIslandsUnder8Vertices": 4,
+        "weldedBoundaryEdges": 138,
+        "weldedEdgesOver2Faces": 0,
+        "islandSizesLargest": [
+          62,
+          60,
+          44,
+          38,
+          37,
+          33,
+          25,
+          23,
+          17,
+          14
+        ]
+      }
+    ],
+    "sha256After": "8c706c3b1155874cf768d32d4908398b64237a4b448c52e1c9b67462841d69c0"
+  },
+  {
+    "package": "MeshyEquipmentRuinsV110",
+    "asset": "ShortSword",
+    "path": "C:\\Users\\Usuario\\Documents\\Projetos\\Unity\\Infinite Gacha\\InfiniteGacha\\Vendor\\MeshyEquipmentRuinsV110\\ShortSword\\model.glb",
+    "sha256Before": "b6ea8d27273b9ac5863d3b1a20c61f82d2b9f2cb2199347a9a0fb3cb194e8430",
+    "meshes": [
+      {
+        "name": "ShortSword_LOD0",
+        "vertices": 4389,
+        "triangles": 4224,
+        "uvLayers": 1,
+        "nonFiniteVertices": 0,
+        "zeroAreaTriangles": 0,
+        "weldedIslands": 8,
+        "smallIslandsUnder8Vertices": 0,
+        "weldedBoundaryEdges": 108,
+        "weldedEdgesOver2Faces": 0,
+        "islandSizesLargest": [
+          450,
+          365,
+          353,
+          351,
+          309,
+          162,
+          78,
+          57
+        ]
+      },
+      {
+        "name": "ShortSword_LOD1",
+        "vertices": 2622,
+        "triangles": 1900,
+        "uvLayers": 1,
+        "nonFiniteVertices": 0,
+        "zeroAreaTriangles": 0,
+        "weldedIslands": 8,
+        "smallIslandsUnder8Vertices": 0,
+        "weldedBoundaryEdges": 84,
+        "weldedEdgesOver2Faces": 0,
+        "islandSizesLargest": [
+          204,
+          182,
+          176,
+          168,
+          114,
+          61,
+          29,
+          17
+        ]
+      },
+      {
+        "name": "ShortSword_LOD2",
+        "vertices": 1409,
+        "triangles": 760,
+        "uvLayers": 1,
+        "nonFiniteVertices": 0,
+        "zeroAreaTriangles": 0,
+        "weldedIslands": 8,
+        "smallIslandsUnder8Vertices": 0,
+        "weldedBoundaryEdges": 68,
+        "weldedEdgesOver2Faces": 0,
+        "islandSizesLargest": [
+          75,
+          72,
+          70,
+          65,
+          48,
+          24,
+          11,
+          8
+        ]
+      }
+    ],
+    "sha256After": "b6ea8d27273b9ac5863d3b1a20c61f82d2b9f2cb2199347a9a0fb3cb194e8430"
+  },
+  {
+    "package": "MeshyTenWeaponsV115",
+    "asset": "Dao",
+    "path": "C:\\Users\\Usuario\\Documents\\Projetos\\Unity\\Infinite Gacha\\InfiniteGacha\\Vendor\\MeshyTenWeaponsV115\\Dao\\model.glb",
+    "sha256Before": "a1b22fb1eeaee9e263d0efae42e51749b6b57fa1114c506416114e32c8258d4d",
+    "meshes": [
+      {
+        "name": "Dao_LOD0",
+        "vertices": 4002,
+        "triangles": 4138,
+        "uvLayers": 1,
+        "nonFiniteVertices": 0,
+        "zeroAreaTriangles": 0,
+        "weldedIslands": 4,
+        "smallIslandsUnder8Vertices": 0,
+        "weldedBoundaryEdges": 32,
+        "weldedEdgesOver2Faces": 0,
+        "islandSizesLargest": [
+          1031,
+          502,
+          299,
+          254
+        ]
+      },
+      {
+        "name": "Dao_LOD1",
+        "vertices": 2233,
+        "triangles": 1861,
+        "uvLayers": 1,
+        "nonFiniteVertices": 0,
+        "zeroAreaTriangles": 0,
+        "weldedIslands": 4,
+        "smallIslandsUnder8Vertices": 0,
+        "weldedBoundaryEdges": 23,
+        "weldedEdgesOver2Faces": 0,
+        "islandSizesLargest": [
+          511,
+          167,
+          167,
+          98
+        ]
+      },
+      {
+        "name": "Dao_LOD2",
+        "vertices": 1183,
+        "triangles": 744,
+        "uvLayers": 1,
+        "nonFiniteVertices": 0,
+        "zeroAreaTriangles": 0,
+        "weldedIslands": 4,
+        "smallIslandsUnder8Vertices": 0,
+        "weldedBoundaryEdges": 16,
+        "weldedEdgesOver2Faces": 0,
+        "islandSizesLargest": [
+          193,
+          74,
+          65,
+          49
+        ]
+      }
+    ],
+    "sha256After": "a1b22fb1eeaee9e263d0efae42e51749b6b57fa1114c506416114e32c8258d4d"
+  },
+  {
+    "package": "MeshyTenWeaponsV115",
+    "asset": "Falcata",
+    "path": "C:\\Users\\Usuario\\Documents\\Projetos\\Unity\\Infinite Gacha\\InfiniteGacha\\Vendor\\MeshyTenWeaponsV115\\Falcata\\model.glb",
+    "sha256Before": "606a91992f28fb4f8d824abafd56ac78c889ed9208b3405b9ac0e1a7a3caafd7",
+    "meshes": [
+      {
+        "name": "Falcata_LOD0",
+        "vertices": 3603,
+        "triangles": 4183,
+        "uvLayers": 1,
+        "nonFiniteVertices": 0,
+        "zeroAreaTriangles": 0,
+        "weldedIslands": 3,
+        "smallIslandsUnder8Vertices": 0,
+        "weldedBoundaryEdges": 23,
+        "weldedEdgesOver2Faces": 0,
+        "islandSizesLargest": [
+          2036,
+          36,
+          35
+        ]
+      },
+      {
+        "name": "Falcata_LOD1",
+        "vertices": 2082,
+        "triangles": 1881,
+        "uvLayers": 1,
+        "nonFiniteVertices": 0,
+        "zeroAreaTriangles": 0,
+        "weldedIslands": 3,
+        "smallIslandsUnder8Vertices": 0,
+        "weldedBoundaryEdges": 13,
+        "weldedEdgesOver2Faces": 0,
+        "islandSizesLargest": [
+          917,
+          18,
+          16
+        ]
+      },
+      {
+        "name": "Falcata_LOD2",
+        "vertices": 1145,
+        "triangles": 751,
+        "uvLayers": 1,
+        "nonFiniteVertices": 0,
+        "zeroAreaTriangles": 0,
+        "weldedIslands": 3,
+        "smallIslandsUnder8Vertices": 1,
+        "weldedBoundaryEdges": 7,
+        "weldedEdgesOver2Faces": 0,
+        "islandSizesLargest": [
+          368,
+          8,
+          7
+        ]
+      }
+    ],
+    "sha256After": "606a91992f28fb4f8d824abafd56ac78c889ed9208b3405b9ac0e1a7a3caafd7"
+  },
+  {
+    "package": "MeshyTenWeaponsV115",
+    "asset": "Jian",
+    "path": "C:\\Users\\Usuario\\Documents\\Projetos\\Unity\\Infinite Gacha\\InfiniteGacha\\Vendor\\MeshyTenWeaponsV115\\Jian\\model.glb",
+    "sha256Before": "4dd216bb17719b2e35e024ac2500f2eefbb297ceffc64365349bc6ac4937b083",
+    "meshes": [
+      {
+        "name": "Jian_LOD0",
+        "vertices": 3742,
+        "triangles": 3940,
+        "uvLayers": 1,
+        "nonFiniteVertices": 0,
+        "zeroAreaTriangles": 0,
+        "weldedIslands": 17,
+        "smallIslandsUnder8Vertices": 0,
+        "weldedBoundaryEdges": 242,
+        "weldedEdgesOver2Faces": 0,
+        "islandSizesLargest": [
+          838,
+          342,
+          271,
+          118,
+          74,
+          72,
+          42,
+          42,
+          41,
+          41
+        ]
+      },
+      {
+        "name": "Jian_LOD1",
+        "vertices": 2214,
+        "triangles": 1772,
+        "uvLayers": 1,
+        "nonFiniteVertices": 0,
+        "zeroAreaTriangles": 0,
+        "weldedIslands": 17,
+        "smallIslandsUnder8Vertices": 0,
+        "weldedBoundaryEdges": 170,
+        "weldedEdgesOver2Faces": 0,
+        "islandSizesLargest": [
+          372,
+          158,
+          121,
+          55,
+          46,
+          43,
+          24,
+          23,
+          22,
+          20
+        ]
+      },
+      {
+        "name": "Jian_LOD2",
+        "vertices": 1211,
+        "triangles": 708,
+        "uvLayers": 1,
+        "nonFiniteVertices": 0,
+        "zeroAreaTriangles": 0,
+        "weldedIslands": 17,
+        "smallIslandsUnder8Vertices": 3,
+        "weldedBoundaryEdges": 100,
+        "weldedEdgesOver2Faces": 0,
+        "islandSizesLargest": [
+          141,
+          64,
+          48,
+          27,
+          27,
+          23,
+          12,
+          11,
+          11,
+          10
+        ]
+      }
+    ],
+    "sha256After": "4dd216bb17719b2e35e024ac2500f2eefbb297ceffc64365349bc6ac4937b083"
+  },
+  {
+    "package": "MeshyTenWeaponsV115",
+    "asset": "Katana",
+    "path": "C:\\Users\\Usuario\\Documents\\Projetos\\Unity\\Infinite Gacha\\InfiniteGacha\\Vendor\\MeshyTenWeaponsV115\\Katana\\model.glb",
+    "sha256Before": "8e0ffdd71d0f47295a36b9be0bb9bfc61e750d4e0e606c6f00dd9d20ae02bdf4",
+    "meshes": [
+      {
+        "name": "Katana_LOD0",
+        "vertices": 3620,
+        "triangles": 3649,
+        "uvLayers": 1,
+        "nonFiniteVertices": 0,
+        "zeroAreaTriangles": 0,
+        "weldedIslands": 12,
+        "smallIslandsUnder8Vertices": 0,
+        "weldedBoundaryEdges": 523,
+        "weldedEdgesOver2Faces": 0,
+        "islandSizesLargest": [
+          328,
+          326,
+          214,
+          195,
+          171,
+          171,
+          169,
+          166,
+          143,
+          116
+        ]
+      },
+      {
+        "name": "Katana_LOD1",
+        "vertices": 2115,
+        "triangles": 1642,
+        "uvLayers": 1,
+        "nonFiniteVertices": 0,
+        "zeroAreaTriangles": 0,
+        "weldedIslands": 12,
+        "smallIslandsUnder8Vertices": 0,
+        "weldedBoundaryEdges": 402,
+        "weldedEdgesOver2Faces": 0,
+        "islandSizesLargest": [
+          176,
+          172,
+          89,
+          87,
+          85,
+          84,
+          82,
+          80,
+          76,
+          48
+        ]
+      },
+      {
+        "name": "Katana_LOD2",
+        "vertices": 1096,
+        "triangles": 655,
+        "uvLayers": 1,
+        "nonFiniteVertices": 0,
+        "zeroAreaTriangles": 0,
+        "weldedIslands": 12,
+        "smallIslandsUnder8Vertices": 0,
+        "weldedBoundaryEdges": 237,
+        "weldedEdgesOver2Faces": 0,
+        "islandSizesLargest": [
+          74,
+          70,
+          39,
+          38,
+          36,
+          35,
+          34,
+          33,
+          33,
+          30
+        ]
+      }
+    ],
+    "sha256After": "8e0ffdd71d0f47295a36b9be0bb9bfc61e750d4e0e606c6f00dd9d20ae02bdf4"
+  },
+  {
+    "package": "MeshyTenWeaponsV115",
+    "asset": "Nodachi",
+    "path": "C:\\Users\\Usuario\\Documents\\Projetos\\Unity\\Infinite Gacha\\InfiniteGacha\\Vendor\\MeshyTenWeaponsV115\\Nodachi\\model.glb",
+    "sha256Before": "c4eac759e6e9941eb916e244bdadaa4b9039bc22e0744ccaf0f5e4626f2861ca",
+    "meshes": [
+      {
+        "name": "Nodachi_LOD0",
+        "vertices": 3843,
+        "triangles": 4166,
+        "uvLayers": 1,
+        "nonFiniteVertices": 0,
+        "zeroAreaTriangles": 0,
+        "weldedIslands": 5,
+        "smallIslandsUnder8Vertices": 0,
+        "weldedBoundaryEdges": 18,
+        "weldedEdgesOver2Faces": 0,
+        "islandSizesLargest": [
+          559,
+          546,
+          406,
+          304,
+          284
+        ]
+      },
+      {
+        "name": "Nodachi_LOD1",
+        "vertices": 2225,
+        "triangles": 1874,
+        "uvLayers": 1,
+        "nonFiniteVertices": 0,
+        "zeroAreaTriangles": 0,
+        "weldedIslands": 5,
+        "smallIslandsUnder8Vertices": 0,
+        "weldedBoundaryEdges": 18,
+        "weldedEdgesOver2Faces": 0,
+        "islandSizesLargest": [
+          294,
+          261,
+          215,
+          97,
+          86
+        ]
+      },
+      {
+        "name": "Nodachi_LOD2",
+        "vertices": 1186,
+        "triangles": 748,
+        "uvLayers": 1,
+        "nonFiniteVertices": 0,
+        "zeroAreaTriangles": 0,
+        "weldedIslands": 5,
+        "smallIslandsUnder8Vertices": 0,
+        "weldedBoundaryEdges": 12,
+        "weldedEdgesOver2Faces": 0,
+        "islandSizesLargest": [
+          116,
+          116,
+          83,
+          39,
+          33
+        ]
+      }
+    ],
+    "sha256After": "c4eac759e6e9941eb916e244bdadaa4b9039bc22e0744ccaf0f5e4626f2861ca"
+  },
+  {
+    "package": "MeshyTenWeaponsV115",
+    "asset": "Pistol",
+    "path": "C:\\Users\\Usuario\\Documents\\Projetos\\Unity\\Infinite Gacha\\InfiniteGacha\\Vendor\\MeshyTenWeaponsV115\\Pistol\\model.glb",
+    "sha256Before": "f74f8c14e2db3a3609e6db306f704c098e3ab60843aa56f9459bb22fca1b9fca",
+    "meshes": [
+      {
+        "name": "Pistol_LOD0",
+        "vertices": 3993,
+        "triangles": 4168,
+        "uvLayers": 1,
+        "nonFiniteVertices": 0,
+        "zeroAreaTriangles": 0,
+        "weldedIslands": 3,
+        "smallIslandsUnder8Vertices": 0,
+        "weldedBoundaryEdges": 54,
+        "weldedEdgesOver2Faces": 0,
+        "islandSizesLargest": [
+          1557,
+          492,
+          61
+        ]
+      },
+      {
+        "name": "Pistol_LOD1",
+        "vertices": 2330,
+        "triangles": 1874,
+        "uvLayers": 1,
+        "nonFiniteVertices": 0,
+        "zeroAreaTriangles": 0,
+        "weldedIslands": 3,
+        "smallIslandsUnder8Vertices": 0,
+        "weldedBoundaryEdges": 40,
+        "weldedEdgesOver2Faces": 0,
+        "islandSizesLargest": [
+          719,
+          216,
+          21
+        ]
+      },
+      {
+        "name": "Pistol_LOD2",
+        "vertices": 1293,
+        "triangles": 750,
+        "uvLayers": 1,
+        "nonFiniteVertices": 0,
+        "zeroAreaTriangles": 0,
+        "weldedIslands": 3,
+        "smallIslandsUnder8Vertices": 0,
+        "weldedBoundaryEdges": 26,
+        "weldedEdgesOver2Faces": 0,
+        "islandSizesLargest": [
+          289,
+          89,
+          10
+        ]
+      }
+    ],
+    "sha256After": "f74f8c14e2db3a3609e6db306f704c098e3ab60843aa56f9459bb22fca1b9fca"
+  },
+  {
+    "package": "MeshyTenWeaponsV115",
+    "asset": "Rapier",
+    "path": "C:\\Users\\Usuario\\Documents\\Projetos\\Unity\\Infinite Gacha\\InfiniteGacha\\Vendor\\MeshyTenWeaponsV115\\Rapier\\model.glb",
+    "sha256Before": "a273b720ec5179b6e29d974ffa581a28a08ca96f377667654d5425dda19bb3b1",
+    "meshes": [
+      {
+        "name": "Rapier_LOD0",
+        "vertices": 4177,
+        "triangles": 3961,
+        "uvLayers": 1,
+        "nonFiniteVertices": 0,
+        "zeroAreaTriangles": 0,
+        "weldedIslands": 20,
+        "smallIslandsUnder8Vertices": 0,
+        "weldedBoundaryEdges": 7,
+        "weldedEdgesOver2Faces": 0,
+        "islandSizesLargest": [
+          974,
+          186,
+          150,
+          140,
+          118,
+          33,
+          32,
+          31,
+          31,
+          31
+        ]
+      },
+      {
+        "name": "Rapier_LOD1",
+        "vertices": 2243,
+        "triangles": 1781,
+        "uvLayers": 1,
+        "nonFiniteVertices": 0,
+        "zeroAreaTriangles": 0,
+        "weldedIslands": 20,
+        "smallIslandsUnder8Vertices": 3,
+        "weldedBoundaryEdges": 7,
+        "weldedEdgesOver2Faces": 0,
+        "islandSizesLargest": [
+          417,
+          94,
+          76,
+          69,
+          39,
+          21,
+          20,
+          20,
+          20,
+          19
+        ]
+      },
+      {
+        "name": "Rapier_LOD2",
+        "vertices": 1112,
+        "triangles": 708,
+        "uvLayers": 1,
+        "nonFiniteVertices": 0,
+        "zeroAreaTriangles": 0,
+        "weldedIslands": 20,
+        "smallIslandsUnder8Vertices": 5,
+        "weldedBoundaryEdges": 16,
+        "weldedEdgesOver2Faces": 0,
+        "islandSizesLargest": [
+          159,
+          46,
+          33,
+          33,
+          14,
+          9,
+          9,
+          9,
+          8,
+          8
+        ]
+      }
+    ],
+    "sha256After": "a273b720ec5179b6e29d974ffa581a28a08ca96f377667654d5425dda19bb3b1"
+  },
+  {
+    "package": "MeshyTenWeaponsV115",
+    "asset": "Scimitar",
+    "path": "C:\\Users\\Usuario\\Documents\\Projetos\\Unity\\Infinite Gacha\\InfiniteGacha\\Vendor\\MeshyTenWeaponsV115\\Scimitar\\model.glb",
+    "sha256Before": "83797fd44737da5878a3511d460920f4f24c5839b83da9b295c5d8fb50431c40",
+    "meshes": [
+      {
+        "name": "Scimitar_LOD0",
+        "vertices": 3540,
+        "triangles": 3811,
+        "uvLayers": 1,
+        "nonFiniteVertices": 0,
+        "zeroAreaTriangles": 0,
+        "weldedIslands": 8,
+        "smallIslandsUnder8Vertices": 0,
+        "weldedBoundaryEdges": 289,
+        "weldedEdgesOver2Faces": 0,
+        "islandSizesLargest": [
+          445,
+          357,
+          270,
+          267,
+          211,
+          173,
+          171,
+          160
+        ]
+      },
+      {
+        "name": "Scimitar_LOD1",
+        "vertices": 2040,
+        "triangles": 1714,
+        "uvLayers": 1,
+        "nonFiniteVertices": 0,
+        "zeroAreaTriangles": 0,
+        "weldedIslands": 8,
+        "smallIslandsUnder8Vertices": 0,
+        "weldedBoundaryEdges": 250,
+        "weldedEdgesOver2Faces": 0,
+        "islandSizesLargest": [
+          227,
+          183,
+          117,
+          105,
+          100,
+          86,
+          84,
+          84
+        ]
+      },
+      {
+        "name": "Scimitar_LOD2",
+        "vertices": 1130,
+        "triangles": 684,
+        "uvLayers": 1,
+        "nonFiniteVertices": 0,
+        "zeroAreaTriangles": 0,
+        "weldedIslands": 8,
+        "smallIslandsUnder8Vertices": 0,
+        "weldedBoundaryEdges": 150,
+        "weldedEdgesOver2Faces": 0,
+        "islandSizesLargest": [
+          84,
+          78,
+          52,
+          51,
+          44,
+          40,
+          37,
+          35
+        ]
+      }
+    ],
+    "sha256After": "83797fd44737da5878a3511d460920f4f24c5839b83da9b295c5d8fb50431c40"
+  },
+  {
+    "package": "MeshyTenWeaponsV115",
+    "asset": "Shield",
+    "path": "C:\\Users\\Usuario\\Documents\\Projetos\\Unity\\Infinite Gacha\\InfiniteGacha\\Vendor\\MeshyTenWeaponsV115\\Shield\\model.glb",
+    "sha256Before": "6f1dab2616e884a2ffed1e1a14e5474000de0f8429e68d7252fc3f6bd61e85a9",
+    "meshes": [
+      {
+        "name": "Shield_LOD0",
+        "vertices": 3978,
+        "triangles": 3763,
+        "uvLayers": 1,
+        "nonFiniteVertices": 0,
+        "zeroAreaTriangles": 0,
+        "weldedIslands": 25,
+        "smallIslandsUnder8Vertices": 0,
+        "weldedBoundaryEdges": 399,
+        "weldedEdgesOver2Faces": 0,
+        "islandSizesLargest": [
+          374,
+          359,
+          156,
+          152,
+          104,
+          51,
+          50,
+          49,
+          49,
+          49
+        ]
+      },
+      {
+        "name": "Shield_LOD1",
+        "vertices": 2386,
+        "triangles": 1692,
+        "uvLayers": 1,
+        "nonFiniteVertices": 0,
+        "zeroAreaTriangles": 0,
+        "weldedIslands": 25,
+        "smallIslandsUnder8Vertices": 0,
+        "weldedBoundaryEdges": 328,
+        "weldedEdgesOver2Faces": 0,
+        "islandSizesLargest": [
+          205,
+          193,
+          103,
+          69,
+          67,
+          36,
+          27,
+          27,
+          21,
+          21
+        ]
+      },
+      {
+        "name": "Shield_LOD2",
+        "vertices": 1263,
+        "triangles": 676,
+        "uvLayers": 1,
+        "nonFiniteVertices": 0,
+        "zeroAreaTriangles": 0,
+        "weldedIslands": 25,
+        "smallIslandsUnder8Vertices": 9,
+        "weldedBoundaryEdges": 224,
+        "weldedEdgesOver2Faces": 0,
+        "islandSizesLargest": [
+          82,
+          76,
+          66,
+          39,
+          29,
+          23,
+          14,
+          14,
+          12,
+          10
+        ]
+      }
+    ],
+    "sha256After": "6f1dab2616e884a2ffed1e1a14e5474000de0f8429e68d7252fc3f6bd61e85a9"
+  },
+  {
+    "package": "MeshyTenWeaponsV115",
+    "asset": "Wakizashi",
+    "path": "C:\\Users\\Usuario\\Documents\\Projetos\\Unity\\Infinite Gacha\\InfiniteGacha\\Vendor\\MeshyTenWeaponsV115\\Wakizashi\\model.glb",
+    "sha256Before": "dbfbc62f20604fd932c9bfb0fd71ae4058ab17bd6fd011b194ca594116ef4189",
+    "meshes": [
+      {
+        "name": "Wakizashi_LOD0",
+        "vertices": 3826,
+        "triangles": 4198,
+        "uvLayers": 1,
+        "nonFiniteVertices": 0,
+        "zeroAreaTriangles": 0,
+        "weldedIslands": 3,
+        "smallIslandsUnder8Vertices": 0,
+        "weldedBoundaryEdges": 0,
+        "weldedEdgesOver2Faces": 0,
+        "islandSizesLargest": [
+          1246,
+          696,
+          154
+        ]
+      },
+      {
+        "name": "Wakizashi_LOD1",
+        "vertices": 2190,
+        "triangles": 1888,
+        "uvLayers": 1,
+        "nonFiniteVertices": 0,
+        "zeroAreaTriangles": 0,
+        "weldedIslands": 3,
+        "smallIslandsUnder8Vertices": 0,
+        "weldedBoundaryEdges": 0,
+        "weldedEdgesOver2Faces": 0,
+        "islandSizesLargest": [
+          594,
+          287,
+          60
+        ]
+      },
+      {
+        "name": "Wakizashi_LOD2",
+        "vertices": 1235,
+        "triangles": 754,
+        "uvLayers": 1,
+        "nonFiniteVertices": 0,
+        "zeroAreaTriangles": 0,
+        "weldedIslands": 3,
+        "smallIslandsUnder8Vertices": 0,
+        "weldedBoundaryEdges": 0,
+        "weldedEdgesOver2Faces": 0,
+        "islandSizesLargest": [
+          228,
+          122,
+          24
+        ]
+      }
+    ],
+    "sha256After": "dbfbc62f20604fd932c9bfb0fd71ae4058ab17bd6fd011b194ca594116ef4189"
+  },
+  {
+    "package": "MeshyWeaponsSwampCityV114",
+    "asset": "Chakram",
+    "path": "C:\\Users\\Usuario\\Documents\\Projetos\\Unity\\Infinite Gacha\\InfiniteGacha\\Vendor\\MeshyWeaponsSwampCityV114\\Chakram\\model.glb",
+    "sha256Before": "5242c122ba18cf0006f0a2bdecf65b6b013fcf20bd77d3f08fa6e422295dc878",
+    "meshes": [
+      {
+        "name": "Chakram_LOD0",
+        "vertices": 4390,
+        "triangles": 4114,
+        "uvLayers": 1,
+        "nonFiniteVertices": 0,
+        "zeroAreaTriangles": 0,
+        "weldedIslands": 34,
+        "smallIslandsUnder8Vertices": 0,
+        "weldedBoundaryEdges": 0,
+        "weldedEdgesOver2Faces": 0,
+        "islandSizesLargest": [
+          962,
+          551,
+          20,
+          20,
+          20,
+          20,
+          20,
+          20,
+          20,
+          20
+        ]
+      },
+      {
+        "name": "Chakram_LOD1",
+        "vertices": 2512,
+        "triangles": 1850,
+        "uvLayers": 1,
+        "nonFiniteVertices": 0,
+        "zeroAreaTriangles": 0,
+        "weldedIslands": 34,
+        "smallIslandsUnder8Vertices": 13,
+        "weldedBoundaryEdges": 0,
+        "weldedEdgesOver2Faces": 0,
+        "islandSizesLargest": [
+          480,
+          199,
+          14,
+          14,
+          13,
+          13,
+          13,
+          13,
+          13,
+          12
+        ]
+      },
+      {
+        "name": "Chakram_LOD2",
+        "vertices": 1289,
+        "triangles": 724,
+        "uvLayers": 1,
+        "nonFiniteVertices": 0,
+        "zeroAreaTriangles": 0,
+        "weldedIslands": 34,
+        "smallIslandsUnder8Vertices": 20,
+        "weldedBoundaryEdges": 48,
+        "weldedEdgesOver2Faces": 0,
+        "islandSizesLargest": [
+          185,
+          77,
+          8,
+          8,
+          8,
+          8,
+          8,
+          8,
+          8,
+          8
+        ]
+      }
+    ],
+    "sha256After": "5242c122ba18cf0006f0a2bdecf65b6b013fcf20bd77d3f08fa6e422295dc878"
+  },
+  {
+    "package": "MeshyWeaponsSwampCityV114",
+    "asset": "CityLampWall",
+    "path": "C:\\Users\\Usuario\\Documents\\Projetos\\Unity\\Infinite Gacha\\InfiniteGacha\\Vendor\\MeshyWeaponsSwampCityV114\\CityLampWall\\model.glb",
+    "sha256Before": "95e74dc88782e6e771b90d396d815904542c9f16112b38957a10fb80048d9d86",
+    "meshes": [
+      {
+        "name": "CityLampWall_LOD0",
+        "vertices": 5417,
+        "triangles": 3891,
+        "uvLayers": 1,
+        "nonFiniteVertices": 0,
+        "zeroAreaTriangles": 0,
+        "weldedIslands": 131,
+        "smallIslandsUnder8Vertices": 84,
+        "weldedBoundaryEdges": 17,
+        "weldedEdgesOver2Faces": 0,
+        "islandSizesLargest": [
+          628,
+          235,
+          70,
+          70,
+          57,
+          52,
+          49,
+          49,
+          49,
+          41
+        ]
+      },
+      {
+        "name": "CityLampWall_LOD1",
+        "vertices": 2808,
+        "triangles": 1664,
+        "uvLayers": 1,
+        "nonFiniteVertices": 0,
+        "zeroAreaTriangles": 0,
+        "weldedIslands": 131,
+        "smallIslandsUnder8Vertices": 107,
+        "weldedBoundaryEdges": 272,
+        "weldedEdgesOver2Faces": 0,
+        "islandSizesLargest": [
+          301,
+          109,
+          34,
+          33,
+          32,
+          32,
+          28,
+          21,
+          21,
+          18
+        ]
+      },
+      {
+        "name": "CityLampWall_LOD2",
+        "vertices": 1215,
+        "triangles": 579,
+        "uvLayers": 1,
+        "nonFiniteVertices": 0,
+        "zeroAreaTriangles": 0,
+        "weldedIslands": 131,
+        "smallIslandsUnder8Vertices": 121,
+        "weldedBoundaryEdges": 379,
+        "weldedEdgesOver2Faces": 0,
+        "islandSizesLargest": [
+          121,
+          36,
+          12,
+          11,
+          10,
+          10,
+          9,
+          8,
+          8,
+          8
+        ]
+      }
+    ],
+    "sha256After": "95e74dc88782e6e771b90d396d815904542c9f16112b38957a10fb80048d9d86"
+  },
+  {
+    "package": "MeshyWeaponsSwampCityV114",
+    "asset": "Crossbow",
+    "path": "C:\\Users\\Usuario\\Documents\\Projetos\\Unity\\Infinite Gacha\\InfiniteGacha\\Vendor\\MeshyWeaponsSwampCityV114\\Crossbow\\model.glb",
+    "sha256Before": "9e824cde508a2ecfc583b0d77d4c9cb7c177159c14fffe37d181b41ca5a17e20",
+    "meshes": [
+      {
+        "name": "Crossbow_LOD0",
+        "vertices": 4193,
+        "triangles": 4035,
+        "uvLayers": 1,
+        "nonFiniteVertices": 0,
+        "zeroAreaTriangles": 0,
+        "weldedIslands": 27,
+        "smallIslandsUnder8Vertices": 0,
+        "weldedBoundaryEdges": 121,
+        "weldedEdgesOver2Faces": 0,
+        "islandSizesLargest": [
+          948,
+          268,
+          101,
+          101,
+          61,
+          57,
+          52,
+          48,
+          36,
+          35
+        ]
+      },
+      {
+        "name": "Crossbow_LOD1",
+        "vertices": 2459,
+        "triangles": 1814,
+        "uvLayers": 1,
+        "nonFiniteVertices": 0,
+        "zeroAreaTriangles": 0,
+        "weldedIslands": 27,
+        "smallIslandsUnder8Vertices": 0,
+        "weldedBoundaryEdges": 94,
+        "weldedEdgesOver2Faces": 0,
+        "islandSizesLargest": [
+          466,
+          112,
+          48,
+          44,
+          30,
+          21,
+          17,
+          16,
+          15,
+          15
+        ]
+      },
+      {
+        "name": "Crossbow_LOD2",
+        "vertices": 1344,
+        "triangles": 724,
+        "uvLayers": 1,
+        "nonFiniteVertices": 0,
+        "zeroAreaTriangles": 0,
+        "weldedIslands": 27,
+        "smallIslandsUnder8Vertices": 15,
+        "weldedBoundaryEdges": 66,
+        "weldedEdgesOver2Faces": 0,
+        "islandSizesLargest": [
+          194,
+          44,
+          23,
+          23,
+          10,
+          10,
+          9,
+          9,
+          8,
+          8
+        ]
+      }
+    ],
+    "sha256After": "9e824cde508a2ecfc583b0d77d4c9cb7c177159c14fffe37d181b41ca5a17e20"
+  },
+  {
+    "package": "MeshyWeaponsSwampCityV114",
+    "asset": "Grimoire",
+    "path": "C:\\Users\\Usuario\\Documents\\Projetos\\Unity\\Infinite Gacha\\InfiniteGacha\\Vendor\\MeshyWeaponsSwampCityV114\\Grimoire\\model.glb",
+    "sha256Before": "d6062166822112e36c778247bc1cc2f68f005bcd67e624a2da0419a3bdc68c92",
+    "meshes": [
+      {
+        "name": "Grimoire_LOD0",
+        "vertices": 4259,
+        "triangles": 3929,
+        "uvLayers": 1,
+        "nonFiniteVertices": 0,
+        "zeroAreaTriangles": 0,
+        "weldedIslands": 13,
+        "smallIslandsUnder8Vertices": 0,
+        "weldedBoundaryEdges": 239,
+        "weldedEdgesOver2Faces": 0,
+        "islandSizesLargest": [
+          1230,
+          169,
+          168,
+          62,
+          61,
+          61,
+          61,
+          60,
+          59,
+          58
+        ]
+      },
+      {
+        "name": "Grimoire_LOD1",
+        "vertices": 2384,
+        "triangles": 1767,
+        "uvLayers": 1,
+        "nonFiniteVertices": 0,
+        "zeroAreaTriangles": 0,
+        "weldedIslands": 13,
+        "smallIslandsUnder8Vertices": 0,
+        "weldedBoundaryEdges": 195,
+        "weldedEdgesOver2Faces": 0,
+        "islandSizesLargest": [
+          510,
+          107,
+          105,
+          33,
+          33,
+          33,
+          32,
+          32,
+          27,
+          26
+        ]
+      },
+      {
+        "name": "Grimoire_LOD2",
+        "vertices": 1138,
+        "triangles": 706,
+        "uvLayers": 1,
+        "nonFiniteVertices": 0,
+        "zeroAreaTriangles": 0,
+        "weldedIslands": 13,
+        "smallIslandsUnder8Vertices": 0,
+        "weldedBoundaryEdges": 136,
+        "weldedEdgesOver2Faces": 0,
+        "islandSizesLargest": [
+          199,
+          51,
+          50,
+          16,
+          16,
+          15,
+          15,
+          12,
+          12,
+          12
+        ]
+      }
+    ],
+    "sha256After": "d6062166822112e36c778247bc1cc2f68f005bcd67e624a2da0419a3bdc68c92"
+  },
+  {
+    "package": "MeshyWeaponsSwampCityV114",
+    "asset": "LilyPads",
+    "path": "C:\\Users\\Usuario\\Documents\\Projetos\\Unity\\Infinite Gacha\\InfiniteGacha\\Vendor\\MeshyWeaponsSwampCityV114\\LilyPads\\model.glb",
+    "sha256Before": "4a8beaa147ee85d723961486375501b6d6ded4583dd4a311030cc69a88d9a8cf",
+    "meshes": [
+      {
+        "name": "LilyPads_LOD0",
+        "vertices": 5502,
+        "triangles": 3662,
+        "uvLayers": 1,
+        "nonFiniteVertices": 0,
+        "zeroAreaTriangles": 0,
+        "weldedIslands": 141,
+        "smallIslandsUnder8Vertices": 13,
+        "weldedBoundaryEdges": 234,
+        "weldedEdgesOver2Faces": 0,
+        "islandSizesLargest": [
+          41,
+          39,
+          35,
+          34,
+          33,
+          32,
+          32,
+          31,
+          31,
+          30
+        ]
+      },
+      {
+        "name": "LilyPads_LOD1",
+        "vertices": 2986,
+        "triangles": 1623,
+        "uvLayers": 1,
+        "nonFiniteVertices": 0,
+        "zeroAreaTriangles": 0,
+        "weldedIslands": 141,
+        "smallIslandsUnder8Vertices": 87,
+        "weldedBoundaryEdges": 271,
+        "weldedEdgesOver2Faces": 0,
+        "islandSizesLargest": [
+          30,
+          27,
+          25,
+          24,
+          23,
+          22,
+          21,
+          21,
+          20,
+          20
+        ]
+      },
+      {
+        "name": "LilyPads_LOD2",
+        "vertices": 1225,
+        "triangles": 563,
+        "uvLayers": 1,
+        "nonFiniteVertices": 0,
+        "zeroAreaTriangles": 0,
+        "weldedIslands": 140,
+        "smallIslandsUnder8Vertices": 126,
+        "weldedBoundaryEdges": 411,
+        "weldedEdgesOver2Faces": 0,
+        "islandSizesLargest": [
+          18,
+          15,
+          15,
+          14,
+          13,
+          13,
+          13,
+          12,
+          12,
+          12
+        ]
+      }
+    ],
+    "sha256After": "4a8beaa147ee85d723961486375501b6d6ded4583dd4a311030cc69a88d9a8cf"
+  },
+  {
+    "package": "MeshyWeaponsSwampCityV114",
+    "asset": "Mace",
+    "path": "C:\\Users\\Usuario\\Documents\\Projetos\\Unity\\Infinite Gacha\\InfiniteGacha\\Vendor\\MeshyWeaponsSwampCityV114\\Mace\\model.glb",
+    "sha256Before": "29a9e8703e5bf858ea0cb40ea6ea12de62703a186433967104ecff49bb448d5b",
+    "meshes": [
+      {
+        "name": "Mace_LOD0",
+        "vertices": 3427,
+        "triangles": 4191,
+        "uvLayers": 1,
+        "nonFiniteVertices": 0,
+        "zeroAreaTriangles": 0,
+        "weldedIslands": 5,
+        "smallIslandsUnder8Vertices": 0,
+        "weldedBoundaryEdges": 11,
+        "weldedEdgesOver2Faces": 0,
+        "islandSizesLargest": [
+          1963,
+          39,
+          38,
+          36,
+          34
+        ]
+      },
+      {
+        "name": "Mace_LOD1",
+        "vertices": 1934,
+        "triangles": 1885,
+        "uvLayers": 1,
+        "nonFiniteVertices": 0,
+        "zeroAreaTriangles": 0,
+        "weldedIslands": 5,
+        "smallIslandsUnder8Vertices": 0,
+        "weldedBoundaryEdges": 7,
+        "weldedEdgesOver2Faces": 0,
+        "islandSizesLargest": [
+          899,
+          15,
+          14,
+          14,
+          13
+        ]
+      },
+      {
+        "name": "Mace_LOD2",
+        "vertices": 1024,
+        "triangles": 754,
+        "uvLayers": 1,
+        "nonFiniteVertices": 0,
+        "zeroAreaTriangles": 0,
+        "weldedIslands": 5,
+        "smallIslandsUnder8Vertices": 4,
+        "weldedBoundaryEdges": 4,
+        "weldedEdgesOver2Faces": 0,
+        "islandSizesLargest": [
+          365,
+          7,
+          6,
+          5,
+          5
+        ]
+      }
+    ],
+    "sha256After": "29a9e8703e5bf858ea0cb40ea6ea12de62703a186433967104ecff49bb448d5b"
+  },
+  {
+    "package": "MeshyWeaponsSwampCityV114",
+    "asset": "SwampTree",
+    "path": "C:\\Users\\Usuario\\Documents\\Projetos\\Unity\\Infinite Gacha\\InfiniteGacha\\Vendor\\MeshyWeaponsSwampCityV114\\SwampTree\\model.glb",
+    "sha256Before": "4dcd85fc606f7abe15f6065c06a1c7299bc33d9c328f569c3ca2698213b2ed8c",
+    "meshes": [
+      {
+        "name": "SwampTree_LOD0",
+        "vertices": 5916,
+        "triangles": 3949,
+        "uvLayers": 1,
+        "nonFiniteVertices": 0,
+        "zeroAreaTriangles": 0,
+        "weldedIslands": 63,
+        "smallIslandsUnder8Vertices": 38,
+        "weldedBoundaryEdges": 137,
+        "weldedEdgesOver2Faces": 0,
+        "islandSizesLargest": [
+          863,
+          119,
+          111,
+          95,
+          70,
+          70,
+          60,
+          60,
+          58,
+          57
+        ]
+      },
+      {
+        "name": "SwampTree_LOD1",
+        "vertices": 3351,
+        "triangles": 1770,
+        "uvLayers": 1,
+        "nonFiniteVertices": 0,
+        "zeroAreaTriangles": 0,
+        "weldedIslands": 58,
+        "smallIslandsUnder8Vertices": 37,
+        "weldedBoundaryEdges": 136,
+        "weldedEdgesOver2Faces": 0,
+        "islandSizesLargest": [
+          380,
+          83,
+          61,
+          48,
+          42,
+          39,
+          34,
+          30,
+          29,
+          22
+        ]
+      },
+      {
+        "name": "SwampTree_LOD2",
+        "vertices": 1641,
+        "triangles": 695,
+        "uvLayers": 1,
+        "nonFiniteVertices": 0,
+        "zeroAreaTriangles": 0,
+        "weldedIslands": 52,
+        "smallIslandsUnder8Vertices": 41,
+        "weldedBoundaryEdges": 145,
+        "weldedEdgesOver2Faces": 0,
+        "islandSizesLargest": [
+          162,
+          29,
+          23,
+          19,
+          18,
+          17,
+          14,
+          12,
+          11,
+          11
+        ]
+      }
+    ],
+    "sha256After": "4dcd85fc606f7abe15f6065c06a1c7299bc33d9c328f569c3ca2698213b2ed8c"
+  },
+  {
+    "package": "MeshyWeaponsSwampCityV114",
+    "asset": "Wand",
+    "path": "C:\\Users\\Usuario\\Documents\\Projetos\\Unity\\Infinite Gacha\\InfiniteGacha\\Vendor\\MeshyWeaponsSwampCityV114\\Wand\\model.glb",
+    "sha256Before": "de57b8adb6089b8bbea6bb6ae57bba4d04ffa97f8b5619e84e8b748e99a05630",
+    "meshes": [
+      {
+        "name": "Wand_LOD0",
+        "vertices": 4410,
+        "triangles": 4214,
+        "uvLayers": 1,
+        "nonFiniteVertices": 0,
+        "zeroAreaTriangles": 0,
+        "weldedIslands": 1,
+        "smallIslandsUnder8Vertices": 0,
+        "weldedBoundaryEdges": 0,
+        "weldedEdgesOver2Faces": 0,
+        "islandSizesLargest": [
+          2109
+        ]
+      },
+      {
+        "name": "Wand_LOD1",
+        "vertices": 2327,
+        "triangles": 1896,
+        "uvLayers": 1,
+        "nonFiniteVertices": 0,
+        "zeroAreaTriangles": 0,
+        "weldedIslands": 1,
+        "smallIslandsUnder8Vertices": 0,
+        "weldedBoundaryEdges": 0,
+        "weldedEdgesOver2Faces": 0,
+        "islandSizesLargest": [
+          950
+        ]
+      },
+      {
+        "name": "Wand_LOD2",
+        "vertices": 1182,
+        "triangles": 758,
+        "uvLayers": 1,
+        "nonFiniteVertices": 0,
+        "zeroAreaTriangles": 0,
+        "weldedIslands": 1,
+        "smallIslandsUnder8Vertices": 0,
+        "weldedBoundaryEdges": 0,
+        "weldedEdgesOver2Faces": 0,
+        "islandSizesLargest": [
+          381
+        ]
+      }
+    ],
+    "sha256After": "de57b8adb6089b8bbea6bb6ae57bba4d04ffa97f8b5619e84e8b748e99a05630"
+  },
+  {
+    "package": "MeshyWeaponsV104",
+    "asset": "Axe",
+    "path": "C:\\Users\\Usuario\\Documents\\Projetos\\Unity\\Infinite Gacha\\InfiniteGacha\\Vendor\\MeshyWeaponsV104\\Axe\\model.glb",
+    "sha256Before": "b1986485861657c9c72609b70a2ca52d51b925c8fc010afc304559590d6be654",
+    "meshes": [
+      {
+        "name": "Axe_LOD0",
+        "vertices": 4006,
+        "triangles": 4208,
+        "uvLayers": 1,
+        "nonFiniteVertices": 0,
+        "zeroAreaTriangles": 0,
+        "weldedIslands": 2,
+        "smallIslandsUnder8Vertices": 0,
+        "weldedBoundaryEdges": 0,
+        "weldedEdgesOver2Faces": 0,
+        "islandSizesLargest": [
+          1291,
+          814
+        ]
+      },
+      {
+        "name": "Axe_LOD1",
+        "vertices": 2223,
+        "triangles": 1892,
+        "uvLayers": 1,
+        "nonFiniteVertices": 0,
+        "zeroAreaTriangles": 0,
+        "weldedIslands": 2,
+        "smallIslandsUnder8Vertices": 0,
+        "weldedBoundaryEdges": 0,
+        "weldedEdgesOver2Faces": 0,
+        "islandSizesLargest": [
+          624,
+          323
+        ]
+      },
+      {
+        "name": "Axe_LOD2",
+        "vertices": 1198,
+        "triangles": 756,
+        "uvLayers": 1,
+        "nonFiniteVertices": 0,
+        "zeroAreaTriangles": 0,
+        "weldedIslands": 2,
+        "smallIslandsUnder8Vertices": 0,
+        "weldedBoundaryEdges": 0,
+        "weldedEdgesOver2Faces": 0,
+        "islandSizesLargest": [
+          259,
+          120
+        ]
+      }
+    ],
+    "sha256After": "b1986485861657c9c72609b70a2ca52d51b925c8fc010afc304559590d6be654"
+  },
+  {
+    "package": "MeshyWeaponsV104",
+    "asset": "Dagger",
+    "path": "C:\\Users\\Usuario\\Documents\\Projetos\\Unity\\Infinite Gacha\\InfiniteGacha\\Vendor\\MeshyWeaponsV104\\Dagger\\model.glb",
+    "sha256Before": "1ac5ef485f30a7ea7064e29b6a4ba4ba59a5a43c30fa0ea94e69fd4c7d6e8fc3",
+    "meshes": [
+      {
+        "name": "Dagger_LOD0",
+        "vertices": 3654,
+        "triangles": 4121,
+        "uvLayers": 1,
+        "nonFiniteVertices": 0,
+        "zeroAreaTriangles": 0,
+        "weldedIslands": 5,
+        "smallIslandsUnder8Vertices": 0,
+        "weldedBoundaryEdges": 117,
+        "weldedEdgesOver2Faces": 0,
+        "islandSizesLargest": [
+          1296,
+          474,
+          265,
+          36,
+          36
+        ]
+      },
+      {
+        "name": "Dagger_LOD1",
+        "vertices": 2074,
+        "triangles": 1854,
+        "uvLayers": 1,
+        "nonFiniteVertices": 0,
+        "zeroAreaTriangles": 0,
+        "weldedIslands": 5,
+        "smallIslandsUnder8Vertices": 0,
+        "weldedBoundaryEdges": 102,
+        "weldedEdgesOver2Faces": 0,
+        "islandSizesLargest": [
+          652,
+          172,
+          106,
+          19,
+          17
+        ]
+      },
+      {
+        "name": "Dagger_LOD2",
+        "vertices": 1130,
+        "triangles": 741,
+        "uvLayers": 1,
+        "nonFiniteVertices": 0,
+        "zeroAreaTriangles": 0,
+        "weldedIslands": 5,
+        "smallIslandsUnder8Vertices": 0,
+        "weldedBoundaryEdges": 79,
+        "weldedEdgesOver2Faces": 0,
+        "islandSizesLargest": [
+          265,
+          75,
+          39,
+          10,
+          9
+        ]
+      }
+    ],
+    "sha256After": "1ac5ef485f30a7ea7064e29b6a4ba4ba59a5a43c30fa0ea94e69fd4c7d6e8fc3"
+  },
+  {
+    "package": "MeshyWeaponsV104",
+    "asset": "Hammer",
+    "path": "C:\\Users\\Usuario\\Documents\\Projetos\\Unity\\Infinite Gacha\\InfiniteGacha\\Vendor\\MeshyWeaponsV104\\Hammer\\model.glb",
+    "sha256Before": "bfb02c9d914d7492916c9981481df7c6ded0c846cbd1099f4036f9958ac2eac8",
+    "meshes": [
+      {
+        "name": "Hammer_LOD0",
+        "vertices": 3429,
+        "triangles": 3375,
+        "uvLayers": 1,
+        "nonFiniteVertices": 0,
+        "zeroAreaTriangles": 0,
+        "weldedIslands": 22,
+        "smallIslandsUnder8Vertices": 0,
+        "weldedBoundaryEdges": 837,
+        "weldedEdgesOver2Faces": 0,
+        "islandSizesLargest": [
+          724,
+          218,
+          204,
+          184,
+          155,
+          49,
+          49,
+          49,
+          48,
+          45
+        ]
+      },
+      {
+        "name": "Hammer_LOD1",
+        "vertices": 2018,
+        "triangles": 1518,
+        "uvLayers": 1,
+        "nonFiniteVertices": 0,
+        "zeroAreaTriangles": 0,
+        "weldedIslands": 22,
+        "smallIslandsUnder8Vertices": 0,
+        "weldedBoundaryEdges": 614,
+        "weldedEdgesOver2Faces": 0,
+        "islandSizesLargest": [
+          504,
+          107,
+          83,
+          83,
+          69,
+          26,
+          17,
+          15,
+          14,
+          14
+        ]
+      },
+      {
+        "name": "Hammer_LOD2",
+        "vertices": 1029,
+        "triangles": 597,
+        "uvLayers": 1,
+        "nonFiniteVertices": 0,
+        "zeroAreaTriangles": 0,
+        "weldedIslands": 22,
+        "smallIslandsUnder8Vertices": 16,
+        "weldedBoundaryEdges": 351,
+        "weldedEdgesOver2Faces": 0,
+        "islandSizesLargest": [
+          256,
+          39,
+          36,
+          30,
+          21,
+          12,
+          6,
+          6,
+          5,
+          5
+        ]
+      }
+    ],
+    "sha256After": "bfb02c9d914d7492916c9981481df7c6ded0c846cbd1099f4036f9958ac2eac8"
+  },
+  {
+    "package": "MeshyWeaponsV104",
+    "asset": "Spear",
+    "path": "C:\\Users\\Usuario\\Documents\\Projetos\\Unity\\Infinite Gacha\\InfiniteGacha\\Vendor\\MeshyWeaponsV104\\Spear\\model.glb",
+    "sha256Before": "d616e4b1e3ea25ef8dd1aca5b565efb8dfb998e5ba4ee801cd48a96ceb9ec84b",
+    "meshes": [
+      {
+        "name": "Spear_LOD0",
+        "vertices": 4050,
+        "triangles": 4142,
+        "uvLayers": 1,
+        "nonFiniteVertices": 0,
+        "zeroAreaTriangles": 0,
+        "weldedIslands": 7,
+        "smallIslandsUnder8Vertices": 0,
+        "weldedBoundaryEdges": 16,
+        "weldedEdgesOver2Faces": 0,
+        "islandSizesLargest": [
+          926,
+          407,
+          174,
+          170,
+          170,
+          164,
+          85
+        ]
+      },
+      {
+        "name": "Spear_LOD1",
+        "vertices": 2347,
+        "triangles": 1862,
+        "uvLayers": 1,
+        "nonFiniteVertices": 0,
+        "zeroAreaTriangles": 0,
+        "weldedIslands": 7,
+        "smallIslandsUnder8Vertices": 0,
+        "weldedBoundaryEdges": 12,
+        "weldedEdgesOver2Faces": 0,
+        "islandSizesLargest": [
+          441,
+          200,
+          81,
+          72,
+          72,
+          47,
+          41
+        ]
+      },
+      {
+        "name": "Spear_LOD2",
+        "vertices": 1269,
+        "triangles": 745,
+        "uvLayers": 1,
+        "nonFiniteVertices": 0,
+        "zeroAreaTriangles": 0,
+        "weldedIslands": 7,
+        "smallIslandsUnder8Vertices": 0,
+        "weldedBoundaryEdges": 7,
+        "weldedEdgesOver2Faces": 0,
+        "islandSizesLargest": [
+          177,
+          84,
+          36,
+          30,
+          29,
+          20,
+          17
+        ]
+      }
+    ],
+    "sha256After": "d616e4b1e3ea25ef8dd1aca5b565efb8dfb998e5ba4ee801cd48a96ceb9ec84b"
+  },
+  {
+    "package": "MeshyWeaponsV104",
+    "asset": "Staff",
+    "path": "C:\\Users\\Usuario\\Documents\\Projetos\\Unity\\Infinite Gacha\\InfiniteGacha\\Vendor\\MeshyWeaponsV104\\Staff\\model.glb",
+    "sha256Before": "9e8272f9abe75f094e7a6c709c183f95e01849322a65fd7cc1ac67ad23896ba9",
+    "meshes": [
+      {
+        "name": "Staff_LOD0",
+        "vertices": 3571,
+        "triangles": 4096,
+        "uvLayers": 1,
+        "nonFiniteVertices": 0,
+        "zeroAreaTriangles": 0,
+        "weldedIslands": 3,
+        "smallIslandsUnder8Vertices": 0,
+        "weldedBoundaryEdges": 128,
+        "weldedEdgesOver2Faces": 0,
+        "islandSizesLargest": [
+          2065,
+          24,
+          18
+        ]
+      },
+      {
+        "name": "Staff_LOD1",
+        "vertices": 2089,
+        "triangles": 1842,
+        "uvLayers": 1,
+        "nonFiniteVertices": 0,
+        "zeroAreaTriangles": 0,
+        "weldedIslands": 3,
+        "smallIslandsUnder8Vertices": 0,
+        "weldedBoundaryEdges": 116,
+        "weldedEdgesOver2Faces": 0,
+        "islandSizesLargest": [
+          932,
+          24,
+          18
+        ]
+      },
+      {
+        "name": "Staff_LOD2",
+        "vertices": 1127,
+        "triangles": 737,
+        "uvLayers": 1,
+        "nonFiniteVertices": 0,
+        "zeroAreaTriangles": 0,
+        "weldedIslands": 3,
+        "smallIslandsUnder8Vertices": 0,
+        "weldedBoundaryEdges": 77,
+        "weldedEdgesOver2Faces": 0,
+        "islandSizesLargest": [
+          376,
+          17,
+          9
+        ]
+      }
+    ],
+    "sha256After": "9e8272f9abe75f094e7a6c709c183f95e01849322a65fd7cc1ac67ad23896ba9"
+  },
+  {
+    "package": "MeshyWeaponsV104",
+    "asset": "Sword",
+    "path": "C:\\Users\\Usuario\\Documents\\Projetos\\Unity\\Infinite Gacha\\InfiniteGacha\\Vendor\\MeshyWeaponsV104\\Sword\\model.glb",
+    "sha256Before": "c0ade4a5c210ccea64ebe6ef2bcfff58414ea566693d3aae1e5fe009819e83f0",
+    "meshes": [
+      {
+        "name": "Sword_LOD0",
+        "vertices": 3518,
+        "triangles": 4210,
+        "uvLayers": 1,
+        "nonFiniteVertices": 0,
+        "zeroAreaTriangles": 0,
+        "weldedIslands": 1,
+        "smallIslandsUnder8Vertices": 0,
+        "weldedBoundaryEdges": 0,
+        "weldedEdgesOver2Faces": 0,
+        "islandSizesLargest": [
+          2106
+        ]
+      },
+      {
+        "name": "Sword_LOD1",
+        "vertices": 1960,
+        "triangles": 1894,
+        "uvLayers": 1,
+        "nonFiniteVertices": 0,
+        "zeroAreaTriangles": 0,
+        "weldedIslands": 1,
+        "smallIslandsUnder8Vertices": 0,
+        "weldedBoundaryEdges": 0,
+        "weldedEdgesOver2Faces": 0,
+        "islandSizesLargest": [
+          948
+        ]
+      },
+      {
+        "name": "Sword_LOD2",
+        "vertices": 1055,
+        "triangles": 756,
+        "uvLayers": 1,
+        "nonFiniteVertices": 0,
+        "zeroAreaTriangles": 0,
+        "weldedIslands": 1,
+        "smallIslandsUnder8Vertices": 0,
+        "weldedBoundaryEdges": 0,
+        "weldedEdgesOver2Faces": 0,
+        "islandSizesLargest": [
+          379
+        ]
+      }
+    ],
+    "sha256After": "c0ade4a5c210ccea64ebe6ef2bcfff58414ea566693d3aae1e5fe009819e83f0"
+  }
+]

@@ -49,6 +49,7 @@ public sealed partial class GameAudioManager
         }
         else
         {
+            ResetMixClock();
             // Audio device clocks can change during an interruption. Restart loops on a fresh beat.
             musicReady = false; crossfading = false; foreach (AudioSource source in musicSources) source.Stop();
             SetMusic(MusicState); if (ambienceSource.clip != null) { ambienceSource.Stop(); ambienceSource.Play(); }
@@ -57,7 +58,7 @@ public sealed partial class GameAudioManager
     void AudioConfigurationChanged(bool changed)
     {
         if (voices == null) return;
-        StopEffects(); duckUntil = 0; duckLevel = 0; ApplyPreferences();
+        StopEffects(); ResetMixClock(); duckUntil = 0; duckLevel = 0; ApplyPreferences();
         if (!suspended) { musicReady = false; SetMusic(MusicState); }
     }
     void DisposeLifecycle()

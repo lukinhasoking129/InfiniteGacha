@@ -79,11 +79,11 @@ public static class V079PlayModeChecks
         Check(hero.storedSecondaryWeaponId == null, "Equipped before confirmation");
         Click("ConfirmEquipmentChange", 0); yield return null; yield return null;
         Check(hero.storedSecondaryWeaponId == "stored79_Chakram", "Real UI did not equip Chakram");
-        Check(ButtonNamed("StoredWeapon").GetComponentInChildren<Text>().text.Contains("CHAKRAM"), "Preparation label missing stored item");
+        Check(GameObject.Find("Slot_StoredSecondary").GetComponentsInChildren<Text>().Any(t => t.text.IndexOf("Chakram",StringComparison.OrdinalIgnoreCase)>=0), "Preparation label missing stored item");
         Capture(ui, "Chakram-arma-guardada");
         Click("StoredWeapon", -1); yield return null;
         var current = GameObject.Find("EquipmentSelection").GetComponentsInChildren<Text>().Single(t => t.name == "Current");
-        Check(current.text.Contains("CHAKRAM"), "Current slot summary incorrect");
+        Check(current.text.IndexOf("Chakram",StringComparison.OrdinalIgnoreCase)>=0, "Current slot summary incorrect");
         Check(GameObject.Find("SelectEquipment_stored79_Chakram").GetComponentsInChildren<Button>().Single(b => b.name == "Choose").interactable == false, "Equipped action still enabled");
         Capture(ui, "Chakram-arsenal-atual");
         Check(GameSaveService.Current.heroes.Find(h => h.instanceId == hero.instanceId).storedSecondaryWeaponId == "stored79_Chakram", "Assignment lost on refresh");

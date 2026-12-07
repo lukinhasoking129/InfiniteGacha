@@ -234,3 +234,30 @@ Roteiro protegido e estado de cada aceite em `Docs/0.90.0/CHECKLIST.md`.
   fonte150% (66,08 necessários / 51,48 disponíveis). Não é arquivo alterado
   pela loja; corrigir no refino do HUD. Evidência nova preservada em
   Docs/0.97.0/HostChecks/20261008-152144-V096PlayModeChecks-RunPolishHeadlessBatch.
+
+## v0.98.0 — limites do REMAKE 07
+
+- [pendente] **TEAM_PLAYER_PERFORMANCE:** baseline/after controlados no player,
+  frame time, GPU/draw calls, GC por quadro e sessão longa. Amostras isoladas
+  de10/50/200/500 no Editor medem chamadas síncronas e células ativas, não
+  certificam FPS ou orçamento P03; não há percentual de melhoria comprovado.
+- [pendente] **TEAM_DEVICE_QA:** validação em Android/iOS, DPI/safe area/notch
+  reais e revisão humana EN. Proporções móveis e ponteiro de toque no Windows
+  não são certificação de aparelho. Inspeção visual do dono permanece própria.
+- [parcial] **TEAM_REMAKE_ACCEPTANCE:** implementação integrada, com revisão
+  das capturas e testes próprios aprovados: domínio401, fluxo62, robustez424
+  e matriz15.566. Regressão direcionada20/20, FTUE PC/toque e golden aprovados;
+  não inferir aprovação integral da suíte118, P03 ou aparelhos. Consulte
+  0.98.0/CHECKLIST.md e TESTES.md para fontes/última rodada e limitações.
+- [pendente] **HUD_SETTINGS_FONT150** continua item preexistente do HUD,
+  separado das duas telas de equipe. O remake não autoriza redesenhar o painel
+  compartilhado inteiro para obter uma suíte sem falhas.
+
+## v0.98.1 — revisão de composição
+
+- [pendente] **TEAM_POLISH_RENDER_MATRIX**: capturas finais de linhas corrigidas,
+  matriz completa EN/pseudo/fonte80–150% e toque. Matriz gráfica interrompida
+  por commit81%; não repetir nas mesmas condições ou usar PNG antigo como
+  prova da correção posterior. Headless confirma geometria/ações, não imagem.
+- [pendente] **TEAM_POLISH_BUILD**: build0.98.1 não certificado; não rotular o
+  executável0.98.0 como novo. Preservar guardas e os builds/checkpoints antigos.

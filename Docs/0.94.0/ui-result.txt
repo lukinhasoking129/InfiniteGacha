@@ -1,2 +1,0 @@
-FAIL 247
-InvalidOperationException: Truncated AltarVisual/AltarArtDisclosure pt-BR required=18,3303 height=13,87914

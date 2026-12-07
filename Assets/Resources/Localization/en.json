@@ -2,6 +2,8 @@
   "schemaVersion": 1,
   "locale": "en",
   "entries": [
+    {"key":"combat120.targetName","text":"Target · {name}"},
+    {"key":"combat120.lossLegend","text":"HP shows current health. The striped band only shows recently lost health, not recoverable health. ✓ means the command was accepted, not guaranteed obedience."},
     {"key":"recovery90.title","text":"HOW TO RESUME YOUR CAMPAIGN"},
     {"key":"recovery90.recruit","text":"No heroes are alive. You can afford a summon: open Summon and form a new team. Dead heroes are not resurrected."},
     {"key":"recovery90.login","text":"No heroes are alive and you cannot afford a summon. Check Return rewards and claim your login streak to gather funds; your campaign and Memorial remain saved."},
@@ -386,6 +388,12 @@
     {"key":"prepare80.suggestionHeading","text":"Leader advice • Team {team}"},
     {"key":"prepare80.leaderMark","text":" • LEADER"},
     {"key":"summon80.appearance.firearm","text":"A reinforced barrel and firm grip keep the firing mechanism aligned."},
-    {"key":"summon80.appearance.thrown","text":"The balanced disc has a cutting rim and a central opening designed for throwing."}
+    {"key":"summon80.appearance.thrown","text":"The balanced disc has a cutting rim and a central opening designed for throwing."},
+    {"key":"combat1201.number.critical","text":"CRITICAL"},
+    {"key":"combat1201.number.vital","text":"VITAL"},
+    {"key":"combat1201.number.poison","text":"POISON"},
+    {"key":"combat1201.number.bleeding","text":"BLEEDING"},
+    {"key":"combat1201.number.immune","text":"IMMUNE"},
+    {"key":"combat1201.number.zero","text":"NO DAMAGE"}
   ]
 }

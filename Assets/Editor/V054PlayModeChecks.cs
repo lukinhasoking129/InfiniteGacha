@@ -131,12 +131,12 @@ public static partial class V054PlayModeChecks
         if (Fresh)
         {
             int guardedRng=save.randomState,guardedGold=save.gold;
-            Click("Tower", "QuickBar"); yield return null;
+            yield return NavigateGlobal(NexusPage.Mission);
             Check(ui.NavigationUI.CurrentPage==NexusPage.Nexus && save.activeMission==null,"Quick tower bypassed tutorial");
             CaptureSet(canvas,"01-soft-gate"); Click("TutorialGateBack"); yield return null;
             ui.Expedition.StartOrResume(); yield return null; Check(save.activeMission==null,"Direct expedition bypassed tutorial"); Click("TutorialGateBack"); yield return null;
             ui.OnPullPremium(); yield return null; Check(guardedRng==save.randomState && guardedGold==save.gold,"Blocked summon consumed resources/RNG"); Click("TutorialGateBack"); yield return null;
-            Click("Tower", "QuickBar"); yield return null; Click("TutorialContinue");
+            yield return NavigateGlobal(NexusPage.Mission); Click("TutorialContinue");
         }
         else
             Click("FtueAction");
@@ -180,19 +180,22 @@ public static partial class V054PlayModeChecks
         }
         Check(FtueRules.Active(save) && guide.CurrentStep == FtueStep.Party && save.randomState == resumeRng, "Codex resume resets progress/RNG");
         Click("FtueAction"); yield return null;
-        Click("Choose", "PartySlot_0"); yield return null;
-        yield return ToggleHeroMembership(save.heroes[0].instanceId);
-        yield return ToggleHeroMembership(save.heroes[1].instanceId);
+        for (int candidate = 0; candidate < 2; candidate++)
+        {
+            Click("ChooseHeroes"); yield return null;
+            GameObject.Find("SearchTeamCandidate").GetComponent<InputField>().text = save.heroes[candidate].displayName;
+            yield return null; Click("AddTeamCandidate"); yield return null;
+        }
         Check(ui.Party.Count == 2, "Cannot add actual second member by pointer");
         Click("FtueAction"); yield return null;
         HeroSquadDuty duty = save.heroes[1].squadDuty;
-        Click("Duty", "PartySlot_1");
+        Click("PreparationHero_" + save.heroes[1].instanceId); yield return null;
+        Click("PreparationDuty"); yield return null;
+        Click("TeamChoice" + (((int)duty + 1) % Enum.GetValues(typeof(HeroSquadDuty)).Length)); yield return null;
         Check(save.heroes[1].squadDuty != duty, "Duty cannot be selected by pointer");
-        yield return null; // RefreshParty destroys/recreates its rows at the end of this frame.
         // Verify editing, then restore the bot's original combat strategy through real UI.
         // Keeping an arbitrary next role is not an equivalent regression fixture.
-        for (int choice=0; choice<Enum.GetValues(typeof(HeroSquadDuty)).Length && save.heroes[1].squadDuty!=duty; choice++)
-        { Click("Duty", "PartySlot_1"); yield return null; }
+        Click("PreparationDuty"); yield return null; Click("TeamChoice" + (int)duty); yield return null;
         Check(save.heroes[1].squadDuty==duty,"Duty cannot be restored by pointer");
         CaptureSet(canvas, "03-party"); Click("FtueSecondary");
         yield return new WaitForSecondsRealtime(.3f);
@@ -234,20 +237,20 @@ public static partial class V054PlayModeChecks
         {
             if(Fresh && floor==4)
             {
-                Click("Summon","QuickBar"); yield return null;
+                yield return NavigateGlobal(NexusPage.Altar);
                 for(int recruit=0;recruit<2;recruit++)
                 {
                     int prior=save.heroes.Count;
                     Click(ui.SummonHub!=null ? "SummonPullOne" : "PullOnce"); yield return null; Click("SkipAll","SummonCeremony"); yield return null; Click("NextReveal","SummonCeremony"); yield return null;
                     Check(save.heroes.Count==prior+1,"Paid reinforcement unavailable");
                 }
-                Click("TabHeroes"); yield return null;
+                yield return NavigateGlobal(NexusPage.Heroes);
                 foreach(var hero in save.heroes)
                     if(!ui.Party.Contains(hero.instanceId)) yield return ToggleHeroMembership(hero.instanceId);
             }
-            if (ui.NavigationUI.CurrentPage == NexusPage.Nexus) Click("Prepare", "QuickBar");
-            else Click("TabPreparation");
+            yield return NavigateGlobal(NexusPage.Preparation);
             yield return null; Click("Rest", "PreparationPanel");
+            yield return null; Click("ConfirmTeamRest"); yield return null;
             Click("FtueAction"); yield return null;
             yield return PlayFloor(ui, canvas, floor);
             yield return new WaitForSecondsRealtime(.3f);
@@ -284,13 +287,16 @@ public static partial class V054PlayModeChecks
     static IEnumerator PlayFloor(GachaUI ui, Canvas canvas, int floor)
     {
         Click("EnterMission"); yield return null;
+        if (ui.NavigationUI.TowerView?.Popup.Visible == true) { Click("Confirm", "TowerChoicePopup"); yield return null; }
         MissionRun run = ui.Expedition.Run;
         Check(run != null && run.floor == floor, "Mission refused/incorrect floor " + floor + ": " + ui.Expedition.LastMessage);
         if (GameInput.TouchMode) Check(GameSaveService.Current.combatControlMode == CombatControlMode.Automatic, "Mobile FTUE not automatic");
         Click("Enter", "MissionBriefingPopup"); ui.Expedition.enabled = false; yield return null;
         if (floor == 1)
         {
-            Click(GameInput.TouchMode ? "MobileFormation" : "Formation");
+            bool quickFormation=ui.GetComponent<ExpeditionArenaView>().CombatHud!=null;
+            Click(quickFormation?"Formations":"Formation");yield return null;
+            Click("Formation0",quickFormation?"FormationPalette":"TowerChoicePopup");yield return null;
             Check(run.masterFormationLockUntil > run.elapsed, "Formation not accessible by pointer");
         }
         GameSaveService.Current.combatControlMode = CombatControlMode.Automatic;
@@ -313,6 +319,13 @@ public static partial class V054PlayModeChecks
         // the existing memorial notice; never restore the hero to pass FTUE.
         if(GameObject.Find("IselDeathNotice")!=null)
         {Click("Close","IselDeathNotice");yield return null;}
+    }
+    static IEnumerator NavigateGlobal(NexusPage page)
+    {
+        var navigation=UnityEngine.Object.FindObjectOfType<GachaUI>().NavigationUI.SharedNavigation;
+        if(!navigation.Destination(page).gameObject.activeInHierarchy)
+        { Click("GlobalMore");yield return null; }
+        Click(navigation.Destination(page).name);yield return null;
     }
     static void Click(string id, string parent = null)
     {

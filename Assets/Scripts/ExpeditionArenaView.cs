@@ -12,11 +12,13 @@ public sealed partial class ExpeditionArenaView : MonoBehaviour
         public GameObject root, avatar, marker, cameraFocusIndicator, attackSlash;
         public ProceduralAvatarMotion motion;
         public ModularCharacterView modular;
-        public bool mounted;
+        public bool mounted, numberEnemy;
         public float nextLabelUpdate;
         public Text label;
         public RectTransform vitals;
         public Image healthFill, manaFill, energyFill;
+        public CombatHealthReadout healthReadout;
+        public CombatResourceReadout manaReadout,energyReadout;
         public Vector3 displayVelocity;
         public bool positionReady;
         public int weaponVisualState;
@@ -99,8 +101,7 @@ public sealed partial class ExpeditionArenaView : MonoBehaviour
         try
         {
             RenderTexture.active = texture;
-            frame.ReadPixels(new Rect(0, 0, texture.width, texture.height), 0, 0, false);
-            frame.Apply(false, false);
+            WorldTextureReadback.Into(texture,frame);
             Color32[] pixels = frame.GetPixels32();
             byte minimum = 255, maximum = 0;
             for (int i = 0; i < pixels.Length; i += 97)
@@ -218,6 +219,8 @@ public sealed partial class ExpeditionArenaView : MonoBehaviour
         returnCaption = returnButton.GetComponentInChildren<Text>();
         BuildBriefingOverlay(root);
         BuildMobileControls(root);
+        BuildTowerHudRemake(root);
+        BuildCombatHud(root);
         missionHeader.transform.SetAsLastSibling();
         heading.transform.SetAsLastSibling();
         headingAccent.transform.SetAsLastSibling();
@@ -385,17 +388,16 @@ public sealed partial class ExpeditionArenaView : MonoBehaviour
         arenaCamera.backgroundColor = new Color(arenaCamera.backgroundColor.r,
             arenaCamera.backgroundColor.g, arenaCamera.backgroundColor.b, 1f);
         arenaCamera.cullingMask = 1 << worldLayer;
-        arenaCamera.allowHDR = false;
+        arenaCamera.allowHDR = WorldRenderTarget.Hdr;
         arenaCamera.allowMSAA = true;
         GameRenderPipeline.ConfigureWorldCamera(arenaCamera, true);
+        GameLightingRig.Attach(arenaCamera,world.transform,WorldLightPreset.Mission(run));
         if (!GameRenderPipeline.IsUrp)
         {
             AnimePostProcess post = cameraObject.AddComponent<AnimePostProcess>();
             post.Configure(Color.Lerp(fieldColor, roomColor, 0.35f), false);
         }
-        texture = new RenderTexture(1024, 640, 24, RenderTextureFormat.ARGB32);
-        texture.name = "ExpeditionArenaRT";
-        texture.Create();
+        texture = WorldRenderTarget.Create(1024,640,"ExpeditionArenaRT");
         arenaCamera.targetTexture = texture;
         image.texture = texture;
         // Grade only the world's render target, never the floating HUD/cards.
@@ -405,6 +407,7 @@ public sealed partial class ExpeditionArenaView : MonoBehaviour
             run.timeOfDay == MissionTimeOfDay.Dusk ? new Color(.90f, .76f, .92f, 1f) : Color.white;
         if (run.weather == MissionWeather.Rain || run.weather == MissionWeather.Storm)
             image.color *= new Color(.84f, .90f, .97f, 1f);
+        if (!WorldRenderTarget.BaselineComparison && GameRenderPipeline.IsUrp) image.color = Color.white;
         GameSaveData cameraSave = GameSaveService.Current;
         lastSavedQuarterTurns = cameraSave.isometricCameraQuarterTurns;
         cameraYaw = lastSavedQuarterTurns * 90f;
@@ -413,6 +416,7 @@ public sealed partial class ExpeditionArenaView : MonoBehaviour
         cameraFocusHeroId = MissionSimulation.Controlled(run)?.id ?? run.heroes.Find(hero => hero.hp > 0)?.id;
         cameraFocusReady = false;
         screen.SetActive(true);
+        RefreshArenaViewport();
         StaticSceneryBatch.Combine(world.transform, objectiveRoot);
         nextHudUpdate = 0;
         screen.transform.SetAsLastSibling();
@@ -433,7 +437,7 @@ public sealed partial class ExpeditionArenaView : MonoBehaviour
     public void RenderState(MissionRun run, bool paused)
     {
         current = run;
-        RefreshMobileControls();
+        if (combatHud == null) RefreshMobileControls();
         bool replay = controller.IsReplayPlayback;
         bool active = run.phase == MissionPhase.Active && !run.choosingRoute && !run.awaitingRoomChoice &&
             !(replay && controller.ReplayFinished);
@@ -446,10 +450,10 @@ public sealed partial class ExpeditionArenaView : MonoBehaviour
             briefingPanel.SetActive(true);
             briefingPanel.transform.SetAsLastSibling();
         }
-        if (active && controller.AutomaticControl && GameInput.Pressed(GameAction.FocusNext))
+        if (!TowerChoicePopup.BlocksInput && active && controller.AutomaticControl && GameInput.Pressed(GameAction.FocusNext))
             CycleCameraFocus(Input.GetKey(KeyCode.LeftShift) || Input.GetKey(KeyCode.RightShift) ? -1 : 1);
-        if (!PresentationPerformance.Enabled || Time.unscaledTime >= nextHudUpdate ||
-            lastHudPaused != paused || lastHudPhase != run.phase)
+        if (combatHud == null && (!PresentationPerformance.Enabled || Time.unscaledTime >= nextHudUpdate ||
+            lastHudPaused != paused || lastHudPhase != run.phase))
         {
         nextHudUpdate = Time.unscaledTime + .1f;
         lastHudPaused = paused; lastHudPhase = run.phase;
@@ -544,6 +548,7 @@ public sealed partial class ExpeditionArenaView : MonoBehaviour
         }
         team.text = teamText.ToString();
         RefreshCompactRoster(run);
+        RefreshTowerHudRemake(run);
         if (active) resultText.text = intelExpanded ? MissionObjectiveRules.Dossier(run) + "\n\n" + MissionObjectiveRules.EnemyIntel(run) :
             "OBJETIVO\n" + MissionObjectiveRules.Name(run.objectiveType).ToUpperInvariant() + "  •  " + MissionObjectiveRules.Status(run) +
             "\n" + TowerRules.MapScaleName(run.mapScale) + "  •  " + (int)(run.mapHalfWidth * 2) + "×" + (int)(run.mapHalfDepth * 2) + "m" +
@@ -556,6 +561,8 @@ public sealed partial class ExpeditionArenaView : MonoBehaviour
         SummonResultsView.Stretch(resultText.rectTransform, new Vector2(0.792f, active ? 0.225f : 0.225f), new Vector2(0.975f, active ? 0.355f : 0.355f));
         }
         ApplyCamera(run);
+        EnsureCameraFocus(run, controller.AutomaticControl);
+        RefreshCombatHud(run, paused);
         UpdateObjectiveLandmark(run);
         var ids = PresentationPerformance.Enabled ? visibleActorIds : new HashSet<string>();
         ids.Clear();
@@ -580,7 +587,7 @@ public sealed partial class ExpeditionArenaView : MonoBehaviour
         Actor actor;
         if (!actors.TryGetValue(unit.id, out actor))
         {
-            actor = new Actor { root = new GameObject(unit.id) };
+            actor = new Actor { root = new GameObject(unit.id), numberEnemy = unit.enemy };
             actor.root.transform.SetParent(world.transform, false);
             // Build at the authoritative position so the initial spawn is not
             // mistaken for a walking step by the procedural animator.
@@ -597,13 +604,12 @@ public sealed partial class ExpeditionArenaView : MonoBehaviour
             actor.cameraFocusIndicator = new GameObject("CameraFocusIndicator");
             actor.cameraFocusIndicator.layer = worldLayer;
             actor.cameraFocusIndicator.transform.SetParent(actor.root.transform, false);
-            Primitive("FocusAura", actor.cameraFocusIndicator.transform, PrimitiveType.Cylinder, new Vector3(0, 0.065f, 0),
-                new Vector3(1.58f, 0.018f, 1.58f), new Color(0.08f, 0.92f, 1f));
+            SelectionRing("FocusAura",actor.cameraFocusIndicator.transform,1.58f,new Color(.08f,.92f,1f,.85f),true);
             GameObject focusDiamond = Primitive("FocusDiamond", actor.cameraFocusIndicator.transform, PrimitiveType.Cube,
                 new Vector3(0, 2.75f, 0), new Vector3(0.25f, 0.25f, 0.25f), new Color(0.22f, 1f, 1f));
             focusDiamond.transform.localRotation = Quaternion.Euler(0, 45f, 45f);
             actor.cameraFocusIndicator.SetActive(false);
-            actor.marker = Primitive("Selection", actor.root.transform, PrimitiveType.Cylinder, new Vector3(0, 0.025f, 0), new Vector3(1.25f, 0.025f, 1.25f), new Color(1, 0.8f, 0.2f));
+            actor.marker = SelectionRing("Selection",actor.root.transform,1.25f,new Color(1,.8f,.2f,.9f),false);
             actor.label = Label(image.transform, "Label_" + unit.id, "", 0.5f, 0.5f, 0.5f, 0.5f, 11);
             actor.label.alignment = TextAnchor.MiddleCenter;
             actor.label.rectTransform.sizeDelta = new Vector2(118, 24);
@@ -611,23 +617,26 @@ public sealed partial class ExpeditionArenaView : MonoBehaviour
             actor.label.resizeTextMinSize = 8;
             actor.label.resizeTextMaxSize = 11;
             actor.vitals = Rect("Vitals_" + unit.id, image.transform, 0.5f, 0.5f, 0.5f, 0.5f);
-            actor.vitals.sizeDelta = new Vector2(unit.enemy ? 90 : 116, unit.enemy ? 7 : 18);
+            actor.vitals.sizeDelta = new Vector2(unit.enemy ? 98 : 116, unit.enemy ? 10 : 24);
             Image vitalsBackground = actor.vitals.gameObject.AddComponent<Image>();
             vitalsBackground.color = new Color(0.015f, 0.02f, 0.03f, 0.92f);
-            actor.healthFill = Rect("Health", actor.vitals, 0.02f, unit.enemy ? 0.16f : 0.69f, 0.98f, unit.enemy ? 0.84f : 0.96f).gameObject.AddComponent<Image>();
+            actor.healthFill = Rect("Health", actor.vitals, 0.02f, unit.enemy ? 0.16f : 0.52f, 0.98f, unit.enemy ? 0.84f : 0.96f).gameObject.AddComponent<Image>();
             actor.healthFill.color = unit.enemy ? new Color(0.94f, 0.22f, 0.16f) : new Color(0.20f, 0.88f, 0.38f);
             actor.healthFill.type = Image.Type.Filled;
             actor.healthFill.fillMethod = Image.FillMethod.Horizontal;
+            actor.healthReadout = new CombatHealthReadout(actor.healthFill);
             if (!unit.enemy)
             {
-                actor.manaFill = Rect("Mana", actor.vitals, 0.02f, 0.37f, 0.98f, 0.63f).gameObject.AddComponent<Image>();
+                actor.manaFill = Rect("Mana", actor.vitals, 0.02f, 0.28f, 0.98f, 0.43f).gameObject.AddComponent<Image>();
                 actor.manaFill.color = new Color(0.20f, 0.54f, 1f);
                 actor.manaFill.type = Image.Type.Filled;
                 actor.manaFill.fillMethod = Image.FillMethod.Horizontal;
-                actor.energyFill = Rect("Energy", actor.vitals, 0.02f, 0.06f, 0.98f, 0.31f).gameObject.AddComponent<Image>();
+                actor.manaReadout = new CombatResourceReadout(actor.manaFill);
+                actor.energyFill = Rect("Energy", actor.vitals, 0.02f, 0.06f, 0.98f, 0.21f).gameObject.AddComponent<Image>();
                 actor.energyFill.color = new Color(1f, 0.72f, 0.14f);
                 actor.energyFill.type = Image.Type.Filled;
                 actor.energyFill.fillMethod = Image.FillMethod.Horizontal;
+                actor.energyReadout = new CombatResourceReadout(actor.energyFill);
             }
             // A stretched emissive mesh is safer than LineRenderer in Unity
             // 2022 headless/offscreen cameras and reads as an anime slash.
@@ -683,6 +692,7 @@ public sealed partial class ExpeditionArenaView : MonoBehaviour
             else if (actor.modular != null) actor.modular.Apply(unit, PresentationClock);
         }
         ApplyImpactFlash(actor);
+        SampleWeaponMotion(actor.modular,unit);
         bool cameraFocused = !unit.enemy && unit.hp > 0 && unit.id == cameraFocusHeroId;
         actor.cameraFocusIndicator.SetActive(cameraFocused);
         if (cameraFocused) actor.cameraFocusIndicator.transform.localRotation = Quaternion.Euler(0, Time.unscaledTime * 32f, 0);
@@ -693,9 +703,11 @@ public sealed partial class ExpeditionArenaView : MonoBehaviour
         actor.label.rectTransform.anchoredPosition = new Vector2(labelIndex % 2 == 0 ? -10f : 10f, 16f + stagger);
         actor.vitals.anchorMin = actor.vitals.anchorMax = new Vector2(viewport.x, viewport.y);
         actor.vitals.anchoredPosition = new Vector2(0, 3f + stagger);
-        actor.healthFill.fillAmount = unit.maxHp <= 0 ? 0 : Mathf.Clamp01((float)unit.hp / unit.maxHp);
-        if (actor.manaFill != null) actor.manaFill.fillAmount = unit.maxMana <= 0 ? 0 : Mathf.Clamp01(unit.mana / unit.maxMana);
-        if (actor.energyFill != null) actor.energyFill.fillAmount = unit.maxEnergy <= 0 ? 0 : Mathf.Clamp01(unit.energy / unit.maxEnergy);
+        actor.healthReadout.Sample(unit, PresentationClock, HealthLossAnimationEnabled);
+        actor.manaReadout?.Sample(unit.mana,unit.maxMana);
+        actor.energyReadout?.Sample(unit.energy,unit.maxEnergy);
+        if(actor.manaFill!=null)actor.manaFill.gameObject.SetActive(unit.hp>0&&!unit.dead&&!unit.nearDeath&&unit.maxMana>0);
+        if(actor.energyFill!=null)actor.energyFill.gameObject.SetActive(unit.hp>0&&!unit.dead&&!unit.nearDeath&&unit.maxEnergy>0);
         if (!PresentationPerformance.Enabled || Time.unscaledTime >= actor.nextLabelUpdate)
         {
         actor.nextLabelUpdate = Time.unscaledTime + .1f;
@@ -708,10 +720,10 @@ public sealed partial class ExpeditionArenaView : MonoBehaviour
         actor.label.color = cameraFocused ? new Color(0.40f, 1f, 1f) : unit.enemy ? new Color(1f, 0.86f, 0.82f) : Color.white;
         actor.label.gameObject.SetActive(!string.IsNullOrEmpty(actor.label.text));
         }
-        actor.vitals.gameObject.SetActive(unit.enemy || cameraFocused || unit.id == run.controlledId ||
-            unit.bleeding || unit.nearDeath || unit.dead);
+        actor.vitals.gameObject.SetActive(!unit.dead&&(unit.enemy || cameraFocused || unit.id == run.controlledId ||
+            unit.bleeding || unit.nearDeath));
         CombatUnit target = FindUnit(run, unit.lastTargetId);
-        bool showSlash = (CombatPresentationController.Instance == null || !CombatPresentationController.Instance.EffectsEnabled) && !PlayerAccessibility.ReduceMotion && unit.attackEffect > 0 && target != null;
+        bool showSlash = CombatPresentationController.Instance == null && !PlayerAccessibility.ReduceMotion && unit.attackEffect > 0 && target != null;
         actor.attackSlash.SetActive(showSlash);
         if (showSlash)
         {

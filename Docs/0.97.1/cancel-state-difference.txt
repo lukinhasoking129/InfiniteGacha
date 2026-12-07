@@ -1,1 +1,0 @@
-Gameplay identical. Only combatShopPreferences excluded: intentional debounced UI preference persistence. Domain queries also tested against full JSON.

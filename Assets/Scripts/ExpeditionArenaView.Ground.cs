@@ -70,7 +70,7 @@ public sealed partial class ExpeditionArenaView
         if (renderer.sharedMaterial.HasProperty("_MainTex"))
             renderer.sharedMaterial.SetTextureScale("_MainTex", Vector2.one);
         renderer.shadowCastingMode = UnityEngine.Rendering.ShadowCastingMode.Off;
-        renderer.receiveShadows = false;
+        renderer.receiveShadows = !WorldRenderTarget.BaselineComparison;
         return surface;
     }
 
@@ -289,6 +289,9 @@ public sealed partial class ExpeditionArenaView
             }
             else
             {
+                if (run.battlefield == BattlefieldType.Forest &&
+                    MeshyBiomePresentation.Spawn(MeshyBiomeKind.ForestTree, world.transform, worldLayer,
+                        new Vector3(x * 1.2f, 0, z * 1.2f), i * 47f, (height + 1f) / 4.8f) != null) continue;
                 Primitive("DistantTrunk", world.transform, PrimitiveType.Cylinder,
                     new Vector3(x, height * 0.42f, z), new Vector3(0.42f, height * 0.48f, 0.42f),
                     new Color(0.18f, 0.11f, 0.08f));

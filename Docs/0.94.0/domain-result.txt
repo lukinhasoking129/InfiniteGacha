@@ -1,2 +1,0 @@
-PASS 918
-Atlas boundaries, compression, localization, immutable presentation.

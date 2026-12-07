@@ -43,6 +43,7 @@ public static partial class V085PlayModeChecks
         typeof(NexusNavigationUI).GetMethod("OpenDetails", BindingFlags.Instance | BindingFlags.NonPublic).Invoke(ui.NavigationUI, new object[] { hero });
         yield return null; var sheet = HeroPreviewPanel.Instance.panelRoot; Front(sheet, source.transform.parent.gameObject); Blocker(sheet);
         Capture(ui, "04-detalhe-heroi-frente");
+        HeroPreviewPanel.Instance.DetailsView.SelectSection(HeroDetailsSection.Equipment); yield return null;
         Click(Inside(sheet, "SheetWeapon"), 0); yield return null;
         var selection = Active("EquipmentSelection"); Front(selection, sheet);
         Click(RowButton("SelectEquipment_sword", "Choose"), 0); yield return null;

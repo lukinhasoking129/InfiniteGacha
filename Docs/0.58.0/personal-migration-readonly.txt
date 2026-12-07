@@ -1,2 +1,0 @@
-infinite_gacha_save.json: PASS migration 41 ->43; original unchanged; heroes=6, equipment=15, replays=6
-infinite_gacha_save.backup.json: PASS migration 41 ->43; original unchanged; heroes=6, equipment=15, replays=6

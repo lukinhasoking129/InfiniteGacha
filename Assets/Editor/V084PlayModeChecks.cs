@@ -80,6 +80,7 @@ public static partial class V084PlayModeChecks
         Check(DailyFarmRules.Stop(s,clock,out _),"Stop");
 
         s.highestTowerFloor=4;ui.NavigationUI.Show(NexusPage.Mission);yield return null;yield return null;
+        ui.NavigationUI.TowerView.SelectTab(1);yield return null;
         Locked(Active("OpenDungeons"),"5");Locked(Active("StartDailyMission"),"5");Capture(ui,"Torre-bloqueada");
         s.highestTowerFloor=20;ui.NavigationUI.Show(NexusPage.Mission);yield return null;
         Check(Active("OpenDungeons").interactable,"Floor gate did not refresh");Capture(ui,"Torre-liberada");
@@ -104,7 +105,7 @@ public static partial class V084PlayModeChecks
         typeof(NexusNavigationUI).GetMethod("CloseResearch",BindingFlags.Instance|BindingFlags.NonPublic).Invoke(ui.NavigationUI,null);
         var planner=DungeonManagementView.Create(ui.gemsText.GetComponentInParent<Canvas>().transform,ui.gemsText.font);
         planner.Show(s,()=>{},weekly=>{});Click(Active("DungeonTab-2"));yield return null;
-        Click(Active("StartDailyFarm"));yield return null;Check(s.dungeons.farm.active,"Planner farm start");
+        Click(Active("StartDailyFarm"));yield return null;Click(Active("Confirm"));yield return null;Check(s.dungeons.farm.active,"Planner farm start");
         var progress=planner.GetComponentsInChildren<Text>().Single(t=>t.name=="FarmProgress");
         int instance=progress.GetInstanceID();clock.now=clock.now.AddMinutes(15);end=Time.unscaledTime+6;
         while(s.dungeons.farm.cycles<1 && Time.unscaledTime<end)yield return null;

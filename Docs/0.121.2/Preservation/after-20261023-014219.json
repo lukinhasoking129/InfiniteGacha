@@ -1,0 +1,79 @@
+{
+  "Inventoried": 3368,
+  "Changes": [
+    {
+      "Path": "C:\\Users\\Usuario\\Documents\\Projetos\\Unity\\Infinite Gacha\\InfiniteGacha\\Assets\\Resources\\VisualDefinitions\\ManhwaSlice.asset",
+      "Before": "AFA24610E632371287918988D449195A12D46B61020761A335EB9C6697E724FD",
+      "After": "6C370C53CA111D56F2961FDDEE27F81C1FAAD7A791DFFBD709C54E4EA05E4F3B",
+      "Allowed": true
+    },
+    {
+      "Path": "C:\\Users\\Usuario\\Documents\\Projetos\\Unity\\Infinite Gacha\\InfiniteGacha\\Assets\\Scripts\\GachaUI.cs",
+      "Before": "FFE1AEA239DA16852FDC834087EC3C88F2343A85E3DC4E94F034201E19EAFD9B",
+      "After": "1FCE60887D77A669F67A808E0BD0B77B8A727E9E8CBD7CA758EA394B4671BF34",
+      "Allowed": true
+    },
+    {
+      "Path": "C:\\Users\\Usuario\\Documents\\Projetos\\Unity\\Infinite Gacha\\InfiniteGacha\\Assets\\Scripts\\HeroDetailsView.Sections.cs",
+      "Before": "4FBBFA558E4A9B507E1CB8417D62C2F1E5A5B6F7EF20C1A6791AF49A9969EFCA",
+      "After": "981F091E2B763F9383FA9CFEE45B53D9DB0F53EF045F99EAE6CCF6347CB2D703",
+      "Allowed": true
+    },
+    {
+      "Path": "C:\\Users\\Usuario\\Documents\\Projetos\\Unity\\Infinite Gacha\\InfiniteGacha\\Assets\\Scripts\\HeroPreviewPanel.cs",
+      "Before": "1A1DC9012EE8EC4D28729FA09DB6D5EEFFEDFB47EB1EB849526679043F3CD426",
+      "After": "1E1FA2F1D9FD8877B679BC81D67F8956C924AA6FEDA36276366DAE99C76C535C",
+      "Allowed": true
+    },
+    {
+      "Path": "C:\\Users\\Usuario\\Documents\\Projetos\\Unity\\Infinite Gacha\\InfiniteGacha\\Assets\\Scripts\\ModularCharacterView.HeroModules.cs",
+      "Before": "7C268EE9FA990980C82A49ED21787F11B23EFBD84631158CFDD465DFA9A984E2",
+      "After": "C7C36F430D494CCE6DFE2101A332F776BBD08AA76A59B695543A1745D923AA8C",
+      "Allowed": true
+    },
+    {
+      "Path": "C:\\Users\\Usuario\\Documents\\Projetos\\Unity\\Infinite Gacha\\InfiniteGacha\\Assets\\Scripts\\ModularHeroContractRules.cs",
+      "Before": "507A492EC8A297523A4E575F47CA766E483A1191FDB92C85DAD9443E46740388",
+      "After": "5420F78527AB68BF4CB9F3A7442A587604DC5F9773EF8F775778D33E6B9F3711",
+      "Allowed": true
+    },
+    {
+      "Path": "C:\\Users\\Usuario\\Documents\\Projetos\\Unity\\Infinite Gacha\\InfiniteGacha\\Assets\\Scripts\\ModularHeroContracts.cs",
+      "Before": "C0E2522DDA0B99B62A427C0613C7CE97170000B237F572842CAA14C2365FEAF6",
+      "After": "8DDF08BF51813A9E73AB869B91C998B1D1945C573C909520E652C091CAF833F4",
+      "Allowed": true
+    },
+    {
+      "Path": "C:\\Users\\Usuario\\Documents\\Projetos\\Unity\\Infinite Gacha\\InfiniteGacha\\Assets\\Scripts\\ModularSkinnedAttachments.cs",
+      "Before": "6B1C8B9431FC868376B81E4BE1C886ADA2C7F84753119883D6AA742F857854E7",
+      "After": "89438F5D93346A94ADC7C00BE5FD4E533D2E2885736E3148D86237FC235FAB37",
+      "Allowed": true
+    },
+    {
+      "Path": "C:\\Users\\Usuario\\Documents\\Projetos\\Unity\\Infinite Gacha\\InfiniteGacha\\Assets\\Scripts\\ModularWardrobeCatalog.cs",
+      "Before": "462CB0B5D42BE9C4DF3ECCAEED820C861A68597646595474BDB08A8EBC783342",
+      "After": "C9261C01FCC0906F8C193BB7EE66B0C504AFDE10B7D14A41EBD4B5857BB5A420",
+      "Allowed": true
+    },
+    {
+      "Path": "C:\\Users\\Usuario\\Documents\\Projetos\\Unity\\Infinite Gacha\\InfiniteGacha\\Assets\\Scripts\\Visuals\\CharacterVisualProfile.cs",
+      "Before": "9FBAC865B53A0C4FF6BB3FE8B85ED40C30BC8B3E86812207091B7429E3F06A48",
+      "After": "BA1A2631232CDC9AC2ACA11BE8473B6D1E462876136F6F8550B0DA53585F5FC4",
+      "Allowed": true
+    },
+    {
+      "Path": "C:\\Users\\Usuario\\Documents\\Projetos\\Unity\\Infinite Gacha\\InfiniteGacha\\Assets\\Scripts\\Visuals\\ModularCharacterView.cs",
+      "Before": "B78CC7921ACC908BE5DA63258564E251EEFB2CEE132D300A374F45EE60EA2C0C",
+      "After": "22B8EDC0EAEA352D8EF03131A74F7D8C3808B06C64ADC292587157F0CEE3D92A",
+      "Allowed": true
+    },
+    {
+      "Path": "C:\\Users\\Usuario\\Documents\\Projetos\\Unity\\Infinite Gacha\\InfiniteGacha\\ProjectSettings\\ProjectSettings.asset",
+      "Before": "78F94F552DBE48826EB01CECB7B23FA95BCD0FB004E08485F39B431040B111ED",
+      "After": "8EBE3501CCB4F9532FCEAA96D89CC98E4FC4A46FA57C4EE76A8345F3A4A7B991",
+      "Allowed": true
+    }
+  ],
+  "Unexpected": [],
+  "Scope": "Current files preserved; only listed runtime/data/version files may change. Only three previously authorized protected scripts, no Art/Tools-Blender/shader/master edits."
+}

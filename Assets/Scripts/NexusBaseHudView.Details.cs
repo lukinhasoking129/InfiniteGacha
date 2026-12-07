@@ -64,15 +64,17 @@ public sealed partial class NexusBaseHudView
     }
     void Options()
     {
+        if(sharedChrome) owner.NavigationUI.SharedNavigation?.CloseModal();
         BeginDetail(T("personalize"));
-        Preference("HudDensity", "expanded",()=>prefs.expanded,()=>prefs.expanded=!prefs.expanded);
+        if(!sharedChrome)Preference("HudDensity", "expanded",()=>prefs.expanded,()=>prefs.expanded=!prefs.expanded);
         Preference("HudObjectives", "objectives",()=>prefs.showObjectives,()=>prefs.showObjectives=!prefs.showObjectives);
         Preference("HudActivities", "activitiesTitle",()=>prefs.showActivities,()=>prefs.showActivities=!prefs.showActivities);
         Preference("HudLabels", "allLabels",()=>prefs.labelsAll,()=>prefs.labelsAll=!prefs.labelsAll);
-        Preference("HudDockLeft", "dockLeft",()=>prefs.dockLeft,()=>prefs.dockLeft=!prefs.dockLeft);
-        ui.Text("ReorderShortcutsTitle", detailRows,T("shortcutOrder"),ui.FontSize,true);
+        if(!sharedChrome)Preference("HudDockLeft", "dockLeft",()=>prefs.dockLeft,()=>prefs.dockLeft=!prefs.dockLeft);
+        if(sharedChrome)ui.Button("SharedNavigationOptions",detailRows,NexusGlobalNavigationView.T("personalize"),()=>{CloseDetail();owner.NavigationUI.SharedNavigation.OpenOptions();});
+        else ui.Text("ReorderShortcutsTitle", detailRows,T("shortcutOrder"),ui.FontSize,true);
         string[] keys = {"build","summon","synthesis","heroes","items","shop","prepare","tower"};
-        for(int i=0;i<8;i++)
+        for(int i=0;!sharedChrome && i<8;i++)
         {
             int position=i; var row=ui.Stack("ShortcutOrder_"+i,detailRows,true);ui.RowSize(row);
             var label=ui.Text("ShortcutName",row,T(keys[prefs.shortcuts[i]]));RosterUiElements.Size(label.transform,-1,0,1);

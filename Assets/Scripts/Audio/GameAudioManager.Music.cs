@@ -11,6 +11,7 @@ public sealed partial class GameAudioManager
     float duckLevel, oldGain = 1;
     AudioSource ambienceSource;
     string ambienceId;
+    float ambienceBaseGain;
     void InitializeMusic()
     {
         musicSources = new AudioSource[2];
@@ -49,7 +50,7 @@ public sealed partial class GameAudioManager
         ambienceSource.Stop(); ambienceId = id;
         if (id == null || !lookup.TryGetValue(id, out int index)) return;
         var cue = catalog.cues[index]; if (cue.clips == null || cue.clips.Length == 0) return;
-        ambienceSource.clip = cue.clips[0]; ambienceSource.volume = cue.volume.x;
+        ambienceSource.clip = cue.clips[0]; ambienceBaseGain = cue.volume.x; ambienceSource.volume = ambienceBaseGain;
         if (!suspended) ambienceSource.Play();
     }
     void UpdateMusic()

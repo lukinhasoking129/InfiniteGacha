@@ -1,8 +1,0 @@
-Scenario 0: minimum centre distance=0,72000
-Agent 0: travel=0,000, final goal distance=0,000, accumulated absolute turn=0,0
-Agent 1: travel=30,000, final goal distance=0,723, accumulated absolute turn=3883,1
-Agent 2: travel=30,000, final goal distance=0,723, accumulated absolute turn=3883,1
-Scenario 1: minimum centre distance=0,72000
-Agent 0: travel=8,679, final goal distance=0,000, accumulated absolute turn=1838,2
-Agent 1: travel=28,475, final goal distance=0,361, accumulated absolute turn=7947,2
-Agent 2: travel=28,675, final goal distance=0,360, accumulated absolute turn=7937,5

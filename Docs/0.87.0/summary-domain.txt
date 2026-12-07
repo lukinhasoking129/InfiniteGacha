@@ -1,2 +1,0 @@
-PASS 44
-Tower/daily/weekly/active+delegated exploration, skill/level/no-news, reload, receipt idempotency and RNG.

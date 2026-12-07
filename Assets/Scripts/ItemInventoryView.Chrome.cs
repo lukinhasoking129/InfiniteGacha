@@ -15,6 +15,7 @@ public sealed partial class ItemInventoryView
         buildingChrome=true;
         layout=ui.Stack("ItemsCollectionLayout",safe,false,18);layout.anchorMin=new Vector2(.025f,.04f);layout.anchorMax=new Vector2(.975f,.815f);
         layout.offsetMin=layout.offsetMax=Vector2.zero;ui.Plate(layout,new Color(.024f,.035f,.058f,.97f));
+        NexusPageRegion.Bind(layout);
         var header=ui.Stack("ItemsHeading",layout,true);ui.RowSize(header);
         header.GetComponent<HorizontalLayoutGroup>().childForceExpandWidth=false;
         equipmentTab=LocalButton("ItemsEquipmentTab",header,"equipment",()=>SetMaterials(false),175);

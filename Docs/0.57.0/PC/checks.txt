@@ -1,2 +1,0 @@
-PASS 680
-Real Unity UI/render captures; pointer raycasts. Mobile is TouchSim/aspect, not device certification.

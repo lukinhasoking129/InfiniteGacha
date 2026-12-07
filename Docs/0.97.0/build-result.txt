@@ -1,7 +1,0 @@
-FAILED — NOT a certified executable.
-InfiniteGachaBuild.BuildWindowsBatch:2 errors,0 warnings,0 bytes.
-EconomyRobustnessBuildGate rejected a stale source fingerprint.
-Evidence:HostChecks/20261008-153827-InfiniteGachaBuild-BuildWindowsBatch/unity.log.
-The final economy revalidation was interrupted at81% committed memory (limit80%).
-Evidence:HostChecks/20261008-154052-V056DomainChecks-RunBatch/result.json.
-No gate bypass or retry after the memory interruption. Managed compilation passed separately.

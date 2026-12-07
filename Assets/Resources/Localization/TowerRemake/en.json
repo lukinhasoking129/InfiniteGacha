@@ -1,0 +1,563 @@
+{
+  "schemaVersion": 1,
+  "locale": "en",
+  "entries": [
+    {"key":"tower99.combinedSkill","text":"Combined skill: {skill} · level {after}"},
+    {"key":"tower99.mental","text":"Mental condition"},
+    {"key":"tower99.diagnostics","text":"Copy interface diagnostics"},
+    {"key":"tower99.findFloor","text":"Go to floor"},
+    {"key":"tower99.floorNumber","text":"Number from 1 to 100"},
+    {"key":"tower99.consult","text":"Inspect"},
+    {"key":"tower99.invalidFloor","text":"Enter a floor number between 1 and 100."},
+    {"key":"tower99.leader","text":"Leader"},
+    {"key":"tower99.travelTotal","text":"Total budget: {total} gold. The journey may return without findings."},
+    {"key":"tower99.conditionChanged","text":"{condition}: {before} → {after}"},
+    {"key":"tower99.health","text":"Health"},
+    {"key":"tower99.fatigueLabel","text":"Fatigue"},
+    {"key":"tower99.stressLabel","text":"Stress"},
+    {"key":"tower99.traumaLabel","text":"Trauma"},
+    {"key":"tower99.injury","text":"Injury"},
+    {"key":"tower99.invalidRoster","text":"{team}: contains a dead, missing or duplicate member, or exceeds capacity. Review the team."},
+    {"key":"tower99.orders","text":"Orders"},
+    {"key":"tower99.formations","text":"Formations"},
+    {"key":"tower99.vitals","text":"HP {hp}/{max} · MP {mana} · EN {energy} · SAN {sanity}"},
+    {"key":"tower99.nearDeath","text":"Near death · bleed out in {seconds}s"},
+    {"key":"tower99.cameraFocus","text":"Focus camera on this hero"},
+    {"key":"tower99.awaitGroup","text":"Group {team} · waiting"},
+    {
+      "key": "tower99.title",
+      "text": "Tower of 100 floors"
+    },
+    {
+      "key": "tower99.activeMission",
+      "text": "Expedition in progress"
+    },
+    {
+      "key": "tower99.presentation",
+      "text": "View"
+    },
+    {
+      "key": "tower99.floors",
+      "text": "Tower"
+    },
+    {
+      "key": "tower99.activities",
+      "text": "Activities"
+    },
+    {
+      "key": "tower99.recordings",
+      "text": "Recordings"
+    },
+    {
+      "key": "tower99.progress",
+      "text": "Cleared {floor}/100 · Next special: {special}"
+    },
+    {
+      "key": "tower99.range",
+      "text": "Choose floor range"
+    },
+    {
+      "key": "tower99.filter",
+      "text": "Filter floors"
+    },
+    {
+      "key": "tower99.all",
+      "text": "All"
+    },
+    {
+      "key": "tower99.cleared",
+      "text": "Cleared"
+    },
+    {
+      "key": "tower99.next",
+      "text": "Next"
+    },
+    {
+      "key": "tower99.special",
+      "text": "Special"
+    },
+    {
+      "key": "tower99.nextFloor",
+      "text": "Next floor"
+    },
+    {
+      "key": "tower99.prepare",
+      "text": "Prepare team"
+    },
+    {
+      "key": "tower99.enter",
+      "text": "Review entry"
+    },
+    {
+      "key": "tower99.refight",
+      "text": "Review new attempt"
+    },
+    {
+      "key": "tower99.resume",
+      "text": "Resume room"
+    },
+    {
+      "key": "tower99.result",
+      "text": "View result and return"
+    },
+    {
+      "key": "tower99.backToFloors",
+      "text": "Back to floors"
+    },
+    {
+      "key": "tower99.showDossier",
+      "text": "Show known information"
+    },
+    {
+      "key": "tower99.hideDossier",
+      "text": "Collapse dossier"
+    },
+    {
+      "key": "tower99.participants",
+      "text": "Participants"
+    },
+    {
+      "key": "tower99.teams",
+      "text": "Edit teams"
+    },
+    {
+      "key": "tower99.secondary",
+      "text": "Choose second group"
+    },
+    {
+      "key": "tower99.third",
+      "text": "Choose third group"
+    },
+    {
+      "key": "tower99.decade",
+      "text": "Floors {from}–{to}"
+    },
+    {
+      "key": "tower99.floorCell",
+      "text": "{floor} · {state}{special}"
+    },
+    {
+      "key": "tower99.floor",
+      "text": "Floor {floor}"
+    },
+    {
+      "key": "tower99.Cleared",
+      "text": "Cleared · can play again"
+    },
+    {
+      "key": "tower99.Next",
+      "text": "Next challenge"
+    },
+    {
+      "key": "tower99.Locked",
+      "text": "Locked"
+    },
+    {
+      "key": "tower99.noResults",
+      "text": "No floors match this filter. Choose a different range or All."
+    },
+    {
+      "key": "tower99.unknown",
+      "text": "Undiscovered. Complete preceding floors to consult this dossier."
+    },
+    {
+      "key": "tower99.unknownRewards",
+      "text": "Rewards not yet revealed."
+    },
+    {
+      "key": "tower99.rewards",
+      "text": "Victory bonus: {gold} gold · {gems} gems · {supplies} supply unit(s).\nRoom loot is additional and depends on the mission."
+    },
+    {
+      "key": "tower99.missingSave",
+      "text": "Save unavailable."
+    },
+    {
+      "key": "tower99.previousRequired",
+      "text": "First complete floor {floor}."
+    },
+    {
+      "key": "tower99.distinctTeams",
+      "text": "Choose different teams for each group."
+    },
+    {
+      "key": "tower99.teamRequired",
+      "text": "{team}: requires {count} available member(s)."
+    },
+    {
+      "key": "tower99.unavailableHero",
+      "text": "{hero} is unavailable, exhausted or duplicated. Review preparation."
+    },
+    {
+      "key": "tower99.specialRisk",
+      "text": "Special: defeat permanently kills every mobilized team member."
+    },
+    {
+      "key": "tower99.mortalRisk",
+      "text": "Heroes can die permanently. Reviewing the team does not guarantee admission."
+    },
+    {
+      "key": "tower99.stoneCost",
+      "text": "New attempt consumes 1 Regeneration Stone. Stock: {count}. Watching a recording consumes no stone."
+    },
+    {
+      "key": "tower99.fatigue",
+      "text": "Fatigue {value}"
+    },
+    {
+      "key": "tower99.admissionFinal",
+      "text": "Refusals and other conditions are checked again on entry."
+    },
+    {
+      "key": "tower99.recordingHelp",
+      "text": "Watching uses an isolated copy with no risk, cost or rewards. Playing again is a new mission with risk and normal rewards."
+    },
+    {
+      "key": "tower99.openArchive",
+      "text": "Open recording archive"
+    },
+    {
+      "key": "tower99.guidedStart",
+      "text": "Guided first experience"
+    },
+    {
+      "key": "tower99.nextStep",
+      "text": "Next step"
+    },
+    {
+      "key": "tower99.requirement",
+      "text": "Requirement to continue"
+    },
+    {
+      "key": "tower99.continueTutorial",
+      "text": "Continue guided step"
+    },
+    {
+      "key": "tower99.tutorialHelp",
+      "text": "Continue with the assistant"
+    },
+    {
+      "key": "tower99.dailyContract",
+      "text": "Daily combat contract"
+    },
+    {
+      "key": "tower99.contractDone",
+      "text": "Contract completed today. Gathering and farming have separate rules."
+    },
+    {
+      "key": "tower99.contractHelp",
+      "text": "Short combat with today's objective. Gold, gems and materials follow current rules."
+    },
+    {
+      "key": "tower99.completed",
+      "text": "Completed today"
+    },
+    {
+      "key": "tower99.acceptContract",
+      "text": "Review daily contract"
+    },
+    {
+      "key": "tower99.gathering",
+      "text": "Gathering dungeons and planning"
+    },
+    {
+      "key": "tower99.gatheringHelp",
+      "text": "Daily/weekly gathering, delegated exploration and farming are different activities. Review team, time and requirements in the planner."
+    },
+    {
+      "key": "tower99.openDungeons",
+      "text": "Open dungeon planner"
+    },
+    {
+      "key": "tower99.Weekly",
+      "text": "Weekly gathering"
+    },
+    {
+      "key": "tower99.Exploration",
+      "text": "Delegated exploration"
+    },
+    {
+      "key": "tower99.Farm",
+      "text": "Automatic farming"
+    },
+    {
+      "key": "tower99.availableInPlanner",
+      "text": "Available in the planner. Opening this screen does not advance the activity."
+    },
+    {
+      "key": "tower99.legacyActivities",
+      "text": "Activities in this legacy save"
+    },
+    {
+      "key": "tower99.legacyHelp",
+      "text": "This save keeps the legacy dungeon flow. The remake does not migrate its rules automatically."
+    },
+    {
+      "key": "tower99.explorationFloor",
+      "text": "Explore milestone {floor} region"
+    },
+    {
+      "key": "tower99.heroRequest",
+      "text": "Hero request"
+    },
+    {
+      "key": "tower99.activeFloor",
+      "text": "Floor {floor} · stage {depth}"
+    },
+    {
+      "key": "tower99.stage",
+      "text": "Stage {depth}"
+    },
+    {
+      "key": "tower99.roomChoiceHelp",
+      "text": "Choose a consequence and review before applying it. Random results are not previewed."
+    },
+    {
+      "key": "tower99.reviewChoice",
+      "text": "Review room decision"
+    },
+    {
+      "key": "tower99.applyChoice",
+      "text": "Apply this decision"
+    },
+    {
+      "key": "tower99.stateChanged",
+      "text": "State changed. Review again before confirming."
+    },
+    {
+      "key": "tower99.noRoute",
+      "text": "No room available"
+    },
+    {
+      "key": "tower99.noRouteHelp",
+      "text": "No valid room is available on this route. Consult diagnostics in Settings; no keyboard shortcut is required."
+    },
+    {
+      "key": "tower99.victory",
+      "text": "Victory"
+    },
+    {
+      "key": "tower99.defeat",
+      "text": "Defeat"
+    },
+    {
+      "key": "tower99.missionState",
+      "text": "Mission state"
+    },
+    {
+      "key": "tower99.collected",
+      "text": "Loot still in mission"
+    },
+    {
+      "key": "tower99.collectedValues",
+      "text": "{gold} gold · {gems} gems · {materials} materials. Return follows this activity's rules."
+    },
+    {
+      "key": "tower99.leaveAllowed",
+      "text": "Leave gathering dungeon"
+    },
+    {
+      "key": "tower99.leaveDetail",
+      "text": "This activity allows voluntary exit. Return and loot are resolved by the official flow."
+    },
+    {
+      "key": "tower99.leaveConfirm",
+      "text": "Confirm exit"
+    },
+    {
+      "key": "tower99.noWithdrawal",
+      "text": "Team locked in this mission"
+    },
+    {
+      "key": "tower99.noWithdrawalHelp",
+      "text": "There is no protected rescue or voluntary exit in this combat."
+    },
+    {
+      "key": "tower99.teamChoiceHelp",
+      "text": "Selection only defines this mission's secondary group; it does not switch the active team."
+    },
+    {
+      "key": "tower99.cards",
+      "text": "Floor cards"
+    },
+    {
+      "key": "tower99.list",
+      "text": "Compact floor list"
+    },
+    {
+      "key": "tower99.ascending",
+      "text": "Ascending order"
+    },
+    {
+      "key": "tower99.descending",
+      "text": "Descending order"
+    },
+    {
+      "key": "tower99.hideConditions",
+      "text": "Collapse secondary conditions"
+    },
+    {
+      "key": "tower99.showConditions",
+      "text": "Show secondary conditions"
+    },
+    {
+      "key": "tower99.reset",
+      "text": "Restore default view"
+    },
+    {
+      "key": "tower99.reviewEntry",
+      "text": "Review mission entry"
+    },
+    {
+      "key": "tower99.entryReview",
+      "text": "Floor {floor} · {team}.\nA new attempt deploys real heroes, not a recording."
+    },
+    {
+      "key": "tower99.confirmEntry",
+      "text": "Confirm entry"
+    },
+    {
+      "key": "tower99.cancel",
+      "text": "Cancel"
+    },
+    {
+      "key": "tower99.replayUnreadable",
+      "text": "Record has no readable initial state."
+    },
+    {
+      "key": "tower99.replayPartial",
+      "text": "Partial recording: does not certify final outcome."
+    },
+    {
+      "key": "tower99.snapshotConsistent",
+      "text": "Final snapshot is consistent. Command playback has not been verified in this view."
+    },
+    {
+      "key": "tower99.snapshotInvalid",
+      "text": "Final snapshot is missing or inconsistent. Consult playback diagnostics."
+    },
+    {
+      "key": "tower99.archiveTitle",
+      "text": "Recording archive"
+    },
+    {
+      "key": "tower99.archiveCount",
+      "text": "{count}/{max} recordings. Existing retention preserved."
+    },
+    {
+      "key": "tower99.archiveEmpty",
+      "text": "No recordings available."
+    },
+    {
+      "key": "tower99.watch",
+      "text": "Watch without spending"
+    },
+    {
+      "key": "tower99.delete",
+      "text": "Delete recording"
+    },
+    {
+      "key": "tower99.deleteConfirm",
+      "text": "Delete only this recording? The campaign will not change."
+    },
+    {
+      "key": "tower99.deleteAction",
+      "text": "Confirm deletion"
+    },
+    {
+      "key": "tower99.backTower",
+      "text": "Back to Tower"
+    },
+    {
+      "key": "tower99.dateUnknown",
+      "text": "Date not recorded"
+    },
+    {
+      "key": "tower99.replayMeta",
+      "text": "{date} · {duration} · {result} · {ticks} tactical frames"
+    },
+    {
+      "key": "tower99.dailyReview",
+      "text": "Review daily activity"
+    },
+    {
+      "key": "tower99.dailyRisk",
+      "text": "Team: {team}. This contract is real combat; it is not farming or safe gathering."
+    },
+    {
+      "key": "tower99.chooseTeam",
+      "text": "Choose team"
+    },
+    {
+      "key": "tower99.chooseFocus",
+      "text": "Choose focus"
+    },
+    {
+      "key": "tower99.chooseMaterial",
+      "text": "Choose requested material"
+    },
+    {
+      "key": "tower99.chooseRegion",
+      "text": "Choose known region"
+    },
+    {
+      "key": "tower99.chooseReport",
+      "text": "Choose return report"
+    },
+    {
+      "key": "tower99.reportHero",
+      "text": "{hero} · {outcome}"
+    },
+    {
+      "key": "tower99.paidRewards",
+      "text": "Rewards already credited. Viewing this screen does not credit them again."
+    },
+    {
+      "key": "tower99.heroDetails",
+      "text": "View hero details"
+    },
+    {
+      "key": "tower99.memorialAccess",
+      "text": "Dead heroes: consult the Memorial Hall when its building is available."
+    },
+    {
+      "key": "tower99.deployRule2",
+      "text": "Group 2: after {seconds}s OR 15 blocked hits ({hits}/15)."
+    },
+    {
+      "key": "tower99.deployRule3",
+      "text": "Group 3: after {seconds}s OR capture of the immunity source."
+    },
+    {
+      "key": "tower99.deployed",
+      "text": "Group {team} deployed"
+    },
+    {
+      "key": "tower99.deployNow",
+      "text": "Deploy group {team}"
+    },
+    {
+      "key": "tower99.patternTap",
+      "text": "Trace the pattern or tap points in the same order."
+    },
+    { "key": "tower99.regularFloor", "text": "Regular floor" },
+    { "key": "tower99.selected", "text": "Selected" },
+    { "key": "tower99.browse", "text": "Browse floors" },
+    { "key": "tower99.healthValue", "text": "HP {current}/{max}" },
+    { "key": "tower99.weeklyHelp", "text": "Weekly gathering: an expanded daily dungeon. Check rotation and requirements before entry." },
+    { "key": "tower99.travelHelp", "text": "Delegate exploration with a duration, focus and budget. Returns vary; no live observation." },
+    { "key": "tower99.farmHelp", "text": "Inspect the fixed group and already credited progress. Farming does not require this screen." },
+    { "key": "tower99.reports", "text": "Return reports" },
+    { "key": "tower99.reportHelp", "text": "Inspect actual completed exploration results without granting rewards again." },
+    { "key": "tower99.travellingCount", "text": "{count} ongoing exploration(s)" },
+    { "key": "tower99.knownRoute", "text": "Visited path" },
+    { "key": "tower99.visitedStage", "text": "✓ Stage {depth} · {room}" },
+    { "key": "tower99.nextDecision", "text": "Choose the next available room" },
+    { "key": "tower99.chooseRoute", "text": "Enter this room" },
+    { "key": "tower99.changedParticipant", "text": "Recorded changes" },
+    { "key": "tower99.searchRecordings", "text": "Search recording by name or floor…" },
+    { "key": "tower99.backRecordings", "text": "Back to recordings" },
+    { "key": "tower99.enterFloor", "text": "Enter · floor {floor}" },
+    { "key": "tower99.refightFloor", "text": "Refight · floor {floor}" }
+  ]
+}

@@ -68,6 +68,7 @@ public static class V070PlayModeChecks
         ui.Party.Initialize(ui.inventory); ui.StartupUI.DismissForAutomatedTest(); ui.inventory.NotifyProgressChanged();
         ui.NavigationUI.Show(NexusPage.Heroes); yield return null;
         var hero = save.heroes[2]; HeroPreviewPanel.Instance.Show(hero); yield return null;
+        HeroPreviewPanel.Instance.DetailsView.SelectSection(HeroDetailsSection.Equipment); yield return null;
         Check(ButtonNamed("SheetWeapon").interactable && ButtonNamed("SheetArmor").interactable, "Other team equipment disabled");
         Click(ButtonNamed("SheetWeapon"), 0); yield return null;
         var swordRow = GameObject.Find("SelectEquipment_sword"); Check(swordRow != null, "Sword missing from shared arsenal");
@@ -76,14 +77,15 @@ public static class V070PlayModeChecks
         Check(GameObject.Find("AttributeComparison").GetComponent<Text>().text.Contains("20 → 24"), "Before/after missing");
         Capture(ui, "Sheet-equipment-delta"); Click(ButtonNamed("CancelEquipmentChange"), 0); yield return null;
         Check(hero.equippedMainHandId == null, "Cancel changed equipment");
-        Click(swordRow.GetComponentsInChildren<Button>().First(b => b.name == "Choose")); Click(ButtonNamed("ConfirmEquipmentChange")); yield return null;
+        Click(swordRow.GetComponentsInChildren<Button>().First(b => b.name == "Choose")); yield return null; Click(ButtonNamed("ConfirmEquipmentChange")); yield return null;
         Check(hero.equippedMainHandId == "sword" && HeroPreviewPanel.Instance.Visible, "Equip didn't return to profile");
         Check(save.activePartyIndex == 0 && !save.partyHeroIds.Contains(hero.instanceId), "Sheet changed mission team");
         Click(ButtonNamed("SheetArmor"), 0); yield return null;
         Click(GameObject.Find("SelectEquipment_armor").GetComponentsInChildren<Button>().First(b => b.name == "Choose"), 0);
-        Click(ButtonNamed("ConfirmEquipmentChange"), 0); yield return null;
+        yield return null; Click(ButtonNamed("ConfirmEquipmentChange"), 0); yield return null;
         Check(hero.equippedArmorId == "armor", "Armor not equipped");
         HeroPreviewPanel.Instance.Show(save.heroes[5]); yield return null;
+        HeroPreviewPanel.Instance.DetailsView.SelectSection(HeroDetailsSection.Equipment); yield return null;
         Check(!ButtonNamed("SheetWeapon").interactable, "Free hero can equip from sheet");
         HeroPreviewPanel.Instance.Hide(); ui.NavigationUI.Show(NexusPage.Equipment); yield return null;
         if(ui.NavigationUI.ItemCollection!=null)
@@ -121,6 +123,23 @@ public static class V070PlayModeChecks
     static void Click(Button button, int pointer = -1)
     {
         Check(button != null && button.interactable, "Missing/disabled button"); Canvas.ForceUpdateCanvases();
+        // Slots now live in the shared equipment scroll, rather than pinned
+        // legacy footer buttons. Bring the requested control into view first;
+        // the existing raycast/occlusion assertion below remains mandatory.
+        if (button.GetComponentInParent<HeroDetailsView>() != null)
+        {
+            var scroll = button.GetComponentInParent<ScrollRect>();
+            if (scroll != null && scroll.viewport != null)
+            {
+                var bounds = RectTransformUtility.CalculateRelativeRectTransformBounds(scroll.viewport, button.transform);
+                if (bounds.min.y < scroll.viewport.rect.yMin || bounds.max.y > scroll.viewport.rect.yMax)
+                {
+                    scroll.StopMovement();
+                    scroll.content.anchoredPosition += new Vector2(0, scroll.viewport.rect.center.y - bounds.center.y);
+                    Canvas.ForceUpdateCanvases();
+                }
+            }
+        }
         var canvas = button.GetComponentInParent<Canvas>().rootCanvas;
         var data = new PointerEventData(EventSystem.current) { pointerId = pointer, button = PointerEventData.InputButton.Left,
             position = RectTransformUtility.WorldToScreenPoint(canvas.renderMode == RenderMode.ScreenSpaceOverlay ? null : canvas.worldCamera,

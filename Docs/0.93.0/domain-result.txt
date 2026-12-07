@@ -1,2 +1,0 @@
-PASS 5719
-Official costs/rates, quantities, additive preferences, linked results, locales.

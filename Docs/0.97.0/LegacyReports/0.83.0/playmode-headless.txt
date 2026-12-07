@@ -1,2 +1,0 @@
-PASS 865542
-48 real residents, continuous movement, doors, no body overlap, RNG unchanged

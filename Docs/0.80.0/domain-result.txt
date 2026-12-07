@@ -1,2 +1,0 @@
-PASS 198
-Gold repeat policy, 32 paired deterministic item rolls, unchanged previous-save migration and localization.

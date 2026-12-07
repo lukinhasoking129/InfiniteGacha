@@ -1,0 +1,3 @@
+FAIL
+System.InvalidOperationException: Factory wrote hero/save identity
+  at V1212HeroActivationChecks.VerifyBatch () [0x0011a] in C:\Users\Usuario\Documents\Projetos\Unity\Infinite Gacha\InfiniteGacha\Assets\Editor\V1212HeroActivationChecks.cs:39 

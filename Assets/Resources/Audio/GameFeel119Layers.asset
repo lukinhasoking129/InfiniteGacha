@@ -1,0 +1,375 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 24132ff732b8d5648876c7d72bec9da4, type: 3}
+  m_Name: GameFeel119Layers
+  m_EditorClassIdentifier: 
+  layers:
+  - cue: weapon.sword
+    role: 1
+    clips:
+    - {fileID: 8300000, guid: c4e406c672bc68b4d938da969f2f2844, type: 3}
+    - {fileID: 8300000, guid: a20f737b7b4afb445a8b4a1d6c17e5e0, type: 3}
+    - {fileID: 8300000, guid: 434243e562f01fb4ca47c346a94d4678, type: 3}
+    - {fileID: 8300000, guid: 1db449a3bf652c24bb29283c2f730321, type: 3}
+    - {fileID: 8300000, guid: 0e9d92db1841ed147b169de73a993487, type: 3}
+    - {fileID: 8300000, guid: 8e015c37fa455354b9e38555c7f2be59, type: 3}
+    gain: 1
+  - cue: weapon.sword
+    role: 4
+    clips:
+    - {fileID: 8300000, guid: 8c7c6317de7d317458b6c3690f70488b, type: 3}
+    - {fileID: 8300000, guid: f48594ff65edcd24d83671bcaf700544, type: 3}
+    - {fileID: 8300000, guid: dc7ce69355b98e448b0cf1c2b8ee41e7, type: 3}
+    - {fileID: 8300000, guid: c5f6375c0aa3e6b4d80c796ecb0f1775, type: 3}
+    - {fileID: 8300000, guid: 71ce2947e4374584e83015335c031928, type: 3}
+    - {fileID: 8300000, guid: b478d088e66f41042b759c618f352232, type: 3}
+    gain: 1
+  - cue: weapon.sword
+    role: 2
+    clips:
+    - {fileID: 8300000, guid: 195f11e290e2f6640b30321f1ae790de, type: 3}
+    - {fileID: 8300000, guid: 6f862cd02c3e59c43a779ddca02cdaf5, type: 3}
+    - {fileID: 8300000, guid: c76bed1038afa5d4e894af25d085b79f, type: 3}
+    - {fileID: 8300000, guid: 1251fdecd0ea75043b769927b4a895ea, type: 3}
+    - {fileID: 8300000, guid: 486e3ed469dcf834599f5cbeb0577664, type: 3}
+    - {fileID: 8300000, guid: 8e63e499878365f4f9b26a95d418c324, type: 3}
+    gain: 1
+  - cue: weapon.dagger
+    role: 1
+    clips:
+    - {fileID: 8300000, guid: f8c74ffbbf942724d983debe55dafafa, type: 3}
+    - {fileID: 8300000, guid: 070ecc659d417fd4cae209151810120a, type: 3}
+    - {fileID: 8300000, guid: c45665e8bc10df7448bc1f4f67d29026, type: 3}
+    - {fileID: 8300000, guid: d73d0069fc37ac94ea1b78abe9509286, type: 3}
+    - {fileID: 8300000, guid: 676c601865b2a3e43841b581eacf65e2, type: 3}
+    - {fileID: 8300000, guid: c6dde18035621b647a7804d52723db17, type: 3}
+    gain: 1
+  - cue: weapon.dagger
+    role: 4
+    clips:
+    - {fileID: 8300000, guid: 7fdd42b5ce23fca4d95709969e57f11b, type: 3}
+    - {fileID: 8300000, guid: 51b206b3a0b7360448e3cb7eea6c3b99, type: 3}
+    - {fileID: 8300000, guid: 913fe7d1b3dfe33418d0fe52378067b5, type: 3}
+    - {fileID: 8300000, guid: 80a4a6932fb5ae24aa5a7a55bdd88e91, type: 3}
+    - {fileID: 8300000, guid: a4206dd5242950940bf433b8bb8a3c84, type: 3}
+    - {fileID: 8300000, guid: 57e5f754b5379884e997b7adb3e953f4, type: 3}
+    gain: 1
+  - cue: weapon.dagger
+    role: 2
+    clips:
+    - {fileID: 8300000, guid: 0f98c89353515d34c81bb38675de07b6, type: 3}
+    - {fileID: 8300000, guid: 8bb7f4b033935084893d02ecad5e0341, type: 3}
+    - {fileID: 8300000, guid: 8f5c7746b0cce9847942f9434c0dcf0d, type: 3}
+    - {fileID: 8300000, guid: 66e7b1ab842c9024ca00a4a55c0b872f, type: 3}
+    - {fileID: 8300000, guid: 6bec73bf35764914fb3c7270b8cc1748, type: 3}
+    - {fileID: 8300000, guid: cc0c7a25cb58ef14683418c19817d29d, type: 3}
+    gain: 1
+  - cue: weapon.axe
+    role: 1
+    clips:
+    - {fileID: 8300000, guid: 19f8f8b2f25981245992bfa4e2eef42b, type: 3}
+    - {fileID: 8300000, guid: a51a9d56285bd6f4ea11b69738176679, type: 3}
+    - {fileID: 8300000, guid: 0bb10ab4067ca4f4a928642f970241be, type: 3}
+    - {fileID: 8300000, guid: b6a16c07f01993e4d818908161d467b7, type: 3}
+    - {fileID: 8300000, guid: eb10ee95f8afb6948a0f332fae077d44, type: 3}
+    - {fileID: 8300000, guid: c6bf653e555448742b63ba394504f29a, type: 3}
+    gain: 1
+  - cue: weapon.axe
+    role: 4
+    clips:
+    - {fileID: 8300000, guid: 58cc82c8321e41e49a6332e99a61daec, type: 3}
+    - {fileID: 8300000, guid: ed1aba72fda9c0840aa106d63e14ec18, type: 3}
+    - {fileID: 8300000, guid: 2cdac178b2ba9ed409328dc623501f5b, type: 3}
+    - {fileID: 8300000, guid: da39c6824543767488fcd7e840817ac9, type: 3}
+    - {fileID: 8300000, guid: c040de1035fcbf348ba72c9251f1db7c, type: 3}
+    - {fileID: 8300000, guid: 6d6666f33a63fd541befa2ff8e2b3a2e, type: 3}
+    gain: 1
+  - cue: weapon.polearm
+    role: 1
+    clips:
+    - {fileID: 8300000, guid: c453671efb213bd4ea762968d8d1f395, type: 3}
+    - {fileID: 8300000, guid: b65c593318a58bb479f9e0584036d006, type: 3}
+    - {fileID: 8300000, guid: b587944eee95b214fbd6809e67a1d560, type: 3}
+    - {fileID: 8300000, guid: 3e44637c453007e47a28038c872df61d, type: 3}
+    - {fileID: 8300000, guid: 6f734ae273cb1ac4db8cc96a4c919724, type: 3}
+    - {fileID: 8300000, guid: 89ad7fb1caba8d14189f7d14ad7d25b6, type: 3}
+    gain: 1
+  - cue: weapon.polearm
+    role: 4
+    clips:
+    - {fileID: 8300000, guid: d5e958c08fd92b04ea267f5d313427e4, type: 3}
+    - {fileID: 8300000, guid: ce41a39e73fe7c645a02229be7f66c95, type: 3}
+    - {fileID: 8300000, guid: 5225befb0fd1b5f4c9052bc6011c9050, type: 3}
+    - {fileID: 8300000, guid: db645c7ee4a639d448d021b055465b52, type: 3}
+    - {fileID: 8300000, guid: dbcb5a2edc7730847b9abf3bd42ac2a1, type: 3}
+    - {fileID: 8300000, guid: cb6a44e92d97c5f43a7bfa39ea02f13c, type: 3}
+    gain: 1
+  - cue: weapon.polearm
+    role: 2
+    clips:
+    - {fileID: 8300000, guid: 4c4a3116905c8d846aee60061f0bed50, type: 3}
+    - {fileID: 8300000, guid: 29bc8799c751b4440b4e36afa765b68d, type: 3}
+    - {fileID: 8300000, guid: 8a93e15ef17ed86419f72e09502b6a52, type: 3}
+    - {fileID: 8300000, guid: d40036fe4de61d546988943b7d349ea9, type: 3}
+    - {fileID: 8300000, guid: 15a852fee9fe0374a99fa0afd9cac6bf, type: 3}
+    - {fileID: 8300000, guid: 1d49d1ca26e61a04db3ab3a12acc0f7c, type: 3}
+    gain: 1
+  - cue: weapon.bow
+    role: 1
+    clips:
+    - {fileID: 8300000, guid: 5c9c03aa1736ce14dae1a1d89f1a5e68, type: 3}
+    - {fileID: 8300000, guid: 2a61881b5cbbe6e4ba4721276e1f6106, type: 3}
+    - {fileID: 8300000, guid: 6fc9f93868655ee45ae180c2685cacd6, type: 3}
+    - {fileID: 8300000, guid: 47726580a0122e646b5ba91686165817, type: 3}
+    - {fileID: 8300000, guid: e243821f188430747a5da78caa98a700, type: 3}
+    - {fileID: 8300000, guid: f4cd9b611e228cf4eafe73ca81fde35f, type: 3}
+    gain: 1
+  - cue: weapon.bow
+    role: 4
+    clips:
+    - {fileID: 8300000, guid: aa94be518e2732342afb0bba96a364fb, type: 3}
+    - {fileID: 8300000, guid: 1819ca6674d98444083413cba2741414, type: 3}
+    - {fileID: 8300000, guid: f36b23932da1fad4ca8454ab62e1d876, type: 3}
+    - {fileID: 8300000, guid: c2971cb6e97e35d4080d014de261ddd5, type: 3}
+    - {fileID: 8300000, guid: 63892075d7dc71045b4fdcc6c91d7125, type: 3}
+    - {fileID: 8300000, guid: 049fa21e49899d342a04859f7e242676, type: 3}
+    gain: 1
+  - cue: weapon.crossbow
+    role: 1
+    clips:
+    - {fileID: 8300000, guid: 8566c1c6245fa674997e79611f706f61, type: 3}
+    - {fileID: 8300000, guid: 3b764ebe6f774214089908c784a55160, type: 3}
+    - {fileID: 8300000, guid: 38d2fa483be06ea43a798b12a3e7274c, type: 3}
+    - {fileID: 8300000, guid: 5079e5a2300cb3a4ab598f1dac32eba1, type: 3}
+    - {fileID: 8300000, guid: 1f0c4bdf3d40c794f9ceabd847c59ff0, type: 3}
+    - {fileID: 8300000, guid: e675ae3c740936c418d35f2e013f39ba, type: 3}
+    gain: 1
+  - cue: weapon.crossbow
+    role: 4
+    clips:
+    - {fileID: 8300000, guid: 8db1731bcf842d249824472dc8d4743e, type: 3}
+    - {fileID: 8300000, guid: 17c281745f765f042a3523698d569bd2, type: 3}
+    - {fileID: 8300000, guid: 6b79cc46a13ac774aabd01db406be314, type: 3}
+    - {fileID: 8300000, guid: 645c30fd149dd19418b409527bf19399, type: 3}
+    - {fileID: 8300000, guid: ce408015af663714fa4ceaee045cbad5, type: 3}
+    - {fileID: 8300000, guid: 8a9eeae6ce2a7bd4f8c4cf9e356929f3, type: 3}
+    gain: 1
+  - cue: weapon.crossbow
+    role: 2
+    clips:
+    - {fileID: 8300000, guid: 5e96d7a05a31a8b4a8a5afab72fbec33, type: 3}
+    - {fileID: 8300000, guid: c9ffbf87b309cf443b47ad89577d7c2b, type: 3}
+    - {fileID: 8300000, guid: d363e52066cbce940a9fb6b2105750b5, type: 3}
+    - {fileID: 8300000, guid: 4795d1711b06a0340afbe1086b5bf60b, type: 3}
+    - {fileID: 8300000, guid: a801cbdab09415d48acb8c72f2439573, type: 3}
+    - {fileID: 8300000, guid: 3ec1b091244f05b4eacbbf0656121ef2, type: 3}
+    gain: 1
+  - cue: weapon.impact
+    role: 1
+    clips:
+    - {fileID: 8300000, guid: 555450bd7d250c14dad94bb5ef7f16f1, type: 3}
+    - {fileID: 8300000, guid: 9dbc352d4ba0b8f46ba8380e0a9f57e7, type: 3}
+    - {fileID: 8300000, guid: 003efab82abe3bf4e8e6b6b6b2101347, type: 3}
+    - {fileID: 8300000, guid: fbe7104f9fb268848a578647b1677296, type: 3}
+    - {fileID: 8300000, guid: 5d30325fd64088d4c98484264e4224f4, type: 3}
+    - {fileID: 8300000, guid: 46c9ce87f98ed5240ae6e052479d0327, type: 3}
+    gain: 1
+  - cue: weapon.impact
+    role: 4
+    clips:
+    - {fileID: 8300000, guid: e794e19867fbbe14f8cc1ae9bef1882d, type: 3}
+    - {fileID: 8300000, guid: cf9a4aa24675745478ecaf00dce0980b, type: 3}
+    - {fileID: 8300000, guid: fc11f88ef1ea3a547adf582d77695492, type: 3}
+    - {fileID: 8300000, guid: 146dcfafe82519945b427ddd128bf84b, type: 3}
+    - {fileID: 8300000, guid: 6d8cb6a1debad0f4eb5daf93662bfad1, type: 3}
+    - {fileID: 8300000, guid: 61938b4ba9755a547a23565710c9b2d6, type: 3}
+    gain: 1
+  - cue: weapon.impact
+    role: 2
+    clips:
+    - {fileID: 8300000, guid: c0caa808a6f7e1c4db7251acd1111ab8, type: 3}
+    - {fileID: 8300000, guid: 279af5cea1a035d4e843bd1376cc6fb2, type: 3}
+    - {fileID: 8300000, guid: bce36d62a4edce746818c8c11e9e3ec8, type: 3}
+    - {fileID: 8300000, guid: f8987dc54a116814a84b09bde67431ad, type: 3}
+    - {fileID: 8300000, guid: ca2332ac7bd057942beb3637c4e6e024, type: 3}
+    - {fileID: 8300000, guid: 5c62552611fb2a04788c416754c73be2, type: 3}
+    gain: 1
+  - cue: weapon.staff
+    role: 1
+    clips:
+    - {fileID: 8300000, guid: 835679fc34f2b7f45a92ff8b11405955, type: 3}
+    - {fileID: 8300000, guid: 35449678fb59d58408f66e686bb49f27, type: 3}
+    - {fileID: 8300000, guid: 201c621accc6aca4599cdea07b0a6aff, type: 3}
+    - {fileID: 8300000, guid: 28ee2e613e6203a45b2e2de8c2d064f5, type: 3}
+    - {fileID: 8300000, guid: b0d9ce1951a5e3b4988486a40f5eeec8, type: 3}
+    - {fileID: 8300000, guid: 0d3806e32fe5b244584b8da76509deb9, type: 3}
+    gain: 1
+  - cue: weapon.staff
+    role: 4
+    clips:
+    - {fileID: 8300000, guid: 336396dd78906ae43843b3da1b5ea828, type: 3}
+    - {fileID: 8300000, guid: 7e547e12dd23df24a93970ff1f724b85, type: 3}
+    - {fileID: 8300000, guid: 5fdfccf231194084caf132dda9e2cb7d, type: 3}
+    - {fileID: 8300000, guid: 5e293a396dbd7994ea2d2e21e6067863, type: 3}
+    - {fileID: 8300000, guid: edb4c57eb98bdc048a383c0708e90943, type: 3}
+    - {fileID: 8300000, guid: f41312228c37965428256ad7151e082d, type: 3}
+    gain: 1
+  - cue: weapon.staff
+    role: 2
+    clips:
+    - {fileID: 8300000, guid: 5cf818bc3350bc746a27605d89141767, type: 3}
+    - {fileID: 8300000, guid: abf239bdd0e6532458c4bf35b1fb9e9b, type: 3}
+    - {fileID: 8300000, guid: 36c3131a7852b98478810ca472698105, type: 3}
+    - {fileID: 8300000, guid: d6ec8bba66483564d8a3c757dae9e792, type: 3}
+    - {fileID: 8300000, guid: 6f199e6236ac67845a953bf1932c2306, type: 3}
+    - {fileID: 8300000, guid: c6a77feb442d8be4d8028b32e660f871, type: 3}
+    gain: 1
+  - cue: weapon.firearm
+    role: 1
+    clips:
+    - {fileID: 8300000, guid: 2378a7a9c8f4d454d9a9351b4b002705, type: 3}
+    - {fileID: 8300000, guid: 68879fb719c04be4dbcc5538ab59b836, type: 3}
+    - {fileID: 8300000, guid: 01e7ab0a0f43b5740b745ddfc93f098a, type: 3}
+    - {fileID: 8300000, guid: 72fd51cbbba896542b1b1e5207c3acb2, type: 3}
+    - {fileID: 8300000, guid: a287a5943f20abf45a362ab2b5cfc1b2, type: 3}
+    - {fileID: 8300000, guid: 45b8bb9aaaf796043887d42deeba49cf, type: 3}
+    gain: 1
+  - cue: weapon.firearm
+    role: 4
+    clips:
+    - {fileID: 8300000, guid: 7cd70db40e522d748839b7273a0f70c6, type: 3}
+    - {fileID: 8300000, guid: a5a67179e8b01744f9b7f1864d4eca11, type: 3}
+    - {fileID: 8300000, guid: 8da94dc1e8f8b724292ca56e62ee922b, type: 3}
+    - {fileID: 8300000, guid: fdc52e86a4e8914478eee71cf532aefb, type: 3}
+    - {fileID: 8300000, guid: 4b48ad8936336c64aa1805036fe906d7, type: 3}
+    - {fileID: 8300000, guid: 175e98aa24d3f3c4dbe5fff9c2601cd4, type: 3}
+    gain: 1
+  - cue: weapon.firearm
+    role: 2
+    clips:
+    - {fileID: 8300000, guid: f3c1396eeba4b7a41a0defa089979ec7, type: 3}
+    - {fileID: 8300000, guid: 24f07a7b3ff6160469e0bfe03bc27e1a, type: 3}
+    - {fileID: 8300000, guid: 1028611011fc65e4fa5da0550927bddb, type: 3}
+    - {fileID: 8300000, guid: 6640b9746dd020a4cbf942959d06c6ce, type: 3}
+    - {fileID: 8300000, guid: 753cb3e765b3a104484b848c8eb3fb3d, type: 3}
+    - {fileID: 8300000, guid: 070900144a09d9c428bb87053fedff6d, type: 3}
+    gain: 1
+  - cue: weapon.shield
+    role: 1
+    clips:
+    - {fileID: 8300000, guid: 9130ae21f3dd4d246a11105309fdf88e, type: 3}
+    - {fileID: 8300000, guid: b85b10aeb8f65c64f8b39e72960e199f, type: 3}
+    - {fileID: 8300000, guid: ac44129d64a353a45b69d2d57e61c0e7, type: 3}
+    - {fileID: 8300000, guid: 4dbb106bea3a0c34eb3c3253f9747c55, type: 3}
+    - {fileID: 8300000, guid: 5594b97145b936647aa5510d5e9e6ae9, type: 3}
+    - {fileID: 8300000, guid: 18744a92c03bbbb4dad3e934c85b1259, type: 3}
+    gain: 1
+  - cue: weapon.shield
+    role: 4
+    clips:
+    - {fileID: 8300000, guid: 06000cff0c672ab4dbd08f966c83b5b9, type: 3}
+    - {fileID: 8300000, guid: f1708dd7f73143f4ea542b6dc660a87c, type: 3}
+    - {fileID: 8300000, guid: 48795f549c9243c42bc831cff2349915, type: 3}
+    - {fileID: 8300000, guid: 789d1332222e9c34881c50db51ccef0a, type: 3}
+    - {fileID: 8300000, guid: 996979e3e3848714ea8caea7ee8901c6, type: 3}
+    - {fileID: 8300000, guid: f39d50928d9e7e34589688df9ec54b2e, type: 3}
+    gain: 1
+  - cue: weapon.thrown
+    role: 1
+    clips:
+    - {fileID: 8300000, guid: fb9ece188d046d046af7464e19573234, type: 3}
+    - {fileID: 8300000, guid: 57e4f860f8c03454084448fb02a3ae30, type: 3}
+    - {fileID: 8300000, guid: 5475b69a577ed924d91176391e4b6481, type: 3}
+    - {fileID: 8300000, guid: 05fc08ed530a4d64c940588ca9add9dd, type: 3}
+    - {fileID: 8300000, guid: 803d64c8e2e6036439e5b55b9f22f8eb, type: 3}
+    - {fileID: 8300000, guid: 9d2b7cdd1aaa5a640b1f3a3828d0ce13, type: 3}
+    gain: 1
+  - cue: weapon.thrown
+    role: 4
+    clips:
+    - {fileID: 8300000, guid: 781658d550cee0647993a53594fb1f62, type: 3}
+    - {fileID: 8300000, guid: f39a23e226932494c96c175247e68ebb, type: 3}
+    - {fileID: 8300000, guid: d389c9a111e887049a4532148187dd21, type: 3}
+    - {fileID: 8300000, guid: e80b977e7f15522459d78e3ecdbce941, type: 3}
+    - {fileID: 8300000, guid: ae49d4abffd01ac4f840a4f7e2e4940c, type: 3}
+    - {fileID: 8300000, guid: cc24bf714907a2247a23ab767c858cef, type: 3}
+    gain: 1
+  - cue: weapon.unarmed
+    role: 1
+    clips:
+    - {fileID: 8300000, guid: c61a624188869514c9a566990633a62e, type: 3}
+    - {fileID: 8300000, guid: 85216b0e78f8fe94b9afbf3ebc11b112, type: 3}
+    - {fileID: 8300000, guid: 2d8e3d00c86122d4987a008b35544c49, type: 3}
+    - {fileID: 8300000, guid: 817ea8967234acc49880f313a2123105, type: 3}
+    - {fileID: 8300000, guid: dfd44595456e3a743a8270db3c5e6711, type: 3}
+    - {fileID: 8300000, guid: e4cc1bdf02c8fa74fb8e8ff60913ac2f, type: 3}
+    gain: 1
+  - cue: weapon.unarmed
+    role: 4
+    clips:
+    - {fileID: 8300000, guid: 607f624b9ca308f4a966d45e1049b6b3, type: 3}
+    - {fileID: 8300000, guid: eb64c8f9c39963f46ad8dde1107fa2ce, type: 3}
+    - {fileID: 8300000, guid: b70e77cb54b777549b3d0a1fd0d36721, type: 3}
+    - {fileID: 8300000, guid: dd82d3fc19ed1da45b7708d6d8a1044e, type: 3}
+    - {fileID: 8300000, guid: fea31f20ed7920e46930bbd26e177fa6, type: 3}
+    - {fileID: 8300000, guid: 1b16b729f7fde1447bcf1220d04608fe, type: 3}
+    gain: 1
+  - cue: impact.metal
+    role: 3
+    clips:
+    - {fileID: 8300000, guid: 47bc9eb08ee11874a924ade7bd2382f4, type: 3}
+    - {fileID: 8300000, guid: f062bbf1c88a7ec43990b47a4d35ecb3, type: 3}
+    - {fileID: 8300000, guid: d07ad8b73986c6c42bd8b898fac40776, type: 3}
+    - {fileID: 8300000, guid: 8dd9bfbe5e4e7f246b74fceb1bd3da2a, type: 3}
+    - {fileID: 8300000, guid: f337b07693b7504498931f1fc84f78b4, type: 3}
+    - {fileID: 8300000, guid: 932d1d28981e74844b65bc52cb82a7c1, type: 3}
+    gain: 1
+  - cue: impact.cloth
+    role: 3
+    clips:
+    - {fileID: 8300000, guid: 7e4c44aae4657384f9aa88857f7dec95, type: 3}
+    - {fileID: 8300000, guid: 4624c884baa3e8944b6bee123bb44ed0, type: 3}
+    - {fileID: 8300000, guid: d356b61189b8d5540b02ea6816d45ec5, type: 3}
+    - {fileID: 8300000, guid: a50df352b0fa7584786feba257e3233d, type: 3}
+    - {fileID: 8300000, guid: ae0ec166b253a2842b45d9dfcffc8c0a, type: 3}
+    - {fileID: 8300000, guid: 3d2ce658ee6701549a92a9ad04f8b4ab, type: 3}
+    gain: 1
+  - cue: impact.leather
+    role: 3
+    clips:
+    - {fileID: 8300000, guid: 801f0857f11fc764cbc33ad5c3bfe294, type: 3}
+    - {fileID: 8300000, guid: e6031fd855c570240b61344dc421304e, type: 3}
+    - {fileID: 8300000, guid: 2e2cfcdabacaf354c8b3a6a58bae9c12, type: 3}
+    - {fileID: 8300000, guid: bfda0504a8d9d94458dc02ff18669b06, type: 3}
+    - {fileID: 8300000, guid: 3e129d2adf539cc46b486250353415d5, type: 3}
+    - {fileID: 8300000, guid: 25f75364c7537ae4e844750826158438, type: 3}
+    gain: 1
+  - cue: weapon.crossbow
+    role: 9
+    clips:
+    - {fileID: 8300000, guid: cc6e65ad7311f4841a41a17ffdedb779, type: 3}
+    - {fileID: 8300000, guid: a8d727397e64b8b44b1b885e6663333b, type: 3}
+    - {fileID: 8300000, guid: 15a5e05098023354da2fdd84172598f5, type: 3}
+    - {fileID: 8300000, guid: 1556a0aa055f5b14e892af0b21527621, type: 3}
+    - {fileID: 8300000, guid: aaad225f6ee1e0642823bdef59abb836, type: 3}
+    - {fileID: 8300000, guid: 11f42c0f9d1c67544808f3e8e9f78c40, type: 3}
+    gain: 0.65
+  - cue: weapon.firearm
+    role: 9
+    clips:
+    - {fileID: 8300000, guid: c971faef5af7a4b49b5b5306c463f1ad, type: 3}
+    - {fileID: 8300000, guid: 2cd01ea5463250f44ad6c0c9046843c4, type: 3}
+    - {fileID: 8300000, guid: fe681dff78fb135428f1a80c8d9bf510, type: 3}
+    - {fileID: 8300000, guid: bda26b7c684697f4d857fbfb3e1e545a, type: 3}
+    - {fileID: 8300000, guid: 37d488cbafcad49418aa24e39a06e978, type: 3}
+    - {fileID: 8300000, guid: e867fbce9472ebe46a7f0c4715efd893, type: 3}
+    gain: 0.65

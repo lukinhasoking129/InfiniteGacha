@@ -13,6 +13,8 @@ public static class InfiniteGachaBuild
     {
         try
         {
+            PlayerSettings.bundleVersion=GachaUI.UiVersion;
+            if(GachaUI.UiVersion=="0.105.0"||GachaUI.UiVersion=="0.106.0"||GachaUI.UiVersion=="0.107.0"||GachaUI.UiVersion=="0.108.0"||GachaUI.UiVersion=="0.109.0"||GachaUI.UiVersion=="0.110.0"||GachaUI.UiVersion.StartsWith("0.111.")||GachaUI.UiVersion=="0.113.0"||GachaUI.UiVersion=="0.114.0"||GachaUI.UiVersion.StartsWith("0.115.")) V105RenderSetup.EnsureRuntimeShaders();
             AudioBuildPreparation.Prepare();
             V047LocalizationChecks.ValidateAll();
             WorldContentValidator.ValidateAll();
@@ -38,7 +40,7 @@ public static class InfiniteGachaBuild
                 locationPathName = executable,
                 target = BuildTarget.StandaloneWindows64,
                 extraScriptingDefines = demo ? new[] { "INFINITE_GACHA_DEMO" } : new string[0],
-                options = BuildOptions.CleanBuildCache
+                options = BuildOptions.CleanBuildCache | BuildOptions.CompressWithLz4HC
             };
             BuildReport report = BuildPipeline.BuildPlayer(options);
             BuildSummary summary = report.summary;
@@ -61,7 +63,7 @@ public static class InfiniteGachaBuild
                     summary.result + "\nErrors: " + summary.totalErrors + "\nWarnings: " + summary.totalWarnings +
                     "\nBytes: " + summary.totalSize + "\nDuration: " + summary.totalTime + "\nExecutable: " + executable);
             }
-            if (GachaUI.UiVersion.StartsWith("0.75."))
+            if (GachaUI.UiVersion.StartsWith("0.75.") || GachaUI.UiVersion == "0.103.1" || GachaUI.UiVersion == "0.104.0" || GachaUI.UiVersion == "0.105.0" || GachaUI.UiVersion == "0.106.0" || GachaUI.UiVersion == "0.107.0" || GachaUI.UiVersion == "0.108.0" || GachaUI.UiVersion == "0.109.0" || GachaUI.UiVersion == "0.110.0" || GachaUI.UiVersion.StartsWith("0.111.") || GachaUI.UiVersion == "0.113.0" || GachaUI.UiVersion == "0.114.0" || GachaUI.UiVersion.StartsWith("0.115."))
             {
                 string evidence = Path.Combine(root, "Docs", GachaUI.UiVersion);
                 Directory.CreateDirectory(evidence);

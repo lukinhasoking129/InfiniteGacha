@@ -43,7 +43,7 @@ public static class ProceduralAvatarFactory
     public static GameObject Build(HeroInstance hero, Transform parent, int layer, Shader shader = null)
     {
         HeroIdentityRules.UpgradeHero(hero);
-        if (ModularCharacterFactory.TryBuild(hero, parent, layer, out GameObject modular)) return modular;
+        if (ModularCharacterFactory.TryBuild(hero, parent, layer, out GameObject modular)) return MeshyWeaponPresentation.Attach(modular, hero, null);
         EquipmentVisualProfile equipment = EquipmentProfile(hero);
         HeroWeapon visibleWeapon = equipment.rustyMainHand ? HeroWeapon.Sword : hero.weapon;
         GameObject avatar = Build(hero.displayName, hero.visualSeed, hero.gender, hero.race, hero.role, visibleWeapon, hero.armor,
@@ -55,7 +55,8 @@ public static class ProceduralAvatarFactory
 
     public static GameObject Build(CombatUnit unit, Transform parent, int layer, Shader shader = null)
     {
-        if (ModularCharacterFactory.TryBuild(unit, parent, layer, out GameObject modular)) return modular;
+        if (MeshyCreaturePresentation.TryBuild(unit, parent, layer, out GameObject creature)) return ApplyEnemyVariant(creature, unit, layer, shader);
+        if (ModularCharacterFactory.TryBuild(unit, parent, layer, out GameObject modular)) return MeshyWeaponPresentation.Attach(MeshyCreaturePresentation.AttachMount(modular, unit, layer), null, unit);
         if (unit.enemy && GameRenderPipeline.IsUrp) shader = GameRenderPipeline.ToonLite;
         if (unit.enemy && unit.enemyArchetype == WorldEnemyArchetype.Slimes)
             return FinishEnemyAvatar(ApplyEnemyVariant(BuildSlime(unit, parent, layer, shader), unit, layer, shader));
@@ -120,6 +121,7 @@ public static class ProceduralAvatarFactory
     static void AttachMount(GameObject avatar, CombatUnit unit, int layer, Shader requestedShader)
     {
         if (avatar == null) return;
+        if(MeshyCreaturePresentation.CanAttachMountFor(unit)){MeshyCreaturePresentation.AttachMount(avatar,unit,layer);return;}
         // Lift the already-authored rider while keeping the mount in the same
         // animated root. Weapons, armour and labels therefore remain aligned.
         var riderParts = new List<Transform>();
@@ -600,6 +602,7 @@ public static class ProceduralAvatarFactory
         Material accent, Material dark, int rank, int appearanceSeed, bool rusty, int layer)
     {
         if (weapon == HeroWeapon.None) return;
+        if (MeshyWeaponPresentation.TryCreateLegacy(rightArm, weapon, rusty, layer)) return;
         weapon = EquipmentTaxonomyRules.VisualRepresentative(weapon);
         if (weapon == HeroWeapon.Bow)
         {
@@ -1001,6 +1004,9 @@ public sealed class ProceduralAvatarMaterials : MonoBehaviour
 public sealed class ProceduralAvatarMotion : MonoBehaviour
 {
     ModularCharacterView modular;
+    MeshyCreatureView creature,meshyMount;
+    public void BindMeshy(MeshyCreatureView view) { creature=view; }
+    public void BindMeshyMount(MeshyCreatureView view) { meshyMount=view; }
     CharacterPresentationBudget presentationBudget;
     public void SetPresentationCamera(Camera camera)
     {
@@ -1034,6 +1040,8 @@ public sealed class ProceduralAvatarMotion : MonoBehaviour
 
     public void CaptureRestTransform()
     {
+        if(creature!=null)creature.CaptureRestTransform();
+        if(meshyMount!=null)meshyMount.CaptureRestTransform();
         restLocalPosition = transform.localPosition;
         previousWorld = transform.parent == null ? transform.position : transform.parent.position;
         lastMovedAt = -10;
@@ -1043,6 +1051,8 @@ public sealed class ProceduralAvatarMotion : MonoBehaviour
     public void Apply(CombatUnit unit, float clock)
     {
         if (presentationBudget != null && !presentationBudget.ShouldSample(unit, clock)) return;
+        if(meshyMount!=null)meshyMount.Apply(unit,clock);
+        if(creature!=null){creature.Apply(unit,clock);IsWalking=creature.IsWalking;PoseUpdates++;return;}
         if (modular != null) { modular.Apply(unit, clock); IsWalking = modular.IsWalking; PoseUpdates++; return; }
         if (unit == null || torso == null) return;
         lastExternal = Time.unscaledTime;

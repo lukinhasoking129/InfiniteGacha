@@ -1,7 +1,0 @@
-PASS 65
-Seed: 810
-Floors: 1-4
-Mortality rules: 1
-Simulation ticks: 1152
-No graphics, fake rewards, forced victories or fake skills.
-Production initialization; 2 paid reinforcements before defense; 4 replay checksums verified; no direct step assignment.

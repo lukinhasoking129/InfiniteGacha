@@ -7,11 +7,12 @@ public sealed class RosterButtonLabelSizer : MonoBehaviour,ILayoutElement
     public Text Caption;
     public float VerticalInset=16;
     public float HorizontalInset=16;
+    public bool ProtectMinimumHeight;
     float measured;
     public float minWidth=>-1;
     public float preferredWidth=>-1;
     public float flexibleWidth=>-1;
-    public float minHeight=>-1;
+    public float minHeight=>ProtectMinimumHeight ? measured : -1;
     public float preferredHeight=>measured;
     public float flexibleHeight=>-1;
     public int layoutPriority=>1;

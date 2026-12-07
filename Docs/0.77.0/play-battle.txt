@@ -1,1 +1,0 @@
-Seed 810; ticks=145; default New Game, real pointer events; Tower never visited before prologue completion.

@@ -1,0 +1,2 @@
+[pendente] Execute Tools/ValidateEconomy.ps1 before building: economy evidence missing.
+No historical Docs restored/recreated; no gate bypass.

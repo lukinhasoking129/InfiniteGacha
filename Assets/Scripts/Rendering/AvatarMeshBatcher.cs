@@ -35,6 +35,8 @@ public sealed class AvatarMeshBatcher : MonoBehaviour
         {
             if (filter == null || filter.sharedMesh == null || !filter.sharedMesh.isReadable ||
                 !filter.gameObject.activeInHierarchy) continue;
+            // Authored LOD variants must never be combined into simultaneous geometry.
+            if (filter.GetComponentInParent<LODGroup>() != null) continue;
             MeshRenderer renderer = filter.GetComponent<MeshRenderer>();
             if (renderer == null || !renderer.enabled || renderer.sharedMaterial == null) continue;
             // Keep individual eyes as a separate injury/visibility target.

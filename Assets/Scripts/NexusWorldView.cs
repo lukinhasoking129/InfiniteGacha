@@ -132,8 +132,7 @@ public sealed partial class NexusWorldView : MonoBehaviour, IPointerClickHandler
         try
         {
             RenderTexture.active = renderTexture;
-            frame.ReadPixels(new Rect(0, 0, renderTexture.width, renderTexture.height), 0, 0, false);
-            frame.Apply(false, false);
+            WorldTextureReadback.Into(renderTexture,frame);
             Color32[] pixels = frame.GetPixels32();
             byte minimum = 255, maximum = 0;
             for (int i = 0; i < pixels.Length; i += 97)
@@ -364,6 +363,7 @@ public sealed partial class NexusWorldView : MonoBehaviour, IPointerClickHandler
 
     public void OnPointerMove(PointerEventData eventData)
     {
+        if (NexusCompanionUI.BlocksWorldInput) return;
         if (!IsEditing || previewPinned || cameraDragging || cameraRotating || eventData == null) return;
         Vector3 point;
         if (!TryGroundPoint(eventData.position, eventData.pressEventCamera, out point)) return;
@@ -378,6 +378,7 @@ public sealed partial class NexusWorldView : MonoBehaviour, IPointerClickHandler
 
     public void OnPointerClick(PointerEventData eventData)
     {
+        if (NexusCompanionUI.BlocksWorldInput) return;
         if (eventData == null) return;
         if (pointerDragged)
         {
@@ -440,6 +441,7 @@ public sealed partial class NexusWorldView : MonoBehaviour, IPointerClickHandler
 
     public void OnBeginDrag(PointerEventData eventData)
     {
+        if (NexusCompanionUI.BlocksWorldInput) return;
         pointerDragged = false;
         cameraRotating = eventData != null && eventData.button == PointerEventData.InputButton.Right;
         cameraDragging = eventData != null && eventData.button == PointerEventData.InputButton.Left && !IsEditing;
@@ -448,6 +450,7 @@ public sealed partial class NexusWorldView : MonoBehaviour, IPointerClickHandler
 
     public void OnDrag(PointerEventData eventData)
     {
+        if (NexusCompanionUI.BlocksWorldInput) return;
         if (GameInput.TouchMode && Input.touchCount > 1) return;
         if (IsEditing && GameInput.TouchMode && eventData != null && eventData.pointerId >= 0)
         {
@@ -480,6 +483,7 @@ public sealed partial class NexusWorldView : MonoBehaviour, IPointerClickHandler
 
     public void OnEndDrag(PointerEventData eventData)
     {
+        if (NexusCompanionUI.BlocksWorldInput) { cameraDragging = cameraRotating = false; pointerDragged = false; return; }
         if (IsEditing && GameInput.TouchMode && !touchCameraGesture && eventData != null && eventData.pointerId >= 0)
         {
             OnPointerMove(eventData);
@@ -498,6 +502,7 @@ public sealed partial class NexusWorldView : MonoBehaviour, IPointerClickHandler
 
     public void OnScroll(PointerEventData eventData)
     {
+        if (NexusCompanionUI.BlocksWorldInput) return;
         if (eventData == null) return;
         cameraZoom = Mathf.Clamp(cameraZoom - eventData.scrollDelta.y * 0.8f, 8.5f, 21f);
         ApplyCameraPose();

@@ -16,6 +16,7 @@ public sealed partial class NexusNavigationUI
 
     void BuildEquipmentSelection(Transform canvas)
     {
+        if (BuildModernEquipmentPicker(canvas)) return;
         RectTransform panel = Panel("EquipmentSelection", canvas);
         equipmentSelectionPanel = panel.gameObject;
         Canvas modal = panel.gameObject.AddComponent<Canvas>();
@@ -48,12 +49,15 @@ public sealed partial class NexusNavigationUI
 
     void BeginEquipmentSelection(HeroInstance hero, EquipmentSlot slot)
     {
+        EnsureModernEquipmentStyle();
         HideEquipmentConfirmation();
         equipmentSelectionHeroId = hero.instanceId;
         equipmentSelectionSlot = slot;
+        equipmentSelectionTeam = party.ActiveTeamIndex;
+        if (gearSearch != null) gearSearch.SetTextWithoutNotify(""); gearFamily = 0;
         equipmentSelectionMessage.text = slot == EquipmentSlot.StoredSecondary
             ? GameText.Get("equipment79.storageHint")
-            : "Selecione uma peça. Itens usados por outros heróis não aparecem nesta lista.";
+            : TeamPreparationView.T("gearHint");
         RefreshEquipmentSelection();
         UiPopupLayer.Show(equipmentSelectionPanel);
     }
@@ -61,11 +65,13 @@ public sealed partial class NexusNavigationUI
     void HideEquipmentSelection()
     {
         HideEquipmentConfirmation();
+        if (gearFamilyModal != null) { gearFamilyModal.SetActive(false); Destroy(gearFamilyModal); gearFamilyModal = null; }
         if (equipmentSelectionPanel != null) equipmentSelectionPanel.SetActive(false);
     }
 
     void RefreshEquipmentSelection()
     {
+        if (gearUi != null) { RefreshModernEquipmentPicker(); return; }
         if (equipmentSelectionRows == null) return;
         HeroInstance hero = ui.inventory.FindByInstanceId(equipmentSelectionHeroId);
         if (hero == null || !CanSelectEquipment(hero.instanceId))

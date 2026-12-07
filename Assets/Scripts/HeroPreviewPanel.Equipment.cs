@@ -46,6 +46,6 @@ public partial class HeroPreviewPanel
     public void RefreshEquipmentDetails(string heroId)
     {
         if (Visible && currentData != null && currentData.instanceId == heroId)
-        { bool fromSummon = summonDetails; Show(currentData); summonDetails = fromSummon; }
+        { detailsView?.RefreshData(true); }
     }
 }

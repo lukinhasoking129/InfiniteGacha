@@ -22,6 +22,18 @@ public static class GameAudioMappings
         switch (EquipmentTaxonomyRules.Family(armor))
         { case ArmorFamily.Leather: return "impact.leather"; case ArmorFamily.None: case ArmorFamily.Cloth: case ArmorFamily.Padded: return "impact.cloth"; default: return "impact.metal"; }
     }
+    public static string KnownMaterialCue(HeroArmor armor)
+    {
+        switch (EquipmentTaxonomyRules.Family(armor))
+        {
+            case ArmorFamily.Cloth: case ArmorFamily.Padded: return "impact.cloth";
+            case ArmorFamily.Leather: return "impact.leather";
+            case ArmorFamily.Mail: case ArmorFamily.Scale: case ArmorFamily.Lamellar:
+            case ArmorFamily.Brigandine: case ArmorFamily.Plate: case ArmorFamily.Samurai: return "impact.metal";
+            // Unarmoured, arcane or modern is not proof of cloth/metal contact.
+            default: return null;
+        }
+    }
     public static string ElementCue(MagicAffinity element)
     {
         switch (element)

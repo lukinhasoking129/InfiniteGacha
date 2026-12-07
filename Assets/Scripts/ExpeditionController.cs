@@ -292,18 +292,24 @@ public sealed partial class ExpeditionController : MonoBehaviour
     }
 
     public void SetOrder(SquadOrder order)
+    { TrySetOrder(order); }
+
+    // Same official command path; the return value reports acceptance, not hero obedience.
+    public bool TrySetOrder(SquadOrder order)
     {
-        if (IsReplayPlayback) return;
-        if (Run == null || Run.phase != MissionPhase.Active) return;
+        if (IsReplayPlayback) return false;
+        if (Run == null || Run.phase != MissionPhase.Active) return false;
         if (!TacticsResearchRules.IsOrderUnlocked(GameSaveService.Current, order))
-        { LastMessage = "Esta ordem ainda não foi aprendida na Sala de Táticas."; return; }
+        { LastMessage = "Esta ordem ainda não foi aprendida na Sala de Táticas."; return false; }
         if (order == SquadOrder.Retreat && !DailyDungeonRules.AllowsVoluntaryExit(Run))
-        { LastMessage = "A conexão da Torre não permite retirada depois da entrada."; return; }
+        { LastMessage = "A conexão da Torre não permite retirada depois da entrada."; return false; }
         Run.order = order;
         Run.masterFormationLockUntil = Mathf.Max(Run.masterFormationLockUntil, Run.elapsed + 8f);
         MissionReplayRules.RecordOrder(GameSaveService.Current, Run, order);
         RecordMasterOrder(order);
         GameSaveService.Save();
+        arena?.CombatHud?.AcknowledgeOrder(order);
+        return true;
     }
 
     public void CycleOrder(int direction)
@@ -326,6 +332,16 @@ public sealed partial class ExpeditionController : MonoBehaviour
             next = (SquadFormation)(((int)next + 1) % count);
             if (TacticsResearchRules.IsFormationUnlocked(GameSaveService.Current, next)) break;
         }
+        SelectFormation(next);
+    }
+
+    public void SelectFormation(SquadFormation next)
+    { TrySelectFormation(next); }
+
+    public bool TrySelectFormation(SquadFormation next)
+    {
+        if (IsReplayPlayback || Run == null || Run.phase != MissionPhase.Active ||
+            !System.Enum.IsDefined(typeof(SquadFormation),next) || !TacticsResearchRules.IsFormationUnlocked(GameSaveService.Current,next)) return false;
         Run.formation = next;
         Run.masterFormationLockUntil = Run.elapsed + 20f;
         MissionReplayRules.RecordFormation(GameSaveService.Current, Run, next);
@@ -336,6 +352,8 @@ public sealed partial class ExpeditionController : MonoBehaviour
                 hero != null && hero.temperament == HeroTemperament.Disciplined ? 1 : 0);
         }
         GameSaveService.Save();
+        arena?.CombatHud?.AcknowledgeFormation();
+        return true;
     }
 
     void RecordMasterOrder(SquadOrder order)
@@ -432,8 +450,9 @@ public sealed partial class ExpeditionController : MonoBehaviour
             LastMessage = "Conclua a missão atual antes de assistir a uma gravação.";
             return;
         }
-        MissionReplayRules.UpgradeSave(GameSaveService.Current);
-        playbackRecord = GameSaveService.Current.missionReplays.Find(record => record != null && record.replayId == replayId);
+        // Playback must not normalize/prune the campaign's historical records.
+        var historical = GameSaveService.Current.missionReplays?.Find(record => record != null && record.replayId == replayId);
+        playbackRecord = historical == null ? null : JsonUtility.FromJson<MissionReplayRecord>(JsonUtility.ToJson(historical));
         playbackRun = MissionReplayRules.CreatePlayback(playbackRecord, out playbackCursor, out string message);
         LastMessage = message;
         if (playbackRun == null) { playbackRecord = null; return; }
@@ -459,7 +478,10 @@ public sealed partial class ExpeditionController : MonoBehaviour
     {
         if (NexusCompanionUI.BlocksWorldInput) return;
         if (!ArenaOpen || Run == null) return;
-        if (GameInput.Pressed(GameAction.Pause)) TogglePause();
+        bool closedQuickPalette = arena.CombatHud != null && arena.CombatHud.CloseQuickPanelsOnBack();
+        if (!TowerChoicePopup.BlocksInput)
+        {
+        if (GameInput.Pressed(GameAction.Pause) && !closedQuickPalette) TogglePause();
         if (GameInput.Pressed(GameAction.Advance)) SetOrder(SquadOrder.Advance);
         if (GameInput.Pressed(GameAction.Retreat)) SetOrder(SquadOrder.Retreat);
         if (GameInput.Pressed(GameAction.Defend)) SetOrder(SquadOrder.DefendPosition);
@@ -472,6 +494,7 @@ public sealed partial class ExpeditionController : MonoBehaviour
         if (GameInput.Pressed(GameAction.CameraMode)) ToggleCameraMode();
         if (GameInput.Pressed(GameAction.RotateCamera)) RotateCamera();
         if (GameInput.Pressed(GameAction.ControlMode)) ToggleControlMode();
+        }
         if (IsReplayPlayback)
         {
             if (!paused && !replayFinished && Run.phase == MissionPhase.Active)
@@ -496,17 +519,19 @@ public sealed partial class ExpeditionController : MonoBehaviour
         if (!paused && Run.phase == MissionPhase.Active)
         {
             bool automatic = GameSaveService.Current.combatControlMode == CombatControlMode.Automatic;
-            Vector2 inputMove = automatic ? Vector2.zero : GameInput.Move;
+            bool blocked = TowerChoicePopup.BlocksInput;
+            if (blocked) attackQueued = skillQueued = false;
+            Vector2 inputMove = automatic || blocked ? Vector2.zero : GameInput.Move;
             float x = inputMove.x;
             float z = inputMove.y;
-            bool attackPressed = GameInput.Pressed(GameAction.Attack);
-            bool skillPressed = GameInput.Pressed(GameAction.Skill1);
+            bool attackPressed = !blocked && GameInput.Pressed(GameAction.Attack);
+            bool skillPressed = !blocked && GameInput.Pressed(GameAction.Skill1);
             if (!automatic && attackPressed) attackQueued = true;
             if (!automatic && skillPressed) skillQueued = true;
             accumulator += Mathf.Min(Time.deltaTime, 0.2f);
             while (accumulator >= 0.05f && Run.phase == MissionPhase.Active)
             {
-                bool attacking = !automatic && (GameInput.Held(GameAction.Attack) || attackQueued);
+                bool attacking = !automatic && !blocked && (GameInput.Held(GameAction.Attack) || attackQueued);
                 MissionReplayRules.CaptureInput(GameSaveService.Current, Run, x, z, attacking, skillQueued, automatic);
                 MissionSimulation.Step(Run, 0.05f, x, z, attacking, skillQueued, automatic);
                 attackQueued = skillQueued = false;

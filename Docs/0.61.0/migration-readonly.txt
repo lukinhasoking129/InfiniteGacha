@@ -1,2 +1,0 @@
-infinite_gacha_save.json: all campaign fields preserved; source opened read-only, never saved.
-infinite_gacha_save.backup.json: all campaign fields preserved; source opened read-only, never saved.

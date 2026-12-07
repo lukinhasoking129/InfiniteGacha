@@ -1,5 +1,342 @@
 # Registro de decisões
 
+## 23/10/2026 — conjunto completo fornecido de heróis / v0.121.2
+
+- Integrar os nove modelos pedidos, não encerrar novamente na calça/API.
+  Cópias derivadas em Assets/Vendor/HeroModulesV1212; branch existente própria
+  feat/hero-modules-v121. Somente os três scripts gráficos antes autorizados
+  continuam elegíveis a alteração protegida; masters não editados.
+- Converter corpos por correspondência anatômica mundial e reponderar no rig42
+  existente. Preservar rig feminina70/masculina36 originais; não renomear ossos
+  estrangeiros como se fossem compatíveis, nem gerar animações sem aprovação.
+- Colants são base; cortar áreas cobertas do corpo e separar cobertura de
+  braçadeiras evita duplicação/interseção. Armadura nova só acompanha a família
+  leve oficialmente equipada; sem defesa/itens/combos novos. Descartada sobreposição
+  do colant completo com outra armadura ou segundo esqueleto por roupa.
+- Novo conjunto padrão humano a pé por dados aprovados. Catálogos esparsos sem
+  reordenar índices antigos; uma silhueta de cabelo, dois rostos e três portes.
+  Aparência é local à vista; seeds, saves e fotografias de cartões preservados.
+  Outros povos/montarias usam fallback antigo, não deformação genérica escalada.
+- PBR/UVs fornecidos compartilhados; shader local exclusivo das novas superfícies
+  mantém canais de pele/cabelo/íris e o flash localizado existente. Sem migração
+  de pipeline, reforma global de shader, controlador adicional ou dependência.
+- Medir a fábrica REAL com Meshy, não aceitar o orçamento dos placeholders.
+  Versão detalhada excedeu o limite e não foi admitida. Produção r11 otimizada;
+  cópias de seis módulos antigos LOD0 reduzidas só nos novos prefabs, com morfos
+  interpolados dos originais. LOD1/2 e masters intactos. Máximo real14.695/15.000.
+- Admissão técnica com captura nativa e limitações de close explícitas. Não
+  declarar perfeição de costuras/mãos, AAA, FPS ou dispositivos por vértices finitos.
+  Build/suíte histórica seguem pendentes quando dependem dos Docs apagados;
+  nenhuma recuperação, expectativa inventada ou gate desativado.
+
+
+## 22/10/2026 — contrato modular dos heróis / v0.121.1
+
+- Autorização explícita do dono restrita aos três scripts do pedido
+  hero-modules-v121-graphics.md. Branch existente feat/hero-modules-v121;
+  preservar cópias correntes antes de editar, não atribuir o diff compartilhado
+  inteiro a esta etapa. Demais pastas gráficas protegidas permanecem intactas.
+- Corpos por ID explícito/aprovação/anatomia/raça/porte/montaria e fallback;
+  arrays/streams legados não ampliados. Descartado: renomear ossos70/36 para42,
+  afrouxar bind0,002 ou ativar um segundo Animator para forçar compatibilidade.
+- Materiais nativos por opt-in validado, referências compartilhadas por submesh;
+  preservar MPBs e contrato anterior das armas. Sem shader global novo, clones
+  por personagem, reforma de pipeline ou imposição da paleta a PBR fornecido.
+- Armadura externa segue a família oficial e o LODGroup existente, sem equipar
+  via API cosmética manual. Não confundir colants do corpo com armadura equipada.
+- Testar o contrato com geometria já válida e admitir fontes novas em gate
+  separado. Calça feminina candidata no kit42 NÃO corrige o corpo Meshy70; não
+  ampliar os nove modelos com base em PASS numérico. Roupas/colants mestres intactos.
+- Revisões novas nunca sobrescrevem as anteriores. A compressão da barra r04
+  criou dobras/falhas; r05 faz uma barra geométrica própria sob a bota, em cópia.
+  UVs originais fora do recorte preservados, faixa nova extrapolada explicitamente;
+  não chamar essa intervenção de transferência de pesos sem alteração geométrica.
+- Regressores existentes com expectativas intactas e saídas somente na versão
+  corrente. Save real pré-edição lido sem escrita no original, cópia isolada para
+  carga/replay. Não recuperar goldens nem contornar o gate econômico ausente.
+- Fontes versionadas0.121.1; não declarar player construído ou pacote artístico
+  concluído. Sem dependência, serviço, upload, nova animação ou regra de combate.
+
+## 21/10/2026 — GAME-FEEL 02 / v0.117.0
+
+- Branch feat/gamefeel-02-weapons sobre checkout compartilhado sujo. Preservar
+  alterações anteriores; usar cópias atuais para atribuir mudanças, não todo o diff.
+- Amostrar a geometria real após pose/IK no controlador existente. Sem arco
+  genérico atacante→alvo, animação nova, alteração de rig ou regra. Perfis limitados
+  à amostra e variantes nativas compatíveis; Bow/Thrown permanecem desabilitados.
+- API pública não expõe serial/fase exata; observar transições conservadoramente,
+  sem reflection privada em runtime. Registrar pedido técnico ao responsável gráfico.
+- HeroHit não fornece projétil/contato anatômico. Virote é reconstrução pós-fato,
+  só se alinhado; sem homing, colisão ou dano na chegada. Não inventar resíduos de
+  superfície. Clarão/fumaça não acrescentam mecanismos modernos à pistola antiga.
+- Antes/depois pelo pipeline real, fixture controlada e caminho anterior retido
+  exclusivamente em Editor. Não chamar esse antes de nova compilação da fonte antiga.
+  Auditoria de fonte original anterior preservada separadamente.
+- Capturas cortadas pelas guardas não são PASS. Preparar lotes menores e novos
+  destinos; não repetir nas mesmas condições. Guardas e aplicativos do dono intactos.
+- Não executar runners que recriam Docs históricos. Goldens removidos e gate de
+  economia são dependências ausentes, não autorização para gerar expectativas.
+- Textos técnicos oficiais examinados; navegador falhou antes de abrir vídeo.
+  Não inventar timestamps nem certificar acabamento artístico por metadados.
+
+## 13/10/2026 — v0.107.0 limite da validação gráfica
+
+Suíte gráfica interrompida pela guarda no V093PlayModeChecks.RunBatch: commit
+81%, Unity privado4141MiB, RAM disponível6824MiB,48,46s. Não repetir esse teste
+nem iniciar o build pesado nas mesmas condições. Prosseguir somente com a
+parcela headless independente, mesma guarda/reserva e backup já verificado.
+Registrar omissões/resultado incompleto, sem herdar certificação da0.106.0.
+
+Alinhar bundleVersion0.107.0 por API PlayerSettings/AssetDatabase em sessão
+isolada (MeshyBiomesBuilder.SyncVersionBatch), sem regenerar/alterar prefabs.
+V078Domain gravava relatório antes de criar a pasta apagada pelo dono; o
+TrainingAudit já recriou o destino. Repetir a checagem intacta, não afrouxar a
+asserção nem restaurar CSV gerado como se fosse um golden de entrada.
+
+## 13/10/2026 — v0.107.0 integração nativa e revisão visual
+
+O dono fechou aplicativos; preflight passou em48% de commit,15GiB livres de RAM.
+Gerar oito prefabs/material/SO pelas APIs do Editor2022, sem YAML manual.
+Domínio e PlayMode confirmaram o caminho real das Minas e igualdade dos colliders.
+Capturas iniciais revelaram goblin em pé e árvores de fundo encobrindo o elenco:
+pose sentada provisória própria e vegetação de fundo afastada/reduzida, sem
+alterar kits protegidos ou NavMesh. O eixo frontal nativo é −Z, igual ao
+RotationForMovement oficial; corrigir deslocamento longitudinal da sela e
+testar posição da pelve, não assumir +Z por convenção genérica de Unity.
+
+Suíte completa parou no preflight por disco abaixo de10GiB, depois do backup
+de4,215GiB. O dono excluiu Docs0.4–0.104 para liberar5GiB. Recuperar SOMENTE
+11inputs originais necessários (97.121bytes: goldens, baselines e registro da
+suíte), com SHA256 do backup; não regenerar goldens nem restaurar as capturas
+que o dono apagou. Manter o backup da tentativa para evitar nova duplicação.
+
+Uma sessão própria foi interrompida em V035 para finalizar alinhamento da pose.
+Registrar a interrupção (exit−1) separadamente de falha funcional. Retomar os
+checks não afetados já aprovados, repetir interrompidos/falhos e conferir os
+checks V107 finais. Não encerrar aplicativos do dono nem elevar guardas.
+
+## 13/10/2026 — v0.107.0 retomada, pacotes admitidos e integração guardada
+
+Retomar após o pedido do dono e preflight70–71% de commit. Inspecionar17FBXs,
+preservar o rig de51ossos/pesos do lobo, bake uniforme de escala/pivô dos props,
+LOD0 original e dois níveis simplificados; PBR2K a partir dos mapas fornecidos.
+O único action do lobo tem um frame: descartar na exportação como referência,
+não vender como animações completas. Marcha provisória via relógio de
+apresentação já existente; retarget/autoria finais ficam no pedido gráfico.
+
+Oito pacotes canônicos validados/selados, planos sem bloqueios, aprovação
+expressa da admissão e posterior confirmação independente para Unity isolado.
+Usar MeshyBiomeSet próprio exclusivamente como catálogo visual; adaptar a
+montaria pelo fluxo MeshyCreaturePresentation/ProceduralAvatarMotion vigente.
+Não duplicar unidades, montarias lógicas, clock ou controladores de gameplay.
+
+Minas diárias usam Caverna. Substituir só renderers de obstáculos compatíveis,
+mantendo NavObstacle, collider, footprint e plataformas escaláveis. Props
+extras ficam além do retângulo jogável. TacticalNavMeshRuntime usa
+PhysicsColliders; prefabs novos não têm colliders. Preservar também a sequência
+do RNG local decorativo para comparação antes/depois com a mesma distribuição.
+Descartado transformar carrinho em veículo ou torre em plataforma escalável.
+
+Primeira importação Unity interrompida por commit81% (guarda80%), antes do
+builder. Não repetir nas mesmas condições; pedir fechamento voluntário de
+aplicativos e continuar apenas verificações leves. Não elevar limites ou
+encerrar programas do dono. O runtime permanece0.106.0 até os prefabs/testes.
+Novo baseline Resume-20261013 porque o dono jogou depois da etapa inicial;
+não confundir alterações pessoais entre sessões com mutações desta retomada.
+
+## 13/10/2026 — v0.107.0: montaria de lobo e props, etapa parcial
+
+O dono autorizou processamento local dos cinco ZIPs em AssetSources/Meshy-v0.107.0,
+com pacotes de oito modelos, e depois escolheu etapa parcial por memória83%/guarda80%.
+Organizar cópias verificadas e planejar inspeção, sem iniciar Blender/Unity nessa
+condição. Admissão e execução Unity exigem decisões separadas após verificação.
+O jogo continua0.106.0 até a integração; release0.107.0 é preparação, não build.
+Props decorativos não criam transporte, construção, coleta, collider ou NavMesh.
+Lobo com sela só para montarias de lobo; lobisomem bípede/equinos preservados.
+Descartado copiar FBXs soltos direto ao projeto ou tratar rig como clips prontos.
+Nenhuma exclusão, guarda elevada ou aplicativo do dono encerrado.
+
+## 11/10/2026 — v0.104.0: armas Meshy, sem mudança de regras
+
+Admitir os seis pacotes após planos verificados e aprovação explícita do dono;
+derivar prefabs/meshes/maps via ferramentas locais e AssetDatabase. Licença
+registrada pela declaração Meshy Pro. Sem geração paga/UPM. ZIPs originais
+localizados na Lixeira por hash, lidos sem restaurar/apagar. Destinos próprios
+fora da propriedade gráfica. Exact mapping de seis tipos, não expansão de
+famílias/variantes. Alternativa descartada: usar uma única espada para todos.
+
+Adaptador externo nos sockets mantém o mesh transform original usado pelo IK,
+oculta suas superfícies e substitui só a representação. Auditoria demonstrou
+necessidade de manter a correção FBX, em vez de cancelar a rotação do socket.
+Batching ignora LODGroup para não unir os três níveis. Emergências continuam
+com visuais existentes; sem colisão, RNG ou atributos novos. Capturas isoladas
+mantêm câmera/luz no antes/depois; não modificam a câmera lógica do jogo.
+
+Disco próximo da reserva de 10 GiB: levantamento read-only apontou 13 builds
+antigos/candidatos (~4,05 GiB) e proposta de aprovação específica. Não apagar
+Docs/Lixeira/checkpoints ou recompilar todo o cache como limpeza improvisada.
+Build/regressão ampliada pendentes enquanto não houver margem segura. Guardas
+não elevadas. Lista em Docs/0.104.0/LIMPEZA-PROPOSTA.md.
+
+Retomada em 11/10 após espaço liberado pelo dono: rodar o conjunto histórico
+headless com backup/verificação dos textos, mais os testes atuais de armas e
+ambiente. A duplicação de capturas antigas ultrapassaria a reserva de 10 GiB;
+não chamar esta rodada de suíte gráfica integral. Alternativa descartada:
+apagar relatórios ou baixar a guarda para conseguir executar tudo.
+O teste antigo da retextura mantém seu pin 0.103.1; uma entrada somente de
+regressão mantém os demais asserts e exige versão de build/UI coincidente.
+O PlayMode de ambiente usa pasta datada na versão atual, sem substituir a
+captura anterior. Smoke usa o probe isolado já existente no player, sem
+confundir render offscreen com validação interativa das seis armas.
+O primeiro smoke parou na segunda arena: o probe legado não confirmava o
+resultado obrigatório de retorno. Aguardar/acionar ContinueMissionReturn no
+fixture, com limite de 16 recibos, sem ocultar a tela nem limpar registros
+diretamente. Alternativa descartada: desativar BlocksWorldInput ou alterar
+simulação para o benchmark passar. Preservar primeiro build/logs e renovar
+economia/golden/build depois desta mudança no diagnóstico opt-in.
+
+
+## 10/10/2026 — v0.103.1: somente retextura do pinheiro
+
+Usar o ZIP novo autorizado, sem chamada paga. Inspeção binária comprovou
+geometria, UV e normais iguais à fonte anterior; preservar as três malhas
+Unity e os quinze bufferViews não-imagem do GLB, substituindo só PNGs.
+Alternativa descartada: reexportar/reduzir novamente o FBX e perder a
+comparabilidade dos LODs. Pacote novo selado, verificado e admitido no
+destino explicitamente aprovado, sem exceções de licença/qualidade.
+
+Material mantém GUID, shader URP/Lit, tint, BumpScale0.65 e fill0.14. Cor
+e normal fornecidos2K intactos; acabamento linear convertido para R=metal,
+A=1-roughness. Sem retocar a arte nem corrigir reflexos para parecer outro
+asset. Mapas antigos preservados. Comparação captura exatamente a mesma
+malha/câmera/luz usando um clone transitório com as referências antigas.
+
+Unity CLI1.0.0-beta.13 instalada pelo distribuidor oficial fora do projeto;
+status e processos confirmaram ausência de Editor aberto. Unity2022 usa
+o batch protegido existente e API Editor para material/versão, sem instalar
+Pipeline/UPM nem migrar o Editor. Importação móvel não certifica aparelho.
+
+Uma derivação inicial falhou porque a API de imagem do Blender recebeu um
+caminho relativo. Corrigir para absoluto; preservar logs e três PNGs parciais
+fora de Assets antes da execução corrigida. Não houve interrupção por memória.
+Runners V103 recebem entradas opcionais de evidência0.103.1 para não
+sobrescrever relatórios/capturas0.103.0; comportamento padrão antigo intacto.
+
+## 10/10/2026 — v0.103.0: ambiente Meshy fornecido pelo dono
+
+CLI oficial game-dev 1.5.0 instalada no prefixo local do usuário, de tarball
+GitHub conferido pelo manifesto e digest da API. Sem alterar PATH/pacotes
+Unity, sem credenciais ou chamadas pagas. Node 24.19.0 já estava instalado.
+Licença MIT da ferramenta; modelos sob permissão Meshy Pro declarada pelo dono.
+
+Usar as cinco variantes texturizadas (3347–4246 triângulos/UVs), não os cinco
+FBXs sem UV/material. Fontes 8K/4K preservadas em staging externo; derivados
+2K, pivot na base, escala métrica e LODs. GLB é a fronteira canônica verificada;
+FBX/PNG e materiais URP são derivados locais para o Unity existente, evitando
+dependência runtime glTF. Integração provisória fora dos caminhos protegidos.
+
+Nexus apenas: árvores/pedras/muro no planejamento de apresentação existente;
+poço decorativo em área de jardim protegida contra passagem/construção.
+Não criar instalação de água, produção, collider ou NavMesh. Alternativa
+descartada: importar o ZIP bruto/texturas8K e gerar material/modelo por prop.
+Autorização e entradas resolvidas em Docs/0.103.0/PLAN.md; handoff gráfico
+em Docs/Requests/meshy-environment-v103.md. Plataforma móvel depende de
+aparelho; não atribuir certificação a importação Windows ou inspeção estática.
+
+Meshes e materiais compartilhados, batches por seção/material, índices32
+somente onde suportados (fallback de muro LOD2 com índices16). LOD por perfil
+de qualidade no Nexus; prefabs individuais têm LODGroup para consulta/reuso.
+Normais preservadas e tangentes recalculadas no Unity. Fill texturizado baixo
+nos materiais novos evita faces negras no Nexus sem probes de ambiente,
+sem adicionar luz/câmera ou alterar materiais existentes. O poço reserva
+espaço visual de uma posição de arbusto; vegetação adjacente é omitida se
+invadir esse espaço. Nenhuma alteração do grid lógico ou RNG.
+
+Testes de retorno não exigem imutabilidade dos timestamps da produção
+offline: ShowNexusBase já chama Accrue oficialmente. Pureza integral é
+verificada no rebuild/refresh visual; retorno usa fixture sem produtores e
+ignora só lastProductionUtcTicks na cópia de comparação, nunca no save.
+
+Backup de regressão preserva relatórios/capturas alteráveis. Não recopia
+árvores imutáveis ReportBackups, LegacyReports, HostChecks e ManagedCompile,
+pois nenhum runner histórico escreve nelas; não elimina nenhum arquivo.
+Evita duplicação recursiva de checkpoints anteriores e registra a seleção.
+O filtro entrou após iniciar a primeira preparação desta versão. Somente
+esse processo próprio de cópia foi interrompido, antes de qualquer teste
+histórico/escrita de relatório; nenhum Unity/Blender estava rodando. A cópia
+incompleta anterior foi preservada, não apagada e não serve para retomada.
+A segunda execução usa o filtro. Nenhum programa do dono foi encerrado.
+
+## 09/10/2026 — v0.100.2: refinamento da navegação compartilhada
+
+- Decisão: manter status superior e dock inferior, limitando largura no PC
+  e dimensionando cada célula pelo rótulo. Ícone/texto formam um conjunto
+  centralizado; marcador e fundo identificam seleção, sem ponto redundante.
+  Alternativa descartada: botões iguais esticados de ponta a ponta.
+- Decisão: preservar configurações existentes; não forçar compacta sobre
+  quem escolheu expandida. Todos os destinos permanecem em Mais, com
+  explicação de Equipes. Não modificar gameplay ou IDs do tutorial.
+- Decisão: rótulo de Ajustes próprio sem símbolo/quebra de linha herdados;
+  medir altura e atualizar status também com modal aberto. Folga de quatro
+  unidades previne quebra por arredondamento de glyph em escala fracionária.
+- Decisão: objetivo da Base em título/andar/ação e Construir como ferramenta
+  contextual prioritária. Câmera/observação secundários; não remover funções.
+- Decisão: Before fornecido pelo usuário e After em fixture isolada são
+  evidência de organização, não benchmark controlado ou medição de melhora
+  do cenário. Não alterar combate, câmera lógica, navegação ou arte do mundo.
+
+## 09/10/2026 — v0.100.1: inicialização e reentrada do layout
+
+- Decisão: NexusPageRegion protege Apply com guarda de reentrada em
+  try/finally e escreve apenas geometria diferente (tolerância de 0,01
+  unidade nos offsets). Motivo: os setters de RectTransform notificam
+  dimensões durante estados intermediários e provocavam recursão/stack
+  overflow. Alternativa descartada: adiar continuamente o layout ou
+  desativar recarga de domínio para mascarar a falha.
+- Decisão: SafeAreaInset aceita ausência de pai durante OnEnable e
+  reaplica a área ao mudar o pai. Motivo: três caminhos constroem o
+  GameObject ativo antes de SetParent. Alternativa descartada: alterar
+  separadamente os HUDs de mortalidade, encontros e reações sonoras.
+  Correção no componente compartilhado, sem redesenhar combate.
+- Decisão: não repetir o teste nativo sob condições de memória equivalentes
+  depois da saída125 pela guarda80%. Checks modelados são evidência parcial,
+  nunca substitutos de PlayMode/capturas ou medição do tempo real.
+
+## 09/10/2026 — v0.100.0: navegação global / REMAKE 09
+
+- Decisão: status superior compacto + um único dock inferior nas páginas
+  principais, com todos os destinos em Mais. Identidade global e títulos
+  locais separados; Equipes é destino distinto de Heróis/Preparar. Alternativa
+  descartada: preservar duas faixas superiores ou criar um menu por página.
+- Decisão: componente compartilhado apresenta; NexusNavigationUI.Show continua
+  autoridade. IDs antigos preservados, idempotência no destino atual; combate
+  sem menu novo. O controlador interno pode continuar retornando da arena;
+  só os botões novos rejeitam navegação no combate/fluxos sensíveis.
+- Decisão: NexusPageRegion reserva status/dock com offsets comuns, sem alterar
+  câmera lógica. SafeAreaInset interno respeita região já segura. Alternativa
+  descartada: compensações percentuais independentes em cada remake.
+- Decisão: preferências em PlayerPrefs, chaves distintas mouse/toque, fora
+  da campanha. Inicialização mapeia ordem antiga da Base sem mutá-la; construir
+  mapeia Base, Síntese permanece ferramenta local, não destino novo. Tarefas,
+  objetivos/rótulos antigos preservados. Posição dockLeft substituída por dock
+  inferior consistente; valor antigo não apagado. Ordem não autoaprendida.
+- Decisão: menu da Base revalida construção e tutorial da Síntese ao executar,
+  preservando consulta do recibo pendente. Invocar/comprar nunca acionado por
+  restaurar preferências. Nenhuma confirmação é aceita automaticamente.
+- Decisão: manter gemsText/SummonTitle ocultos para compatibilidade fonte/Canvas;
+  retirar apenas a apresentação duplicada. Não remover objetos por aparência.
+- Decisão: ligar menus novos ao bloqueio de entrada existente. Guardas nos
+  handlers da Base interrompem gestos já iniciados; nenhum cálculo de câmera,
+  posicionamento ou rotina de residente é alterado. Casos novos excluem arena.
+- Decisão: EN assistido/pseudo com a localização existente; revisão humana EN
+  pendente. Nenhum pacote/arte de terceiros; caminhos de gráficos não editados.
+- Segurança: tentativa de baseline Unity parada ao chegar a81%/guarda80%, saída
+  125; processo do runner encerrado, aplicativos do usuário intactos. Continuar
+  com validação leve. Sem repetição nativa, capturas inventadas ou aprovação
+  herdada; suíte/golden/build/desempenho pendentes. Alternativa descartada:
+  aumentar a guarda ou insistir na carga.
+
+
 ## 05/10/2026 — v0.86.0: identidade única da ameaça/encontros
 
 - Decisão: P17 (`WorldIdentityRules`) é a autoridade da identidade em contas
@@ -2514,3 +2851,884 @@ Estas entradas são **proposta — aguardando aprovação do dono**; não consti
   domínio/fluxos/capturas/economia/build; a rodada histórica permanece vinculada
   à fonte anterior a essas limpezas. Alternativa descartada: esconder a falha
   ou atribuir a essa fonte final todos os testes executados antes dela.
+
+## 08/10/2026 — v0.98.0: Preparar e Equipes, fontes oficiais e consulta pura
+
+- Decisão: reintegrar NexusPage.Party como editor próprio, com acesso Mais →
+  Equipes e Preparar → Editar equipe. Não tornar a coleção obrigatória e não
+  criar um segundo registro de integrantes, líder ou função.
+- Decisão: consultar equipes mantém índice somente de apresentação; comando
+  explícito ativa o grupo pelo SwitchTeam oficial. Preparar segue a equipe
+  ativa e identifica o uso na próxima atividade. Alternativa descartada:
+  SwitchTeam para simplesmente obter os dados de outra aba.
+- Decisão: líder permanece primeiro ID oficial, MakeLeader é a única alteração
+  dessa ordem. SetDuty usa seleção direta das sete opções existentes; classe,
+  HeroRole e função atribuída não foram fundidos numa classificação inventada.
+- Decisão: não executar ResolveAllTeamControl, Normalize ou UpgradeHero no save
+  real durante renderização. Condições por projeção; totais/Ensure em cópias.
+  A participação continua revalidada pelos comandos reais da missão, sem
+  promessa de "Pronto" absoluto nem rerroll de recusa ao consultar.
+- Decisão: remover equipado informa a liberação dos quatro slots e mantém as
+  mesmas instâncias de item. Modal explícito, Cancelar com foco inicial,
+  token de revisão/frame e revalidação. Sem cópia, recuperação de morto,
+  transferência automática, substituição atômica simulada ou falso Desfazer.
+- Decisão: descanso permanece comando oficial que avança um dia; revisão
+  separada explica sua consequência. Abrir/cancelar não descansa nem cura.
+- Decisão: seleção de equipamentos compartilha taxonomia/comparação/regras,
+  recicla linhas e usa filtros de família. Confirmação não pode executar no
+  quadro de abertura; teste V070 precisa de uma ação posterior explícita.
+  IDs SelectEquipment_<id> são mantidos mesmo com células recicladas.
+- Decisão: retorno à gestão de dungeons reabre a mesma consulta, preservando
+  aba/equipe e opções; PrepareDungeonTeam é uma ativação explícita guardada
+  pelo tutorial. Abrir pela Base nunca entra em missão.
+- Decisão: preferências TeamPresentationPreferences são campo aditivo no
+  formato46, sem incremento desnecessário, slots, equipes ou RNG persistidos
+  em outro lugar. Preferências locais normalizadas não modificam um save antigo
+  só por abrir. Restaurar visualização não executa comandos de composição.
+- Decisão: a baseline desta etapa foi capturada antes da implementação, mas
+  somente com elenco vazio. Não usar como benchmark controlado de desempenho
+  ou antes/depois de elenco cheio. Runner antigo invalidado após alteração.
+- Decisão: arte/tema/retratos existentes e componentes code-native, sem tocar
+  propriedade do agente gráfico. Sem modelo/RenderTexture por candidato.
+  Textos novos EN ficam explicitamente sujeitos a revisão humana.
+- Decisão: aplicação visual na criação/mudança de estado, sem scanner global.
+  Continuidade por ID e scroll por herói; ajuste localizado de padding evita
+  corte por arredondamento de pixels em pseudo/fonte150%/ultrawide.
+
+## 09/10/2026 — v0.98.0: revisão, pureza e alcance das provas
+
+- Decisão: IsTeamLockedReadOnly compartilha o predicado de liberação do comando
+  oficial. IsTeamLocked chama manutenção e limpa recusas atendidas; não serve
+  para desenhar disponibilidade. Preservar prioridade de membro ausente e os
+  casos de lista nula, sem copiar/reformular as condições de gameplay na UI.
+  Alternativa descartada: normalizar a campanha ao abrir ou clonar o save
+  inteiro para cada botão renderizado.
+- Decisão: validar também caracteres efetivamente gerados no cartão após a
+  renderização. O teste de altura com tolerância passou quando a função sumia
+  em fonte150%; o cartão ganhou altura, não redução automática da fonte.
+- Decisão: limitar localmente a altura do resumo de recusas, com scroll e
+  ocultação real. Manter exigências críticas visíveis apesar da preferência.
+  Alternativa descartada: modificar a fábrica de ScrollRect de outros remakes.
+- Decisão: aplicar SafeAreaInset a um wrapper, não ao cartão de comparação.
+  OnEnable do componente redefine âncoras e anulava o enquadramento desktop.
+  Separar safe area e composição, preservando a camada e o bloqueio de entrada.
+- Decisão: teste de formato anterior remove efetivamente o campo novo do JSON
+  e usa o leitor isolado oficial. Comparar todo o progresso em representações
+  canônicas; JsonUtility inline null não é prova de perda de campanha.
+- Decisão: preservar falhas históricas e declarar escopos por fonte. A rodada
+  histórica118 não ficou integralmente verde; HUD_SETTINGS_FONT150 é anterior
+  e permanece fora deste remake. Rodadas direcionadas não equivalem a repetir
+  todos os métodos históricos na última alteração de apresentação.
+- Decisão: backup seletivo dos relatórios de caminhos legados nas rodadas
+  direcionadas; FullSuite continua preservando todas as versões. Guardas de
+  memória/disco não mudam. Alternativa descartada: duplicar todos os PNGs
+  históricos em cada rodada ou sobrescrever evidências anteriores do dono.
+- Decisão: métricas de consultas/células no Editor não certificam P03. A API
+  de alocação falhou na prova positiva; coluna vazia em vez de declarar GC zero.
+  Sem baseline equivalente, não publicar melhoria percentual.
+
+## 09/10/2026 — v0.98.1: hierarquia de Equipes e Preparar
+
+- Decisão: ampliar o retrato existente, não recapturar nem instanciar um modelo
+  por cartão. Vagas são pequenas e separadas da composição visual dos vivos;
+  nenhuma posição tática ou ordenação persistida nova. Alternativa descartada:
+  cinco previews 3D permanentes e vagas do mesmo tamanho que os personagens.
+- Decisão: slots de Preparar em 2×2 e condições por indicadores; não mostrar
+  lesão zero como alerta. Remoção em grupo visual distinto, com o comando e
+  confirmação de desequipamento já existentes.
+- Decisão: rodapé único para contexto/avisos/retorno. Recolher resumo opcional
+  não remove navegação. Zero exigências tem tom neutro, sem promessa de estar
+  pronto. Exigências críticas não podem ser ocultadas pela preferência.
+- Decisão: toque usa faixa horizontal de integrantes e botões anterior/próximo,
+  não o desktop apenas encolhido; seleção não ativa equipe ou muda save.
+- Causa encontrada na inspeção: seletor de equipamentos amostrava largura
+  inicial zero antes de terminar o layout e congelava a linha em200 unidades.
+  Solução: âncoras horizontais ligadas ao viewport, sem reconstrução periódica.
+  Candidatos também tinham dois botões verticais maiores que a altura da linha;
+  ações horizontais e altura respeitando o alvo de toque, testadas por bounds.
+- Decisão: relatórios V098 acompanham UiVersion para não regravar evidências
+  da0.98.0. Verificações de UI alteradas deliberadamente para o contrato de
+  rodapé único; comandos, snapshots de save e golden não foram relaxados.
+- Segurança: matriz gráfica interrompida aos81% de memória comprometida.
+  Guardas80%/RAM4GiB/privado5GiB mantidos. Não repetir a carga gráfica nas
+  mesmas condições. Runner ganhou HeadlessOnly com métodos gráficos excluídos
+  explicitamente no relatório, sem chamar uma rodada parcial de suíte integral.
+
+## 09/10/2026 — v0.99.0, REMAKE08: apresentação da Torre
+
+- Fonte da verdade: Tower/Campaign/Challenge/Dungeon/Replay/Return existentes.
+  Nova UI e projeções, sem novo sistema de missões. Descartado gerar100 andares
+  e simular inimigos/recompensas para preencher catálogo ou antecipar segredos.
+- Consulta local do andar não escreve selectedTowerFloor. Transição explícita
+  para Preparar/Equipes ou entrada confirmada persiste o contexto conhecido;
+  consulta de outra equipe não troca a ativa. Predição de recusa nunca rerrola.
+- PreEntryIntel/Record/Ensure podem materializar dados; recebem cópia. Recompensa
+  selecionada usa descritor do andar com flag special oficial; não o próximo.
+- Gravação não é rejogar. Arquivo só lê, não chama UpgradeSave. StartReplay
+  recebe cópia do registro; checksum ausente/legado não significa verificado.
+  O pedido social de assistir ligado à pedra mantém sua regra própria.
+- Archive é irmão do painel da Torre: o rebuild de idioma não pode destruí-lo.
+  Layer compartilhada em seletor, confirmação, briefing e ritual. Shield não
+  pausa a simulação; apenas bloqueia os comandos/câmera atrás do modal.
+- Formação direta extrai o corpo do comando cíclico existente. Mesmos efeitos,
+  período de lock, registro de replay e decisão social; nenhum novo bônus.
+- Contagem visual usa relógio injetado/high-water em leitura. Descartado usar
+  Now/Rotation mutantes no widget ou rodar Tick/Accrue para atualizar a legenda.
+- Recibo existente recebe diferenças físicas/mentais/combinações nas operações
+  novas. Campos antigos continuam ausentes, sem reconstruir história fictícia.
+  Resultado compacto/detalhado é preferência; não modifica liquidar/acknowledge.
+- Envelope46 mantido: dados de apresentação opcionais e recibos aditivos.
+  Descartado resetar saves ou elevar formato sem necessidade. Teste real em
+  disco e replays continua pendente, não aprovado apenas por fonte.
+- Não adicionar “repetir atividade” com plano incompleto do recibo, nem atalhos
+  de recuperação de morto/equipamento; retorno ao fluxo existente é explícito.
+- EN novo é tradução por máquina, revisão humana pendente. Sem pacotes novos
+  nem edição nos caminhos de propriedade de gráficos.
+- Validação parcial escolhida pelo dono aos82–83% de commit; não lançar Unity,
+  elevar guarda80%, fechar programas ou declarar build/capturas/suíte aprovados.
+
+## 2026-10-09 — REMAKE08 / refinamento0.99.1 fora do combate
+
+- Decisão: aplicar a reorganização da Torre, consultas, equipes de entrada,
+  rotas fora da arena, atividades, planner, arquivo e recibos. Excluir a tela
+  de combate conforme esclarecimento explícito do dono. Alternativa descartada:
+  aproveitar a revisão para redesenhar novamente HUD, arena, deploy e ritual.
+- Cartões possuem informação própria e layout responsivo; dez células, sem
+  geração antecipada dos100 andares. Coleção prioritária; consulta lateral
+  recolhível e alternância de consulta/lista em largura reduzida.
+- Dossiê: segmentar somente as linhas/separadores já emitidos pela consulta
+  oficial numa cópia. Não criar outra fórmula de conhecimento nem interpretar
+  esse texto como prova de descoberta. Alternativa descartada: exibir todas as
+  propriedades da definição persistida, incluindo segredos ainda desconhecidos.
+- Retratos somente LoadCurrent: sem captura em seleção/consulta. Se indisponível,
+  inicial do nome identificada como fallback de UI; não recuperar modelo antigo.
+- Atividades abrem a página correspondente. Semanal recebe página própria no
+  planner existente, sem alterar rotação, custos ou regras de entrada.
+- Planner preserva página/equipe/orçamento/scroll na mesma sessão/save. Duração,
+  foco, material e orçamento atualizam rótulos; dados estruturais invalidam só
+  a página. Alternativa descartada: resetar sempre para diária ou reconstruir
+  toda a interface a cada clique. O cache/signaturas ainda exige profiling.
+- Arquivo abre diretamente. Seleção por replayId; ausência/exclusão fecha só a
+  consulta, não troca silenciosamente o selecionado. Assistir continua leitura
+  da gravação; excluir segue regra/confirmação existentes, sem rechecksum.
+- Recompensas e mudanças de participantes usam recibos/relatórios oficiais,
+  sem recalcular nem creditar. Perdas permanecem visíveis no modo compacto.
+- Preferências0.99.0 explícitas preservadas. Ausência/restauração passa a cartões;
+  alteração deliberada somente do default visual no testeV099, não dos golden
+  masters. Não ampliar formato46 por uma preferência opcional de apresentação.
+- Guarda: preflight bloqueado a81% de commit; continuar parcialmente conforme
+  escolha humana anterior. Não iniciar compiler/Unity nem certificar capturas,
+  suíte, build, métricas ou aparelhos. Sem novos pacotes ou assets de terceiros.
+
+## 2026-10-09 — REMAKE10 / ficha compartilhada 0.101.0
+
+- Decisão: conservar `HeroPreviewPanel.Show/ShowReadOnly/ShowFromSummon`
+  como adaptadores e criar a apresentação em partials próprias. Alternativa
+  descartada: fichas diferentes para inventário, síntese e resultado, com
+  permissões concorrentes. Referências serializadas antigas permanecem
+  disponíveis; a hierarquia antiga fica inativa, não é deletada da cena.
+- Consultas oficiais recebem um herói delimitado por cópia JSON. Usar
+  apenas o fallback numérico necessário; não chamar `UpgradeHero` na
+  apresentação, pois pode gerar biografia/revelar dados legados. Alternativa
+  descartada: tratar todas as rotinas Ensure/Preview como consultas puras.
+- Totais oficiais e referência sem penalidade mental; sem decomposição
+  inventada. `Maximum*` não significa teto de crescimento. Bônus condicionais
+  continuam no efeito/contexto, não são somados novamente pela UI.
+- PC usa identidade compacta, navegação e corpo; toque usa seletor direto
+  de seções. Alternativa descartada: sete abas comprimidas horizontalmente
+  ou manter uma enorme coluna de botões em celular.
+- Retrato somente `LoadCurrent`, com ausência explícita. Modelo atual3D
+  sob demanda, uma câmera/RT, liberado ao fechar. Não recapturar por abrir,
+  equipar, mudar seção ou preferências. Sem editar arte protegida.
+- Feitos/títulos passivos permanentes apresentados pela regra vigente;
+  não reintroduzir slots/equipar títulos obsoletos.
+- Preferências em PlayerPrefs, chave própria versão1 e chave isolada para
+  validação. Formato de campanha46 mantido; preferências não alteram RNG,
+  identidade, equipes ou confirmação. Alternativa descartada: subir o
+  envelope de save por apresentação.
+- Fechar retorna à origem; detalhes fecham primeiro a própria camada.
+  Navegação para Equipes/Preparar é explícita e usa o controlador existente;
+  não chama SwitchTeam para desenhar outra equipe. Mortos e cópias
+  desconectadas permanecem somente leitura, sem novo acesso ao Salão.
+- Runner prepara retratos da fixture antes de medir pureza e usa relógio
+  oficial de validação para excluir atualizações de serviços ao fundo.
+  Não desativar guardas, elevar memória ou alterar relógio da campanha.
+- 2026-10-09 — Baseline V101 inicializa `DungeonActivityRules.Now` no relógio
+  fixo antes da igualdade integral do save. Snapshots reproduziram somente
+  a primeira atualização de `clockHighWaterTicks` pelo runner global, sem
+  mudança de heróis/saldo/RNG. Isolar também o inventário ao fundo na fixture,
+  mantendo a UI da ficha e suas verificações de camada/retorno. Alternativas
+  descartadas: ignorar o campo na comparação ou mudar/parar o serviço do jogo.
+
+## 2026-10-09 — Ficha0.101.1 / composição
+
+- Reunir identidade e comandos numa coluna, com seções horizontais leves no
+  PC; toque/área estreita continua com seleção direta. Alternativa descartada:
+  conservar três colunas e simplesmente reduzir fontes/bordas.
+- Grid responsivo por callbacks de LayoutGroup, sem scanners ou câmeras.
+  Saúde/EXP possuem denominadores oficiais; condição mental não recebe
+  escalas/limiares artificiais. Ícones de família existentes são reutilizados,
+  não apresentados como arte exata de cada variante.
+- Preservar chave de preferências e envelope46. Nenhuma migração destrutiva.
+- Capturas0.101.0 preservadas como antes; rodadas novas usam0.101.1. Os testes
+  continuam verificando ausência de preview automático, mesmo quando uma
+  captura específica testa o preview explicitamente aberto.
+
+## 2026-10-10 — Ficha0.101.1 / validação final
+
+- Reutilizar os seis rótulos localizados de estado mental existentes, sem
+  chamar regras de síntese nem atualizar a condição do herói. Alternativa
+  descartada: duplicar traduções ou mostrar o enum técnico na ficha.
+- Favorito direto continua acionando o comando oficial por ID; entradas
+  somente leitura permanecem bloqueadas. Consultas não aplicam comandos.
+- Preservar o primeiro build candidato em pasta própria; o build final
+  Windows0.101.1 teve0 erros/0 avisos. Save pessoal manteve seu SHA256.
+- Suíte histórica:134 métodos,122 PASS/12 FAIL, antes do ajuste final dos
+  rótulos. Após esse ajuste foram repetidos domínio, headless, gráfico,
+  economia, build e compilação C# específicos; não afirmar certificação
+  integral nem repetir toda a suíte como condição silenciosa de entrega.
+- Baseline visual anterior foi preservado, mas as fixtures de equipamentos
+  diferem; a comparação comprova organização, não ganho de performance.
+
+## 2026-10-10 — REMAKE11 / HUD0.102.0
+
+- Manter o controlador oficial e o passo0.05. Alternativa descartada: enviar ordens escrevendo run.order ou alterar a cadência da simulação.
+- Oito ordens no PC; quatro atalhos de toque e paleta completa não modal. Bloqueios conservam posição e explicam o motivo ao tocar. Não usar TowerChoicePopup no caminho rápido.
+- Consulta longa conserva bloqueio modal existente, sem pausa automática. A mensagem de Mais e as instruções recomendam pausa voluntária; a consulta direta do elenco não é um painel rápido não modal. Registrar essa limitação, sem afirmar que todas as consultas permitem comandar simultaneamente. Opções/câmera/ajuda existentes ficam em Mais.
+- Reenvio deliberado da ordem atual permanece válido: não deduplicar por enum, frame ou cooldown. Um Button tem um listener de comando e cada gesto intencional gera uma chamada.
+- Preferências de apresentação em PlayerPrefs com chaves independentes PC/toque e namespace de validação; não salvar ordens como preferências.
+- Preservar salvamento síncrono. Medição agregada do callback com store isolado não permite atribuir todo o custo ao disco. Não otimizar/adiar save sem estudo específico.
+- Preservar fontes dirty anteriores, protegidos de gráficos e save pessoal; branch feat/remake11-combat-hud. Capturas anteriores guardadas antes da alteração.
+- Bot FTUE migra de Formation/TowerChoicePopup para Formations/FormationPalette quando o HUD novo existe. Mantém raycast e efeito oficial; não alterar geração para eliminar a falha histórica do andar2.
+- Build exige hash fresco de fontes/conteúdo. Renovar V056 pelo runner guardado, sem dispensar o gate ou alterar goldens. Após renovação: build0 erros/0 avisos; consolidação125 PASS/12 FAIL. Não chamar a suíte de aprovada.
+
+## 2026-10-10 — Refinamento REMAKE11 / 0.102.1
+
+- Recolher comandos incompatíveis no encerramento, mas preservar o botão e a liquidação oficial de ReturnToNexus. Alternativa descartada: interpretar lastEvent acumulado como relatório ou creditar recompensas na apresentação.
+- Consulta inicial de participante não modal, somente leitura, com escolha explícita de detalhes modais. Nenhuma troca automática de líder, controle ou câmera; nenhuma pausa automática.
+- Desenhar pictogramas originais em MaskableGraphic com CanvasRenderer fora dos caminhos protegidos. Manter rótulos, posições estáveis, bloqueios e reenvios deliberados oficiais.
+- Relatório usa o recibo estruturado existente, distingue desenvolvimento de condições/perdas e informa “ficha atual”. Não criar snapshot novo de EXP/atributos nem reapresentar componentes de habilidades por análise de texto.
+- Preservar retrato persistente e mostrar inicial quando indisponível. Não recapturar para produzir evidência visual; não modificar pipeline gráfico.
+- O teste de foco deve operar no estado ativo. Ao término de uma fixture durante a sequência, verificar controles ocultos antes de restaurar explicitamente uma fixture ativa para a consulta/foco. Nenhuma alteração da simulação para impedir vitória.
+- Suíte guardada em série com backup de relatórios anteriores. Nenhuma nova carga após interrupção de segurança sob as mesmas condições; não encerrar aplicativos do usuário.
+- Backup de evidências passa de Temp para Docs/<versão>/ReportBackups, com conferência de hash antes de executar. O dono confirmou ter apagado o backup antigo para liberar espaço. Alternativa descartada: reconstruir relatórios históricos a partir dos resultados novos e apresentar isso como restauração. Rodada complementar restaura somente o estado disponível após a perda; falta de backup não pode impedir emissão do relatório final com a limitação explícita.
+
+## 2026-10-12 — Armas compartilhadas por família / 0.104.1
+
+- O dono pediu ampliar os seis modelos aos tipos de suas famílias oficiais,
+  adaptando escala e empunhadura. Isso substitui a restrição aos seis tipos
+  exatos de 0.104.0. Alternativa descartada: obrigar adquirir novamente ou
+  alterar tipos/IDs de equipamentos antigos no save.
+- Usar EquipmentTaxonomyRules.Family, não o representante visual: firearms
+  e thrown não são autorizados só porque possuem representante semelhante.
+  Manter as seis entradas nativas e compartilhar seus meshes/PBR/LODs.
+- Escala longitudinal por variante, pivô físico conservado e frame de IK
+  existente intacto. Nada de editar os arquivos protegidos de gráficos,
+  reexportar Blender, aumentar alcance ou alterar animações/regras.
+- Modelos próprios de grimório, mangual, maça e variantes ficam para depois;
+  registrar representantes provisórios honestamente, sem prometer arte individual.
+- Validação reduzida autorizada por orçamento de disco: domínio e PlayMode
+  específicos, poucas capturas, sem suíte completa nem novo player build.
+  Guardas mantidas; Unity fechado pelo usuário, saves isolados e baseline
+  atual de hashes antes dos edits. Evidências novas em Docs/0.104.1.
+- Capturas pela integração nativa existente do projeto Unity2022: não há
+  adapter game-dev configurado, e a API live Unity CLI exige versão incompatível.
+  Não instalar outro pipeline/pacote para esta alteração pequena.
+
+## 2026-10-12 — Iluminação/renderização0.105.0
+
+- Corrigir o URP14 já ativo; não realizar outra migração nem instalar pacotes.
+  Subassets de Volume e recursos de postprocess gravados pelo Editor API.
+- Rig de luz por câmera com restauração de sol/ambient/globals/shadowDistance.
+  Alternativa descartada: deixar Volumes globais ativos de mundos ocultos.
+- HDR/MSAA limitado pelo tier, suporte da GPU e orçamento de viewport; somente
+  um downscale. Não mudar câmera lógica, navegação, simulação ou passo de replay.
+- Preview transparente permanece sem UberPost (alpha1 na versão instalada).
+  Não editar shader protegido nem recapturar retratos persistentes.
+- Reflexão analítica32² e SSAO High moderado, sem câmera de captura por widget
+  ou promessa de GI físico. Materiais nativos ajustados por clone runtime.
+- Preservar propriedade gráfica e pacotes canônicos; pedidos autorais em
+  Docs/Requests/render-lighting-v105.md. Não chamar arte provisória de final.
+- O dono autorizou ultrapassar a reserva10GiB de disco; runner registra limite
+  excepcional4GiB. RAM/commit/private-memory não relaxados. Nenhum app do dono fechado.
+- Reduzir armazenamento por NTFS lossless em Docs e LZ4HC no novo player.
+  Nenhuma exclusão/limpeza de caches, builds, saves, históricos ou ZIPs.
+- Suíte com backup de relatórios existentes e falhas funcionais registradas.
+  Falha não vira PASS por ser antiga. Fontes/runtime finais devem ser verificadas
+  pelos jobs finais antes de certificar build ou preservação.
+- Retake interrompido pela guarda de disco4GiB, sem repetir naquela condição.
+  Logs antigos comprimidos (+~110MiB); reserva excepcional2GiB para concluir
+  somente jobs restantes, dentro da autorização do dono para reduzir a reserva10GiB.
+  Memória continua4096MiB livre/80% commit/5120MiB privados. Interrupção preservada.
+- Readback HDR→sRGB centralizado para novos retratos e capturas. Não incrementar
+  HeroPortraitRevision, recapturar a coleção ou sobrescrever PNGs pessoais.
+- Shader anchors em Resources asseguram inclusão no player; criação idempotente
+  pelo Editor API. Não confiar apenas em Shader.Find durante testes Editor.
+
+## 12/10/2026 — criaturas Meshy0.106.0
+
+- Quatro ZIPs fornecidos pelo dono, processamento local e admissão dos seis
+  pacotes explicitamente autorizados, assim como Unity/GPU em campanha isolada.
+  AssetSources/Meshy-v0.106.0 preserva originais; Vendor/MeshyCreaturesV106 é a
+  fronteira canônica; derivados nativos em Resources/CreaturesMeshyV106.
+- Sem novas espécies/regras: Ogre pela variante oficial; Goblin pela família;
+  Werewolf somente PackAlpha dos Wolves, pois é bípede. Lobos comuns mantêm
+  quadrúpede. Insetos somente por nome de espécie oficial existente; não há
+  subtype ID no domínio. Nomes desconhecidos/vespas conservam fallback.
+- Horse nos participantes já montados, inclusive caminho legado, sem aumentar
+  velocidade/alcance ou introduzir montarias. Nenhum collider/NavMesh novo.
+- Fonte tem rig Bone_### e pose única, NÃO clips. Preservar skeleton/UV, gerar
+  LODs com skin e usar poses genéricas provisórias pelo relógio de apresentação
+  existente. Clips completos/retarget/revisão autoral são dívida gráfica, não
+  benefício mecânico. Não editar propriedade do agente de gráficos.
+- Categoria do catálogo `creature` para Horse; `mount` não é categoria suportada.
+  Não confundir a classificação do pacote com gameplay. Sem chamada paga.
+- Reserva padrão10GiB e guardas de memória mantidas; nenhum app do dono fechado.
+  Registrar falhas e arte provisória. Não reaproveitar aprovação0.105.0.
+- Refinamento final: a captura revelou arma no antebraço do Ogre. Usar superfície
+  ponderada da palma e dedos (Bone_017/Bone_024), não ancestral da cadeia. A fonte
+  tem mão aberta, portanto encaixe corrigido não certifica pose de pegada final.
+  Subset4/4 e build repetidos; primeiro candidato preservado por mudança de nome
+  dentro de Builds. A suíte151 anterior ao ajuste permanece registrada como tal.
+
+## 13/10/2026 — v0.108.0: peças modulares externas
+
+- Exceção de propriedade explicitamente confirmada pelo dono para somente
+  ModularCharacterView, ModularCharacterDefinition e CharacterVisualProfile.
+  Helpers, protótipos e ferramentas novos ficam fora dos demais caminhos protegidos.
+- Sequência respeitada: cabelo rígido → revisão real de capturas/vídeo e checklist
+  → attach skinned. Hair 59 domínio/627 PlayMode passou antes de iniciar attach.
+- Array hairPrefabs esparso usa índices globais, não índices relativos às novidades.
+  0–9 continuam nulos e embutidos; 10 é protótipo explícito. Não ampliar sorteio
+  padrão: alternativa descartada por mudar a aparência de heróis/seeds existentes.
+- Socket usa Head e espaço bind de Model, reutiliza criação/material das armas;
+  nenhum follow por Update, RNG ou relógio privado. LOD compartilhado.
+- Roupa/rosto externo usa os ossos reais do Model. Clonar só renderers, nunca
+  esqueleto/Animator da referência. Validar nomes, rootBone, matriz local e bind
+  poses guardadas ANTES da primeira animação. Não aceitar nomes iguais com
+  rest pose diferente nem calcular bind usando ossos já animados.
+- Top externo suspenso sob armadura que já exige TopLining; bottom/boots externos
+  suspensos sob armadura média/pesada que já força variantes0. Reaparecem ao
+  retirar a armadura. Alternativa de sobrepor roupas arbitrárias descartada por
+  romper o encaixe de armaduras vigente; isso não altera equipamento/gameplay.
+- Exemplo é camisa Top0 em prefab separado para cada gênero, pesos originais
+  preservados. Não é transferência automática de pesos Meshy nem arte final.
+  Importar peças novas ainda requer trabalho manual do artista no rig correto.
+- SetHairStyle/TryAttachSkinnedPiece são escolhas visuais locais da instância,
+  não comandos sobre save. Sem editor de aparência/gameplay novo neste escopo.
+- Evidências usam capturas reais Unity e MP4 de amostras; não certificam hardware
+  móvel ou FPS. Interseções preexistentes de roupas observadas e registradas,
+  sem prometer corrigi-las pela infraestrutura de attach.
+- Revisão final identificou Rust retido na paleta compartilhada da arma.
+  Peças corporais externas recebem snapshot com Rust0, restaurando depois o
+  valor da arma. Sem tocar conservação/regras. O teste novo verifica cabelo,
+  três skins e arma enferrujada; a suíte repetirá os testes V108 com essa revisão.
+- Encerramento: rodada final2.169asserts específicos PASS, buildWindows0/0 e
+  smokePASS. Suíte157/157 mais subset3/3, consolidada158métodos143PASS/15FAIL.
+  Gate de economia inicialmente recusou SourceHash anterior à paleta; reexecutar
+  teste real, sem relaxar gate. Candidato rejeitado renomeado/preservado, sem
+  excluir. Goldens intactos.906arquivos/2saves preservados,4mudanças autorizadas.
+  Regressão geral e dispositivos seguem parciais; riscos em Docs/0.108.0.
+
+## 14/10/2026 — rosto rígido e pipeline de roupa v0.109.0
+
+- Exceção confirmada para os três scripts de Visuals e Tools/Blender/transfer_weights.py;
+  demais FBXs/shaders/ferramentas protegidos preservados. Branch própria, save46.
+- Continuação: fechamento de aplicativos pelo dono permitiu retomada segura.
+  Exportação com unidades passou, mas revisão das capturas revelou paleta incorreta.
+  Auditoria dos valores e da API instalada mostrou importação FBX SRGB por padrão.
+  Categoria do shader é dado numérico: importar/exportar LINEAR explicitamente,
+  não usar Color.linear como correção cega. Tentativa negativa nativa preservada;
+  nova saída Output-PaletteFix autorizada separadamente e admitida com IDs2/4/6/8.
+  Derivados rejeitados movidos recuperavelmente para Assets/Editor/V109Rejected,
+  fora de Resources/player. Nenhuma edição de shader, FBX mestre ou tolerância.
+- Suíte interrompida no método55 em81%de commit; Unity privado998MiB.
+  Diagnóstico somente leitura identificou backend Java do Oracle SQL Developer
+  do VS Code com4624MiB privados. Nenhum programa do dono foi encerrado.
+  Dono fechou VS Code; preflight caiu para56%/14926MiB disponíveis.
+  Retomar com o mesmo backup verificado e resultados aprovados, sem relaxar
+  guardas, excluir evidências ou substituir reprovações históricas por aprovação.
+- Segunda interrupção no método125:81%de commit/3280MiB privados do Unity.
+  Dono observou RAM física em40%; conferência separou os indicadores:
+  físico41,6%, comprometido62% (18,6/29,61GiB), antes~70%sem Unity.
+  Java anterior deixou de estar ativo; condição externa mudou verificavelmente.
+  Retomar sob os MESMOS80%/4GiB/5GiB, não confundir RAM física com commit,
+  nem aumentar guarda com base na observação do Gerenciador de Tarefas.
+- Auditar pesos antes de escolher socket: todas as faces humanas têm apenas Head
+  e nenhum blend shape. Rosto rígido copia esse comportamento; não implementar
+  skinning facial desnecessário nem prometer suporte a futura animação facial.
+- Arrays globais/esparsos, não índices relativos à novidade. Face6/7 técnicos;
+  Top/Bottom/Boots originais não são reordenados nem sorteados novamente. Create e
+  Signature permanecem byte a byte iguais até Describe, preservando aparência antiga.
+- Attach/detach explícito tem prioridade sobre o catálogo até escolha visual explícita;
+  rejeição de um attach mantém a peça anterior, entrada inválida de catálogo usa fallback.
+- Script original não confiável sem execução: escolher superfícies por nome e um único
+  rig, usar Data Transfer modifier com fonte explícita, limitar/normalizar e rejeitar
+  vértices sem pesos. Não usar primeira mesh ou inverter fonte/destino por seleção.
+- Prova usa camisa autoral realmente exportada sem pesos/rig, não o top preweighted
+  do P50 como falso teste de transferência. A origem técnica não certifica roupa Meshy.
+- Primeira transferência numérica passou, mas Unity recusou Root/escala100. Auditar
+  matrizes, corrigir exportação para FBX_SCALE_UNITS do pipeline original; jamais
+  afrouxar bind pose. Tentativa anterior preservada, nova saída solicitada separadamente.
+- Normais de rosto precisaram conversão ao espaço Model; teste geométrico corrigido
+  para matriz skinning direta, sem contagem dupla de escala BakeMesh. Logs negativos
+  mantidos. Rosto final43/1.227 PASS; prova visual real frente/lado e vídeo21s.
+- Transferência geométrica reduz pintura de pesos em peças alinhadas, mas não resolve
+  modelagem/encaixe, superfícies ausentes, saias soltas, PBR ou morphs de porte. Documentar
+  limites e teste por peça, em vez de prometer remoção universal de julgamento artístico.
+
+### Encerramento parcial de validação em 14/10/2026
+
+- Build Windows 0.109.0 passou: zero erros/avisos. Golden, domínio principal
+  (505) e economia (57.551) passaram; não herdar o smoke do executável anterior.
+- Após a retomada autorizada, HUD toque V102 foi interrompido em 81% comprometido.
+  Não repetir essa carga. Subset distinto de ambiente/armas passou parcialmente;
+  V106 criaturas também chegou a 81%. Subset menor de módulos confirmou domínio
+  P50 59/344; PlayMode de cabelo chegou a 81% com apenas 2.327 MiB privados.
+  A margem externa diminuiu, sem encerrar aplicativos do dono ou aumentar guardas.
+  Após essa última interrupção, não lançar outro Unity/Blender/player.
+- Entregar funcionalidade e evidência específica, com regressão geral explicitamente
+  parcial: 155/163 registrados, 137 PASS/15 falhas/três interrupções. Oito retestes
+  não alcançados; cinco V109 já têm evidências específicas, não retestes inventados.
+  Rosto PlayMode foi medido antes da integração final dos catálogos de roupa;
+  não tratá-lo como reteste posterior. Smoke atual permanece pendente.
+- Não executar ValidateVisualSlice.ps1 diretamente: runner legado sem guardas,
+  espera longa e retries não são compatíveis com a política atual. A série
+  registrada usou o runner protegido; métodos legados fora dela não certificados.
+- Comparar assinatura real, não apenas nome do método: 13 falhas têm equivalência
+  com v0.108.0, duas não. V103 headless escreve no próprio result.txt; correlacionar
+  a saída única ao intervalo UTC do host. Não declarar Wall ou proteção de evidência
+  resolvidos apenas porque o build passou, nem alterar gameplay para passar checks.
+- Preservação final: 902 arquivos iguais/quatro diferenças autorizadas/zero
+  inesperadas em 906, dois saves pessoais iguais. Relatórios existentes restaurados;
+  dados que o dono excluiu antes não recuperados. Índice e limites em Docs/0.109.0.
+
+## 14/10/2026 — produção de armas/pilar Meshy v0.110.0
+
+- Branch feat/meshy-equipment-ruins-v110. Produção local autorizada com ZIP e
+  destinos exatos; admissão e Unity permanecem decisões separadas. Não transportar
+  permissões da v0.109.0 nem editar suas fontes/artifacts de validação.
+- Oito FBXs importados: quatro sem UV, quatro com UV/PBR2K. Selecionar os
+  texturizados após inspeção CPU, não confiar no nome comercial do arquivo.
+- Preservar LOD0, UVs e fontes. Escala uniforme, pivô físico e split normals
+  transformados explicitamente; três LODs e tangentes nos GLBs verificados.
+- Novas armas têm prioridade por tipo exato; outros tipos continuam em seus
+  representantes anteriores. Não mapear mosquete para pistola nem substituir
+  todos os tipos de espada, pois foram fornecidos modelos próprios de dois tipos.
+- Pilar substitui apresentação compatível de Ruínas, não suas plataformas,
+  blockers lógicos ou mecânicas. Não criar props que entrem no gameplay.
+- Host inicialmente em 80%; antes do Blender mudou para 64% comprovados.
+  Guardas não elevadas; nenhum aplicativo encerrado pelo agente. Produção passou;
+  planos canônicos sem bloqueios. Admissão e Unity confirmados separadamente.
+- A primeira importação Unity foi interrompida pela guarda de 80% (81% host),
+  antes do método nativo. Após fechamento de aplicativos pelo dono, host 64%
+  comprovado e mesma guarda: nova importação passou. Nenhuma repetição nas mesmas
+  condições, aplicativo do dono encerrado pelo agente ou aumento de limite.
+- Adaptador exato reaproveita MeshyWeaponSet.Model/Socket; não amplia o enum dos
+  oito biomas nem modifica seus pacotes. Mosquete reutiliza a animação Crossbow
+  já mapeada oficialmente para Firearm; uma recarga própria permanece fora deste
+  fornecimento estático, sem inventar clips ou alterar a regra de combate.
+- A primeira captura do mosquete apontava o cano para cima: a geometria +Z
+  recebia a correção -90X do Equipped legado. Compensação +90X apenas nos nós
+  MeshyLOD do mosquete, mantendo o socket/IK e todos os outros tipos intactos.
+  Teste acrescentado de cano alinhado ao Model.forward na pose Crossbow.
+- O dono excluiu Docs antigos para liberar disco. O registro histórico0.93 foi
+  lido de um backup0.109 ainda existente (hash183AC4860F9E0A1D3C559EF7276FFA2B7462A446A420293DD6E82CD3E9301281,
+  igual à cópia0.108), sem recriar os Docs excluídos nem herdar resultados antigos.
+  Runner aceita caminho explícito de registro e grava a proveniência no relatório.
+- A rodada completa encontrou inputs de teste apagados junto aos Docs antigos:
+  golden0.45.4, golden permanente de feitos0.64, balance/dungeons0.71 e
+  buildings/balance0.81. Recuperados somente esses seis JSONs (39.892bytes),
+  com igualdade de SHA nas duas cópias de backup0.108/0.109 antes de copiar.
+  Não gerar novas baselines, descartar as tentativas FAIL ou restaurar capturas
+  antigas. Métodos afetados serão retestados separadamente; ausência de arquivo
+  de saída em V078 se resolveu quando o audit posterior criou a pasta.
+- Após a comparação econômica atingir57.548 asserções, faltavam também seus dois
+  TXT goldens. Recuperados128bytes com hashes iguais nos mesmos backups;
+  total oito inputs/40.020bytes. Reteste PASS57.551/hashE31DAD95...BCE1, nenhuma
+  gravação de golden. Primeiro build bloqueado corretamente pelo gate, preservado.
+- Série geral interrompida no V093 gráfico(81%). Subset headless menor passou
+  dez métodos; carga original não repetida. Build posterior, distinto e autorizado,
+  interrompido em82%; nenhum novo Unity/Blender/player depois disso. Entregar
+  assets validados no Editor e status parcial, não prometer projeto impecável.
+
+## 2026-10-14 — REMAKE 12 / v0.111.0
+
+- Ficha centralizada atrás das APIs existentes, em cinco seções lazy/retidas.
+  Não substituir inventário, herói, preparação ou cerimônia. Seletor de preparo
+  recebe somente acesso à ficha com herói/posição e preserva a camada original.
+- Condição e bônus consultados em item destacado; uma instância desconectada
+  nunca autoriza comandos. Rank/modificador não se confundem com melhoria ou
+  estrelas legadas. Descrição histórica não comprova efeito mecânico.
+- Revisões usam comandos oficiais em cópia isolada, pois não existia consulta
+  completa de custo/resultado. Alternativa descartada: duplicar fórmulas ou
+  executar/voltar no save real. JsonUtility expande missão inline null; ausência
+  explicitamente preservada na cópia. Comandos vivos revalidam ID/permissão/estado.
+- Cada revisão recebe geração própria. Callbacks antigos não confirmam uma
+  revisão nova, sem cooldown artificial para ações legítimas seguintes.
+- Preferências locais PlayerPrefs separadas da campanha. Nenhum RNG de gameplay,
+  mudança de save46, nova mecânica, pacote externo ou arte protegida neste remake.
+- Preview3D explícito pelo serviço existente; reatribuição de useMipMap após
+  criação removida no PreviewRenderer porque causava erro URP reproduzido pelo
+  teste. Sem modificar shaders/materiais/rigs. Ilustrações continuam identificadas.
+- Medição honesta: abertura candidata mais cara no ensaio isolado; GC do runtime
+  falhou na sonda e é indisponível, não zero. Reutilização evita reconstrução
+  quando o mesmo item/contexto é reaberto, sem prometer ganho universal.
+- Registro histórico lido do backup0.109 preservado, sem recriar Docs apagados
+  pelo dono. Runner registra origem/hash, preserva relatórios e interrompe nas
+  mesmas guardas. Falhas anteriores não são transformadas em aprovação.
+- A guarda de disco de10GiB era conferida só antes de iniciar Unity; passou a
+  ser amostrada também durante cada carga, junto de RAM/commit/private. Isso
+  reforça a reserva, sem relaxar limites nem encerrar aplicativos do dono.
+
+## 2026-10-15 — Retomada do REMAKE12 e preservação do acervo presente
+
+- Após liberação real pelo dono, validar o candidato corrente por capturas,
+  integração, golden/economia frescos, build e smoke isolado. Não repetir cargas
+  interrompidas sob as mesmas condições nem aumentar guardas.
+- O dono excluiu Docs antigos entre rodadas. Ao reutilizar backup de relatórios,
+  considerar somente arquivos existentes no início da nova rodada; reaproveitar
+  cópias idênticas e salvar diferenças num backup complementar único. Alternativa
+  descartada: enumerar o arquivo antigo inteiro e ressuscitar pastas apagadas,
+  que também causou falha de finally na primeira retomada. Essa tentativa segue
+  registrada sem certificação retroativa.
+- Recuperar apenas inputs originais mínimos por SHA256 para testes que possuem
+  caminhos fixos. Golden de combate lido diretamente no backup, sem restaurar a
+  pasta inteira. Não recalcular expectativas para fazer testes passarem.
+- V1031 continua FAIL por Rocks.fbx.meta; Wall e outros fluxos gerais não são
+  corrigidos na UI para mascarar falhas. Pedido separado em
+  Requests/remake12-environment-regressions.md, sem edição de arte protegida.
+- Consolidação154 PASS/15 FAIL preserva a série inicial e os retestes por método;
+  não equivale a repetir os169 métodos após cada ajuste de apresentação.
+
+## 2026-10-15 — Refinamento REMAKE12 / v0.111.1
+
+- Preservar os serviços e a ficha compartilhada0.111.0, aprimorando composição e decisão: superfície de leitura opaca, identidade rank/melhoria separada, comparação com identidades paralelas e revisão com confirmação fora da rolagem. Alternativa descartada: outra ficha/roteador e duplicação das regras.
+- O layout estreito/toque usa faixa de identidade acima do conteúdo, não uma miniatura da coluna desktop. Ajuda e explicações completas continuam acessíveis por botão; condição crítica e permissão não ficam ocultáveis.
+- Revisão indica perda quando os próprios bônus oficiais projetados diminuem. Isso é informação, não avaliação universal de equipamento melhor/pior nem mudança da regra de ascensão.
+- Estoque de catalisador é resolvido pelo mesmo ID consumido no comando oficial em cópia. Não criar uma segunda fórmula de custo. Saldo extra não força nova revisão quando custo/resultado continuam iguais; condição/resultado modificados continuam exigindo revalidação.
+- Guardas originais mantidas. Após o dono liberar memória:58% comprometida; compiler Bee ausente no cache inicial, portanto compilação nativa regenerou o cache, sem inventar responsefiles nem apagar Library.
+- Skills UI/uGUI orientam hierarquia/clipping/ciclo das camadas; UI nativa existente preservada sem migração global de fontes. Unity2022 sem Pipeline usa o runner isolado existente; nenhum pacote/CLI novo instalado.
+- Na rodada0.111.1, V052/V053 também dependem do caminho fixo Docs/0.45.4/golden-baseline.json. Restaurado somente esse input original de798bytes a partir do backup0.109 e SHA25627BF797A31A987089DB2EF2975A75E809BCE7C6D2978CB12963DB337C2CECF11, igual ao usado pelo golden já aprovado. Não recriar capturas/relatórios antigos nem recalcular expectativas. As falhas por arquivo ausente são preservadas para reteste.
+- V064 falhou ao gravar a sonda antes de criar sua pasta apagada. Recuperado somente permanent-feats-golden-final.json original (1260bytes) do mesmo backup imutável; isso cria a pasta necessária e conserva a expectativa antiga, não a recalcula. Relatórios dessa pasta serão novos. Falha inicial preservada para reteste.
+
+## 2026-10-15 — Goblin / protótipo de animação v0.112.0
+
+- Produzir somente goblin em workspace externo AnimationPrototypes, com scripts em Tools/AnimationPrototypes, preservando os caminhos do agente de gráficos. Alternativa descartada: editar rig/renderer/runtime para facilitar o vídeo. Nenhuma integração nesta fase.
+- Autoria local por poses e IK analítico, bake nos 45 ossos existentes; não retarget de heróis nem Humanoid presumido. Sem serviço externo, instalação ou uso de créditos Meshy.
+- Espada do pacote V104 já suportada. Outros golpes/famílias e criaturas permanecem fora do escopo. Locomoção in-place; avanço externo de referência não muda a simulação.
+- Render Workbench texturizado para vídeo sob guardas; Eevee em stills separados. Não representar prévia como validação de URP ou captura Unity. Comparação provisória identificada como reprodução de fórmula.
+- Falhas de contato no piso e defeitos visuais no LOD2 preservados e destacados, sem mudar pesos/geometria ou relaxar testes. Protótipo parcial, não recomendável para integração ainda. Aprovação individual do dono e revisões necessárias antes da fase C.
+- Não rodar suíte completa/build na produção do vídeo, conforme delimitação explícita deste pedido. Sem mudança da versão do save ou executável; 0.112.0 identifica o protótipo.
+
+## 2026-10-15 — Revisão do goblin v0.112.1
+
+- Revisar somente o protótipo após rejeição do braço/queda/olhar pelo dono. Branch própria, workspace externo e scripts fora dos caminhos protegidos. Sem integração nem outra criatura.
+- Orientar mão e antebraço em conjunto, mantendo a relação de repouso entre seus ossos. Descartada a orientação global fixa do punho que criava torção. Calibrar prop na palma, sem mudar mesh/pesos do modelo ou socket do jogo.
+- Rejeitadas internamente novas poses laterais ainda recolhidas; candidato r06 usa queda para a frente com braços/joelhos baixos e correção por regiões, evitando levantar o tronco para compensar um pé/dedo preso abaixo do chão. Tentativas preservadas. Não alegar naturalidade por teste geométrico.
+- Corte usa curva explícita de roll do antebraço para evitar singularidade da projeção de direção. Pescoço/cabeça elevam o olhar, sem mudança de escala/bind pose.
+- Dez testes offline originais passaram no candidato. Três LODs/45ossos e fontes preservados; LOD2 continua artisticamente defeituoso e não recebeu reparo de geometria/pesos. Novo MP4 deve ser aprovado por movimento antes de integrar. Nenhuma build/suíte Unity nesta fase, conforme pedido específico.
+
+## 2026-10-15 — Mão do goblin v0.112.2
+
+- Pedido focal do dono: somente mão. Aplicar oposição do polegar, fechamento e posição do cabo em cópia do candidato0.112.1/r06. Alternativa descartada: reexecutar todo o autor de poses e mudar novamente queda/cabeça/braços.
+- Preservar exatamente todas as curvas fora das rotações das falanges direitas; gate independente confirmou zero diferenças inesperadas. Não mudar pesos, geometria, rig ou socket usado pelo jogo.
+- Entregar prévia ampliada e no corpo inteiro para aprovação; nenhuma integração nem outra criatura. LOD2 continua pendência preexistente, sem reparo fora do escopo.
+
+## 2026-10-16 — Orientação anatômica da pegada / v0.112.3
+
+- A revisão0.112.2 fechava dedos sem corrigir a saída da lâmina pelo extremo oposto ao polegar. Testes anteriores não cobriam esse erro; não são reapresentados como certificação anatômica.
+- Corrigir o protótipo apenas por rotação do antebraço/punho direitos e calibração do prop, sem escala negativa, bind-pose/pesos/malha novos. Alternativa descartada: espelhar a mão ou simplesmente virar a espada para trás mantendo o punho errado. Conservadas articulações e direção visual do golpe;2.652 canais idênticos e48 mudanças permitidas.
+- Novo teste anatômico usa bases de dedos/polegar e eixo real da lâmina em todos os quadros baked; não substitui avaliação visual de contato e naturalidade. Flexão extra dos dedos foi experimentada em cópias e descartada por piorar a deformação. Sem reparo de skinning sem aprovação.
+- Continuar somente Goblin e somente protótipo. Skill Game Asset Production mantém as fontes imutáveis e a separação entre produção e admissão. LOD2 permanece defeituoso; não integrar/avançar criatura, nem rodar Unity/build/suíte completa na revisão do vídeo.
+
+## 2026-10-16 — Revisão do percurso do polegar / v0.112.4
+
+- Pedido do dono: o polegar passou errado. A orientação radial da espada validada antes não prova que o polegar fecha corretamente. Isolar regiões ponderadas por cor e corrigir somente os3ossos do polegar e a posição do cabo; preservar antebraço/punho e demais canais. Alternativa descartada: curl uniforme mais forte ou espelhar a malha.
+- Adotar orientação dos segmentos com triagem geométrica limitada e inspeção visual, sem RNG da campanha. Primeiro candidato falhou por cruzamentos/piso e foi preservado; segundo ficou limpo somente no LOD0. Candidato r03 passa o mesmo recorte nos três LODs. Não ocultar os resultados anteriores nem reparar pesos/geometria sem apresentar/autorizar a mudança.
+- Detector de superfícies não detecta sozinho posição interna do polegar, nem cobre todo contato. Cruzar projeção distal, triângulos e imagens; aprovação humana continua pendente. Nenhuma integração, outra criatura ou suíte/build Unity nesta revisão de vídeo.
+- Ocultar chão somente no close anatômico em que ele bloqueava a mão, expondo todos os dedos/arma; restaurá-lo nos planos de corpo inteiro. Cancelada apenas a renderização própria identificada que tinha essa obstrução, sem encerrar aplicativo do dono ou relaxar guardas. Tentativa preservada.
+
+## 2026-10-16 — Integração aprovada do goblin / v0.113.0
+
+- O dono aprovou a candidata0.112.4/r03 e autorizou implementar. Somente goblin desmontado com a espada já demonstrada; outras armas/montarias/criaturas conservam o fallback. Não interpretar aprovação como permissão para produzir outro pacote.
+- Extrair clipes nativos em Resources e amostrar o esqueleto V106 existente, sem substituir FBX mestre, pesos, materiais ou LODs. Alternativa descartada: instanciar a cópia completa do protótipo com malhas duplicadas/Animator autônomo.
+- Aproveitar pendingTargetId/windup para antecipação e attackEffect para início da recuperação no ponto de corte aprovado. Ataques sem antecipação observada entram no corte, sem atrasar dano. Colapso responde ao estado hp<=0 já existente, não implementa morte/ressurreição. Pausa usa estritamente o relógio recebido.
+- Passada por distância horizontal real de apresentação, sem root motion, eventos de dano ou RNG. Só a orientação/posição local do socket muda para a pegada aprovada. Restaurar todas as transformações de repouso ao voltar ao provisório.
+- Guardas originais intactas. A primeira retomada excedeu300s durante a invalidação inicial do cache de modelos; preservar logs e aproveitar somente os imports já concluídos numa carga incremental, sem aumentar o limite. A auditoria nova não certifica metadados anteriores ao seu baseline.
+
+## 2026-10-20 — v0.114.0 / armas e Pântano-urbano
+
+- Tipos exatos Crossbow/Mace/Wand/Chakram/Grimoire têm prioridade antes de V110
+  e dos modelos por família; não estender automaticamente à besta de repetição,
+  maça-estrela ou cajados. Alternativa descartada: substituir a família inteira.
+- Grimório é fechado e estático; poste inclui parede/piso no mesmo mesh.
+  Preservar as peças, usar a parede fora das faixas caminháveis; sem prometer
+  páginas animadas, interiores visitáveis, luzes novas ou colisores novos.
+- Pântano recebe árvore e agrupamento aquático; árvore também substitui o
+  visual de obstáculo tipo1 mantendo seu blocker original. Decoração adicional
+  usa posições fixas, sem consumir RNG da campanha ou de geração do cenário.
+- Não há BattlefieldType.City/Interior. Reutilizar BurningVillage/Valemural,
+  sem criar bioma. Camadas de cenário anteriores e recursos do goblin mantidos.
+- Configurar importadores apenas por APIs no builder restrito à nova pasta,
+  sem outro AssetPostprocessor global que invalide caches de modelos antigos.
+- Com autorização explícita do dono em20/10: recuperar somente quatro baselines
+  imutáveis do backup0.113 (3341bytes), conferindo hashes originais, sem sobrescrever
+  destinos, gravar novos golden ou reconstruir Docs/capturas removidos. Alternativa
+  descartada: alterar testes/gates para aceitar entradas ausentes. As primeiras
+  falhas por ausência ficam preservadas e exigem nova execução, não inferência PASS.
+- Autorização adicional separada: recuperar somente dungeons.json (515bytes),
+  também com SHA256 original e sem sobrescrita. A checagem inicial de dependências
+  de economia omitiu essa leitura; registrar o erro, não mascará-lo como regressão.
+  Os cinco arquivos somam3856bytes. Nenhuma outra fonte C#/golden removida foi
+  recuperada por inferência. Nova rodada após redução de commit65%→56%; guardas
+  intactas e revisão apenas das pendências/retestes, preservando a rodada interrompida.
+
+## 2026-10-20 — v0.115.0 / dez armas exatas
+
+- Integrar somente tipos existentes; prioridade V115 antes de V114/V110 e
+  fallback por família. Não ampliar à família toda, mudar regra ou clipe de ataque.
+- Identidade conferida nas dez projeções reais da malha: Crimson Fang=Katana,
+  Azure Katana=Wakizashi, Moonlit=Nodachi, Gilded Valor=Jian, Emerald=Dao,
+  Crescent=Scimitar, Eagle Talon=Falcata; Guardian=Shield, Flintlock=Pistol,
+  Gilded Rapier=Rapier. Nome comercial sozinho não foi usado como prova.
+- Preservar a geometria com dois cabos da nodachi, também presente na concept.
+  Alternativa descartada: apagar o segundo cabo sem aprovação. Escudo encaixa
+  atrás do painel, sem inventar nova alça. Pegadas/animações protegidas exigem
+  pedido de gráficos se o teste revelar acabamento insuficiente.
+- Um pequeno ScriptableObject por tipo, carregado somente quando solicitado,
+  em vez de acrescentar dez modelos/texturas à carga agregada de qualquer arma.
+  Cache compartilhado; nenhum novo Update, câmera, material por instância ou RNG.
+  Os catálogos agregados anteriores não são reformulados neste escopo.
+- Após o corte do HUD em83% (início48%), o dono autorizou explicitamente
+  passar da reserva de espaço e informou memória liberada. Para esta retomada,
+  usar reserva de disco8GiB, não remover totalmente a guarda. Memória permanece
+  80%comprometida/4096MiB disponíveis/5120MiB privados. Alternativas descartadas:
+  elevar limite de memória ou repetir HUD com início47%, equivalente ao corte.
+- Continuar somente os51métodos restantes não equivalentes ao HUD interrompido;
+  HUD PC/toque pendentes de margem distinta. Runtime/conteúdo conferidos pelo
+  hash601A3123DBF20A94A14EA8BCCBCEB378D9812AAC090FE66232C680DA5C01EF7F,
+  idêntico ao gate de economia. Resultados isolados retidos explicitamente,
+  não uma alegação de nova rodada integral verde. Ferramentas/docs apenas.
+- A retomada204026 foi barrada no preflight de disco8GiB, antes de lançarUnity,
+  depois de duplicar relatórios já preservados em backup suplementar. Manter
+  ambos os backups, não apagar dados. Correção opcional AdditionalReportBackups
+  no runner reaproveita somente cópias com hash idêntico e conserva o caminho
+  correto no mapa do finally. Script anterior preservado; sem asserções novas.
+  Reserva6GiB nessa continuação, dentro da autorização do dono para ultrapassar
+  a reserva de disco; limites de memória inalterados. Motivo: concluir sem
+  nova duplicação grande ou exclusão. Alternativa descartada: apagar backups
+  ou tentar repetir a carga HUD com praticamente o mesmo percentual inicial.
+
+## 20/10/2026 — v0.115.1 / face do escudo e direção do fio
+
+- Pedido do dono confirmado nas capturas V115: face posterior do escudo para
+  fora e corte superior em Katana/Wakizashi/Dao/Nodachi/Scimitar. Corrigir só a
+  geometria equipada no adaptador não protegido, com giro longitudinal de180°.
+  Ponta, cabo, socket e clips preservados. Falcata já corta para baixo;
+  Jian/Rapier têm dois fios. Não girar tudo indiscriminadamente.
+- O teste inicial descobriu que o encaixe da mão esquerda é espelhado: usar o
+  giro da direita ali inverte a wakizashi. Corrigir por contexto de mão, sem
+  alterar o rig. Tentativa FAIL77 preservada; reteste gráfico PASS91.
+- O modelo livre da ficha não está em uma empunhadura: conservar sua orientação
+  de inspeção. Fallback de família, mira de pistola, materiais/meshes originais
+  e três LODs mantidos. Sem regras, RNG/save46 ou animação nova.
+- O dono liberou memória:71→48%commit observado. Guardas80%/4096/5120 e disco10GiB
+  mantidos. Executar galeria específica e registro histórico sem GPU; não
+  repetir HUD gráfico cortado com início48% nas mesmas condições. Não confundir
+  o subconjunto headless com a suíte gráfica integral nem herdar PASS anterior.
+
+## 21/10/2026 — v0.115.1 / retomada e encerramento dos testes
+
+- Manter o hash runtime final 27873B9D7295759785E841CE64A734F366572657FE64C4A7E59B354DA980E578.
+  Executar somente os 79 métodos restantes; não repetir toda a rodada nem
+  herdar aprovações da 0.115.0. Fonte final coberta separadamente por domínio,
+  galeria, save anterior, núcleo/golden e economia.
+- O README voltou a aceitar escrita; a continuação não reproduziu IO1224.
+  Um único reteste explícito dos nove casos de IO resultou em oito PASS e uma
+  falha de UI. Só então retestar uma vez o timeout V080: terminou com asserção
+  de missão ativa, não com bloqueio de escrita. Preservar ambas as tentativas.
+  Alternativa descartada: apagar expectativas ou repetir indiscriminadamente.
+- O dono autorizou prosseguir com aproximadamente 12,8 GiB livres. Manter a
+  reserva de 10 GiB, como comunicado; não interpretar como liberação da guarda
+  de memória. Nenhum aplicativo do dono encerrado ou arquivo dele excluído.
+- V1041 gráfico PASS 58. Alta resolução cortada com início 71%/pico 83% de
+  commit; não repetir nas mesmas condições nem iniciar build pesado sem margem.
+  V089 excedeu 1 ms P95 neste host: registrar falha, sem atribuição causal sem baseline.
+- Depois do corte o dono pediu para parar os testes. Atender: nenhuma nova
+  carga após a resposta, 4K/aspectos/restante gráfico/build/smoke pendentes.
+  Auditoria de hashes já em curso terminou com 1.295/1.295 iguais. Somente
+  consolidar documentação/evidências; não declarar toda a suíte verde.
+
+## 21/10/2026 — contrato persistente para os próximos prompts de game-feel
+
+- A pedido do dono, incorporar integralmente o bloco-base em AGENTS.md, com
+  leitura obrigatória para implementações de game-feel. Não criar outro arquivo
+  com uma cópia concorrente do contrato nem iniciar qualquer etapa por este registro.
+- Preservar a proibição de recuperar/recriar Docs históricos excluídos; reportar
+  dependências ausentes sem fabricar expectativas ou aprovações. Evidências
+  novas compactas podem documentar o estado atual, sem substituir baselines antigos.
+- Alteração exclusivamente documental na branch feat/gamefeel-guidelines.
+  Sem mudança de versão executável/save, implementação, Unity, build ou novos
+  testes do jogo. As validações pendentes da 0.115.1 continuam pendentes.
+
+## 21/10/2026 — GAME-FEEL 01, v0.116.0
+
+- Branch feat/gamefeel-01-impacts; ampliar os partials e pools existentes.
+  Sem novo controlador global, material, shader, rig ou caminho gráfico protegido.
+- Taxonomia de impacto é somente visual, não cria tipos oficiais de dano.
+  HeroHit não informa causa de zero nem ponto anatômico. Usar resposta neutra
+  e contato estimado no torso; não inferir imunidade, bloqueio ou erro.
+- Golpes comuns não congelam o relógio de todos os atores. Parada excepcional
+  limitada a45ms e intervalo mínimo .5s; padrão .55s. Não adicionar congelamento
+  local de rig sem resolver anexos/equipamento. Alternativa de microparadas
+  globais a cada golpe descartada pela frequência no combate coletivo.
+- Sem auto-aim de câmera; restauração respeita alterações posteriores do jogador.
+  Preservar áudio existente, com suas camadas intencionais; FX não emite áudio/dano.
+- Pesquisa técnica oficial realizada, vídeos de referência não examinados por
+  falha de inicialização da ferramenta. Acabamento artístico permanece parcial.
+- Captura anterior original preservada, fita lógica reutilizada no candidato.
+  Tentativa de enquadramento limpo rejeitada após inspeção e corte de memória.
+  Vídeo final12s com HUD preservado,1x3 e3x3; sem áudio e sem certificação de FPS.
+- Não executar o runner histórico que recria Docs antigos; goldens de economia,
+  tempo e P02 ausentes não serão restaurados. Build/suíte integral não são PASS.
+- Save/mobile adicional cortado antes da execução em82% de commit; não repetir
+  nas mesmas condições. Auditoria atual1.227 hashes iguais, sem recuperar Docs.
+
+## 21/10/2026 — Refinamento GAME-FEEL01–03, v0.119.0
+
+- Branch feat/gamefeel-123-refinement, save46 intacto. Não iniciar GAME-FEEL04.
+- Remover fase inferida como gatilho de release; fato oficial consome primeira
+  amostra pós-IK e expira em100ms. Trilhas por velocidade observada, ainda parciais
+  sem API pública de fase/serial. Não refletir campos privados nem editar rig.
+- Contato por volume exibido é estimativa, material registrado é proxy, jamais
+  colisão oficial. Câmera não reage a fatos fora da tela. Crítico comum não para
+  o relógio coletivo; final de chefe visível mantém exceção limitada2s.
+- Ticket privado do roteador diferencia fatos de atacantes/contatos; papel de
+  movimento/ressonância/descarga não compartilha cooldown de contato. Sem RNG de
+  campanha, eventos de animação, mudança de tempo/dano ou controlador global.
+- Clique/confirmar interface não suprime mix de batalha/música. Alertas/voz reais
+  mantêm reserva/prioridade; fontes distantes perdem prioridade, não criam oclusão.
+- Síntese original com assinaturas por família é um protótipo, não foley final.
+  Seis variantes,36 camadas/216clipes, endpoints PCM com fade. Alternativa de usar
+  gravações externas descartada por falta de licença/autorização/seleção adequada.
+- Recursos originais preservados; biblioteca opcional somente de dados, dentro
+  do orçamento combinado8MiB. Streaming segue política original, fora do cálculo
+  de PCM residente. Primeira tentativa de orçamento incluiu streaming por engano:
+  falhou antes de escrever; corrigir escopo, não elevar orçamento.
+- Comparação nova atual119, baixa/720p/20fps, mesmos fatos e volumes. Não recuperar
+  Docs/goldens apagados; build integral permanece bloqueado se depender deles.
+- Navegador bloqueou inspeção da URL pela ferramenta; textos oficiais e capturas
+  próprias não são gameplay externo assistido nem aceite auditivo humano.
+
+## 21/10/2026 — GAME-FEEL03, v0.118.0
+
+- Branch feat/gamefeel-03-audio; reutilizar manager, roteador, observer, mixer e
+  limiter existentes. Não adicionar controlador global, pacote, fonte externa,
+  asset de referência ou evento de animação que aplique regras.
+- Coalescer o contrato oficial Hit/Damaged/Critical numa fila128 no mesmo frame.
+  Não deduplicar dano periódico independente. Posição do fato é preservada antes
+  de um ator sair da arena. Zero sem causa recebe resposta neutra.
+- Assinatura/material são apresentação, não novo tipo de dano. Armadura conhecida
+  é proxy tonal, não colisão anatômica. Materiais incertos não recebem cauda metálica.
+- Reservar informação em vez de elevar volume: caps por papel, duas vagas12/24,
+  duck de fundo/ambiente e variação privada. Legenda não equivale a voz gravada.
+- Não sonorizar apoio/queda por atraso arbitrário. Sinal público de contato é
+  pedido ao agente gráfico; anatomias sem gravações adequadas ficam pendentes.
+- Catálogo integralmente provisório. Sem criar mais ondas genéricas e chamá-las
+  de foley realista. Lista objetiva de gravações, sem compra/serviço autorizado.
+- Capturar saída real da Unity. A/B com atenuação do take mais alto até RMS
+  equivalente; não é normalização LUFS nem avaliação humana de inteligibilidade.
+- Manter originais/saves46/RNG/replays. Não recuperar goldens removidos nem usar
+  expectativas novas para liberar build. Arte/referências por vídeo e dispositivos
+  continuam sem certificação. Executar somente esta etapa de game-feel.
+
+## 22/10/2026 — preparação v0.121.0 / corpos e peças Meshy
+
+Retomada após o dono liberar memória:
+
+- Revisão nativa primeiro. Não transformar integridade estrutural em aprovação
+  estética: axila/tórax e joelho pedem ajuste; mãos ainda sem prova de pegada.
+- Calça feminina no Meshy70 apenas como doador intermediário de teste. Motivo:
+  provar o pipeline fornecido sem alterar o kit42/clips/sockets protegidos.
+  Alternativa descartada: renomear ossos70 para42 ou afrouxar bind para admitir.
+- Encaixe r03 reprovado visualmente apesar de pesos/roundtrip válidos; não
+  ampliar peças, ativar emAssets ou esconder colant para fabricar aprovação.
+- Diagnósticos são poses artificiais, não novas animações autorizadas. Fontes
+  imutáveis, sem alteração de gameplay/save/RNG ou de arquivos protegidos.
+- Memória suficiente, guardas intactas. Resultado em0.121.0/RIG_FEMININA.md;
+  executável ainda0.120.1.
+
+Registro da fase leve anterior:
+
+- Colants fornecidos são parte da base, não roupa/armadura equipada. Preservá-los
+  e ajustar cobertura nas cópias; descartado extrair nudez ou conceder armadura
+  mecânica por aparência. Referências vanguarda/maga não são dois FBXs adicionais.
+- Após receber rigs70/36ossos, revisar especialmente a feminina antes de pesar
+  roupas. Kit42 e0nomes comuns não permitem renomeação/retarget cego. Preservar
+  originais, clips/sockets e direção da arma. Transferência pelo pipeline existente.
+- Dono restringiu a fase ao trabalho leve: readerFBX, pesos/matrizes/hierarquia,
+  hashes, testesPython e planos. Sem Blender/Unity/compilador/transferência nesta
+  fase; não iniciar carga automaticamente nem levantar guardas.
+- Snapshot3364arquivos e64fontes/3ZIPs preservados;8mapasPBR dos rigs iguais às
+  fontes anteriores. Sem restaurar Docs históricos ou expectativas de testes.
+- Contrato atual força material do kit e não aceita corpo/armadura arbitrários.
+  Registrar pedido gráfico, não editar caminhos protegidos nem duplicar o sistema
+  com overrides deUpdate/LOD. Não ativar modelos sem encaixe/deformação comprovados.
+- Fase documentada em0.121.0; versão executável continua0.120.1 até integração
+  efetiva. PASS57leve não é aceite visual/nativo ou aprovação da suíte histórica.
+
+## 22/10/2026 — v0.120.1 / refinamento GAME-FEEL04
+
+- Corrigir geometria de MP/energia sem sprite, usando a fração oficial; ocultar
+  recursos secundários do mundo em incapacitação/morte. Não criar sinal falso de
+  vida nem alterar os valores. Descartado: preencher pelo fillAmount sem sprite.
+- Números vinculados ao ID do destinatário, zona local limitada e faixa estável;
+  prioridade por evento/contexto e supressão limitada, sem agrupamento. Último
+  ajuste abaixo/acima da barra e atualização após arena sem recaptura concluída.
+  Descartados: grid distante, saltos entre faixas e crítico maior indefinidamente.
+- Reusar pool/Canvas/time source/HUD existentes; um contornoUI compartilhado para
+  números, sem tocar fonte/mesh/material de personagens. Sem novo controlador global.
+- Estado do grupo por forma/texto e HP dentro do painel de alvo existente. Sem
+  estado crítico inventado ou painel novo. Aceite/recusa local só pelo retorno oficial.
+- Primeira rodada passou, mas pseudo150 ainda expõe legenda espremida e precisa
+  ajuste; auditoria vertical não equivale a aprovação horizontal de todos os textos.
+- Após a guarda interromper Unity em81%commit, o dono escolheu entregar parcial,
+  sem repetir a carga. Vídeo/último ajuste/toque/build pendentes, sem novoUnity/Blender.
+  Não recuperar Docs históricos nem usar PASS anterior como prova do último código.
+
+## 21/10/2026 — v0.120.0 / GAME-FEEL04
+
+- Decisão: HP oficial imediato e faixa hachurada local, com descarte em cura,
+  mudança de capacidade/identidade, incapacitação e reuso. Motivo: não confundir
+  memória visual de perda com vida atual/recuperável. Alternativa descartada:
+  suavizar a barra verdadeira ou copiar recuperação vermelha de MonsterHunter.
+- Decisão: manter pool/canvas/time source existentes; números sem agrupamento,
+  reservas de prioridade e colocação por retângulos fora do HUD. Motivo: preservar
+  semântica dos fatos e limitar poluição. Descartados: outro controlador global,
+  números fundidos por janela sem garantia semântica e clamp distante do alvo.
+- Decisão: retorno bool do mesmo caminho de ordem/formação; confirmação só após
+  aceite. Não significa obediência. Nenhuma regra ou custo novo.
+- Decisão: não recuperar documentos apagados. Build rejeitado pelo gate oficial
+  ausente/desatualizado; sem goldens substitutos ou expectativa econômica nova.
+- Fontes/provas/limites em Docs/0.120.0. EN das duas chaves combat120 requer revisão
+  humana; aparelhos, notch físico, FPS e aceite estético não são inferidos das capturas.
+
+## 04/11/2026 — remoção dos modelos fornecidos / v0.123.0
+
+Pedido explícito do dono: excluir os modelos 3D fornecidos para refazer do zero.
+Decisão: retirar pacotes dos 56 desenhos, recursos exclusivos, fontes Meshy e
+protótipos/LODs derivados identificados; preservar a arte legada, os contratos de
+integração, clips extraídos, tipos de gameplay, saves/RNG e replays. Os catálogos
+v1212 deixam de selecionar os corpos/peças retirados. A prévia de equipamento
+passa a exigir geometria disponível. Nenhum caminho protegido precisou de edição.
+Downloads, conceitos, checkpoints, histórico Git e caches foram preservados;
+a autorização foi aplicada ao projeto e às pastas de trabalho explicitamente
+inventariadas, sem exclusão global no computador ou recuperação de Docs antigos.
+Alternativas descartadas: apagar toda Assets/Art, remover itens/espécies das
+regras, criar outro controlador ou mascarar referências quebradas em runtime.
+Verificação leve: 4.119 arquivos / 5.762.761.135 bytes removidos; 633 GUIDs sem referências
+em Assets; 1.297 hashes preservados. Compilação/Unity/build e revisão visual pendentes
+com host a 75% de memória comprometida e sem Library/response files. Checks antigos
+que exigem assets removidos não foram alterados para obter PASS.
+Evidência e limitações: Docs/0.123.0/CHECKLIST.md e verification.json.

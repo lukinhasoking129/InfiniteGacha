@@ -1,2 +1,0 @@
-PASS 12675
-Unity UI, mouse/touch pointer raycasts, 10 resolutions, PT/EN/pseudo. Not mobile hardware certification.

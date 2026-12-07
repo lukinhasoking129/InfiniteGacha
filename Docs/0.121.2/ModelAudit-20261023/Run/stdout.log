@@ -1,0 +1,1261 @@
+08:36:48 | INFO: Data are loaded, start creating Blender stuff
+08:36:48 | INFO: Blender create Mesh node ForestLog_LOD0
+08:36:48 | INFO: Blender create Mesh node ForestLog_LOD1
+08:36:48 | INFO: Blender create Mesh node ForestLog_LOD2
+08:36:48 | INFO: glTF import finished in 0.05s
+AUDIT MeshyBiomesV107 ForestLog
+08:36:49 | INFO: Data are loaded, start creating Blender stuff
+08:36:49 | INFO: Blender create Mesh node ForestTree_LOD0
+08:36:49 | INFO: Blender create Mesh node ForestTree_LOD1
+08:36:49 | INFO: Blender create Mesh node ForestTree_LOD2
+08:36:49 | INFO: glTF import finished in 0.03s
+AUDIT MeshyBiomesV107 ForestTree
+08:36:50 | INFO: Data are loaded, start creating Blender stuff
+08:36:50 | INFO: Blender create Mesh node MineCart_LOD0
+08:36:50 | INFO: Blender create Mesh node MineCart_LOD1
+08:36:50 | INFO: Blender create Mesh node MineCart_LOD2
+08:36:50 | INFO: glTF import finished in 0.03s
+AUDIT MeshyBiomesV107 MineCart
+08:36:50 | INFO: Data are loaded, start creating Blender stuff
+08:36:50 | INFO: Blender create Mesh node MineCrystal_LOD0
+08:36:50 | INFO: Blender create Mesh node MineCrystal_LOD1
+08:36:50 | INFO: Blender create Mesh node MineCrystal_LOD2
+08:36:50 | INFO: glTF import finished in 0.02s
+AUDIT MeshyBiomesV107 MineCrystal
+08:36:50 | INFO: Data are loaded, start creating Blender stuff
+08:36:50 | INFO: Blender create Mesh node MineTower_LOD0
+08:36:51 | INFO: Blender create Mesh node MineTower_LOD1
+08:36:51 | INFO: Blender create Mesh node MineTower_LOD2
+08:36:51 | INFO: glTF import finished in 0.02s
+AUDIT MeshyBiomesV107 MineTower
+08:36:51 | INFO: Data are loaded, start creating Blender stuff
+08:36:51 | INFO: Blender create Mesh node PlainsGrass_LOD0
+08:36:51 | INFO: Blender create Mesh node PlainsGrass_LOD1
+08:36:51 | INFO: Blender create Mesh node PlainsGrass_LOD2
+08:36:51 | INFO: glTF import finished in 0.03s
+AUDIT MeshyBiomesV107 PlainsGrass
+08:36:51 | INFO: Data are loaded, start creating Blender stuff
+08:36:51 | INFO: Blender create Mesh node PlainsRocks_LOD0
+08:36:51 | INFO: Blender create Mesh node PlainsRocks_LOD1
+08:36:51 | INFO: Blender create Mesh node PlainsRocks_LOD2
+08:36:51 | INFO: glTF import finished in 0.02s
+AUDIT MeshyBiomesV107 PlainsRocks
+08:36:52 | INFO: Data are loaded, start creating Blender stuff
+08:36:52 | INFO: Blender create Mesh node WolfMount_LOD0
+08:36:52 | INFO: Blender create Mesh node WolfMount_LOD1
+08:36:52 | INFO: Blender create Mesh node WolfMount_LOD2
+08:36:52 | INFO: glTF import finished in 0.08s
+AUDIT MeshyBiomesV107 WolfMount
+08:36:52 | INFO: Data are loaded, start creating Blender stuff
+08:36:52 | INFO: Blender create Mesh node Beetle_LOD0
+08:36:52 | INFO: Blender create Mesh node Beetle_LOD1
+08:36:52 | INFO: Blender create Mesh node Beetle_LOD2
+08:36:52 | INFO: glTF import finished in 0.11s
+AUDIT MeshyCreaturesV106 Beetle
+08:36:53 | INFO: Data are loaded, start creating Blender stuff
+08:36:53 | INFO: Blender create Mesh node Goblin_LOD0
+08:36:53 | INFO: Blender create Mesh node Goblin_LOD1
+08:36:53 | INFO: Blender create Mesh node Goblin_LOD2
+08:36:53 | INFO: glTF import finished in 0.09s
+AUDIT MeshyCreaturesV106 Goblin
+08:36:54 | INFO: Data are loaded, start creating Blender stuff
+08:36:54 | INFO: Blender create Mesh node Horse_LOD0
+08:36:54 | INFO: Blender create Mesh node Horse_LOD1
+08:36:54 | INFO: Blender create Mesh node Horse_LOD2
+08:36:54 | INFO: glTF import finished in 0.12s
+AUDIT MeshyCreaturesV106 Horse
+08:36:55 | INFO: Data are loaded, start creating Blender stuff
+08:36:55 | INFO: Blender create Mesh node Mantis_LOD0
+08:36:55 | INFO: Blender create Mesh node Mantis_LOD1
+08:36:55 | INFO: Blender create Mesh node Mantis_LOD2
+08:36:55 | INFO: glTF import finished in 0.06s
+AUDIT MeshyCreaturesV106 Mantis
+08:36:55 | INFO: Data are loaded, start creating Blender stuff
+08:36:55 | INFO: Blender create Mesh node Ogre_LOD0
+08:36:55 | INFO: Blender create Mesh node Ogre_LOD1
+08:36:55 | INFO: Blender create Mesh node Ogre_LOD2
+08:36:55 | INFO: glTF import finished in 0.14s
+AUDIT MeshyCreaturesV106 Ogre
+08:36:56 | INFO: Data are loaded, start creating Blender stuff
+08:36:56 | INFO: Blender create Mesh node Werewolf_LOD0
+08:36:56 | INFO: Blender create Mesh node Werewolf_LOD1
+08:36:56 | INFO: Blender create Mesh node Werewolf_LOD2
+08:36:56 | INFO: glTF import finished in 0.10s
+AUDIT MeshyCreaturesV106 Werewolf
+08:36:57 | INFO: Data are loaded, start creating Blender stuff
+08:36:57 | INFO: Blender create Mesh node Rocks_LOD0
+08:36:57 | INFO: Blender create Mesh node Rocks_LOD1
+08:36:57 | INFO: Blender create Mesh node Rocks_LOD2
+08:36:57 | INFO: glTF import finished in 0.05s
+AUDIT MeshyEnvironmentV103 Rocks
+08:36:58 | INFO: Data are loaded, start creating Blender stuff
+08:36:58 | INFO: Blender create Mesh node TreeBroadleaf_LOD0
+08:36:58 | INFO: Blender create Mesh node TreeBroadleaf_LOD1
+08:36:58 | INFO: Blender create Mesh node TreeBroadleaf_LOD2
+08:36:58 | INFO: glTF import finished in 0.05s
+AUDIT MeshyEnvironmentV103 TreeBroadleaf
+08:36:59 | INFO: Data are loaded, start creating Blender stuff
+08:36:59 | INFO: Blender create Mesh node TreeEvergreen_LOD0
+08:36:59 | INFO: Blender create Mesh node TreeEvergreen_LOD1
+08:36:59 | INFO: Blender create Mesh node TreeEvergreen_LOD2
+08:36:59 | INFO: glTF import finished in 0.04s
+AUDIT MeshyEnvironmentV103 TreeEvergreen
+08:36:59 | INFO: Data are loaded, start creating Blender stuff
+08:36:59 | INFO: Blender create Mesh node Wall_LOD0
+08:36:59 | INFO: Blender create Mesh node Wall_LOD1
+08:36:59 | INFO: Blender create Mesh node Wall_LOD2
+08:36:59 | INFO: glTF import finished in 0.03s
+AUDIT MeshyEnvironmentV103 Wall
+08:37:00 | INFO: Data are loaded, start creating Blender stuff
+08:37:00 | INFO: Blender create Mesh node Well_LOD0
+08:37:00 | INFO: Blender create Mesh node Well_LOD1
+08:37:00 | INFO: Blender create Mesh node Well_LOD2
+08:37:00 | INFO: glTF import finished in 0.03s
+AUDIT MeshyEnvironmentV103 Well
+08:37:00 | INFO: Data are loaded, start creating Blender stuff
+08:37:00 | INFO: Blender create Mesh node TreeEvergreen_LOD0
+08:37:00 | INFO: Blender create Mesh node TreeEvergreen_LOD1
+08:37:00 | INFO: Blender create Mesh node TreeEvergreen_LOD2
+08:37:00 | INFO: glTF import finished in 0.04s
+AUDIT MeshyEnvironmentV1031 TreeEvergreen
+08:37:01 | INFO: Data are loaded, start creating Blender stuff
+08:37:01 | INFO: Blender create Mesh node LongSword_LOD0
+08:37:01 | INFO: Blender create Mesh node LongSword_LOD1
+08:37:01 | INFO: Blender create Mesh node LongSword_LOD2
+08:37:01 | INFO: glTF import finished in 0.03s
+AUDIT MeshyEquipmentRuinsV110 LongSword
+08:37:02 | INFO: Data are loaded, start creating Blender stuff
+08:37:02 | INFO: Blender create Mesh node Musket_LOD0
+08:37:02 | INFO: Blender create Mesh node Musket_LOD1
+08:37:02 | INFO: Blender create Mesh node Musket_LOD2
+08:37:02 | INFO: glTF import finished in 0.04s
+AUDIT MeshyEquipmentRuinsV110 Musket
+08:37:02 | INFO: Data are loaded, start creating Blender stuff
+08:37:02 | INFO: Blender create Mesh node RuinsPillar_LOD0
+08:37:02 | INFO: Blender create Mesh node RuinsPillar_LOD1
+08:37:02 | INFO: Blender create Mesh node RuinsPillar_LOD2
+08:37:02 | INFO: glTF import finished in 0.04s
+AUDIT MeshyEquipmentRuinsV110 RuinsPillar
+08:37:03 | INFO: Data are loaded, start creating Blender stuff
+08:37:03 | INFO: Blender create Mesh node ShortSword_LOD0
+08:37:03 | INFO: Blender create Mesh node ShortSword_LOD1
+08:37:03 | INFO: Blender create Mesh node ShortSword_LOD2
+08:37:03 | INFO: glTF import finished in 0.04s
+AUDIT MeshyEquipmentRuinsV110 ShortSword
+08:37:04 | INFO: Data are loaded, start creating Blender stuff
+08:37:04 | INFO: Blender create Mesh node Dao_LOD0
+08:37:04 | INFO: Blender create Mesh node Dao_LOD1
+08:37:04 | INFO: Blender create Mesh node Dao_LOD2
+08:37:04 | INFO: glTF import finished in 0.03s
+AUDIT MeshyTenWeaponsV115 Dao
+08:37:05 | INFO: Data are loaded, start creating Blender stuff
+08:37:05 | INFO: Blender create Mesh node Falcata_LOD0
+08:37:05 | INFO: Blender create Mesh node Falcata_LOD1
+08:37:05 | INFO: Blender create Mesh node Falcata_LOD2
+08:37:05 | INFO: glTF import finished in 0.04s
+AUDIT MeshyTenWeaponsV115 Falcata
+08:37:05 | INFO: Data are loaded, start creating Blender stuff
+08:37:05 | INFO: Blender create Mesh node Jian_LOD0
+08:37:05 | INFO: Blender create Mesh node Jian_LOD1
+08:37:05 | INFO: Blender create Mesh node Jian_LOD2
+08:37:05 | INFO: glTF import finished in 0.04s
+AUDIT MeshyTenWeaponsV115 Jian
+08:37:06 | INFO: Data are loaded, start creating Blender stuff
+08:37:06 | INFO: Blender create Mesh node Katana_LOD0
+08:37:06 | INFO: Blender create Mesh node Katana_LOD1
+08:37:06 | INFO: Blender create Mesh node Katana_LOD2
+08:37:06 | INFO: glTF import finished in 0.03s
+AUDIT MeshyTenWeaponsV115 Katana
+08:37:07 | INFO: Data are loaded, start creating Blender stuff
+08:37:07 | INFO: Blender create Mesh node Nodachi_LOD0
+08:37:07 | INFO: Blender create Mesh node Nodachi_LOD1
+08:37:07 | INFO: Blender create Mesh node Nodachi_LOD2
+08:37:07 | INFO: glTF import finished in 0.04s
+AUDIT MeshyTenWeaponsV115 Nodachi
+08:37:07 | INFO: Data are loaded, start creating Blender stuff
+08:37:07 | INFO: Blender create Mesh node Pistol_LOD0
+08:37:07 | INFO: Blender create Mesh node Pistol_LOD1
+08:37:07 | INFO: Blender create Mesh node Pistol_LOD2
+08:37:07 | INFO: glTF import finished in 0.03s
+AUDIT MeshyTenWeaponsV115 Pistol
+08:37:08 | INFO: Data are loaded, start creating Blender stuff
+08:37:08 | INFO: Blender create Mesh node Rapier_LOD0
+08:37:08 | INFO: Blender create Mesh node Rapier_LOD1
+08:37:08 | INFO: Blender create Mesh node Rapier_LOD2
+08:37:08 | INFO: glTF import finished in 0.02s
+AUDIT MeshyTenWeaponsV115 Rapier
+08:37:08 | INFO: Data are loaded, start creating Blender stuff
+08:37:08 | INFO: Blender create Mesh node Scimitar_LOD0
+08:37:08 | INFO: Blender create Mesh node Scimitar_LOD1
+08:37:08 | INFO: Blender create Mesh node Scimitar_LOD2
+08:37:08 | INFO: glTF import finished in 0.03s
+AUDIT MeshyTenWeaponsV115 Scimitar
+08:37:09 | INFO: Data are loaded, start creating Blender stuff
+08:37:09 | INFO: Blender create Mesh node Shield_LOD0
+08:37:09 | INFO: Blender create Mesh node Shield_LOD1
+08:37:09 | INFO: Blender create Mesh node Shield_LOD2
+08:37:09 | INFO: glTF import finished in 0.03s
+AUDIT MeshyTenWeaponsV115 Shield
+08:37:09 | INFO: Data are loaded, start creating Blender stuff
+08:37:09 | INFO: Blender create Mesh node Wakizashi_LOD0
+08:37:09 | INFO: Blender create Mesh node Wakizashi_LOD1
+08:37:09 | INFO: Blender create Mesh node Wakizashi_LOD2
+08:37:09 | INFO: glTF import finished in 0.03s
+AUDIT MeshyTenWeaponsV115 Wakizashi
+08:37:10 | INFO: Data are loaded, start creating Blender stuff
+08:37:10 | INFO: Blender create Mesh node Chakram_LOD0
+08:37:10 | INFO: Blender create Mesh node Chakram_LOD1
+08:37:10 | INFO: Blender create Mesh node Chakram_LOD2
+08:37:10 | INFO: glTF import finished in 0.03s
+AUDIT MeshyWeaponsSwampCityV114 Chakram
+08:37:11 | INFO: Data are loaded, start creating Blender stuff
+08:37:11 | INFO: Blender create Mesh node CityLampWall_LOD0
+08:37:11 | INFO: Blender create Mesh node CityLampWall_LOD1
+08:37:11 | INFO: Blender create Mesh node CityLampWall_LOD2
+08:37:11 | INFO: glTF import finished in 0.03s
+AUDIT MeshyWeaponsSwampCityV114 CityLampWall
+08:37:11 | INFO: Data are loaded, start creating Blender stuff
+08:37:11 | INFO: Blender create Mesh node Crossbow_LOD0
+08:37:11 | INFO: Blender create Mesh node Crossbow_LOD1
+08:37:11 | INFO: Blender create Mesh node Crossbow_LOD2
+08:37:11 | INFO: glTF import finished in 0.03s
+AUDIT MeshyWeaponsSwampCityV114 Crossbow
+08:37:12 | INFO: Data are loaded, start creating Blender stuff
+08:37:12 | INFO: Blender create Mesh node Grimoire_LOD0
+08:37:12 | INFO: Blender create Mesh node Grimoire_LOD1
+08:37:12 | INFO: Blender create Mesh node Grimoire_LOD2
+08:37:12 | INFO: glTF import finished in 0.03s
+AUDIT MeshyWeaponsSwampCityV114 Grimoire
+08:37:13 | INFO: Data are loaded, start creating Blender stuff
+08:37:13 | INFO: Blender create Mesh node LilyPads_LOD0
+08:37:13 | INFO: Blender create Mesh node LilyPads_LOD1
+08:37:13 | INFO: Blender create Mesh node LilyPads_LOD2
+08:37:13 | INFO: glTF import finished in 0.03s
+AUDIT MeshyWeaponsSwampCityV114 LilyPads
+08:37:13 | INFO: Data are loaded, start creating Blender stuff
+08:37:13 | INFO: Blender create Mesh node Mace_LOD0
+08:37:13 | INFO: Blender create Mesh node Mace_LOD1
+08:37:13 | INFO: Blender create Mesh node Mace_LOD2
+08:37:13 | INFO: glTF import finished in 0.03s
+AUDIT MeshyWeaponsSwampCityV114 Mace
+08:37:14 | INFO: Data are loaded, start creating Blender stuff
+08:37:14 | INFO: Blender create Mesh node SwampTree_LOD0
+08:37:14 | INFO: Blender create Mesh node SwampTree_LOD1
+08:37:14 | INFO: Blender create Mesh node SwampTree_LOD2
+08:37:14 | INFO: glTF import finished in 0.03s
+AUDIT MeshyWeaponsSwampCityV114 SwampTree
+08:37:14 | INFO: Data are loaded, start creating Blender stuff
+08:37:14 | INFO: Blender create Mesh node Wand_LOD0
+08:37:14 | INFO: Blender create Mesh node Wand_LOD1
+08:37:14 | INFO: Blender create Mesh node Wand_LOD2
+08:37:14 | INFO: glTF import finished in 0.04s
+AUDIT MeshyWeaponsSwampCityV114 Wand
+08:37:15 | INFO: Data are loaded, start creating Blender stuff
+08:37:15 | INFO: Blender create Mesh node Axe_LOD0
+08:37:15 | INFO: Blender create Mesh node Axe_LOD1
+08:37:15 | INFO: Blender create Mesh node Axe_LOD2
+08:37:15 | INFO: glTF import finished in 0.04s
+AUDIT MeshyWeaponsV104 Axe
+08:37:16 | INFO: Data are loaded, start creating Blender stuff
+08:37:16 | INFO: Blender create Mesh node Dagger_LOD0
+08:37:16 | INFO: Blender create Mesh node Dagger_LOD1
+08:37:16 | INFO: Blender create Mesh node Dagger_LOD2
+08:37:16 | INFO: glTF import finished in 0.03s
+AUDIT MeshyWeaponsV104 Dagger
+08:37:17 | INFO: Data are loaded, start creating Blender stuff
+08:37:17 | INFO: Blender create Mesh node Hammer_LOD0
+08:37:17 | INFO: Blender create Mesh node Hammer_LOD1
+08:37:17 | INFO: Blender create Mesh node Hammer_LOD2
+08:37:17 | INFO: glTF import finished in 0.03s
+AUDIT MeshyWeaponsV104 Hammer
+08:37:18 | INFO: Data are loaded, start creating Blender stuff
+08:37:18 | INFO: Blender create Mesh node Spear_LOD0
+08:37:18 | INFO: Blender create Mesh node Spear_LOD1
+08:37:18 | INFO: Blender create Mesh node Spear_LOD2
+08:37:18 | INFO: glTF import finished in 0.03s
+AUDIT MeshyWeaponsV104 Spear
+08:37:18 | INFO: Data are loaded, start creating Blender stuff
+08:37:18 | INFO: Blender create Mesh node Staff_LOD0
+08:37:18 | INFO: Blender create Mesh node Staff_LOD1
+08:37:18 | INFO: Blender create Mesh node Staff_LOD2
+08:37:18 | INFO: glTF import finished in 0.03s
+AUDIT MeshyWeaponsV104 Staff
+08:37:20 | INFO: Data are loaded, start creating Blender stuff
+08:37:20 | INFO: Blender create Mesh node Sword_LOD0
+08:37:20 | INFO: Blender create Mesh node Sword_LOD1
+08:37:20 | INFO: Blender create Mesh node Sword_LOD2
+08:37:20 | INFO: glTF import finished in 0.04s
+AUDIT MeshyWeaponsV104 Sword
+08:37:20 | INFO: Data are loaded, start creating Blender stuff
+08:37:20 | INFO: Blender create Mesh node LongSword_LOD0
+08:37:20 | INFO: Blender create Mesh node LongSword_LOD1
+08:37:20 | INFO: Blender create Mesh node LongSword_LOD2
+08:37:20 | INFO: glTF import finished in 0.03s
+08:37:20 | INFO: Data are loaded, start creating Blender stuff
+08:37:20 | INFO: Blender create Mesh node Musket_LOD0
+08:37:20 | INFO: Blender create Mesh node Musket_LOD1
+08:37:20 | INFO: Blender create Mesh node Musket_LOD2
+08:37:20 | INFO: glTF import finished in 0.03s
+08:37:20 | INFO: Data are loaded, start creating Blender stuff
+08:37:20 | INFO: Blender create Mesh node ShortSword_LOD0
+08:37:20 | INFO: Blender create Mesh node ShortSword_LOD1
+08:37:20 | INFO: Blender create Mesh node ShortSword_LOD2
+08:37:20 | INFO: glTF import finished in 0.03s
+08:37:20 | INFO: Data are loaded, start creating Blender stuff
+08:37:20 | INFO: Blender create Mesh node Dao_LOD0
+08:37:20 | INFO: Blender create Mesh node Dao_LOD1
+08:37:20 | INFO: Blender create Mesh node Dao_LOD2
+08:37:20 | INFO: glTF import finished in 0.03s
+08:37:20 | INFO: Data are loaded, start creating Blender stuff
+08:37:20 | INFO: Blender create Mesh node Falcata_LOD0
+08:37:20 | INFO: Blender create Mesh node Falcata_LOD1
+08:37:20 | INFO: Blender create Mesh node Falcata_LOD2
+08:37:20 | INFO: glTF import finished in 0.03s
+08:37:20 | INFO: Data are loaded, start creating Blender stuff
+08:37:20 | INFO: Blender create Mesh node Jian_LOD0
+08:37:20 | INFO: Blender create Mesh node Jian_LOD1
+08:37:20 | INFO: Blender create Mesh node Jian_LOD2
+08:37:20 | INFO: glTF import finished in 0.03s
+08:37:20 | INFO: Data are loaded, start creating Blender stuff
+08:37:20 | INFO: Blender create Mesh node Katana_LOD0
+08:37:20 | INFO: Blender create Mesh node Katana_LOD1
+08:37:20 | INFO: Blender create Mesh node Katana_LOD2
+08:37:20 | INFO: glTF import finished in 0.03s
+08:37:20 | INFO: Data are loaded, start creating Blender stuff
+08:37:20 | INFO: Blender create Mesh node Nodachi_LOD0
+08:37:20 | INFO: Blender create Mesh node Nodachi_LOD1
+08:37:20 | INFO: Blender create Mesh node Nodachi_LOD2
+08:37:20 | INFO: glTF import finished in 0.03s
+08:37:21 | INFO: Data are loaded, start creating Blender stuff
+08:37:21 | INFO: Blender create Mesh node Pistol_LOD0
+08:37:21 | INFO: Blender create Mesh node Pistol_LOD1
+08:37:21 | INFO: Blender create Mesh node Pistol_LOD2
+08:37:21 | INFO: glTF import finished in 0.03s
+08:37:21 | INFO: Data are loaded, start creating Blender stuff
+08:37:21 | INFO: Blender create Mesh node Rapier_LOD0
+08:37:21 | INFO: Blender create Mesh node Rapier_LOD1
+08:37:21 | INFO: Blender create Mesh node Rapier_LOD2
+08:37:21 | INFO: glTF import finished in 0.02s
+08:37:21 | INFO: Data are loaded, start creating Blender stuff
+08:37:21 | INFO: Blender create Mesh node Scimitar_LOD0
+08:37:21 | INFO: Blender create Mesh node Scimitar_LOD1
+08:37:21 | INFO: Blender create Mesh node Scimitar_LOD2
+08:37:21 | INFO: glTF import finished in 0.03s
+08:37:21 | INFO: Data are loaded, start creating Blender stuff
+08:37:21 | INFO: Blender create Mesh node Shield_LOD0
+08:37:21 | INFO: Blender create Mesh node Shield_LOD1
+08:37:21 | INFO: Blender create Mesh node Shield_LOD2
+08:37:21 | INFO: glTF import finished in 0.03s
+Blender 4.4.3 (hash 802179c51ccc built 2025-04-29 15:39:58)
+Fra:1 Mem:163.78M (Peak 163.78M) | Time:00:00.02 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | LongSword_ReviewOnly
+Fra:1 Mem:163.78M (Peak 163.78M) | Time:00:00.02 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Label
+Fra:1 Mem:165.86M (Peak 165.86M) | Time:00:00.02 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Label.001
+Fra:1 Mem:166.15M (Peak 166.15M) | Time:00:00.02 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Label.002
+Fra:1 Mem:166.50M (Peak 166.50M) | Time:00:00.02 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Label.003
+Fra:1 Mem:166.53M (Peak 166.53M) | Time:00:00.02 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Label.004
+Fra:1 Mem:166.60M (Peak 166.60M) | Time:00:00.02 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Label.005
+Fra:1 Mem:166.91M (Peak 166.91M) | Time:00:00.02 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Label.006
+Fra:1 Mem:166.97M (Peak 166.97M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Label.007
+Fra:1 Mem:167.03M (Peak 167.03M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Label.008
+Fra:1 Mem:167.07M (Peak 167.07M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Label.009
+Fra:1 Mem:167.12M (Peak 167.12M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Label.010
+Fra:1 Mem:167.20M (Peak 167.20M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Label.011
+Fra:1 Mem:167.24M (Peak 167.24M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Shield_ReviewOnly
+Fra:1 Mem:167.23M (Peak 167.24M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Musket_ReviewOnly
+Fra:1 Mem:168.94M (Peak 168.94M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Scimitar_ReviewOnly
+Fra:1 Mem:168.95M (Peak 168.95M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | ShortSword_ReviewOnly
+Fra:1 Mem:170.91M (Peak 170.91M) | Time:00:00.04 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Dao_ReviewOnly
+Fra:1 Mem:171.12M (Peak 171.12M) | Time:00:00.04 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Rapier_ReviewOnly
+Fra:1 Mem:172.07M (Peak 172.07M) | Time:00:00.05 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Falcata_ReviewOnly
+Fra:1 Mem:172.08M (Peak 172.08M) | Time:00:00.05 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Pistol_ReviewOnly
+Fra:1 Mem:173.83M (Peak 174.02M) | Time:00:00.05 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Jian_ReviewOnly
+Fra:1 Mem:173.82M (Peak 174.02M) | Time:00:00.05 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Nodachi_ReviewOnly
+Fra:1 Mem:175.54M (Peak 175.72M) | Time:00:00.06 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Katana_ReviewOnly
+Fra:1 Mem:176.32M (Peak 176.32M) | Time:00:00.06 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Initializing
+Fra:1 Mem:174.53M (Peak 176.32M) | Time:00:00.07 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Updating Images | Loading Meshy_AI_Azure_Moonblade_1014141256_texture
+Fra:1 Mem:174.53M (Peak 176.32M) | Time:00:00.07 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Updating Images | Loading Meshy_AI_texture_0_normal.011
+Fra:1 Mem:206.55M (Peak 222.54M) | Time:00:00.20 | Mem:16.00M, Peak:16.00M | Scene, ViewLayer | Updating Images | Loading Meshy_AI_texture_0_metallic-Meshy_AI_texture_0_roughness.008
+Fra:1 Mem:222.55M (Peak 238.56M) | Time:00:00.23 | Mem:32.00M, Peak:32.00M | Scene, ViewLayer | Updating Images | Loading LongSword_Metallic-LongSword_Roughness
+Fra:1 Mem:238.55M (Peak 254.56M) | Time:00:00.30 | Mem:48.00M, Peak:48.00M | Scene, ViewLayer | Updating Images | Loading Meshy_AI_Azure_Guardian_1020211400_texture
+Fra:1 Mem:254.55M (Peak 270.56M) | Time:00:00.35 | Mem:64.00M, Peak:64.00M | Scene, ViewLayer | Updating Images | Loading Meshy_AI_texture_0_normal
+Fra:1 Mem:270.55M (Peak 286.56M) | Time:00:00.44 | Mem:80.00M, Peak:80.00M | Scene, ViewLayer | Updating Images | Loading Meshy_AI_texture_0_normal.010
+Fra:1 Mem:286.55M (Peak 302.56M) | Time:00:00.53 | Mem:96.00M, Peak:96.00M | Scene, ViewLayer | Updating Images | Loading Meshy_AI_Gilded_Musketeer_Rifl_1014141257_texture
+Fra:1 Mem:302.55M (Peak 318.56M) | Time:00:00.58 | Mem:112.00M, Peak:112.00M | Scene, ViewLayer | Updating Images | Loading Meshy_AI_texture_0_metallic-Meshy_AI_texture_0_roughness.007
+Fra:1 Mem:318.55M (Peak 334.56M) | Time:00:00.72 | Mem:128.00M, Peak:128.00M | Scene, ViewLayer | Updating Images | Loading Meshy_AI_Crescent_Saber_1020211422_texture
+Fra:1 Mem:334.55M (Peak 350.56M) | Time:00:00.74 | Mem:144.00M, Peak:144.00M | Scene, ViewLayer | Updating Images | Loading Musket_Metallic-Musket_Roughness
+Fra:1 Mem:366.56M (Peak 382.57M) | Time:00:00.89 | Mem:160.00M, Peak:160.00M | Scene, ViewLayer | Updating Images | Loading Meshy_AI_texture_0_normal.009
+Fra:1 Mem:366.55M (Peak 382.57M) | Time:00:00.89 | Mem:176.00M, Peak:176.00M | Scene, ViewLayer | Updating Images | Loading Meshy_AI_texture_0_normal.001
+Fra:1 Mem:382.55M (Peak 398.56M) | Time:00:00.98 | Mem:192.00M, Peak:192.00M | Scene, ViewLayer | Updating Images | Loading Meshy_AI_texture_0_metallic-Meshy_AI_texture_0_roughness.006
+Fra:1 Mem:398.55M (Peak 414.56M) | Time:00:01.06 | Mem:208.00M, Peak:208.00M | Scene, ViewLayer | Updating Images | Loading Meshy_AI_Twin_Blades_of_Dawn_1014141257_texture
+Fra:1 Mem:414.55M (Peak 430.56M) | Time:00:01.07 | Mem:224.00M, Peak:224.00M | Scene, ViewLayer | Updating Images | Loading Meshy_AI_Gilded_Rapier_1020211422_texture
+Fra:1 Mem:430.55M (Peak 446.56M) | Time:00:01.16 | Mem:240.00M, Peak:240.00M | Scene, ViewLayer | Updating Images | Loading Meshy_AI_texture_0_normal.008
+Fra:1 Mem:446.55M (Peak 462.56M) | Time:00:01.22 | Mem:256.00M, Peak:256.00M | Scene, ViewLayer | Updating Images | Loading ShortSword_Metallic-ShortSword_Roughness
+Fra:1 Mem:462.55M (Peak 478.56M) | Time:00:01.28 | Mem:272.00M, Peak:272.00M | Scene, ViewLayer | Updating Images | Loading Meshy_AI_texture_0_metallic-Meshy_AI_texture_0_roughness.005
+Fra:1 Mem:478.55M (Peak 494.56M) | Time:00:01.34 | Mem:288.00M, Peak:288.00M | Scene, ViewLayer | Updating Images | Loading Meshy_AI_texture_0_normal.002
+Fra:1 Mem:494.55M (Peak 510.56M) | Time:00:01.41 | Mem:304.00M, Peak:304.00M | Scene, ViewLayer | Updating Images | Loading Meshy_AI_Golden_Flintlock_Pist_1020211400_texture
+Fra:1 Mem:510.55M (Peak 526.56M) | Time:00:01.51 | Mem:320.00M, Peak:320.00M | Scene, ViewLayer | Updating Images | Loading Meshy_AI_Emerald_Saber_1020211423_texture
+Fra:1 Mem:526.55M (Peak 542.56M) | Time:00:01.57 | Mem:336.00M, Peak:336.00M | Scene, ViewLayer | Updating Images | Loading Meshy_AI_texture_0_normal.007
+Fra:1 Mem:542.55M (Peak 558.56M) | Time:00:01.69 | Mem:352.00M, Peak:352.00M | Scene, ViewLayer | Updating Images | Loading Meshy_AI_texture_0_metallic-Meshy_AI_texture_0_roughness
+Fra:1 Mem:558.55M (Peak 574.56M) | Time:00:01.74 | Mem:368.00M, Peak:368.00M | Scene, ViewLayer | Updating Images | Loading Meshy_AI_texture_0_metallic-Meshy_AI_texture_0_roughness.004
+Fra:1 Mem:574.55M (Peak 590.56M) | Time:00:01.84 | Mem:384.00M, Peak:384.00M | Scene, ViewLayer | Updating Images | Loading Meshy_AI_texture_0_normal.003
+Fra:1 Mem:590.55M (Peak 606.56M) | Time:00:01.90 | Mem:400.00M, Peak:400.00M | Scene, ViewLayer | Updating Images | Loading Meshy_AI_Moonlit_Katana_1020211423_texture
+Fra:1 Mem:606.55M (Peak 622.56M) | Time:00:02.02 | Mem:416.00M, Peak:416.00M | Scene, ViewLayer | Updating Images | Loading Meshy_AI_Eagle_Talon_Scimitar_1020211423_texture
+Fra:1 Mem:622.55M (Peak 638.56M) | Time:00:02.09 | Mem:432.00M, Peak:432.00M | Scene, ViewLayer | Updating Images | Loading Meshy_AI_texture_0_normal.006
+Fra:1 Mem:638.55M (Peak 654.56M) | Time:00:02.19 | Mem:448.00M, Peak:448.00M | Scene, ViewLayer | Updating Images | Loading Meshy_AI_texture_0_metallic-Meshy_AI_texture_0_roughness.001
+Fra:1 Mem:654.55M (Peak 670.56M) | Time:00:02.22 | Mem:464.00M, Peak:464.00M | Scene, ViewLayer | Updating Images | Loading Meshy_AI_texture_0_metallic-Meshy_AI_texture_0_roughness.003
+Fra:1 Mem:670.55M (Peak 686.56M) | Time:00:02.34 | Mem:480.00M, Peak:480.00M | Scene, ViewLayer | Updating Images | Loading Meshy_AI_texture_0_normal.004
+Fra:1 Mem:686.55M (Peak 702.56M) | Time:00:02.36 | Mem:496.00M, Peak:496.00M | Scene, ViewLayer | Updating Images | Loading Meshy_AI_Crimson_Fang_Katana_1020211400_texture
+Fra:1 Mem:702.55M (Peak 718.56M) | Time:00:02.46 | Mem:512.00M, Peak:512.00M | Scene, ViewLayer | Updating Images | Loading Meshy_AI_Gilded_Valor_1020211401_texture
+Fra:1 Mem:718.55M (Peak 734.56M) | Time:00:02.49 | Mem:528.00M, Peak:528.00M | Scene, ViewLayer | Updating Images | Loading Meshy_AI_texture_0_normal.005
+Fra:1 Mem:750.56M (Peak 766.57M) | Time:00:02.64 | Mem:544.00M, Peak:544.00M | Scene, ViewLayer | Updating Images | Loading Meshy_AI_texture_0_metallic-Meshy_AI_texture_0_roughness.002
+Fra:1 Mem:748.92M (Peak 766.57M) | Time:00:02.88 | Mem:576.00M, Peak:576.00M | Scene, ViewLayer | Waiting for render to start
+Fra:1 Mem:748.92M (Peak 766.57M) | Time:00:02.89 | Mem:576.00M, Peak:576.00M | Scene, ViewLayer | Loading render kernels (may take a few minutes the first time)
+Fra:1 Mem:748.92M (Peak 766.57M) | Time:00:02.91 | Mem:576.00M, Peak:576.00M | Scene, ViewLayer | Updating Scene
+Fra:1 Mem:748.92M (Peak 766.57M) | Time:00:02.91 | Mem:576.00M, Peak:576.00M | Scene, ViewLayer | Updating Shaders
+Fra:1 Mem:749.02M (Peak 766.57M) | Time:00:02.94 | Mem:576.01M, Peak:576.01M | Scene, ViewLayer | Updating Procedurals
+Fra:1 Mem:749.02M (Peak 766.57M) | Time:00:02.94 | Mem:576.01M, Peak:576.01M | Scene, ViewLayer | Updating Background
+Fra:1 Mem:749.02M (Peak 766.57M) | Time:00:02.94 | Mem:576.01M, Peak:576.01M | Scene, ViewLayer | Updating Camera
+Fra:1 Mem:749.02M (Peak 766.57M) | Time:00:02.94 | Mem:576.01M, Peak:576.01M | Scene, ViewLayer | Updating Meshes Flags
+Fra:1 Mem:749.02M (Peak 766.57M) | Time:00:02.94 | Mem:576.01M, Peak:576.01M | Scene, ViewLayer | Updating Objects
+Fra:1 Mem:749.02M (Peak 766.57M) | Time:00:02.94 | Mem:576.01M, Peak:576.01M | Scene, ViewLayer | Updating Objects | Copying Transformations to device
+Fra:1 Mem:749.02M (Peak 766.57M) | Time:00:02.95 | Mem:576.02M, Peak:576.02M | Scene, ViewLayer | Updating Objects | Applying Static Transformations
+Fra:1 Mem:749.02M (Peak 766.57M) | Time:00:02.95 | Mem:576.02M, Peak:576.02M | Scene, ViewLayer | Updating Particle Systems
+Fra:1 Mem:749.02M (Peak 766.57M) | Time:00:02.95 | Mem:576.02M, Peak:576.02M | Scene, ViewLayer | Updating Particle Systems | Copying Particles to device
+Fra:1 Mem:749.02M (Peak 766.57M) | Time:00:02.95 | Mem:576.02M, Peak:576.02M | Scene, ViewLayer | Updating Meshes
+Fra:1 Mem:749.85M (Peak 766.57M) | Time:00:02.95 | Mem:576.02M, Peak:576.02M | Scene, ViewLayer | Updating Mesh | Computing attributes
+Fra:1 Mem:753.68M (Peak 766.57M) | Time:00:02.95 | Mem:576.02M, Peak:576.02M | Scene, ViewLayer | Updating Mesh | Copying Attributes to device
+Fra:1 Mem:753.67M (Peak 766.57M) | Time:00:02.96 | Mem:579.84M, Peak:579.84M | Scene, ViewLayer | Updating Scene BVH | Building
+Fra:1 Mem:753.67M (Peak 766.57M) | Time:00:02.96 | Mem:579.84M, Peak:579.84M | Scene, ViewLayer | Updating Scene BVH | Building BVH
+Fra:1 Mem:753.67M (Peak 766.57M) | Time:00:02.96 | Mem:581.49M, Peak:581.49M | Scene, ViewLayer | Updating Scene BVH | Building BVH 0%
+Fra:1 Mem:753.67M (Peak 766.57M) | Time:00:03.01 | Mem:583.47M, Peak:585.12M | Scene, ViewLayer | Updating Scene BVH | Copying BVH to device
+Fra:1 Mem:753.67M (Peak 766.57M) | Time:00:03.01 | Mem:583.47M, Peak:585.12M | Scene, ViewLayer | Updating Mesh | Computing normals
+Fra:1 Mem:756.35M (Peak 766.57M) | Time:00:03.02 | Mem:583.47M, Peak:585.12M | Scene, ViewLayer | Updating Mesh | Copying Mesh to device
+Fra:1 Mem:756.35M (Peak 766.57M) | Time:00:03.02 | Mem:586.14M, Peak:586.14M | Scene, ViewLayer | Updating Objects Flags
+Fra:1 Mem:756.35M (Peak 766.57M) | Time:00:03.02 | Mem:586.14M, Peak:586.14M | Scene, ViewLayer | Updating Primitive Offsets
+Fra:1 Mem:756.35M (Peak 766.57M) | Time:00:03.02 | Mem:586.14M, Peak:586.14M | Scene, ViewLayer | Updating Images
+Fra:1 Mem:756.35M (Peak 766.57M) | Time:00:03.03 | Mem:586.14M, Peak:586.14M | Scene, ViewLayer | Updating Camera Volume
+Fra:1 Mem:756.35M (Peak 766.57M) | Time:00:03.03 | Mem:586.14M, Peak:586.14M | Scene, ViewLayer | Updating Lookup Tables
+Fra:1 Mem:756.35M (Peak 766.57M) | Time:00:03.03 | Mem:586.22M, Peak:586.22M | Scene, ViewLayer | Updating Lights
+Fra:1 Mem:756.35M (Peak 766.57M) | Time:00:03.03 | Mem:586.22M, Peak:586.22M | Scene, ViewLayer | Updating Lights | Computing tree
+Fra:1 Mem:756.35M (Peak 766.57M) | Time:00:03.03 | Mem:586.22M, Peak:586.22M | Scene, ViewLayer | Updating Integrator
+Fra:1 Mem:756.35M (Peak 766.57M) | Time:00:03.03 | Mem:586.22M, Peak:586.22M | Scene, ViewLayer | Updating Film
+Fra:1 Mem:756.35M (Peak 766.57M) | Time:00:03.03 | Mem:586.14M, Peak:586.22M | Scene, ViewLayer | Updating Lookup Tables
+Fra:1 Mem:756.35M (Peak 766.57M) | Time:00:03.03 | Mem:586.23M, Peak:586.23M | Scene, ViewLayer | Updating Baking
+Fra:1 Mem:756.35M (Peak 766.57M) | Time:00:03.03 | Mem:586.23M, Peak:586.23M | Scene, ViewLayer | Updating Device | Writing constant memory
+Fra:1 Mem:756.35M (Peak 766.57M) | Time:00:03.03 | Mem:586.23M, Peak:586.23M | Scene, ViewLayer | Sample 0/4
+Fra:1 Mem:798.56M (Peak 798.56M) | Time:00:03.50 | Remaining:00:01.40 | Mem:628.43M, Peak:628.43M | Scene, ViewLayer | Sample 1/4
+Fra:1 Mem:817.31M (Peak 854.81M) | Time:00:04.83 | Mem:628.43M, Peak:628.43M | Scene, ViewLayer | Sample 4/4
+Fra:1 Mem:817.31M (Peak 854.81M) | Time:00:04.83 | Mem:628.43M, Peak:628.43M | Scene, ViewLayer | Finished
+Saved: 'C:\Users\Usuario\Documents\Projetos\Unity\Infinite Gacha\InfiniteGacha\Docs\0.121.2\ModelAudit-20261023\Native\Weapons-1-25.png'
+Time: 00:05.09 (Saving: 00:00.25)
+
+SHEET Weapons 1 25
+08:37:26 | INFO: Data are loaded, start creating Blender stuff
+08:37:26 | INFO: Blender create Mesh node LongSword_LOD0
+08:37:26 | INFO: Blender create Mesh node LongSword_LOD1
+08:37:26 | INFO: Blender create Mesh node LongSword_LOD2
+08:37:26 | INFO: glTF import finished in 0.03s
+08:37:26 | INFO: Data are loaded, start creating Blender stuff
+08:37:26 | INFO: Blender create Mesh node Musket_LOD0
+08:37:26 | INFO: Blender create Mesh node Musket_LOD1
+08:37:26 | INFO: Blender create Mesh node Musket_LOD2
+08:37:26 | INFO: glTF import finished in 0.03s
+08:37:26 | INFO: Data are loaded, start creating Blender stuff
+08:37:26 | INFO: Blender create Mesh node ShortSword_LOD0
+08:37:26 | INFO: Blender create Mesh node ShortSword_LOD1
+08:37:26 | INFO: Blender create Mesh node ShortSword_LOD2
+08:37:26 | INFO: glTF import finished in 0.02s
+08:37:26 | INFO: Data are loaded, start creating Blender stuff
+08:37:26 | INFO: Blender create Mesh node Dao_LOD0
+08:37:26 | INFO: Blender create Mesh node Dao_LOD1
+08:37:26 | INFO: Blender create Mesh node Dao_LOD2
+08:37:26 | INFO: glTF import finished in 0.03s
+08:37:26 | INFO: Data are loaded, start creating Blender stuff
+08:37:26 | INFO: Blender create Mesh node Falcata_LOD0
+08:37:26 | INFO: Blender create Mesh node Falcata_LOD1
+08:37:26 | INFO: Blender create Mesh node Falcata_LOD2
+08:37:26 | INFO: glTF import finished in 0.03s
+08:37:26 | INFO: Data are loaded, start creating Blender stuff
+08:37:26 | INFO: Blender create Mesh node Jian_LOD0
+08:37:26 | INFO: Blender create Mesh node Jian_LOD1
+08:37:26 | INFO: Blender create Mesh node Jian_LOD2
+08:37:26 | INFO: glTF import finished in 0.03s
+08:37:26 | INFO: Data are loaded, start creating Blender stuff
+08:37:26 | INFO: Blender create Mesh node Katana_LOD0
+08:37:26 | INFO: Blender create Mesh node Katana_LOD1
+08:37:26 | INFO: Blender create Mesh node Katana_LOD2
+08:37:26 | INFO: glTF import finished in 0.03s
+08:37:26 | INFO: Data are loaded, start creating Blender stuff
+08:37:26 | INFO: Blender create Mesh node Nodachi_LOD0
+08:37:26 | INFO: Blender create Mesh node Nodachi_LOD1
+08:37:26 | INFO: Blender create Mesh node Nodachi_LOD2
+08:37:26 | INFO: glTF import finished in 0.03s
+08:37:26 | INFO: Data are loaded, start creating Blender stuff
+08:37:26 | INFO: Blender create Mesh node Pistol_LOD0
+08:37:26 | INFO: Blender create Mesh node Pistol_LOD1
+08:37:26 | INFO: Blender create Mesh node Pistol_LOD2
+08:37:26 | INFO: glTF import finished in 0.03s
+08:37:26 | INFO: Data are loaded, start creating Blender stuff
+08:37:26 | INFO: Blender create Mesh node Rapier_LOD0
+08:37:26 | INFO: Blender create Mesh node Rapier_LOD1
+08:37:26 | INFO: Blender create Mesh node Rapier_LOD2
+08:37:26 | INFO: glTF import finished in 0.03s
+08:37:27 | INFO: Data are loaded, start creating Blender stuff
+08:37:27 | INFO: Blender create Mesh node Scimitar_LOD0
+08:37:27 | INFO: Blender create Mesh node Scimitar_LOD1
+08:37:27 | INFO: Blender create Mesh node Scimitar_LOD2
+08:37:27 | INFO: glTF import finished in 0.04s
+08:37:27 | INFO: Data are loaded, start creating Blender stuff
+08:37:27 | INFO: Blender create Mesh node Shield_LOD0
+08:37:27 | INFO: Blender create Mesh node Shield_LOD1
+08:37:27 | INFO: Blender create Mesh node Shield_LOD2
+08:37:27 | INFO: glTF import finished in 0.03s
+Fra:1 Mem:165.78M (Peak 165.78M) | Time:00:00.00 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | LongSword_ReviewOnly
+Fra:1 Mem:165.78M (Peak 165.78M) | Time:00:00.00 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Label
+Fra:1 Mem:166.19M (Peak 166.19M) | Time:00:00.01 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Label.001
+Fra:1 Mem:166.43M (Peak 166.43M) | Time:00:00.01 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Label.002
+Fra:1 Mem:166.50M (Peak 166.50M) | Time:00:00.01 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Label.003
+Fra:1 Mem:166.81M (Peak 166.81M) | Time:00:00.01 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Label.004
+Fra:1 Mem:166.88M (Peak 166.88M) | Time:00:00.01 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Label.005
+Fra:1 Mem:166.91M (Peak 166.91M) | Time:00:00.01 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Label.006
+Fra:1 Mem:166.97M (Peak 166.97M) | Time:00:00.01 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Label.007
+Fra:1 Mem:167.03M (Peak 167.03M) | Time:00:00.01 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Label.008
+Fra:1 Mem:167.03M (Peak 167.03M) | Time:00:00.01 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Musket_ReviewOnly
+Fra:1 Mem:167.07M (Peak 167.07M) | Time:00:00.01 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Label.009
+Fra:1 Mem:167.49M (Peak 167.49M) | Time:00:00.01 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Label.010
+Fra:1 Mem:167.80M (Peak 167.80M) | Time:00:00.01 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Label.011
+Fra:1 Mem:167.84M (Peak 167.84M) | Time:00:00.01 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Shield_ReviewOnly
+Fra:1 Mem:168.95M (Peak 168.95M) | Time:00:00.02 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | ShortSword_ReviewOnly
+Fra:1 Mem:169.55M (Peak 169.55M) | Time:00:00.02 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Scimitar_ReviewOnly
+Fra:1 Mem:170.91M (Peak 170.91M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Dao_ReviewOnly
+Fra:1 Mem:170.50M (Peak 170.91M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Rapier_ReviewOnly
+Fra:1 Mem:172.52M (Peak 172.52M) | Time:00:00.04 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Pistol_ReviewOnly
+Fra:1 Mem:172.12M (Peak 172.52M) | Time:00:00.04 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Falcata_ReviewOnly
+Fra:1 Mem:173.83M (Peak 174.02M) | Time:00:00.04 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Jian_ReviewOnly
+Fra:1 Mem:173.83M (Peak 174.02M) | Time:00:00.05 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Nodachi_ReviewOnly
+Fra:1 Mem:175.54M (Peak 175.73M) | Time:00:00.05 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Katana_ReviewOnly
+Fra:1 Mem:176.32M (Peak 176.32M) | Time:00:00.06 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Initializing
+Fra:1 Mem:174.53M (Peak 176.32M) | Time:00:00.06 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Updating Images | Loading Meshy_AI_texture_0_normal.011
+Fra:1 Mem:174.53M (Peak 176.32M) | Time:00:00.06 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Updating Images | Loading Meshy_AI_Azure_Moonblade_1014141256_texture
+Fra:1 Mem:206.55M (Peak 222.54M) | Time:00:00.19 | Mem:16.00M, Peak:16.00M | Scene, ViewLayer | Updating Images | Loading Meshy_AI_texture_0_metallic-Meshy_AI_texture_0_roughness.008
+Fra:1 Mem:222.55M (Peak 238.56M) | Time:00:00.23 | Mem:32.00M, Peak:32.00M | Scene, ViewLayer | Updating Images | Loading LongSword_Metallic-LongSword_Roughness
+Fra:1 Mem:238.55M (Peak 254.56M) | Time:00:00.31 | Mem:48.00M, Peak:48.00M | Scene, ViewLayer | Updating Images | Loading Meshy_AI_Azure_Guardian_1020211400_texture
+Fra:1 Mem:254.55M (Peak 270.56M) | Time:00:00.36 | Mem:64.00M, Peak:64.00M | Scene, ViewLayer | Updating Images | Loading Meshy_AI_texture_0_normal
+Fra:1 Mem:270.55M (Peak 286.56M) | Time:00:00.43 | Mem:80.00M, Peak:80.00M | Scene, ViewLayer | Updating Images | Loading Meshy_AI_texture_0_normal.010
+Fra:1 Mem:286.55M (Peak 302.56M) | Time:00:00.49 | Mem:96.00M, Peak:96.00M | Scene, ViewLayer | Updating Images | Loading Meshy_AI_Gilded_Musketeer_Rifl_1014141257_texture
+Fra:1 Mem:302.55M (Peak 318.56M) | Time:00:00.53 | Mem:112.00M, Peak:112.00M | Scene, ViewLayer | Updating Images | Loading Meshy_AI_texture_0_metallic-Meshy_AI_texture_0_roughness.007
+Fra:1 Mem:318.55M (Peak 334.56M) | Time:00:00.62 | Mem:128.00M, Peak:128.00M | Scene, ViewLayer | Updating Images | Loading Meshy_AI_Crescent_Saber_1020211422_texture
+Fra:1 Mem:334.55M (Peak 350.56M) | Time:00:00.62 | Mem:144.00M, Peak:144.00M | Scene, ViewLayer | Updating Images | Loading Musket_Metallic-Musket_Roughness
+Fra:1 Mem:350.55M (Peak 366.56M) | Time:00:00.72 | Mem:160.00M, Peak:160.00M | Scene, ViewLayer | Updating Images | Loading Meshy_AI_texture_0_normal.009
+Fra:1 Mem:366.55M (Peak 382.56M) | Time:00:00.73 | Mem:176.00M, Peak:176.00M | Scene, ViewLayer | Updating Images | Loading Meshy_AI_texture_0_normal.001
+Fra:1 Mem:382.55M (Peak 398.56M) | Time:00:00.78 | Mem:192.00M, Peak:192.00M | Scene, ViewLayer | Updating Images | Loading Meshy_AI_texture_0_metallic-Meshy_AI_texture_0_roughness.006
+Fra:1 Mem:398.55M (Peak 414.56M) | Time:00:00.84 | Mem:208.00M, Peak:208.00M | Scene, ViewLayer | Updating Images | Loading Meshy_AI_Twin_Blades_of_Dawn_1014141257_texture
+Fra:1 Mem:414.55M (Peak 430.56M) | Time:00:00.85 | Mem:224.00M, Peak:224.00M | Scene, ViewLayer | Updating Images | Loading Meshy_AI_Gilded_Rapier_1020211422_texture
+Fra:1 Mem:430.55M (Peak 446.56M) | Time:00:00.90 | Mem:240.00M, Peak:240.00M | Scene, ViewLayer | Updating Images | Loading Meshy_AI_texture_0_normal.008
+Fra:1 Mem:446.55M (Peak 462.56M) | Time:00:00.95 | Mem:256.00M, Peak:256.00M | Scene, ViewLayer | Updating Images | Loading ShortSword_Metallic-ShortSword_Roughness
+Fra:1 Mem:462.55M (Peak 478.56M) | Time:00:00.99 | Mem:272.00M, Peak:272.00M | Scene, ViewLayer | Updating Images | Loading Meshy_AI_texture_0_metallic-Meshy_AI_texture_0_roughness.005
+Fra:1 Mem:478.55M (Peak 494.56M) | Time:00:01.07 | Mem:288.00M, Peak:288.00M | Scene, ViewLayer | Updating Images | Loading Meshy_AI_texture_0_normal.002
+Fra:1 Mem:494.55M (Peak 510.56M) | Time:00:01.14 | Mem:304.00M, Peak:304.00M | Scene, ViewLayer | Updating Images | Loading Meshy_AI_Golden_Flintlock_Pist_1020211400_texture
+Fra:1 Mem:510.55M (Peak 526.56M) | Time:00:01.23 | Mem:320.00M, Peak:320.00M | Scene, ViewLayer | Updating Images | Loading Meshy_AI_Emerald_Saber_1020211423_texture
+Fra:1 Mem:526.55M (Peak 542.56M) | Time:00:01.36 | Mem:336.00M, Peak:336.00M | Scene, ViewLayer | Updating Images | Loading Meshy_AI_texture_0_normal.007
+Fra:1 Mem:542.55M (Peak 558.56M) | Time:00:01.52 | Mem:352.00M, Peak:352.00M | Scene, ViewLayer | Updating Images | Loading Meshy_AI_texture_0_metallic-Meshy_AI_texture_0_roughness
+Fra:1 Mem:558.55M (Peak 574.56M) | Time:00:01.56 | Mem:368.00M, Peak:368.00M | Scene, ViewLayer | Updating Images | Loading Meshy_AI_texture_0_metallic-Meshy_AI_texture_0_roughness.004
+Fra:1 Mem:574.55M (Peak 590.56M) | Time:00:01.68 | Mem:384.00M, Peak:384.00M | Scene, ViewLayer | Updating Images | Loading Meshy_AI_texture_0_normal.003
+Fra:1 Mem:590.55M (Peak 606.56M) | Time:00:01.72 | Mem:400.00M, Peak:400.00M | Scene, ViewLayer | Updating Images | Loading Meshy_AI_Moonlit_Katana_1020211423_texture
+Fra:1 Mem:606.55M (Peak 622.56M) | Time:00:01.83 | Mem:416.00M, Peak:416.00M | Scene, ViewLayer | Updating Images | Loading Meshy_AI_Eagle_Talon_Scimitar_1020211423_texture
+Fra:1 Mem:622.55M (Peak 638.56M) | Time:00:01.88 | Mem:432.00M, Peak:432.00M | Scene, ViewLayer | Updating Images | Loading Meshy_AI_texture_0_normal.006
+Fra:1 Mem:638.55M (Peak 654.56M) | Time:00:01.96 | Mem:448.00M, Peak:448.00M | Scene, ViewLayer | Updating Images | Loading Meshy_AI_texture_0_metallic-Meshy_AI_texture_0_roughness.001
+Fra:1 Mem:654.55M (Peak 670.56M) | Time:00:02.00 | Mem:464.00M, Peak:464.00M | Scene, ViewLayer | Updating Images | Loading Meshy_AI_texture_0_metallic-Meshy_AI_texture_0_roughness.003
+Fra:1 Mem:670.55M (Peak 686.56M) | Time:00:02.08 | Mem:480.00M, Peak:480.00M | Scene, ViewLayer | Updating Images | Loading Meshy_AI_texture_0_normal.004
+Fra:1 Mem:686.55M (Peak 702.56M) | Time:00:02.11 | Mem:496.00M, Peak:496.00M | Scene, ViewLayer | Updating Images | Loading Meshy_AI_Crimson_Fang_Katana_1020211400_texture
+Fra:1 Mem:702.55M (Peak 718.56M) | Time:00:02.18 | Mem:512.00M, Peak:512.00M | Scene, ViewLayer | Updating Images | Loading Meshy_AI_Gilded_Valor_1020211401_texture
+Fra:1 Mem:718.55M (Peak 734.56M) | Time:00:02.22 | Mem:528.00M, Peak:528.00M | Scene, ViewLayer | Updating Images | Loading Meshy_AI_texture_0_normal.005
+Fra:1 Mem:734.55M (Peak 750.56M) | Time:00:02.30 | Mem:544.00M, Peak:544.00M | Scene, ViewLayer | Updating Images | Loading Meshy_AI_texture_0_metallic-Meshy_AI_texture_0_roughness.002
+Fra:1 Mem:748.93M (Peak 766.56M) | Time:00:02.41 | Mem:576.00M, Peak:576.00M | Scene, ViewLayer | Waiting for render to start
+Fra:1 Mem:748.93M (Peak 766.56M) | Time:00:02.42 | Mem:576.00M, Peak:576.00M | Scene, ViewLayer | Loading render kernels (may take a few minutes the first time)
+Fra:1 Mem:748.93M (Peak 766.56M) | Time:00:02.42 | Mem:576.00M, Peak:576.00M | Scene, ViewLayer | Updating Scene
+Fra:1 Mem:748.93M (Peak 766.56M) | Time:00:02.42 | Mem:576.00M, Peak:576.00M | Scene, ViewLayer | Updating Shaders
+Fra:1 Mem:749.02M (Peak 766.56M) | Time:00:02.42 | Mem:576.01M, Peak:576.01M | Scene, ViewLayer | Updating Procedurals
+Fra:1 Mem:749.02M (Peak 766.56M) | Time:00:02.42 | Mem:576.01M, Peak:576.01M | Scene, ViewLayer | Updating Background
+Fra:1 Mem:749.02M (Peak 766.56M) | Time:00:02.42 | Mem:576.01M, Peak:576.01M | Scene, ViewLayer | Updating Camera
+Fra:1 Mem:749.02M (Peak 766.56M) | Time:00:02.42 | Mem:576.01M, Peak:576.01M | Scene, ViewLayer | Updating Meshes Flags
+Fra:1 Mem:749.02M (Peak 766.56M) | Time:00:02.42 | Mem:576.01M, Peak:576.01M | Scene, ViewLayer | Updating Objects
+Fra:1 Mem:749.02M (Peak 766.56M) | Time:00:02.42 | Mem:576.01M, Peak:576.01M | Scene, ViewLayer | Updating Objects | Copying Transformations to device
+Fra:1 Mem:749.02M (Peak 766.56M) | Time:00:02.42 | Mem:576.02M, Peak:576.02M | Scene, ViewLayer | Updating Objects | Applying Static Transformations
+Fra:1 Mem:749.02M (Peak 766.56M) | Time:00:02.43 | Mem:576.02M, Peak:576.02M | Scene, ViewLayer | Updating Particle Systems
+Fra:1 Mem:749.02M (Peak 766.56M) | Time:00:02.43 | Mem:576.02M, Peak:576.02M | Scene, ViewLayer | Updating Particle Systems | Copying Particles to device
+Fra:1 Mem:749.02M (Peak 766.56M) | Time:00:02.43 | Mem:576.02M, Peak:576.02M | Scene, ViewLayer | Updating Meshes
+Fra:1 Mem:749.85M (Peak 766.56M) | Time:00:02.43 | Mem:576.02M, Peak:576.02M | Scene, ViewLayer | Updating Mesh | Computing attributes
+Fra:1 Mem:753.68M (Peak 766.56M) | Time:00:02.44 | Mem:576.02M, Peak:576.02M | Scene, ViewLayer | Updating Mesh | Copying Attributes to device
+Fra:1 Mem:753.67M (Peak 766.56M) | Time:00:02.44 | Mem:579.84M, Peak:579.84M | Scene, ViewLayer | Updating Scene BVH | Building
+Fra:1 Mem:753.67M (Peak 766.56M) | Time:00:02.44 | Mem:579.84M, Peak:579.84M | Scene, ViewLayer | Updating Scene BVH | Building BVH
+Fra:1 Mem:753.67M (Peak 766.56M) | Time:00:02.44 | Mem:581.49M, Peak:581.49M | Scene, ViewLayer | Updating Scene BVH | Building BVH 0%
+Fra:1 Mem:753.67M (Peak 766.56M) | Time:00:02.45 | Mem:583.47M, Peak:585.12M | Scene, ViewLayer | Updating Scene BVH | Copying BVH to device
+Fra:1 Mem:753.67M (Peak 766.56M) | Time:00:02.46 | Mem:583.47M, Peak:585.12M | Scene, ViewLayer | Updating Mesh | Computing normals
+Fra:1 Mem:756.35M (Peak 766.56M) | Time:00:02.46 | Mem:583.47M, Peak:585.12M | Scene, ViewLayer | Updating Mesh | Copying Mesh to device
+Fra:1 Mem:756.35M (Peak 766.56M) | Time:00:02.46 | Mem:586.14M, Peak:586.14M | Scene, ViewLayer | Updating Objects Flags
+Fra:1 Mem:756.35M (Peak 766.56M) | Time:00:02.46 | Mem:586.14M, Peak:586.14M | Scene, ViewLayer | Updating Primitive Offsets
+Fra:1 Mem:756.35M (Peak 766.56M) | Time:00:02.46 | Mem:586.14M, Peak:586.14M | Scene, ViewLayer | Updating Images
+Fra:1 Mem:756.35M (Peak 766.56M) | Time:00:02.46 | Mem:586.14M, Peak:586.14M | Scene, ViewLayer | Updating Camera Volume
+Fra:1 Mem:756.35M (Peak 766.56M) | Time:00:02.46 | Mem:586.14M, Peak:586.14M | Scene, ViewLayer | Updating Lookup Tables
+Fra:1 Mem:756.35M (Peak 766.56M) | Time:00:02.46 | Mem:586.22M, Peak:586.22M | Scene, ViewLayer | Updating Lights
+Fra:1 Mem:756.35M (Peak 766.56M) | Time:00:02.46 | Mem:586.22M, Peak:586.22M | Scene, ViewLayer | Updating Lights | Computing tree
+Fra:1 Mem:756.35M (Peak 766.56M) | Time:00:02.47 | Mem:586.22M, Peak:586.22M | Scene, ViewLayer | Updating Integrator
+Fra:1 Mem:756.35M (Peak 766.56M) | Time:00:02.47 | Mem:586.22M, Peak:586.22M | Scene, ViewLayer | Updating Film
+Fra:1 Mem:756.35M (Peak 766.56M) | Time:00:02.47 | Mem:586.14M, Peak:586.22M | Scene, ViewLayer | Updating Lookup Tables
+Fra:1 Mem:756.35M (Peak 766.56M) | Time:00:02.47 | Mem:586.23M, Peak:586.23M | Scene, ViewLayer | Updating Baking
+Fra:1 Mem:756.35M (Peak 766.56M) | Time:00:02.47 | Mem:586.23M, Peak:586.23M | Scene, ViewLayer | Updating Device | Writing constant memory
+Fra:1 Mem:756.35M (Peak 766.56M) | Time:00:02.47 | Mem:586.23M, Peak:586.23M | Scene, ViewLayer | Sample 0/4
+Fra:1 Mem:798.56M (Peak 798.56M) | Time:00:02.97 | Remaining:00:01.51 | Mem:628.43M, Peak:628.43M | Scene, ViewLayer | Sample 1/4
+Fra:1 Mem:817.31M (Peak 854.81M) | Time:00:04.30 | Mem:628.43M, Peak:628.43M | Scene, ViewLayer | Sample 4/4
+Fra:1 Mem:817.31M (Peak 854.81M) | Time:00:04.30 | Mem:628.43M, Peak:628.43M | Scene, ViewLayer | Finished
+Saved: 'C:\Users\Usuario\Documents\Projetos\Unity\Infinite Gacha\InfiniteGacha\Docs\0.121.2\ModelAudit-20261023\Native\Weapons-1-205.png'
+Time: 00:04.53 (Saving: 00:00.21)
+
+SHEET Weapons 1 205
+08:37:31 | INFO: Data are loaded, start creating Blender stuff
+08:37:31 | INFO: Blender create Mesh node Wakizashi_LOD0
+08:37:31 | INFO: Blender create Mesh node Wakizashi_LOD1
+08:37:31 | INFO: Blender create Mesh node Wakizashi_LOD2
+08:37:31 | INFO: glTF import finished in 0.05s
+08:37:31 | INFO: Data are loaded, start creating Blender stuff
+08:37:31 | INFO: Blender create Mesh node Chakram_LOD0
+08:37:31 | INFO: Blender create Mesh node Chakram_LOD1
+08:37:31 | INFO: Blender create Mesh node Chakram_LOD2
+08:37:31 | INFO: glTF import finished in 0.03s
+08:37:32 | INFO: Data are loaded, start creating Blender stuff
+08:37:32 | INFO: Blender create Mesh node Crossbow_LOD0
+08:37:32 | INFO: Blender create Mesh node Crossbow_LOD1
+08:37:32 | INFO: Blender create Mesh node Crossbow_LOD2
+08:37:32 | INFO: glTF import finished in 0.03s
+08:37:32 | INFO: Data are loaded, start creating Blender stuff
+08:37:32 | INFO: Blender create Mesh node Grimoire_LOD0
+08:37:32 | INFO: Blender create Mesh node Grimoire_LOD1
+08:37:32 | INFO: Blender create Mesh node Grimoire_LOD2
+08:37:32 | INFO: glTF import finished in 0.03s
+08:37:32 | INFO: Data are loaded, start creating Blender stuff
+08:37:32 | INFO: Blender create Mesh node Mace_LOD0
+08:37:32 | INFO: Blender create Mesh node Mace_LOD1
+08:37:32 | INFO: Blender create Mesh node Mace_LOD2
+08:37:32 | INFO: glTF import finished in 0.04s
+08:37:32 | INFO: Data are loaded, start creating Blender stuff
+08:37:32 | INFO: Blender create Mesh node Wand_LOD0
+08:37:32 | INFO: Blender create Mesh node Wand_LOD1
+08:37:32 | INFO: Blender create Mesh node Wand_LOD2
+08:37:32 | INFO: glTF import finished in 0.04s
+08:37:32 | INFO: Data are loaded, start creating Blender stuff
+08:37:32 | INFO: Blender create Mesh node Axe_LOD0
+08:37:32 | INFO: Blender create Mesh node Axe_LOD1
+08:37:32 | INFO: Blender create Mesh node Axe_LOD2
+08:37:32 | INFO: glTF import finished in 0.04s
+08:37:32 | INFO: Data are loaded, start creating Blender stuff
+08:37:32 | INFO: Blender create Mesh node Dagger_LOD0
+08:37:32 | INFO: Blender create Mesh node Dagger_LOD1
+08:37:32 | INFO: Blender create Mesh node Dagger_LOD2
+08:37:32 | INFO: glTF import finished in 0.04s
+08:37:32 | INFO: Data are loaded, start creating Blender stuff
+08:37:32 | INFO: Blender create Mesh node Hammer_LOD0
+08:37:32 | INFO: Blender create Mesh node Hammer_LOD1
+08:37:32 | INFO: Blender create Mesh node Hammer_LOD2
+08:37:32 | INFO: glTF import finished in 0.03s
+08:37:32 | INFO: Data are loaded, start creating Blender stuff
+08:37:32 | INFO: Blender create Mesh node Spear_LOD0
+08:37:32 | INFO: Blender create Mesh node Spear_LOD1
+08:37:32 | INFO: Blender create Mesh node Spear_LOD2
+08:37:32 | INFO: glTF import finished in 0.04s
+08:37:32 | INFO: Data are loaded, start creating Blender stuff
+08:37:32 | INFO: Blender create Mesh node Staff_LOD0
+08:37:32 | INFO: Blender create Mesh node Staff_LOD1
+08:37:32 | INFO: Blender create Mesh node Staff_LOD2
+08:37:32 | INFO: glTF import finished in 0.04s
+08:37:32 | INFO: Data are loaded, start creating Blender stuff
+08:37:32 | INFO: Blender create Mesh node Sword_LOD0
+08:37:32 | INFO: Blender create Mesh node Sword_LOD1
+08:37:32 | INFO: Blender create Mesh node Sword_LOD2
+08:37:32 | INFO: glTF import finished in 0.04s
+Fra:1 Mem:171.35M (Peak 171.35M) | Time:00:00.01 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Wakizashi_ReviewOnly
+Fra:1 Mem:171.35M (Peak 171.35M) | Time:00:00.01 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Label
+Fra:1 Mem:172.00M (Peak 172.00M) | Time:00:00.01 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Label.001
+Fra:1 Mem:172.07M (Peak 172.07M) | Time:00:00.01 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Label.002
+Fra:1 Mem:172.11M (Peak 172.11M) | Time:00:00.01 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Label.003
+Fra:1 Mem:172.51M (Peak 172.51M) | Time:00:00.01 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Label.004
+Fra:1 Mem:172.55M (Peak 172.55M) | Time:00:00.01 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Label.005
+Fra:1 Mem:172.58M (Peak 172.58M) | Time:00:00.01 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Label.006
+Fra:1 Mem:172.58M (Peak 172.58M) | Time:00:00.01 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Chakram_ReviewOnly
+Fra:1 Mem:172.59M (Peak 172.59M) | Time:00:00.02 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Label.007
+Fra:1 Mem:173.28M (Peak 173.28M) | Time:00:00.02 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Label.008
+Fra:1 Mem:173.34M (Peak 173.34M) | Time:00:00.02 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Label.009
+Fra:1 Mem:173.69M (Peak 173.69M) | Time:00:00.02 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Label.010
+Fra:1 Mem:173.74M (Peak 173.74M) | Time:00:00.02 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Label.011
+Fra:1 Mem:173.77M (Peak 173.77M) | Time:00:00.02 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Sword_ReviewOnly
+Fra:1 Mem:174.13M (Peak 174.13M) | Time:00:00.02 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Crossbow_ReviewOnly
+Fra:1 Mem:175.52M (Peak 175.52M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Staff_ReviewOnly
+Fra:1 Mem:176.07M (Peak 176.07M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Grimoire_ReviewOnly
+Fra:1 Mem:177.23M (Peak 177.23M) | Time:00:00.04 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Spear_ReviewOnly
+Fra:1 Mem:177.77M (Peak 177.77M) | Time:00:00.04 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Mace_ReviewOnly
+Fra:1 Mem:178.98M (Peak 178.98M) | Time:00:00.05 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Hammer_ReviewOnly
+Fra:1 Mem:179.51M (Peak 179.51M) | Time:00:00.05 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Wand_ReviewOnly
+Fra:1 Mem:180.31M (Peak 180.31M) | Time:00:00.06 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Dagger_ReviewOnly
+Fra:1 Mem:181.48M (Peak 181.48M) | Time:00:00.06 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Axe_ReviewOnly
+Fra:1 Mem:182.37M (Peak 182.56M) | Time:00:00.07 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Initializing
+Fra:1 Mem:180.63M (Peak 182.56M) | Time:00:00.08 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Updating Images | Loading Meshy_AI_texture_0_normal.011
+Fra:1 Mem:180.63M (Peak 182.56M) | Time:00:00.08 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Updating Images | Loading Meshy_AI_Azure_Katana_1020211400_texture
+Fra:1 Mem:212.65M (Peak 228.64M) | Time:00:00.20 | Mem:16.00M, Peak:16.00M | Scene, ViewLayer | Updating Images | Loading Meshy_AI_texture_0_metallic-Meshy_AI_texture_0_roughness
+Fra:1 Mem:228.65M (Peak 244.66M) | Time:00:00.22 | Mem:32.00M, Peak:32.00M | Scene, ViewLayer | Updating Images | Loading Sword_Metallic-Sword_Roughness
+Fra:1 Mem:244.65M (Peak 260.66M) | Time:00:00.30 | Mem:48.00M, Peak:48.00M | Scene, ViewLayer | Updating Images | Loading Meshy_AI_texture_0_normal
+Fra:1 Mem:260.65M (Peak 276.66M) | Time:00:00.33 | Mem:64.00M, Peak:64.00M | Scene, ViewLayer | Updating Images | Loading Meshy_AI_Jeweled_Oathblade_1011041548_texture
+Fra:1 Mem:276.65M (Peak 292.66M) | Time:00:00.41 | Mem:80.00M, Peak:80.00M | Scene, ViewLayer | Updating Images | Loading Meshy_AI_Gilded_Sawring_1020122410_texture
+Fra:1 Mem:292.65M (Peak 308.66M) | Time:00:00.48 | Mem:96.00M, Peak:96.00M | Scene, ViewLayer | Updating Images | Loading Meshy_AI_texture_0_normal.010
+Fra:1 Mem:308.65M (Peak 324.66M) | Time:00:00.52 | Mem:112.00M, Peak:112.00M | Scene, ViewLayer | Updating Images | Loading Meshy_AI_texture_0_metallic-Meshy_AI_texture_0_roughness.001
+Fra:1 Mem:324.65M (Peak 340.66M) | Time:00:00.62 | Mem:128.00M, Peak:128.00M | Scene, ViewLayer | Updating Images | Loading Staff_Metallic-Staff_Roughness
+Fra:1 Mem:340.65M (Peak 356.66M) | Time:00:00.63 | Mem:144.00M, Peak:144.00M | Scene, ViewLayer | Updating Images | Loading Meshy_AI_texture_0_normal.001
+Fra:1 Mem:356.65M (Peak 372.66M) | Time:00:00.72 | Mem:160.00M, Peak:160.00M | Scene, ViewLayer | Updating Images | Loading Meshy_AI_Crystalwood_Staff_1011041601_texture
+Fra:1 Mem:372.65M (Peak 388.66M) | Time:00:00.74 | Mem:176.00M, Peak:176.00M | Scene, ViewLayer | Updating Images | Loading Meshy_AI_Gilded_Crossbow_1020122410_texture
+Fra:1 Mem:404.65M (Peak 420.66M) | Time:00:00.87 | Mem:192.00M, Peak:192.00M | Scene, ViewLayer | Updating Images | Loading Meshy_AI_texture_0_normal.009
+Fra:1 Mem:404.65M (Peak 420.66M) | Time:00:00.87 | Mem:208.00M, Peak:208.00M | Scene, ViewLayer | Updating Images | Loading Meshy_AI_texture_0_metallic-Meshy_AI_texture_0_roughness.002
+Fra:1 Mem:420.65M (Peak 436.66M) | Time:00:00.98 | Mem:224.00M, Peak:224.00M | Scene, ViewLayer | Updating Images | Loading Meshy_AI_texture_0_normal.002
+Fra:1 Mem:436.65M (Peak 452.66M) | Time:00:00.99 | Mem:240.00M, Peak:240.00M | Scene, ViewLayer | Updating Images | Loading Spear_Metallic-Spear_Roughness
+Fra:1 Mem:452.65M (Peak 484.67M) | Time:00:01.10 | Mem:272.00M, Peak:272.00M | Scene, ViewLayer | Updating Images | Loading Meshy_AI_Leafguard_Spear_1011041548_texture
+Fra:1 Mem:452.65M (Peak 484.67M) | Time:00:01.10 | Mem:272.00M, Peak:272.00M | Scene, ViewLayer | Updating Images | Loading Meshy_AI_Azure_Grimoire_1020122411_texture
+Fra:1 Mem:484.65M (Peak 500.66M) | Time:00:01.21 | Mem:288.00M, Peak:288.00M | Scene, ViewLayer | Updating Images | Loading Meshy_AI_texture_0_metallic-Meshy_AI_texture_0_roughness.003
+Fra:1 Mem:500.65M (Peak 516.66M) | Time:00:01.24 | Mem:304.00M, Peak:304.00M | Scene, ViewLayer | Updating Images | Loading Meshy_AI_texture_0_normal.008
+Fra:1 Mem:516.65M (Peak 532.66M) | Time:00:01.30 | Mem:320.00M, Peak:320.00M | Scene, ViewLayer | Updating Images | Loading Meshy_AI_texture_0_normal.003
+Fra:1 Mem:532.65M (Peak 548.66M) | Time:00:01.37 | Mem:336.00M, Peak:336.00M | Scene, ViewLayer | Updating Images | Loading Hammer_Metallic-Hammer_Roughness
+Fra:1 Mem:548.65M (Peak 564.66M) | Time:00:01.38 | Mem:352.00M, Peak:352.00M | Scene, ViewLayer | Updating Images | Loading Meshy_AI_Iron_Bulwark_Mace_1020122410_texture
+Fra:1 Mem:564.65M (Peak 580.66M) | Time:00:01.48 | Mem:368.00M, Peak:368.00M | Scene, ViewLayer | Updating Images | Loading Meshy_AI_Neon_Thunderhammer_1011041549_texture
+Fra:1 Mem:580.65M (Peak 596.66M) | Time:00:01.52 | Mem:384.00M, Peak:384.00M | Scene, ViewLayer | Updating Images | Loading Meshy_AI_texture_0_metallic-Meshy_AI_texture_0_roughness.004
+Fra:1 Mem:612.66M (Peak 628.67M) | Time:00:01.63 | Mem:400.00M, Peak:400.00M | Scene, ViewLayer | Updating Images | Loading Meshy_AI_texture_0_normal.007
+Fra:1 Mem:596.65M (Peak 628.67M) | Time:00:01.63 | Mem:416.00M, Peak:416.00M | Scene, ViewLayer | Updating Images | Loading Meshy_AI_texture_0_normal.004
+Fra:1 Mem:644.66M (Peak 660.67M) | Time:00:01.76 | Mem:432.00M, Peak:432.00M | Scene, ViewLayer | Updating Images | Loading Dagger_Metallic-Dagger_Roughness
+Fra:1 Mem:628.65M (Peak 660.67M) | Time:00:01.76 | Mem:448.00M, Peak:448.00M | Scene, ViewLayer | Updating Images | Loading Meshy_AI_Crystalwood_Wand_1020122410_texture
+Fra:1 Mem:660.65M (Peak 676.66M) | Time:00:01.87 | Mem:464.00M, Peak:464.00M | Scene, ViewLayer | Updating Images | Loading Meshy_AI_Chromatic_Dagger_1011041548_texture
+Fra:1 Mem:676.65M (Peak 692.66M) | Time:00:01.90 | Mem:480.00M, Peak:480.00M | Scene, ViewLayer | Updating Images | Loading Meshy_AI_texture_0_metallic-Meshy_AI_texture_0_roughness.005
+Fra:1 Mem:692.65M (Peak 708.66M) | Time:00:01.99 | Mem:496.00M, Peak:496.00M | Scene, ViewLayer | Updating Images | Loading Meshy_AI_texture_0_normal.005
+Fra:1 Mem:708.65M (Peak 724.66M) | Time:00:02.01 | Mem:512.00M, Peak:512.00M | Scene, ViewLayer | Updating Images | Loading Meshy_AI_texture_0_normal.006
+Fra:1 Mem:724.65M (Peak 740.66M) | Time:00:02.16 | Mem:528.00M, Peak:528.00M | Scene, ViewLayer | Updating Images | Loading Meshy_AI_Moonlit_Battleaxe_1011041548_texture
+Fra:1 Mem:740.65M (Peak 756.66M) | Time:00:02.17 | Mem:544.00M, Peak:544.00M | Scene, ViewLayer | Updating Images | Loading Axe_Metallic-Axe_Roughness
+Fra:1 Mem:755.02M (Peak 772.66M) | Time:00:02.30 | Mem:576.00M, Peak:576.00M | Scene, ViewLayer | Waiting for render to start
+Fra:1 Mem:755.02M (Peak 772.66M) | Time:00:02.30 | Mem:576.00M, Peak:576.00M | Scene, ViewLayer | Loading render kernels (may take a few minutes the first time)
+Fra:1 Mem:755.02M (Peak 772.66M) | Time:00:02.30 | Mem:576.00M, Peak:576.00M | Scene, ViewLayer | Updating Scene
+Fra:1 Mem:755.02M (Peak 772.66M) | Time:00:02.30 | Mem:576.00M, Peak:576.00M | Scene, ViewLayer | Updating Shaders
+Fra:1 Mem:755.12M (Peak 772.66M) | Time:00:02.30 | Mem:576.01M, Peak:576.01M | Scene, ViewLayer | Updating Procedurals
+Fra:1 Mem:755.12M (Peak 772.66M) | Time:00:02.30 | Mem:576.01M, Peak:576.01M | Scene, ViewLayer | Updating Background
+Fra:1 Mem:755.12M (Peak 772.66M) | Time:00:02.30 | Mem:576.01M, Peak:576.01M | Scene, ViewLayer | Updating Camera
+Fra:1 Mem:755.12M (Peak 772.66M) | Time:00:02.30 | Mem:576.01M, Peak:576.01M | Scene, ViewLayer | Updating Meshes Flags
+Fra:1 Mem:755.12M (Peak 772.66M) | Time:00:02.30 | Mem:576.01M, Peak:576.01M | Scene, ViewLayer | Updating Objects
+Fra:1 Mem:755.12M (Peak 772.66M) | Time:00:02.30 | Mem:576.01M, Peak:576.01M | Scene, ViewLayer | Updating Objects | Copying Transformations to device
+Fra:1 Mem:755.12M (Peak 772.66M) | Time:00:02.30 | Mem:576.02M, Peak:576.02M | Scene, ViewLayer | Updating Objects | Applying Static Transformations
+Fra:1 Mem:755.12M (Peak 772.66M) | Time:00:02.30 | Mem:576.02M, Peak:576.02M | Scene, ViewLayer | Updating Particle Systems
+Fra:1 Mem:755.12M (Peak 772.66M) | Time:00:02.31 | Mem:576.02M, Peak:576.02M | Scene, ViewLayer | Updating Particle Systems | Copying Particles to device
+Fra:1 Mem:755.12M (Peak 772.66M) | Time:00:02.31 | Mem:576.02M, Peak:576.02M | Scene, ViewLayer | Updating Meshes
+Fra:1 Mem:755.96M (Peak 772.66M) | Time:00:02.31 | Mem:576.02M, Peak:576.02M | Scene, ViewLayer | Updating Mesh | Computing attributes
+Fra:1 Mem:759.86M (Peak 772.66M) | Time:00:02.31 | Mem:576.02M, Peak:576.02M | Scene, ViewLayer | Updating Mesh | Copying Attributes to device
+Fra:1 Mem:759.85M (Peak 772.66M) | Time:00:02.31 | Mem:579.91M, Peak:579.91M | Scene, ViewLayer | Updating Scene BVH | Building
+Fra:1 Mem:759.85M (Peak 772.66M) | Time:00:02.31 | Mem:579.91M, Peak:579.91M | Scene, ViewLayer | Updating Scene BVH | Building BVH
+Fra:1 Mem:759.85M (Peak 772.66M) | Time:00:02.31 | Mem:581.59M, Peak:581.59M | Scene, ViewLayer | Updating Scene BVH | Building BVH 0%
+Fra:1 Mem:759.85M (Peak 772.66M) | Time:00:02.33 | Mem:583.59M, Peak:585.28M | Scene, ViewLayer | Updating Scene BVH | Copying BVH to device
+Fra:1 Mem:759.85M (Peak 772.66M) | Time:00:02.33 | Mem:583.59M, Peak:585.28M | Scene, ViewLayer | Updating Mesh | Computing normals
+Fra:1 Mem:762.52M (Peak 772.66M) | Time:00:02.33 | Mem:583.59M, Peak:585.28M | Scene, ViewLayer | Updating Mesh | Copying Mesh to device
+Fra:1 Mem:762.52M (Peak 772.66M) | Time:00:02.33 | Mem:586.26M, Peak:586.26M | Scene, ViewLayer | Updating Objects Flags
+Fra:1 Mem:762.52M (Peak 772.66M) | Time:00:02.33 | Mem:586.26M, Peak:586.26M | Scene, ViewLayer | Updating Primitive Offsets
+Fra:1 Mem:762.52M (Peak 772.66M) | Time:00:02.33 | Mem:586.26M, Peak:586.26M | Scene, ViewLayer | Updating Images
+Fra:1 Mem:762.52M (Peak 772.66M) | Time:00:02.33 | Mem:586.26M, Peak:586.26M | Scene, ViewLayer | Updating Camera Volume
+Fra:1 Mem:762.52M (Peak 772.66M) | Time:00:02.33 | Mem:586.26M, Peak:586.26M | Scene, ViewLayer | Updating Lookup Tables
+Fra:1 Mem:762.52M (Peak 772.66M) | Time:00:02.33 | Mem:586.35M, Peak:586.35M | Scene, ViewLayer | Updating Lights
+Fra:1 Mem:762.52M (Peak 772.66M) | Time:00:02.33 | Mem:586.35M, Peak:586.35M | Scene, ViewLayer | Updating Lights | Computing tree
+Fra:1 Mem:762.52M (Peak 772.66M) | Time:00:02.33 | Mem:586.35M, Peak:586.35M | Scene, ViewLayer | Updating Integrator
+Fra:1 Mem:762.52M (Peak 772.66M) | Time:00:02.33 | Mem:586.35M, Peak:586.35M | Scene, ViewLayer | Updating Film
+Fra:1 Mem:762.53M (Peak 772.66M) | Time:00:02.33 | Mem:586.27M, Peak:586.35M | Scene, ViewLayer | Updating Lookup Tables
+Fra:1 Mem:762.53M (Peak 772.66M) | Time:00:02.33 | Mem:586.35M, Peak:586.35M | Scene, ViewLayer | Updating Baking
+Fra:1 Mem:762.53M (Peak 772.66M) | Time:00:02.33 | Mem:586.35M, Peak:586.35M | Scene, ViewLayer | Updating Device | Writing constant memory
+Fra:1 Mem:762.53M (Peak 772.66M) | Time:00:02.34 | Mem:586.35M, Peak:586.35M | Scene, ViewLayer | Sample 0/4
+Fra:1 Mem:804.74M (Peak 804.74M) | Time:00:02.81 | Remaining:00:01.41 | Mem:628.55M, Peak:628.55M | Scene, ViewLayer | Sample 1/4
+Fra:1 Mem:823.49M (Peak 860.99M) | Time:00:04.34 | Mem:628.55M, Peak:628.55M | Scene, ViewLayer | Sample 4/4
+Fra:1 Mem:823.49M (Peak 860.99M) | Time:00:04.34 | Mem:628.55M, Peak:628.55M | Scene, ViewLayer | Finished
+Saved: 'C:\Users\Usuario\Documents\Projetos\Unity\Infinite Gacha\InfiniteGacha\Docs\0.121.2\ModelAudit-20261023\Native\Weapons-2-25.png'
+Time: 00:04.63 (Saving: 00:00.28)
+
+SHEET Weapons 2 25
+08:37:37 | INFO: Data are loaded, start creating Blender stuff
+08:37:37 | INFO: Blender create Mesh node Wakizashi_LOD0
+08:37:37 | INFO: Blender create Mesh node Wakizashi_LOD1
+08:37:37 | INFO: Blender create Mesh node Wakizashi_LOD2
+08:37:37 | INFO: glTF import finished in 0.04s
+08:37:37 | INFO: Data are loaded, start creating Blender stuff
+08:37:37 | INFO: Blender create Mesh node Chakram_LOD0
+08:37:37 | INFO: Blender create Mesh node Chakram_LOD1
+08:37:37 | INFO: Blender create Mesh node Chakram_LOD2
+08:37:37 | INFO: glTF import finished in 0.03s
+08:37:37 | INFO: Data are loaded, start creating Blender stuff
+08:37:37 | INFO: Blender create Mesh node Crossbow_LOD0
+08:37:37 | INFO: Blender create Mesh node Crossbow_LOD1
+08:37:37 | INFO: Blender create Mesh node Crossbow_LOD2
+08:37:37 | INFO: glTF import finished in 0.03s
+08:37:37 | INFO: Data are loaded, start creating Blender stuff
+08:37:37 | INFO: Blender create Mesh node Grimoire_LOD0
+08:37:37 | INFO: Blender create Mesh node Grimoire_LOD1
+08:37:37 | INFO: Blender create Mesh node Grimoire_LOD2
+08:37:37 | INFO: glTF import finished in 0.03s
+08:37:37 | INFO: Data are loaded, start creating Blender stuff
+08:37:37 | INFO: Blender create Mesh node Mace_LOD0
+08:37:37 | INFO: Blender create Mesh node Mace_LOD1
+08:37:37 | INFO: Blender create Mesh node Mace_LOD2
+08:37:37 | INFO: glTF import finished in 0.02s
+08:37:37 | INFO: Data are loaded, start creating Blender stuff
+08:37:37 | INFO: Blender create Mesh node Wand_LOD0
+08:37:37 | INFO: Blender create Mesh node Wand_LOD1
+08:37:37 | INFO: Blender create Mesh node Wand_LOD2
+08:37:37 | INFO: glTF import finished in 0.03s
+08:37:37 | INFO: Data are loaded, start creating Blender stuff
+08:37:37 | INFO: Blender create Mesh node Axe_LOD0
+08:37:37 | INFO: Blender create Mesh node Axe_LOD1
+08:37:37 | INFO: Blender create Mesh node Axe_LOD2
+08:37:37 | INFO: glTF import finished in 0.03s
+08:37:37 | INFO: Data are loaded, start creating Blender stuff
+08:37:37 | INFO: Blender create Mesh node Dagger_LOD0
+08:37:37 | INFO: Blender create Mesh node Dagger_LOD1
+08:37:37 | INFO: Blender create Mesh node Dagger_LOD2
+08:37:37 | INFO: glTF import finished in 0.03s
+08:37:37 | INFO: Data are loaded, start creating Blender stuff
+08:37:37 | INFO: Blender create Mesh node Hammer_LOD0
+08:37:38 | INFO: Blender create Mesh node Hammer_LOD1
+08:37:38 | INFO: Blender create Mesh node Hammer_LOD2
+08:37:38 | INFO: glTF import finished in 0.03s
+08:37:38 | INFO: Data are loaded, start creating Blender stuff
+08:37:38 | INFO: Blender create Mesh node Spear_LOD0
+08:37:38 | INFO: Blender create Mesh node Spear_LOD1
+08:37:38 | INFO: Blender create Mesh node Spear_LOD2
+08:37:38 | INFO: glTF import finished in 0.03s
+08:37:38 | INFO: Data are loaded, start creating Blender stuff
+08:37:38 | INFO: Blender create Mesh node Staff_LOD0
+08:37:38 | INFO: Blender create Mesh node Staff_LOD1
+08:37:38 | INFO: Blender create Mesh node Staff_LOD2
+08:37:38 | INFO: glTF import finished in 0.03s
+08:37:38 | INFO: Data are loaded, start creating Blender stuff
+08:37:38 | INFO: Blender create Mesh node Sword_LOD0
+08:37:38 | INFO: Blender create Mesh node Sword_LOD1
+08:37:38 | INFO: Blender create Mesh node Sword_LOD2
+08:37:38 | INFO: glTF import finished in 0.04s
+Fra:1 Mem:171.35M (Peak 171.35M) | Time:00:00.00 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Wakizashi_ReviewOnly
+Fra:1 Mem:171.35M (Peak 171.35M) | Time:00:00.00 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Label
+Fra:1 Mem:171.78M (Peak 171.78M) | Time:00:00.01 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Label.001
+Fra:1 Mem:172.07M (Peak 172.07M) | Time:00:00.01 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Label.002
+Fra:1 Mem:172.14M (Peak 172.14M) | Time:00:00.01 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Label.003
+Fra:1 Mem:172.20M (Peak 172.20M) | Time:00:00.01 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Label.004
+Fra:1 Mem:172.24M (Peak 172.24M) | Time:00:00.01 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Label.005
+Fra:1 Mem:172.58M (Peak 172.58M) | Time:00:00.01 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Label.006
+Fra:1 Mem:172.60M (Peak 172.60M) | Time:00:00.01 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Label.007
+Fra:1 Mem:172.69M (Peak 172.69M) | Time:00:00.01 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Label.008
+Fra:1 Mem:172.74M (Peak 172.74M) | Time:00:00.01 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Label.009
+Fra:1 Mem:172.79M (Peak 172.79M) | Time:00:00.01 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Label.010
+Fra:1 Mem:172.84M (Peak 172.84M) | Time:00:00.01 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Label.011
+Fra:1 Mem:172.88M (Peak 172.88M) | Time:00:00.01 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Sword_ReviewOnly
+Fra:1 Mem:173.23M (Peak 173.23M) | Time:00:00.01 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Chakram_ReviewOnly
+Fra:1 Mem:174.65M (Peak 174.65M) | Time:00:00.02 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Staff_ReviewOnly
+Fra:1 Mem:174.93M (Peak 174.93M) | Time:00:00.02 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Crossbow_ReviewOnly
+Fra:1 Mem:176.37M (Peak 176.37M) | Time:00:00.02 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Spear_ReviewOnly
+Fra:1 Mem:176.66M (Peak 176.66M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Grimoire_ReviewOnly
+Fra:1 Mem:178.11M (Peak 178.35M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Mace_ReviewOnly
+Fra:1 Mem:178.11M (Peak 178.35M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Hammer_ReviewOnly
+Fra:1 Mem:179.71M (Peak 179.71M) | Time:00:00.04 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Dagger_ReviewOnly
+Fra:1 Mem:179.94M (Peak 179.94M) | Time:00:00.04 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Wand_ReviewOnly
+Fra:1 Mem:181.48M (Peak 181.58M) | Time:00:00.05 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Axe_ReviewOnly
+Fra:1 Mem:182.37M (Peak 182.57M) | Time:00:00.06 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Initializing
+Fra:1 Mem:180.63M (Peak 182.57M) | Time:00:00.06 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Updating Images | Loading Meshy_AI_texture_0_normal.011
+Fra:1 Mem:180.63M (Peak 182.57M) | Time:00:00.06 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Updating Images | Loading Meshy_AI_Azure_Katana_1020211400_texture
+Fra:1 Mem:212.65M (Peak 228.65M) | Time:00:00.20 | Mem:16.00M, Peak:16.00M | Scene, ViewLayer | Updating Images | Loading Meshy_AI_texture_0_metallic-Meshy_AI_texture_0_roughness
+Fra:1 Mem:228.65M (Peak 244.66M) | Time:00:00.24 | Mem:32.00M, Peak:32.00M | Scene, ViewLayer | Updating Images | Loading Sword_Metallic-Sword_Roughness
+Fra:1 Mem:244.65M (Peak 260.66M) | Time:00:00.34 | Mem:48.00M, Peak:48.00M | Scene, ViewLayer | Updating Images | Loading Meshy_AI_texture_0_normal
+Fra:1 Mem:260.65M (Peak 276.66M) | Time:00:00.38 | Mem:64.00M, Peak:64.00M | Scene, ViewLayer | Updating Images | Loading Meshy_AI_Jeweled_Oathblade_1011041548_texture
+Fra:1 Mem:276.65M (Peak 292.66M) | Time:00:00.46 | Mem:80.00M, Peak:80.00M | Scene, ViewLayer | Updating Images | Loading Meshy_AI_Gilded_Sawring_1020122410_texture
+Fra:1 Mem:292.65M (Peak 308.66M) | Time:00:00.54 | Mem:96.00M, Peak:96.00M | Scene, ViewLayer | Updating Images | Loading Meshy_AI_texture_0_normal.010
+Fra:1 Mem:308.65M (Peak 324.66M) | Time:00:00.58 | Mem:112.00M, Peak:112.00M | Scene, ViewLayer | Updating Images | Loading Meshy_AI_texture_0_metallic-Meshy_AI_texture_0_roughness.001
+Fra:1 Mem:324.65M (Peak 340.66M) | Time:00:00.70 | Mem:128.00M, Peak:128.00M | Scene, ViewLayer | Updating Images | Loading Staff_Metallic-Staff_Roughness
+Fra:1 Mem:340.65M (Peak 356.66M) | Time:00:00.71 | Mem:144.00M, Peak:144.00M | Scene, ViewLayer | Updating Images | Loading Meshy_AI_texture_0_normal.001
+Fra:1 Mem:356.65M (Peak 372.66M) | Time:00:00.79 | Mem:160.00M, Peak:160.00M | Scene, ViewLayer | Updating Images | Loading Meshy_AI_Crystalwood_Staff_1011041601_texture
+Fra:1 Mem:372.65M (Peak 388.66M) | Time:00:00.81 | Mem:176.00M, Peak:176.00M | Scene, ViewLayer | Updating Images | Loading Meshy_AI_Gilded_Crossbow_1020122410_texture
+Fra:1 Mem:388.65M (Peak 404.66M) | Time:00:00.95 | Mem:192.00M, Peak:192.00M | Scene, ViewLayer | Updating Images | Loading Meshy_AI_texture_0_normal.009
+Fra:1 Mem:404.65M (Peak 420.66M) | Time:00:00.95 | Mem:208.00M, Peak:208.00M | Scene, ViewLayer | Updating Images | Loading Meshy_AI_texture_0_metallic-Meshy_AI_texture_0_roughness.002
+Fra:1 Mem:436.66M (Peak 452.67M) | Time:00:01.07 | Mem:224.00M, Peak:224.00M | Scene, ViewLayer | Updating Images | Loading Meshy_AI_texture_0_normal.002
+Fra:1 Mem:436.65M (Peak 452.67M) | Time:00:01.07 | Mem:240.00M, Peak:240.00M | Scene, ViewLayer | Updating Images | Loading Spear_Metallic-Spear_Roughness
+Fra:1 Mem:452.65M (Peak 468.66M) | Time:00:01.18 | Mem:256.00M, Peak:256.00M | Scene, ViewLayer | Updating Images | Loading Meshy_AI_Leafguard_Spear_1011041548_texture
+Fra:1 Mem:468.65M (Peak 484.66M) | Time:00:01.20 | Mem:272.00M, Peak:272.00M | Scene, ViewLayer | Updating Images | Loading Meshy_AI_Azure_Grimoire_1020122411_texture
+Fra:1 Mem:484.65M (Peak 500.66M) | Time:00:01.31 | Mem:288.00M, Peak:288.00M | Scene, ViewLayer | Updating Images | Loading Meshy_AI_texture_0_metallic-Meshy_AI_texture_0_roughness.003
+Fra:1 Mem:500.65M (Peak 516.66M) | Time:00:01.32 | Mem:304.00M, Peak:304.00M | Scene, ViewLayer | Updating Images | Loading Meshy_AI_texture_0_normal.008
+Fra:1 Mem:516.65M (Peak 532.66M) | Time:00:01.41 | Mem:320.00M, Peak:320.00M | Scene, ViewLayer | Updating Images | Loading Meshy_AI_texture_0_normal.003
+Fra:1 Mem:532.65M (Peak 548.66M) | Time:00:01.47 | Mem:336.00M, Peak:336.00M | Scene, ViewLayer | Updating Images | Loading Hammer_Metallic-Hammer_Roughness
+Fra:1 Mem:548.65M (Peak 564.66M) | Time:00:01.51 | Mem:352.00M, Peak:352.00M | Scene, ViewLayer | Updating Images | Loading Meshy_AI_Iron_Bulwark_Mace_1020122410_texture
+Fra:1 Mem:564.65M (Peak 580.66M) | Time:00:01.60 | Mem:368.00M, Peak:368.00M | Scene, ViewLayer | Updating Images | Loading Meshy_AI_Neon_Thunderhammer_1011041549_texture
+Fra:1 Mem:580.65M (Peak 596.66M) | Time:00:01.65 | Mem:384.00M, Peak:384.00M | Scene, ViewLayer | Updating Images | Loading Meshy_AI_texture_0_metallic-Meshy_AI_texture_0_roughness.004
+Fra:1 Mem:596.65M (Peak 612.66M) | Time:00:01.73 | Mem:400.00M, Peak:400.00M | Scene, ViewLayer | Updating Images | Loading Meshy_AI_texture_0_normal.007
+Fra:1 Mem:612.65M (Peak 628.66M) | Time:00:01.76 | Mem:416.00M, Peak:416.00M | Scene, ViewLayer | Updating Images | Loading Meshy_AI_texture_0_normal.004
+Fra:1 Mem:628.65M (Peak 644.66M) | Time:00:01.85 | Mem:432.00M, Peak:432.00M | Scene, ViewLayer | Updating Images | Loading Dagger_Metallic-Dagger_Roughness
+Fra:1 Mem:644.65M (Peak 660.66M) | Time:00:01.88 | Mem:448.00M, Peak:448.00M | Scene, ViewLayer | Updating Images | Loading Meshy_AI_Crystalwood_Wand_1020122410_texture
+Fra:1 Mem:660.65M (Peak 676.66M) | Time:00:01.97 | Mem:464.00M, Peak:464.00M | Scene, ViewLayer | Updating Images | Loading Meshy_AI_Chromatic_Dagger_1011041548_texture
+Fra:1 Mem:676.65M (Peak 692.66M) | Time:00:02.04 | Mem:480.00M, Peak:480.00M | Scene, ViewLayer | Updating Images | Loading Meshy_AI_texture_0_metallic-Meshy_AI_texture_0_roughness.005
+Fra:1 Mem:692.65M (Peak 708.66M) | Time:00:02.12 | Mem:496.00M, Peak:496.00M | Scene, ViewLayer | Updating Images | Loading Meshy_AI_texture_0_normal.006
+Fra:1 Mem:708.65M (Peak 724.66M) | Time:00:02.13 | Mem:512.00M, Peak:512.00M | Scene, ViewLayer | Updating Images | Loading Meshy_AI_texture_0_normal.005
+Fra:1 Mem:724.65M (Peak 740.66M) | Time:00:02.25 | Mem:528.00M, Peak:528.00M | Scene, ViewLayer | Updating Images | Loading Axe_Metallic-Axe_Roughness
+Fra:1 Mem:740.65M (Peak 756.66M) | Time:00:02.27 | Mem:544.00M, Peak:544.00M | Scene, ViewLayer | Updating Images | Loading Meshy_AI_Moonlit_Battleaxe_1011041548_texture
+Fra:1 Mem:755.03M (Peak 772.66M) | Time:00:02.40 | Mem:576.00M, Peak:576.00M | Scene, ViewLayer | Waiting for render to start
+Fra:1 Mem:755.03M (Peak 772.66M) | Time:00:02.40 | Mem:576.00M, Peak:576.00M | Scene, ViewLayer | Loading render kernels (may take a few minutes the first time)
+Fra:1 Mem:755.03M (Peak 772.66M) | Time:00:02.40 | Mem:576.00M, Peak:576.00M | Scene, ViewLayer | Updating Scene
+Fra:1 Mem:755.03M (Peak 772.66M) | Time:00:02.41 | Mem:576.00M, Peak:576.00M | Scene, ViewLayer | Updating Shaders
+Fra:1 Mem:755.12M (Peak 772.66M) | Time:00:02.41 | Mem:576.01M, Peak:576.01M | Scene, ViewLayer | Updating Procedurals
+Fra:1 Mem:755.12M (Peak 772.66M) | Time:00:02.41 | Mem:576.01M, Peak:576.01M | Scene, ViewLayer | Updating Background
+Fra:1 Mem:755.12M (Peak 772.66M) | Time:00:02.41 | Mem:576.01M, Peak:576.01M | Scene, ViewLayer | Updating Camera
+Fra:1 Mem:755.12M (Peak 772.66M) | Time:00:02.41 | Mem:576.01M, Peak:576.01M | Scene, ViewLayer | Updating Meshes Flags
+Fra:1 Mem:755.12M (Peak 772.66M) | Time:00:02.41 | Mem:576.01M, Peak:576.01M | Scene, ViewLayer | Updating Objects
+Fra:1 Mem:755.12M (Peak 772.66M) | Time:00:02.41 | Mem:576.01M, Peak:576.01M | Scene, ViewLayer | Updating Objects | Copying Transformations to device
+Fra:1 Mem:755.12M (Peak 772.66M) | Time:00:02.41 | Mem:576.02M, Peak:576.02M | Scene, ViewLayer | Updating Objects | Applying Static Transformations
+Fra:1 Mem:755.12M (Peak 772.66M) | Time:00:02.41 | Mem:576.02M, Peak:576.02M | Scene, ViewLayer | Updating Particle Systems
+Fra:1 Mem:755.12M (Peak 772.66M) | Time:00:02.41 | Mem:576.02M, Peak:576.02M | Scene, ViewLayer | Updating Particle Systems | Copying Particles to device
+Fra:1 Mem:755.12M (Peak 772.66M) | Time:00:02.41 | Mem:576.02M, Peak:576.02M | Scene, ViewLayer | Updating Meshes
+Fra:1 Mem:755.96M (Peak 772.66M) | Time:00:02.41 | Mem:576.02M, Peak:576.02M | Scene, ViewLayer | Updating Mesh | Computing attributes
+Fra:1 Mem:759.86M (Peak 772.66M) | Time:00:02.41 | Mem:576.02M, Peak:576.02M | Scene, ViewLayer | Updating Mesh | Copying Attributes to device
+Fra:1 Mem:759.85M (Peak 772.66M) | Time:00:02.41 | Mem:579.91M, Peak:579.91M | Scene, ViewLayer | Updating Scene BVH | Building
+Fra:1 Mem:759.85M (Peak 772.66M) | Time:00:02.41 | Mem:579.91M, Peak:579.91M | Scene, ViewLayer | Updating Scene BVH | Building BVH
+Fra:1 Mem:759.85M (Peak 772.66M) | Time:00:02.41 | Mem:581.59M, Peak:581.59M | Scene, ViewLayer | Updating Scene BVH | Building BVH 0%
+Fra:1 Mem:759.85M (Peak 772.66M) | Time:00:02.43 | Mem:583.59M, Peak:585.28M | Scene, ViewLayer | Updating Scene BVH | Copying BVH to device
+Fra:1 Mem:759.85M (Peak 772.66M) | Time:00:02.43 | Mem:583.59M, Peak:585.28M | Scene, ViewLayer | Updating Mesh | Computing normals
+Fra:1 Mem:762.52M (Peak 772.66M) | Time:00:02.43 | Mem:583.59M, Peak:585.28M | Scene, ViewLayer | Updating Mesh | Copying Mesh to device
+Fra:1 Mem:762.52M (Peak 772.66M) | Time:00:02.43 | Mem:586.26M, Peak:586.26M | Scene, ViewLayer | Updating Objects Flags
+Fra:1 Mem:762.52M (Peak 772.66M) | Time:00:02.43 | Mem:586.26M, Peak:586.26M | Scene, ViewLayer | Updating Primitive Offsets
+Fra:1 Mem:762.52M (Peak 772.66M) | Time:00:02.43 | Mem:586.26M, Peak:586.26M | Scene, ViewLayer | Updating Images
+Fra:1 Mem:762.52M (Peak 772.66M) | Time:00:02.43 | Mem:586.26M, Peak:586.26M | Scene, ViewLayer | Updating Camera Volume
+Fra:1 Mem:762.52M (Peak 772.66M) | Time:00:02.43 | Mem:586.26M, Peak:586.26M | Scene, ViewLayer | Updating Lookup Tables
+Fra:1 Mem:762.52M (Peak 772.66M) | Time:00:02.43 | Mem:586.35M, Peak:586.35M | Scene, ViewLayer | Updating Lights
+Fra:1 Mem:762.52M (Peak 772.66M) | Time:00:02.43 | Mem:586.35M, Peak:586.35M | Scene, ViewLayer | Updating Lights | Computing tree
+Fra:1 Mem:762.52M (Peak 772.66M) | Time:00:02.43 | Mem:586.35M, Peak:586.35M | Scene, ViewLayer | Updating Integrator
+Fra:1 Mem:762.52M (Peak 772.66M) | Time:00:02.43 | Mem:586.35M, Peak:586.35M | Scene, ViewLayer | Updating Film
+Fra:1 Mem:762.53M (Peak 772.66M) | Time:00:02.43 | Mem:586.27M, Peak:586.35M | Scene, ViewLayer | Updating Lookup Tables
+Fra:1 Mem:762.53M (Peak 772.66M) | Time:00:02.43 | Mem:586.35M, Peak:586.35M | Scene, ViewLayer | Updating Baking
+Fra:1 Mem:762.53M (Peak 772.66M) | Time:00:02.43 | Mem:586.35M, Peak:586.35M | Scene, ViewLayer | Updating Device | Writing constant memory
+Fra:1 Mem:762.53M (Peak 772.66M) | Time:00:02.43 | Mem:586.35M, Peak:586.35M | Scene, ViewLayer | Sample 0/4
+Fra:1 Mem:804.74M (Peak 804.74M) | Time:00:02.89 | Remaining:00:01.36 | Mem:628.55M, Peak:628.55M | Scene, ViewLayer | Sample 1/4
+Fra:1 Mem:823.49M (Peak 860.99M) | Time:00:05.00 | Mem:628.55M, Peak:628.55M | Scene, ViewLayer | Sample 4/4
+Fra:1 Mem:823.49M (Peak 860.99M) | Time:00:05.00 | Mem:628.55M, Peak:628.55M | Scene, ViewLayer | Finished
+Saved: 'C:\Users\Usuario\Documents\Projetos\Unity\Infinite Gacha\InfiniteGacha\Docs\0.121.2\ModelAudit-20261023\Native\Weapons-2-205.png'
+Time: 00:05.60 (Saving: 00:00.57)
+
+SHEET Weapons 2 205
+08:37:43 | INFO: Data are loaded, start creating Blender stuff
+08:37:43 | INFO: Blender create Mesh node ForestLog_LOD0
+08:37:44 | INFO: Blender create Mesh node ForestLog_LOD1
+08:37:44 | INFO: Blender create Mesh node ForestLog_LOD2
+08:37:44 | INFO: glTF import finished in 0.05s
+08:37:44 | INFO: Data are loaded, start creating Blender stuff
+08:37:44 | INFO: Blender create Mesh node ForestTree_LOD0
+08:37:44 | INFO: Blender create Mesh node ForestTree_LOD1
+08:37:44 | INFO: Blender create Mesh node ForestTree_LOD2
+08:37:44 | INFO: glTF import finished in 0.03s
+08:37:44 | INFO: Data are loaded, start creating Blender stuff
+08:37:44 | INFO: Blender create Mesh node MineCart_LOD0
+08:37:44 | INFO: Blender create Mesh node MineCart_LOD1
+08:37:44 | INFO: Blender create Mesh node MineCart_LOD2
+08:37:44 | INFO: glTF import finished in 0.03s
+08:37:44 | INFO: Data are loaded, start creating Blender stuff
+08:37:44 | INFO: Blender create Mesh node MineCrystal_LOD0
+08:37:44 | INFO: Blender create Mesh node MineCrystal_LOD1
+08:37:44 | INFO: Blender create Mesh node MineCrystal_LOD2
+08:37:44 | INFO: glTF import finished in 0.03s
+08:37:44 | INFO: Data are loaded, start creating Blender stuff
+08:37:44 | INFO: Blender create Mesh node MineTower_LOD0
+08:37:44 | INFO: Blender create Mesh node MineTower_LOD1
+08:37:44 | INFO: Blender create Mesh node MineTower_LOD2
+08:37:44 | INFO: glTF import finished in 0.04s
+08:37:44 | INFO: Data are loaded, start creating Blender stuff
+08:37:44 | INFO: Blender create Mesh node PlainsGrass_LOD0
+08:37:44 | INFO: Blender create Mesh node PlainsGrass_LOD1
+08:37:44 | INFO: Blender create Mesh node PlainsGrass_LOD2
+08:37:44 | INFO: glTF import finished in 0.03s
+08:37:44 | INFO: Data are loaded, start creating Blender stuff
+08:37:44 | INFO: Blender create Mesh node PlainsRocks_LOD0
+08:37:44 | INFO: Blender create Mesh node PlainsRocks_LOD1
+08:37:44 | INFO: Blender create Mesh node PlainsRocks_LOD2
+08:37:44 | INFO: glTF import finished in 0.03s
+08:37:44 | INFO: Data are loaded, start creating Blender stuff
+08:37:44 | INFO: Blender create Mesh node Rocks_LOD0
+08:37:44 | INFO: Blender create Mesh node Rocks_LOD1
+08:37:44 | INFO: Blender create Mesh node Rocks_LOD2
+08:37:44 | INFO: glTF import finished in 0.03s
+08:37:44 | INFO: Data are loaded, start creating Blender stuff
+08:37:44 | INFO: Blender create Mesh node TreeBroadleaf_LOD0
+08:37:44 | INFO: Blender create Mesh node TreeBroadleaf_LOD1
+08:37:44 | INFO: Blender create Mesh node TreeBroadleaf_LOD2
+08:37:44 | INFO: glTF import finished in 0.04s
+08:37:44 | INFO: Data are loaded, start creating Blender stuff
+08:37:44 | INFO: Blender create Mesh node TreeEvergreen_LOD0
+08:37:44 | INFO: Blender create Mesh node TreeEvergreen_LOD1
+08:37:44 | INFO: Blender create Mesh node TreeEvergreen_LOD2
+08:37:44 | INFO: glTF import finished in 0.04s
+08:37:44 | INFO: Data are loaded, start creating Blender stuff
+08:37:44 | INFO: Blender create Mesh node Wall_LOD0
+08:37:44 | INFO: Blender create Mesh node Wall_LOD1
+08:37:44 | INFO: Blender create Mesh node Wall_LOD2
+08:37:44 | INFO: glTF import finished in 0.04s
+08:37:44 | INFO: Data are loaded, start creating Blender stuff
+08:37:44 | INFO: Blender create Mesh node Well_LOD0
+08:37:44 | INFO: Blender create Mesh node Well_LOD1
+08:37:44 | INFO: Blender create Mesh node Well_LOD2
+08:37:44 | INFO: glTF import finished in 0.04s
+Fra:1 Mem:137.10M (Peak 137.10M) | Time:00:00.01 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Label
+Fra:1 Mem:137.10M (Peak 137.10M) | Time:00:00.01 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | ForestLog_ReviewOnly
+Fra:1 Mem:137.18M (Peak 137.18M) | Time:00:00.01 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Label.001
+Fra:1 Mem:137.57M (Peak 137.57M) | Time:00:00.01 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Label.002
+Fra:1 Mem:137.85M (Peak 137.85M) | Time:00:00.01 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Label.003
+Fra:1 Mem:137.93M (Peak 137.93M) | Time:00:00.01 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Label.004
+Fra:1 Mem:137.98M (Peak 137.98M) | Time:00:00.01 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Label.005
+Fra:1 Mem:138.35M (Peak 138.35M) | Time:00:00.01 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Label.006
+Fra:1 Mem:138.44M (Peak 138.44M) | Time:00:00.01 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Label.007
+Fra:1 Mem:138.48M (Peak 138.48M) | Time:00:00.01 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Label.008
+Fra:1 Mem:138.59M (Peak 138.59M) | Time:00:00.02 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Label.009
+Fra:1 Mem:138.59M (Peak 138.59M) | Time:00:00.02 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | ForestTree_ReviewOnly
+Fra:1 Mem:138.69M (Peak 138.69M) | Time:00:00.02 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Label.010
+Fra:1 Mem:139.08M (Peak 139.08M) | Time:00:00.02 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Label.011
+Fra:1 Mem:139.34M (Peak 139.34M) | Time:00:00.02 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Well_ReviewOnly
+Fra:1 Mem:140.83M (Peak 140.83M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | MineCart_ReviewOnly
+Fra:1 Mem:140.97M (Peak 140.97M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Wall_ReviewOnly
+Fra:1 Mem:142.01M (Peak 142.01M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | MineCrystal_ReviewOnly
+Fra:1 Mem:142.38M (Peak 142.38M) | Time:00:00.04 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | TreeEvergreen_ReviewOnly
+Fra:1 Mem:144.23M (Peak 144.23M) | Time:00:00.04 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | MineTower_ReviewOnly
+Fra:1 Mem:144.35M (Peak 144.35M) | Time:00:00.05 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | TreeBroadleaf_ReviewOnly
+Fra:1 Mem:145.57M (Peak 145.57M) | Time:00:00.05 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | PlainsGrass_ReviewOnly
+Fra:1 Mem:146.39M (Peak 146.39M) | Time:00:00.06 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Rocks_ReviewOnly
+Fra:1 Mem:146.76M (Peak 146.76M) | Time:00:00.06 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | PlainsRocks_ReviewOnly
+Fra:1 Mem:147.71M (Peak 148.09M) | Time:00:00.07 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Initializing
+Fra:1 Mem:145.48M (Peak 148.09M) | Time:00:00.07 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Updating Images | Loading Normal.004
+Fra:1 Mem:145.48M (Peak 148.09M) | Time:00:00.07 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Updating Images | Loading Meshy_AI_Mushroom_Moss_Log_1013125012_texture
+Fra:1 Mem:177.50M (Peak 209.50M) | Time:00:00.24 | Mem:16.00M, Peak:16.00M | Scene, ViewLayer | Updating Images | Loading ForestLog_Metallic-ForestLog_Roughness
+Fra:1 Mem:193.49M (Peak 209.50M) | Time:00:00.24 | Mem:32.00M, Peak:32.00M | Scene, ViewLayer | Updating Images | Loading Well_Metallic-Well_Roughness
+Fra:1 Mem:225.50M (Peak 241.51M) | Time:00:00.36 | Mem:48.00M, Peak:48.00M | Scene, ViewLayer | Updating Images | Loading Meshy_AI_texture_0_normal
+Fra:1 Mem:209.49M (Peak 241.51M) | Time:00:00.36 | Mem:64.00M, Peak:64.00M | Scene, ViewLayer | Updating Images | Loading BaseColor.004
+Fra:1 Mem:241.49M (Peak 257.50M) | Time:00:00.50 | Mem:80.00M, Peak:80.00M | Scene, ViewLayer | Updating Images | Loading Meshy_AI_Emerald_Canopy_1013125012_texture
+Fra:1 Mem:257.49M (Peak 273.50M) | Time:00:00.51 | Mem:96.00M, Peak:96.00M | Scene, ViewLayer | Updating Images | Loading Normal.003
+Fra:1 Mem:273.49M (Peak 289.50M) | Time:00:00.63 | Mem:112.00M, Peak:112.00M | Scene, ViewLayer | Updating Images | Loading ForestTree_Metallic-ForestTree_Roughness
+Fra:1 Mem:289.49M (Peak 305.50M) | Time:00:00.65 | Mem:128.00M, Peak:128.00M | Scene, ViewLayer | Updating Images | Loading Wall_Metallic-Wall_Roughness
+Fra:1 Mem:305.49M (Peak 321.50M) | Time:00:00.73 | Mem:144.00M, Peak:144.00M | Scene, ViewLayer | Updating Images | Loading Meshy_AI_texture_0_normal.001
+Fra:1 Mem:321.49M (Peak 337.50M) | Time:00:00.74 | Mem:160.00M, Peak:160.00M | Scene, ViewLayer | Updating Images | Loading BaseColor.003
+Fra:1 Mem:337.49M (Peak 353.50M) | Time:00:00.85 | Mem:176.00M, Peak:176.00M | Scene, ViewLayer | Updating Images | Loading Meshy_AI_Cushioned_Mine_Cart_1013125126_texture
+Fra:1 Mem:353.49M (Peak 369.50M) | Time:00:00.88 | Mem:192.00M, Peak:192.00M | Scene, ViewLayer | Updating Images | Loading Normal.002
+Fra:1 Mem:369.49M (Peak 385.50M) | Time:00:01.01 | Mem:208.00M, Peak:208.00M | Scene, ViewLayer | Updating Images | Loading TreeEvergreen_Metallic-TreeEvergreen_Roughness
+Fra:1 Mem:385.49M (Peak 401.50M) | Time:00:01.02 | Mem:224.00M, Peak:224.00M | Scene, ViewLayer | Updating Images | Loading MineCart_Metallic-MineCart_Roughness
+Fra:1 Mem:401.49M (Peak 417.50M) | Time:00:01.13 | Mem:240.00M, Peak:240.00M | Scene, ViewLayer | Updating Images | Loading BaseColor.002
+Fra:1 Mem:417.49M (Peak 433.50M) | Time:00:01.20 | Mem:256.00M, Peak:256.00M | Scene, ViewLayer | Updating Images | Loading Meshy_AI_texture_0_normal.002
+Fra:1 Mem:433.49M (Peak 449.50M) | Time:00:01.35 | Mem:272.00M, Peak:272.00M | Scene, ViewLayer | Updating Images | Loading Normal.001
+Fra:1 Mem:449.49M (Peak 465.50M) | Time:00:01.42 | Mem:288.00M, Peak:288.00M | Scene, ViewLayer | Updating Images | Loading Meshy_AI_Azure_Amethyst_Core_1013125126_texture
+Fra:1 Mem:465.49M (Peak 481.50M) | Time:00:01.54 | Mem:304.00M, Peak:304.00M | Scene, ViewLayer | Updating Images | Loading TreeBroadleaf_Metallic-TreeBroadleaf_Roughness
+Fra:1 Mem:481.49M (Peak 497.50M) | Time:00:01.67 | Mem:320.00M, Peak:320.00M | Scene, ViewLayer | Updating Images | Loading MineCrystal_Metallic-MineCrystal_Roughness
+Fra:1 Mem:497.49M (Peak 513.50M) | Time:00:01.73 | Mem:336.00M, Peak:336.00M | Scene, ViewLayer | Updating Images | Loading BaseColor.001
+Fra:1 Mem:513.49M (Peak 529.50M) | Time:00:01.84 | Mem:352.00M, Peak:352.00M | Scene, ViewLayer | Updating Images | Loading Meshy_AI_texture_0_normal.003
+Fra:1 Mem:529.49M (Peak 545.50M) | Time:00:01.94 | Mem:368.00M, Peak:368.00M | Scene, ViewLayer | Updating Images | Loading Normal
+Fra:1 Mem:545.49M (Peak 561.50M) | Time:00:02.07 | Mem:384.00M, Peak:384.00M | Scene, ViewLayer | Updating Images | Loading Meshy_AI_Timber_Watchtower_1013125125_texture
+Fra:1 Mem:561.49M (Peak 577.50M) | Time:00:02.16 | Mem:400.00M, Peak:400.00M | Scene, ViewLayer | Updating Images | Loading Rocks_Metallic-Rocks_Roughness
+Fra:1 Mem:577.49M (Peak 593.50M) | Time:00:02.29 | Mem:416.00M, Peak:416.00M | Scene, ViewLayer | Updating Images | Loading MineTower_Metallic-MineTower_Roughness
+Fra:1 Mem:593.49M (Peak 609.50M) | Time:00:02.29 | Mem:432.00M, Peak:432.00M | Scene, ViewLayer | Updating Images | Loading BaseColor
+Fra:1 Mem:609.49M (Peak 625.51M) | Time:00:02.45 | Mem:448.00M, Peak:448.00M | Scene, ViewLayer | Updating Images | Loading Meshy_AI_texture_0_normal.004
+Fra:1 Mem:625.49M (Peak 641.51M) | Time:00:02.48 | Mem:464.00M, Peak:464.00M | Scene, ViewLayer | Updating Images | Loading Meshy_AI_texture_0_normal.006
+Fra:1 Mem:641.49M (Peak 657.50M) | Time:00:02.61 | Mem:480.00M, Peak:480.00M | Scene, ViewLayer | Updating Images | Loading PlainsRocks_Metallic-PlainsRocks_Roughness
+Fra:1 Mem:657.49M (Peak 673.50M) | Time:00:02.64 | Mem:496.00M, Peak:496.00M | Scene, ViewLayer | Updating Images | Loading Meshy_AI_Meadow_Bloom_1013125047_texture
+Fra:1 Mem:673.49M (Peak 689.51M) | Time:00:02.73 | Mem:512.00M, Peak:512.00M | Scene, ViewLayer | Updating Images | Loading Meshy_AI_Sunlit_Stone_Cairn_1013125047_texture
+Fra:1 Mem:689.49M (Peak 705.50M) | Time:00:02.80 | Mem:528.00M, Peak:528.00M | Scene, ViewLayer | Updating Images | Loading PlainsGrass_Metallic-PlainsGrass_Roughness
+Fra:1 Mem:705.49M (Peak 721.50M) | Time:00:02.86 | Mem:544.00M, Peak:544.00M | Scene, ViewLayer | Updating Images | Loading Meshy_AI_texture_0_normal.005
+Fra:1 Mem:719.87M (Peak 737.51M) | Time:00:02.98 | Mem:576.00M, Peak:576.00M | Scene, ViewLayer | Waiting for render to start
+Fra:1 Mem:719.87M (Peak 737.51M) | Time:00:02.98 | Mem:576.00M, Peak:576.00M | Scene, ViewLayer | Loading render kernels (may take a few minutes the first time)
+Fra:1 Mem:719.87M (Peak 737.51M) | Time:00:02.98 | Mem:576.00M, Peak:576.00M | Scene, ViewLayer | Updating Scene
+Fra:1 Mem:719.87M (Peak 737.51M) | Time:00:02.98 | Mem:576.00M, Peak:576.00M | Scene, ViewLayer | Updating Shaders
+Fra:1 Mem:719.96M (Peak 737.51M) | Time:00:02.98 | Mem:576.01M, Peak:576.01M | Scene, ViewLayer | Updating Procedurals
+Fra:1 Mem:719.96M (Peak 737.51M) | Time:00:02.98 | Mem:576.01M, Peak:576.01M | Scene, ViewLayer | Updating Background
+Fra:1 Mem:719.96M (Peak 737.51M) | Time:00:02.98 | Mem:576.01M, Peak:576.01M | Scene, ViewLayer | Updating Camera
+Fra:1 Mem:719.96M (Peak 737.51M) | Time:00:02.98 | Mem:576.01M, Peak:576.01M | Scene, ViewLayer | Updating Meshes Flags
+Fra:1 Mem:719.96M (Peak 737.51M) | Time:00:02.98 | Mem:576.01M, Peak:576.01M | Scene, ViewLayer | Updating Objects
+Fra:1 Mem:719.96M (Peak 737.51M) | Time:00:02.98 | Mem:576.01M, Peak:576.01M | Scene, ViewLayer | Updating Objects | Copying Transformations to device
+Fra:1 Mem:719.97M (Peak 737.51M) | Time:00:02.99 | Mem:576.02M, Peak:576.02M | Scene, ViewLayer | Updating Objects | Applying Static Transformations
+Fra:1 Mem:719.97M (Peak 737.51M) | Time:00:02.99 | Mem:576.02M, Peak:576.02M | Scene, ViewLayer | Updating Particle Systems
+Fra:1 Mem:719.97M (Peak 737.51M) | Time:00:02.99 | Mem:576.02M, Peak:576.02M | Scene, ViewLayer | Updating Particle Systems | Copying Particles to device
+Fra:1 Mem:719.97M (Peak 737.51M) | Time:00:02.99 | Mem:576.02M, Peak:576.02M | Scene, ViewLayer | Updating Meshes
+Fra:1 Mem:720.80M (Peak 737.51M) | Time:00:02.99 | Mem:576.02M, Peak:576.02M | Scene, ViewLayer | Updating Mesh | Computing attributes
+Fra:1 Mem:724.62M (Peak 737.51M) | Time:00:02.99 | Mem:576.02M, Peak:576.02M | Scene, ViewLayer | Updating Mesh | Copying Attributes to device
+Fra:1 Mem:724.61M (Peak 737.51M) | Time:00:02.99 | Mem:579.83M, Peak:579.83M | Scene, ViewLayer | Updating Scene BVH | Building
+Fra:1 Mem:724.61M (Peak 737.51M) | Time:00:02.99 | Mem:579.83M, Peak:579.83M | Scene, ViewLayer | Updating Scene BVH | Building BVH
+Fra:1 Mem:724.61M (Peak 737.51M) | Time:00:02.99 | Mem:581.49M, Peak:581.49M | Scene, ViewLayer | Updating Scene BVH | Building BVH 0%
+Fra:1 Mem:724.61M (Peak 737.51M) | Time:00:03.01 | Mem:583.46M, Peak:585.12M | Scene, ViewLayer | Updating Scene BVH | Copying BVH to device
+Fra:1 Mem:724.61M (Peak 737.51M) | Time:00:03.01 | Mem:583.46M, Peak:585.12M | Scene, ViewLayer | Updating Mesh | Computing normals
+Fra:1 Mem:727.62M (Peak 737.51M) | Time:00:03.01 | Mem:583.46M, Peak:585.12M | Scene, ViewLayer | Updating Mesh | Copying Mesh to device
+Fra:1 Mem:727.62M (Peak 737.51M) | Time:00:03.01 | Mem:586.47M, Peak:586.47M | Scene, ViewLayer | Updating Objects Flags
+Fra:1 Mem:727.62M (Peak 737.51M) | Time:00:03.01 | Mem:586.47M, Peak:586.47M | Scene, ViewLayer | Updating Primitive Offsets
+Fra:1 Mem:727.62M (Peak 737.51M) | Time:00:03.01 | Mem:586.47M, Peak:586.47M | Scene, ViewLayer | Updating Images
+Fra:1 Mem:727.62M (Peak 737.51M) | Time:00:03.01 | Mem:586.47M, Peak:586.47M | Scene, ViewLayer | Updating Camera Volume
+Fra:1 Mem:727.62M (Peak 737.51M) | Time:00:03.01 | Mem:586.47M, Peak:586.47M | Scene, ViewLayer | Updating Lookup Tables
+Fra:1 Mem:727.62M (Peak 737.51M) | Time:00:03.01 | Mem:586.55M, Peak:586.55M | Scene, ViewLayer | Updating Lights
+Fra:1 Mem:727.62M (Peak 737.51M) | Time:00:03.01 | Mem:586.55M, Peak:586.55M | Scene, ViewLayer | Updating Lights | Computing tree
+Fra:1 Mem:727.62M (Peak 737.51M) | Time:00:03.01 | Mem:586.56M, Peak:586.56M | Scene, ViewLayer | Updating Integrator
+Fra:1 Mem:727.62M (Peak 737.51M) | Time:00:03.02 | Mem:586.56M, Peak:586.56M | Scene, ViewLayer | Updating Film
+Fra:1 Mem:727.63M (Peak 737.51M) | Time:00:03.02 | Mem:586.47M, Peak:586.56M | Scene, ViewLayer | Updating Lookup Tables
+Fra:1 Mem:727.63M (Peak 737.51M) | Time:00:03.02 | Mem:586.56M, Peak:586.56M | Scene, ViewLayer | Updating Baking
+Fra:1 Mem:727.63M (Peak 737.51M) | Time:00:03.02 | Mem:586.56M, Peak:586.56M | Scene, ViewLayer | Updating Device | Writing constant memory
+Fra:1 Mem:727.63M (Peak 737.51M) | Time:00:03.02 | Mem:586.56M, Peak:586.56M | Scene, ViewLayer | Sample 0/4
+Fra:1 Mem:769.84M (Peak 769.84M) | Time:00:04.02 | Remaining:00:03.00 | Mem:628.76M, Peak:628.76M | Scene, ViewLayer | Sample 1/4
+Fra:1 Mem:788.59M (Peak 826.09M) | Time:00:07.39 | Mem:628.76M, Peak:628.76M | Scene, ViewLayer | Sample 4/4
+Fra:1 Mem:788.59M (Peak 826.09M) | Time:00:07.39 | Mem:628.76M, Peak:628.76M | Scene, ViewLayer | Finished
+Saved: 'C:\Users\Usuario\Documents\Projetos\Unity\Infinite Gacha\InfiniteGacha\Docs\0.121.2\ModelAudit-20261023\Native\World-1-25.png'
+Time: 00:07.65 (Saving: 00:00.25)
+
+SHEET World 1 25
+08:37:52 | INFO: Data are loaded, start creating Blender stuff
+08:37:52 | INFO: Blender create Mesh node ForestLog_LOD0
+08:37:52 | INFO: Blender create Mesh node ForestLog_LOD1
+08:37:52 | INFO: Blender create Mesh node ForestLog_LOD2
+08:37:52 | INFO: glTF import finished in 0.03s
+08:37:52 | INFO: Data are loaded, start creating Blender stuff
+08:37:52 | INFO: Blender create Mesh node ForestTree_LOD0
+08:37:52 | INFO: Blender create Mesh node ForestTree_LOD1
+08:37:52 | INFO: Blender create Mesh node ForestTree_LOD2
+08:37:52 | INFO: glTF import finished in 0.03s
+08:37:52 | INFO: Data are loaded, start creating Blender stuff
+08:37:52 | INFO: Blender create Mesh node MineCart_LOD0
+08:37:52 | INFO: Blender create Mesh node MineCart_LOD1
+08:37:52 | INFO: Blender create Mesh node MineCart_LOD2
+08:37:52 | INFO: glTF import finished in 0.03s
+08:37:52 | INFO: Data are loaded, start creating Blender stuff
+08:37:52 | INFO: Blender create Mesh node MineCrystal_LOD0
+08:37:52 | INFO: Blender create Mesh node MineCrystal_LOD1
+08:37:52 | INFO: Blender create Mesh node MineCrystal_LOD2
+08:37:52 | INFO: glTF import finished in 0.02s
+08:37:52 | INFO: Data are loaded, start creating Blender stuff
+08:37:52 | INFO: Blender create Mesh node MineTower_LOD0
+08:37:53 | INFO: Blender create Mesh node MineTower_LOD1
+08:37:53 | INFO: Blender create Mesh node MineTower_LOD2
+08:37:53 | INFO: glTF import finished in 0.03s
+08:37:53 | INFO: Data are loaded, start creating Blender stuff
+08:37:53 | INFO: Blender create Mesh node PlainsGrass_LOD0
+08:37:53 | INFO: Blender create Mesh node PlainsGrass_LOD1
+08:37:53 | INFO: Blender create Mesh node PlainsGrass_LOD2
+08:37:53 | INFO: glTF import finished in 0.02s
+08:37:53 | INFO: Data are loaded, start creating Blender stuff
+08:37:53 | INFO: Blender create Mesh node PlainsRocks_LOD0
+08:37:53 | INFO: Blender create Mesh node PlainsRocks_LOD1
+08:37:53 | INFO: Blender create Mesh node PlainsRocks_LOD2
+08:37:53 | INFO: glTF import finished in 0.03s
+08:37:53 | INFO: Data are loaded, start creating Blender stuff
+08:37:53 | INFO: Blender create Mesh node Rocks_LOD0
+08:37:53 | INFO: Blender create Mesh node Rocks_LOD1
+08:37:53 | INFO: Blender create Mesh node Rocks_LOD2
+08:37:53 | INFO: glTF import finished in 0.04s
+08:37:53 | INFO: Data are loaded, start creating Blender stuff
+08:37:53 | INFO: Blender create Mesh node TreeBroadleaf_LOD0
+08:37:53 | INFO: Blender create Mesh node TreeBroadleaf_LOD1
+08:37:53 | INFO: Blender create Mesh node TreeBroadleaf_LOD2
+08:37:53 | INFO: glTF import finished in 0.03s
+08:37:53 | INFO: Data are loaded, start creating Blender stuff
+08:37:53 | INFO: Blender create Mesh node TreeEvergreen_LOD0
+08:37:53 | INFO: Blender create Mesh node TreeEvergreen_LOD1
+08:37:53 | INFO: Blender create Mesh node TreeEvergreen_LOD2
+08:37:53 | INFO: glTF import finished in 0.03s
+08:37:53 | INFO: Data are loaded, start creating Blender stuff
+08:37:53 | INFO: Blender create Mesh node Wall_LOD0
+08:37:53 | INFO: Blender create Mesh node Wall_LOD1
+08:37:53 | INFO: Blender create Mesh node Wall_LOD2
+08:37:53 | INFO: glTF import finished in 0.03s
+08:37:53 | INFO: Data are loaded, start creating Blender stuff
+08:37:53 | INFO: Blender create Mesh node Well_LOD0
+08:37:53 | INFO: Blender create Mesh node Well_LOD1
+08:37:53 | INFO: Blender create Mesh node Well_LOD2
+08:37:53 | INFO: glTF import finished in 0.03s
+Fra:1 Mem:137.10M (Peak 137.10M) | Time:00:00.00 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | ForestLog_ReviewOnly
+Fra:1 Mem:137.10M (Peak 137.10M) | Time:00:00.00 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Label
+Fra:1 Mem:137.72M (Peak 137.72M) | Time:00:00.00 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Label.001
+Fra:1 Mem:137.79M (Peak 137.79M) | Time:00:00.00 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Label.002
+Fra:1 Mem:137.91M (Peak 137.91M) | Time:00:00.01 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Label.003
+Fra:1 Mem:138.19M (Peak 138.19M) | Time:00:00.01 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Label.004
+Fra:1 Mem:138.24M (Peak 138.24M) | Time:00:00.01 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Label.005
+Fra:1 Mem:138.35M (Peak 138.35M) | Time:00:00.01 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Label.006
+Fra:1 Mem:138.34M (Peak 138.35M) | Time:00:00.01 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | ForestTree_ReviewOnly
+Fra:1 Mem:138.44M (Peak 138.44M) | Time:00:00.01 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Label.007
+Fra:1 Mem:138.86M (Peak 138.86M) | Time:00:00.01 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Label.008
+Fra:1 Mem:139.21M (Peak 139.21M) | Time:00:00.01 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Label.009
+Fra:1 Mem:139.31M (Peak 139.31M) | Time:00:00.01 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Label.010
+Fra:1 Mem:139.64M (Peak 139.64M) | Time:00:00.01 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Label.011
+Fra:1 Mem:139.65M (Peak 139.65M) | Time:00:00.01 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Well_ReviewOnly
+Fra:1 Mem:140.56M (Peak 140.56M) | Time:00:00.01 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | MineCart_ReviewOnly
+Fra:1 Mem:141.26M (Peak 141.26M) | Time:00:00.02 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Wall_ReviewOnly
+Fra:1 Mem:141.78M (Peak 141.78M) | Time:00:00.02 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | MineCrystal_ReviewOnly
+Fra:1 Mem:142.89M (Peak 142.89M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | TreeEvergreen_ReviewOnly
+Fra:1 Mem:143.93M (Peak 143.94M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | MineTower_ReviewOnly
+Fra:1 Mem:144.65M (Peak 144.65M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | TreeBroadleaf_ReviewOnly
+Fra:1 Mem:145.27M (Peak 145.27M) | Time:00:00.04 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | PlainsGrass_ReviewOnly
+Fra:1 Mem:146.22M (Peak 146.59M) | Time:00:00.04 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | PlainsRocks_ReviewOnly
+Fra:1 Mem:146.21M (Peak 146.59M) | Time:00:00.04 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Rocks_ReviewOnly
+Fra:1 Mem:147.71M (Peak 148.09M) | Time:00:00.05 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Initializing
+Fra:1 Mem:145.48M (Peak 148.09M) | Time:00:00.05 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Updating Images | Loading Meshy_AI_Mushroom_Moss_Log_1013125012_texture
+Fra:1 Mem:145.48M (Peak 148.09M) | Time:00:00.05 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Updating Images | Loading Normal.004
+Fra:1 Mem:193.51M (Peak 209.50M) | Time:00:00.19 | Mem:16.00M, Peak:16.00M | Scene, ViewLayer | Updating Images | Loading Well_Metallic-Well_Roughness
+Fra:1 Mem:193.50M (Peak 209.51M) | Time:00:00.19 | Mem:32.00M, Peak:32.00M | Scene, ViewLayer | Updating Images | Loading ForestLog_Metallic-ForestLog_Roughness
+Fra:1 Mem:209.50M (Peak 225.51M) | Time:00:00.28 | Mem:48.00M, Peak:48.00M | Scene, ViewLayer | Updating Images | Loading Meshy_AI_texture_0_normal
+Fra:1 Mem:225.50M (Peak 241.51M) | Time:00:00.30 | Mem:64.00M, Peak:64.00M | Scene, ViewLayer | Updating Images | Loading BaseColor.004
+Fra:1 Mem:241.50M (Peak 257.51M) | Time:00:00.43 | Mem:80.00M, Peak:80.00M | Scene, ViewLayer | Updating Images | Loading Meshy_AI_Emerald_Canopy_1013125012_texture
+Fra:1 Mem:257.50M (Peak 273.51M) | Time:00:00.47 | Mem:96.00M, Peak:96.00M | Scene, ViewLayer | Updating Images | Loading Normal.003
+Fra:1 Mem:273.50M (Peak 289.51M) | Time:00:00.57 | Mem:112.00M, Peak:112.00M | Scene, ViewLayer | Updating Images | Loading ForestTree_Metallic-ForestTree_Roughness
+Fra:1 Mem:289.50M (Peak 305.51M) | Time:00:00.60 | Mem:128.00M, Peak:128.00M | Scene, ViewLayer | Updating Images | Loading Wall_Metallic-Wall_Roughness
+Fra:1 Mem:305.50M (Peak 321.51M) | Time:00:00.67 | Mem:144.00M, Peak:144.00M | Scene, ViewLayer | Updating Images | Loading Meshy_AI_texture_0_normal.001
+Fra:1 Mem:321.50M (Peak 337.51M) | Time:00:00.69 | Mem:160.00M, Peak:160.00M | Scene, ViewLayer | Updating Images | Loading BaseColor.003
+Fra:1 Mem:337.50M (Peak 353.51M) | Time:00:00.79 | Mem:176.00M, Peak:176.00M | Scene, ViewLayer | Updating Images | Loading Meshy_AI_Cushioned_Mine_Cart_1013125126_texture
+Fra:1 Mem:353.50M (Peak 369.51M) | Time:00:00.84 | Mem:192.00M, Peak:192.00M | Scene, ViewLayer | Updating Images | Loading Normal.002
+Fra:1 Mem:369.50M (Peak 385.51M) | Time:00:00.93 | Mem:208.00M, Peak:208.00M | Scene, ViewLayer | Updating Images | Loading MineCart_Metallic-MineCart_Roughness
+Fra:1 Mem:385.50M (Peak 401.51M) | Time:00:00.97 | Mem:224.00M, Peak:224.00M | Scene, ViewLayer | Updating Images | Loading TreeEvergreen_Metallic-TreeEvergreen_Roughness
+Fra:1 Mem:401.50M (Peak 417.51M) | Time:00:01.07 | Mem:240.00M, Peak:240.00M | Scene, ViewLayer | Updating Images | Loading Meshy_AI_texture_0_normal.002
+Fra:1 Mem:417.50M (Peak 433.51M) | Time:00:01.08 | Mem:256.00M, Peak:256.00M | Scene, ViewLayer | Updating Images | Loading BaseColor.002
+Fra:1 Mem:449.51M (Peak 465.52M) | Time:00:01.21 | Mem:272.00M, Peak:272.00M | Scene, ViewLayer | Updating Images | Loading Normal.001
+Fra:1 Mem:449.50M (Peak 465.52M) | Time:00:01.22 | Mem:288.00M, Peak:288.00M | Scene, ViewLayer | Updating Images | Loading Meshy_AI_Azure_Amethyst_Core_1013125126_texture
+Fra:1 Mem:465.50M (Peak 481.51M) | Time:00:01.32 | Mem:304.00M, Peak:304.00M | Scene, ViewLayer | Updating Images | Loading TreeBroadleaf_Metallic-TreeBroadleaf_Roughness
+Fra:1 Mem:481.50M (Peak 497.51M) | Time:00:01.36 | Mem:320.00M, Peak:320.00M | Scene, ViewLayer | Updating Images | Loading MineCrystal_Metallic-MineCrystal_Roughness
+Fra:1 Mem:497.50M (Peak 513.51M) | Time:00:01.42 | Mem:336.00M, Peak:336.00M | Scene, ViewLayer | Updating Images | Loading BaseColor.001
+Fra:1 Mem:513.50M (Peak 529.51M) | Time:00:01.50 | Mem:352.00M, Peak:352.00M | Scene, ViewLayer | Updating Images | Loading Meshy_AI_texture_0_normal.003
+Fra:1 Mem:529.50M (Peak 545.51M) | Time:00:01.59 | Mem:368.00M, Peak:368.00M | Scene, ViewLayer | Updating Images | Loading Normal
+Fra:1 Mem:545.50M (Peak 561.51M) | Time:00:01.65 | Mem:384.00M, Peak:384.00M | Scene, ViewLayer | Updating Images | Loading Meshy_AI_Timber_Watchtower_1013125125_texture
+Fra:1 Mem:561.50M (Peak 577.51M) | Time:00:01.77 | Mem:400.00M, Peak:400.00M | Scene, ViewLayer | Updating Images | Loading Rocks_Metallic-Rocks_Roughness
+Fra:1 Mem:577.50M (Peak 593.51M) | Time:00:01.86 | Mem:416.00M, Peak:416.00M | Scene, ViewLayer | Updating Images | Loading MineTower_Metallic-MineTower_Roughness
+Fra:1 Mem:593.50M (Peak 609.51M) | Time:00:01.89 | Mem:432.00M, Peak:432.00M | Scene, ViewLayer | Updating Images | Loading BaseColor
+Fra:1 Mem:609.50M (Peak 625.51M) | Time:00:01.99 | Mem:448.00M, Peak:448.00M | Scene, ViewLayer | Updating Images | Loading Meshy_AI_texture_0_normal.004
+Fra:1 Mem:625.50M (Peak 641.51M) | Time:00:02.06 | Mem:464.00M, Peak:464.00M | Scene, ViewLayer | Updating Images | Loading Meshy_AI_texture_0_normal.006
+Fra:1 Mem:641.50M (Peak 657.51M) | Time:00:02.15 | Mem:480.00M, Peak:480.00M | Scene, ViewLayer | Updating Images | Loading Meshy_AI_Meadow_Bloom_1013125047_texture
+Fra:1 Mem:657.50M (Peak 673.51M) | Time:00:02.19 | Mem:496.00M, Peak:496.00M | Scene, ViewLayer | Updating Images | Loading PlainsRocks_Metallic-PlainsRocks_Roughness
+Fra:1 Mem:673.50M (Peak 689.51M) | Time:00:02.35 | Mem:512.00M, Peak:512.00M | Scene, ViewLayer | Updating Images | Loading PlainsGrass_Metallic-PlainsGrass_Roughness
+Fra:1 Mem:689.50M (Peak 705.51M) | Time:00:02.36 | Mem:528.00M, Peak:528.00M | Scene, ViewLayer | Updating Images | Loading Meshy_AI_Sunlit_Stone_Cairn_1013125047_texture
+Fra:1 Mem:705.50M (Peak 721.51M) | Time:00:02.50 | Mem:544.00M, Peak:544.00M | Scene, ViewLayer | Updating Images | Loading Meshy_AI_texture_0_normal.005
+Fra:1 Mem:719.88M (Peak 737.51M) | Time:00:02.66 | Mem:576.00M, Peak:576.00M | Scene, ViewLayer | Waiting for render to start
+Fra:1 Mem:719.88M (Peak 737.51M) | Time:00:02.66 | Mem:576.00M, Peak:576.00M | Scene, ViewLayer | Loading render kernels (may take a few minutes the first time)
+Fra:1 Mem:719.88M (Peak 737.51M) | Time:00:02.66 | Mem:576.00M, Peak:576.00M | Scene, ViewLayer | Updating Scene
+Fra:1 Mem:719.88M (Peak 737.51M) | Time:00:02.66 | Mem:576.00M, Peak:576.00M | Scene, ViewLayer | Updating Shaders
+Fra:1 Mem:719.97M (Peak 737.51M) | Time:00:02.67 | Mem:576.01M, Peak:576.01M | Scene, ViewLayer | Updating Procedurals
+Fra:1 Mem:719.97M (Peak 737.51M) | Time:00:02.67 | Mem:576.01M, Peak:576.01M | Scene, ViewLayer | Updating Background
+Fra:1 Mem:719.97M (Peak 737.51M) | Time:00:02.67 | Mem:576.01M, Peak:576.01M | Scene, ViewLayer | Updating Camera
+Fra:1 Mem:719.97M (Peak 737.51M) | Time:00:02.67 | Mem:576.01M, Peak:576.01M | Scene, ViewLayer | Updating Meshes Flags
+Fra:1 Mem:719.97M (Peak 737.51M) | Time:00:02.67 | Mem:576.01M, Peak:576.01M | Scene, ViewLayer | Updating Objects
+Fra:1 Mem:719.97M (Peak 737.51M) | Time:00:02.67 | Mem:576.01M, Peak:576.01M | Scene, ViewLayer | Updating Objects | Copying Transformations to device
+Fra:1 Mem:719.97M (Peak 737.51M) | Time:00:02.67 | Mem:576.02M, Peak:576.02M | Scene, ViewLayer | Updating Objects | Applying Static Transformations
+Fra:1 Mem:719.97M (Peak 737.51M) | Time:00:02.67 | Mem:576.02M, Peak:576.02M | Scene, ViewLayer | Updating Particle Systems
+Fra:1 Mem:719.97M (Peak 737.51M) | Time:00:02.67 | Mem:576.02M, Peak:576.02M | Scene, ViewLayer | Updating Particle Systems | Copying Particles to device
+Fra:1 Mem:719.97M (Peak 737.51M) | Time:00:02.67 | Mem:576.02M, Peak:576.02M | Scene, ViewLayer | Updating Meshes
+Fra:1 Mem:720.80M (Peak 737.51M) | Time:00:02.68 | Mem:576.02M, Peak:576.02M | Scene, ViewLayer | Updating Mesh | Computing attributes
+Fra:1 Mem:724.62M (Peak 737.51M) | Time:00:02.68 | Mem:576.02M, Peak:576.02M | Scene, ViewLayer | Updating Mesh | Copying Attributes to device
+Fra:1 Mem:724.62M (Peak 737.51M) | Time:00:02.68 | Mem:579.83M, Peak:579.83M | Scene, ViewLayer | Updating Scene BVH | Building
+Fra:1 Mem:724.62M (Peak 737.51M) | Time:00:02.68 | Mem:579.83M, Peak:579.83M | Scene, ViewLayer | Updating Scene BVH | Building BVH
+Fra:1 Mem:724.62M (Peak 737.51M) | Time:00:02.68 | Mem:581.49M, Peak:581.49M | Scene, ViewLayer | Updating Scene BVH | Building BVH 0%
+Fra:1 Mem:724.62M (Peak 737.51M) | Time:00:02.71 | Mem:583.46M, Peak:585.12M | Scene, ViewLayer | Updating Scene BVH | Copying BVH to device
+Fra:1 Mem:724.62M (Peak 737.51M) | Time:00:02.71 | Mem:583.46M, Peak:585.12M | Scene, ViewLayer | Updating Mesh | Computing normals
+Fra:1 Mem:727.63M (Peak 737.51M) | Time:00:02.72 | Mem:583.46M, Peak:585.12M | Scene, ViewLayer | Updating Mesh | Copying Mesh to device
+Fra:1 Mem:727.63M (Peak 737.51M) | Time:00:02.72 | Mem:586.47M, Peak:586.47M | Scene, ViewLayer | Updating Objects Flags
+Fra:1 Mem:727.63M (Peak 737.51M) | Time:00:02.72 | Mem:586.47M, Peak:586.47M | Scene, ViewLayer | Updating Primitive Offsets
+Fra:1 Mem:727.63M (Peak 737.51M) | Time:00:02.72 | Mem:586.47M, Peak:586.47M | Scene, ViewLayer | Updating Images
+Fra:1 Mem:727.63M (Peak 737.51M) | Time:00:02.72 | Mem:586.47M, Peak:586.47M | Scene, ViewLayer | Updating Camera Volume
+Fra:1 Mem:727.63M (Peak 737.51M) | Time:00:02.72 | Mem:586.47M, Peak:586.47M | Scene, ViewLayer | Updating Lookup Tables
+Fra:1 Mem:727.63M (Peak 737.51M) | Time:00:02.72 | Mem:586.55M, Peak:586.55M | Scene, ViewLayer | Updating Lights
+Fra:1 Mem:727.63M (Peak 737.51M) | Time:00:02.72 | Mem:586.55M, Peak:586.55M | Scene, ViewLayer | Updating Lights | Computing tree
+Fra:1 Mem:727.63M (Peak 737.51M) | Time:00:02.72 | Mem:586.56M, Peak:586.56M | Scene, ViewLayer | Updating Integrator
+Fra:1 Mem:727.63M (Peak 737.51M) | Time:00:02.72 | Mem:586.56M, Peak:586.56M | Scene, ViewLayer | Updating Film
+Fra:1 Mem:727.63M (Peak 737.51M) | Time:00:02.72 | Mem:586.47M, Peak:586.56M | Scene, ViewLayer | Updating Lookup Tables
+Fra:1 Mem:727.63M (Peak 737.51M) | Time:00:02.73 | Mem:586.56M, Peak:586.56M | Scene, ViewLayer | Updating Baking
+Fra:1 Mem:727.63M (Peak 737.51M) | Time:00:02.73 | Mem:586.56M, Peak:586.56M | Scene, ViewLayer | Updating Device | Writing constant memory
+Fra:1 Mem:727.63M (Peak 737.51M) | Time:00:02.73 | Mem:586.56M, Peak:586.56M | Scene, ViewLayer | Sample 0/4
+Fra:1 Mem:769.84M (Peak 769.84M) | Time:00:03.91 | Remaining:00:03.53 | Mem:628.76M, Peak:628.76M | Scene, ViewLayer | Sample 1/4

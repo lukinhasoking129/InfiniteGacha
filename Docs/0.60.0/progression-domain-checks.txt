@@ -1,6 +1,0 @@
-PASS 201
-Conversion, choices, calibration, training, migration, event isolation.
-
-Recorded from V060DomainChecks.RunBatch, 29/09/2026.
-Full-suite log: Logs/v0600-progression-domain.log (exit 0).
-Separate filename preserves this result if the Windows build rewrites domain-checks.txt with the legacy suite.

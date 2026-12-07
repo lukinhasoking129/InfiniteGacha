@@ -1,0 +1,6 @@
+Succeeded
+Errors: 0
+Warnings: 0
+Bytes: 123292907
+Duration: 00:00:23.4024559
+Executable: C:\Users\Usuario\Documents\Projetos\Unity\Infinite Gacha\InfiniteGacha\Builds\Benchmarks\p21-builtin-baseline\InfiniteGacha.exe

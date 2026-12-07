@@ -1,0 +1,1 @@
+Assets\Editor\V122CreatureLodPlayModeChecks.cs(54,36): error CS7036: There is no argument given that corresponds to the required formal parameter 'defaultValue' of 'SessionState.GetBool(string, bool)'

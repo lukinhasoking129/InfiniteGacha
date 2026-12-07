@@ -292,6 +292,48 @@ public static class GameText
             var entries = new List<StringTableEntry>(document.entries);
             if (extra.entries != null) entries.AddRange(extra.entries); document.entries = entries.ToArray();
         }
+        TextAsset teamRemake = Resources.Load<TextAsset>("Localization/TeamRemake/" + requestedLocale);
+        if (document != null && teamRemake != null)
+        {
+            var extra = JsonUtility.FromJson<StringTableDocument>(teamRemake.text);
+            var entries = new List<StringTableEntry>(document.entries);
+            if (extra.entries != null) entries.AddRange(extra.entries); document.entries = entries.ToArray();
+        }
+        TextAsset towerRemake = Resources.Load<TextAsset>("Localization/TowerRemake/" + requestedLocale);
+        if (document != null && towerRemake != null)
+        {
+            var extra = JsonUtility.FromJson<StringTableDocument>(towerRemake.text);
+            var entries = new List<StringTableEntry>(document.entries);
+            if (extra.entries != null) entries.AddRange(extra.entries); document.entries = entries.ToArray();
+        }
+        TextAsset navigationRemake = Resources.Load<TextAsset>("Localization/NavigationRemake/" + requestedLocale);
+        if (document != null && navigationRemake != null)
+        {
+            var extra = JsonUtility.FromJson<StringTableDocument>(navigationRemake.text);
+            var entries = new List<StringTableEntry>(document.entries);
+            if (extra.entries != null) entries.AddRange(extra.entries); document.entries = entries.ToArray();
+        }
+        TextAsset heroDetails = Resources.Load<TextAsset>("Localization/HeroDetails/" + requestedLocale);
+        if (document != null && heroDetails != null)
+        {
+            var extra = JsonUtility.FromJson<StringTableDocument>(heroDetails.text);
+            var entries = new List<StringTableEntry>(document.entries);
+            if (extra.entries != null) entries.AddRange(extra.entries); document.entries = entries.ToArray();
+        }
+        TextAsset combatHud = Resources.Load<TextAsset>("Localization/CombatHud/" + requestedLocale);
+        if (document != null && combatHud != null)
+        {
+            var extra = JsonUtility.FromJson<StringTableDocument>(combatHud.text);
+            var entries = new List<StringTableEntry>(document.entries);
+            if (extra.entries != null) entries.AddRange(extra.entries); document.entries = entries.ToArray();
+        }
+        TextAsset equipmentDetails = Resources.Load<TextAsset>("Localization/EquipmentDetails/" + requestedLocale);
+        if (document != null && equipmentDetails != null)
+        {
+            var extra = JsonUtility.FromJson<StringTableDocument>(equipmentDetails.text);
+            var entries = new List<StringTableEntry>(document.entries);
+            if (extra.entries != null) entries.AddRange(extra.entries); document.entries = entries.ToArray();
+        }
         return document;
     }
 

@@ -1,2 +1,0 @@
-FAIL 88
-Layout truncation: BaseIdentity (1366, 768) pt-BR 150 required=39,36539 available=36

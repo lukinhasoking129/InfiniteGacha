@@ -1,0 +1,1 @@
+MEASURED actual ProceduralAvatarFactory with Meshy weapon replacement, all supported enum pairs (including non-legal shield combinations for conservative envelope). Max LOD0=20097. Budget=15000; OVER BUDGET; not admitted

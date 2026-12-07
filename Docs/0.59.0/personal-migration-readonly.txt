@@ -1,2 +1,0 @@
-infinite_gacha_save.json: coins/RNG/6 heroes/15 items/6 replays intact (read only)
-infinite_gacha_save.backup.json: coins/RNG/6 heroes/15 items/6 replays intact (read only)

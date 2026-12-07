@@ -13,6 +13,7 @@ public sealed partial class NexusBaseHudView
         identity.fontSize = Mathf.RoundToInt(24 * scale); progress.fontSize = Mathf.RoundToInt(17 * scale);
         progress.color = new Color(.67f,.78f,.85f);
         foreach (var label in fixedLabels) label.Key.GetComponentInChildren<Text>().text = T(label.Value);
+        if (menuRows.Find("BaseTeams") != null) menuRows.Find("BaseTeams").GetComponentInChildren<Text>().text = TeamPreparationView.T("teamsTitle");
         string[] keys = { "build", "summon", "synthesis", "heroes", "items", "shop", "prepare", "tower" };
         for (int i = 0; i < 8; i++) shortcuts[i].GetComponentInChildren<Text>().text = T(keys[i]);
         RefreshAccessIndicators?.Invoke();
@@ -73,6 +74,8 @@ public sealed partial class NexusBaseHudView
         Place((RectTransform)notice.transform,new Vector2(.29f,.72f),new Vector2(.70f,.72f),Vector2.zero,new Vector2(0,feedbackHeight));
         header.gameObject.SetActive(!Reduced); dock.gameObject.SetActive(!Reduced);
         utilities.gameObject.SetActive(!Reduced && owner?.Expedition?.ArenaOpen != true);
+        ApplySharedChrome();
+        LayoutNavigationPolish();
     }
     float LabelHeight(Button button,float width)
     {

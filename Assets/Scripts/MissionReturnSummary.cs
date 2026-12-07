@@ -27,6 +27,10 @@ public sealed class MissionHeroChange
     public string heroId, heroName;
     public int oldLevel, newLevel;
     public bool died;
+    public bool conditionCaptured;
+    public int oldHealth,newHealth,oldFatigue,newFatigue,oldStress,newStress,oldTrauma,newTrauma;
+    public InjuryType oldInjury,newInjury;
+    public MentalState oldMental,newMental;
     public List<MissionSkillChange> skills = new List<MissionSkillChange>();
 }
 
@@ -35,6 +39,7 @@ public sealed class MissionSkillChange
 {
     public string name, description;
     public int oldLevel, newLevel;
+    public bool combined;
 }
 
 /// Read-only snapshots/diffs; never normalizes heroes, rolls RNG or grants loot.
@@ -51,6 +56,9 @@ public static class MissionReturnSummaryRules
     {
         internal int level;
         internal bool alive;
+        internal int health,fatigue,stress,trauma;
+        internal InjuryType injury;
+        internal MentalState mental;
         internal readonly Dictionary<string, int> skills = new Dictionary<string, int>(StringComparer.Ordinal);
     }
     public static Snapshot Capture(GameSaveData save, IEnumerable<string> participants)
@@ -66,7 +74,7 @@ public static class MissionReturnSummaryRules
             if (id == null || before.heroes.ContainsKey(id)) continue;
             var hero = save.heroes.Find(h => h != null && h.instanceId == id);
             if (hero == null) continue;
-            var old = new HeroBefore { level = hero.level, alive = hero.isAlive };
+            var old = new HeroBefore { level = hero.level, alive = hero.isAlive,health=hero.currentHealth,fatigue=hero.fatigue,stress=hero.stress,trauma=hero.trauma,injury=hero.injuryType,mental=hero.mentalState };
             if (hero.abilities != null) foreach (var skill in hero.abilities)
                 if (skill != null) old.skills[SkillKey(skill)] = Math.Max(skill.level, SkillLevel(old.skills, SkillKey(skill)));
             before.heroes.Add(id, old);
@@ -102,16 +110,20 @@ public static class MissionReturnSummaryRules
             var hero = save.heroes.Find(h => h != null && h.instanceId == pair.Key);
             if (hero == null) continue;
             var change = new MissionHeroChange { heroId = pair.Key, heroName = hero.displayName,
-                oldLevel = pair.Value.level, newLevel = hero.level, died = pair.Value.alive && !hero.isAlive };
+                oldLevel = pair.Value.level, newLevel = hero.level, died = pair.Value.alive && !hero.isAlive,
+                conditionCaptured=true,oldHealth=pair.Value.health,newHealth=hero.currentHealth,oldFatigue=pair.Value.fatigue,newFatigue=hero.fatigue,
+                oldStress=pair.Value.stress,newStress=hero.stress,oldTrauma=pair.Value.trauma,newTrauma=hero.trauma,oldInjury=pair.Value.injury,newInjury=hero.injuryType,oldMental=pair.Value.mental,newMental=hero.mentalState };
             var seen = new HashSet<string>(StringComparer.Ordinal);
             if (hero.abilities != null) foreach (var skill in hero.abilities)
             {
                 if (skill == null || !seen.Add(SkillKey(skill))) continue;
                 int oldLevel = SkillLevel(pair.Value.skills, SkillKey(skill));
                 if (skill.level > oldLevel) change.skills.Add(new MissionSkillChange { name = skill.displayName,
-                    description = skill.description, oldLevel = oldLevel, newLevel = skill.level });
+                    description = skill.description, oldLevel = oldLevel, newLevel = skill.level,combined=oldLevel==0&&skill.fusionDepth>0 });
             }
-            if (change.died || change.newLevel > change.oldLevel || change.skills.Count > 0) receipt.heroes.Add(change);
+            bool importantCondition=change.newHealth<change.oldHealth||change.oldInjury!=change.newInjury||change.newTrauma>change.oldTrauma||
+                change.oldFatigue<80&&change.newFatigue>=80||change.oldMental!=change.newMental;
+            if (change.died || change.newLevel > change.oldLevel || change.skills.Count > 0 || importantCondition) receipt.heroes.Add(change);
         }
         if (save.missionReturnSummaries == null) save.missionReturnSummaries = new List<MissionReturnSummary>();
         save.missionReturnSummaries.Add(receipt);

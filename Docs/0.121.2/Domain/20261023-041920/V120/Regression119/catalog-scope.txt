@@ -1,0 +1,1 @@
+Decoded cue bytes=4755968; missing voice IDs=5. All inspected cues are original local synthesis, not licensed field foley or approved performances. Streaming ambience/music imports checked by catalogue validator but not decoded by this audit. No hearing/naturalness PASS.

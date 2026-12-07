@@ -1,3 +1,0 @@
-Checks: 279
-Golden P02 and effects on/off final/tactical/replay hashes: passed
-Native mobile FPS/thermal: not certified

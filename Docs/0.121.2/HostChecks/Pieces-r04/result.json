@@ -1,0 +1,12 @@
+{
+  "Script": "C:\\Users\\Usuario\\Documents\\Projetos\\Unity\\Infinite Gacha\\InfiniteGacha\\Tools\\AssetIntegration\\PrepareHeroPiecesV1212.py",
+  "Arguments": [
+    "C:/Users/Usuario/Documents/Projetos/Unity/Infinite Gacha/InfiniteGacha",
+    "C:/Users/Usuario/Documents/Projetos/Unity/Infinite Gacha/AssetSources/Meshy-v0.121.0",
+    "C:/Users/Usuario/Documents/Projetos/Unity/Infinite Gacha/AssetSources/Meshy-v0.121.0/Prepared/HeroSet-r05/Bodies",
+    "C:/Users/Usuario/Documents/Projetos/Unity/Infinite Gacha/AssetSources/Meshy-v0.121.0/Prepared/HeroSet-r05/Pieces-r04"
+  ],
+  "StopReason": null,
+  "Seconds": 7.5123766,
+  "ExitCode": 1
+}

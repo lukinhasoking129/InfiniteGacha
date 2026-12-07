@@ -22,7 +22,7 @@ public sealed partial class NexusBaseHudView : MonoBehaviour
     readonly Dictionary<Button,string> fixedLabels = new Dictionary<Button,string>();
     readonly List<NexusHudActivity> activities = new List<NexusHudActivity>();
     public readonly List<RectTransform> Footprint = new List<RectTransform>();
-    public bool ModalVisible => detail != null && detail.activeInHierarchy;
+    public bool ModalVisible => detail != null && detail.activeInHierarchy || specificModal != null && specificModal.activeInHierarchy;
     public bool Reduced { get; private set; }
     public bool Visible => gameObject.activeInHierarchy;
     public event Action<NexusBuildingState> InspectBuilding;
@@ -67,6 +67,7 @@ public sealed partial class NexusBaseHudView : MonoBehaviour
         LocalButton("InGameSettings", utilities, "settings", () => owner.StartupUI.OpenInGameSettings());
         LocalButton("BaseHudOptions", utilities, "personalize", Options);
         stories = LocalButton("WorldStories", menuRows, "stories", () => { menu.SetActive(false); owner.GetComponent<WorldDialogueController>()?.OpenLogFromHud(); });
+        ui.Button("BaseTeams", menuRows, TeamPreparationView.T("teamsTitle"), () => { menu.SetActive(false); owner.NavigationUI.Show(NexusPage.Party); });
         goals = ui.Stack("BaseObjectiveWidget", transform, false, 10); ui.Plate(goals); Footprint.Add(goals);
         ui.Button("BaseObjectives", goals, T("objectives"), GoalsDetail);
         objective = goals.Find("BaseObjectives").GetComponentInChildren<Text>();
@@ -78,10 +79,12 @@ public sealed partial class NexusBaseHudView : MonoBehaviour
         LocalButton("BaseCameraMenu", cameraTools, "camera", CameraDetail);
         var toast = ui.Stack("BaseFeedback", transform, false, 12); ui.Plate(toast); notice = toast.gameObject; notice.SetActive(false);
         var feedbackLine=ui.Stack("FeedbackLine",toast,true);ui.RowSize(feedbackLine);
+        feedbackLine.GetComponent<HorizontalLayoutGroup>().childForceExpandWidth=false;
         feedback = ui.Text("BaseFeedbackText", feedbackLine, "");RosterUiElements.Size(feedback.transform,-1,0,1);
         ui.Button("DismissBaseFeedback",feedbackLine,"×",()=>notice.SetActive(false),Target);
         GameText.Changed += Language; GameEventBus.Subscribe<BuildingCompleted>(Built); GameEventBus.Subscribe<BuildingUpgraded>(Upgraded);
         ApplyHudFinish();
+        InitializeNavigationPolish();
         Layout(); RefreshState();
     }
     public static string T(string key, params TextArgument[] args) => NexusHudProjection.T(key, args);
@@ -98,7 +101,7 @@ public sealed partial class NexusBaseHudView : MonoBehaviour
         identity.text = name; progress.text = levels;
         gold.GetComponentInChildren<Text>().text = T("gold", GameText.Arg("value", s.gold));
         gems.GetComponentInChildren<Text>().text = T("gems", GameText.Arg("value", s.gems));
-        objective.text = NexusHudProjection.NextChallenge(s);
+        RefreshObjectivePolish(s);
         var dialogue = owner.GetComponent<WorldDialogueController>();
         stories.gameObject.SetActive(dialogue != null && dialogue.CanOpenLog);
         NexusHudProjection.Activities(s, DungeonActivityRules.Clock.UtcNow.Ticks, activities);
@@ -118,6 +121,7 @@ public sealed partial class NexusBaseHudView : MonoBehaviour
         var size = ((RectTransform)transform).rect.size;
         if (size != layoutSize || observedFont != PlayerAccessibility.FontPercent || observedTouch != GameInput.TouchMode || observedScale != canvas.scaleFactor) { Layout(); RefreshState(); }
         if (notice.activeSelf && Time.unscaledTime >= toastUntil) notice.SetActive(false);
+        if(specificModal!=null && Input.GetKeyDown(KeyCode.Escape))CloseSpecificMenu();
         // Only existing deadlines/quantities; never Accrue or mutate gameplay.
         if (Time.unscaledTime >= nextClock) { nextClock = Time.unscaledTime + 1; RefreshClock(); }
     }
@@ -126,8 +130,8 @@ public sealed partial class NexusBaseHudView : MonoBehaviour
         if (string.IsNullOrEmpty(text) || text == lastFeedback && notice.activeSelf && Time.unscaledTime<toastUntil) return;
         lastFeedback = text; feedback.text = GameText.LocalizeLiteral(text); notice.SetActive(true); notice.transform.SetAsLastSibling(); toastUntil = Time.unscaledTime + 6;
     }
-    public void CloseTransient() { menu.SetActive(false); CloseDetail(); }
-    public void SetSharedControlsOccluded(bool arena) { utilities?.gameObject.SetActive(!arena); }
+    public void CloseTransient() { menu.SetActive(false); CloseDetail(); CloseSpecificMenu(); }
+    public void SetSharedControlsOccluded(bool arena) { utilities?.gameObject.SetActive(!arena && !sharedChrome); }
     void ToggleReduced()
     {
         // A tutorial can never lose its controls to a presentation preference.
@@ -139,6 +143,7 @@ public sealed partial class NexusBaseHudView : MonoBehaviour
     void OnDisable() { guideCapturePending=false; if (menu != null) CloseTransient(); }
     void OnDestroy()
     {
+        CloseSpecificMenu();
         GameText.Changed -= Language; GameEventBus.Unsubscribe<BuildingCompleted>(Built); GameEventBus.Unsubscribe<BuildingUpgraded>(Upgraded);
         if (guideSnapshot != null) Destroy(guideSnapshot);
     }

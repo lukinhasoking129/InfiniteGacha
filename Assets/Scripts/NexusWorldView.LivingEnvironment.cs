@@ -44,10 +44,17 @@ public sealed partial class NexusWorldView
         // Replace the entire original perimeter; don't merely remove its north/east fragments.
         foreach (var wall in wallRenderers) if (wall != null) wall.gameObject.SetActive(false);
         bool low = GameQualityProfile.Current == GameQualityTier.Low;
+        bool meshy = UseMeshyEnvironment();
         for (int section = 0; section < SettlementRules.SectionCount(currentSave); section++)
         {
             Mesh terrain = NexusSceneryBatch.Terrain(currentSave, section);
             LivingObject("LivingTerrain-" + section, terrain, new[] { livingStone, livingGrass });
+            if (meshy)
+            {
+                BuildMeshyPerimeter(section);
+                var planned = NexusEnvironmentLayout.Props(currentSave, section, low); LivingPropCount += planned.Count;
+                BuildMeshyGarden(section, planned); continue;
+            }
             Mesh perimeter = NexusSceneryBatch.Wall(currentSave, section);
             sectionPerimeters.Add(LivingObject("SectionPerimeter-" + section, perimeter, new[] { livingWall }));
             var wood = new NexusSceneryBatch(); var leaves = new NexusSceneryBatch(); var rocks = new NexusSceneryBatch();
@@ -75,8 +82,10 @@ public sealed partial class NexusWorldView
         livingMeshes.Add(mesh); LivingTriangleCount += mesh.triangles.Length / 3;
         var obj = new GameObject(name, typeof(MeshFilter), typeof(MeshRenderer)); obj.layer = worldLayer;
         obj.transform.SetParent(livingEnvironment, false); obj.GetComponent<MeshFilter>().sharedMesh = mesh;
-        var renderer = obj.GetComponent<MeshRenderer>(); renderer.sharedMaterials = surfaces;
-        renderer.shadowCastingMode = UnityEngine.Rendering.ShadowCastingMode.Off; return renderer;
+        var renderer = obj.GetComponent<MeshRenderer>(); renderer.sharedMaterials = LightingSurfaces(surfaces);
+        renderer.shadowCastingMode = !WorldRenderTarget.BaselineComparison && !name.Contains("Terrain") && !name.Contains("Foliage") ?
+            UnityEngine.Rendering.ShadowCastingMode.On : UnityEngine.Rendering.ShadowCastingMode.Off;
+        renderer.receiveShadows = !WorldRenderTarget.BaselineComparison; return renderer;
     }
     void EnsureLivingMaterials()
     {
@@ -89,7 +98,7 @@ public sealed partial class NexusWorldView
         livingLeaves = Material(new Color(.30f,.51f,.37f), null, Vector2.one);
         livingRock = Material(new Color(.55f,.61f,.60f), null, Vector2.one);
         foreach (var mat in new[] {livingWall,livingWood,livingLeaves,livingRock})
-        { if (GameRenderPipeline.ToonLite != null) mat.shader = GameRenderPipeline.ToonLite;
+        { if (GameRenderPipeline.ToonLite != null && !WorldRenderTarget.BaselineComparison) mat.shader = GameRenderPipeline.ToonLite;
           if (mat.HasProperty("_OutlineWidth")) mat.SetFloat("_OutlineWidth", 0); }
     }
     Material GroundMaterial(Texture2D texture, Color tint)
@@ -126,6 +135,7 @@ public sealed partial class NexusWorldView
         if (livingWall == null || currentSave == null) return;
         Color[] colors = {new Color(.65f,.73f,.76f),new Color(.54f,.72f,.76f),new Color(.73f,.65f,.52f),new Color(.65f,.60f,.76f)};
         livingWall.color = colors[Mathf.Clamp(currentSave.nexusWallStyle,0,3)];
+        ApplyMeshyWallStyles(colors[Mathf.Clamp(currentSave.nexusWallStyle,0,3)]);
         livingStone.color = Color.Lerp(new Color(.85f,.89f,.91f),colors[Mathf.Clamp(currentSave.nexusGroundStyle,0,3)],.25f);
     }
     void ReleaseLivingEnvironment()
@@ -133,5 +143,6 @@ public sealed partial class NexusWorldView
         if (livingEnvironment != null) { livingEnvironment.gameObject.SetActive(false); Destroy(livingEnvironment.gameObject); }
         livingEnvironment = null; foreach (var mesh in livingMeshes) if (mesh != null) Destroy(mesh);
         livingMeshes.Clear(); sectionPerimeters.Clear();
+        ResetMeshyEnvironment();
     }
 }

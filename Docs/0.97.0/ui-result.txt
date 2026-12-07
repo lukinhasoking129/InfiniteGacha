@@ -1,4 +1,0 @@
-PARTIAL — final graphical run interrupted by host memory guard (81% committed, limit80%).
-Source: HostChecks/20261008-152807-V097PlayModeChecks-RunBatch/result.json.
-Final source captures: Books-PC, GemConfirmation, RecipientDetails at1920x1080 only.
-Intermediate PASS5383 preserved in ui-result-intermediate.txt; not certification of final source.

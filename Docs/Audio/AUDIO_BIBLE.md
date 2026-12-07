@@ -139,3 +139,19 @@ Não há novo cue órfão nem evento de herói/artesanato falsificado. Som de he
 continua pelo `SummonPresentationCue` já existente. Pular não repete prêmio
 nem consome RNG. Estes cues ainda são WAVs sintetizados: direção auditiva
 profissional e comportamento real mobile continuam pendentes.
+
+## v0.118 — peso e clareza, aceite parcial
+
+O roteador consolida Hit/Damaged/Critical no LateUpdate do mesmo frame.
+Uma camada primária, cauda discreta só com material de proteção conhecido como
+proxy tonal, zero neutro. Preparação só em windup inimigo oficial; sem prever dano.
+Pool24/12, reserva2, caps de passos/movimento/caudas, variação privada sem repetição
+imediata, distância e redução do fundo preservam espaço para UI/alerta/voz audível.
+Legenda sem clip não faz duck; retomada de dispositivo limpa deadlines DSP antigos.
+
+Não usar o gerador para “atualizar” os originais durante uma revisão de mix.
+Todos os WAVs atuais continuam síntese original PROVISÓRIA; não foley final.
+Passos por distância/bioma são aproximação, não leitura de apoio. Sem passos
+humanos em anatomia desconhecida/montaria e sem contato de queda inventado.
+Lista de gravações e limites: Docs/0.118.0/ASSETS_NECESSARIOS.md e DIAGNOSTICO.md.
+O contrato atual proíbe recriar Docs históricos apagados para liberar testes.

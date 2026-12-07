@@ -1,0 +1,11 @@
+{
+  "Pass": true,
+  "Scope": "Filesystem, serialized references and preservation hashes only; not Unity execution",
+  "RemainingTargets": [],
+  "UnexpectedPreservationChanges": [],
+  "ExternalReferences": [],
+  "HeroCatalogClear": true,
+  "InventoriedFiles": 4119.0,
+  "RemovedBytes": 5762761135.0,
+  "VerifiedUtc": "2026-11-04T17:01:41.3635466Z"
+}

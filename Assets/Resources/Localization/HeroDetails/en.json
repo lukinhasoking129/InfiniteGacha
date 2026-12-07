@@ -1,0 +1,552 @@
+{
+  "locale": "en",
+  "entries": [
+    {"key":"details101.sheetTitle","text":"Character status"},
+    {"key":"details101.manageCharacter","text":"Manage character"},
+    {"key":"details101.favoriteState","text":"♥ Protected favorite"},
+    {"key":"details101.favoriteAction","text":"Favorite character"},
+    {"key":"details101.levelCap","text":"Current level limit"},
+    {"key":"details101.ridingExperience","text":"Riding experience"},
+    {"key":"details101.discipline","text":"Calculated discipline"},
+    {"key":"details101.leadership","text":"Calculated leadership"},
+    {"key":"details101.talents","text":"Talent clues"},
+    {"key":"details101.appearance","text":"Recorded appearance"},
+    {"key":"details101.magicAffinity","text":"Magic affinity"},
+    {"key":"details101.secondaryMagicAffinity","text":"Secondary magic affinity"},
+    {"key":"details101.lineage","text":"Recorded lineage"},
+    {"key":"details101.developmentTendency","text":"Recorded tendency"},
+{"key":"details101.drive","text":"Drive"},
+{"key":"details101.tactic","text":"Tactic"},
+{"key":"details101.courage","text":"Courage"},
+{"key":"details101.teamwork","text":"Teamwork"},
+{"key":"details101.circle","text":"Prior bond"},
+{"key":"details101.summonAcceptance","text":"Summoning acceptance"},
+{"key":"details101.lastDecision","text":"Last Master decision"},
+{"key":"details101.decisions","text":"Recorded decisions"},
+{"key":"details101.classLabel","text":"Class"},
+    {
+      "key": "details101.section.Overview",
+      "text": "Overview"
+    },
+    {
+      "key": "details101.section.Attributes",
+      "text": "Attributes"
+    },
+    {
+      "key": "details101.section.Equipment",
+      "text": "Equipment"
+    },
+    {
+      "key": "details101.section.Skills",
+      "text": "Skills"
+    },
+    {
+      "key": "details101.section.Profile",
+      "text": "Profile & aptitudes"
+    },
+    {
+      "key": "details101.section.Condition",
+      "text": "Condition & bonds"
+    },
+    {
+      "key": "details101.section.Records",
+      "text": "Feats & records"
+    },
+    {
+      "key": "details101.view",
+      "text": "Presentation"
+    },
+    {
+      "key": "details101.close",
+      "text": "Close"
+    },
+    {
+      "key": "details101.back",
+      "text": "Back to sheet"
+    },
+    {
+      "key": "details101.noTeam",
+      "text": "No team"
+    },
+    {
+      "key": "details101.level",
+      "text": "Level {value}"
+    },
+    {
+      "key": "details101.levelLabel",
+      "text": "Level"
+    },
+    {
+      "key": "details101.duty",
+      "text": "Duty: {value}"
+    },
+    {
+      "key": "details101.leader",
+      "text": "Team leader"
+    },
+    {
+      "key": "details101.favorite",
+      "text": "Favorite / protect"
+    },
+    {
+      "key": "details101.unfavorite",
+      "text": "Remove favorite"
+    },
+    {
+      "key": "details101.hidden",
+      "text": "Not revealed"
+    },
+    {
+      "key": "details101.readOnly",
+      "text": "Read only — changes are not permitted in this context."
+    },
+    {
+      "key": "details101.returnHint",
+      "text": "Close returns to the original consultation."
+    },
+    {
+      "key": "details101.pendingDemand",
+      "text": "Pending demand"
+    },
+    {
+      "key": "details101.memorial",
+      "text": "Memorial record"
+    },
+    {
+      "key": "details101.portraitMissing",
+      "text": "Persistent portrait not yet available."
+    },
+    {
+      "key": "details101.persistentPortrait",
+      "text": "Persistent portrait"
+    },
+    {
+      "key": "details101.view3D",
+      "text": "View 3D model"
+    },
+    {
+      "key": "details101.portrait",
+      "text": "Return to portrait"
+    },
+    {
+      "key": "details101.currentModel",
+      "text": "Current model — portrait preserved"
+    },
+    {
+      "key": "details101.rotate",
+      "text": "Rotate 45°"
+    },
+    {
+      "key": "details101.resetModel",
+      "text": "Reset"
+    },
+    {
+      "key": "details101.actions",
+      "text": "Actions"
+    },
+    {
+      "key": "details101.health",
+      "text": "Health"
+    },
+    {
+      "key": "details101.experience",
+      "text": "EXP"
+    },
+    {
+      "key": "details101.mentalState",
+      "text": "Mental state"
+    },
+    {
+      "key": "details101.fatigue",
+      "text": "Fatigue"
+    },
+    {
+      "key": "details101.stress",
+      "text": "Stress"
+    },
+    {
+      "key": "details101.trauma",
+      "text": "Trauma"
+    },
+    {
+      "key": "details101.development",
+      "text": "Development"
+    },
+    {
+      "key": "details101.potential",
+      "text": "Potential"
+    },
+    {
+      "key": "details101.growth",
+      "text": "Growth"
+    },
+    {
+      "key": "details101.skillsCount",
+      "text": "Available skills"
+    },
+    {
+      "key": "details101.awakening",
+      "text": "Awakening"
+    },
+    {
+      "key": "details101.shortStat.0",
+      "text": "STR"
+    },
+    {
+      "key": "details101.shortStat.1",
+      "text": "INT"
+    },
+    {
+      "key": "details101.shortStat.2",
+      "text": "RES"
+    },
+    {
+      "key": "details101.shortStat.3",
+      "text": "AGI"
+    },
+    {
+      "key": "details101.stat.0",
+      "text": "Strength"
+    },
+    {
+      "key": "details101.stat.1",
+      "text": "Intelligence"
+    },
+    {
+      "key": "details101.stat.2",
+      "text": "Vitality / resistance"
+    },
+    {
+      "key": "details101.stat.3",
+      "text": "Agility"
+    },
+    {
+      "key": "details101.statHelp.0",
+      "text": "Official attack basis. Compatible equipment and techniques may change combat performance."
+    },
+    {
+      "key": "details101.statHelp.1",
+      "text": "Official focus basis. It does not by itself represent magic damage or a mana pool."
+    },
+    {
+      "key": "details101.statHelp.2",
+      "text": "Official defense basis. Health is shown separately."
+    },
+    {
+      "key": "details101.statHelp.3",
+      "text": "Contributes to combat behavior under the current rules; it is not a hit percentage."
+    },
+    {
+      "key": "details101.attributeContext",
+      "text": "Official Nexus totals, including equipment and mental condition. The unpenalized reference is not a growth cap. Skill and mission effects apply in combat and are not added here."
+    },
+    {
+      "key": "details101.effective",
+      "text": "Current total: {value}"
+    },
+    {
+      "key": "details101.unpenalized",
+      "text": "Reference without mental penalty: {value}"
+    },
+    {
+      "key": "details101.emptySlot",
+      "text": "No item instance equipped"
+    },
+    {
+      "key": "details101.inspectEquipment",
+      "text": "Inspect slots"
+    },
+    {
+      "key": "details101.details",
+      "text": "View details"
+    },
+    {
+      "key": "details101.compareChange",
+      "text": "Compare / change"
+    },
+    {
+      "key": "details101.personalBond",
+      "text": "Personal bond recorded — restrictions preserved."
+    },
+    {
+      "key": "details101.cargo",
+      "text": "Cargo & consumables"
+    },
+    {
+      "key": "details101.prepare",
+      "text": "Open Preparation"
+    },
+    {
+      "key": "details101.mount",
+      "text": "Mount"
+    },
+    {
+      "key": "details101.searchSkills",
+      "text": "Search skill name or category…"
+    },
+    {
+      "key": "details101.categories",
+      "text": "Category"
+    },
+    {
+      "key": "details101.previous",
+      "text": "Previous"
+    },
+    {
+      "key": "details101.next",
+      "text": "Next"
+    },
+    {
+      "key": "details101.all",
+      "text": "All categories"
+    },
+    {
+      "key": "details101.skillResults",
+      "text": "{count} skills · page {page}"
+    },
+    {
+      "key": "details101.noSkills",
+      "text": "No skill matches this query. Clear the search or select all categories."
+    },
+    {
+      "key": "details101.active",
+      "text": "Active combat"
+    },
+    {
+      "key": "details101.passive",
+      "text": "Passive / utility"
+    },
+    {
+      "key": "details101.skillDetails",
+      "text": "Effect & conditions"
+    },
+    {
+      "key": "details101.manaCost",
+      "text": "Mana cost"
+    },
+    {
+      "key": "details101.cooldown",
+      "text": "Cooldown"
+    },
+    {
+      "key": "details101.duration",
+      "text": "Duration"
+    },
+    {
+      "key": "details101.seconds",
+      "text": "{value} s"
+    },
+    {
+      "key": "details101.afterEffect",
+      "text": "After-use consequence"
+    },
+    {
+      "key": "details101.inheritedFrom",
+      "text": "Inherited from"
+    },
+    {
+      "key": "details101.assimilated",
+      "text": "Assimilated components — not additional available skills."
+    },
+    {
+      "key": "details101.notRecorded",
+      "text": "Not recorded"
+    },
+    {
+      "key": "details101.noneKnown",
+      "text": "No revealed record."
+    },
+    {
+      "key": "details101.origin",
+      "text": "Origin"
+    },
+    {
+      "key": "details101.profession",
+      "text": "Profession"
+    },
+    {
+      "key": "details101.vocation",
+      "text": "Vocation"
+    },
+    {
+      "key": "details101.temperament",
+      "text": "Temperament"
+    },
+    {
+      "key": "details101.background",
+      "text": "Background"
+    },
+    {
+      "key": "details101.goal",
+      "text": "Goal"
+    },
+    {
+      "key": "details101.habit",
+      "text": "Habit"
+    },
+    {
+      "key": "details101.fear",
+      "text": "Fear"
+    },
+    {
+      "key": "details101.motivation",
+      "text": "Motivation"
+    },
+    {
+      "key": "details101.aptitudes",
+      "text": "Civil aptitudes"
+    },
+    {
+      "key": "details101.traits",
+      "text": "Revealed traits"
+    },
+    {
+      "key": "details101.weaponPractice",
+      "text": "Revealed affinities & practice"
+    },
+    {
+      "key": "details101.affinityValue",
+      "text": "Affinity {value}"
+    },
+    {
+      "key": "details101.practiceValue",
+      "text": "Practice {value}"
+    },
+    {
+      "key": "details101.physical",
+      "text": "Physical condition"
+    },
+    {
+      "key": "details101.mental",
+      "text": "Mental condition"
+    },
+    {
+      "key": "details101.morale",
+      "text": "Morale"
+    },
+    {
+      "key": "details101.trust",
+      "text": "Trust"
+    },
+    {
+      "key": "details101.mentalPenalty",
+      "text": "Recorded mental penalty"
+    },
+    {
+      "key": "details101.injury",
+      "text": "Injury"
+    },
+    {
+      "key": "details101.days",
+      "text": "{value} day(s)"
+    },
+    {
+      "key": "details101.autonomy",
+      "text": "Autonomy & demands"
+    },
+    {
+      "key": "details101.leaderTrust",
+      "text": "Leader trust"
+    },
+    {
+      "key": "details101.masterApproval",
+      "text": "Master approval"
+    },
+    {
+      "key": "details101.leaveRequest",
+      "text": "Leave request"
+    },
+    {
+      "key": "details101.relations",
+      "text": "Recorded relationships"
+    },
+    {
+      "key": "details101.unknownPerson",
+      "text": "Unidentified person"
+    },
+    {
+      "key": "details101.noRelations",
+      "text": "No recorded bond."
+    },
+    {
+      "key": "details101.bond",
+      "text": "{name} · affinity {affinity} · rivalry {rivalry} · {missions} shared missions"
+    },
+    {
+      "key": "details101.recordsScope",
+      "text": "Available records, not a complete history. Unlocked titles are permanent passives under the current rules."
+    },
+    {
+      "key": "details101.missions",
+      "text": "Missions"
+    },
+    {
+      "key": "details101.completed",
+      "text": "Missions completed"
+    },
+    {
+      "key": "details101.defeated",
+      "text": "Enemies defeated"
+    },
+    {
+      "key": "details101.missionRecord",
+      "text": "Floor {floor} · {type} · {outcome}"
+    },
+    {
+      "key": "details101.progress",
+      "text": "Progress"
+    },
+    {
+      "key": "details101.injuryHistory",
+      "text": "Healed injuries — available records"
+    },
+    {
+      "key": "details101.compactOverview",
+      "text": "Compact overview"
+    },
+    {
+      "key": "details101.compactSkills",
+      "text": "Compact skill list"
+    },
+    {
+      "key": "details101.showSecondary",
+      "text": "Show secondary information"
+    },
+    {
+      "key": "details101.portraitSize",
+      "text": "Overview portrait size"
+    },
+    {
+      "key": "details101.size.0",
+      "text": "Small"
+    },
+    {
+      "key": "details101.size.1",
+      "text": "Medium"
+    },
+    {
+      "key": "details101.size.2",
+      "text": "Large"
+    },
+    {
+      "key": "details101.restore",
+      "text": "Restore default sheet"
+    },
+    {
+      "key": "details101.manageTeam",
+      "text": "Manage team"
+    },
+    {
+      "key": "details101.changeDuty",
+      "text": "Change duty"
+    },
+    {
+      "key": "details101.makeLeader",
+      "text": "Make leader"
+    },
+    {
+      "key": "details101.actionsContext",
+      "text": "Duty and leadership use the active team. Manage team can browse another group without silently activating it. Read-only flows do not allow changes."
+    }
+  ]
+}

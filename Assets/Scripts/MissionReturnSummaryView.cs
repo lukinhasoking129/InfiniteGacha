@@ -4,7 +4,7 @@ using UnityEngine.UI;
 using UnityEngine.EventSystems;
 
 /// Scrollable, safe-area mission receipt. No reward or development mutation.
-public sealed class MissionReturnSummaryView : MonoBehaviour
+public sealed partial class MissionReturnSummaryView : MonoBehaviour
 {
     public static bool AnyVisible => active != null && active.Visible;
     static MissionReturnSummaryView active;
@@ -24,14 +24,18 @@ public sealed class MissionReturnSummaryView : MonoBehaviour
     }
     public void Show(MissionReturnSummary value)
     {
+        if(receipt!=value && rows!=null){rows.anchoredPosition=Vector2.zero;expandedHeroDescriptions.Clear();}
+        detailedReturn=TowerPresentationPreferences.Read(GameSaveService.Current).detailedResult;
         receipt = value; active = this; UiPopupLayer.Show(gameObject);
         GameText.Changed -= Refresh; GameText.Changed += Refresh; Refresh();
+        PlayerAccessibility.Changed-=Refresh;PlayerAccessibility.Changed+=Refresh;
         if (EventSystem.current != null) EventSystem.current.SetSelectedGameObject(continueButton.gameObject);
     }
-    public void Hide() { gameObject.SetActive(false); GameText.Changed -= Refresh; if (active == this) active = null; }
-    void OnDestroy() { GameText.Changed -= Refresh; if (active == this) active = null; }
+    public void Hide() { gameObject.SetActive(false); GameText.Changed -= Refresh;PlayerAccessibility.Changed-=Refresh; if (active == this) active = null; }
+    void OnDestroy() { GameText.Changed -= Refresh;PlayerAccessibility.Changed-=Refresh; if (active == this) active = null; }
     void Build()
     {
+        gameObject.AddComponent<SummonUiScope>();
         theme = Resources.Load<AnimeUiTheme>("UI/AnimeUiThemeP22");
         GetComponent<UiPopupLayer>().Backdrop.color = new Color(.006f, .012f, .028f, .98f);
         var safe = SummonUiElements.Rect("ReturnSafeArea", transform, Vector2.zero, Vector2.one);
@@ -43,6 +47,7 @@ public sealed class MissionReturnSummaryView : MonoBehaviour
         group.childControlHeight = group.childControlWidth = true; group.childForceExpandHeight = false;
         title = Label("ReturnTitle", panel.transform, "", 30);
         subtitle = Label("ReturnActivity", panel.transform, "", 22);
+        BuildReturnControls(panel.transform);
         var scrollNode = SummonUiElements.Rect("ReturnScroll", panel.transform, Vector2.zero, Vector2.one);
         scrollNode.gameObject.AddComponent<LayoutElement>().flexibleHeight = 1;
         var viewport = SummonUiElements.Plate("ReturnViewport", scrollNode, Vector2.zero, Vector2.one, new Color(.025f,.045f,.074f,1));
@@ -60,17 +65,24 @@ public sealed class MissionReturnSummaryView : MonoBehaviour
         float scale = GetComponentInParent<Canvas>().rootCanvas.scaleFactor;
         size.preferredHeight = size.minHeight = GameInput.TouchMode ? Mathf.Max(72, 48 * Mathf.Max(160, Screen.dpi) / 160 / Mathf.Max(.1f,scale)) : 72;
         continueButton.GetComponentInChildren<Text>().fontSize = 22;
+        continueButton.GetComponentInChildren<Text>().resizeTextForBestFit=false;
+        continueButton.gameObject.AddComponent<RosterButtonLabelSizer>().Caption=continueButton.GetComponentInChildren<Text>();
         var navigation = continueButton.navigation; navigation.mode = Navigation.Mode.None; continueButton.navigation = navigation;
         AnimeUiPolish.AddVisibleFrame(continueButton.transform, theme != null ? theme.nexusAccent : new Color(.22f,.86f,1));
     }
     void Refresh()
     {
         if (receipt == null) return;
+        Vector2 priorScroll = rows.anchoredPosition;
         title.text = GameText.Get("missionReturn." + (receipt.victory ? "victory" : "returned"));
+        title.fontSize=Mathf.RoundToInt(30*PlayerAccessibility.FontPercent/100f);subtitle.fontSize=Mathf.RoundToInt(22*PlayerAccessibility.FontPercent/100f);
         subtitle.text = GameText.Get("missionReturn." + receipt.activityKey, GameText.Arg("floor", receipt.floor));
+        RefreshReturnControls();
         continueButton.GetComponentInChildren<Text>().text = GameText.Get("missionReturn.continue");
+        continueButton.GetComponentInChildren<Text>().fontSize=Mathf.RoundToInt(22*PlayerAccessibility.FontPercent/100f);
         foreach (Transform child in rows) { child.gameObject.SetActive(false); Destroy(child.gameObject); }
         Label("RewardsHeading", rows, GameText.Get("missionReturn.rewards"), 24);
+        BuildRewardGrid();
         int rewardRows = 0;
         rewardRows += Reward("gold", receipt.gold, MissionRewardIcon.Kind.Gold);
         rewardRows += Reward("gems", receipt.gems, MissionRewardIcon.Kind.Gem);
@@ -86,34 +98,19 @@ public sealed class MissionReturnSummaryView : MonoBehaviour
                 item.quantity, item.equipment ? MissionRewardIcon.Kind.Item : MissionRewardIcon.Kind.Material); rewardRows++;
         }
         if (rewardRows == 0) Label("NoRewards", rows, GameText.Get("missionReturn.noRewards"), 21);
-        Label("DevelopmentHeading", rows, GameText.Get("missionReturn.development"), 24);
+        Label("DevelopmentHeading", rows, CombatHudView.T("participantsChanged"), 24);
         if (receipt.heroes.Count == 0) Label("NoHeroChanges", rows, GameText.Get("missionReturn.noNews"), 22);
-        foreach (var hero in receipt.heroes)
-        {
-            var block = SummonUiElements.Rect("HeroChange-" + hero.heroId, rows, Vector2.zero, Vector2.one);
-            var layout = block.gameObject.AddComponent<VerticalLayoutGroup>(); layout.spacing = 6;
-            layout.padding = new RectOffset(12,12,10,10); layout.childControlHeight = layout.childControlWidth = true; layout.childForceExpandHeight = false;
-            block.gameObject.AddComponent<Image>().color = new Color(.05f,.09f,.14f,1);
-            Label("ChangedHeroName", block, hero.heroName, 23);
-            if (hero.died) Label("HeroDied", block, GameText.Get("missionReturn.died"), 21).color = new Color(1,.45f,.50f);
-            if (hero.newLevel > hero.oldLevel) Label("LevelChange", block, GameText.Get("missionReturn.level",
-                GameText.Arg("before", hero.oldLevel), GameText.Arg("after", hero.newLevel)), 22).color = new Color(.45f,.94f,.78f);
-            foreach (var skill in hero.skills)
-            {
-                Label("SkillChange", block, GameText.Get("missionReturn." + (skill.oldLevel == 0 ? "learned" : "evolved"),
-                    GameText.Arg("skill", GameText.LocalizeLiteral(skill.name)), GameText.Arg("before", skill.oldLevel), GameText.Arg("after", skill.newLevel)), 21);
-                if (!string.IsNullOrEmpty(skill.description)) Label("SkillDescription", block, GameText.LocalizeLiteral(skill.description), 18);
-            }
-        }
+        foreach (var hero in receipt.heroes)BuildChangedHero(hero);
         Canvas.ForceUpdateCanvases(); LayoutRebuilder.ForceRebuildLayoutImmediate(rows);
-        rows.anchoredPosition = Vector2.zero;
+        rows.anchoredPosition = priorScroll;
     }
     int Reward(string key, int quantity, MissionRewardIcon.Kind icon)
     { if (quantity <= 0) return 0; RewardRow(GameText.Get("missionReturn." + key), quantity, icon); return 1; }
     void RewardRow(string name, int quantity, MissionRewardIcon.Kind kind)
     {
-        var row = SummonUiElements.Rect("RewardRow", rows, Vector2.zero, Vector2.one);
+        var row = SummonUiElements.Rect("RewardRow", rewardGrid, Vector2.zero, Vector2.one);
         var group = row.gameObject.AddComponent<HorizontalLayoutGroup>(); group.spacing = 14;
+        group.padding=new RectOffset(12,12,10,10);row.gameObject.AddComponent<Image>().color=new Color(.045f,.08f,.12f,1);
         group.childControlHeight = group.childControlWidth = true; group.childForceExpandWidth = false;
         var icon = SummonUiElements.Rect("RewardIcon", row, Vector2.zero, Vector2.one);
         icon.gameObject.AddComponent<LayoutElement>().preferredWidth = 40;

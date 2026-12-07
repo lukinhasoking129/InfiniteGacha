@@ -1,0 +1,415 @@
+{
+  "schemaVersion": 1,
+  "locale": "en",
+  "entries": [
+    { "key": "team98.manage", "text": "MEMBER MANAGEMENT" },
+    { "key": "team98.removeHint", "text": "Removing releases the hero, not deletes them. Gear follows the existing unequip rule." },
+    { "key": "team98.noDemands", "text": "No recorded demands · participation checked when starting" },
+    { "key": "team98.health", "text": "Health {hp}/{max}" },
+    { "key": "team98.fatigue", "text": "Fatigue {value}" },
+    { "key": "team98.injury", "text": "Injury · {days} day(s) remaining" },
+    { "key": "team98.comparisonCurrent", "text": "CURRENT EQUIPMENT" },
+    { "key": "team98.comparisonCandidate", "text": "AFTER CHANGE" },
+    { "key": "team98.help", "text": "Help" },
+    { "key": "team98.demands", "text": "Demands" },
+    { "key": "team98.gearTitle", "text": "{slot} · {hero}" },
+    { "key": "team98.gearSearch", "text": "Search equipment…" },
+    { "key": "team98.family", "text": "Family" },
+    { "key": "team98.currentGear", "text": "Current · {item}" },
+    { "key": "team98.gearHint", "text": "Select to compare; equipment is not changed until confirmation. Items used by other heroes or retained by dead heroes are unavailable." },
+    { "key": "team98.noGear", "text": "No compatible equipment matches the filters." },
+    { "key": "team98.compare", "text": "Compare" },
+    { "key": "team98.equipped", "text": "Equipped" },
+    { "key": "team98.personal", "text": "Bind personal" },
+    { "key": "team98.unbind", "text": "Unbind" },
+    { "key": "team98.unequip", "text": "Unequip" },
+    {
+      "key": "team98.prepareTitle",
+      "text": "Prepare party"
+    },
+    {
+      "key": "team98.teamsTitle",
+      "text": "Teams"
+    },
+    {
+      "key": "team98.view",
+      "text": "View"
+    },
+    {
+      "key": "team98.back",
+      "text": "Back to base"
+    },
+    {
+      "key": "team98.teamTab",
+      "text": "Team {number}"
+    },
+    {
+      "key": "team98.occupancy",
+      "text": "{count}/{capacity} members"
+    },
+    {
+      "key": "team98.active",
+      "text": "ACTIVE · next activity"
+    },
+    {
+      "key": "team98.viewOnly",
+      "text": "VIEW ONLY · active: {team}"
+    },
+    {
+      "key": "team98.activate",
+      "text": "Use for next activity"
+    },
+    {
+      "key": "team98.activated",
+      "text": "{team} selected for the next activity."
+    },
+    {
+      "key": "team98.rename",
+      "text": "Rename"
+    },
+    {
+      "key": "team98.editTeam",
+      "text": "Edit team"
+    },
+    {
+      "key": "team98.prepareTeam",
+      "text": "Prepare team"
+    },
+    {
+      "key": "team98.members",
+      "text": "MEMBERS"
+    },
+    {
+      "key": "team98.add",
+      "text": "Add member"
+    },
+    {
+      "key": "team98.selected",
+      "text": "SELECTED MEMBER"
+    },
+    {
+      "key": "team98.details",
+      "text": "Details"
+    },
+    {
+      "key": "team98.duty",
+      "text": "Assign duty"
+    },
+    {
+      "key": "team98.makeLeader",
+      "text": "Set leader"
+    },
+    {
+      "key": "team98.suggestion",
+      "text": "Leader suggestion"
+    },
+    {
+      "key": "team98.remove",
+      "text": "Remove member"
+    },
+    {
+      "key": "team98.more",
+      "text": "Other actions"
+    },
+    {
+      "key": "team98.rest",
+      "text": "Rest team"
+    },
+    {
+      "key": "team98.returnActivity",
+      "text": "Back to activity"
+    },
+    {
+      "key": "team98.level",
+      "text": "Level {level}"
+    },
+    {
+      "key": "team98.context",
+      "text": "Tower · floor {floor} · no mission starts here"
+    },
+    {
+      "key": "team98.missionBlocked",
+      "text": "Mission in progress: view the team; changes are blocked."
+    },
+    {
+      "key": "team98.emptyPrepare",
+      "text": "This team is empty. Use Edit team to add members before preparing."
+    },
+    {
+      "key": "team98.emptyTeams",
+      "text": "No members. Select a vacancy to add a hero."
+    },
+    {
+      "key": "team98.selectHint",
+      "text": "Select a member to view their summary."
+    },
+    {
+      "key": "team98.vacancy",
+        "text": "+ Add"
+    },
+    {
+      "key": "team98.leader",
+      "text": "LEADER"
+    },
+    {
+      "key": "team98.assignedDuty",
+      "text": "Duty · {duty}"
+    },
+    {
+      "key": "team98.attributes",
+      "text": "STR {str}   INT {int}\nRES {res}   AGI {agi}"
+    },
+    {
+      "key": "team98.condition",
+      "text": "Health {hp}/{max} · fatigue {fatigue}\nInjury: {injury} day(s)"
+    },
+    {
+      "key": "team98.mental",
+      "text": "{state} · stress {stress} · trauma {trauma}"
+    },
+    {
+      "key": "team98.compositionHint",
+      "text": "Composition defines members, duties and leadership. Equipment and conditions are in Prepare."
+    },
+    {
+      "key": "team98.activateHint",
+      "text": "Activate this team explicitly before editing. It will be used for the next activity."
+    },
+    {
+      "key": "team98.equipment",
+      "text": "EQUIPMENT"
+    },
+    {
+      "key": "team98.slot.MainHand",
+      "text": "Main weapon"
+    },
+    {
+      "key": "team98.slot.OffHand",
+      "text": "Off-hand"
+    },
+    {
+      "key": "team98.slot.StoredSecondary",
+      "text": "Stored weapon"
+    },
+    {
+      "key": "team98.slot.Armor",
+      "text": "Armor"
+    },
+    {
+      "key": "team98.borrowedWeapon",
+      "text": "No owned item · temporary mission weapon"
+    },
+    {
+      "key": "team98.emptySlot",
+      "text": "Empty slot"
+    },
+    {
+      "key": "team98.change",
+      "text": "Change"
+    },
+    {
+      "key": "team98.cargo",
+      "text": "Cargo"
+    },
+    {
+      "key": "team98.consumable",
+      "text": "Consumables"
+    },
+    {
+      "key": "team98.grip",
+      "text": "Grip · {hands} hand(s)"
+    },
+    {
+      "key": "team98.refusal",
+      "text": "Refusal"
+    },
+    {
+      "key": "team98.wantsToLeave",
+      "text": "Wants to leave"
+    },
+    {
+      "key": "team98.injured",
+      "text": "Injury"
+    },
+    {
+      "key": "team98.readiness",
+      "text": "{count} demand(s) · participation revalidated on departure"
+    },
+    {
+      "key": "team98.uncontrolled",
+      "text": "OUT OF CONTROL · recorded demands below"
+    },
+    {
+      "key": "team98.cancel",
+      "text": "Cancel"
+    },
+    {
+      "key": "team98.changed",
+      "text": "State changed. Review again before executing."
+    },
+    {
+      "key": "team98.removeHeading",
+      "text": "Remove {hero} from the team?"
+    },
+    {
+      "key": "team98.removeConsequence",
+      "text": "The hero remains in the collection. Main weapon, off-hand, stored weapon and armor are unequipped under the current rules. Items are not duplicated; personal bindings remain."
+    },
+    {
+      "key": "team98.confirmRemove",
+      "text": "Remove and unequip"
+    },
+    {
+      "key": "team98.nameHint",
+      "text": "Team name · 2–24 characters"
+    },
+    {
+      "key": "team98.saveName",
+      "text": "Save name"
+    },
+    {
+      "key": "team98.restConsequences",
+      "text": "Rest advances the campaign by one day and resets team fatigue. Health and injury recovery follows current facility rules; it does not guarantee accelerated injury healing."
+    },
+    {
+      "key": "team98.confirmRest",
+      "text": "Confirm rest · advance 1 day"
+    },
+    {
+      "key": "team98.duelWarning",
+      "text": "Choose two members using the existing actions. Duels have real consequences; they are not a composition preview."
+    },
+    {
+      "key": "team98.honorDuel",
+      "text": "Select for honor duel"
+    },
+    {
+      "key": "team98.synthesisDuel",
+      "text": "Select for synthesis duel"
+    },
+    {
+      "key": "team98.duelStakeWarning",
+      "text": "A synthesis duel has an irreversible consequence for the loser. Review both participants before continuing."
+    },
+    {
+      "key": "team98.confirmDuelStake",
+      "text": "Confirm duel participant"
+    },
+    {
+      "key": "team98.cards",
+      "text": "Use cards"
+    },
+    {
+      "key": "team98.list",
+      "text": "Use compact list"
+    },
+    {
+      "key": "team98.size",
+      "text": "Card size"
+    },
+    {
+      "key": "team98.small",
+      "text": "Small"
+    },
+    {
+      "key": "team98.medium",
+      "text": "Medium"
+    },
+    {
+      "key": "team98.large",
+      "text": "Large"
+    },
+    {
+      "key": "team98.hideCondition",
+      "text": "Hide secondary conditions"
+    },
+    {
+      "key": "team98.showCondition",
+      "text": "Show secondary conditions"
+    },
+    {
+      "key": "team98.compactCondition",
+      "text": "Compact condition"
+    },
+    {
+      "key": "team98.detailedCondition",
+      "text": "Detailed condition"
+    },
+    {
+      "key": "team98.hideSummary",
+      "text": "Hide team summary"
+    },
+    {
+      "key": "team98.showSummary",
+      "text": "Show team summary"
+    },
+    {
+      "key": "team98.restore",
+      "text": "Restore default view"
+    },
+    {
+      "key": "team98.chooseCandidate",
+      "text": "Add member · explicit selection"
+    },
+    {
+      "key": "team98.filters",
+      "text": "Filters"
+    },
+    {
+      "key": "team98.sort",
+      "text": "Sort"
+    },
+    {
+      "key": "team98.clear",
+      "text": "Clear filters"
+    },
+    {
+      "key": "team98.name",
+      "text": "Name"
+    },
+    {
+      "key": "team98.levelSort",
+      "text": "Level"
+    },
+    {
+      "key": "team98.starsSort",
+      "text": "Stars"
+    },
+    {
+      "key": "team98.candidateCount",
+      "text": "{count} hero(es) found"
+    },
+    {
+      "key": "team98.noCandidates",
+      "text": "No heroes match the filters. Clear filters to view the collection."
+    },
+    {
+      "key": "team98.available",
+      "text": "Available"
+    },
+    {
+      "key": "team98.inThisTeam",
+      "text": "Already in this team"
+    },
+    {
+      "key": "team98.inOtherTeam",
+      "text": "In {team} · cannot be transferred automatically"
+    },
+    {
+      "key": "team98.availableFilter",
+      "text": "Availability"
+    },
+    {
+      "key": "team98.all",
+      "text": "All"
+    },
+    {
+      "key": "team98.gearCount",
+      "text": "{count} compatible equipment item(s)"
+    },
+    {
+      "key": "team98.apply",
+      "text": "Apply filters"
+    }
+  ]
+}

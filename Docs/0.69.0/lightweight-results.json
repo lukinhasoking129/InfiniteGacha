@@ -1,8 +1,0 @@
-{
-  "Status": "PASS",
-  "Checks": 39,
-  "Teams": 5,
-  "LocalizedKeys": 17,
-  "DutyTranslations": 7,
-  "Scope": "Actual PreparationTeamRoster, PartySelection and CampaignRules rest source; DTO/dependency doubles. NOT Unity PlayMode, golden, migration or player build."
-}

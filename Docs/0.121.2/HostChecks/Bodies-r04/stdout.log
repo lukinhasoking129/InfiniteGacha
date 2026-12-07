@@ -1,0 +1,17 @@
+FBX version: 7400
+FBX version: 7400
+
+FBX export starting... 'C:\\Users\\Usuario\\Documents\\Projetos\\Unity\\Infinite Gacha\\AssetSources\\Meshy-v0.121.0\\Prepared\\HeroSet-r04\\Bodies\\Female\\FemaleBase42.fbx'
+export finished in 0.0314 sec.
+Info: Saved "FemaleBase42.blend"
+BODY42_PREPARED Female {'vertices': 3639, 'unweighted': 0, 'maxInfluences': 2, 'maxSumError': 2.9802322387695312e-08, 'maxNearestMeters': 0.05942356586456299, 'limitMeters': 0.08}
+FBX version: 7400
+FBX version: 7400
+
+FBX export starting... 'C:\\Users\\Usuario\\Documents\\Projetos\\Unity\\Infinite Gacha\\AssetSources\\Meshy-v0.121.0\\Prepared\\HeroSet-r04\\Bodies\\Male\\MaleBase42.fbx'
+export finished in 0.0286 sec.
+Info: Saved "MaleBase42.blend"
+BODY42_PREPARED Male {'vertices': 3451, 'unweighted': 0, 'maxInfluences': 2, 'maxSumError': 2.9802322387695312e-08, 'maxNearestMeters': 0.056559573858976364, 'limitMeters': 0.08}
+Blender 4.4.3 (hash 802179c51ccc built 2025-04-29 15:39:58)
+
+Blender quit

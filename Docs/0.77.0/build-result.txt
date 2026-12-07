@@ -1,8 +1,0 @@
-Succeeded
-Errors: 0
-Warnings: 0
-Bytes: 307111383
-Guarded execution seconds: 137.22
-Executable: Builds/InfiniteGacha-v0.77.0-Windows/InfiniteGacha.exe
-Source: HostChecks/20261004-182557-InfiniteGachaBuild-BuildWindowsBatch/unity.log:6851
-Transcribed from verified BuildSummary log; not a player performance measurement.

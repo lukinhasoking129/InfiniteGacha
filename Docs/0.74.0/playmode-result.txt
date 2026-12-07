@@ -1,2 +1,0 @@
-PASS 51
-Live GachaSystem, equipment, fusion, mission snapshot; no renderer/UI/captures tested

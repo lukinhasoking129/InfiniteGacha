@@ -1,0 +1,12 @@
+{
+  "Script": "C:\\Users\\Usuario\\Documents\\Projetos\\Unity\\Infinite Gacha\\InfiniteGacha\\Tools\\AssetIntegration\\RebuildCreatureLodsV122.py",
+  "Arguments": [
+    "--source",
+    "C:\\Users\\Usuario\\Documents\\Projetos\\Unity\\Infinite Gacha\\InfiniteGacha\\Docs\\0.122.0\\SourceGeometry",
+    "--out",
+    "C:\\Users\\Usuario\\Documents\\Projetos\\Unity\\Infinite Gacha\\InfiniteGacha\\Docs\\0.122.0\\Prepared-r01"
+  ],
+  "StopReason": null,
+  "Seconds": 4.6454124,
+  "ExitCode": 0
+}

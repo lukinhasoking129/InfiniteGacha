@@ -1,0 +1,1 @@
+Actual ExpeditionArenaView and ProceduralAvatarFactory, disposable existing v120 fixture, five new-body human allies. Paused static current-world capture, not a live fight, HUD audit, FPS or device certification. No original campaign loaded/written.

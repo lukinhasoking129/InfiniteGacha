@@ -60,7 +60,7 @@ public static partial class V061PlayModeChecks
         if(SessionState.GetBool("V061.NavigationOnly",false))
         {
             SessionState.EraseBool("V061.NavigationOnly");ui.NavigationUI.OpenDungeonActivities();yield return null;
-            Click("EnterWeekly");yield return null;Click("Enter");yield return new WaitForSecondsRealtime(.2f);
+            Click("DungeonTab-4");yield return null;Click("EnterWeekly");yield return null;Click("Confirm");yield return null;Click("Enter");yield return new WaitForSecondsRealtime(.2f);
             var navigation=SceneGatheringBot(s.activeMission,ui.Expedition);
             while(navigation.MoveNext())yield return navigation.Current;
             ui.GetComponent<ExpeditionArenaView>().RenderState(s.activeMission,true);
@@ -80,16 +80,17 @@ public static partial class V061PlayModeChecks
             }
         }
         GameText.SetLocale("pt-BR",false);yield return null;Click("DungeonTab-2");yield return null;
-        Click("NextDungeonTeam");yield return null;Click("StartDailyFarm");yield return null;
+        Click("ChooseDungeonTeam");yield return null;Click("Team1");yield return null;
+        Click("StartDailyFarm");yield return null;Click("Confirm");yield return null;
         Check(s.dungeons.farm?.active==true && s.dungeons.farm.teamIndex==1,"Farm UI inert");
         var clock=new V061DomainChecks.Clock {now=new DateTime(s.dungeons.farm.nextTicks,DateTimeKind.Utc)};
         DungeonActivityRules.Accrue(s,clock);view.Refresh();yield return null;
         Capture("Farm-ciclo",1920,1080,view.transform);Click("StopDailyFarm");yield return null;
         Check(!s.dungeons.farm.active,"Stop farm UI inert");
-        Click("DungeonTab-1");yield return null;Click("PreviousRegion");yield return null;
+        Click("DungeonTab-1");yield return null;Click("ChooseRegion");yield return null;Click("Region10");yield return null;
         Click("MoreBudget-"+s.heroes[2].instanceId);yield return null;
         Check(FindText(view.transform,s.heroes[2].displayName).Contains("100"),"Individual budget absent");
-        ScrollToBottom(view);Click("StartDelegatedExploration");yield return null;
+        ScrollToBottom(view);Click("StartDelegatedExploration");yield return null;Click("Confirm");yield return null;
         Check(s.dungeons.assignments.Count==1,"Delegated start UI failed");
         var job=s.dungeons.assignments[0];clock.now=new DateTime(job.endsTicks,DateTimeKind.Utc);
         DungeonActivityRules.Accrue(s,clock);view.Refresh();yield return null;
@@ -111,7 +112,7 @@ public static partial class V061PlayModeChecks
         view.Show(s,null,null);yield return null;
         Check(s.randomState==rng,"UI or jobs consumed campaign RNG");
         GameText.SetLocale("pt-BR",false);Click("CloseDungeons");yield return null;
-        ui.NavigationUI.OpenDungeonActivities();yield return null;Click("EnterWeekly");yield return null;
+        ui.NavigationUI.OpenDungeonActivities();yield return null;Click("DungeonTab-4");yield return null;Click("EnterWeekly");yield return null;Click("Confirm");yield return null;
         Check(s.activeMission?.dungeon?.weekly==true,"Weekly entry not playable");
         Click("Enter");yield return new WaitForSecondsRealtime(.2f);Capture("Semanal-em-jogo",1920,1080,null);
         int gemsBefore=s.gems;var gathering=SceneGatheringBot(s.activeMission,ui.Expedition);

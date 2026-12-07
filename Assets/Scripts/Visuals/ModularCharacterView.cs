@@ -4,7 +4,7 @@ using UnityEngine;
 using UnityEngine.Rendering;
 
 /// Presentation only. Never writes campaign data, damage, navigation or RNG.
-public sealed class ModularCharacterView : MonoBehaviour
+public sealed partial class ModularCharacterView : MonoBehaviour
 {
     public CharacterVisualProfile Profile { get; private set; }
     public Transform Model { get; private set; }
@@ -22,6 +22,59 @@ public sealed class ModularCharacterView : MonoBehaviour
     Renderer[] modules;
     MaterialPropertyBlock palette;
     GameObject main,off;
+    GameObject socketHair,previousHairPrefab;
+    Transform hairGrip;
+    ModularSocketPiece hairPiece;
+    GameObject socketFace,previousFacePrefab;
+    Transform faceGrip;
+    ModularSocketPiece facePiece;
+    ModularSkinnedAttachments attachments;
+    ModularWardrobeCatalog wardrobe;
+    public GameObject GetSkinnedAttachment(ModularAttachmentSlot slot)=>attachments?.Get(slot);
+    public bool TryAttachSkinnedPiece(ModularAttachmentSlot slot,GameObject prefab,out string reason)
+    {
+        if(!initialized){reason="Personagem ainda não inicializado.";return false;}
+        if(slot==ModularAttachmentSlot.Armor){reason="Armadura externa deve vir do catálogo da família oficialmente equipada.";return false;}
+        if(slot==ModularAttachmentSlot.Face&&socketFace!=null){reason="Rosto rígido já selecionado. Selecione um rosto embutido antes de anexar uma face skinned.";return false;}
+        if(!attachments.TryAttach(slot,prefab,out reason))return false;
+        wardrobe.Override(slot,true);
+        ConfigureModules(previousArmor,previousCargo);return true;
+    }
+    public void DetachSkinnedPiece(ModularAttachmentSlot slot)
+    {if(!initialized||slot==ModularAttachmentSlot.Armor)return;attachments.Detach(slot);wardrobe.Override(slot,true);ConfigureModules(previousArmor,previousCargo);}
+    public void SetWardrobeStyle(ModularAttachmentSlot slot,int index)
+    {
+        if(!initialized||slot==ModularAttachmentSlot.Face)return;
+        var profile=Profile;int previous;
+        switch(slot)
+        {
+            case ModularAttachmentSlot.Top:previous=profile.top;profile.top=index;break;
+            case ModularAttachmentSlot.Bottom:previous=profile.bottom;profile.bottom=index;break;
+            case ModularAttachmentSlot.Boots:previous=profile.boots;profile.boots=index;break;
+            default:return;
+        }
+        if(previous==index&&!wardrobe.IsOverridden(slot))return;
+        Profile=profile;wardrobe.Override(slot,false);ConfigureModules(previousArmor,previousCargo);
+    }
+    public Transform HairSocket=>hairGrip;
+    public GameObject HairAttachment=>socketHair;
+    public Transform FaceSocket=>faceGrip;
+    public GameObject FaceAttachment=>socketFace;
+    public static readonly Vector3 FaceAnchor=new Vector3(0,1.70f,0);
+    public void SetFaceStyle(int index)
+    {
+        if(!initialized||Profile.face==index)return;
+        var profile=Profile;profile.face=index;Profile=profile;
+        if(ModularSocketPiece.Resolve(kit.facePrefabs,index)!=null)attachments.Detach(ModularAttachmentSlot.Face);
+        ConfigureModules(previousArmor,previousCargo);
+    }
+    public static readonly Vector3 HairAnchor=new Vector3(0,1.70f,0);
+    public void SetHairStyle(int index)
+    {
+        if(!initialized||Profile.hair==index)return;
+        var profile=Profile;profile.hair=index;Profile=profile;
+        ConfigureModules(previousArmor,previousCargo);
+    }
     Transform mainMesh,offMesh;
     Transform rightGrip,leftGrip;
     Quaternion rightBind,leftBind;
@@ -53,6 +106,8 @@ public sealed class ModularCharacterView : MonoBehaviour
             characterRace==HeroRace.Revenant?(profile.female?kit.revenantFemale:kit.revenantMale):
             characterRace==HeroRace.Demonkin?(profile.female?kit.demonkinFemale:kit.demonkinMale):
             (profile.female?kit.female:kit.male);
+        prefab=ResolveBodyPrefab(prefab,profile);
+        profile=ApplyAuthoredAppearance(profile);Profile=profile;
         Model=Instantiate(prefab,transform,false).transform;
         Model.name="Model";
         // FBX conversion mirrors Blender X and maps its -Y face to Unity +Z.
@@ -77,7 +132,7 @@ public sealed class ModularCharacterView : MonoBehaviour
         palette=new MaterialPropertyBlock();palette.SetColor("_Skin",profile.skin);palette.SetColor("_Hair",profile.hairColor);palette.SetColor("_Cloth",profile.cloth);palette.SetColor("_Eyes",profile.eyes);
         foreach(var r in modules)
         {
-            r.enabled=true;r.sharedMaterial=kit.surface;r.SetPropertyBlock(palette);r.shadowCastingMode=ShadowCastingMode.On;
+            r.enabled=true;InitializeBodyMaterial(r);r.shadowCastingMode=ShadowCastingMode.On;
             if(r is SkinnedMeshRenderer skin){
                 skin.forceMatrixRecalculationPerRender=true;skin.updateWhenOffscreen=true;
                 for(int shape=0;shape<skin.sharedMesh.blendShapeCount;shape++){
@@ -87,6 +142,8 @@ public sealed class ModularCharacterView : MonoBehaviour
             }
         }
         rightGrip=Socket("RightHand","Hand.R",new Vector3(-.357f,.900f,.095f));
+        attachments=new ModularSkinnedAttachments(Model,bones,kit.surface,palette,layer,profile.bodyShape,kit,profile.female,race,mounted);
+        wardrobe=new ModularWardrobeCatalog(attachments);
         leftGrip=Socket("LeftHand","Hand.L",new Vector3(.357f,.900f,.095f));
         rightBind=rightGrip.localRotation;leftBind=leftGrip.localRotation;
         rightEquipmentRotation=rightBind;leftEquipmentRotation=leftBind;
@@ -94,6 +151,8 @@ public sealed class ModularCharacterView : MonoBehaviour
         Socket("Chest","Back",new Vector3(0,1.31f,-.14f));Socket("Hips","Waist",new Vector3(.15f,1.03f,.01f));
         Socket("Hips","StoredWeapon",new Vector3(-.15f,1.05f,-.04f));Socket("Hips","Bag",new Vector3(-.16f,.98f,.04f));Socket("Hips","Consumables",new Vector3(.15f,.98f,.06f));
         Socket("Chest","Armor",new Vector3(0,1.35f,.12f));Socket("Head","Accessory",new Vector3(0,1.77f,0));
+        hairGrip=Socket("Head","Hair",HairAnchor);
+        faceGrip=Socket("Head","Face",FaceAnchor);
         lod=Model.GetComponent<LODGroup>();if(lod==null)lod=Model.gameObject.AddComponent<LODGroup>();lod.fadeMode=LODFadeMode.None;
         previous=transform.position;initialized=true;ConfigureModules(HeroArmor.None,false);
         if(!mounted)feet=new ModularFootPlacement(transform,Model,bones);
@@ -139,7 +198,9 @@ public sealed class ModularCharacterView : MonoBehaviour
         off=MakeWeapon(offhand,leftGrip);
         offMesh=off!=null?off.GetComponentInChildren<MeshFilter>()?.transform:null;
         palette.SetFloat("_Rust",0);palette.SetFloat("_Glow",unit!=null&&(int)unit.equipmentRank>=5?.7f:0);
-        foreach(var r in modules)r.SetPropertyBlock(palette);
+        RefreshBodyPalette();
+        attachments.RefreshPalette();
+        if(socketFace!=null&&!facePreservesMaterials)foreach(var r in socketFace.GetComponentsInChildren<Renderer>(true))ModularAttachmentPalette.ApplyUnrusted(r,palette);
         palette.SetFloat("_Rust",rust);
         if(main!=null)foreach(var r in main.GetComponentsInChildren<Renderer>(true))r.SetPropertyBlock(palette);
     }
@@ -150,7 +211,7 @@ public sealed class ModularCharacterView : MonoBehaviour
         var family=EquipmentTaxonomyRules.Family(weapon);
         var prefab=weapon==HeroWeapon.Pistol?kit.pistol:weapon==HeroWeapon.Musket?kit.musket:weapon==HeroWeapon.Rifle?kit.rifle:weapon==HeroWeapon.Chakram?kit.chakram:
             family==WeaponFamily.Bow?kit.bow:family==WeaponFamily.Crossbow?kit.crossbow:family==WeaponFamily.Staff?kit.staff:family==WeaponFamily.Shield?kit.shield:family==WeaponFamily.Polearm?kit.spear:family==WeaponFamily.Axe?kit.axe:family==WeaponFamily.Impact?kit.hammer:kit.blade;
-        var go=Instantiate(prefab,grip,false);go.name="Equipped."+weapon;
+        var go=MakeSocketPiece(prefab,grip,"Equipped."+weapon);
         // Socket rotates in bind space; the mesh's FBX correction stays intact.
         // A blade handle crosses the knuckles, with its guard/tip on the
         // index/thumb side. The opposite sign produced a reverse (icepick)
@@ -165,24 +226,66 @@ public sealed class ModularCharacterView : MonoBehaviour
             family==WeaponFamily.Bow?new Vector3(0,-.08f,0):family==WeaponFamily.Crossbow?new Vector3(0,.05f,-.05f):
             family==WeaponFamily.Shield?new Vector3(0,.085f,0):Vector3.zero;
         go.transform.localPosition=-(go.transform.localRotation*Vector3.Scale(handle,go.transform.localScale));
-        foreach(var t in go.GetComponentsInChildren<Transform>(true))t.gameObject.layer=layer;
-        foreach(var r in go.GetComponentsInChildren<Renderer>(true)){r.sharedMaterial=kit.surface;r.SetPropertyBlock(palette);}
         return go;
+    }
+    GameObject MakeSocketPiece(GameObject prefab,Transform parent,string name)
+    {
+        var go=Instantiate(prefab,parent,false);go.name=name;
+        bool preserve=SocketPreservesMaterials(prefab,name);
+        foreach(var t in go.GetComponentsInChildren<Transform>(true))t.gameObject.layer=layer;
+        foreach(var r in go.GetComponentsInChildren<Renderer>(true)){if(!preserve){r.sharedMaterial=kit.surface;if(name=="Attached.Hair"||name=="Attached.Face")ModularAttachmentPalette.ApplyUnrusted(r,palette);else r.SetPropertyBlock(palette);}else ModularAuthoredPalette.Apply(r,palette);r.shadowCastingMode=ShadowCastingMode.On;}
+        return go;
+    }
+    void RefreshHair()
+    {
+        var prefab=ModularSocketPiece.Resolve(kit.hairPrefabs,Profile.hair);
+        if(prefab!=null&&!CanUseSocketMaterials(prefab))prefab=null;
+        if(prefab==previousHairPrefab&&socketHair!=null)return;
+        if(prefab!=null&&!ModularSocketPiece.IsRigid(prefab)){Debug.LogWarning("Hair prefab must contain rigid renderers only: "+prefab.name);prefab=null;}
+        DisposeVisual(socketHair);socketHair=null;hairPiece=null;previousHairPrefab=prefab;
+        if(prefab==null)return;
+        socketHair=MakeSocketPiece(prefab,hairGrip,"Attached.Hair");
+        hairPiece=new ModularSocketPiece(socketHair);
+    }
+    void RefreshFace()
+    {
+        var prefab=ModularSocketPiece.Resolve(kit.facePrefabs,Profile.face);
+        if(prefab!=null&&!CanUseSocketMaterials(prefab))prefab=null;
+        if(prefab==previousFacePrefab)return;
+        previousFacePrefab=prefab;
+        DisposeVisual(socketFace);socketFace=null;facePiece=null;
+        attachments.Detach(ModularAttachmentSlot.Face);
+        if(prefab==null)return;
+        if(TrySkinnedCatalogFace(prefab))return;
+        if(!ModularSocketPiece.IsRigid(prefab)){Debug.LogWarning("Face prefab must contain rigid renderers only: "+prefab.name);return;}
+        attachments.Detach(ModularAttachmentSlot.Face);
+        socketFace=MakeSocketPiece(prefab,faceGrip,"Attached.Face");
+        facePiece=new ModularSocketPiece(socketFace);
     }
     void ConfigureModules(HeroArmor armor,bool cargo)
     {
+        RefreshHair();
+        RefreshFace();
         string armorSlot=ArmorSlot(armor);
+        wardrobe.Refresh(kit,Profile,armorSlot,selectedBodyVariant);
         // Armor uses a fitted lining, avoiding apron/cowl/mantle intersections.
-        string top=armorSlot==null?"Top"+Profile.top:"TopLining";
-        int bottom=armorSlot=="ArmorMedium"||armorSlot=="ArmorHeavy"?0:Profile.bottom;
-        int boots=armorSlot=="ArmorMedium"||armorSlot=="ArmorHeavy"?0:Profile.boots;
+        string top=armorSlot==null?"Top"+Mathf.Clamp(Profile.top,0,11):"TopLining";
+        int bottom=armorSlot=="ArmorMedium"||armorSlot=="ArmorHeavy"?0:Mathf.Clamp(Profile.bottom,0,5);
+        int boots=armorSlot=="ArmorMedium"||armorSlot=="ArmorHeavy"?0:Mathf.Clamp(Profile.boots,0,2);
         var levels=new List<Renderer>[] {new List<Renderer>(),new List<Renderer>(),new List<Renderer>()};
         foreach(var r in modules)
         {
             string n=r.name;int index=n.EndsWith("LOD1")?1:n.EndsWith("LOD2")?2:0;
-            bool on=n.StartsWith("Body")||n.StartsWith("Face"+Profile.face+"_")||n.StartsWith("Hair"+Profile.hair+"_")||n.StartsWith(top+"_")||n.StartsWith("Bottom"+bottom+"_")||n.StartsWith("Boots"+boots+"_")||n.StartsWith("Belt_")||armorSlot!=null&&n.StartsWith(armorSlot+"_")||n.StartsWith("Cargo")&&cargo||race==HeroRace.Dwarf&&n.StartsWith("DwarfHeadDetail_")||race==HeroRace.Fae&&n.StartsWith("FaeWings_")||race==HeroRace.Sylvan&&n.StartsWith("SylvanEars_")||race==HeroRace.Beastkin&&n.StartsWith("BeastkinTraits_")||race==HeroRace.Draconid&&n.StartsWith("DraconidTraits_")||race==HeroRace.Revenant&&n.StartsWith("RevenantTraits_")||race==HeroRace.Demonkin&&n.StartsWith("DemonkinTraits_")||IsMounted&&n.StartsWith("RiderGuards_");
+            bool on=n.StartsWith("Body")||socketFace==null&&n.StartsWith("Face"+Mathf.Clamp(Profile.face,0,5)+"_")||socketHair==null&&n.StartsWith("Hair"+Mathf.Clamp(Profile.hair,0,9)+"_")||n.StartsWith(top+"_")||n.StartsWith("Bottom"+bottom+"_")||n.StartsWith("Boots"+boots+"_")||n.StartsWith("Belt_")||armorSlot!=null&&n.StartsWith(armorSlot+"_")||n.StartsWith("Cargo")&&cargo||race==HeroRace.Dwarf&&n.StartsWith("DwarfHeadDetail_")||race==HeroRace.Fae&&n.StartsWith("FaeWings_")||race==HeroRace.Sylvan&&n.StartsWith("SylvanEars_")||race==HeroRace.Beastkin&&n.StartsWith("BeastkinTraits_")||race==HeroRace.Draconid&&n.StartsWith("DraconidTraits_")||race==HeroRace.Revenant&&n.StartsWith("RevenantTraits_")||race==HeroRace.Demonkin&&n.StartsWith("DemonkinTraits_")||IsMounted&&n.StartsWith("RiderGuards_");
+            if(n.StartsWith("Face")&&attachments.Uses(ModularAttachmentSlot.Face,armorSlot)||n.StartsWith("Top")&&attachments.Uses(ModularAttachmentSlot.Top,armorSlot)||n.StartsWith("Bottom")&&attachments.Uses(ModularAttachmentSlot.Bottom,armorSlot)||n.StartsWith("Boots")&&attachments.Uses(ModularAttachmentSlot.Boots,armorSlot))on=false;
+            if(n.StartsWith("Armor")&&attachments.Uses(ModularAttachmentSlot.Armor,armorSlot))on=false;
+            if(HideAuthoredOverlap(n,armorSlot))on=false;
+            ConfigureAuthoredCoverage(r,armorSlot);
             r.gameObject.SetActive(on);if(on)levels[index].Add(r);
         }
+        hairPiece?.AppendLods(levels);
+        facePiece?.AppendLods(levels);
+        attachments.Configure(armorSlot,levels);
         lod.SetLODs(new[]{new LOD(.24f,levels[0].ToArray()),new LOD(.10f,levels[1].ToArray()),new LOD(.025f,levels[2].ToArray())});lod.RecalculateBounds();
     }
     public static string ArmorSlot(HeroArmor armor)

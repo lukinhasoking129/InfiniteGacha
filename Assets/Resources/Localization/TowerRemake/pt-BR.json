@@ -1,0 +1,563 @@
+{
+  "schemaVersion": 1,
+  "locale": "pt-BR",
+  "entries": [
+    {"key":"tower99.combinedSkill","text":"Habilidade combinada: {skill} · nível {after}"},
+    {"key":"tower99.mental","text":"Condição mental"},
+    {"key":"tower99.diagnostics","text":"Copiar diagnóstico da interface"},
+    {"key":"tower99.findFloor","text":"Ir ao andar"},
+    {"key":"tower99.floorNumber","text":"Número de 1 a 100"},
+    {"key":"tower99.consult","text":"Consultar"},
+    {"key":"tower99.invalidFloor","text":"Informe um andar entre 1 e 100."},
+    {"key":"tower99.leader","text":"Líder"},
+    {"key":"tower99.travelTotal","text":"Orçamento total: {total} ouro. O retorno pode não trazer achados."},
+    {"key":"tower99.conditionChanged","text":"{condition}: {before} → {after}"},
+    {"key":"tower99.health","text":"Saúde"},
+    {"key":"tower99.fatigueLabel","text":"Fadiga"},
+    {"key":"tower99.stressLabel","text":"Estresse"},
+    {"key":"tower99.traumaLabel","text":"Trauma"},
+    {"key":"tower99.injury","text":"Lesão"},
+    {"key":"tower99.invalidRoster","text":"{team}: contém integrante morto, ausente, duplicado ou acima da capacidade. Revise a equipe."},
+    {"key":"tower99.orders","text":"Ordens"},
+    {"key":"tower99.formations","text":"Formações"},
+    {"key":"tower99.vitals","text":"HP {hp}/{max} · MP {mana} · EN {energy} · SAN {sanity}"},
+    {"key":"tower99.nearDeath","text":"Quase-morte · esvaimento em {seconds}s"},
+    {"key":"tower99.cameraFocus","text":"Focar câmera neste herói"},
+    {"key":"tower99.awaitGroup","text":"Grupo {team} · aguardando"},
+    {
+      "key": "tower99.title",
+      "text": "Torre de 100 andares"
+    },
+    {
+      "key": "tower99.activeMission",
+      "text": "Expedição em andamento"
+    },
+    {
+      "key": "tower99.presentation",
+      "text": "Visualização"
+    },
+    {
+      "key": "tower99.floors",
+      "text": "Torre"
+    },
+    {
+      "key": "tower99.activities",
+      "text": "Atividades"
+    },
+    {
+      "key": "tower99.recordings",
+      "text": "Gravações"
+    },
+    {
+      "key": "tower99.progress",
+      "text": "Concluídos {floor}/100 · Próximo especial: {special}"
+    },
+    {
+      "key": "tower99.range",
+      "text": "Escolher trecho"
+    },
+    {
+      "key": "tower99.filter",
+      "text": "Filtrar andares"
+    },
+    {
+      "key": "tower99.all",
+      "text": "Todos"
+    },
+    {
+      "key": "tower99.cleared",
+      "text": "Concluídos"
+    },
+    {
+      "key": "tower99.next",
+      "text": "Próximo"
+    },
+    {
+      "key": "tower99.special",
+      "text": "Especial"
+    },
+    {
+      "key": "tower99.nextFloor",
+      "text": "Próximo andar"
+    },
+    {
+      "key": "tower99.prepare",
+      "text": "Preparar equipe"
+    },
+    {
+      "key": "tower99.enter",
+      "text": "Revisar entrada"
+    },
+    {
+      "key": "tower99.refight",
+      "text": "Revisar nova tentativa"
+    },
+    {
+      "key": "tower99.resume",
+      "text": "Retomar sala"
+    },
+    {
+      "key": "tower99.result",
+      "text": "Ver resultado e retornar"
+    },
+    {
+      "key": "tower99.backToFloors",
+      "text": "Voltar aos andares"
+    },
+    {
+      "key": "tower99.showDossier",
+      "text": "Consultar informações conhecidas"
+    },
+    {
+      "key": "tower99.hideDossier",
+      "text": "Recolher dossiê"
+    },
+    {
+      "key": "tower99.participants",
+      "text": "Participantes"
+    },
+    {
+      "key": "tower99.teams",
+      "text": "Editar equipes"
+    },
+    {
+      "key": "tower99.secondary",
+      "text": "Escolher segundo grupo"
+    },
+    {
+      "key": "tower99.third",
+      "text": "Escolher terceiro grupo"
+    },
+    {
+      "key": "tower99.decade",
+      "text": "Andares {from}–{to}"
+    },
+    {
+      "key": "tower99.floorCell",
+      "text": "{floor} · {state}{special}"
+    },
+    {
+      "key": "tower99.floor",
+      "text": "Andar {floor}"
+    },
+    {
+      "key": "tower99.Cleared",
+      "text": "Concluído · pode rejogar"
+    },
+    {
+      "key": "tower99.Next",
+      "text": "Próximo desafio"
+    },
+    {
+      "key": "tower99.Locked",
+      "text": "Bloqueado"
+    },
+    {
+      "key": "tower99.noResults",
+      "text": "Nenhum andar neste filtro. Escolha outro trecho ou Todos."
+    },
+    {
+      "key": "tower99.unknown",
+      "text": "Não descoberto. Conclua os andares anteriores para consultar este dossiê."
+    },
+    {
+      "key": "tower99.unknownRewards",
+      "text": "Recompensas ainda não reveladas."
+    },
+    {
+      "key": "tower99.rewards",
+      "text": "Bônus de vitória: {gold} ouro · {gems} gemas · {supplies} suprimento(s).\nEspólio das salas é adicional e depende da missão."
+    },
+    {
+      "key": "tower99.missingSave",
+      "text": "Save indisponível."
+    },
+    {
+      "key": "tower99.previousRequired",
+      "text": "Conclua primeiro o andar {floor}."
+    },
+    {
+      "key": "tower99.distinctTeams",
+      "text": "Selecione equipes distintas para cada grupo."
+    },
+    {
+      "key": "tower99.teamRequired",
+      "text": "{team}: requer {count} integrante(s) disponível(is)."
+    },
+    {
+      "key": "tower99.unavailableHero",
+      "text": "{hero} está indisponível, exausto ou duplicado. Revise a preparação."
+    },
+    {
+      "key": "tower99.specialRisk",
+      "text": "Especial: a derrota elimina permanentemente toda a equipe mobilizada."
+    },
+    {
+      "key": "tower99.mortalRisk",
+      "text": "Heróis podem morrer permanentemente. Consultar a equipe não garante a admissão."
+    },
+    {
+      "key": "tower99.stoneCost",
+      "text": "Nova tentativa consome 1 Pedra da Regeneração. Estoque: {count}. Assistir à gravação não consome pedra."
+    },
+    {
+      "key": "tower99.fatigue",
+      "text": "Fadiga {value}"
+    },
+    {
+      "key": "tower99.admissionFinal",
+      "text": "Recusas e demais condições são revalidadas pelo comando de entrada."
+    },
+    {
+      "key": "tower99.recordingHelp",
+      "text": "Assistir usa uma cópia isolada, sem risco, gasto ou recompensas. Rejogar é uma nova missão com risco e recompensas normais."
+    },
+    {
+      "key": "tower99.openArchive",
+      "text": "Abrir arquivo de gravações"
+    },
+    {
+      "key": "tower99.guidedStart",
+      "text": "Primeira experiência guiada"
+    },
+    {
+      "key": "tower99.nextStep",
+      "text": "Próximo passo"
+    },
+    {
+      "key": "tower99.requirement",
+      "text": "Condição para continuar"
+    },
+    {
+      "key": "tower99.continueTutorial",
+      "text": "Continuar etapa guiada"
+    },
+    {
+      "key": "tower99.tutorialHelp",
+      "text": "Continuar com a assistente"
+    },
+    {
+      "key": "tower99.dailyContract",
+      "text": "Contrato diário de combate"
+    },
+    {
+      "key": "tower99.contractDone",
+      "text": "Contrato concluído hoje. Coleta e farm têm regras próprias."
+    },
+    {
+      "key": "tower99.contractHelp",
+      "text": "Combate curto com o objetivo do dia. Ouro, gemas e materiais conforme as regras atuais."
+    },
+    {
+      "key": "tower99.completed",
+      "text": "Concluído hoje"
+    },
+    {
+      "key": "tower99.acceptContract",
+      "text": "Revisar contrato diário"
+    },
+    {
+      "key": "tower99.gathering",
+      "text": "Dungeons de coleta e planejamento"
+    },
+    {
+      "key": "tower99.gatheringHelp",
+      "text": "Coleta diária/semanal, exploração delegada e farm são atividades distintas. Consulte equipe, prazo e condições no planejador."
+    },
+    {
+      "key": "tower99.openDungeons",
+      "text": "Abrir planejador de dungeons"
+    },
+    {
+      "key": "tower99.Weekly",
+      "text": "Coleta semanal"
+    },
+    {
+      "key": "tower99.Exploration",
+      "text": "Exploração delegada"
+    },
+    {
+      "key": "tower99.Farm",
+      "text": "Farm automático"
+    },
+    {
+      "key": "tower99.availableInPlanner",
+      "text": "Disponível no planejador. Abrir esta tela não avança a atividade."
+    },
+    {
+      "key": "tower99.legacyActivities",
+      "text": "Atividades deste save legado"
+    },
+    {
+      "key": "tower99.legacyHelp",
+      "text": "Este save mantém o fluxo antigo de dungeons. O remake não migra suas regras automaticamente."
+    },
+    {
+      "key": "tower99.explorationFloor",
+      "text": "Explorar região do marco {floor}"
+    },
+    {
+      "key": "tower99.heroRequest",
+      "text": "Pedido de um herói"
+    },
+    {
+      "key": "tower99.activeFloor",
+      "text": "Andar {floor} · etapa {depth}"
+    },
+    {
+      "key": "tower99.stage",
+      "text": "Etapa {depth}"
+    },
+    {
+      "key": "tower99.roomChoiceHelp",
+      "text": "Escolha uma consequência e revise antes de aplicá-la. O resultado aleatório não é antecipado."
+    },
+    {
+      "key": "tower99.reviewChoice",
+      "text": "Revisar decisão da sala"
+    },
+    {
+      "key": "tower99.applyChoice",
+      "text": "Aplicar esta decisão"
+    },
+    {
+      "key": "tower99.stateChanged",
+      "text": "O estado mudou. Revise novamente antes de confirmar."
+    },
+    {
+      "key": "tower99.noRoute",
+      "text": "Nenhuma sala liberada"
+    },
+    {
+      "key": "tower99.noRouteHelp",
+      "text": "A rota atual não oferece uma sala válida. Consulte o diagnóstico nas Configurações; nenhum atalho de teclado é obrigatório."
+    },
+    {
+      "key": "tower99.victory",
+      "text": "Vitória"
+    },
+    {
+      "key": "tower99.defeat",
+      "text": "Derrota"
+    },
+    {
+      "key": "tower99.missionState",
+      "text": "Estado da missão"
+    },
+    {
+      "key": "tower99.collected",
+      "text": "Espólio ainda em missão"
+    },
+    {
+      "key": "tower99.collectedValues",
+      "text": "{gold} ouro · {gems} gemas · {materials} materiais. O retorno segue as regras desta atividade."
+    },
+    {
+      "key": "tower99.leaveAllowed",
+      "text": "Sair da dungeon de coleta"
+    },
+    {
+      "key": "tower99.leaveDetail",
+      "text": "Esta atividade permite saída voluntária. O retorno e o espólio serão resolvidos pelo fluxo oficial."
+    },
+    {
+      "key": "tower99.leaveConfirm",
+      "text": "Confirmar saída"
+    },
+    {
+      "key": "tower99.noWithdrawal",
+      "text": "Equipe trancada nesta missão"
+    },
+    {
+      "key": "tower99.noWithdrawalHelp",
+      "text": "Não existe resgate protegido ou saída voluntária neste combate."
+    },
+    {
+      "key": "tower99.teamChoiceHelp",
+      "text": "A escolha define apenas o grupo secundário desta missão; não troca a equipe ativa."
+    },
+    {
+      "key": "tower99.cards",
+      "text": "Andares em cartões"
+    },
+    {
+      "key": "tower99.list",
+      "text": "Lista compacta de andares"
+    },
+    {
+      "key": "tower99.ascending",
+      "text": "Ordem crescente"
+    },
+    {
+      "key": "tower99.descending",
+      "text": "Ordem decrescente"
+    },
+    {
+      "key": "tower99.hideConditions",
+      "text": "Recolher condições secundárias"
+    },
+    {
+      "key": "tower99.showConditions",
+      "text": "Mostrar condições secundárias"
+    },
+    {
+      "key": "tower99.reset",
+      "text": "Restaurar visualização padrão"
+    },
+    {
+      "key": "tower99.reviewEntry",
+      "text": "Revisar entrada da missão"
+    },
+    {
+      "key": "tower99.entryReview",
+      "text": "Andar {floor} · {team}.\nA nova tentativa mobiliza os heróis reais, não uma gravação."
+    },
+    {
+      "key": "tower99.confirmEntry",
+      "text": "Confirmar entrada"
+    },
+    {
+      "key": "tower99.cancel",
+      "text": "Cancelar"
+    },
+    {
+      "key": "tower99.replayUnreadable",
+      "text": "Registro sem estado inicial legível."
+    },
+    {
+      "key": "tower99.replayPartial",
+      "text": "Gravação parcial: não certifica o resultado final."
+    },
+    {
+      "key": "tower99.snapshotConsistent",
+      "text": "Snapshot final consistente. A reprodução dos comandos ainda não foi verificada nesta consulta."
+    },
+    {
+      "key": "tower99.snapshotInvalid",
+      "text": "Snapshot final ausente ou inconsistente. Consulte o diagnóstico da reprodução."
+    },
+    {
+      "key": "tower99.archiveTitle",
+      "text": "Arquivo de gravações"
+    },
+    {
+      "key": "tower99.archiveCount",
+      "text": "{count}/{max} gravações. Retenção existente preservada."
+    },
+    {
+      "key": "tower99.archiveEmpty",
+      "text": "Nenhuma gravação disponível."
+    },
+    {
+      "key": "tower99.watch",
+      "text": "Assistir sem gastar"
+    },
+    {
+      "key": "tower99.delete",
+      "text": "Excluir gravação"
+    },
+    {
+      "key": "tower99.deleteConfirm",
+      "text": "Excluir somente esta gravação? A campanha não será alterada."
+    },
+    {
+      "key": "tower99.deleteAction",
+      "text": "Confirmar exclusão"
+    },
+    {
+      "key": "tower99.backTower",
+      "text": "Voltar à Torre"
+    },
+    {
+      "key": "tower99.dateUnknown",
+      "text": "Data não registrada"
+    },
+    {
+      "key": "tower99.replayMeta",
+      "text": "{date} · {duration} · {result} · {ticks} quadros táticos"
+    },
+    {
+      "key": "tower99.dailyReview",
+      "text": "Revisar atividade diária"
+    },
+    {
+      "key": "tower99.dailyRisk",
+      "text": "Equipe: {team}. Este contrato é combate real; não é o farm nem a coleta segura."
+    },
+    {
+      "key": "tower99.chooseTeam",
+      "text": "Escolher equipe"
+    },
+    {
+      "key": "tower99.chooseFocus",
+      "text": "Escolher foco"
+    },
+    {
+      "key": "tower99.chooseMaterial",
+      "text": "Escolher material solicitado"
+    },
+    {
+      "key": "tower99.chooseRegion",
+      "text": "Escolher região conhecida"
+    },
+    {
+      "key": "tower99.chooseReport",
+      "text": "Escolher relatório de retorno"
+    },
+    {
+      "key": "tower99.reportHero",
+      "text": "{hero} · {outcome}"
+    },
+    {
+      "key": "tower99.paidRewards",
+      "text": "Recompensas já creditadas. Consultar esta tela não credita novamente."
+    },
+    {
+      "key": "tower99.heroDetails",
+      "text": "Ver ficha do herói"
+    },
+    {
+      "key": "tower99.memorialAccess",
+      "text": "Mortos: consulte o Salão de Memórias quando a construção estiver disponível."
+    },
+    {
+      "key": "tower99.deployRule2",
+      "text": "Grupo 2: após {seconds}s OU 15 golpes bloqueados ({hits}/15)."
+    },
+    {
+      "key": "tower99.deployRule3",
+      "text": "Grupo 3: após {seconds}s OU captura da fonte de imunidade."
+    },
+    {
+      "key": "tower99.deployed",
+      "text": "Grupo {team} mobilizado"
+    },
+    {
+      "key": "tower99.deployNow",
+      "text": "Enviar grupo {team}"
+    },
+    {
+      "key": "tower99.patternTap",
+      "text": "Deslize o padrão ou toque nos pontos na mesma ordem."
+    },
+    { "key": "tower99.regularFloor", "text": "Andar comum" },
+    { "key": "tower99.selected", "text": "Selecionado" },
+    { "key": "tower99.browse", "text": "Consultar andares" },
+    { "key": "tower99.healthValue", "text": "PV {current}/{max}" },
+    { "key": "tower99.weeklyHelp", "text": "Coleta semanal: versão ampliada da diária. Consulte a rotação e os requisitos antes de entrar." },
+    { "key": "tower99.travelHelp", "text": "Delegue uma exploração com duração, foco e orçamento. O retorno pode variar; não há observação em tempo real." },
+    { "key": "tower99.farmHelp", "text": "Consulte o grupo fixo e o progresso já creditado. O farm não depende desta tela aberta." },
+    { "key": "tower99.reports", "text": "Relatórios de retorno" },
+    { "key": "tower99.reportHelp", "text": "Consulte os resultados reais das explorações concluídas, sem conceder recompensas novamente." },
+    { "key": "tower99.travellingCount", "text": "{count} exploração(ões) em andamento" },
+    { "key": "tower99.knownRoute", "text": "Caminho percorrido" },
+    { "key": "tower99.visitedStage", "text": "✓ Etapa {depth} · {room}" },
+    { "key": "tower99.nextDecision", "text": "Escolha a próxima sala disponível" },
+    { "key": "tower99.chooseRoute", "text": "Entrar nesta sala" },
+    { "key": "tower99.changedParticipant", "text": "Alterações registradas" },
+    { "key": "tower99.searchRecordings", "text": "Buscar gravação por nome ou andar…" },
+    { "key": "tower99.backRecordings", "text": "Voltar às gravações" },
+    { "key": "tower99.enterFloor", "text": "Entrar · andar {floor}" },
+    { "key": "tower99.refightFloor", "text": "Rejogar · andar {floor}" }
+  ]
+}

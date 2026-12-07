@@ -1,0 +1,2332 @@
+[
+  {
+    "path": "C:\\Users\\Usuario\\Documents\\Projetos\\Unity\\Infinite Gacha\\AssetSources\\Meshy-v0.121.0\\Raw\\Meshy_AI_Azure_Sentinel_20261021_texture_e6b239b7\\Meshy_AI_model.fbx",
+    "sha256Before": "8428f543f5b0116073acac37d699c73cb4c50b4c2ad1fd7bd0e2b8df2f698114",
+    "meshes": [
+      {
+        "name": "Mesh_0",
+        "vertices": 2066,
+        "triangles": 4128,
+        "uvLayers": 1,
+        "nonFiniteVertices": 0,
+        "zeroAreaTriangles": 0,
+        "weldedIslands": 1,
+        "smallIslandsUnder8Vertices": 0,
+        "weldedBoundaryEdges": 0,
+        "weldedEdgesOver2Faces": 0,
+        "islandSizesLargest": [
+          2066
+        ]
+      }
+    ],
+    "rigs": [],
+    "shapeKeys": {
+      "Mesh_0": []
+    },
+    "sha256After": "8428f543f5b0116073acac37d699c73cb4c50b4c2ad1fd7bd0e2b8df2f698114"
+  },
+  {
+    "path": "C:\\Users\\Usuario\\Documents\\Projetos\\Unity\\Infinite Gacha\\AssetSources\\Meshy-v0.121.0\\Raw\\Meshy_AI_Bald_Armored_Sentinel_20261021_texture_640500d1\\Meshy_AI_model.fbx",
+    "sha256Before": "83a404cc3ef86cd29df31c9a77a960273b61e649c409ff7547df637ff8a78fbf",
+    "meshes": [
+      {
+        "name": "Mesh_0",
+        "vertices": 2107,
+        "triangles": 4210,
+        "uvLayers": 1,
+        "nonFiniteVertices": 0,
+        "zeroAreaTriangles": 0,
+        "weldedIslands": 1,
+        "smallIslandsUnder8Vertices": 0,
+        "weldedBoundaryEdges": 0,
+        "weldedEdgesOver2Faces": 0,
+        "islandSizesLargest": [
+          2107
+        ]
+      }
+    ],
+    "rigs": [],
+    "shapeKeys": {
+      "Mesh_0": []
+    },
+    "sha256After": "83a404cc3ef86cd29df31c9a77a960273b61e649c409ff7547df637ff8a78fbf"
+  },
+  {
+    "path": "C:\\Users\\Usuario\\Documents\\Projetos\\Unity\\Infinite Gacha\\AssetSources\\Meshy-v0.121.0\\Raw\\Meshy_AI_Brown_Buckle_Boot_20261022_texture_8ca705c6\\Meshy_AI_model.fbx",
+    "sha256Before": "0c96c9ae2edb6828cab353d9f67ac996a3f40c7614992ad329f552f3cf32ad99",
+    "meshes": [
+      {
+        "name": "Mesh_0",
+        "vertices": 2084,
+        "triangles": 4161,
+        "uvLayers": 1,
+        "nonFiniteVertices": 0,
+        "zeroAreaTriangles": 0,
+        "weldedIslands": 2,
+        "smallIslandsUnder8Vertices": 0,
+        "weldedBoundaryEdges": 25,
+        "weldedEdgesOver2Faces": 0,
+        "islandSizesLargest": [
+          2036,
+          48
+        ]
+      }
+    ],
+    "rigs": [],
+    "shapeKeys": {
+      "Mesh_0": []
+    },
+    "sha256After": "0c96c9ae2edb6828cab353d9f67ac996a3f40c7614992ad329f552f3cf32ad99"
+  },
+  {
+    "path": "C:\\Users\\Usuario\\Documents\\Projetos\\Unity\\Infinite Gacha\\AssetSources\\Meshy-v0.121.0\\Raw\\Meshy_AI_Ivory_Sentinel_Armor_20261022_texture_b76e8d82\\Meshy_AI_model.fbx",
+    "sha256Before": "c94717d8feed2ea53e36573a2ae1a43b0d8a35cb80ee80123e4256baa6f2c0d5",
+    "meshes": [
+      {
+        "name": "Mesh_0",
+        "vertices": 2110,
+        "triangles": 4216,
+        "uvLayers": 1,
+        "nonFiniteVertices": 0,
+        "zeroAreaTriangles": 0,
+        "weldedIslands": 1,
+        "smallIslandsUnder8Vertices": 0,
+        "weldedBoundaryEdges": 4,
+        "weldedEdgesOver2Faces": 0,
+        "islandSizesLargest": [
+          2110
+        ]
+      }
+    ],
+    "rigs": [],
+    "shapeKeys": {
+      "Mesh_0": []
+    },
+    "sha256After": "c94717d8feed2ea53e36573a2ae1a43b0d8a35cb80ee80123e4256baa6f2c0d5"
+  },
+  {
+    "path": "C:\\Users\\Usuario\\Documents\\Projetos\\Unity\\Infinite Gacha\\AssetSources\\Meshy-v0.121.0\\Raw\\Meshy_AI_Midnight_Gaze_20261022_texture_46450791\\Meshy_AI_model.fbx",
+    "sha256Before": "c4a9c8f3c6c82d97222c1cdd07e4fe046671ec6951aa2c1e651fd092303cd712",
+    "meshes": [
+      {
+        "name": "Mesh_0",
+        "vertices": 2115,
+        "triangles": 4223,
+        "uvLayers": 1,
+        "nonFiniteVertices": 0,
+        "zeroAreaTriangles": 0,
+        "weldedIslands": 2,
+        "smallIslandsUnder8Vertices": 0,
+        "weldedBoundaryEdges": 5,
+        "weldedEdgesOver2Faces": 0,
+        "islandSizesLargest": [
+          2089,
+          26
+        ]
+      }
+    ],
+    "rigs": [],
+    "shapeKeys": {
+      "Mesh_0": []
+    },
+    "sha256After": "c4a9c8f3c6c82d97222c1cdd07e4fe046671ec6951aa2c1e651fd092303cd712"
+  },
+  {
+    "path": "C:\\Users\\Usuario\\Documents\\Projetos\\Unity\\Infinite Gacha\\AssetSources\\Meshy-v0.121.0\\Raw\\Meshy_AI_Silent_Gaze_20261022_texture_472bde5f\\Meshy_AI_model.fbx",
+    "sha256Before": "80f2075dd554a4627447e7dc39044d1eb055d27cf48592d9e1b97173cd901761",
+    "meshes": [
+      {
+        "name": "Mesh_0",
+        "vertices": 2104,
+        "triangles": 4034,
+        "uvLayers": 1,
+        "nonFiniteVertices": 0,
+        "zeroAreaTriangles": 0,
+        "weldedIslands": 27,
+        "smallIslandsUnder8Vertices": 24,
+        "weldedBoundaryEdges": 106,
+        "weldedEdgesOver2Faces": 0,
+        "islandSizesLargest": [
+          1947,
+          41,
+          40,
+          5,
+          4,
+          4,
+          3,
+          3,
+          3,
+          3
+        ]
+      }
+    ],
+    "rigs": [],
+    "shapeKeys": {
+      "Mesh_0": []
+    },
+    "sha256After": "80f2075dd554a4627447e7dc39044d1eb055d27cf48592d9e1b97173cd901761"
+  },
+  {
+    "path": "C:\\Users\\Usuario\\Documents\\Projetos\\Unity\\Infinite Gacha\\AssetSources\\Meshy-v0.121.0\\Raw\\Meshy_AI_Stoic_Bald_Gaze_20261022_texture_7c5a1349\\Meshy_AI_model.fbx",
+    "sha256Before": "fe58a00ae8be7e3f459220b4441fd439b27d80e4e7ea069990b3a56f98d0b460",
+    "meshes": [
+      {
+        "name": "Mesh_0",
+        "vertices": 2106,
+        "triangles": 4172,
+        "uvLayers": 1,
+        "nonFiniteVertices": 0,
+        "zeroAreaTriangles": 0,
+        "weldedIslands": 3,
+        "smallIslandsUnder8Vertices": 0,
+        "weldedBoundaryEdges": 34,
+        "weldedEdgesOver2Faces": 0,
+        "islandSizesLargest": [
+          1854,
+          127,
+          125
+        ]
+      }
+    ],
+    "rigs": [],
+    "shapeKeys": {
+      "Mesh_0": []
+    },
+    "sha256After": "fe58a00ae8be7e3f459220b4441fd439b27d80e4e7ea069990b3a56f98d0b460"
+  },
+  {
+    "path": "C:\\Users\\Usuario\\Documents\\Projetos\\Unity\\Infinite Gacha\\AssetSources\\Meshy-v0.121.0\\Raw\\Meshy_AI_Teal_Aristocrat_Attire_20261022_texture_4ffc89ea\\Meshy_AI_model.fbx",
+    "sha256Before": "99689d2abfdff81458c9d309001a96ebed9a1fa06b04f487b114e58649d7a7de",
+    "meshes": [
+      {
+        "name": "Mesh_0",
+        "vertices": 2102,
+        "triangles": 3923,
+        "uvLayers": 1,
+        "nonFiniteVertices": 0,
+        "zeroAreaTriangles": 0,
+        "weldedIslands": 9,
+        "smallIslandsUnder8Vertices": 0,
+        "weldedBoundaryEdges": 277,
+        "weldedEdgesOver2Faces": 0,
+        "islandSizesLargest": [
+          1682,
+          131,
+          99,
+          33,
+          32,
+          32,
+          32,
+          32,
+          29
+        ]
+      }
+    ],
+    "rigs": [],
+    "shapeKeys": {
+      "Mesh_0": []
+    },
+    "sha256After": "99689d2abfdff81458c9d309001a96ebed9a1fa06b04f487b114e58649d7a7de"
+  },
+  {
+    "path": "C:\\Users\\Usuario\\Documents\\Projetos\\Unity\\Infinite Gacha\\AssetSources\\Meshy-v0.121.0\\Raw\\Meshy_AI_Teal_Tactical_Cargo_Pants_20261022_texture_1dac5450\\Meshy_AI_model.fbx",
+    "sha256Before": "bfa5f53faea0b336d35977f1527a9592e236f229252180954c3d38e78127105f",
+    "meshes": [
+      {
+        "name": "Mesh_0",
+        "vertices": 2105,
+        "triangles": 3924,
+        "uvLayers": 1,
+        "nonFiniteVertices": 0,
+        "zeroAreaTriangles": 0,
+        "weldedIslands": 13,
+        "smallIslandsUnder8Vertices": 0,
+        "weldedBoundaryEdges": 260,
+        "weldedEdgesOver2Faces": 0,
+        "islandSizesLargest": [
+          1707,
+          51,
+          45,
+          37,
+          37,
+          37,
+          34,
+          31,
+          29,
+          29
+        ]
+      }
+    ],
+    "rigs": [],
+    "shapeKeys": {
+      "Mesh_0": []
+    },
+    "sha256After": "bfa5f53faea0b336d35977f1527a9592e236f229252180954c3d38e78127105f"
+  },
+  {
+    "path": "C:\\Users\\Usuario\\Documents\\Projetos\\Unity\\Infinite Gacha\\AssetSources\\Meshy-v0.121.0\\Rigs-r01\\Meshy_AI_Azure_Sentinel_20261022_animate_e3c3a265\\Meshy_AI_Character_output.fbx",
+    "sha256Before": "2745207d4284611d2a34ae4cbc6e79f02e5ce26d21ccffc5039fa580ca6116d5",
+    "meshes": [
+      {
+        "name": "Mesh_0",
+        "vertices": 3451,
+        "triangles": 4128,
+        "uvLayers": 1,
+        "nonFiniteVertices": 0,
+        "zeroAreaTriangles": 0,
+        "weldedIslands": 1,
+        "smallIslandsUnder8Vertices": 0,
+        "weldedBoundaryEdges": 0,
+        "weldedEdgesOver2Faces": 0,
+        "islandSizesLargest": [
+          2066
+        ],
+        "weights": {
+          "bones": 36,
+          "unweighted": 0,
+          "maxInfluences": 4,
+          "maxSumError": 1.2665987014770508e-07
+        }
+      }
+    ],
+    "rigs": [
+      {
+        "name": "SmartRigArmature",
+        "bones": 36,
+        "zeroLengthBones": 0,
+        "names": [
+          "Bone_000",
+          "Bone_002",
+          "Bone_001",
+          "Bone_007",
+          "Bone_006",
+          "Bone_005",
+          "Bone_004",
+          "Bone_003",
+          "Bone_023",
+          "Bone_022",
+          "Bone_029",
+          "Bone_028",
+          "Bone_027",
+          "Bone_026",
+          "Bone_025",
+          "Bone_024",
+          "Bone_035",
+          "Bone_034",
+          "Bone_033",
+          "Bone_032",
+          "Bone_031",
+          "Bone_030",
+          "Bone_014",
+          "Bone_013",
+          "Bone_012",
+          "Bone_011",
+          "Bone_010",
+          "Bone_009",
+          "Bone_008",
+          "Bone_021",
+          "Bone_020",
+          "Bone_019",
+          "Bone_018",
+          "Bone_017",
+          "Bone_016",
+          "Bone_015"
+        ]
+      }
+    ],
+    "shapeKeys": {
+      "Mesh_0": []
+    },
+    "sha256After": "2745207d4284611d2a34ae4cbc6e79f02e5ce26d21ccffc5039fa580ca6116d5"
+  },
+  {
+    "path": "C:\\Users\\Usuario\\Documents\\Projetos\\Unity\\Infinite Gacha\\AssetSources\\Meshy-v0.121.0\\Rigs-r01\\Meshy_AI_Bald_Armored_Sentinel_20261022_animate_ccbfacf2\\Meshy_AI_Character_output.fbx",
+    "sha256Before": "1a96a4d1dee5f4226debbccd8573bfd07317d30a7864d294e0947de352395e29",
+    "meshes": [
+      {
+        "name": "Mesh_0",
+        "vertices": 3639,
+        "triangles": 4210,
+        "uvLayers": 1,
+        "nonFiniteVertices": 0,
+        "zeroAreaTriangles": 0,
+        "weldedIslands": 1,
+        "smallIslandsUnder8Vertices": 0,
+        "weldedBoundaryEdges": 0,
+        "weldedEdgesOver2Faces": 0,
+        "islandSizesLargest": [
+          2107
+        ],
+        "weights": {
+          "bones": 70,
+          "unweighted": 0,
+          "maxInfluences": 4,
+          "maxSumError": 1.210719347000122e-07
+        }
+      }
+    ],
+    "rigs": [
+      {
+        "name": "SmartRigArmature",
+        "bones": 70,
+        "zeroLengthBones": 0,
+        "names": [
+          "Bone_000",
+          "Bone_002",
+          "Bone_001",
+          "Bone_006",
+          "Bone_005",
+          "Bone_004",
+          "Bone_003",
+          "Bone_019",
+          "Bone_018",
+          "Bone_017",
+          "Bone_024",
+          "Bone_023",
+          "Bone_022",
+          "Bone_021",
+          "Bone_020",
+          "Bone_033",
+          "Bone_032",
+          "Bone_031",
+          "Bone_030",
+          "Bone_037",
+          "Bone_036",
+          "Bone_035",
+          "Bone_034",
+          "Bone_041",
+          "Bone_040",
+          "Bone_039",
+          "Bone_038",
+          "Bone_045",
+          "Bone_044",
+          "Bone_043",
+          "Bone_042",
+          "Bone_049",
+          "Bone_048",
+          "Bone_047",
+          "Bone_046",
+          "Bone_029",
+          "Bone_028",
+          "Bone_027",
+          "Bone_026",
+          "Bone_025",
+          "Bone_053",
+          "Bone_052",
+          "Bone_051",
+          "Bone_050",
+          "Bone_057",
+          "Bone_056",
+          "Bone_055",
+          "Bone_054",
+          "Bone_061",
+          "Bone_060",
+          "Bone_059",
+          "Bone_058",
+          "Bone_065",
+          "Bone_064",
+          "Bone_063",
+          "Bone_062",
+          "Bone_069",
+          "Bone_068",
+          "Bone_067",
+          "Bone_066",
+          "Bone_011",
+          "Bone_010",
+          "Bone_009",
+          "Bone_008",
+          "Bone_007",
+          "Bone_016",
+          "Bone_015",
+          "Bone_014",
+          "Bone_013",
+          "Bone_012"
+        ]
+      }
+    ],
+    "shapeKeys": {
+      "Mesh_0": []
+    },
+    "sha256After": "1a96a4d1dee5f4226debbccd8573bfd07317d30a7864d294e0947de352395e29"
+  },
+  {
+    "path": "C:\\Users\\Usuario\\Documents\\Projetos\\Unity\\Infinite Gacha\\AssetSources\\Meshy-v0.121.0\\Prepared\\HeroSet-r05\\Pieces-r11\\FemaleBody\\FemaleBody.fbx",
+    "sha256Before": "e26d31887151fcfb1605d304f0a7beeec5f74fbbbb1539da887e4e4938dbe3fb",
+    "meshes": [
+      {
+        "name": "FemaleBody_LOD1",
+        "vertices": 710,
+        "triangles": 566,
+        "uvLayers": 1,
+        "nonFiniteVertices": 0,
+        "zeroAreaTriangles": 0,
+        "weldedIslands": 13,
+        "smallIslandsUnder8Vertices": 10,
+        "weldedBoundaryEdges": 492,
+        "weldedEdgesOver2Faces": 0,
+        "islandSizesLargest": [
+          214,
+          213,
+          44,
+          7,
+          5,
+          3,
+          1,
+          1,
+          1,
+          1
+        ],
+        "weights": {
+          "bones": 42,
+          "unweighted": 0,
+          "maxInfluences": 4,
+          "maxSumError": 2.9802322387695312e-08
+        }
+      },
+      {
+        "name": "FemaleBody_LOD2",
+        "vertices": 487,
+        "triangles": 309,
+        "uvLayers": 1,
+        "nonFiniteVertices": 0,
+        "zeroAreaTriangles": 0,
+        "weldedIslands": 59,
+        "smallIslandsUnder8Vertices": 52,
+        "weldedBoundaryEdges": 423,
+        "weldedEdgesOver2Faces": 0,
+        "islandSizesLargest": [
+          78,
+          74,
+          49,
+          42,
+          31,
+          19,
+          10,
+          6,
+          6,
+          6
+        ],
+        "weights": {
+          "bones": 42,
+          "unweighted": 0,
+          "maxInfluences": 4,
+          "maxSumError": 4.470348358154297e-08
+        }
+      },
+      {
+        "name": "FemaleBody_LOD0",
+        "vertices": 1015,
+        "triangles": 1030,
+        "uvLayers": 1,
+        "nonFiniteVertices": 0,
+        "zeroAreaTriangles": 0,
+        "weldedIslands": 3,
+        "smallIslandsUnder8Vertices": 0,
+        "weldedBoundaryEdges": 66,
+        "weldedEdgesOver2Faces": 0,
+        "islandSizesLargest": [
+          247,
+          245,
+          58
+        ],
+        "weights": {
+          "bones": 42,
+          "unweighted": 0,
+          "maxInfluences": 4,
+          "maxSumError": 2.9802322387695312e-08
+        }
+      }
+    ],
+    "rigs": [
+      {
+        "name": "Rig",
+        "bones": 42,
+        "zeroLengthBones": 0,
+        "names": [
+          "Root",
+          "Hips",
+          "Spine",
+          "Chest",
+          "Neck",
+          "Head",
+          "LeftShoulder",
+          "LeftUpperArm",
+          "LeftLowerArm",
+          "LeftHand",
+          "LeftIndexProximal",
+          "LeftIndexDistal",
+          "LeftMiddleProximal",
+          "LeftMiddleDistal",
+          "LeftRingProximal",
+          "LeftRingDistal",
+          "LeftLittleProximal",
+          "LeftLittleDistal",
+          "LeftThumbProximal",
+          "LeftThumbDistal",
+          "RightShoulder",
+          "RightUpperArm",
+          "RightLowerArm",
+          "RightHand",
+          "RightIndexProximal",
+          "RightIndexDistal",
+          "RightMiddleProximal",
+          "RightMiddleDistal",
+          "RightRingProximal",
+          "RightRingDistal",
+          "RightLittleProximal",
+          "RightLittleDistal",
+          "RightThumbProximal",
+          "RightThumbDistal",
+          "LeftUpperLeg",
+          "LeftLowerLeg",
+          "LeftFoot",
+          "LeftToes",
+          "RightUpperLeg",
+          "RightLowerLeg",
+          "RightFoot",
+          "RightToes"
+        ]
+      }
+    ],
+    "shapeKeys": {
+      "FemaleBody_LOD1": [
+        "Basis",
+        "Slender",
+        "Powerful"
+      ],
+      "FemaleBody_LOD2": [
+        "Basis",
+        "Slender",
+        "Powerful"
+      ],
+      "FemaleBody_LOD0": [
+        "Basis",
+        "Slender",
+        "Powerful"
+      ]
+    },
+    "sha256After": "e26d31887151fcfb1605d304f0a7beeec5f74fbbbb1539da887e4e4938dbe3fb"
+  },
+  {
+    "path": "C:\\Users\\Usuario\\Documents\\Projetos\\Unity\\Infinite Gacha\\AssetSources\\Meshy-v0.121.0\\Prepared\\HeroSet-r05\\Pieces-r11\\FemaleTop\\FemaleTop.fbx",
+    "sha256Before": "6771c3018edd8f3529ca1a526e66d9291bcf425c27dc73cb410913da3a5416bd",
+    "meshes": [
+      {
+        "name": "FemaleTop_LOD1",
+        "vertices": 528,
+        "triangles": 879,
+        "uvLayers": 1,
+        "nonFiniteVertices": 0,
+        "zeroAreaTriangles": 0,
+        "weldedIslands": 9,
+        "smallIslandsUnder8Vertices": 6,
+        "weldedBoundaryEdges": 175,
+        "weldedEdgesOver2Faces": 0,
+        "islandSizesLargest": [
+          424,
+          41,
+          34,
+          7,
+          6,
+          5,
+          4,
+          4,
+          3
+        ],
+        "weights": {
+          "bones": 42,
+          "unweighted": 0,
+          "maxInfluences": 4,
+          "maxSumError": 8.477945812046528e-08
+        }
+      },
+      {
+        "name": "FemaleTop_LOD2",
+        "vertices": 298,
+        "triangles": 476,
+        "uvLayers": 1,
+        "nonFiniteVertices": 0,
+        "zeroAreaTriangles": 0,
+        "weldedIslands": 9,
+        "smallIslandsUnder8Vertices": 6,
+        "weldedBoundaryEdges": 124,
+        "weldedEdgesOver2Faces": 0,
+        "islandSizesLargest": [
+          234,
+          25,
+          19,
+          4,
+          4,
+          3,
+          3,
+          3,
+          3
+        ],
+        "weights": {
+          "bones": 42,
+          "unweighted": 0,
+          "maxInfluences": 4,
+          "maxSumError": 8.477945812046528e-08
+        }
+      },
+      {
+        "name": "FemaleTop_LOD0",
+        "vertices": 914,
+        "triangles": 1600,
+        "uvLayers": 1,
+        "nonFiniteVertices": 0,
+        "zeroAreaTriangles": 0,
+        "weldedIslands": 9,
+        "smallIslandsUnder8Vertices": 3,
+        "weldedBoundaryEdges": 224,
+        "weldedEdgesOver2Faces": 0,
+        "islandSizesLargest": [
+          751,
+          61,
+          56,
+          11,
+          9,
+          8,
+          7,
+          6,
+          5
+        ],
+        "weights": {
+          "bones": 42,
+          "unweighted": 0,
+          "maxInfluences": 4,
+          "maxSumError": 7.450580596923828e-08
+        }
+      }
+    ],
+    "rigs": [
+      {
+        "name": "Rig",
+        "bones": 42,
+        "zeroLengthBones": 0,
+        "names": [
+          "Root",
+          "Hips",
+          "Spine",
+          "Chest",
+          "Neck",
+          "Head",
+          "LeftShoulder",
+          "LeftUpperArm",
+          "LeftLowerArm",
+          "LeftHand",
+          "LeftIndexProximal",
+          "LeftIndexDistal",
+          "LeftMiddleProximal",
+          "LeftMiddleDistal",
+          "LeftRingProximal",
+          "LeftRingDistal",
+          "LeftLittleProximal",
+          "LeftLittleDistal",
+          "LeftThumbProximal",
+          "LeftThumbDistal",
+          "RightShoulder",
+          "RightUpperArm",
+          "RightLowerArm",
+          "RightHand",
+          "RightIndexProximal",
+          "RightIndexDistal",
+          "RightMiddleProximal",
+          "RightMiddleDistal",
+          "RightRingProximal",
+          "RightRingDistal",
+          "RightLittleProximal",
+          "RightLittleDistal",
+          "RightThumbProximal",
+          "RightThumbDistal",
+          "LeftUpperLeg",
+          "LeftLowerLeg",
+          "LeftFoot",
+          "LeftToes",
+          "RightUpperLeg",
+          "RightLowerLeg",
+          "RightFoot",
+          "RightToes"
+        ]
+      }
+    ],
+    "shapeKeys": {
+      "FemaleTop_LOD1": [
+        "Basis",
+        "Slender",
+        "Powerful"
+      ],
+      "FemaleTop_LOD2": [
+        "Basis",
+        "Slender",
+        "Powerful"
+      ],
+      "FemaleTop_LOD0": [
+        "Basis",
+        "Slender",
+        "Powerful"
+      ]
+    },
+    "sha256After": "6771c3018edd8f3529ca1a526e66d9291bcf425c27dc73cb410913da3a5416bd"
+  },
+  {
+    "path": "C:\\Users\\Usuario\\Documents\\Projetos\\Unity\\Infinite Gacha\\AssetSources\\Meshy-v0.121.0\\Prepared\\HeroSet-r05\\Pieces-r11\\FemalePants\\FemalePants.fbx",
+    "sha256Before": "52820e66b8fbfc5255348e229dea280563694e8cf054a0416f6da6c03dea00b3",
+    "meshes": [
+      {
+        "name": "FemalePants_LOD1",
+        "vertices": 323,
+        "triangles": 520,
+        "uvLayers": 1,
+        "nonFiniteVertices": 0,
+        "zeroAreaTriangles": 0,
+        "weldedIslands": 13,
+        "smallIslandsUnder8Vertices": 7,
+        "weldedBoundaryEdges": 104,
+        "weldedEdgesOver2Faces": 0,
+        "islandSizesLargest": [
+          243,
+          13,
+          10,
+          9,
+          9,
+          9,
+          6,
+          6,
+          4,
+          4
+        ],
+        "weights": {
+          "bones": 42,
+          "unweighted": 0,
+          "maxInfluences": 3,
+          "maxSumError": 2.9802322387695312e-08
+        }
+      },
+      {
+        "name": "FemalePants_LOD2",
+        "vertices": 190,
+        "triangles": 283,
+        "uvLayers": 1,
+        "nonFiniteVertices": 0,
+        "zeroAreaTriangles": 0,
+        "weldedIslands": 13,
+        "smallIslandsUnder8Vertices": 12,
+        "weldedBoundaryEdges": 75,
+        "weldedEdgesOver2Faces": 0,
+        "islandSizesLargest": [
+          134,
+          7,
+          7,
+          6,
+          6,
+          5,
+          4,
+          4,
+          4,
+          4
+        ],
+        "weights": {
+          "bones": 42,
+          "unweighted": 0,
+          "maxInfluences": 3,
+          "maxSumError": 3.163324890920194e-08
+        }
+      },
+      {
+        "name": "FemalePants_LOD0",
+        "vertices": 553,
+        "triangles": 947,
+        "uvLayers": 1,
+        "nonFiniteVertices": 0,
+        "zeroAreaTriangles": 0,
+        "weldedIslands": 13,
+        "smallIslandsUnder8Vertices": 2,
+        "weldedBoundaryEdges": 135,
+        "weldedEdgesOver2Faces": 0,
+        "islandSizesLargest": [
+          430,
+          18,
+          13,
+          13,
+          11,
+          11,
+          11,
+          10,
+          10,
+          9
+        ],
+        "weights": {
+          "bones": 42,
+          "unweighted": 0,
+          "maxInfluences": 3,
+          "maxSumError": 2.991873770952225e-08
+        }
+      }
+    ],
+    "rigs": [
+      {
+        "name": "Rig",
+        "bones": 42,
+        "zeroLengthBones": 0,
+        "names": [
+          "Root",
+          "Hips",
+          "Spine",
+          "Chest",
+          "Neck",
+          "Head",
+          "LeftShoulder",
+          "LeftUpperArm",
+          "LeftLowerArm",
+          "LeftHand",
+          "LeftIndexProximal",
+          "LeftIndexDistal",
+          "LeftMiddleProximal",
+          "LeftMiddleDistal",
+          "LeftRingProximal",
+          "LeftRingDistal",
+          "LeftLittleProximal",
+          "LeftLittleDistal",
+          "LeftThumbProximal",
+          "LeftThumbDistal",
+          "RightShoulder",
+          "RightUpperArm",
+          "RightLowerArm",
+          "RightHand",
+          "RightIndexProximal",
+          "RightIndexDistal",
+          "RightMiddleProximal",
+          "RightMiddleDistal",
+          "RightRingProximal",
+          "RightRingDistal",
+          "RightLittleProximal",
+          "RightLittleDistal",
+          "RightThumbProximal",
+          "RightThumbDistal",
+          "LeftUpperLeg",
+          "LeftLowerLeg",
+          "LeftFoot",
+          "LeftToes",
+          "RightUpperLeg",
+          "RightLowerLeg",
+          "RightFoot",
+          "RightToes"
+        ]
+      }
+    ],
+    "shapeKeys": {
+      "FemalePants_LOD1": [
+        "Basis",
+        "Slender",
+        "Powerful"
+      ],
+      "FemalePants_LOD2": [
+        "Basis",
+        "Slender",
+        "Powerful"
+      ],
+      "FemalePants_LOD0": [
+        "Basis",
+        "Slender",
+        "Powerful"
+      ]
+    },
+    "sha256After": "52820e66b8fbfc5255348e229dea280563694e8cf054a0416f6da6c03dea00b3"
+  },
+  {
+    "path": "C:\\Users\\Usuario\\Documents\\Projetos\\Unity\\Infinite Gacha\\AssetSources\\Meshy-v0.121.0\\Prepared\\HeroSet-r05\\Pieces-r11\\FemaleBoots\\FemaleBoots.fbx",
+    "sha256Before": "cd0983595d1c91da68a69b9b9e18f60849181c773305b34eed2db018b01b4dc3",
+    "meshes": [
+      {
+        "name": "FemaleBoots_LOD0",
+        "vertices": 300,
+        "triangles": 598,
+        "uvLayers": 1,
+        "nonFiniteVertices": 0,
+        "zeroAreaTriangles": 0,
+        "weldedIslands": 4,
+        "smallIslandsUnder8Vertices": 2,
+        "weldedBoundaryEdges": 40,
+        "weldedEdgesOver2Faces": 0,
+        "islandSizesLargest": [
+          147,
+          147,
+          3,
+          3
+        ],
+        "weights": {
+          "bones": 42,
+          "unweighted": 0,
+          "maxInfluences": 2,
+          "maxSumError": 2.9802322387695312e-08
+        }
+      },
+      {
+        "name": "FemaleBoots_LOD1",
+        "vertices": 165,
+        "triangles": 328,
+        "uvLayers": 1,
+        "nonFiniteVertices": 0,
+        "zeroAreaTriangles": 0,
+        "weldedIslands": 4,
+        "smallIslandsUnder8Vertices": 2,
+        "weldedBoundaryEdges": 40,
+        "weldedEdgesOver2Faces": 0,
+        "islandSizesLargest": [
+          81,
+          78,
+          3,
+          3
+        ],
+        "weights": {
+          "bones": 42,
+          "unweighted": 0,
+          "maxInfluences": 2,
+          "maxSumError": 2.9802322387695312e-08
+        }
+      },
+      {
+        "name": "FemaleBoots_LOD2",
+        "vertices": 90,
+        "triangles": 178,
+        "uvLayers": 1,
+        "nonFiniteVertices": 0,
+        "zeroAreaTriangles": 0,
+        "weldedIslands": 4,
+        "smallIslandsUnder8Vertices": 2,
+        "weldedBoundaryEdges": 40,
+        "weldedEdgesOver2Faces": 0,
+        "islandSizesLargest": [
+          44,
+          40,
+          3,
+          3
+        ],
+        "weights": {
+          "bones": 42,
+          "unweighted": 0,
+          "maxInfluences": 2,
+          "maxSumError": 2.9802322387695312e-08
+        }
+      }
+    ],
+    "rigs": [
+      {
+        "name": "Rig",
+        "bones": 42,
+        "zeroLengthBones": 0,
+        "names": [
+          "Root",
+          "Hips",
+          "Spine",
+          "Chest",
+          "Neck",
+          "Head",
+          "LeftShoulder",
+          "LeftUpperArm",
+          "LeftLowerArm",
+          "LeftHand",
+          "LeftIndexProximal",
+          "LeftIndexDistal",
+          "LeftMiddleProximal",
+          "LeftMiddleDistal",
+          "LeftRingProximal",
+          "LeftRingDistal",
+          "LeftLittleProximal",
+          "LeftLittleDistal",
+          "LeftThumbProximal",
+          "LeftThumbDistal",
+          "RightShoulder",
+          "RightUpperArm",
+          "RightLowerArm",
+          "RightHand",
+          "RightIndexProximal",
+          "RightIndexDistal",
+          "RightMiddleProximal",
+          "RightMiddleDistal",
+          "RightRingProximal",
+          "RightRingDistal",
+          "RightLittleProximal",
+          "RightLittleDistal",
+          "RightThumbProximal",
+          "RightThumbDistal",
+          "LeftUpperLeg",
+          "LeftLowerLeg",
+          "LeftFoot",
+          "LeftToes",
+          "RightUpperLeg",
+          "RightLowerLeg",
+          "RightFoot",
+          "RightToes"
+        ]
+      }
+    ],
+    "shapeKeys": {
+      "FemaleBoots_LOD0": [
+        "Basis",
+        "Slender",
+        "Powerful"
+      ],
+      "FemaleBoots_LOD1": [
+        "Basis",
+        "Slender",
+        "Powerful"
+      ],
+      "FemaleBoots_LOD2": [
+        "Basis",
+        "Slender",
+        "Powerful"
+      ]
+    },
+    "sha256After": "cd0983595d1c91da68a69b9b9e18f60849181c773305b34eed2db018b01b4dc3"
+  },
+  {
+    "path": "C:\\Users\\Usuario\\Documents\\Projetos\\Unity\\Infinite Gacha\\AssetSources\\Meshy-v0.121.0\\Prepared\\HeroSet-r05\\Pieces-r11\\FemaleArmor\\FemaleArmor.fbx",
+    "sha256Before": "3b7b61c9d2ef16b5a0188f6b91fbf7cc0f8737f6e355aacf412c0779ef4c9991",
+    "meshes": [
+      {
+        "name": "FemaleArmor_LOD1",
+        "vertices": 400,
+        "triangles": 796,
+        "uvLayers": 1,
+        "nonFiniteVertices": 0,
+        "zeroAreaTriangles": 6,
+        "weldedIslands": 1,
+        "smallIslandsUnder8Vertices": 0,
+        "weldedBoundaryEdges": 4,
+        "weldedEdgesOver2Faces": 0,
+        "islandSizesLargest": [
+          397
+        ],
+        "weights": {
+          "bones": 42,
+          "unweighted": 0,
+          "maxInfluences": 4,
+          "maxSumError": 8.940696716308594e-08
+        }
+      },
+      {
+        "name": "FemaleArmor_LOD0",
+        "vertices": 727,
+        "triangles": 1450,
+        "uvLayers": 1,
+        "nonFiniteVertices": 0,
+        "zeroAreaTriangles": 6,
+        "weldedIslands": 1,
+        "smallIslandsUnder8Vertices": 0,
+        "weldedBoundaryEdges": 4,
+        "weldedEdgesOver2Faces": 0,
+        "islandSizesLargest": [
+          724
+        ],
+        "weights": {
+          "bones": 42,
+          "unweighted": 0,
+          "maxInfluences": 4,
+          "maxSumError": 4.479079507291317e-08
+        }
+      },
+      {
+        "name": "FemaleArmor_LOD2",
+        "vertices": 219,
+        "triangles": 434,
+        "uvLayers": 1,
+        "nonFiniteVertices": 0,
+        "zeroAreaTriangles": 6,
+        "weldedIslands": 1,
+        "smallIslandsUnder8Vertices": 0,
+        "weldedBoundaryEdges": 4,
+        "weldedEdgesOver2Faces": 0,
+        "islandSizesLargest": [
+          216
+        ],
+        "weights": {
+          "bones": 42,
+          "unweighted": 0,
+          "maxInfluences": 4,
+          "maxSumError": 8.940696716308594e-08
+        }
+      }
+    ],
+    "rigs": [
+      {
+        "name": "Rig",
+        "bones": 42,
+        "zeroLengthBones": 0,
+        "names": [
+          "Root",
+          "Hips",
+          "Spine",
+          "Chest",
+          "Neck",
+          "Head",
+          "LeftShoulder",
+          "LeftUpperArm",
+          "LeftLowerArm",
+          "LeftHand",
+          "LeftIndexProximal",
+          "LeftIndexDistal",
+          "LeftMiddleProximal",
+          "LeftMiddleDistal",
+          "LeftRingProximal",
+          "LeftRingDistal",
+          "LeftLittleProximal",
+          "LeftLittleDistal",
+          "LeftThumbProximal",
+          "LeftThumbDistal",
+          "RightShoulder",
+          "RightUpperArm",
+          "RightLowerArm",
+          "RightHand",
+          "RightIndexProximal",
+          "RightIndexDistal",
+          "RightMiddleProximal",
+          "RightMiddleDistal",
+          "RightRingProximal",
+          "RightRingDistal",
+          "RightLittleProximal",
+          "RightLittleDistal",
+          "RightThumbProximal",
+          "RightThumbDistal",
+          "LeftUpperLeg",
+          "LeftLowerLeg",
+          "LeftFoot",
+          "LeftToes",
+          "RightUpperLeg",
+          "RightLowerLeg",
+          "RightFoot",
+          "RightToes"
+        ]
+      }
+    ],
+    "shapeKeys": {
+      "FemaleArmor_LOD1": [
+        "Basis",
+        "Slender",
+        "Powerful"
+      ],
+      "FemaleArmor_LOD0": [
+        "Basis",
+        "Slender",
+        "Powerful"
+      ],
+      "FemaleArmor_LOD2": [
+        "Basis",
+        "Slender",
+        "Powerful"
+      ]
+    },
+    "sha256After": "3b7b61c9d2ef16b5a0188f6b91fbf7cc0f8737f6e355aacf412c0779ef4c9991"
+  },
+  {
+    "path": "C:\\Users\\Usuario\\Documents\\Projetos\\Unity\\Infinite Gacha\\AssetSources\\Meshy-v0.121.0\\Prepared\\HeroSet-r05\\Pieces-r11\\FaceOval\\FaceOval.fbx",
+    "sha256Before": "e06294cf0868cabf42d569ffaac08ba3713a04ab040f68d54e2410d623e4bfd1",
+    "meshes": [
+      {
+        "name": "FaceOval_LOD2",
+        "vertices": 197,
+        "triangles": 375,
+        "uvLayers": 1,
+        "nonFiniteVertices": 0,
+        "zeroAreaTriangles": 0,
+        "weldedIslands": 3,
+        "smallIslandsUnder8Vertices": 0,
+        "weldedBoundaryEdges": 13,
+        "weldedEdgesOver2Faces": 0,
+        "islandSizesLargest": [
+          172,
+          13,
+          12
+        ],
+        "weights": {
+          "bones": 42,
+          "unweighted": 0,
+          "maxInfluences": 4,
+          "maxSumError": 3.725290298461914e-08
+        }
+      },
+      {
+        "name": "FaceOval_LOD0",
+        "vertices": 640,
+        "triangles": 1249,
+        "uvLayers": 1,
+        "nonFiniteVertices": 0,
+        "zeroAreaTriangles": 0,
+        "weldedIslands": 3,
+        "smallIslandsUnder8Vertices": 0,
+        "weldedBoundaryEdges": 25,
+        "weldedEdgesOver2Faces": 0,
+        "islandSizesLargest": [
+          566,
+          38,
+          36
+        ],
+        "weights": {
+          "bones": 42,
+          "unweighted": 0,
+          "maxInfluences": 3,
+          "maxSumError": 3.725290298461914e-08
+        }
+      },
+      {
+        "name": "FaceOval_LOD1",
+        "vertices": 356,
+        "triangles": 687,
+        "uvLayers": 1,
+        "nonFiniteVertices": 0,
+        "zeroAreaTriangles": 0,
+        "weldedIslands": 3,
+        "smallIslandsUnder8Vertices": 0,
+        "weldedBoundaryEdges": 19,
+        "weldedEdgesOver2Faces": 0,
+        "islandSizesLargest": [
+          315,
+          21,
+          20
+        ],
+        "weights": {
+          "bones": 42,
+          "unweighted": 0,
+          "maxInfluences": 3,
+          "maxSumError": 3.725290298461914e-08
+        }
+      }
+    ],
+    "rigs": [
+      {
+        "name": "Rig",
+        "bones": 42,
+        "zeroLengthBones": 0,
+        "names": [
+          "Root",
+          "Hips",
+          "Spine",
+          "Chest",
+          "Neck",
+          "Head",
+          "LeftShoulder",
+          "LeftUpperArm",
+          "LeftLowerArm",
+          "LeftHand",
+          "LeftIndexProximal",
+          "LeftIndexDistal",
+          "LeftMiddleProximal",
+          "LeftMiddleDistal",
+          "LeftRingProximal",
+          "LeftRingDistal",
+          "LeftLittleProximal",
+          "LeftLittleDistal",
+          "LeftThumbProximal",
+          "LeftThumbDistal",
+          "RightShoulder",
+          "RightUpperArm",
+          "RightLowerArm",
+          "RightHand",
+          "RightIndexProximal",
+          "RightIndexDistal",
+          "RightMiddleProximal",
+          "RightMiddleDistal",
+          "RightRingProximal",
+          "RightRingDistal",
+          "RightLittleProximal",
+          "RightLittleDistal",
+          "RightThumbProximal",
+          "RightThumbDistal",
+          "LeftUpperLeg",
+          "LeftLowerLeg",
+          "LeftFoot",
+          "LeftToes",
+          "RightUpperLeg",
+          "RightLowerLeg",
+          "RightFoot",
+          "RightToes"
+        ]
+      }
+    ],
+    "shapeKeys": {
+      "FaceOval_LOD2": [],
+      "FaceOval_LOD0": [],
+      "FaceOval_LOD1": []
+    },
+    "sha256After": "e06294cf0868cabf42d569ffaac08ba3713a04ab040f68d54e2410d623e4bfd1"
+  },
+  {
+    "path": "C:\\Users\\Usuario\\Documents\\Projetos\\Unity\\Infinite Gacha\\AssetSources\\Meshy-v0.121.0\\Prepared\\HeroSet-r05\\Pieces-r11\\FaceNarrow\\FaceNarrow.fbx",
+    "sha256Before": "05580487cd5a7f03252ff9646a4b2becba5fb3c366ce4fd8d870d619da715716",
+    "meshes": [
+      {
+        "name": "FaceNarrow_LOD1",
+        "vertices": 417,
+        "triangles": 680,
+        "uvLayers": 1,
+        "nonFiniteVertices": 0,
+        "zeroAreaTriangles": 0,
+        "weldedIslands": 28,
+        "smallIslandsUnder8Vertices": 25,
+        "weldedBoundaryEdges": 96,
+        "weldedEdgesOver2Faces": 0,
+        "islandSizesLargest": [
+          322,
+          12,
+          12,
+          3,
+          3,
+          3,
+          3,
+          3,
+          3,
+          3
+        ],
+        "weights": {
+          "bones": 42,
+          "unweighted": 0,
+          "maxInfluences": 4,
+          "maxSumError": 3.3527612686157227e-08
+        }
+      },
+      {
+        "name": "FaceNarrow_LOD2",
+        "vertices": 252,
+        "triangles": 369,
+        "uvLayers": 1,
+        "nonFiniteVertices": 0,
+        "zeroAreaTriangles": 0,
+        "weldedIslands": 44,
+        "smallIslandsUnder8Vertices": 41,
+        "weldedBoundaryEdges": 45,
+        "weldedEdgesOver2Faces": 0,
+        "islandSizesLargest": [
+          176,
+          11,
+          10,
+          3,
+          3,
+          3,
+          3,
+          3,
+          3,
+          3
+        ],
+        "weights": {
+          "bones": 42,
+          "unweighted": 0,
+          "maxInfluences": 4,
+          "maxSumError": 2.9802322387695312e-08
+        }
+      },
+      {
+        "name": "FaceNarrow_LOD0",
+        "vertices": 705,
+        "triangles": 1244,
+        "uvLayers": 1,
+        "nonFiniteVertices": 0,
+        "zeroAreaTriangles": 0,
+        "weldedIslands": 27,
+        "smallIslandsUnder8Vertices": 24,
+        "weldedBoundaryEdges": 110,
+        "weldedEdgesOver2Faces": 0,
+        "islandSizesLargest": [
+          598,
+          18,
+          17,
+          3,
+          3,
+          3,
+          3,
+          3,
+          3,
+          3
+        ],
+        "weights": {
+          "bones": 42,
+          "unweighted": 0,
+          "maxInfluences": 4,
+          "maxSumError": 3.725290298461914e-08
+        }
+      }
+    ],
+    "rigs": [
+      {
+        "name": "Rig",
+        "bones": 42,
+        "zeroLengthBones": 0,
+        "names": [
+          "Root",
+          "Hips",
+          "Spine",
+          "Chest",
+          "Neck",
+          "Head",
+          "LeftShoulder",
+          "LeftUpperArm",
+          "LeftLowerArm",
+          "LeftHand",
+          "LeftIndexProximal",
+          "LeftIndexDistal",
+          "LeftMiddleProximal",
+          "LeftMiddleDistal",
+          "LeftRingProximal",
+          "LeftRingDistal",
+          "LeftLittleProximal",
+          "LeftLittleDistal",
+          "LeftThumbProximal",
+          "LeftThumbDistal",
+          "RightShoulder",
+          "RightUpperArm",
+          "RightLowerArm",
+          "RightHand",
+          "RightIndexProximal",
+          "RightIndexDistal",
+          "RightMiddleProximal",
+          "RightMiddleDistal",
+          "RightRingProximal",
+          "RightRingDistal",
+          "RightLittleProximal",
+          "RightLittleDistal",
+          "RightThumbProximal",
+          "RightThumbDistal",
+          "LeftUpperLeg",
+          "LeftLowerLeg",
+          "LeftFoot",
+          "LeftToes",
+          "RightUpperLeg",
+          "RightLowerLeg",
+          "RightFoot",
+          "RightToes"
+        ]
+      }
+    ],
+    "shapeKeys": {
+      "FaceNarrow_LOD1": [],
+      "FaceNarrow_LOD2": [],
+      "FaceNarrow_LOD0": []
+    },
+    "sha256After": "05580487cd5a7f03252ff9646a4b2becba5fb3c366ce4fd8d870d619da715716"
+  },
+  {
+    "path": "C:\\Users\\Usuario\\Documents\\Projetos\\Unity\\Infinite Gacha\\AssetSources\\Meshy-v0.121.0\\Prepared\\HeroSet-r05\\Pieces-r11\\MaleBody\\MaleBody.fbx",
+    "sha256Before": "31f764ce45869821295655335bd82aaa641006e15cb8b52c52bcb5db3fe9449c",
+    "meshes": [
+      {
+        "name": "MaleBody_LOD1",
+        "vertices": 900,
+        "triangles": 777,
+        "uvLayers": 1,
+        "nonFiniteVertices": 0,
+        "zeroAreaTriangles": 0,
+        "weldedIslands": 7,
+        "smallIslandsUnder8Vertices": 2,
+        "weldedBoundaryEdges": 597,
+        "weldedEdgesOver2Faces": 0,
+        "islandSizesLargest": [
+          261,
+          237,
+          88,
+          19,
+          12,
+          7,
+          5
+        ],
+        "weights": {
+          "bones": 42,
+          "unweighted": 0,
+          "maxInfluences": 3,
+          "maxSumError": 5.960464477539063e-08
+        }
+      },
+      {
+        "name": "MaleBody_LOD0",
+        "vertices": 1298,
+        "triangles": 1413,
+        "uvLayers": 1,
+        "nonFiniteVertices": 0,
+        "zeroAreaTriangles": 0,
+        "weldedIslands": 3,
+        "smallIslandsUnder8Vertices": 0,
+        "weldedBoundaryEdges": 115,
+        "weldedEdgesOver2Faces": 0,
+        "islandSizesLargest": [
+          316,
+          314,
+          136
+        ],
+        "weights": {
+          "bones": 42,
+          "unweighted": 0,
+          "maxInfluences": 3,
+          "maxSumError": 2.9802322387695312e-08
+        }
+      },
+      {
+        "name": "MaleBody_LOD2",
+        "vertices": 590,
+        "triangles": 423,
+        "uvLayers": 1,
+        "nonFiniteVertices": 0,
+        "zeroAreaTriangles": 0,
+        "weldedIslands": 52,
+        "smallIslandsUnder8Vertices": 39,
+        "weldedBoundaryEdges": 527,
+        "weldedEdgesOver2Faces": 0,
+        "islandSizesLargest": [
+          104,
+          74,
+          67,
+          29,
+          27,
+          23,
+          16,
+          9,
+          9,
+          8
+        ],
+        "weights": {
+          "bones": 42,
+          "unweighted": 0,
+          "maxInfluences": 4,
+          "maxSumError": 5.960464477539063e-08
+        }
+      }
+    ],
+    "rigs": [
+      {
+        "name": "Rig",
+        "bones": 42,
+        "zeroLengthBones": 0,
+        "names": [
+          "Root",
+          "Hips",
+          "Spine",
+          "Chest",
+          "Neck",
+          "Head",
+          "LeftShoulder",
+          "LeftUpperArm",
+          "LeftLowerArm",
+          "LeftHand",
+          "LeftIndexProximal",
+          "LeftIndexDistal",
+          "LeftMiddleProximal",
+          "LeftMiddleDistal",
+          "LeftRingProximal",
+          "LeftRingDistal",
+          "LeftLittleProximal",
+          "LeftLittleDistal",
+          "LeftThumbProximal",
+          "LeftThumbDistal",
+          "RightShoulder",
+          "RightUpperArm",
+          "RightLowerArm",
+          "RightHand",
+          "RightIndexProximal",
+          "RightIndexDistal",
+          "RightMiddleProximal",
+          "RightMiddleDistal",
+          "RightRingProximal",
+          "RightRingDistal",
+          "RightLittleProximal",
+          "RightLittleDistal",
+          "RightThumbProximal",
+          "RightThumbDistal",
+          "LeftUpperLeg",
+          "LeftLowerLeg",
+          "LeftFoot",
+          "LeftToes",
+          "RightUpperLeg",
+          "RightLowerLeg",
+          "RightFoot",
+          "RightToes"
+        ]
+      }
+    ],
+    "shapeKeys": {
+      "MaleBody_LOD1": [
+        "Basis",
+        "Slender",
+        "Powerful"
+      ],
+      "MaleBody_LOD0": [
+        "Basis",
+        "Slender",
+        "Powerful"
+      ],
+      "MaleBody_LOD2": [
+        "Basis",
+        "Slender",
+        "Powerful"
+      ]
+    },
+    "sha256After": "31f764ce45869821295655335bd82aaa641006e15cb8b52c52bcb5db3fe9449c"
+  },
+  {
+    "path": "C:\\Users\\Usuario\\Documents\\Projetos\\Unity\\Infinite Gacha\\AssetSources\\Meshy-v0.121.0\\Prepared\\HeroSet-r05\\Pieces-r11\\MaleTop\\MaleTop.fbx",
+    "sha256Before": "284c99a89a76c4f17a8f9e6517a7f35504e2ed4e9806f78965127be1dcd559c2",
+    "meshes": [
+      {
+        "name": "MaleTop_LOD1",
+        "vertices": 524,
+        "triangles": 878,
+        "uvLayers": 1,
+        "nonFiniteVertices": 0,
+        "zeroAreaTriangles": 0,
+        "weldedIslands": 9,
+        "smallIslandsUnder8Vertices": 6,
+        "weldedBoundaryEdges": 170,
+        "weldedEdgesOver2Faces": 0,
+        "islandSizesLargest": [
+          431,
+          34,
+          33,
+          6,
+          5,
+          5,
+          4,
+          3,
+          3
+        ],
+        "weights": {
+          "bones": 42,
+          "unweighted": 0,
+          "maxInfluences": 4,
+          "maxSumError": 6.921436579432338e-08
+        }
+      },
+      {
+        "name": "MaleTop_LOD2",
+        "vertices": 297,
+        "triangles": 476,
+        "uvLayers": 1,
+        "nonFiniteVertices": 0,
+        "zeroAreaTriangles": 0,
+        "weldedIslands": 9,
+        "smallIslandsUnder8Vertices": 6,
+        "weldedBoundaryEdges": 122,
+        "weldedEdgesOver2Faces": 0,
+        "islandSizesLargest": [
+          237,
+          25,
+          17,
+          3,
+          3,
+          3,
+          3,
+          3,
+          3
+        ],
+        "weights": {
+          "bones": 42,
+          "unweighted": 0,
+          "maxInfluences": 4,
+          "maxSumError": 7.450580596923828e-08
+        }
+      },
+      {
+        "name": "MaleTop_LOD0",
+        "vertices": 907,
+        "triangles": 1600,
+        "uvLayers": 1,
+        "nonFiniteVertices": 0,
+        "zeroAreaTriangles": 0,
+        "weldedIslands": 9,
+        "smallIslandsUnder8Vertices": 3,
+        "weldedBoundaryEdges": 210,
+        "weldedEdgesOver2Faces": 0,
+        "islandSizesLargest": [
+          747,
+          62,
+          55,
+          9,
+          9,
+          8,
+          6,
+          6,
+          5
+        ],
+        "weights": {
+          "bones": 42,
+          "unweighted": 0,
+          "maxInfluences": 4,
+          "maxSumError": 9.342875273432583e-08
+        }
+      }
+    ],
+    "rigs": [
+      {
+        "name": "Rig",
+        "bones": 42,
+        "zeroLengthBones": 0,
+        "names": [
+          "Root",
+          "Hips",
+          "Spine",
+          "Chest",
+          "Neck",
+          "Head",
+          "LeftShoulder",
+          "LeftUpperArm",
+          "LeftLowerArm",
+          "LeftHand",
+          "LeftIndexProximal",
+          "LeftIndexDistal",
+          "LeftMiddleProximal",
+          "LeftMiddleDistal",
+          "LeftRingProximal",
+          "LeftRingDistal",
+          "LeftLittleProximal",
+          "LeftLittleDistal",
+          "LeftThumbProximal",
+          "LeftThumbDistal",
+          "RightShoulder",
+          "RightUpperArm",
+          "RightLowerArm",
+          "RightHand",
+          "RightIndexProximal",
+          "RightIndexDistal",
+          "RightMiddleProximal",
+          "RightMiddleDistal",
+          "RightRingProximal",
+          "RightRingDistal",
+          "RightLittleProximal",
+          "RightLittleDistal",
+          "RightThumbProximal",
+          "RightThumbDistal",
+          "LeftUpperLeg",
+          "LeftLowerLeg",
+          "LeftFoot",
+          "LeftToes",
+          "RightUpperLeg",
+          "RightLowerLeg",
+          "RightFoot",
+          "RightToes"
+        ]
+      }
+    ],
+    "shapeKeys": {
+      "MaleTop_LOD1": [
+        "Basis",
+        "Slender",
+        "Powerful"
+      ],
+      "MaleTop_LOD2": [
+        "Basis",
+        "Slender",
+        "Powerful"
+      ],
+      "MaleTop_LOD0": [
+        "Basis",
+        "Slender",
+        "Powerful"
+      ]
+    },
+    "sha256After": "284c99a89a76c4f17a8f9e6517a7f35504e2ed4e9806f78965127be1dcd559c2"
+  },
+  {
+    "path": "C:\\Users\\Usuario\\Documents\\Projetos\\Unity\\Infinite Gacha\\AssetSources\\Meshy-v0.121.0\\Prepared\\HeroSet-r05\\Pieces-r11\\MalePants\\MalePants.fbx",
+    "sha256Before": "51deb8ba29210c3131cfa3c8878ca8a682d9090489fe522be3f6f4076e94e0cb",
+    "meshes": [
+      {
+        "name": "MalePants_LOD2",
+        "vertices": 190,
+        "triangles": 282,
+        "uvLayers": 1,
+        "nonFiniteVertices": 0,
+        "zeroAreaTriangles": 0,
+        "weldedIslands": 13,
+        "smallIslandsUnder8Vertices": 12,
+        "weldedBoundaryEdges": 76,
+        "weldedEdgesOver2Faces": 0,
+        "islandSizesLargest": [
+          133,
+          7,
+          7,
+          7,
+          6,
+          5,
+          4,
+          4,
+          4,
+          4
+        ],
+        "weights": {
+          "bones": 42,
+          "unweighted": 0,
+          "maxInfluences": 4,
+          "maxSumError": 3.961031325161457e-08
+        }
+      },
+      {
+        "name": "MalePants_LOD0",
+        "vertices": 552,
+        "triangles": 947,
+        "uvLayers": 1,
+        "nonFiniteVertices": 0,
+        "zeroAreaTriangles": 0,
+        "weldedIslands": 13,
+        "smallIslandsUnder8Vertices": 2,
+        "weldedBoundaryEdges": 133,
+        "weldedEdgesOver2Faces": 0,
+        "islandSizesLargest": [
+          432,
+          14,
+          13,
+          13,
+          11,
+          11,
+          11,
+          10,
+          10,
+          10
+        ],
+        "weights": {
+          "bones": 42,
+          "unweighted": 0,
+          "maxInfluences": 3,
+          "maxSumError": 5.960464477539063e-08
+        }
+      },
+      {
+        "name": "MalePants_LOD1",
+        "vertices": 323,
+        "triangles": 520,
+        "uvLayers": 1,
+        "nonFiniteVertices": 0,
+        "zeroAreaTriangles": 0,
+        "weldedIslands": 13,
+        "smallIslandsUnder8Vertices": 7,
+        "weldedBoundaryEdges": 104,
+        "weldedEdgesOver2Faces": 0,
+        "islandSizesLargest": [
+          244,
+          11,
+          10,
+          9,
+          9,
+          9,
+          7,
+          6,
+          4,
+          4
+        ],
+        "weights": {
+          "bones": 42,
+          "unweighted": 0,
+          "maxInfluences": 3,
+          "maxSumError": 4.470348358154297e-08
+        }
+      }
+    ],
+    "rigs": [
+      {
+        "name": "Rig",
+        "bones": 42,
+        "zeroLengthBones": 0,
+        "names": [
+          "Root",
+          "Hips",
+          "Spine",
+          "Chest",
+          "Neck",
+          "Head",
+          "LeftShoulder",
+          "LeftUpperArm",
+          "LeftLowerArm",
+          "LeftHand",
+          "LeftIndexProximal",
+          "LeftIndexDistal",
+          "LeftMiddleProximal",
+          "LeftMiddleDistal",
+          "LeftRingProximal",
+          "LeftRingDistal",
+          "LeftLittleProximal",
+          "LeftLittleDistal",
+          "LeftThumbProximal",
+          "LeftThumbDistal",
+          "RightShoulder",
+          "RightUpperArm",
+          "RightLowerArm",
+          "RightHand",
+          "RightIndexProximal",
+          "RightIndexDistal",
+          "RightMiddleProximal",
+          "RightMiddleDistal",
+          "RightRingProximal",
+          "RightRingDistal",
+          "RightLittleProximal",
+          "RightLittleDistal",
+          "RightThumbProximal",
+          "RightThumbDistal",
+          "LeftUpperLeg",
+          "LeftLowerLeg",
+          "LeftFoot",
+          "LeftToes",
+          "RightUpperLeg",
+          "RightLowerLeg",
+          "RightFoot",
+          "RightToes"
+        ]
+      }
+    ],
+    "shapeKeys": {
+      "MalePants_LOD2": [
+        "Basis",
+        "Slender",
+        "Powerful"
+      ],
+      "MalePants_LOD0": [
+        "Basis",
+        "Slender",
+        "Powerful"
+      ],
+      "MalePants_LOD1": [
+        "Basis",
+        "Slender",
+        "Powerful"
+      ]
+    },
+    "sha256After": "51deb8ba29210c3131cfa3c8878ca8a682d9090489fe522be3f6f4076e94e0cb"
+  },
+  {
+    "path": "C:\\Users\\Usuario\\Documents\\Projetos\\Unity\\Infinite Gacha\\AssetSources\\Meshy-v0.121.0\\Prepared\\HeroSet-r05\\Pieces-r11\\MaleBoots\\MaleBoots.fbx",
+    "sha256Before": "386eae3934acc980c6d957c772de63fb49a468e5ad2cf7e5114585e642c8cb1f",
+    "meshes": [
+      {
+        "name": "MaleBoots_LOD0",
+        "vertices": 300,
+        "triangles": 597,
+        "uvLayers": 1,
+        "nonFiniteVertices": 0,
+        "zeroAreaTriangles": 0,
+        "weldedIslands": 4,
+        "smallIslandsUnder8Vertices": 2,
+        "weldedBoundaryEdges": 41,
+        "weldedEdgesOver2Faces": 0,
+        "islandSizesLargest": [
+          152,
+          142,
+          3,
+          3
+        ],
+        "weights": {
+          "bones": 42,
+          "unweighted": 0,
+          "maxInfluences": 2,
+          "maxSumError": 2.9802322387695312e-08
+        }
+      },
+      {
+        "name": "MaleBoots_LOD1",
+        "vertices": 165,
+        "triangles": 327,
+        "uvLayers": 1,
+        "nonFiniteVertices": 0,
+        "zeroAreaTriangles": 0,
+        "weldedIslands": 4,
+        "smallIslandsUnder8Vertices": 2,
+        "weldedBoundaryEdges": 41,
+        "weldedEdgesOver2Faces": 0,
+        "islandSizesLargest": [
+          84,
+          75,
+          3,
+          3
+        ],
+        "weights": {
+          "bones": 42,
+          "unweighted": 0,
+          "maxInfluences": 2,
+          "maxSumError": 2.9802322387695312e-08
+        }
+      },
+      {
+        "name": "MaleBoots_LOD2",
+        "vertices": 90,
+        "triangles": 177,
+        "uvLayers": 1,
+        "nonFiniteVertices": 0,
+        "zeroAreaTriangles": 0,
+        "weldedIslands": 4,
+        "smallIslandsUnder8Vertices": 2,
+        "weldedBoundaryEdges": 41,
+        "weldedEdgesOver2Faces": 0,
+        "islandSizesLargest": [
+          46,
+          38,
+          3,
+          3
+        ],
+        "weights": {
+          "bones": 42,
+          "unweighted": 0,
+          "maxInfluences": 3,
+          "maxSumError": 2.9802322387695312e-08
+        }
+      }
+    ],
+    "rigs": [
+      {
+        "name": "Rig",
+        "bones": 42,
+        "zeroLengthBones": 0,
+        "names": [
+          "Root",
+          "Hips",
+          "Spine",
+          "Chest",
+          "Neck",
+          "Head",
+          "LeftShoulder",
+          "LeftUpperArm",
+          "LeftLowerArm",
+          "LeftHand",
+          "LeftIndexProximal",
+          "LeftIndexDistal",
+          "LeftMiddleProximal",
+          "LeftMiddleDistal",
+          "LeftRingProximal",
+          "LeftRingDistal",
+          "LeftLittleProximal",
+          "LeftLittleDistal",
+          "LeftThumbProximal",
+          "LeftThumbDistal",
+          "RightShoulder",
+          "RightUpperArm",
+          "RightLowerArm",
+          "RightHand",
+          "RightIndexProximal",
+          "RightIndexDistal",
+          "RightMiddleProximal",
+          "RightMiddleDistal",
+          "RightRingProximal",
+          "RightRingDistal",
+          "RightLittleProximal",
+          "RightLittleDistal",
+          "RightThumbProximal",
+          "RightThumbDistal",
+          "LeftUpperLeg",
+          "LeftLowerLeg",
+          "LeftFoot",
+          "LeftToes",
+          "RightUpperLeg",
+          "RightLowerLeg",
+          "RightFoot",
+          "RightToes"
+        ]
+      }
+    ],
+    "shapeKeys": {
+      "MaleBoots_LOD0": [
+        "Basis",
+        "Slender",
+        "Powerful"
+      ],
+      "MaleBoots_LOD1": [
+        "Basis",
+        "Slender",
+        "Powerful"
+      ],
+      "MaleBoots_LOD2": [
+        "Basis",
+        "Slender",
+        "Powerful"
+      ]
+    },
+    "sha256After": "386eae3934acc980c6d957c772de63fb49a468e5ad2cf7e5114585e642c8cb1f"
+  },
+  {
+    "path": "C:\\Users\\Usuario\\Documents\\Projetos\\Unity\\Infinite Gacha\\AssetSources\\Meshy-v0.121.0\\Prepared\\HeroSet-r05\\Pieces-r11\\MaleArmor\\MaleArmor.fbx",
+    "sha256Before": "929b6296ec4f06bae1d68adf663a2f1b7f103564fb9ce606f7fe351b639915a1",
+    "meshes": [
+      {
+        "name": "MaleArmor_LOD2",
+        "vertices": 219,
+        "triangles": 434,
+        "uvLayers": 1,
+        "nonFiniteVertices": 0,
+        "zeroAreaTriangles": 0,
+        "weldedIslands": 1,
+        "smallIslandsUnder8Vertices": 0,
+        "weldedBoundaryEdges": 4,
+        "weldedEdgesOver2Faces": 0,
+        "islandSizesLargest": [
+          219
+        ],
+        "weights": {
+          "bones": 42,
+          "unweighted": 0,
+          "maxInfluences": 4,
+          "maxSumError": 7.450580596923828e-08
+        }
+      },
+      {
+        "name": "MaleArmor_LOD0",
+        "vertices": 727,
+        "triangles": 1450,
+        "uvLayers": 1,
+        "nonFiniteVertices": 0,
+        "zeroAreaTriangles": 0,
+        "weldedIslands": 1,
+        "smallIslandsUnder8Vertices": 0,
+        "weldedBoundaryEdges": 4,
+        "weldedEdgesOver2Faces": 0,
+        "islandSizesLargest": [
+          727
+        ],
+        "weights": {
+          "bones": 42,
+          "unweighted": 0,
+          "maxInfluences": 4,
+          "maxSumError": 8.940696716308594e-08
+        }
+      },
+      {
+        "name": "MaleArmor_LOD1",
+        "vertices": 400,
+        "triangles": 796,
+        "uvLayers": 1,
+        "nonFiniteVertices": 0,
+        "zeroAreaTriangles": 0,
+        "weldedIslands": 1,
+        "smallIslandsUnder8Vertices": 0,
+        "weldedBoundaryEdges": 4,
+        "weldedEdgesOver2Faces": 0,
+        "islandSizesLargest": [
+          400
+        ],
+        "weights": {
+          "bones": 42,
+          "unweighted": 0,
+          "maxInfluences": 4,
+          "maxSumError": 7.450580596923828e-08
+        }
+      }
+    ],
+    "rigs": [
+      {
+        "name": "Rig",
+        "bones": 42,
+        "zeroLengthBones": 0,
+        "names": [
+          "Root",
+          "Hips",
+          "Spine",
+          "Chest",
+          "Neck",
+          "Head",
+          "LeftShoulder",
+          "LeftUpperArm",
+          "LeftLowerArm",
+          "LeftHand",
+          "LeftIndexProximal",
+          "LeftIndexDistal",
+          "LeftMiddleProximal",
+          "LeftMiddleDistal",
+          "LeftRingProximal",
+          "LeftRingDistal",
+          "LeftLittleProximal",
+          "LeftLittleDistal",
+          "LeftThumbProximal",
+          "LeftThumbDistal",
+          "RightShoulder",
+          "RightUpperArm",
+          "RightLowerArm",
+          "RightHand",
+          "RightIndexProximal",
+          "RightIndexDistal",
+          "RightMiddleProximal",
+          "RightMiddleDistal",
+          "RightRingProximal",
+          "RightRingDistal",
+          "RightLittleProximal",
+          "RightLittleDistal",
+          "RightThumbProximal",
+          "RightThumbDistal",
+          "LeftUpperLeg",
+          "LeftLowerLeg",
+          "LeftFoot",
+          "LeftToes",
+          "RightUpperLeg",
+          "RightLowerLeg",
+          "RightFoot",
+          "RightToes"
+        ]
+      }
+    ],
+    "shapeKeys": {
+      "MaleArmor_LOD2": [
+        "Basis",
+        "Slender",
+        "Powerful"
+      ],
+      "MaleArmor_LOD0": [
+        "Basis",
+        "Slender",
+        "Powerful"
+      ],
+      "MaleArmor_LOD1": [
+        "Basis",
+        "Slender",
+        "Powerful"
+      ]
+    },
+    "sha256After": "929b6296ec4f06bae1d68adf663a2f1b7f103564fb9ce606f7fe351b639915a1"
+  },
+  {
+    "path": "C:\\Users\\Usuario\\Documents\\Projetos\\Unity\\Infinite Gacha\\AssetSources\\Meshy-v0.121.0\\Prepared\\HeroSet-r05\\Pieces-r11\\HairAsymmetric\\HairAsymmetric.fbx",
+    "sha256Before": "d834ffbe82fd9fc80c333015b74e35df0d316fbc50217bbfdfa00d5d11bbf8d8",
+    "meshes": [
+      {
+        "name": "HairAsymmetric_LOD0",
+        "vertices": 477,
+        "triangles": 899,
+        "uvLayers": 1,
+        "nonFiniteVertices": 0,
+        "zeroAreaTriangles": 0,
+        "weldedIslands": 1,
+        "smallIslandsUnder8Vertices": 0,
+        "weldedBoundaryEdges": 65,
+        "weldedEdgesOver2Faces": 0,
+        "islandSizesLargest": [
+          477
+        ]
+      },
+      {
+        "name": "HairAsymmetric_LOD1",
+        "vertices": 276,
+        "triangles": 504,
+        "uvLayers": 1,
+        "nonFiniteVertices": 0,
+        "zeroAreaTriangles": 0,
+        "weldedIslands": 1,
+        "smallIslandsUnder8Vertices": 0,
+        "weldedBoundaryEdges": 58,
+        "weldedEdgesOver2Faces": 0,
+        "islandSizesLargest": [
+          276
+        ]
+      },
+      {
+        "name": "HairAsymmetric_LOD2",
+        "vertices": 153,
+        "triangles": 269,
+        "uvLayers": 1,
+        "nonFiniteVertices": 0,
+        "zeroAreaTriangles": 0,
+        "weldedIslands": 1,
+        "smallIslandsUnder8Vertices": 0,
+        "weldedBoundaryEdges": 45,
+        "weldedEdgesOver2Faces": 0,
+        "islandSizesLargest": [
+          153
+        ]
+      }
+    ],
+    "rigs": [],
+    "shapeKeys": {
+      "HairAsymmetric_LOD0": [],
+      "HairAsymmetric_LOD1": [],
+      "HairAsymmetric_LOD2": []
+    },
+    "sha256After": "d834ffbe82fd9fc80c333015b74e35df0d316fbc50217bbfdfa00d5d11bbf8d8"
+  }
+]

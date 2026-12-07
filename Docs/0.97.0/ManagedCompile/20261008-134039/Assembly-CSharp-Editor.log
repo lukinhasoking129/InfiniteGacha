@@ -1,2 +1,0 @@
-Assets\Editor\V097DomainChecks.cs(65,71): error CS1061: 'GameSaveData' does not contain a definition for 'tutorialStep' and no accessible extension method 'tutorialStep' accepting a first argument of type 'GameSaveData' could be found (are you missing a using directive or an assembly reference?)
-Assets\Editor\V097DomainChecks.cs(67,48): error CS7036: There is no argument given that corresponds to the required formal parameter 'development' of 'HeroSkillRules.AddDevelopedAbility(HeroInstance, string, string, string, string)'

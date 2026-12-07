@@ -1,2 +1,0 @@
-PASS 667
-Layout/atlas mapping/preferences/immutable projection. Not visual certification.

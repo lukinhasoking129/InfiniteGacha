@@ -1,0 +1,4 @@
+FAIL
+System.InvalidOperationException: Male body: Porte declarado sem morph correspondente: Face0_LOD0
+  at V1212HeroAssetBuilder.CreateBody (System.Boolean female) [0x0029c] in C:\Users\Usuario\Documents\Projetos\Unity\Infinite Gacha\InfiniteGacha\Assets\Editor\V1212HeroAssetBuilder.cs:137 
+  at V1212HeroAssetBuilder.RunBatch () [0x002a6] in C:\Users\Usuario\Documents\Projetos\Unity\Infinite Gacha\InfiniteGacha\Assets\Editor\V1212HeroAssetBuilder.cs:53 

@@ -14,7 +14,7 @@ public sealed class NexusCompanionUI : MonoBehaviour
     void RefreshSharedControls(bool arena)
     {
         bool local = embeddedInBase && !arena;
-        helpRect?.gameObject.SetActive(!local); settingsRect?.gameObject.SetActive(!local);
+        helpRect?.gameObject.SetActive(!local && !arena); settingsRect?.gameObject.SetActive(!local && !arena);
         owner?.NavigationUI?.BaseHud?.SetSharedControlsOccluded(arena);
     }
     PreviewRenderer.PreviewHandle preview;
@@ -22,7 +22,9 @@ public sealed class NexusCompanionUI : MonoBehaviour
     public bool HelpVisible => panel != null && panel.activeSelf;
     public int PendingNotices => inbox.Count;
     public static NexusCompanionUI Instance { get; private set; }
-    public static bool BlocksWorldInput => MissionReturnSummaryView.AnyVisible || ReturnHubUI.Instance?.Visible == true || Instance != null && (Instance.HelpVisible || Instance.owner?.StartupUI?.InGameSettingsVisible == true);
+    public static bool BlocksWorldInput => MissionReturnSummaryView.AnyVisible || ReturnHubUI.Instance?.Visible == true || Instance != null &&
+        (Instance.HelpVisible || Instance.owner?.StartupUI?.InGameSettingsVisible == true ||
+        Instance.owner?.Expedition?.ArenaOpen != true && (Instance.owner?.NavigationUI?.SharedNavigation?.ModalVisible == true || Instance.owner?.NavigationUI?.BaseHud?.ModalVisible == true));
     public void Initialize(GachaUI ui, Canvas target)
     {
         owner = ui; canvas = target; Instance = this;

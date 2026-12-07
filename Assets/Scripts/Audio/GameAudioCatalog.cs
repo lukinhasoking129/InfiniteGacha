@@ -41,8 +41,16 @@ public readonly struct AudioCueRequested
     public readonly string id;
     public readonly Vector3 position;
     public readonly bool spatial;
-    public AudioCueRequested(string id, Vector3 position = default, bool spatial = false)
-    { this.id = id; this.position = position; this.spatial = spatial; }
+    // Optional presentation metadata, not a new domain event or persisted campaign state.
+    public readonly GameAudioRole role;
+    public readonly string emitter;
+    public readonly float gain, pitch, duration, offset;
+    public readonly uint ticket;
+    public AudioCueRequested(string id, Vector3 position = default, bool spatial = false,
+        GameAudioRole role = GameAudioRole.Auto, string emitter = null,
+        float gain = 1, float pitch = 1, float duration = 0, float offset = 0, uint ticket = 0)
+    { this.id = id; this.position = position; this.spatial = spatial; this.role = role;
+      this.emitter = emitter; this.gain = gain; this.pitch = pitch; this.duration = duration; this.offset = offset; this.ticket=ticket; }
 }
 public readonly struct MusicStateRequested
 {

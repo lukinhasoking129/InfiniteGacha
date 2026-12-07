@@ -1,0 +1,83 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4d806e534ca22c14f92aa7cb6e51683b, type: 3}
+  m_Name: MeshyBiomeSet
+  m_EditorClassIdentifier: 
+  models:
+  - kind: 0
+    prefab: {fileID: 8887822101593878569, guid: c7ce407d3ffe6ac4cabb616364630d36, type: 3}
+    surface: {fileID: 2100000, guid: 42de05e8c858c8241b5401fa8a0f56d7, type: 2}
+    geometryBounds:
+      m_Center: {x: -0.00000017881393, y: 0.85000026, z: -0.00000023841858}
+      m_Extent: {x: 0.7895577, y: 0.85000026, z: 1.0623646}
+    sourceBoneCount: 51
+    gaitBones:
+    - Bone_038
+    - Bone_044
+    - Bone_014
+    - Bone_019
+  - kind: 1
+    prefab: {fileID: 5053458027586767321, guid: a5ab4ef12a69f1c40a1c8c8dfc7fa2d6, type: 3}
+    surface: {fileID: 2100000, guid: fca3082fdaeb9414ebbecb973b626352, type: 2}
+    geometryBounds:
+      m_Center: {x: 0, y: 1.7499999, z: 0.00000011920929}
+      m_Extent: {x: 1.59646, y: 1.7499999, z: 1.5371978}
+    sourceBoneCount: 0
+    gaitBones: []
+  - kind: 2
+    prefab: {fileID: 6709218539003966754, guid: 7c015353c7ee4874698b6f16860b5cd4, type: 3}
+    surface: {fileID: 2100000, guid: 8f5fe331235075c4197392d7b28f6549, type: 2}
+    geometryBounds:
+      m_Center: {x: 0, y: 0.24000001, z: 0.000000044703484}
+      m_Extent: {x: 0.82886076, y: 0.24000001, z: 0.23747787}
+    sourceBoneCount: 0
+    gaitBones: []
+  - kind: 3
+    prefab: {fileID: 8418496972019015, guid: 89aab5529a6dc9647aba80771a962a36, type: 3}
+    surface: {fileID: 2100000, guid: 6c673d243a07c7e4f9538c5a0f529da7, type: 2}
+    geometryBounds:
+      m_Center: {x: 0, y: 0.19999999, z: 0.000000029802322}
+      m_Extent: {x: 0.26635188, y: 0.19999999, z: 0.2624412}
+    sourceBoneCount: 0
+    gaitBones: []
+  - kind: 4
+    prefab: {fileID: 1099523181782752779, guid: 2be7a528aa573844d86fa921009b03a2, type: 3}
+    surface: {fileID: 2100000, guid: 049010a023540724bacaa94f6ef4fa55, type: 2}
+    geometryBounds:
+      m_Center: {x: 0, y: 0.45000005, z: 0}
+      m_Extent: {x: 1.3133638, y: 0.45000005, z: 1.3499998}
+    sourceBoneCount: 0
+    gaitBones: []
+  - kind: 5
+    prefab: {fileID: 7542574700511955960, guid: 77ff73ab4a7066a47be857550e1b8ad6, type: 3}
+    surface: {fileID: 2100000, guid: 1af5c029ef307404cbf3ff880088ce80, type: 2}
+    geometryBounds:
+      m_Center: {x: 0, y: 0.6249999, z: 0.00000011920929}
+      m_Extent: {x: 0.7437785, y: 0.6249999, z: 0.78700733}
+    sourceBoneCount: 0
+    gaitBones: []
+  - kind: 6
+    prefab: {fileID: 9184264771315509991, guid: 2489643fabd976c4587426a488c70242, type: 3}
+    surface: {fileID: 2100000, guid: f1cc7785014ea5c4aa8d3c5dc45ef580, type: 2}
+    geometryBounds:
+      m_Center: {x: 0, y: 0.42499998, z: 0.00000014901161}
+      m_Extent: {x: 0.6787658, y: 0.42499998, z: 0.39075288}
+    sourceBoneCount: 0
+    gaitBones: []
+  - kind: 7
+    prefab: {fileID: 6344972729391259111, guid: 980d0e9f52f035f47ba6b079be370559, type: 3}
+    surface: {fileID: 2100000, guid: 7ae08eb5f295cf14fb4a6ea3b25ce264, type: 2}
+    geometryBounds:
+      m_Center: {x: 0, y: 1.6999998, z: 0.00000023841858}
+      m_Extent: {x: 0.8526184, y: 1.6999998, z: 0.828181}
+    sourceBoneCount: 0
+    gaitBones: []

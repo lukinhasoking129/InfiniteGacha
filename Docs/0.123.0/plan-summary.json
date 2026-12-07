@@ -1,0 +1,10 @@
+{
+  "Targets": 35,
+  "Files": 4119.0,
+  "Bytes": 5762761135.0,
+  "RemovedGuids": 633,
+  "ExternalReferences": [
+    "Assets\\Resources\\VisualDefinitions\\ManhwaSlice.asset"
+  ],
+  "PreservedFiles": 1297
+}

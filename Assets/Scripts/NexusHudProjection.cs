@@ -43,9 +43,14 @@ public static class NexusHudProjection
         GameText.Arg("account", s.settlement?.accountLevel ?? 1), GameText.Arg("floor", s.highestTowerFloor));
     public static string NextChallenge(GameSaveData s)
     {
+        int floor=NextSpecialFloor(s);
+        return floor > TowerRules.MaxFloor ? GameText.Get("return.goal.complete") : T("nextChallenge", GameText.Arg("floor", floor));
+    }
+    public static int NextSpecialFloor(GameSaveData s)
+    {
         int floor = s.highestTowerFloor + 1;
         while (floor <= TowerRules.MaxFloor && !TowerRules.IsSpecialMissionFloor(s, floor)) floor++;
-        return floor > TowerRules.MaxFloor ? GameText.Get("return.goal.complete") : T("nextChallenge", GameText.Arg("floor", floor));
+        return floor;
     }
     public static string Building(GameSaveData s, NexusBuildingState b)
     {

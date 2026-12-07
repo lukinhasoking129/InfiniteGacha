@@ -1,5 +1,28 @@
 # Checklist — v0.45.1 / acabamento visual em revisão
 
+## Adendo v0.123.0 — retirada dos modelos fornecidos
+
+- [validado] 56 desenhos fornecidos e cópias de trabalho removidos do projeto e de
+  AssetSources; 4.119 arquivos / 5,37 GiB inventariados. Conceitos/Downloads/checkpoints
+  e fontes legadas preservados; nenhuma restauração de Docs históricos.
+- [validado] 633 GUIDs sem referências remanescentes e 1.297 arquivos preservados
+  sem mudança por SHA256. Contratos v1212 retirados e prévia vazia desabilitada.
+- [parcial] Retorno aos modelos legados pelos caminhos existentes; sem captura.
+- [pendente] Compilação/Unity/suíte/build e aparelhos. Limites, evidência textual
+  e cinco passos em ../0.123.0/CHECKLIST.md. Não herdar aceite de versões antigas.
+
+## Adendo v0.121.1 — contrato modular, pacote de heróis parcial
+
+- [validado] Contrato opt-in de corpo/material/armadura nos três scripts
+  autorizados, fallback/seed/LOD e testes nativos no sistema existente.
+- [validado] Carga isolada do save pré-edição e cinco replays arquivados com
+  checksums originais. Não é suíte histórica completa ou comparação de binários.
+- [parcial] Calça no kit42 somente candidataEditor; revisão feminina Meshy70
+  continua apontando axila/tórax/joelho, sem admissão do novo corpo/pacote.
+- [pendente] Acabamento/admissão dos nove modelos, portes, aparelhos e build;
+  dependências históricas removidas não recuperadas. Estado/provas/cinco passos:
+  ../0.121.1/REVIEW.md e CHECKLIST.md. Nenhuma nova animação aprovada.
+
 ## Adendo v0.97.1 — refino da Loja de Combate
 
 - [validado] Cabeçalho/destinatário/19 ícones/consulta/revisão integrados,
@@ -855,3 +878,191 @@ tela azul. Goldens/replays/save são tratados pelas regras versionadas.
 - [pendente] Android/iOS [não validado em dispositivo]. Guardas80%/4GiB/5GiB
   mantidos; nenhum programa do dono encerrado. Estado: ../0.97.0/CHECKLIST.md,
   galeria: ../0.97.0/REVIEW.html; cinco passos: ../0.97.0/TESTAR.md.
+
+## v0.98.0 — REMAKE 07 / Preparar e Equipes
+
+- [validado] Editor próprio de equipes, candidatos diretos, consulta sem ativação
+  silenciosa, sete funções, liderança/sugestão/renomeação e remoção revisada.
+  Preparar mostra somente vivos do grupo oficial, com equipamentos, condições,
+  exigências, descanso revisado e retorno à Torre/dungeons.
+- [validado] Domínio401, fluxos62, robustez424, matriz gráfica15.566;165 PNGs
+  em Windows, incluindo duas baselines vazias. Função em fonte150% e safe area
+  da comparação corrigidas com causa/teste específicos. Save46 e golden iguais.
+- [validado] Regressão direcionada20/20,505-base/golden e FTUE novo PC/toque.
+  Último enquadramento da comparação retestado no módulo; escopo da fonte e
+  build final em ../0.98.0/TESTES.md e CHECKLIST.md.
+- [parcial] Suíte histórica118 executada com116 aprovações naquela fonte;
+  fixture V098 corrigida, Ajustes global/pseudo/fonte150% preexistente aberto.
+  Não afirmar aprovação integral histórica por causa do reteste direcionado.
+- [pendente] Baseline/player/sessão longa/P03, revisão humana EN e aceite
+  visual do dono. Android/iOS [não validado em dispositivo]. Nenhum limite
+  de segurança elevado ou aplicativo do dono encerrado.
+
+Galeria e cinco passos: ../0.98.0/REVIEW.html e ../0.98.0/TESTAR.md.
+
+## v0.98.1 — revisão de Equipes/Preparar
+
+- [validado] Domínio425, fluxos62, robustez425 e verificações headless novas:
+  linhas ajustadas ao viewport, botões contidos, navegação por toque sem mutação
+  e50 atualizações sem crescimento de objetos/RenderTextures.
+- [parcial] Preview gráfico479 e13 capturas; mudanças posteriores do seletor
+  verificadas por geometria headless, não certificadas por imagens novas.
+  Matriz interrompida aos81% de memória comprometida; guardas mantidos.
+- [pendente] Matriz final/capturas móveis, build0.98.1, P03/player/dispositivos,
+  EN humana e aceite visual do dono. Não substituir pelo build anterior.
+- [parcial] Histórica headless113 planejados/4 tentados/3 aprovados/1 parada
+  de memória. Última ordem de setas/raycast ainda sem compilar/testar. Prova
+  anterior de toque é callback/estado, não aprovação do raycast final.
+
+Evidência corrente: ../0.98.1/CHECKLIST.md e TESTES.md.
+
+## v0.100.0 — REMAKE 09 / Navegação global
+
+- [validado] Runtime e Editor compilados pelo compilador gerenciado, sem
+  erros/avisos na revisão final. Preferências C# reais verificadas em 1.000
+  ciclos, dentro de 2.036 checks leves/estáticos; não são testes Unity.
+- [parcial] Status compacto e dock único nas oito páginas, menu completo com
+  Equipes, atalhos ordenáveis por dispositivo e área de conteúdo compartilhada.
+  Controles locais da Base e identificadores FTUE preservados; combate excluído.
+- [parcial] Save permanece 46; nenhuma edição nas regras de campanha e replay.
+  Runners usam saves isolados; determinismo/golden nativos ainda não executados.
+- [pendente] Baseline gráfica interrompida pelo guarda em 81% de commit
+  (limite 80%, saída 125), sem PNGs. Nenhuma nova carga Unity nessa condição.
+  Suíte, PlayMode, FTUE, build, matriz de resoluções e métricas reais pendentes.
+- [pendente] Revisão humana EN, Android/iOS [não validado em dispositivo]
+  e aceite visual. Não atribuir certificação de releases anteriores.
+
+Estado e evidências: ../0.100.0/CHECKLIST.md e TESTES.md.
+Instruções em cinco passos: ../0.100.0/TESTAR.md.
+
+## v0.100.1 — regressões ao iniciar Play Mode
+
+- [validado] Recursão de NexusPageRegion identificada no primeiro log;
+  três NullReferenceException no log seguinte vêm de SafeAreaInset sem pai.
+- [validado] Guarda de reentrada, escritas idempotentes e inicialização
+  antes de SetParent verificadas por1.010 asserções modeladas de C# real.
+- [validado] Compilação gerenciada final runtime/Editor sem erros/avisos:
+  ../0.100.1/ManagedCompile/20261009-171440/result.json.
+- [parcial] Tentativa nativa interrompida pela guarda80% antes das asserções.
+- [pendente] PlayMode nativo final, cronômetro de entrada, capturas, suíte,
+  build e dispositivos. Não atribuir aprovação gráfica aos checks modelados.
+
+Evidências e cinco passos: ../0.100.1/CHECKLIST.md e TESTAR.md.
+
+## v0.100.2 — refinamento da navegação compartilhada
+
+- [validado] Teste gráfico nativo final11.010 asserções, capturas das oito
+  páginas1366×768/1920×1080 e Base em4K,21:9 e paisagem/toque simulado.
+- [validado] Dock centralizado, células proporcionais, ícone/rótulo juntos,
+  seleção sem ponto, Ajustes legível e reflow de status com popup aberto.
+- [validado] Objetivo hierárquico, Construir prioritário e Equipes explícita
+  no menu completo; EN/pseudo fonte150% nas capturas específicas.
+- [validado] Domínio central505 e economia/robustez57.551 checks aprovados.
+- [parcial] Build inicial bloqueado por evidência de economia ausente,
+  sem desativar gate; conferência final em ../0.100.2/CHECKLIST.md.
+- [validado] Build Windows FINAL aprovado com0 erros/0 avisos.
+- [validado] Golden master sem regravação: 5 andares e replays,
+  10 entradas e 188 golpes observados (v0.100.2).
+- [pendente] Suíte histórica completa, performance comparativa, fonte80%,
+  FTUE completo, foco de teclado integral e aparelhos Android/iOS.
+- [pendente] Aviso de descanso: revisão dedicada de altura/dispensa.
+
+Capturas finais: ../0.100.2/Captures/20261009-204106.
+Referências, limites e cinco passos: ../0.100.2.
+
+## REMAKE10 — ficha compartilhada / 0.101.0
+
+- [validado] Seções diretas, identidade compacta, equipamentos, habilidades,
+  perfil/aptidões, condição/relações e registros;3D somente sob demanda.
+- [validado] Domínio563, gráfico1.398 e headless436 asserções específicas; consultas
+  puras, permissões, reidratação de envelope46 e ciclo de preview isolados.
+- [validado] Capturas reais720p a4K/21:9, proporções móveis e EN/pseudo150%.
+- [parcial] Matriz completa de seções/idiomas/fonte, referência visual externa,
+  performance comparativa, foco/teclado manual e aparelhos Android/iOS.
+- [parcial] Suíte histórica retomada:128 métodos,117 PASS/11 FAIL; reprovações
+  registradas em ../0.101.0/VALIDACAO.md, sem certificação integral.
+- [validado] Build Windows0.101.0:0 erros/0 avisos; economia57.551 aprovada.
+- [pendente] Smoke manual do player; runners gráficos executados no Editor.
+
+Escopo final e atualização de resultados: ../0.101.0/CHECKLIST.md.
+
+## Refino da ficha —0.101.1 /2026-10-10
+
+- [validado] Identidade integrada, navegação horizontal no PC, seleção direta
+  no toque, resumo organizado e quatro células de equipamentos consultáveis.
+- [validado] Favorito pelo comando oficial, estado mental localizado, retrato
+  persistente e preview3D explícito; permissões e retorno preservados.
+- [validado] V101 domínio571; V1011 domínio85.664, headless510 e gráfico2.390;
+  economia57.551 e compilação C# final aprovados.
+- [validado]26 capturas reais incluindo720p–4K,21:9, toque/tablet, EN/pseudo
+  ampliados e favorito. Ver ../0.101.1/COMPARACAO.md.
+- [validado] Build Windows0.101.1 com0 erros/0 avisos; hash do save pessoal
+  inalterado e formato46 preservado.
+- [parcial] Suíte histórica134 métodos:122 PASS/12 FAIL. Rodada histórica
+  anterior ao último ajuste de rótulos; testes específicos repetidos depois.
+  Falhas e limites registrados em ../0.101.1/VALIDACAO.md.
+- [pendente] Smoke manual do player, teclado físico, aparelhos Android/iOS,
+  revisão humana de traduções e baseline comparativo de desempenho.
+
+Checklist detalhado: ../0.101.1/CHECKLIST.md. Sem aprovação integral do projeto.
+
+## REMAKE11 — v0.102.0
+
+- [validado] HUD integrado; ordens diretas, paletas rápidas não modais e formação oficial.
+- [validado] Domínio265; sequência de ordens e replay iguais ao controlador no mesmo tick.
+- [validado] Movimento/ataque simultâneos com ordens em toque simulado e liberação do ataque.
+- [parcial] Capturas/idiomas, sequência animada, consultas e personalização.
+- [validado] Build Windows0 erros/0 avisos; economia/golden57.551 verificações e hash do save pessoal preservado.
+- [parcial] Suíte137 entradas executada + retake:125 PASS/12 FAIL; sem aprovação integral.
+- [pendente] Baseline de performance, dispositivos, smoke humano e soak longo.
+
+Estado corrente: ../0.102.0/CHECKLIST.md. Nenhuma aprovação integral implícita.
+
+## Refinamento REMAKE11 — v0.102.1
+
+- [validado] Implementação integrada: comandos visuais estáveis, consulta rápida não modal, encerramento compacto e relatório separado por desenvolvimento/condição.
+- [validado] Compilação gerenciada; captura inicial e pureza das consultas/encerramento/recibo em fixture isolada.
+- [validado] Retakes PC/toque passaram, domínio289 e economia/golden57.551; save pessoal com hash idêntico.
+- [parcial] 137 métodos executados; doze falhas também constavam em 0.102.0. Pureza do recibo falhou em uma tentativa de toque e não repetiu na rodada diagnóstica; causa intermitente pendente.
+- [parcial] Backup antigo de relatórios apagado pelo usuário: restauração original não certificada. Novos backups internos verificados preservam apenas o estado ainda disponível.
+- [validado] Build Windows final: 0 erros/0 avisos; 125 PASS/12 FAIL dos 137 métodos. Vídeos de 40 frames reais por PC/toque disponíveis. Não há aprovação integral.
+- [pendente] Dispositivos, entrada física, baseline de performance e smoke humano.
+
+Estado deste refinamento: ../0.102.1/CHECKLIST.md. Não reutilizar aprovação da versão anterior.
+
+## Armas compartilhadas por família — v0.104.1
+
+- [validado] 43 tipos das seis famílias compatíveis, escala por variante e
+  empunhadura/eixo preservados; 14 fallbacks. Main/off-hand sem duplicação.
+- [validado] Domínio710, PlayMode55, cinco capturas finais inspecionadas e
+  compilação C# sem erros/avisos. Save pessoal e474 arquivos inventariados iguais.
+- [parcial] Representantes provisórios, não arte individual. Todas as poses,
+  raças/montarias e smoke completo do mundo continuam sujeitos a revisão.
+- [pendente] Suíte completa, golden/replays, build0.104.1 e dispositivos,
+  dispensados nesta etapa reduzida pelo dono. Não há aprovação integral.
+
+Estado corrente desta alteração: ../0.104.1/CHECKLIST.md e VALIDACAO.md.
+
+## Iluminação e renderização — v0.105.0
+
+- [validado] URP14 existente: profiles persistentes, luz/ambient/névoa/reflexos por câmera, sombras, HDR/MSAA, seleção transparente e lifecycle de previews.
+- [validado] Domínio225, PlayMode50, integração28; capturas reais Windows em16:9,21:9 e proporções móveis.
+- [validado] Build Windows0 erros/0 avisos; smoke isolado de Base12, três arenas, retorno e resumo real de invocação x10.
+- [validado] Save pessoal/backup e474 arquivos protegidos/canônicos inventariados iguais ao baseline atual; economia/golden/replays aprovados nos fluxos executados.
+- [parcial] Suíte registrada149 métodos:134 PASS/15 FAIL; dez assinaturas iguais à versão anterior. Sem aprovação integral; falhas e interrupção de disco preservadas.
+- [validado] Compressão NTFS sem exclusão poupou ~1,35GiB nos arquivos processados; não equivale a redução líquida do projeto.
+- [pendente] Arte/poses/montarias/LOD protegidos, GPU/FPS apresentados, entrada humana, aparelhos Android/iOS e solução das falhas restantes.
+
+Estado: ../0.105.0/CHECKLIST.md e VALIDACAO.md. Descarte manual opcional em ARMAZENAMENTO.md.
+
+## Criaturas e montaria Meshy — v0.106.0
+
+- [validado] Seis pacotes do dono admitidos e nativos integrados, PBR2K/rigs/três LODs; originais e pacotes finais verificados.
+- [validado] Factory oficial e oportunidades equinas usam os novos visuais nos tipos compatíveis; lobos comuns/vespas/lobo e javali montados mantêm fallback.
+- [validado] Domínio179, GPU113,43 capturas finais, economia/golden57.551 e Gacha505. Build Windows0 erros/0 avisos.
+- [validado] Save pessoal/backup e510 arquivos anteriores inventariados iguais ao baseline atual; nenhum caminho protegido editado.
+- [parcial] 151 métodos registrados executados:136 PASS/15 FAIL. Ajuste final da palma seguido por subset4/4; não aprovação integral nem repetição completa após esse ajuste.
+- [parcial] Fonte tem rig/pose única, não clips. Movimentos, pegada, sela/cavaleiros e transições visuais de LOD sujeitos à revisão artística.
+- [pendente] Entrada física,4K na fixture específica, soak/performance do player e dispositivos Android/iOS.
+
+Estado desta integração: ../0.106.0/CHECKLIST.md, VALIDACAO.md e REVIEW.html.

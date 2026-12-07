@@ -21,20 +21,25 @@ Shader "InfiniteGacha/BattlefieldGroundURP"
             HLSLPROGRAM
             #pragma vertex Vert
             #pragma fragment Frag
-            #include "Packages/com.unity.render-pipelines.universal/ShaderLibrary/Core.hlsl"
+            #pragma multi_compile _ _MAIN_LIGHT_SHADOWS _MAIN_LIGHT_SHADOWS_CASCADE
+            #pragma multi_compile_fragment _ _SHADOWS_SOFT
+            #pragma multi_compile _ _ADDITIONAL_LIGHTS
+            #include "GameWorldLighting.hlsl"
             TEXTURE2D(_MainTex); SAMPLER(sampler_MainTex);
             CBUFFER_START(UnityPerMaterial)
             float4 _MainTex_ST, _Color, _Tint;
             float _Brightness, _TextureLift, _MacroVariation, _StochasticTiling;
             CBUFFER_END
-            struct Attributes { float4 positionOS:POSITION; float2 uv:TEXCOORD0; };
-            struct Varyings { float4 positionCS:SV_POSITION; float2 uv:TEXCOORD0; float2 localXZ:TEXCOORD1; };
+            struct Attributes { float4 positionOS:POSITION; float3 normalOS:NORMAL; float2 uv:TEXCOORD0; };
+            struct Varyings { float4 positionCS:SV_POSITION; float2 uv:TEXCOORD0; float2 localXZ:TEXCOORD1; float3 positionWS:TEXCOORD2; float3 normalWS:TEXCOORD3; };
             Varyings Vert(Attributes input)
             {
                 Varyings output;
                 output.positionCS=TransformObjectToHClip(input.positionOS.xyz);
                 output.uv=input.uv*_MainTex_ST.xy+_MainTex_ST.zw;
                 output.localXZ=input.positionOS.xz;
+                output.positionWS=TransformObjectToWorld(input.positionOS.xyz);
+                output.normalWS=TransformObjectToWorldNormal(input.normalOS);
                 return output;
             }
             float2 TileOffset(float2 cell)
@@ -64,7 +69,12 @@ Shader "InfiniteGacha/BattlefieldGroundURP"
                 else sampled=saturate(SAMPLE_TEXTURE2D(_MainTex,sampler_MainTex,input.uv).rgb);
                 sampled*=1.0+_MacroVariation*broad*0.13;
                 float3 lifted=lerp(sampled,sqrt(sampled),_TextureLift);
-                return half4(saturate(lifted*_Color.rgb*_Tint.rgb*_Brightness),1);
+                float3 normal=normalize(input.normalWS);
+                Light light=GetMainLight(TransformWorldToShadowCoord(input.positionWS));
+                float diffuse=lerp(.48,1,smoothstep(-.1,.6,dot(normal,light.direction)));
+                float3 illumination=GameAmbient(normal)+light.color*diffuse*lerp(.24,1,light.shadowAttenuation)*.7;
+                illumination+=GameAdditional(normal,input.positionWS);
+                return half4(GameFog(max(0,lifted*_Color.rgb*_Tint.rgb*_Brightness*illumination),input.positionWS),1);
             }
             ENDHLSL
         }
